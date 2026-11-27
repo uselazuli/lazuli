@@ -1,0 +1,159 @@
+# Review. The rules check-design reads from the chart measure on the rendered page (svg geometry and paint,
+# canvas pixels), and the message at first look that the first look and the reviewer judge. Each one points at
+# the create rule it checks; the numbers are hypotheses in HYPOTHESES.md of this area, never verdicts.
+
+- id: DR1
+  name: Bars start at zero, read from the chart
+  area: data
+  moment: review
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    In every bar chart on the page, the value the bars grow from is zero on the value axis (DC3). check-design reads it from the rendered chart: the base the bars share and the value of that base on the axis ticks.
+  why: >-
+    Bars are read by their length, so a base above zero makes a small difference look large; reading the rendered chart catches an axis a library cut on its own, which the code may not show.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (sections "Formatting bar charts" and "Do not break the numerical axis on bar charts", opened 2026-11-26): breaking the numerical axis on a bar chart distorts the relative proportions of the bars. Reading the base value from the rendered svg, through the ticks fitted to a linear scale, is our claim.
+  measure: chart.baseline
+  when_to_break: >-
+    None for bars: when zero hides the story, change the form (DC2) instead of cutting the bars. A range drawn as floating bars is not read as bars from one base.
+  break_effect: >-
+    Not applicable to bars.
+  test: >-
+    check-design reads each svg bar chart: the bars that share one base, and the value of that base on the axis when the tick numbers lie on a linear scale. Hint naming the base value and the tick range. Not read: the baseline of a canvas chart (read from its pixels only), stacked or floating bars, an axis whose ticks are not plain numbers on a linear scale (a log axis, dates), gradient paints and clip paths other than one rect; each is noted. The reviewer checks a cut line axis by DC3.
+  example: >-
+    Bars of sales by region growing from the 0 tick of the axis.
+  counterexample: >-
+    Bars whose axis starts at 50, so a region with 60 looks twice the size of one with 55.
+
+- id: DR2
+  name: Chart labels are large enough
+  area: data
+  moment: review
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Every label of a chart (axis ticks, series names, values, annotations and the legend texts) renders at the size of H1 or larger at every width the page runs at (DC8).
+  why: >-
+    A chart scaled down with its container shrinks its text with it; the rendered size, not the size in the code, is what the reader gets. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim, not verified yet. The H1 row says how the size was picked, before any chart was measured, and that published guidance gives no minimum size.
+  measure: chart.label-size
+  threshold: { minLabelPx: 12 }
+  when_to_break: >-
+    A dense chart for a large screen only (a control room wall) may keep smaller labels, declared with break-a-rule first, as DC8 says.
+  break_effect: >-
+    More labels fit, at the cost of the readers who view the chart closer or smaller than planned.
+  test: >-
+    check-design reads the rendered size of each text of an svg chart (its computed font size times the scale of its screen transform) at each width and hints with the labels under the cutoff of H1. Not read: the labels of a canvas chart (read from its pixels only), text drawn as paths, the chart's HTML title and caption, gradient paints and clip paths other than one rect. The first look at the smallest width says whether the labels can be read.
+  example: >-
+    An svg bar chart whose tick labels keep their size when the chart narrows to a phone.
+  counterexample: >-
+    An svg chart scaled with its viewBox whose tick labels render at a third of their size on a phone.
+
+- id: DR3
+  name: Series are named at the data, not only in a legend
+  area: data
+  moment: review
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    In a chart with several series, each series is named next to its data (DC4); a series named only in a legend, or not named at all, is matched by color alone, which DC6 forbids for the information.
+  why: >-
+    A legend makes the reader match names to data by color, back and forth, which some people with color vision deficiencies cannot do; a name next to the data needs no matching.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Our claim, a heuristic reading. It borrows WCAG 2.2 1.4.1 Use of Color (Understanding SC 1.4.1, https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html, opened 2026-11-26 for DC6) for a reading of the markup that can be wrong both ways, so it is a hypothesis hint and never a norm fail; the norm is DC6, judged by the reviewer. The definitions the reading rests on are in H2.
+  measure: chart.direct-labels
+  when_to_break: >-
+    A chart whose series overlap so densely that no label fits next to its data may use a legend, declared with break-a-rule first, as DC4 says; the series still need a second cue for DC6.
+  break_effect: >-
+    The chart keeps every series, at the cost of a color matching step for the reader.
+  test: >-
+    check-design reads, in each svg chart with two or more series, the texts within reach of each series' marks or in the series' color, and the legend (an element whose class, id or label has the word legend). Hint naming the series found only in the legend and the count of series named neither at the data nor in the legend. Not read: the legend and labels of a canvas chart (read from its pixels only), a legend whose markup lacks the word (its swatches read as marks), gradient paints and clip paths other than one rect. The reviewer checks DC6 on the chart sheet.
+  example: >-
+    Three lines each named in dark text at their right end, with no legend.
+  counterexample: >-
+    Three lines named only in a box of colored squares under the chart.
+
+- id: DR4
+  name: Few saturated colors per chart
+  area: data
+  moment: review
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    A chart uses no more saturated colors for its series than the count of H3 (DC5); the other series are neutral, grouped, or split into small multiples.
+  why: >-
+    Many strong colors compete for the eye and are hard to tell apart and to remember; a chart with one highlight and neutral series points at its message. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Our claim, carried over from the color area of this kit: the count is that of color H19 (the hypothesis of ES8, few colors in a chart) and the definition of a saturated color is that of color H2 (the hypothesis of PA4), both unchanged. They are kit rules, not opened pages, so this rule is a hypothesis.
+  measure: chart.categories
+  threshold: { maxCategories: 6, minSaturation: 60, minLightness: 25, maxLightness: 75 }
+  when_to_break: >-
+    A chart whose categories are all equal in weight and must each be found (a map legend of parties) may color every category, declared with break-a-rule first, as DC5 says.
+  break_effect: >-
+    Every category can be found by color, at the cost of a chart with no single point of attention.
+  test: >-
+    check-design counts the saturated colors of each chart: the series colors of an svg chart, and the color buckets of a canvas chart from its pixels. Hint naming the chart and its saturated colors. Not read: an svg series in gray, gradient paints, clip paths other than one rect, and the pixels of a canvas outside the first view. The reviewer names the series each strong color points at.
+  example: >-
+    A line chart with one blue highlight and four gray lines.
+  counterexample: >-
+    A bar chart of nine months with a different bright color for every bar.
+
+- id: DR5
+  name: Series colors stay apart for color vision deficiencies
+  area: data
+  moment: review
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Every pair of series colors in a chart stays at least the distance of H4 apart in normal vision and in the simulated protanopia, deuteranopia, tritanopia and grayscale views, unless both series are named at their data (DC4, DC5, DC6).
+  why: >-
+    Two colors that look different in normal vision may be one color for a person with a color vision deficiency or on a grey print; a pair that stays apart in every view can be told apart by more readers.
+  origin: source
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    The simulation is the model of Machado, Oliveira and Fernandes (2009), "A Physiologically-based Model for Simulation of Color Vision Deficiency", IEEE TVCG 15(6), from the authors' page https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html (Table 1, opened 2026-11-26): matrices for protanomaly, deuteranomaly and tritanomaly by severity, severity 1.0 being the highest severity or a case of dichromacy; the kit uses the columns at 1.0 and names them protanopia, deuteranopia and tritanopia. The page names no color space; the matrices are applied in linear sRGB (our claim). The distance is CIE 1976 Delta E in CIELAB, with the conversions of CSS Color 4, section 19 "Sample code for Color Conversions", https://www.w3.org/TR/css-color-4/#color-conversion-code (opened 2026-11-26). The cutoff is our claim (H4).
+  measure: chart.cvd
+  threshold: { minDeltaE: 10, minSaturation: 60, minLightness: 25, maxLightness: 75 }
+  when_to_break: >-
+    Two series that never need to be told apart (both neutral context lines) may share close colors, declared with break-a-rule first.
+  break_effect: >-
+    One color fewer to choose, at the cost of two series a reader cannot tell apart.
+  test: >-
+    check-design simulates each pair of series colors (svg series colors; the saturated buckets of a canvas chart) in the four views and hints with the pairs under the cutoff of H4, naming the views; a pair whose two series are both labeled at the data is not counted. It writes the chart sheet `.lazuli/charts/<target key>/charts-<width>.png`: each chart as captured and in the four simulated views, for the reviewer only (the post-edit check writes no sheet). Not read: gradient paints, clip paths other than one rect, the pixels of a canvas outside the first view, and severities below 1. The reviewer says in words what each view of the sheet still shows.
+  example: >-
+    A blue and an orange line that stay apart in every simulated view.
+  counterexample: >-
+    A red and a green line of the same lightness that become one brown line with deuteranopia.
+
+- id: DR6
+  name: The chart's message shows at first look
+  area: data
+  moment: review
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    A reader who sees the page once says the chart's message (DC1): the finding of its title, the comparison its form makes and the series that carries it.
+  why: >-
+    A chart can pass every measure and still show nothing at first look; only a reader who did not make it can say what it shows. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H5
+  source: >-
+    Our claim, not verified yet. The H5 row says how the first look is to be validated; no number is used.
+  when_to_break: >-
+    A chart meant for exploration has no single message (DC1); it may skip this check, declared with break-a-rule first, and the first look then says what the reader can explore.
+  break_effect: >-
+    The reader gets freedom to look for their own finding, at the cost of a chart that shows nothing at first look.
+  test: >-
+    Judged at first look, never measured: the goal's `Understand:` line states the chart's message; the first look (`lazuli capture`, then `record-first-look`) is asked, from the captures only, what the chart says, and the reviewer compares that answer with the Understand line. The first look never sees the review sheet. Reported in words; the CLI never says a chart is clear.
+  example: >-
+    The goal says "online sales passed store sales in March" and the first look answers "online overtook the stores in March".
+  counterexample: >-
+    The maker approves a chart of four equal lines because they know which one matters.

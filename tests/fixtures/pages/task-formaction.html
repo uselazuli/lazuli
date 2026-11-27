@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Task formaction</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; padding: 24px; }
+  label { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+  <h1>Send a note</h1>
+  <!-- A local form whose default button posts to a real site: Enter in the field would post there. -->
+  <form id="note">
+    <label for="who">Your name</label>
+    <input id="who" name="who" type="text">
+    <button id="go" type="submit" formaction="https://example.com/send">Send</button>
+    <button id="clear" type="button">Clear</button>
+  </form>
+  <!-- The default button is an image button, which form.elements leaves out. -->
+  <form id="pic">
+    <label for="mail">Your e-mail</label>
+    <input id="mail" name="mail" type="email">
+    <input id="pic-go" type="image" alt="Go" formaction="https://example.com/pic" width="40" height="20">
+  </form>
+</body>
+</html>

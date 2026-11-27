@@ -1,0 +1,215 @@
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { openTarget } from "../src/browser.mjs";
+import { measureColor } from "../src/measure/color.mjs";
+import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
+
+let browser;
+before(async () => {
+  if (noBrowser) return;
+  browser = await sharedBrowser();
+});
+
+async function measure(name, width = 1000) {
+  const file = fileURLToPath(new URL(`./fixtures/pages/${name}`, import.meta.url));
+  const page = await openTarget(browser, file, width);
+  try {
+    return await measureColor(page);
+  } finally {
+    await page.context().close();
+  }
+}
+
+const channel = (v) => {
+  v /= 255;
+  return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+const lum = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+const ratio = (a, b) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const near = (a, b, tol) =>
+  [1, 3, 5].every((i) => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= tol);
+
+test("defects: planted low contrast text fails", { skip: noBrowser }, async () => {
+  const r = await measure("defects.html");
+  assert.ok(r.contrast.some((c) => c.pass === false));
+  const card = r.contrast.find((c) => c.text.startsWith("Primeira conversa"));
+  assert.ok(card, "card paragraph reported");
+  assert.ok(card.ratio < 4.5, String(card.ratio));
+  assert.equal(card.pass, false);
+  assert.ok(r.textChroma.chromaticPct > 0);
+});
+
+test("transparent background is composited over the ancestor", { skip: noBrowser }, async () => {
+  const r = await measure("transparent-bg.html");
+  const row = r.contrast.find((c) => c.text.startsWith("White text"));
+  assert.ok(row, "veil text reported");
+  assert.notEqual(row.bg, "#ffffff");
+  assert.ok(near(row.bg, "#665500", 2), row.bg);
+  assert.ok(Math.abs(row.ratio - ratio("#ffffff", row.bg)) < 0.1);
+  assert.ok(Math.abs(row.ratio - ratio("#ffffff", "#665500")) < 0.1);
+});
+
+test("image hero dominates area", { skip: noBrowser }, async () => {
+  const r = await measure("image-hero.html");
+  assert.ok(r.area[0].pct > 30, String(r.area[0].pct));
+  assert.ok(near(r.area[0].hex, "#2a46ae", 3), r.area[0].hex);
+  assert.ok(r.notes.some((n) => /image/i.test(n)));
+  const row = r.contrast.find((c) => c.text.startsWith("Headline"));
+  assert.ok(near(row.bg, "#2a46ae", 3), row.bg);
+});
+
+test("svg text and modern color functions", { skip: noBrowser }, async () => {
+  const r = await measure("svg-and-mix.html");
+  const svgRow = r.contrast.find((c) => c.text.startsWith("Vector label"));
+  assert.ok(svgRow, "svg text reported");
+  assert.equal(svgRow.fg, "#ff00aa");
+  assert.ok(near(svgRow.bg, "#fff7ed", 3), svgRow.bg);
+  const mix = r.contrast.find((c) => c.text.startsWith("Mixed color"));
+  assert.match(mix.fg, /^#[0-9a-f]{6}$/);
+  assert.ok(near(mix.fg, "#800080", 2), mix.fg);
+  const ok = r.contrast.find((c) => c.text.startsWith("Perceptual"));
+  assert.match(ok.bg, /^#[0-9a-f]{6}$/);
+  assert.ok(near(ok.bg, "#cc2a1b", 3), ok.bg);
+});
+
+test("canvas painted color appears in area", { skip: noBrowser }, async () => {
+  const r = await measure("canvas.html");
+  const jade = r.area.find((a) => near(a.hex, "#00a86b", 3));
+  assert.ok(jade && jade.pct > 30, JSON.stringify(r.area[0]));
+});
+
+test("stroke-only SVG text uses the stroke as foreground", { skip: noBrowser }, async () => {
+  const r = await measure("svg-and-mix.html");
+  const row = r.contrast.find((c) => c.text.startsWith("Outline label"));
+  assert.ok(row, "outline text reported");
+  assert.equal(row.fg, "#7c3aed");
+});
+
+test("transparent text is skipped with a note", { skip: noBrowser }, async () => {
+  const r = await measure("svg-and-mix.html");
+  assert.ok(!r.contrast.some((c) => c.text.startsWith("Gradient clipped")));
+  assert.ok(r.notes.some((n) => /transparent/i.test(n)));
+});
+
+test("text below the fold over an image is not measured against white", { skip: noBrowser }, async () => {
+  const r = await measure("below-fold-image.html");
+  const row = r.contrast.find((c) => c.text.startsWith("Below the fold"));
+  assert.ok(row, "below-fold text reported");
+  assert.notEqual(row.bg, "#ffffff");
+  assert.ok(near(row.bg, "#2a46ae", 3), row.bg);
+});
+
+test("horizontal overflow does not misalign background lookup", { skip: noBrowser }, async () => {
+  const r = await measure("overflow-image.html", 800);
+  const row = r.contrast.find((c) => c.text.startsWith("Overflow headline"));
+  assert.ok(row, "text reported");
+  assert.ok(near(row.bg, "#2a46ae", 3), row.bg);
+});
+
+test("white text over a sibling image is measured against the image, not the white body", { skip: noBrowser }, async () => {
+  const r = await measure("sibling-image.html");
+  const row = r.contrast.find((c) => c.text.startsWith("Over the photo"));
+  assert.ok(row, "text over the image reported");
+  assert.ok(near(row.bg, "#1b2a4a", 4), row.bg);
+  assert.equal(row.pass, true, JSON.stringify(row));
+  assert.ok(!r.contrast.some((c) => c.pass === false), JSON.stringify(r.contrast));
+  assert.ok(r.notes.some((n) => /pixels/i.test(n)), r.notes.join("|"));
+});
+
+test("default text on a dark color-scheme canvas is not measured against white", { skip: noBrowser }, async () => {
+  const r = await measure("dark-scheme.html");
+  const row = r.contrast.find((c) => c.text.startsWith("Dark canvas"));
+  assert.ok(row, "text reported");
+  assert.notEqual(row.bg, "#ffffff");
+  assert.equal(row.pass, true, JSON.stringify(row));
+});
+
+test("a failing row whose pixels are unavailable becomes an uncertain note, not a fail", { skip: noBrowser }, async () => {
+  const r = await measure("tall-uncertain.html");
+  assert.ok(!r.contrast.some((c) => c.text.startsWith("Far below")), JSON.stringify(r.contrast));
+  assert.ok(r.notes.some((n) => /uncertain/i.test(n)), r.notes.join("|"));
+});
+
+test("a failing row outside the capture keeps its fail when an opaque ancestor gives the background", { skip: noBrowser }, async () => {
+  const r = await measure("tall-opaque-fail.html");
+  const row = r.contrast.find((c) => c.text.startsWith("Dark on dark"));
+  assert.ok(row, `row reported; notes: ${r.notes.join("|")}`);
+  assert.equal(row.pass, false);
+  assert.equal(row.bg, "#1b2a4a");
+  assert.ok(r.notes.some((n) => /checked from styles only \(outside the screenshot\)/.test(n)), r.notes.join("|"));
+  assert.ok(!r.notes.some((n) => /uncertain/i.test(n)), r.notes.join("|"));
+});
+
+test("uncertain rows still count toward the text total", { skip: noBrowser }, async () => {
+  const r = await measure("tall-uncertain-chroma.html");
+  assert.ok(r.notes.some((n) => /uncertain/i.test(n)), r.notes.join("|"));
+  assert.equal(r.textChroma.chromaticPct, 50);
+});
+
+test("text in an entrance animation is measured after the animation ends", { skip: noBrowser }, async () => {
+  const r = await measure("fade-in.html");
+  const row = r.contrast.find((c) => c.text.startsWith("Fading in"));
+  assert.ok(row, "text reported");
+  assert.equal(row.fg, "#222222", JSON.stringify(row));
+  assert.equal(row.pass, true);
+});
+
+test("tight bold text over a gradient is not measured against its own glyph color", { skip: noBrowser }, async () => {
+  const r = await measure("gradient-button.html");
+  const row = r.contrast.find((c) => /comprar agora/i.test(c.text));
+  assert.ok(row, "button text reported");
+  assert.ok(!near(row.bg, row.fg, 24), JSON.stringify(row));
+  assert.ok(row.ratio > 3, JSON.stringify(row));
+});
+
+test("text nearly the color of its background is still a fail", { skip: noBrowser }, async () => {
+  const r = await measure("faint-text.html");
+  const row = r.contrast.find((c) => c.text.startsWith("Almost invisible"));
+  assert.ok(row, `row reported; notes: ${r.notes.join("|")}`);
+  assert.equal(row.bg, "#ffffff");
+  assert.equal(row.pass, false);
+});
+
+test("visually hidden text is not measured", { skip: noBrowser }, async () => {
+  const r = await measure("hidden-text.html");
+  assert.ok(r.contrast.some((c) => c.text.startsWith("Visible text")));
+  assert.ok(!r.contrast.some((c) => c.text.startsWith("Screen reader")), "sr-only skipped");
+  assert.ok(!r.contrast.some((c) => c.text.startsWith("Clip path")), "clip-path skipped");
+});
+
+test("very tall page resolves and notes the clip", { skip: noBrowser }, async () => {
+  const r = await measure("very-tall.html");
+  assert.ok(r.area.length > 0);
+  assert.ok(r.notes.some((n) => /larger than|fell back/i.test(n)), r.notes.join("|"));
+  assert.ok(r.contrast.some((c) => c.text.startsWith("Top text")));
+});
+
+test("a background that loads only after user input and scroll is measured, not white-on-white", { skip: noBrowser }, async () => {
+  const r = await measure("lazy-background.html", 1440);
+  const band = r.contrast.filter((row) => /late background/.test(row.text));
+  assert.ok(!band.some((row) => row.fg === "#ffffff" && row.bg === "#ffffff"), JSON.stringify(band));
+  assert.ok(!r.contrast.some((row) => !row.pass && /late background/.test(row.text)), JSON.stringify(r.contrast));
+});
+
+// contrast.js is one IIFE expression shared by the color and symbol measurers; evaluated here with vm.
+test("contrast.js gives the WCAG ratio this test computes", async () => {
+  const vm = await import("node:vm");
+  const fsp = await import("node:fs/promises");
+  const source = await fsp.readFile(new URL("../src/measure/in-page/contrast.js", import.meta.url), "utf8");
+  const c = vm.runInNewContext(source);
+  const rgb = (hex) => ({ r: parseInt(hex.slice(1, 3), 16), g: parseInt(hex.slice(3, 5), 16), b: parseInt(hex.slice(5, 7), 16) });
+  for (const [fg, bg, pinned] of [["#777777", "#ffffff", "4.48"], ["#111111", "#000000", "1.11"], ["#ffffff", "#000000", "21.00"]]) {
+    const got = c.ratio(rgb(fg), rgb(bg));
+    assert.equal(got, ratio(fg, bg), `${fg} on ${bg}`);
+    assert.equal(got.toFixed(2), pinned, `${fg} on ${bg}`);
+    assert.equal(c.lum(rgb(fg)), lum(fg));
+  }
+  assert.equal(c.lin(255), 1);
+});

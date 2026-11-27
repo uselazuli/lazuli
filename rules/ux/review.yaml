@@ -1,0 +1,186 @@
+# Measured form checks and the simulated task. XR1 to XR6 read the forms report of the render (the forms
+# measurer reads a page at rest and never types into a field or submits a form) and give a hint, never a
+# verdict: reading a field's purpose or a visible label from the page is a guess, so each one is a
+# hypothesis with its own id in HYPOTHESES.md until the A/B shows it helps. XR7 is the simulated task.
+
+- id: XR1
+  name: Every field has a visible label
+  area: ux
+  moment: review
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Check that every named field of the page shows a label a person can see (XM1). A placeholder, a title or an aria-label alone is not a visible label, and neither is a label hidden from sight (sr-only, clipped, inside a collapsed parent). A field with no name at all is AR1's and is left out of this count.
+  why: >-
+    A field whose only label is a placeholder or a name for screen readers leaves a sighted person guessing what it wants once they start typing.
+  origin: source
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    GOV.UK Design System, Text input, https://design-system.service.gov.uk/components/text-input/ (sections "Labels" and "Avoid placeholder text", opened 2026-11-25): all text inputs must have labels, in most cases visible; do not use placeholder text in place of a label. Nielsen Norman Group, Placeholders in Form Fields Are Harmful, https://www.nngroup.com/articles/form-design-placeholders/ (section "Placeholders That Replace Labels", opened 2026-11-25). Reading from the render which label a person sees, and listing a field whose name comes from a placeholder, title, aria-label or hidden label alone, is our claim; no number is used as a cutoff (H1).
+  measure: forms.labels
+  when_to_break: >-
+    A single search field in a header whose purpose the icon and the button make plain, declared with break-a-rule first (XM1).
+  break_effect: >-
+    The header stays compact, and the cost is small because the field has one well-known purpose.
+  test: >-
+    check-design runs the forms measurer at review and lists, as a hint, the named fields with no visible label and where their name comes from. The reviewer checks floating labels and labels drawn by a script in the capture.
+  example: >-
+    A signup whose every field has its label painted above it.
+  counterexample: >-
+    A signup whose e-mail field is named only by its placeholder and whose password label is sr-only.
+
+- id: XR2
+  name: Data about the person carries its autocomplete token
+  area: ux
+  moment: review
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Check that every field that asks for data about the person carries the autocomplete token for its purpose (XM3). The purpose is guessed from the field's type and from the words of its name, id and label (company, e-mail, phone, postal code, address, city, birthday, name); a field whose words name no purpose is not checked. Boxes to tick, radios, files, sliders and color pickers are not checked.
+  why: >-
+    A personal field without its token makes the person type again what the browser already knows, and hides its purpose from assistive tools.
+  origin: source
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    W3C, Understanding SC 1.3.5 Identify Input Purpose (level AA), https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html (sections "Success Criterion", "Intent" and the note on information about the user, opened 2026-11-25): the purpose of each field collecting information about the user can be programmatically determined; the autocomplete attribute is the technique. WHATWG HTML Living Standard, 4.10.19.7.1 Autofilling form controls: the autocomplete attribute, https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill (opened 2026-11-25): the token list. The criterion is a norm (XM3), but guessing a field's purpose from its words is our claim, so this check is a hint and never a fail; no number is used as a cutoff (H2).
+  measure: forms.autocomplete
+  when_to_break: >-
+    None for a field about the person (XM3 is a norm). A field about something else (a one-time code) needs no token, and the reviewer drops it from the list when its words were misread.
+  break_effect: >-
+    No effect is bought by leaving the token out of a personal field.
+  test: >-
+    check-design runs the forms measurer at review and lists, as a hint, each field whose words read as personal data with the token it expected and the one it found. The reviewer confirms each purpose, since reading it from words is a guess.
+  example: >-
+    A delivery form whose name, e-mail, phone and CEP fields carry name, email, tel and postal-code.
+  counterexample: >-
+    A contact form whose e-mail and phone fields carry no autocomplete attribute.
+
+- id: XR3
+  name: The keyboard matches the data
+  area: ux
+  moment: review
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Check that a field that reads as e-mail, phone or a number opens the matching keyboard on a phone (XM2): type email or inputmode email for an e-mail, type tel or inputmode tel for a phone, type number or tel or inputmode numeric, decimal or tel for digits. Only fields a person types into are checked; a select named quantity opens no keyboard.
+  why: >-
+    The wrong keyboard makes the person switch layouts on every field, which slows them and invites typing errors.
+  origin: source
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    WHATWG HTML Living Standard, 6.8.9 Input modalities: the inputmode attribute, https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute (opened 2026-11-25): inputmode hints which virtual keyboard to show; without it the browser chooses from the type. GOV.UK Design System, Text input, https://design-system.service.gov.uk/components/text-input/ (sections on numbers, opened 2026-11-25): inputmode numeric for whole numbers, decimal for decimals. Reading a field as numeric from the words of its name, id and label is our claim; no number is used as a cutoff (H3).
+  measure: forms.input-mode
+  when_to_break: >-
+    A field that takes letters and digits mixed (a promo code, a postal code with letters) keeps the text keyboard, declared with break-a-rule first (XM2).
+  break_effect: >-
+    The person can type every character the field accepts without switching keyboards back.
+  test: >-
+    check-design runs the forms measurer at review and lists, as a hint, the fields whose words read as e-mail, phone or numeric data while their type and inputmode open another keyboard. The reviewer confirms on a capture at a phone width.
+  example: >-
+    A CEP field with inputmode numeric and a phone field with type tel.
+  counterexample: >-
+    A CPF field of type text with no inputmode, so the phone opens the letter keyboard.
+
+- id: XR4
+  name: Required and optional are marked one way
+  area: ux
+  moment: review
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Check that each form that holds both required and optional questions marks them one way (XM4): every required question carries a required mark (an asterisk or the word required) or every optional one carries the word optional. A field marked required that the form does not require is listed too. A radio or checkbox group is one question; a mark written only on a group's legend is not read.
+  why: >-
+    A form that marks some required fields and not others makes the person guess which ones they may skip.
+  origin: source
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    GOV.UK Design System, Question pages, https://design-system.service.gov.uk/patterns/question-pages/ (section on optional and mandatory fields, opened 2026-11-25): add "(optional)" to the label of optional fields and never mark mandatory fields with asterisks. W3C, Understanding SC 3.3.2 Labels or Instructions, https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html (techniques H90 and ARIA2, opened 2026-11-25): required controls can be indicated in the label or legend. Accepting a required mark, an asterisk included, departs from GOV.UK, which marks only optional fields (our claim, as in XM4). Reading the marks from the label words and setting them against the required attribute is our claim; no number is used as a cutoff (H4).
+  measure: forms.required
+  when_to_break: >-
+    A form where every field is required may carry no mark, with one line above the form saying so, declared with break-a-rule first (XM4).
+  break_effect: >-
+    The labels stay clean, and the one line does the work of every mark.
+  test: >-
+    check-design runs the forms measurer at review and lists, as a hint, the required questions with no mark in a form that marks neither group fully, and the fields marked required that the form does not require. The reviewer checks that the mark is the same on every step.
+  example: >-
+    A form of five required fields and one labeled "Company (optional)".
+  counterexample: >-
+    A form with an asterisk on two of its four required fields and no other mark.
+
+- id: XR5
+  name: An error message is tied to its field
+  area: ux
+  moment: review
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Check that every field marked aria-invalid has a visible error message tied to it with aria-errormessage or aria-describedby (XM5). Only an invalid field already in the render is seen: the CLI never submits a form, so the error state is staged as US8 says (on a local run, through the app's own means) and check-design runs on the staged render.
+  why: >-
+    A message that is not tied to its field is not read out when a screen reader user reaches the field, so they hear that something is wrong without hearing where.
+  origin: source
+  status: hypothesis
+  hypothesis: H5
+  source: >-
+    W3C, WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/ (property definitions aria-describedby and aria-errormessage, opened 2026-11-25): aria-errormessage identifies the element that provides an error message for an object, see aria-invalid. GOV.UK Design System, Error message, https://design-system.service.gov.uk/components/error-message/ (opened 2026-11-25): the examples link hint and error to the input with aria-describedby. Listing an invalid field whose linked text is missing or hidden is our claim; whether the message says the fix is left to the reviewer; no number is used as a cutoff (H5).
+  measure: forms.errors
+  when_to_break: >-
+    None that the person benefits from (XM5); the wording and a summary at the top may vary.
+  break_effect: >-
+    No effect is bought by an unlinked message.
+  test: >-
+    check-design runs the forms measurer at review on a staged error render and lists, as a hint, the fields marked invalid with no visible message tied to them. Silent when the render holds no invalid field, and the report notes it. The reviewer reads each message for the fix.
+  example: >-
+    An e-mail field with aria-invalid true and aria-describedby pointing to "Enter an e-mail address like name@example.com".
+  counterexample: >-
+    A field with aria-invalid true and a red "Invalid" line under it that nothing points to.
+
+- id: XR6
+  name: A form asks few questions
+  area: ux
+  moment: review
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Check that each form asks no more questions than the cutoff, counting each field once and each radio or checkbox group once (XM6). Fields outside any form (a header search, a footer signup) are not counted as one form. More questions than the cutoff asks whether each one has a written reason, never that the form is wrong.
+  why: >-
+    Every question is work before the task is done, and a form that looks long is abandoned before it is started (our claim).
+  origin: source
+  status: hypothesis
+  hypothesis: H6
+  source: >-
+    GOV.UK Design System, Question pages, https://design-system.service.gov.uk/patterns/question-pages/ (section on asking only what you need, opened 2026-11-25): make sure you know why you are asking every question. No opened page gives a number of questions: the cutoff is a round starting value set before any form was measured, our claim; the H6 row says how and lists what was observed afterwards, which is not evidence.
+  measure: forms.field-count
+  threshold: { maxFields: 6 }
+  when_to_break: >-
+    A form whose task is the information itself (an insurance quote, a tax return), split into short steps, declared with break-a-rule first (XM6).
+  break_effect: >-
+    The person gets an exact answer at the end, and the steps keep the length from showing all at once.
+  test: >-
+    check-design runs the forms measurer at review and counts the questions of each form. Hint when a form asks more than the cutoff, naming the form and its count. The reviewer checks that each field has a written reason.
+  example: >-
+    A newsletter signup with one e-mail field.
+  counterexample: >-
+    A newsletter signup asking for name, phone, city, birthday, company, job title and e-mail.
+
+- id: XR7
+  name: The main task runs without getting stuck
+  area: ux
+  moment: review
+  skill: lazuli-ux-task-test
+  rule: >-
+    Run the main task (the goal's Do line on its piece, XF1) as a simulated task: one agent with the audience profile of LAZULI.md, fresh for the task and continued at each step, sees one screen at a time, picks what it would press, and record-task counts the steps, the choices offered in the first view, the hesitations, the scrolls and the outcome. Read the steps where it hesitated or stopped before the review.
+  why: >-
+    A flow that reads well to its designer can still lose a newcomer at one screen; walking it with the audience profile points at that screen before people meet it (our claim).
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H7
+  source: >-
+    Our claim, not verified yet. That an agent with the audience profile hesitates and stops where people from that audience would is the hypothesis H7 states; no number is used as a cutoff, and the counts are reported as counts, never a score.
+  when_to_break: >-
+    A page with no task to finish (a manifesto, a single image) has no walk to run.
+  break_effect: >-
+    Not applicable; the review covers what the page has.
+  test: >-
+    map-page reads each screen and record-task records the tester's answer for it; the CLI never acts on the page: it loads, scrolls and moves the pointer, never clicks, types, selects or submits, and on a site that is not local the walk follows links only. The reviewer reads the steps where the tester hesitated, the outcome (done, stuck, stopped or left) and why. A recorded task does not satisfy the review gate for the goal.
+  example: >-
+    A booking task done in four steps, with one hesitation at the date screen that the reviewer then fixes.
+  counterexample: >-
+    A review that approves a booking flow no one walked, with no word on where a newcomer would stop.

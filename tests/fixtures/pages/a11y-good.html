@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>A11y good</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: sans-serif; font-size: 16px; }
+  section { margin-top: 48px; }
+  .row { display: flex; gap: 16px; }
+  .b { position: relative; width: 32px; height: 32px; padding: 0; border: 0; background: #888; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tiny { width: 16px; height: 16px; padding: 0; border: 0; margin: 40px; background: #888; }
+</style></head>
+<body>
+<h1>Good page</h1>
+<h2>Second level</h2>
+<section>
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="40" height="40" alt="Company logo">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="40" height="40" alt="">
+</section>
+<section class="row">
+  <button class="b" aria-label="Close"><svg width="16" height="16" viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg></button>
+  <button class="b" title="Print"><svg width="16" height="16" viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg></button>
+  <span id="share-label" hidden>Share</span>
+  <button class="b" aria-labelledby="share-label"><svg width="16" height="16" viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg></button>
+  <button class="b"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg><span class="sr">Settings</span></button>
+</section>
+<section><label for="q">Search</label> <input id="q" type="text" style="height:32px;width:200px"></section>
+<section><p>Read the <a href="#terms">terms of service</a> before you continue to the next step.</p></section>
+<section><button class="tiny" aria-label="Info"></button></section>
+</body></html>

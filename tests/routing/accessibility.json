@@ -1,0 +1,8 @@
+[
+  { "prompt": "Can keyboard users reach everything on this page?", "expect": "lazuli-accessibility-check", "audience": "designer" },
+  { "prompt": "Check this page against WCAG", "expect": "lazuli-accessibility-check", "audience": "designer" },
+  { "prompt": "Does the page have focus indicators and alt text for the images?", "expect": "lazuli-accessibility-check", "audience": "designer" },
+  { "prompt": "Audit the accessibility of this landing page before launch, buttons without names and tiny tap targets included", "expect": "lazuli-accessibility-check", "audience": "designer" },
+  { "prompt": "Will a screen reader user understand this page, are the icon buttons labeled?", "expect": "lazuli-accessibility-check", "audience": "designer" },
+  { "prompt": "I'm a developer and QA says our site fails accessibility: the icon buttons have no names and my outline none killed the keyboard focus. Where do I start?", "expect": "lazuli-accessibility-check", "audience": "developer" }
+]

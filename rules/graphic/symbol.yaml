@@ -1,0 +1,141 @@
+# Symbol. How the symbol is drawn so it reads from large down to 16 px, on a light and a dark background.
+# These rules are for the moment the symbol is drawn. check-design reads the symbol files declared in
+# `## Brand`; whether the small symbol reads as the same mark is a blind look and the reviewer's call.
+
+- id: GS1
+  name: Design for the smallest size from the first sketch
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    From the first sketch, look at every direction at the smallest size it will be used (16 px for a favicon) next to its large size. Shape the symbol so its main form survives there: few parts, open counters, no detail that only works large.
+  why: >-
+    A complex mark becomes hard to read when it is scaled down while a simple one survives, and a symbol fixed for small sizes at the end usually loses what made it worth drawing (our claim).
+  origin: source
+  source: >-
+    Smashing Magazine, Jon Tarr, How To Prepare Your Logo For Responsive Design Systems, https://www.smashingmagazine.com/2016/04/logo-design-responsive-websites/ (section "A Simple Fact", opened 2026-11-26): a complex logo is barely readable when scaled down, while a simple one scales cleanly and works at any size. Starting at the smallest size from the first sketch, and 16 px as that size, are our claim.
+  when_to_break: >-
+    A symbol made only for large formats (a building sign, a stage backdrop) may be drawn large first, declared with break-a-rule first, with a small version drawn separately under GS2.
+  break_effect: >-
+    The large symbol may carry rich detail, and the small version carries only the silhouette.
+  test: >-
+    The reviewer checks that every direction was shown at 16 px from the first sheet; check-design renders the symbol down to 16 px once it is a file (GR1), and a blind look of the small sizes follows (GR5).
+  example: >-
+    The first sheet shows each sketch at 16 px beside 256 px, and the direction whose thin rays merged at 16 px is dropped on day one.
+  counterexample: >-
+    A detailed illustration approved at full size, then squeezed into a favicon where it reads as a gray smudge.
+
+- id: GS2
+  name: A simplified version for small sizes
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    When the symbol's detail cannot survive small sizes, draw a simplified version that keeps the silhouette and the idea and drops the rest, and declare it in `## Brand` as its own Symbol line with its range, for example `- Symbol: brand/symbol-small.svg (up to 32 px)`. Small placements use that file; larger ones use the main symbol.
+  why: >-
+    A version drawn for small sizes keeps the mark recognizable where the full one would blur, and declaring its range tells every piece which file to use. (our claim)
+  origin: source
+  source: >-
+    MDN Web Docs, Define your app icons, https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Define_app_icons (sections "Design your icon" and "Create the necessary icon sizes", opened 2026-11-26): create icon versions with fewer details for places where the icon is shown small, when an SVG does not scale down nicely. Evil Martians, How to Favicon (fetched title "How to Favicon in 2026: Three files that fit most needs"), https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs (section on favicon.ico, opened 2026-11-26): when the 16 px downscale is too blurry, ask for a custom tiny version of the logo. Declaring the version and its range in LAZULI.md is our claim.
+  when_to_break: >-
+    A symbol that already reads at 16 px without change needs no second version, declared with break-a-rule first so the reviewer knows it was checked.
+  break_effect: >-
+    One file serves every size, and there is one less file to keep in step.
+  test: >-
+    The reviewer checks that the small version keeps the silhouette and the idea of the main one; check-design renders each Symbol line over its declared range and reports parts that are not drawn there (GR2).
+  example: >-
+    The main symbol has a textured loaf with a score line; the small version is the flat loaf and the line, declared up to 32 px.
+  counterexample: >-
+    The same textured file is used for the favicon, where the texture turns the loaf into noise.
+
+- id: GS3
+  name: No stroke or gap thinner than one pixel
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    At the smallest size a symbol version serves, no stroke and no gap between parts is thinner than one pixel. Work out the width at that size from the drawing (a 2 unit stroke in a 512 unit box is 0.0625 px at 16 px) and thicken the stroke or move to the small version when it falls under one pixel.
+  why: >-
+    A line thinner than a pixel is drawn as a faint blur of its color, and a gap thinner than a pixel closes, so two parts merge into one. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: the one pixel minimum and its use on brand symbols are not from an opened page. Related reading, about interface icon sets, not brand symbols: Lucide, Icon design guide, https://lucide.dev/contribute/icon-design-guide (sections "Design for the pixel grid" and "Keep at least 2 pixels between elements", opened 2026-11-26) aligns geometry to the pixel grid and keeps distinct elements apart on its own 24 px canvas; its figures are not kit values.
+  when_to_break: >-
+    A deliberate hairline that is allowed to fade at small sizes (a texture, not part of the silhouette) may stay, declared with break-a-rule first.
+  break_effect: >-
+    The large symbol keeps its fine line, and the small sizes show only the silhouette, as intended.
+  test: >-
+    The reviewer checks the thinnest stroke and gap at the smallest size each version serves; check-design reads stroke widths from the SVG geometry once the symbol is a file (GR3).
+  example: >-
+    The score line is 24 units in a 512 unit box, 0.75 px at 16 px, so the small version draws it at 48 units (1.5 px).
+  counterexample: >-
+    A symbol of fine concentric rings that become one gray disc at 16 px.
+
+- id: GS4
+  name: The silhouette holds in one flat color
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Fill the symbol in a single flat color and check that its silhouette still reads as the mark. Gradients, shadows and textures may be added later, but they never carry the shape: the shape is the silhouette.
+  why: >-
+    The symbol will be printed in one color, cut in vinyl, embossed and shown as a monochrome system icon, and only a silhouette survives all of them. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states it. It is checked by the reviewer and a blind look of the flat version until the A/B tests it.
+  when_to_break: >-
+    A mark whose idea is a gradient or a light effect (a sunrise as a color shift) may rely on it, declared with break-a-rule first, with a one color fallback for print.
+  break_effect: >-
+    The screen mark carries the effect, and the one color fallback is a separate, recognizable shape.
+  test: >-
+    The reviewer looks at the symbol filled in one flat color at 16 px and large, and a blind look names what it sees before being told the brand; check-design reports how much of the large silhouette each size keeps (GR1).
+  example: >-
+    The loaf and its score line in solid black read as the same mark as the textured version.
+  counterexample: >-
+    A mark that is two overlapping gradients: in one color it is a featureless blob.
+
+- id: GS5
+  name: It holds on a light and a dark background
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Place the symbol on a light and a dark background, at large and small sizes. When it does not hold on one of them, draw a second version for that background (a light symbol for dark, or a reversed form), as a separate file or as one SVG that switches between the two with a light and dark media query. Text inside pieces still follows the color area's contrast rule RV2.
+  why: >-
+    System themes switch a favicon's background between light and dark, and a mark tuned for white can vanish on black; browser tabs and photos do the same (our claim).
+  origin: source
+  source: >-
+    W3C, Understanding SC 1.4.11 Non-text Contrast, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (section "Graphical Objects", on logos and the essential exception, opened 2026-11-26): logos are exempt from the contrast requirement, but authors are encouraged to use a higher contrast version of a logo where the brand guidelines allow it, and a low contrast chosen by the author rather than by the brand is not exempt. Evil Martians, How to Favicon (fetched title "How to Favicon in 2026: Three files that fit most needs"), https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs (section on the SVG icon with a light and dark version, opened 2026-11-26): one SVG favicon can carry a light and a dark version through a media query. Drawing a separate second version for any placement is our claim; no contrast figure here is a norm for a logo, but a logo used as a link and shown in a low contrast the brand did not mandate falls under 1.4.11 (RV2).
+  when_to_break: >-
+    A brand used only on one kind of background (a printed menu on cream paper) may skip the second version, declared with break-a-rule first.
+  break_effect: >-
+    One version is kept, and its use stays limited to that background.
+  test: >-
+    The reviewer checks the symbol on a white and a black background at large and small sizes; check-design reads the symbol's edge contrast on light and dark once it is a file (GR4).
+  example: >-
+    The deep blue loaf holds on white and nearly disappears on black, so the SVG switches to a cream fill in dark themes.
+  counterexample: >-
+    A navy favicon that vanishes in every dark browser tab.
+
+- id: GS6
+  name: No live text inside the symbol
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Letters that are part of the symbol are drawn as outlines, never as live text that depends on an installed font. The wordmark (the brand name set in type) is a separate lockup placed next to the symbol, so the symbol can be used on its own where the name does not fit.
+  why: >-
+    Live text in a symbol file changes with the fonts of each machine, and a symbol that must carry its name cannot be used where only a small square fits. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 says that letters inside a symbol are outlined or that live text changes with the installed fonts. Related reading for the lockup clause only, not the source of the rule: Smashing Magazine, Jon Tarr, How To Prepare Your Logo For Responsive Design Systems, https://www.smashingmagazine.com/2016/04/logo-design-responsive-websites/ (sections "No Words" and "A Simple Fact", opened 2026-11-26) says Twitter dropped the text from its mark over time and Skype can drop its wordmark when space is tight.
+  when_to_break: >-
+    A brand whose symbol is its name (a lettermark or a wordmark with no separate symbol) keeps the letters in the mark, outlined, declared with break-a-rule first.
+  break_effect: >-
+    The name is the mark, and small placements use its first letter or a small version under GS2.
+  test: >-
+    The reviewer checks that the symbol file has no live text and that the wordmark is a separate lockup; check-design notes live text it finds in an SVG symbol.
+  example: >-
+    The symbol file holds only paths; the lockup places the symbol to the left of the name, set in the brand font and outlined.
+  counterexample: >-
+    An SVG symbol with the brand name as a text element, which renders in a fallback font on a machine without it.

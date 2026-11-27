@@ -1,0 +1,634 @@
+#!/usr/bin/env node
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { checkDesign } from "../src/commands/check-design.mjs";
+import { startProject } from "../src/commands/start-project.mjs";
+import { install, defaultTarget, resolveAgentsTarget } from "../src/commands/install.mjs";
+import { listRules, formatRules } from "../src/commands/list-rules.mjs";
+import { recordBreak, recordDecision } from "../src/commands/record-log.mjs";
+import { capture } from "../src/commands/capture.mjs";
+import { recordFirstLook, recordReview } from "../src/commands/record-answers.mjs";
+import { checkGoals, formatGate } from "../src/commands/check-goals.mjs";
+import { draftMemo } from "../src/commands/draft-memo.mjs";
+import { optionLabel, renderOptions } from "../src/commands/render-options.mjs";
+import { compareDesigns, formatCompare } from "../src/commands/compare-designs.mjs";
+import { mapPage } from "../src/commands/map-page.mjs";
+import { recordTaskStep } from "../src/commands/record-task.mjs";
+import { handlePostEdit, handleStop } from "../src/commands/hooks.mjs";
+import { installHooks } from "../src/commands/install-hooks.mjs";
+import { COMMANDS, HELPERS, availableCommands } from "../src/commands/catalog.mjs";
+import { formatReport } from "../src/report/format.mjs";
+import { parseSizes } from "../src/project/lazuli-md.mjs";
+
+function usage() {
+  const lines = ["Usage: lazuli <command>", "", "Commands:"];
+  const setup = [
+    { name: "install", summary: "Copy the Lazuli skills into your agent (default ~/.claude/skills). Options: --target <dir>, --agents-target <dir>." },
+    { name: "install-hooks", summary: "Add the opt-in Claude Code hooks to .claude/settings.local.json. Options: --project <dir>, --remove." },
+  ];
+  // Commands and Setup share one column, wide enough for the longest name.
+  const cpad = Math.max(...[...availableCommands(), ...setup].map((c) => c.name.length)) + 2;
+  for (const c of availableCommands()) lines.push(`  ${c.name.padEnd(cpad)}${c.summary}`);
+  const pad = Math.max(...HELPERS.map((h) => h.name.length)) + 2;
+  lines.push("", "Agent helpers:");
+  for (const h of HELPERS) lines.push(`  ${h.name.padEnd(pad)}${h.summary}`);
+  lines.push("", "Setup:");
+  for (const s of setup) lines.push(`  ${s.name.padEnd(cpad)}${s.summary}`);
+  return lines.join("\n");
+}
+
+async function readStdin() {
+  if (process.stdin.isTTY) return "";
+  let text = "";
+  process.stdin.setEncoding("utf8");
+  for await (const chunk of process.stdin) text += chunk;
+  return text;
+}
+
+// Hooks always exit 0 (exit 2 would block the agent); every problem becomes a systemMessage. The process exits
+// as soon as the output is written, so nothing left open can hold the agent.
+async function runHook(event, options = []) {
+  let stdout;
+  // --project <dir>, written by install-hooks. Missing or without a value, the hook uses the cwd of its input.
+  const at = options.indexOf("--project");
+  const projectDir = at !== -1 && typeof options[at + 1] === "string" && options[at + 1] !== "" && !options[at + 1].startsWith("--") ? options[at + 1] : undefined;
+  try {
+    const handlers = { "post-edit": handlePostEdit, stop: handleStop };
+    if (!Object.hasOwn(handlers, event)) {
+      stdout = JSON.stringify({ systemMessage: `Lazuli has no hook named "${event}"; nothing was checked. Run lazuli install-hooks again.` });
+    } else {
+      let input;
+      try {
+        input = JSON.parse((await readStdin()).replace(/^﻿/, ""));
+      } catch {
+        input = undefined;
+      }
+      if (input === null || typeof input !== "object" || Array.isArray(input)) {
+        stdout = JSON.stringify({ systemMessage: `Lazuli could not read the hook input (not a JSON object), so the ${event} hook checked nothing.` });
+      } else {
+        stdout = (await handlers[event](input, projectDir ? { projectDir } : {})).stdout;
+      }
+    }
+  } catch (err) {
+    const line = String(err?.message ?? err).split(/\r?\n/)[0];
+    stdout = JSON.stringify({ systemMessage: `Lazuli ${event} hook failed: ${line}. Nothing was blocked.` });
+  }
+  process.stdout.write(stdout, () => process.exit(0));
+  return new Promise(() => {});
+}
+
+async function runInstallHooks(rest) {
+  let projectDir;
+  let remove = false;
+  for (let i = 0; i < rest.length; i++) {
+    const a = rest[i];
+    if (a === "--remove") {
+      remove = true;
+    } else if (a === "--project" && rest[i + 1] && !rest[i + 1].startsWith("--")) {
+      projectDir = rest[++i];
+    } else {
+      console.error(a === "--project" ? "--project needs a folder." : `Unknown argument ${a}.`);
+      console.error("Usage: lazuli install-hooks [--project <dir>] [--remove]");
+      return 2;
+    }
+  }
+  try {
+    const r = await installHooks({ ...(projectDir ? { projectDir } : {}), remove });
+    if (remove) {
+      console.log(r.removed > 0 ? `Removed ${r.removed} Lazuli hook handler${r.removed === 1 ? "" : "s"} from ${r.file}.` : `No Lazuli hooks in ${r.file}; nothing removed.`);
+    } else {
+      console.log(
+        [
+          `${r.changed ? "Added" : "Already installed in"} ${r.file}${r.changed ? ":" : "."}`,
+          ...(r.changed ? ["  PostToolUse (Edit|Write): lazuli hook post-edit runs check-design after a design file edit.", "  Stop: lazuli hook stop runs the effect gate at the end of a turn."] : []),
+          "Remove with: lazuli install-hooks --remove",
+        ].join("\n"),
+      );
+    }
+    return 0;
+  } catch (err) {
+    console.error(err?.code === "SETTINGS_INVALID" ? `${err.file} is not valid JSON; left untouched.` : `Error: ${err?.message ?? err}`);
+    return 2;
+  }
+}
+
+function parseCheckArgs(args) {
+  let target;
+  const screens = [];
+  let site = false;
+  let widths;
+  let areas;
+  let json = false;
+  let asset;
+  let sizes;
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--asset") {
+      const raw = args[++i];
+      if (!raw || raw.startsWith("--")) {
+        return { error: "--asset needs a file path or URL of an SVG, PNG or ICO symbol, or an HTML, PNG, JPG or WebP piece." };
+      }
+      asset = raw;
+    } else if (a === "--size") {
+      sizes = parseSizes(args[++i]);
+      if (!sizes) return { error: "--size needs sizes such as 1200x630 or 16,32,180." };
+    } else if (a === "--json") {
+      json = true;
+    } else if (a === "--site") {
+      site = true;
+    } else if (a === "--width") {
+      const raw = args[++i];
+      const parts = (raw ?? "").split(",");
+      if (!raw || parts.some((p) => !/^\d+$/.test(p) || Number(p) < 200 || Number(p) > 4000)) {
+        return { error: "--width needs a comma list of pixel widths, for example --width 1440,390." };
+      }
+      widths = parts.map(Number);
+    } else if (a === "--area") {
+      const raw = args[++i];
+      const parts = (raw ?? "").split(",");
+      if (!raw || parts.some((p) => !p)) {
+        return { error: "--area needs a comma list of area names, for example --area color,typography." };
+      }
+      areas = parts;
+    } else if (a.startsWith("--")) {
+      return { error: `Unknown option ${a}.` };
+    } else if (!target) {
+      target = a;
+    } else {
+      screens.push(a);
+    }
+  }
+  if (sizes && asset === undefined) return { error: "--size only applies with --asset." };
+  if (asset !== undefined) {
+    if (target) return { error: "check-design --asset checks one asset; give no page target with it." };
+    if (site || widths) return { error: "--site and --width do not apply to --asset; a piece takes its size from Size: or --size." };
+    return { asset, sizes, areas, json };
+  }
+  if (!target) return { error: "check-design needs a URL or an HTML file path." };
+  return { target, screens, site, widths, areas, json };
+}
+
+function parseCaptureArgs(args) {
+  let target;
+  let widths;
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--width") {
+      const raw = args[++i];
+      const parts = (raw ?? "").split(",");
+      if (!raw || parts.some((p) => !/^\d+$/.test(p) || Number(p) < 200 || Number(p) > 4000)) {
+        return { error: "--width needs a comma list of pixel widths, for example --width 1440,390." };
+      }
+      widths = [...new Set(parts.map(Number))];
+    } else if (a.startsWith("--")) {
+      return { error: `Unknown option ${a}.` };
+    } else if (!target) {
+      target = a;
+    } else {
+      return { error: "capture takes one URL or file path." };
+    }
+  }
+  if (!target) return { error: "capture needs a URL or an HTML file path." };
+  return { target, widths };
+}
+
+function parseListRulesArgs(args) {
+  let moment;
+  let areas;
+  let json = false;
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--json") {
+      json = true;
+    } else if (a === "--moment") {
+      moment = args[++i];
+      if (!moment) return { error: "--moment needs a name, for example --moment create." };
+    } else if (a === "--area") {
+      const raw = args[++i];
+      const parts = (raw ?? "").split(",");
+      if (!raw || parts.some((p) => !p)) {
+        return { error: "--area needs a comma list of area names, for example --area color,project." };
+      }
+      areas = parts;
+    } else if (a.startsWith("--")) {
+      return { error: `Unknown option ${a}.` };
+    } else {
+      return { error: "list-rules takes no arguments, only options." };
+    }
+  }
+  return { moment, areas, json };
+}
+
+// Reads `--name value` pairs. Returns { values } or { errors } with one message per problem.
+function parseRecordArgs(args, names, required) {
+  const values = {};
+  const errors = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (!a.startsWith("--")) {
+      errors.push(`Unexpected argument ${a}.`);
+    } else if (!names.includes(a.slice(2))) {
+      errors.push(`Unknown option ${a}.`);
+    } else if (args[i + 1] === undefined || args[i + 1].startsWith("--")) {
+      errors.push(`${a} needs a value.`);
+    } else {
+      values[a.slice(2)] = args[++i];
+    }
+  }
+  for (const name of required) {
+    if (values[name] === undefined && !errors.some((e) => e.startsWith(`--${name} `))) errors.push(`--${name} is required.`);
+  }
+  return errors.length > 0 ? { errors } : { values };
+}
+
+async function runRecord(rest, names, required, usageLine, act) {
+  const parsed = parseRecordArgs(rest, names, required);
+  if (parsed.errors) {
+    for (const e of parsed.errors) console.error(e);
+    console.error(usageLine);
+    return 2;
+  }
+  try {
+    console.log(await act(parsed.values));
+    return 0;
+  } catch (err) {
+    if (err?.code === "RECORD_INPUT" || err?.code === "RECORD_INVALID") {
+      for (const p of err.problems) console.error(p);
+    } else {
+      const known = err?.code === "RULES_DIR_NOT_FOUND";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+    }
+    return 2;
+  }
+}
+
+async function main(argv) {
+  const [cmd, ...rest] = argv;
+  if (cmd === "hook") {
+    return runHook(rest[0], rest.slice(1));
+  }
+  if (cmd === "install-hooks") {
+    return runInstallHooks(rest);
+  }
+  if (cmd === "--help" || cmd === "-h") {
+    console.log(usage());
+    return 0;
+  }
+  if (cmd === "check-design") {
+    const parsed = parseCheckArgs(rest);
+    if (parsed.error) {
+      console.error(parsed.error);
+      console.error("Usage: lazuli check-design <url-or-path> [<more screens>...] [--site] [--width 1440,390] [--area color,typography] [--json]");
+      console.error("       lazuli check-design --asset <file-or-url> [--size 1200x630] [--area graphic] [--json]");
+      return 2;
+    }
+    // Set by the post-edit hook: past this many milliseconds the check exits, and Playwright closes the browser it started on exit.
+    const deadline = Number(process.env.LAZULI_DEADLINE_MS);
+    if (Number.isFinite(deadline) && deadline > 0) {
+      setTimeout(() => {
+        process.stderr.write(`check-design stopped: it ran past its deadline of ${Math.round(deadline / 100) / 10} s.\n`);
+        process.exit(2);
+      }, deadline).unref();
+    }
+    try {
+      const result = parsed.asset
+        ? await checkDesign({ asset: parsed.asset, ...(parsed.sizes ? { sizes: parsed.sizes } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}) })
+        : await checkDesign({ target: parsed.target, screens: parsed.screens, site: parsed.site, ...(parsed.widths ? { widths: parsed.widths } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}) });
+      console.log(parsed.json ? JSON.stringify(result, null, 2) : formatReport(result));
+      // A norm that could not be checked (its measurer failed) exits 1 like a fail.
+      return result.findings.some((f) => f.level === "fail") || result.uncheckedNorms?.length > 0 ? 1 : 0;
+    } catch (err) {
+      const known = err?.code === "BROWSER_NOT_FOUND" || err?.code === "FILE_NOT_FOUND" || err?.code === "UNKNOWN_AREA" || err?.code === "RULES_DIR_NOT_FOUND" || err?.code === "SCREENS_INPUT" || err?.code === "ASSET_INPUT";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+      return 2;
+    }
+  }
+  if (cmd === "capture") {
+    const parsed = parseCaptureArgs(rest);
+    if (parsed.error) {
+      console.error(parsed.error);
+      console.error("Usage: lazuli capture <url-or-path> [--width 1440,390]");
+      return 2;
+    }
+    try {
+      const m = await capture({ target: parsed.target, ...(parsed.widths ? { widths: parsed.widths } : {}) });
+      for (const n of m.notes) console.error(n);
+      console.log([`Capture folder: ${m.dir}`, `First look prompt: ${m.blind.prompt}`, `Reviewer packet: ${path.join(m.dir, "review.md")}`].join("\n"));
+      return 0;
+    } catch (err) {
+      const known = err?.code === "BROWSER_NOT_FOUND" || err?.code === "FILE_NOT_FOUND";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+      return 2;
+    }
+  }
+  if (cmd === "check-goals") {
+    const bad = rest.find((a) => a.startsWith("--"));
+    if (bad || rest.length > 1) {
+      console.error(bad ? `Unknown option ${bad}.` : "check-goals takes at most one URL or file path.");
+      console.error("Usage: lazuli check-goals [<url-or-path>]");
+      return 2;
+    }
+    try {
+      const gate = await checkGoals({ cwd: process.cwd(), ...(rest[0] ? { target: rest[0] } : {}) });
+      console.log(formatGate(gate));
+      return gate.passed ? 0 : 1;
+    } catch (err) {
+      if (err?.code === "RECORD_INVALID") {
+        for (const p of err.problems) console.error(p);
+      } else {
+        console.error(err?.code === "NO_LAZULI_MD" ? err.message : `Error: ${err?.message ?? err}`);
+      }
+      return 2;
+    }
+  }
+  if (cmd === "draft-memo") {
+    let target;
+    let out;
+    const errors = [];
+    for (let i = 0; i < rest.length; i++) {
+      const a = rest[i];
+      if (a === "--out") {
+        out = rest[++i];
+        if (!out || out.startsWith("--")) {
+          errors.push("--out needs a file path.");
+          out = undefined;
+        }
+      } else if (a.startsWith("--")) {
+        errors.push(`Unknown option ${a}.`);
+      } else if (target === undefined) {
+        target = a;
+      } else {
+        errors.push("draft-memo takes at most one URL or file path.");
+      }
+    }
+    if (errors.length > 0) {
+      for (const e of errors) console.error(e);
+      console.error("Usage: lazuli draft-memo [<url-or-path>] [--out <file>]");
+      return 2;
+    }
+    try {
+      const memo = await draftMemo({ cwd: process.cwd(), ...(target ? { target } : {}) });
+      const file = path.resolve(process.cwd(), out ?? path.join(".lazuli", "decisions-draft.md"));
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, memo.text);
+      console.log(`Wrote ${file}`);
+      if (memo.gaps.length > 0) {
+        console.log(["Gaps:", ...memo.gaps.map((g) => `  - ${g}`)].join("\n"));
+      }
+      return memo.gaps.length > 0 ? 1 : 0;
+    } catch (err) {
+      if (err?.code === "RECORD_INVALID") {
+        for (const p of err.problems) console.error(p);
+      } else {
+        const known = err?.code === "NO_LAZULI_MD" || err?.code === "RULES_DIR_NOT_FOUND";
+        console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+      }
+      return 2;
+    }
+  }
+  if (cmd === "list-rules") {
+    const parsed = parseListRulesArgs(rest);
+    if (parsed.error) {
+      console.error(parsed.error);
+      console.error("Usage: lazuli list-rules [--moment create] [--area color,project] [--json]");
+      return 2;
+    }
+    try {
+      const out = await listRules({ cwd: process.cwd(), ...(parsed.moment ? { moment: parsed.moment } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}) });
+      console.log(parsed.json ? JSON.stringify({ rules: out.rules, projectProblems: out.projectProblems }, null, 2) : formatRules(out));
+      return out.projectProblems.length > 0 ? 1 : 0;
+    } catch (err) {
+      const known = err?.code === "LIST_RULES_INPUT" || err?.code === "RULES_DIR_NOT_FOUND";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+      return 2;
+    }
+  }
+  if (cmd === "render-options") {
+    let folder;
+    let widths;
+    let json = false;
+    let error;
+    for (let i = 0; i < rest.length && !error; i++) {
+      const a = rest[i];
+      if (a === "--json") {
+        json = true;
+      } else if (a === "--width") {
+        const raw = rest[++i];
+        const parts = (raw ?? "").split(",");
+        if (!raw || parts.some((p) => !/^\d+$/.test(p) || Number(p) < 200 || Number(p) > 4000)) {
+          error = "--width needs a comma list of pixel widths, for example --width 1440.";
+        } else {
+          widths = [...new Set(parts.map(Number))];
+        }
+      } else if (a.startsWith("--")) {
+        error = `Unknown option ${a}.`;
+      } else if (folder === undefined) {
+        folder = a;
+      } else {
+        error = "render-options takes one folder.";
+      }
+    }
+    if (!error && folder === undefined) error = "render-options needs the folder that holds the option HTML files.";
+    if (error) {
+      console.error(error);
+      console.error("Usage: lazuli render-options <folder> [--width 1440] [--json]");
+      return 2;
+    }
+    try {
+      const r = await renderOptions({ folder, ...(widths ? { widths } : {}) });
+      if (json) {
+        console.log(JSON.stringify(r, null, 2));
+      } else {
+        const lines = r.widths.map((w) => `Sheet at ${w} px: ${r.sheets[String(w)]}`);
+        for (const o of r.options) {
+          lines.push(`${o.file}  ${r.widths.map((w) => `${w}: ${optionLabel(o.measures[String(w)], o.findings.filter((f) => f.width === w), o.notes?.[String(w)]).join("; ")}`).join(" | ")}`);
+        }
+        lines.push(`Measures: ${r.jsonPath}`);
+        console.log(lines.join("\n"));
+      }
+      return 0;
+    } catch (err) {
+      const known = err?.code === "OPTIONS_INPUT" || err?.code === "BROWSER_NOT_FOUND" || err?.code === "RULES_DIR_NOT_FOUND";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+      return 2;
+    }
+  }
+  if (cmd === "compare-designs") {
+    let target;
+    let baseline;
+    let widths;
+    let json = false;
+    let error;
+    for (let i = 0; i < rest.length && !error; i++) {
+      const a = rest[i];
+      if (a === "--json") {
+        json = true;
+      } else if (a === "--baseline") {
+        baseline = rest[++i];
+        if (!baseline || baseline.startsWith("--")) error = "--baseline needs a URL or an HTML file path made without the kit for the same brief.";
+      } else if (a === "--width") {
+        const raw = rest[++i];
+        const parts = (raw ?? "").split(",");
+        if (!raw || parts.some((p) => !/^\d+$/.test(p) || Number(p) < 200 || Number(p) > 4000)) {
+          error = "--width needs a comma list of pixel widths, for example --width 1440,390.";
+        } else {
+          widths = [...new Set(parts.map(Number))];
+        }
+      } else if (a.startsWith("--")) {
+        error = `Unknown option ${a}.`;
+      } else if (target === undefined) {
+        target = a;
+      } else {
+        error = "compare-designs takes one target; give the baseline with --baseline.";
+      }
+    }
+    if (!error && target === undefined) error = "compare-designs needs a URL or an HTML file path.";
+    if (!error && baseline === undefined) error = "compare-designs needs --baseline <url-or-path>, a page made without the kit for the same brief.";
+    if (error) {
+      console.error(error);
+      console.error("Usage: lazuli compare-designs <url-or-path> --baseline <url-or-path> [--width 1440,390] [--json]");
+      return 2;
+    }
+    try {
+      const r = await compareDesigns({ target, baseline, ...(widths ? { widths } : {}) });
+      console.log(json ? JSON.stringify(r, null, 2) : formatCompare(r));
+      return 0;
+    } catch (err) {
+      const known = err?.code === "COMPARE_INPUT" || err?.code === "FILE_NOT_FOUND" || err?.code === "BROWSER_NOT_FOUND";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+      return 2;
+    }
+  }
+  if (cmd === "map-page") {
+    let target;
+    let piece;
+    let task;
+    let width;
+    let error;
+    for (let i = 0; i < rest.length && !error; i++) {
+      const a = rest[i];
+      if (a === "--piece" || a === "--task") {
+        const value = rest[++i];
+        if (!value || value.startsWith("--")) error = a === "--piece" ? "--piece needs the name of a goal's piece." : "--task needs a task id.";
+        else if (a === "--piece") piece = value;
+        else task = value;
+      } else if (a === "--width") {
+        const raw = rest[++i];
+        if (!raw || !/^\d+$/.test(raw) || Number(raw) < 200 || Number(raw) > 4000) error = "--width needs one pixel width, for example --width 390.";
+        else width = Number(raw);
+      } else if (a.startsWith("--")) {
+        error = `Unknown option ${a}.`;
+      } else if (target === undefined) {
+        target = a;
+      } else {
+        error = "map-page takes one URL or file path.";
+      }
+    }
+    if (!error && piece === undefined && task === undefined) error = "map-page needs --piece <name> to start a task or --task <id> to continue one.";
+    if (error) {
+      console.error(error);
+      console.error("Usage: lazuli map-page <url-or-path> --piece <name> [--width 390]");
+      console.error("       lazuli map-page --task <id> [<url-or-path>]");
+      return 2;
+    }
+    try {
+      const { manifest, step, summary } = await mapPage({ cwd: process.cwd(), ...(target !== undefined ? { target } : {}), ...(piece !== undefined ? { piece } : {}), ...(task !== undefined ? { task } : {}), ...(width !== undefined ? { width } : {}) });
+      for (const n of step.notes) console.error(n);
+      // A step that ends the task (a navigation stopped, a page that could not be opened) prints the summary.
+      if (summary) {
+        console.log(summary);
+        return 0;
+      }
+      console.log([`Task ${manifest.taskId}, step ${step.step}: ${step.offered.total} actions, ${step.offered.firstView} in the first view.`, `Tester prompt: ${path.join(manifest.dir, "tester.md")}`].join("\n"));
+      return 0;
+    } catch (err) {
+      if (err?.code === "TASK_INPUT") {
+        for (const p of err.problems) console.error(p);
+      } else {
+        const known = err?.code === "FILE_NOT_FOUND" || err?.code === "BROWSER_NOT_FOUND";
+        console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+      }
+      return 2;
+    }
+  }
+  if (cmd === "record-task") {
+    return runRecord(rest, ["file"], ["file"], "Usage: lazuli record-task --file <json>", async (v) => {
+      const r = await recordTaskStep({ cwd: process.cwd(), file: v.file });
+      return r.summary ?? r.next;
+    });
+  }
+  if (cmd === "record-break") {
+    return runRecord(rest, ["rule", "piece", "effect", "check", "status"], ["rule", "piece", "status"],
+      "Usage: lazuli record-break --rule <id> --piece <name> [--effect <text>] [--check <text>] --status trying|kept|reverted",
+      async (v) => {
+        const r = await recordBreak({ cwd: process.cwd(), ...v });
+        for (const n of r.notes) console.error(n);
+        return `Recorded break ${r.rule} on ${r.piece} (${r.status}) in ${r.path}`;
+      });
+  }
+  if (cmd === "record-decision") {
+    return runRecord(rest, ["decision", "piece", "goal", "rule", "measure"], ["decision", "piece", "goal", "rule", "measure"],
+      'Usage: lazuli record-decision --decision <text> --piece <name> --goal <text> --rule "<id> followed|broken" --measure <text>',
+      async (v) => {
+        const r = await recordDecision({ cwd: process.cwd(), ...v });
+        for (const n of r.notes) console.error(n);
+        return `Recorded decision "${r.decision}" on ${r.piece} in ${r.path}`;
+      });
+  }
+  if (cmd === "record-first-look") {
+    return runRecord(rest, ["file"], ["file"], "Usage: lazuli record-first-look --file <json>", (v) => recordFirstLook({ cwd: process.cwd(), file: v.file }));
+  }
+  if (cmd === "record-review") {
+    return runRecord(rest, ["file"], ["file"], "Usage: lazuli record-review --file <json>", (v) => recordReview({ cwd: process.cwd(), file: v.file }));
+  }
+  const known = COMMANDS.find((c) => c.name === cmd);
+  if (known?.runs === "agent") {
+    console.log(`This runs inside your AI agent: /lazuli ${cmd}`);
+    return 0;
+  }
+  if (cmd === "start-project") {
+    try {
+      const { created, path } = await startProject({ cwd: process.cwd() });
+      console.log(created ? `Created ${path}` : `LAZULI.md already exists at ${path}, left untouched.`);
+      return 0;
+    } catch (err) {
+      console.error(`Error: ${err?.message ?? err}`);
+      return 2;
+    }
+  }
+  if (cmd === "install") {
+    let target;
+    let agentsTarget;
+    for (let i = 0; i < rest.length; i++) {
+      if ((rest[i] === "--target" || rest[i] === "--agents-target") && rest[i + 1] && !rest[i + 1].startsWith("--")) {
+        if (rest[i] === "--target") target = rest[i + 1];
+        else agentsTarget = rest[i + 1];
+        i += 1;
+      } else if (rest[i] === "--target" || rest[i] === "--agents-target") {
+        console.error(`${rest[i]} needs a folder.`);
+        return 2;
+      } else {
+        console.error("Usage: lazuli install [--target <dir>] [--agents-target <dir>]");
+        return 2;
+      }
+    }
+    try {
+      const options = { ...(target ? { target } : {}), ...(agentsTarget ? { agentsTarget } : {}) };
+      const done = await install(options);
+      const lines = ["Installed (existing lazuli* copies in the target were replaced):", ...done.map((d) => `  ${d}`)];
+      const where = resolveAgentsTarget({ target: target ?? defaultTarget(), agentsTarget });
+      if (!where.beside && done.some((d) => d.endsWith(".md") && path.resolve(d).startsWith(path.resolve(where.dir)))) {
+        lines.push(`The agents (lazuli-first-look, lazuli-design-reviewer, lazuli-task-tester) are in ${where.dir}. To use them in Claude Code, move them to your agents folder (for example ~/.claude/agents), or run install again with --agents-target <dir>.`);
+      }
+      console.log(lines.join("\n"));
+      return 0;
+    } catch (err) {
+      console.error(`Error: ${err?.message ?? err}`);
+      return 2;
+    }
+  }
+  console.log(usage());
+  return 2;
+}
+
+process.exitCode = await main(process.argv.slice(2));

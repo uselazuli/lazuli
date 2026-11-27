@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Script motion</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  #box { position: absolute; top: 120px; left: 0; width: 100px; height: 100px; background: #0b5cad; }
+</style>
+</head>
+<body>
+<p>A box moved by script.</p>
+<div id="box"></div>
+<script>
+  // Planted: requestAnimationFrame moves the box right, 40 px a second, for good. No CSS or Web Animation
+  // runs. It never comes back over a place it left, so no spot changes for longer than the box takes to pass.
+  const box = document.getElementById("box");
+  const start = performance.now();
+  const step = (now) => {
+    box.style.left = `${((now - start) * 40) / 1000}px`;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+</script>
+</body>
+</html>

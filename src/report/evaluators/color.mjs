@@ -1,0 +1,85 @@
+import { makeFinding } from "../finding.mjs";
+
+const clip = (s, n = 40) => (s.length > n ? `${s.slice(0, n - 3)}...` : s);
+const hasNumbers = (t, keys) => t && typeof t === "object" && keys.every((k) => Number.isFinite(t[k]));
+
+const hslOf = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const M = Math.max(r, g, b), n = Math.min(r, g, b), l = (M + n) / 2;
+  if (M === n) return { h: 0, s: 0, l: l * 100 };
+  const d = M - n;
+  const s = l > 0.5 ? d / (2 - M - n) : d / (M + n);
+  let h = M === r ? (g - b) / d + (g < b ? 6 : 0) : M === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: h * 60, s: s * 100, l: l * 100 };
+};
+
+// ES5 is about yellow text. The band comes from the rule's threshold (hypothesis H21).
+// A filter takes the rule and gives a row predicate, or null when its keys are missing.
+const yellowText = (rule) => {
+  const t = rule.threshold;
+  if (!hasNumbers(t, ["minHue", "maxHue", "minSaturation"])) return null;
+  return (row) => {
+    if (!/^#[0-9a-f]{6}$/i.test(row.fg ?? "")) return false;
+    const { h, s } = hslOf(row.fg);
+    return h >= t.minHue && h <= t.maxHue && s > t.minSaturation;
+  };
+};
+const ROW_FILTERS = { ES5: yellowText };
+
+function contrast(rule, m) {
+  if (!m.color) return null;
+  const t = rule.threshold;
+  if (!hasNumbers(t, ["normal", "large"])) return null;
+  const makeFilter = ROW_FILTERS[rule.id];
+  const filter = makeFilter ? makeFilter(rule) : undefined;
+  if (makeFilter && !filter) return null;
+  const rows = (m.color.contrast ?? []).filter(filter ?? (() => true));
+  // Only fails and a few passes are listed, so "no matching row" is a skip, never a pass.
+  if (filter && rows.length === 0) return null;
+  const bad = rows.filter((r) => r.ratio < (r.size === "large" ? t.large : t.normal));
+  if (bad.length === 0) return makeFinding(rule, m.width, "pass", "Text contrast meets the minimum.");
+  const evidence = bad
+    .slice(0, 5)
+    .map((r) => `"${clip(r.text)}" ${r.fg} on ${r.bg}: ${r.ratio}:1 (${r.size} text needs ${t[r.size]}:1)`);
+  return makeFinding(
+    rule,
+    m.width,
+    "fail",
+    `${bad.length} text element${bad.length === 1 ? "" : "s"} below the contrast minimum (WCAG 2.2).`,
+    evidence,
+  );
+}
+
+function area(rule, m) {
+  if (!m.color) return null;
+  const t = rule.threshold;
+  if (!hasNumbers(t, ["minSaturation", "minLightness", "maxLightness", "maxPct"])) return null;
+  const big = (m.color.area ?? []).filter(
+    (a) => a.s > t.minSaturation && a.l >= t.minLightness && a.l <= t.maxLightness && a.pct > t.maxPct,
+  );
+  if (big.length === 0) {
+    return makeFinding(rule, m.width, "pass", "No saturated color takes a very large share of the first view.");
+  }
+  const evidence = big.map((a) => `${a.hex} covers ${a.pct}% of the first view`);
+  return makeFinding(rule, m.width, "hint", `A saturated color covers more than ${t.maxPct}% of the first view.`, evidence);
+}
+
+function textChroma(rule, m) {
+  if (!m.color) return null;
+  const t = rule.threshold;
+  if (!hasNumbers(t, ["maxChromaticPct"])) return null;
+  const tc = m.color.textChroma ?? { chromaticPct: 0, longColoredBlocks: 0 };
+  const over = tc.chromaticPct > t.maxChromaticPct || tc.longColoredBlocks > 0;
+  if (!over) return makeFinding(rule, m.width, "pass", "Text is mostly neutral.");
+  const evidence = [`${tc.chromaticPct}% of text elements are in a chromatic color`];
+  if (tc.longColoredBlocks > 0) {
+    evidence.push(`${tc.longColoredBlocks} colored text block(s) longer than 80 characters`);
+  }
+  return makeFinding(rule, m.width, "hint", "Much of the text is in a chromatic color.", evidence);
+}
+
+export const colorEvaluators = {
+  "color.contrast": contrast,
+  "color.area": area,
+  "color.text-chroma": textChroma,
+};

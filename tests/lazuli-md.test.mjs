@@ -1,0 +1,506 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { emptyBrand, isAssetGoal, parseLazuliMd, parseSizes, readLazuliMd } from "../src/project/lazuli-md.mjs";
+
+const TEMPLATE = fileURLToPath(new URL("../templates/LAZULI.md", import.meta.url));
+
+test("fresh template parses clean", async () => {
+  const parsed = parseLazuliMd(await readFile(TEMPLATE, "utf8"));
+  assert.equal(parsed.mode, "director");
+  assert.equal(parsed.idea, null);
+  assert.deepEqual(parsed.goals, []);
+  assert.deepEqual(parsed.breaks, []);
+  assert.deepEqual(parsed.decisions, []);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("goals and breaks parse", () => {
+  const text = [
+    "# LAZULI.md",
+    "",
+    "## Mode",
+    "",
+    "delegate",
+    "",
+    "## Goals",
+    "",
+    "- Piece: Home",
+    "  - Target: ./index.html",
+    "  - Understand: what it sells",
+    "  - Feel: calm",
+    "  - Do: sign up",
+    "- Piece: Pricing",
+    "  - Understand: the plans",
+    "  - Feel: fair",
+    "  - Do: pick one",
+    "",
+    "## Breaks",
+    "",
+    "- Rule: PA4",
+    "  - Piece: Home",
+    "  - Effect: louder hero",
+    "  - Check: weight map",
+    "  - Status: kept",
+    "- Rule: RV2",
+    "  - Piece: Pricing",
+    "  - Effect: tension",
+    "  - Check: eyes",
+    "  - Status: trying",
+    "",
+  ].join("\n");
+  assert.deepEqual(parseLazuliMd(text), {
+    mode: "delegate",
+    idea: null,
+    audience: null,
+    brand: { colors: [], fonts: [], symbols: [] },
+    decisions: [],
+    goals: [
+      { piece: "Home", target: "./index.html", understand: "what it sells", feel: "calm", do: "sign up", rhythm: null, size: null },
+      { piece: "Pricing", target: null, understand: "the plans", feel: "fair", do: "pick one", rhythm: null, size: null },
+    ],
+    breaks: [
+      { rule: "PA4", piece: "Home", effect: "louder hero", check: "weight map", status: "kept" },
+      { rule: "RV2", piece: "Pricing", effect: "tension", check: "eyes", status: "trying" },
+    ],
+    problems: [],
+  });
+});
+
+test("hand-edited file parses", () => {
+  const text =
+    "\uFEFF# LAZULI.md\r\n\r\n## mode\r\n\r\n<!-- director or delegate -->\r\nDelegate\r\n\r\n## GOALS\r\n\r\n" +
+    "* Piece: Home\r\n  * target: https://example.com/\r\n  * Understand: a\r\n  * Feel: b\r\n  * DO: c\r\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.mode, "delegate");
+  assert.deepEqual(parsed.goals, [
+    { piece: "Home", target: "https://example.com/", understand: "a", feel: "b", do: "c", rhythm: null, size: null },
+  ]);
+  assert.deepEqual(parsed.breaks, []);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("a comment holding both mode words does not decide the mode", () => {
+  const text = "## Mode\n\n<!-- director: you decide.\ndelegate: the kit decides. -->\n\ndirector\n";
+  assert.equal(parseLazuliMd(text).mode, "director");
+});
+
+test("missing sections and empty input never throw", () => {
+  for (const text of ["", "   \n", "# only a title\n", "## Goals\n", "## Breaks\n- Rule: X\n"]) {
+    const parsed = parseLazuliMd(text);
+    assert.ok(Array.isArray(parsed.goals) && Array.isArray(parsed.breaks) && Array.isArray(parsed.problems));
+  }
+  assert.equal(parseLazuliMd("").mode, null);
+});
+
+test("placeholder goals are skipped", () => {
+  const text = "## Goals\n\n- Piece: (name)\n  - Understand:\n- Piece:\n  - Feel: x\n";
+  assert.deepEqual(parseLazuliMd(text).goals, []);
+});
+
+test("bad mode is a problem", () => {
+  const parsed = parseLazuliMd("## Mode\n\nboth\n");
+  assert.equal(parsed.mode, null);
+  assert.deepEqual(parsed.problems, ["Mode must be director or delegate"]);
+});
+
+test("bad break status is a problem", () => {
+  const parsed = parseLazuliMd("## Breaks\n\n- Rule: PA4\n  - Piece: Home\n  - Status: maybe\n");
+  assert.equal(parsed.breaks.length, 1);
+  assert.equal(parsed.breaks[0].status, null);
+  assert.deepEqual(parsed.problems, ["Break PA4: status must be trying, kept or reverted"]);
+});
+
+test("readLazuliMd returns null without a file", async () => {
+  const cwd = await mkdtemp(join(tmpdir(), "lazuli-md-"));
+  assert.equal(await readLazuliMd(cwd), null);
+});
+
+test("readLazuliMd reads LAZULI.md, else lazuli.md", async () => {
+  const cwd = await mkdtemp(join(tmpdir(), "lazuli-md-"));
+  await writeFile(join(cwd, "lazuli.md"), "## Mode\n\ndelegate\n", "utf8");
+  assert.equal((await readLazuliMd(cwd)).mode, "delegate");
+  await writeFile(join(cwd, "LAZULI.md"), "## Mode\n\ndirector\n", "utf8");
+  assert.equal((await readLazuliMd(cwd)).mode, "director");
+});
+
+test("idea is read", () => {
+  const text = "## Idea\n\nThe bakery's flour dust becomes a grain texture.\nEvery screen carries it.\n\nSecond paragraph.\n";
+  assert.equal(parseLazuliMd(text).idea, "The bakery's flour dust becomes a grain texture. Every screen carries it.");
+  const placeholder =
+    "## Idea\n\nOne sentence that links something only this client has to a visual device. Every screen carries it.\n\n(write it here)\n\nReal idea.\n";
+  assert.equal(parseLazuliMd(placeholder).idea, "Real idea.");
+  assert.equal(parseLazuliMd("## Idea\n\n(write it here)\n").idea, null);
+  assert.equal(parseLazuliMd("").idea, null);
+});
+
+test("decisions parse with followed and broken", () => {
+  const text = [
+    "## Decisions",
+    "",
+    "- Decision: Calmer hero",
+    "  - Piece: Home",
+    "  - Goal: feel calm",
+    "  - Rule: PA4 followed",
+    "  - Measure: weight map, hero 31%",
+    "- Decision: Louder price",
+    "  - Piece: Pricing",
+    "  - Goal: do pick one",
+    "  - Rule: RV2 broken",
+    "  - Measure: eyes",
+    "",
+  ].join("\n");
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.decisions, [
+    { decision: "Calmer hero", piece: "Home", goal: "feel calm", rule: "PA4", action: "followed", measure: "weight map, hero 31%" },
+    { decision: "Louder price", piece: "Pricing", goal: "do pick one", rule: "RV2", action: "broken", measure: "eyes" },
+  ]);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("a bad decision rule is a problem", () => {
+  const text = "## Decisions\n\n- Decision: Hero\n  - Piece: Home\n  - Rule: PA4 maybe\n- Decision: Nav\n  - Rule: PA1 followed\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.decisions[0].rule, "PA4 maybe");
+  assert.equal(parsed.decisions[0].action, null);
+  assert.equal(parsed.decisions[1].action, "followed");
+  assert.deepEqual(parsed.problems, [
+    'Decision "Hero": Rule must be a rule id followed by "followed" or "broken"',
+    'Decision "Nav": Piece is missing',
+  ]);
+});
+
+test("a heading with extra text still maps", () => {
+  const text = "## Goals (one per page)\n\n- Piece: Home\n  - Feel: calm\n\n## Mode:\n\ndelegate\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.goals.length, 1);
+  assert.equal(parsed.goals[0].piece, "Home");
+  assert.equal(parsed.mode, "delegate");
+  assert.deepEqual(parsed.problems, []);
+  assert.equal(parseLazuliMd("## Goalsmith\n\n- Piece: Home\n").goals.length, 0);
+});
+
+test("bold field names are read", () => {
+  const text = "## Goals\n\n- **Piece:** Home\n  - **Understand:** a\n  - __Feel__: b\n  - **Do**: c\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.goals, [{ piece: "Home", target: null, understand: "a", feel: "b", do: "c", rhythm: null, size: null }]);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("flat goal fields attach and are named", () => {
+  const text = "## Goals\n\n- Piece: Home\n- Understand: a\n- Feel: b\n- Do: c\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.goals, [{ piece: "Home", target: null, understand: "a", feel: "b", do: "c", rhythm: null, size: null }]);
+  assert.deepEqual(parsed.problems, ['Goal "Home": fields should be indented under Piece; read anyway']);
+});
+
+test("flat break and decision fields attach and are named", () => {
+  const text = "## Breaks\n\n- Rule: PA4\n- Piece: Home\n- Status: kept\n\n## Decisions\n\n- Decision: Hero\n- Piece: Home\n- Rule: PA4 followed\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.breaks[0].piece, "Home");
+  assert.equal(parsed.breaks[0].status, "kept");
+  assert.equal(parsed.decisions[0].piece, "Home");
+  assert.equal(parsed.decisions[0].action, "followed");
+  assert.equal(parsed.problems.length, 2);
+  assert.match(parsed.problems[0], /^Break PA4: fields should be indented under Rule; read anyway$/);
+  assert.match(parsed.problems[1], /^Decision "Hero": fields should be indented under Decision; read anyway$/);
+});
+
+test("an unclosed comment does not swallow the rest", () => {
+  const text = "## Mode\n\n<!-- director or delegate\ndelegate\n\n## Goals\n\n- Piece: Home\n  - Feel: calm\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.mode, "delegate");
+  assert.equal(parsed.goals.length, 1);
+  assert.deepEqual(parsed.problems, [
+    "LAZULI.md: a comment opened with <!-- on line 3 never closes; the text after it was read",
+  ]);
+});
+
+test("break placeholders are skipped", () => {
+  const text = "## Breaks\n\n- Rule: (rule id, for example PA4)\n  - Piece: (name)\n  - Status: (trying, kept or reverted)\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.breaks, []);
+  assert.deepEqual(parsed.problems, []);
+  const filled = parseLazuliMd("## Breaks\n\n- Rule: PA4\n  - Status: (trying, kept or reverted)\n");
+  assert.equal(filled.breaks[0].status, null);
+  assert.deepEqual(filled.problems, []);
+});
+
+test("decorated mode lines are read", () => {
+  for (const line of ["**delegate**", "Mode: delegate", "delegate.", "- **Mode:** Delegate"]) {
+    assert.equal(parseLazuliMd(`## Mode\n\n${line}\n`).mode, "delegate", line);
+  }
+});
+
+test("lines inside an entry that nothing reads are named", () => {
+  const text = "## Goals\n\n- Notes: remember\n- Piece: Home\n  - Colour: blue\n  - Feel: calm\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.goals[0].feel, "calm");
+  assert.deepEqual(parsed.problems, [
+    'Goals: line not read: "Notes: remember"',
+    'Goal "Home": field not read: "Colour: blue"',
+  ]);
+});
+
+test("bullets written with + or a number are read", () => {
+  const text = "## Goals\n\n+ Piece: Home\n  + Feel: calm\n2. Piece: Pricing\n   1. Do: pick\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.goals.map((g) => [g.piece, g.feel, g.do]), [
+    ["Home", "calm", ""],
+    ["Pricing", "", "pick"],
+  ]);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("Key: value lines without a bullet are named, prose stays silent", () => {
+  const text = "## Goals\n\nOne entry per screen or piece: what it must make people feel.\n\nPiece: Home\nFeel: calm\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.goals, []);
+  assert.deepEqual(parsed.problems, ['Goals: line not read: "Piece: Home"', 'Goals: line not read: "Feel: calm"']);
+});
+
+test("known sections at another heading level are read and named", () => {
+  const text = "### Goals\n\n- Piece: Home\n  - Feel: calm\n\n# Mode\n\ndelegate\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.goals.length, 1);
+  assert.equal(parsed.mode, "delegate");
+  assert.deepEqual(parsed.problems, [
+    'LAZULI.md: "### Goals" is not a level-2 heading; its text was read as the goals section',
+    'LAZULI.md: "# Mode" is not a level-2 heading; its text was read as the mode section',
+  ]);
+  assert.deepEqual(parseLazuliMd("# LAZULI.md\n\n### Notes\n").problems, []);
+});
+
+test("filled fields under an empty head are named", () => {
+  const goal = parseLazuliMd("## Goals\n\n- Piece:\n  - Feel: calm\n  - Do: (pick)\n");
+  assert.deepEqual(goal.goals, []);
+  assert.deepEqual(goal.problems, ['Goal with no Piece: Feel "calm" was not read']);
+  const brk = parseLazuliMd("## Breaks\n\n- Rule:\n  - Effect: louder\n");
+  assert.deepEqual(brk.problems, ['Break with no Rule: Effect "louder" was not read']);
+  const dec = parseLazuliMd("## Decisions\n\n- Decision: (x)\n  - Measure: eyes\n");
+  assert.deepEqual(dec.problems, ['Decision with no Decision: Measure "eyes" was not read']);
+});
+
+test("a duplicate field is named", () => {
+  const parsed = parseLazuliMd("## Goals\n\n- Piece: Home\n  - Feel: calm\n  - Feel: loud\n");
+  assert.equal(parsed.goals[0].feel, "calm");
+  assert.deepEqual(parsed.problems, ['Goal "Home": Feel appears twice; the first was used']);
+});
+
+test("a field wrapped whole in emphasis loses the closing marker", () => {
+  const parsed = parseLazuliMd("## Goals\n\n- **Piece: Home**\n  - __Feel: calm__\n  - **Do**: **pick**\n");
+  assert.equal(parsed.goals[0].piece, "Home");
+  assert.equal(parsed.goals[0].feel, "calm");
+  assert.equal(parsed.goals[0].do, "**pick**");
+});
+
+test("a mode naming both words is ambiguous", () => {
+  const parsed = parseLazuliMd("## Mode\n\ndirector or delegate\n");
+  assert.equal(parsed.mode, null);
+  assert.deepEqual(parsed.problems, ["Mode names both director and delegate; keep one"]);
+});
+
+test("a subheading that only starts with a section name stays content", () => {
+  const a = "## Idea\n\nA grain texture.\n\n### Mode of delivery\n\nWe ship in weekly drops.\n\n## Mode\n\ndirector\n";
+  const parsedA = parseLazuliMd(a);
+  assert.equal(parsedA.mode, "director");
+  assert.equal(parsedA.idea, "A grain texture.");
+  assert.deepEqual(parsedA.problems, []);
+  const b = "## Goals\n\n- Piece: Home\n  - Feel: calm\n\n### Decisions so far\n\n- Piece: Pricing\n  - Feel: fair\n";
+  const parsedB = parseLazuliMd(b);
+  assert.deepEqual(parsedB.goals.map((g) => g.piece), ["Home", "Pricing"]);
+  assert.deepEqual(parsedB.decisions, []);
+});
+
+test("setext headings for known sections are read and named", () => {
+  const parsed = parseLazuliMd("Goals\n-----\n\n- Piece: Home\n  - Feel: calm\n\nMode\n====\n\ndelegate\n");
+  assert.equal(parsed.goals.length, 1);
+  assert.equal(parsed.mode, "delegate");
+  assert.equal(parsed.problems.length, 2);
+  assert.match(parsed.problems[0], /^LAZULI\.md: "Goals" is underlined, not a level-2 heading/);
+});
+
+const rhythmGoal = (line) => `## Goals\n\n- Piece: Home\n  - Feel: calm\n  - Rhythm: ${line}\n`;
+
+test("a rhythm map is read as lowercased beats", () => {
+  const parsed = parseLazuliMd(rhythmGoal("Breathe, steady ,ACCELERATE, climax, breathe"));
+  assert.deepEqual(parsed.goals[0].rhythm, ["breathe", "steady", "accelerate", "climax", "breathe"]);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("an unknown beat leaves the map unread with a problem", () => {
+  const parsed = parseLazuliMd(rhythmGoal("breathe, pause, climax"));
+  assert.equal(parsed.goals[0].rhythm, null);
+  assert.deepEqual(parsed.problems, ['Goal "Home": Rhythm beat "pause" is not one of breathe, steady, accelerate, climax; the map was not read']);
+  // A map wrapped onto a second line arrives with an empty last beat and is refused, never read short.
+  const wrapped = parseLazuliMd("## Goals\n\n- Piece: Home\n  - Rhythm: breathe, climax,\n    steady\n");
+  assert.equal(wrapped.goals[0].rhythm, null);
+  assert.ok(wrapped.problems.includes('Goal "Home": Rhythm beat "" is not one of breathe, steady, accelerate, climax; the map was not read'), wrapped.problems.join("\n"));
+});
+
+test("zero or two climaxes leave the map unread with a problem", () => {
+  for (const line of ["breathe, steady, accelerate", "climax, breathe, Climax"]) {
+    const parsed = parseLazuliMd(rhythmGoal(line));
+    assert.equal(parsed.goals[0].rhythm, null);
+    assert.deepEqual(parsed.problems, ['Goal "Home": Rhythm needs exactly one climax; the map was not read']);
+  }
+});
+
+test("a placeholder rhythm is null and silent", () => {
+  for (const line of ["(optional: one beat per section)", ""]) {
+    const parsed = parseLazuliMd(rhythmGoal(line));
+    assert.equal(parsed.goals[0].rhythm, null);
+    assert.deepEqual(parsed.problems, []);
+  }
+  const absent = parseLazuliMd("## Goals\n\n- Piece: Home\n  - Feel: calm\n");
+  assert.equal(absent.goals[0].rhythm, null);
+});
+
+const AUDIENCE_TEMPLATE_OLD = "Who uses it, their age range, country and context of use.";
+const AUDIENCE_TEMPLATE_NEW = "Who uses it, their age range, country, device and context of use. The simulated task walks the main task as this person.";
+
+test("audience is read from its section", () => {
+  const text = "# LAZULI.md\n\n## Audience\n\nParents of toddlers, 28 to 40, Brazil.\n\nMostly on a phone, one-handed.\n\n## Mode\n\ndirector\n";
+  const parsed = parseLazuliMd(text);
+  assert.equal(parsed.audience, "Parents of toddlers, 28 to 40, Brazil. Mostly on a phone, one-handed.");
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("the template audience text is null, and the old template sentence too", async () => {
+  const tpl = await readFile(TEMPLATE, "utf8");
+  assert.ok(tpl.includes(AUDIENCE_TEMPLATE_NEW));
+  assert.equal(parseLazuliMd(tpl).audience, null);
+  assert.equal(parseLazuliMd(tpl.replace(AUDIENCE_TEMPLATE_NEW, AUDIENCE_TEMPLATE_OLD)).audience, null);
+});
+
+test("an empty or placeholder audience is null", () => {
+  assert.equal(parseLazuliMd("## Audience\n\n").audience, null);
+  assert.equal(parseLazuliMd("## Audience\n\n(to fill in)\n").audience, null);
+});
+
+test("a missing Audience section is null", () => {
+  assert.equal(parseLazuliMd("## Mode\n\ndirector\n").audience, null);
+});
+
+test("brand tokens are read from the Brand section", () => {
+  const text = [
+    "## Brand",
+    "",
+    "Calm and exact, like a harbour logbook.",
+    "",
+    "- Color: ink #1A1A1A",
+    "- Personality: calm",
+    "- Color: #23399A",
+    "",
+    "Logos already fixed:",
+    "",
+    "* Font: Inter",
+    "- Font: Source Serif 4",
+    "- Color: sea #0aF",
+    "- Symbol: brand/symbol.svg",
+    "- Symbol: brand/symbol small.svg (up to 32 px)",
+    "- **Color: sand #F5E6C8**",
+    "- Symbol: (path or URL)",
+    "- Color: (name and hex)",
+    "",
+  ].join("\n");
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.brand, {
+    colors: [
+      { name: "ink", hex: "#1a1a1a" },
+      { name: "", hex: "#23399a" },
+      { name: "sea", hex: "#00aaff" },
+      { name: "sand", hex: "#f5e6c8" },
+    ],
+    fonts: ["Inter", "Source Serif 4"],
+    symbols: [
+      { file: "brand/symbol.svg", upTo: null },
+      { file: "brand/symbol small.svg", upTo: 32 },
+    ],
+  });
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("the template Brand text gives empty tokens", async () => {
+  const tpl = await readFile(TEMPLATE, "utf8");
+  assert.deepEqual(parseLazuliMd(tpl).brand, { colors: [], fonts: [], symbols: [] });
+  assert.deepEqual(parseLazuliMd("").brand, { colors: [], fonts: [], symbols: [] });
+  assert.deepEqual(parseLazuliMd("## Brand\n\nWarm, plain, local.\n").brand, { colors: [], fonts: [], symbols: [] });
+});
+
+test("the empty brand is a fresh object each time", () => {
+  const a = emptyBrand();
+  assert.deepEqual(a, { colors: [], fonts: [], symbols: [] });
+  a.colors.push({ name: "x", hex: "#000000" });
+  assert.deepEqual(emptyBrand(), { colors: [], fonts: [], symbols: [] });
+});
+
+test("a bad color, a second main symbol and a bad range are named problems", () => {
+  const text = [
+    "## Brand",
+    "",
+    "- Color: warm and calm",
+    "- Color: ink #1a1a1a1",
+    "- Symbol: brand/a.svg",
+    "- Symbol: brand/b.svg",
+    "- Symbol: brand/c.svg (16 to 32 px)",
+    "- Symbol: brand/d.svg (up to 0 px)",
+    "",
+  ].join("\n");
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.brand, { colors: [], fonts: [], symbols: [{ file: "brand/a.svg", upTo: null }] });
+  assert.deepEqual(parsed.problems, [
+    'Brand: "Color: warm and calm" needs a hex color such as #23399A; it was not read',
+    'Brand: "Color: ink #1a1a1a1" needs a hex color such as #23399A; it was not read',
+    'Brand: only one Symbol line can be the main symbol (the others say up to <n> px); "brand/b.svg" was not read',
+    'Brand: "Symbol: brand/c.svg (16 to 32 px)" has a size range that is not "(up to <n> px)"; it was not read',
+    'Brand: "Symbol: brand/d.svg (up to 0 px)" has a size range that is not "(up to <n> px)"; it was not read',
+  ]);
+});
+
+test("sizes parse squares, canvases and mixed lists", () => {
+  const sq = (n) => ({ width: n, height: n });
+  assert.deepEqual(parseSizes("16, 32, 180, 512"), [sq(16), sq(32), sq(180), sq(512)]);
+  assert.deepEqual(parseSizes("1200x630"), [{ width: 1200, height: 630 }]);
+  assert.deepEqual(parseSizes("1080x1080, 1080x1920"), [sq(1080), { width: 1080, height: 1920 }]);
+  assert.deepEqual(parseSizes("16, 16x16, 32, 16"), [sq(16), sq(32)]);
+  assert.deepEqual(parseSizes("16,4000"), [sq(16), sq(4000)]);
+  for (const bad of ["0", "12", "5000x10", "abc", "", "16, 32,", "16 32", "1200 x 630", "16.5", "-16", "4001"]) {
+    assert.equal(parseSizes(bad), null, bad);
+  }
+});
+
+test("a goal Size is read and a bad one is a named problem", () => {
+  const text = [
+    "## Goals",
+    "",
+    "- Piece: Open Graph image",
+    "  - Target: ./pieces/og.html",
+    "  - Size: 1200x630",
+    "- Piece: Favicon set",
+    "  - Size: (derived pieces only: the canvas in pixels)",
+    "- Piece: Post",
+    "  - Size: 1080 by 1080",
+    "",
+  ].join("\n");
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(
+    parsed.goals.map((g) => g.size),
+    [[{ width: 1200, height: 630 }], null, null],
+  );
+  assert.deepEqual(parsed.problems, ['Goal "Post": Size "1080 by 1080" is not a list such as 1200x630 or 16, 32, 180; it was not read']);
+});
+
+test("a piece or symbol goal is an asset goal; a page goal is not", () => {
+  const goal = (target, size = null) => ({ piece: "x", target, understand: "", feel: "", do: "", rhythm: null, size });
+  assert.equal(isAssetGoal(goal("./og.html", [{ width: 1200, height: 630 }])), true);
+  for (const t of ["brand/symbol.svg", "a.PNG", "favicon.ico", "x.jpg", "x.jpeg", "x.webp", "https://e.com/logo.svg?v=2"]) {
+    assert.equal(isAssetGoal(goal(t)), true, t);
+  }
+  for (const t of ["./index.html", "https://example.com/", null, "./svg-guide.html"]) {
+    assert.equal(isAssetGoal(goal(t)), false, String(t));
+  }
+});

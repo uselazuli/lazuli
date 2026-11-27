@@ -1,0 +1,127 @@
+- id: TR1
+  name: Line length for comfortable reading
+  area: typography
+  moment: review
+  skill: lazuli-typography-screen-review
+  rule: >-
+    Keep the lines of running text inside a comfortable length, measured on the render at each width. Cap the width of text columns with a measure in characters (the ch unit) instead of letting text span the screen.
+  why: >-
+    Lines that are too long make the eye lose its place on the return, and lines that are too short chop the sentence into fragments.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Candidate range from Butterick, Practical Typography, "Line length" (opened 2026-11-25: "Aim for an average line length of 45-90 characters, including spaces"). The limit applies per block (the average line of a block of at least 3 lines), not per line; the 3-line minimum is our claim. Treated as a hypothesis until the A/B.
+  measure: type.line-length
+  threshold: { minChars: 45, maxChars: 90, minLines: 3 }
+  when_to_break: >-
+    A narrow caption or sidebar, a poem or quote set in short lines, or a wide intro line that is only one or two lines long.
+  break_effect: >-
+    The viewer reads short lines as verse or ceremony and very long lines as a wall, so the line length itself sets the pace.
+  test: >-
+    The measurer reports characters per line for every block of at least 3 lines. Hint for each block outside the candidate range.
+  example: >-
+    An article column capped at 65ch.
+  counterexample: >-
+    A paragraph that fills a 1440 px viewport at 150 characters per line.
+
+- id: TR2
+  name: Line height that lets the lines breathe
+  area: typography
+  moment: review
+  skill: lazuli-typography-screen-review
+  rule: >-
+    Check the line height of every multi-line block against its size. Text needs more room as lines get longer; large headings need less.
+  why: >-
+    Tight lines make the eye land on the wrong line, and loose lines fall apart into separate sentences.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Candidate range from Butterick, Practical Typography, "Line spacing" (opened 2026-11-25: 120% to 145% of the point size). The upper end is raised to 1.5 so the hint never argues against WCAG 2.2 Success Criterion 1.4.8 Visual Presentation (Level AAA, https://www.w3.org/TR/WCAG22/#visual-presentation, opened 2026-11-25), which asks that line spacing can be at least space-and-a-half within paragraphs. Treated as a hypothesis until the A/B.
+  measure: type.line-height
+  threshold: { minRatio: 1.2, maxRatio: 1.5 }
+  when_to_break: >-
+    A deliberately huge, tight headline (line height near 1) for impact, or a generous airy quote for calm.
+  break_effect: >-
+    A tight huge headline reads as one block with force, like a poster. An airy quote reads as slow and contemplative.
+  test: >-
+    The measurer reports the line height ratio of each multi-line block. Hint for blocks outside the candidate range.
+  example: >-
+    Body at 1.4, a display headline at 1.05 on purpose.
+  counterexample: >-
+    A long paragraph at line-height 1.1 inherited from a heading style.
+
+- id: TR3
+  name: The chosen font is the one rendered
+  area: typography
+  moment: review
+  skill: lazuli-typography-screen-review
+  rule: >-
+    Confirm on the render that the first declared font family is the one that painted the text. A webfont that failed to load, a missing weight or a wrong file name falls back silently to a system font.
+  why: >-
+    The whole type decision exists only if the chosen font reaches the screen. A fallback keeps the layout and loses the voice, and nobody sees the error in the code.
+  origin: hypothesis
+  source: >-
+    Our claim, not verified yet. The check reads the fonts the browser actually used.
+  measure: type.fallback
+  when_to_break: >-
+    A system font stack chosen on purpose, where the first name is a system font that may legitimately be absent on some devices.
+  break_effect: >-
+    The viewer sees the native look of their own device, so the page feels fast, familiar and unbranded.
+  test: >-
+    The measurer lists text styles whose rendered family differs from the declared first family. Hint for each, with selector and rendered fonts.
+  example: >-
+    A declared "Satoshi" that renders as Satoshi Medium in every heading.
+  counterexample: >-
+    A declared brand serif that renders as Times New Roman because the font file path is wrong.
+
+- id: TR4
+  name: Heading levels look like their order
+  area: typography
+  moment: review
+  skill: lazuli-typography-screen-review
+  rule: >-
+    A higher heading level must not render smaller than a lower one. Check sizes against the levels, then check that weight and spacing agree with the order too.
+  why: >-
+    Size is the first signal of rank. When an h2 is smaller than an h3 the page contradicts its own outline.
+  origin: hypothesis
+  source: >-
+    Our claim, not verified yet.
+  measure: type.hierarchy
+  when_to_break: >-
+    A small, wide-tracked uppercase heading that outranks a larger one by position and contrast, such as a kicker above a title.
+  break_effect: >-
+    The viewer reads the small line as a label or a whisper that frames the large one, so the rank comes from position and contrast instead of size.
+  test: >-
+    The measurer lists heading pairs where a higher level is smaller than a lower level. Hint for each pair.
+  example: >-
+    h1 48 px, h2 32 px, h3 22 px.
+  counterexample: >-
+    An h2 at 18 px under an h3 at 24 px because of a component style.
+
+- id: TR5
+  name: No one-word last line in a headline
+  area: typography
+  moment: review
+  skill: lazuli-typography-screen-review
+  rule: >-
+    Look at where each headline breaks at every width. A last line with a single word reads as an accident. Balance the lines (text-wrap: balance) or edit the words.
+  why: >-
+    A lone word at the end of a headline shows that nobody looked at the break, and it weakens the first thing the page says.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H6
+  source: >-
+    Our claim, not verified yet.
+  measure: type.heading-rag
+  when_to_break: >-
+    A last word left alone on purpose as a punchline or a pause.
+  break_effect: >-
+    The viewer pauses on the single word, which lands with emphasis, as the end of a sentence read aloud.
+  test: >-
+    The measurer lists headings with two or more lines whose last line has one word. Hint for each.
+  example: >-
+    A three-line headline balanced as 2, 2, 3 words.
+  counterexample: >-
+    A headline whose last line is the single word "today".

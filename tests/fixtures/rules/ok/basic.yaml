@@ -1,0 +1,16 @@
+id: CO1
+name: Small accent share
+area: color
+moment: review
+skill: color-basics
+rule: Keep the accent color under a small share of the surface area.
+why: A restrained accent keeps hierarchy readable.
+origin: norm
+source: WCAG 2.2, 1.4.3 Contrast (Minimum)
+when_to_break: When the page is a poster or a single-purpose campaign screen.
+break_effect: The accent loses its role as a signal.
+test: Accent pixels cover at most the configured share of the viewport.
+example: A neutral page with one accent button.
+counterexample: A page where every block uses the accent as background.
+measure: color.area
+threshold: 0.15

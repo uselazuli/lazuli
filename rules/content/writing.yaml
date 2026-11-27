@@ -1,0 +1,202 @@
+# Interface writing. The words of the interface: buttons, links, headings, labels, error and empty-state
+# messages, and the names of things across screens. These rules are for the moment the text is written. The
+# reviewer judges them from the screens and the code; the review rules that check-design reads come later in
+# this area. CW6 is WCAG 2.2 Success Criterion 2.4.6, a norm that a declared break never waives.
+
+- id: CW1
+  name: A button or link says what happens
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    A button or link says what happens when it is pressed, in the words of the outcome: "Send message", "Save and continue", "See pricing". Never only "Submit", "OK" or "Click here". For links, AU2 covers a name that says where the link goes. The phrase list the kit reads as naming no outcome is the hypothesis H1 in `HYPOTHESES.md` of this area.
+  why: >-
+    A person scanning a screen reads the controls first; a label that names the outcome lets them act without reading the text around it, and one that names nothing makes them guess. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim: the phrase list of H1 was written before any page was read. Related reading, not the source of the rule: GOV.UK Design System, Button, https://design-system.service.gov.uk/components/button/ (section "How it works", opened 2026-11-26) says to write button text in sentence case, describing the action it performs, and to add words where needed to describe the action.
+  when_to_break: >-
+    A word that is generic elsewhere may be the outcome in this product ("Send" in a mail app, "Done" closing an editor whose work is already saved), declared with break-a-rule first.
+  break_effect: >-
+    A shorter label where the outcome is already plain from the screen, at the cost of meaning when the control is read alone.
+  test: >-
+    The reviewer reads every button and link name alone, out of its screen, and says what pressing it does; a name that does not say it is a finding. Link names are also checked by AU2, and check-design lists buttons named only by a generic word (CR1).
+  example: >-
+    "Book a first visit" on the button that books it, and "Save and continue" where the answers are saved.
+  counterexample: >-
+    "Submit" under a booking form, and "Click here" after a sentence about pricing.
+
+- id: CW2
+  name: One name per thing on every screen
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    The same action, page or object keeps one name and one spelling on every screen, in navigation, buttons, headings and messages. Choose the name once, list it under `## Voice` (CV3), and reuse it. Two names for one destination and one term written two ways ("E-mail" and "Email", "Log in" and "Login") are the hypotheses H5 and H6 in `HYPOTHESES.md` of this area.
+  why: >-
+    When a thing changes name between screens, people wonder whether it is a different thing, and the second name costs a moment of doubt each time. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: [H5, H6]
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It comes from the kit author's internal product plan (content row: terms consistent across screens).
+  when_to_break: >-
+    A name that changes on purpose with the person's progress ("Cart" before paying, "Order" after), declared with break-a-rule first, with the change said on the screen where it happens.
+  break_effect: >-
+    The name follows the state of the thing, at the cost of one more name to learn.
+  test: >-
+    The reviewer lists the names used for each page, action and object across the screens of the product and marks any thing with two names or two spellings; check-design compares navigation names (CR5) and spellings (CR6) when it gets two or more screens.
+  example: >-
+    "Plans" in the menu, "Plans" as the page heading and "See plans" on the home page button.
+  counterexample: >-
+    "Plans" in the menu, "Pricing" as the heading of the same page, and "Log in" in the header beside "Login" in the footer.
+
+- id: CW3
+  name: Labels lead with the meaning and stay short
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    A label leads with the words that carry its meaning and stays short: the verb and the object first, no filler in front ("Download the report", not "Click here in order to download the report"). The word cutoff the kit uses for button labels is the hypothesis H2 in `HYPOTHESES.md` of this area.
+  why: >-
+    People read the start of a label and skip the rest; the first words decide whether the control is the one they want. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Our claim: the cutoff is the round starting value of H2, set before any page was measured. Related reading, not the source of the cutoff and never a reason to move it: GOV.UK Design System, Button, https://design-system.service.gov.uk/components/button/ (section "How it works", opened 2026-11-26) says you may need more or different words to describe the action; W3C, Understanding SC 2.4.6 Headings and Labels, https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html (section "Intent", opened 2026-11-26) says labels and headings do not need to be lengthy.
+  when_to_break: >-
+    A label that needs more words to be exact (a legal confirmation, a payment that cannot be undone), declared with break-a-rule first.
+  break_effect: >-
+    The label carries the whole consequence, at the cost of a slower scan.
+  test: >-
+    The reviewer reads the first words of each label and says whether they name the action or the object; check-design reads the word count of button names (CR2).
+  example: >-
+    "Download the report" and "Pay now".
+  counterexample: >-
+    "Click here if you would like to download the full report".
+
+- id: CW4
+  name: An error says what went wrong and how to fix it
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    An error message says what went wrong, on which field, and how to fix it, in the person's words, without blame and never as a code alone. Where the message sits and how it is tied to its field are XM5 and XR5 of the ux area. The generic-error phrase list the kit reads is the hypothesis H4 in `HYPOTHESES.md` of this area.
+  why: >-
+    A message that only says something failed leaves the person to find the field and guess the fix; one that names both lets them repair it in one step. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    Our claim: the phrase list of H4 was written before any page was read. Related reading, not the source of the rule: GOV.UK Design System, Error message, https://design-system.service.gov.uk/components/error-message/ (sections "Be clear and concise" and "Be specific", opened 2026-11-26) says to describe what has happened and tell people how to fix it, and not to use technical jargon, "valid" and "invalid", or blaming words such as "you forgot"; Nielsen Norman Group, Tim Neusesser and Evan Sunwall, Error-Message Guidelines, https://www.nngroup.com/articles/error-message-guidelines/ (section "Communication Guidelines", opened 2026-11-26) says to offer remedies, to avoid phrasing that blames users, and to show error codes for diagnosis only. W3C, Understanding SC 3.3.1 Error Identification, https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html, and Understanding SC 3.3.3 Error Suggestion, https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html (sections "Success Criterion" and "Intent", opened 2026-11-26), are related reading only and are not restated here as a norm.
+  when_to_break: >-
+    A message that cannot say the fix without exposing data (a failed sign in that must not say which of the two answers was wrong), declared with break-a-rule first.
+  break_effect: >-
+    The account stays private, at the cost of a less specific message.
+  test: >-
+    The reviewer reads each error message of the product and marks the parts it lacks: what went wrong, which field, how to fix it; a message that blames or shows only a code is a finding. XR5 checks that the message is tied to its field, and check-design reads the messages shown on the page (CR4).
+  example: >-
+    "Enter your phone number with the area code, like 31 98765 4321".
+  counterexample: >-
+    "Invalid input", "Error 0x0643" and "You forgot the phone".
+
+- id: CW5
+  name: One capitalization style for every control
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Every control of the product uses one capitalization style, sentence case or title case, chosen once and written under `## Voice`. Proper nouns and brand names keep their own capitals. How the style of a label is read is the hypothesis H3 in `HYPOTHESES.md` of this area.
+  why: >-
+    Mixed styles make controls look as if they came from different products and draw the eye to the difference instead of the words. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Our claim: no page opened on 2026-11-26 sets which style to use. Related reading, not the source of the rule: GOV.UK Design System, Button, https://design-system.service.gov.uk/components/button/ (section "How it works", opened 2026-11-26) writes button text in sentence case.
+  when_to_break: >-
+    A single control in capitals as part of the brand (a logo-like call to action), declared with break-a-rule first.
+  break_effect: >-
+    One control stands apart on purpose, at the cost of reading as louder than the rest.
+  test: >-
+    The reviewer lists the capitalization of every button, link, tab and menu item and marks any that breaks the declared style; check-design reads the styles of button names (CR3).
+  example: >-
+    "Book a visit", "See plans" and "Contact us", all in sentence case.
+  counterexample: >-
+    "Book a Visit" beside "See plans" and "CONTACT US".
+
+- id: CW6
+  name: Headings and labels describe topic or purpose
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    WCAG 2.2 Success Criterion 2.4.6 Headings and Labels (Level AA): Headings and labels describe topic or purpose. Write each heading so it names the topic of the section under it, and each form label so it names what to enter.
+  why: >-
+    Clear and descriptive headings and labels let people find the information they seek and understand how the parts of a page relate.
+  origin: norm
+  source: >-
+    W3C, Understanding SC 2.4.6 Headings and Labels, https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html (sections "Success Criterion" and "Intent", opened 2026-11-26): the criterion reads "Headings and labels describe topic or purpose.", Level AA; the intent is to help users understand what information is contained in web pages and how it is organized; labels and headings do not need to be lengthy.
+  when_to_break: >-
+    No room: the criterion is met or not. A declared break never waives this norm.
+  break_effect: >-
+    No effect is bought by a heading or label that does not say its topic or purpose.
+  test: >-
+    The reviewer reads each heading and label of the page alone and says the topic or purpose it names; one that names neither is a finding, and a declared break never waives it.
+  example: >-
+    A section headed "Delivery times by region" and a field labelled "Postcode".
+  counterexample: >-
+    A section headed "Welcome" over the delivery table, and a field labelled "Info".
+
+- id: CW7
+  name: Text can grow and the interface still works
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    The interface keeps working when text grows in another language or arrives longer from real content: buttons wrap or grow instead of cutting their label, headings wrap without covering what follows, and no box with a fixed height hides text. Design with the longest real text in view, Portuguese included. The growth factor and the long samples the kit uses are the hypotheses H7 and H8 in `HYPOTHESES.md` of this area.
+  why: >-
+    Text written in English and laid out to fit is the shortest it will ever be; translations and real names arrive longer, and a layout fitted to the sample breaks on them. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: [H7, H8]
+  source: >-
+    Our claim: the factor of H7 and the samples of H8 were set before any page was measured. Related reading, not the source of the factor and never a reason to move it: W3C Internationalization, Text size in translation, https://www.w3.org/International/articles/article-text-size.en (opened 2026-11-26) gives a table of average expansion from English to European languages, larger for short strings, and says short labels are the most likely to be squeezed into small spaces.
+  when_to_break: >-
+    A label that will never be translated and whose text is fixed by the product (a product name on a badge), declared with break-a-rule first.
+  break_effect: >-
+    A tighter box where the text cannot change, at the cost of a fix if it ever does.
+  test: >-
+    The reviewer replaces the text of buttons, headings and paragraphs with longer text and looks at each width for cut, spilled or overlapping text; check-design runs the longer-text cases (CR7 and CR8).
+  example: >-
+    A button that wraps "Solicitar orçamento personalizado para minha empresa" onto two lines and keeps all of it.
+  counterexample: >-
+    A tab bar that cuts "Configurações" to "Configura" in a box sized for "Settings".
+
+- id: CW8
+  name: Every list works with none, one and hundreds
+  area: content
+  moment: create
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Every list is designed for zero, one and hundreds of items: an empty list says what to do next, one item does not look broken, and hundreds stay usable (search, filter or pages). How the empty state looks is designed with `lazuli-ui-states-and-system`; this rule covers its words and the list in each case. How lists are found and the size of the hundreds case are the hypothesis H9 in `HYPOTHESES.md` of this area.
+  why: >-
+    Lists are designed with a handful of sample items, and the first real account has none while the busiest has hundreds; both ends are where people get stuck. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H9
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It comes from the kit author's internal product plan (extreme content: empty lists, one item, hundreds of items).
+  when_to_break: >-
+    A list whose length is fixed by the product (the days of the week, the steps of a fixed flow), declared with break-a-rule first.
+  break_effect: >-
+    No empty or huge case to design, since it cannot happen.
+  test: >-
+    The reviewer renders each list empty, with one item and with hundreds, and says what the person can do in each; check-design runs the list cases (CR9, CR10 and CR11).
+  example: >-
+    An empty orders list that says "No orders yet. Your first order will show here after checkout." with a link "Browse products".
+  counterexample: >-
+    An empty table with its headers and nothing under them, and a single card stretched across the whole row.

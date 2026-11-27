@@ -1,0 +1,201 @@
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
+import { openTarget } from "../src/browser.mjs";
+import { measureLayout } from "../src/measure/layout.mjs";
+import { layoutEvaluators } from "../src/report/evaluators/layout.mjs";
+import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
+
+// Stub thresholds (not kit data) chosen to sit between the fixtures' built values.
+const stubs = parse(await fs.readFile(new URL("../scripts/stub-rules/layout.yaml", import.meta.url), "utf8"));
+const stub = (id) => stubs.find((r) => r.measure === id);
+
+let browser;
+before(async () => {
+  if (noBrowser) return;
+  browser = await sharedBrowser();
+});
+
+async function measure(name, width = 1400) {
+  const file = fileURLToPath(new URL(`./fixtures/pages/${name}`, import.meta.url));
+  const page = await openTarget(browser, file, width);
+  try {
+    return await measureLayout(page);
+  } finally {
+    await page.context().close();
+  }
+}
+
+const levels = (r) => Object.fromEntries(
+  ["layout.scale-contrast", "layout.empty-space", "layout.focal-point", "layout.grid"].map((id) => [
+    id,
+    layoutEvaluators[id](stub(id), { width: 1400, layout: r })?.level ?? null,
+  ]),
+);
+
+let flatSpread;
+
+test("layout-flat: equal text blocks give ratios of 1 and three hints", { skip: noBrowser }, async () => {
+  const r = await measure("layout-flat.html");
+  assert.equal(r.blocks.length, 4, JSON.stringify(r.blocks));
+  assert.ok(r.blocks.every((b) => b.kind === "text"));
+  assert.equal(r.textRatio, 1);
+  assert.equal(r.areaRatio, 1);
+  assert.equal(r.focal.dominance, 1);
+  assert.equal(r.emptyCells.length, 9);
+  flatSpread = r.emptySpread;
+  const l = levels(r);
+  assert.equal(l["layout.scale-contrast"], "hint");
+  assert.equal(l["layout.empty-space"], "hint");
+  assert.equal(l["layout.focal-point"], "hint");
+});
+
+test("layout-tension: 200 px headline over 16 px body, the image is focal on the right", { skip: noBrowser }, async () => {
+  const r = await measure("layout-tension.html");
+  assert.equal(r.bodyPx, 16);
+  assert.equal(r.textRatio, 12.5);
+  assert.equal(r.focal.selector, "img.photo");
+  assert.ok(r.focal.x > 0.5, JSON.stringify(r.focal));
+  if (flatSpread === undefined) flatSpread = (await measure("layout-flat.html")).emptySpread;
+  assert.ok(r.emptySpread > flatSpread, `${r.emptySpread} > ${flatSpread}`);
+  const l = levels(r);
+  assert.equal(l["layout.scale-contrast"], "pass");
+  assert.equal(l["layout.empty-space"], "pass");
+  assert.equal(l["layout.focal-point"], "pass");
+});
+
+test("layout-uniform: three centered sections in one container give a grid hint", { skip: noBrowser }, async () => {
+  const r = await measure("layout-uniform.html");
+  assert.equal(r.sections.length, 3, JSON.stringify(r.sections));
+  assert.ok(r.sections.every((s) => s.centered), JSON.stringify(r.sections));
+  assert.equal(r.uniformGrid, true);
+  const f = layoutEvaluators["layout.grid"](stub("layout.grid"), { width: 1400, layout: r });
+  assert.equal(f.level, "hint");
+  const { left, right } = r.sections[0];
+  assert.equal(
+    f.message,
+    `Every section sits in the same centered container (${left} px to ${right} px): the grid looks inherited, not chosen. If it was chosen, log it as a decision.`,
+  );
+});
+
+test("layout-offset: the second section moved off center is not a uniform grid", { skip: noBrowser }, async () => {
+  const r = await measure("layout-offset.html");
+  assert.equal(r.sections.length, 3);
+  assert.equal(r.sections[1].left, 120);
+  assert.equal(r.sections[1].centered, false);
+  assert.equal(r.uniformGrid, false);
+  assert.notEqual(levels(r)["layout.grid"], "hint");
+});
+
+test("layout-backdrop: ground is not focal, fixed header has no blocks, numeral bleeds, image crosses", { skip: noBrowser }, async () => {
+  const r = await measure("layout-backdrop.html");
+  assert.ok(r.focal, "a focal block");
+  assert.notEqual(r.focal.selector, "img.bg");
+  assert.ok(!r.blocks.some((b) => b.selector === "img.bg"), JSON.stringify(r.blocks));
+  assert.ok(!r.blocks.some((b) => ["span", "a"].includes(b.selector)), JSON.stringify(r.blocks));
+  assert.ok(r.bleeds.includes("p.numeral"), JSON.stringify(r.bleeds));
+  assert.ok(r.crossings.includes("img.cross"), JSON.stringify(r.crossings));
+  assert.ok(r.notes.some((n) => n.includes("img.bg")), JSON.stringify(r.notes));
+});
+
+test("layout-options: [data-block] pages read title and text sizes, space blocks are not figure", { skip: noBrowser }, async () => {
+  const r = await measure("layout-options.html");
+  assert.ok(r.blocks.every((b) => b.kind === "block"), JSON.stringify(r.blocks));
+  assert.deepEqual(r.blocks.map((b) => b.selector).sort(), ["div#image", "h1#title", "p#text"]);
+  assert.equal(r.bodyPx, 16);
+  assert.equal(r.textRatio, 6);
+  assert.equal(r.blocks.find((b) => b.selector === "div#image").sizePx, null);
+  assert.ok(r.notes.some((n) => n.includes("div#space")), JSON.stringify(r.notes));
+});
+
+test("app shell: no blocks, one synthetic body section and two notes, no throw", { skip: noBrowser }, async () => {
+  const r = await measure("type-app-shell.html", 1000);
+  assert.deepEqual(r.blocks, []);
+  assert.equal(r.sections.length, 1);
+  assert.equal(r.sections[0].selector, "body");
+  assert.equal(r.focal, null);
+  assert.ok(r.notes.includes("Content sits in a fixed container and was not measured."), JSON.stringify(r.notes));
+  assert.ok(r.notes.some((n) => n.startsWith("The page does not scroll")), JSON.stringify(r.notes));
+  assert.equal(levels(r)["layout.scale-contrast"], null);
+  assert.equal(levels(r)["layout.empty-space"], null);
+  assert.equal(levels(r)["layout.grid"], null);
+});
+
+test("a link with a background is a control, a plain link is text, hidden text is no block", { skip: noBrowser }, async () => {
+  const styled = await measure("weight-styled-link-cta.html");
+  assert.equal(styled.blocks.find((b) => b.selector === "a.go").kind, "control");
+  assert.equal(styled.blocks.find((b) => b.selector === "a.plain").kind, "text");
+  const nav = await measure("weight-transparent-nav-link.html");
+  assert.equal(nav.blocks.find((b) => b.selector === "a.nav").kind, "text");
+  assert.deepEqual((await measure("type-hidden-clip.html")).blocks.map((b) => b.selector), ["p"]);
+  assert.deepEqual((await measure("type-hidden-text.html")).blocks.map((b) => b.selector), ["div.wrap"]);
+});
+
+test("layout-clipped: items of a collapsed menu are not blocks, the visible paragraph is", { skip: noBrowser }, async () => {
+  const r = await measure("layout-clipped.html", 1000);
+  assert.deepEqual(r.blocks.map((b) => b.selector), ["p"], JSON.stringify(r.blocks));
+  assert.equal(r.bodyPx, 16);
+  assert.equal(r.focal.selector, "p");
+});
+
+test("a child set back to visible under a visibility: hidden parent is a block", { skip: noBrowser }, async () => {
+  const r = await measure("layout-visibility.html", 1000);
+  assert.deepEqual(r.blocks.map((b) => b.selector), ["p.shown"], JSON.stringify(r.blocks));
+});
+
+test("the measurer gives the same report twice", { skip: noBrowser }, async () => {
+  assert.deepEqual(await measure("layout-backdrop.html"), await measure("layout-backdrop.html"));
+});
+
+test("the measurer gives the same report twice on an options page", { skip: noBrowser }, async () => {
+  assert.deepEqual(await measure("layout-options.html"), await measure("layout-options.html"));
+});
+
+test("evaluator: grid evidence beyond the display limit ends with a count line", () => {
+  const s = (i) => ({ selector: `section.s${i}`, top: i * 100, height: 100, left: 20, right: 980, centered: true });
+  const f = layoutEvaluators["layout.grid"](rule("layout.grid"), report({ sections: [0, 1, 2, 3, 4, 5, 6].map(s), uniformGrid: true }));
+  assert.equal(f.evidence.length, 6);
+  assert.equal(f.evidence[5], "and 2 more");
+});
+
+// ---- evaluator unit tests ----
+const rule = (id, threshold) => ({ id: "U1", name: "Stub", area: "ui", measure: id, origin: "hypothesis", status: "hypothesis", threshold });
+const report = (over) => ({
+  width: 1000,
+  layout: {
+    viewport: { w: 1000, h: 900 }, bodyPx: 16, blocks: [{ selector: "p", kind: "text", x: 0, y: 0, w: 10, h: 10, sizePx: 16 }],
+    textRatio: 1, areaRatio: 1, emptyShare: 0.5, emptyCells: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], emptySpread: 0,
+    focal: { selector: "p", dominance: 1, x: 0.5, y: 0.5 }, sections: [], uniformGrid: false, bleeds: [], crossings: [], notes: [],
+    ...over,
+  },
+});
+
+test("evaluator: no threshold gives no finding", () => {
+  for (const id of ["layout.scale-contrast", "layout.empty-space", "layout.focal-point"]) {
+    assert.equal(layoutEvaluators[id](rule(id), report({})), null, id);
+  }
+});
+
+test("evaluator: one block passes the focal point", () => {
+  const m = report({ focal: { selector: "img", dominance: null, x: 0.5, y: 0.5 } });
+  assert.equal(layoutEvaluators["layout.focal-point"](rule("layout.focal-point", { minDominance: 2 }), m).level, "pass");
+  assert.equal(layoutEvaluators["layout.focal-point"](rule("layout.focal-point", { minDominance: 2 }), report({ focal: null })), null);
+});
+
+test("evaluator: scale contrast hints only when both ratios are below, a null ratio counting as below", () => {
+  const t = { minTextRatio: 2, minAreaRatio: 2 };
+  const f = (over) => layoutEvaluators["layout.scale-contrast"](rule("layout.scale-contrast", t), report(over))?.level ?? null;
+  assert.equal(f({ textRatio: 1, areaRatio: 1 }), "hint");
+  assert.equal(f({ textRatio: null, areaRatio: 1 }), "hint");
+  assert.equal(f({ textRatio: 3, areaRatio: 1 }), "pass");
+  assert.equal(f({ textRatio: null, areaRatio: 3 }), "pass");
+  assert.equal(f({ blocks: [] }), null);
+});
+
+test("evaluator: grid is null with fewer than 2 sections and passes when not uniform", () => {
+  const s = (left) => ({ selector: "section", top: 0, height: 100, left, right: 1000 - left, centered: true });
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid"), report({ sections: [s(20)] })), null);
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid"), report({ sections: [s(20), s(40)], uniformGrid: false })).level, "pass");
+});

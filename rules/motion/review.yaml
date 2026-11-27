@@ -1,0 +1,347 @@
+# Recorded motion checks. check-design records the page's own timeline at the first width of a run (the
+# animation inventory, long frames, layout shifts, frames and gradient clips, and a run with reduced motion
+# asked for) and these rules read it. MR1 to MR11 are hypotheses with their own ids in HYPOTHESES.md and
+# give a hint, never a verdict. MR12 and MR13 are WCAG 2.2 Level A criteria, norms that a declared break
+# never waives. The post-edit hook leaves this area out: run check-design --area motion after motion work.
+
+- id: MR1
+  name: Microinteractions finish quickly
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that every microinteraction (an animation started by a hover, a focus or a click on the element it answers) ends within the cutoff of H1, delay and every iteration included (MI2).
+  why: >-
+    Feedback that outlasts the action makes a fast person wait and reads as a slow interface. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim: the cutoff is the round starting value of H1, set before any page was measured; the H1 row says how and lists what was observed afterwards, which is not evidence.
+  measure: motion.micro-duration
+  threshold: { maxMs: 400 }
+  when_to_break: >-
+    A microinteraction that reports a slow result (an upload that finishes) may play longer, declared with break-a-rule first, as long as the control stays usable while it plays.
+  break_effect: >-
+    The result gets a moment of its own, and nothing waits on it because the control is free.
+  test: >-
+    The recorder hovers and focuses the first first-view controls on every page and clicks disclosure controls on a local page only. An animation counts for this rule when it starts within STEP_WINDOW_MS of the step on the element the step acted on, an element inside it or one that holds it; anything else that starts during a step is not judged by any duration (a note counts it). Its length is delay plus duration times iterations, read from the Web Animations API; the reverse transition after the pointer leaves counts once; endless animations are not judged. Hint when one is longer than the cutoff, pass when every one is within it, nothing when no microinteraction was recorded. Motion driven by script (requestAnimationFrame, canvas, video) is not in the API, so its length is not read.
+  example: >-
+    A button whose hover lift uses the shortest duration token of the vocabulary.
+  counterexample: >-
+    A card whose hover zoom plays for most of a second before the card can be read.
+
+- id: MR2
+  name: Transitions and entrances end soon, stagger included
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that every transition and entrance that runs at load or after a scroll, stagger included, ends within the cutoff of H2 (MT4).
+  why: >-
+    Content that is ready but still on its way in makes the person wait for the motion. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Our claim: the cutoff is the round starting value of H2, set before any page was measured; the H2 row says how and lists what was observed afterwards, which is not evidence.
+  measure: motion.transition-duration
+  threshold: { maxMs: 1000 }
+  when_to_break: >-
+    A brand opening that is the content may run longer, declared with break-a-rule first, with a way to skip it.
+  break_effect: >-
+    The opening is watched as intended, and anyone in a hurry skips it.
+  test: >-
+    Each finite animation that starts in the load window or within STEP_WINDOW_MS of the scripted scroll is measured as delay plus duration times iterations, so the last item of a stagger carries the whole stagger in its delay. Hint when one is longer than the cutoff, pass when every one is within it, nothing when none was recorded. The load window ends early after QUIET_MS with no animation, so an animation that starts later is not read (the report says when the recording ended); a stagger made of script timers is read per animation; script motion is not read.
+  example: >-
+    A list whose items arrive a short step apart, the last one in place soon after the first.
+  counterexample: >-
+    A grid of thirty products where each item waits for the previous one.
+
+- id: MR3
+  name: Finite movement eases
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that no finite animation that moves an element runs at constant speed (MT3).
+  why: >-
+    Constant speed on a move that starts and stops looks mechanical. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Our claim, a hint only (H3): no number is used as a cutoff; the H3 row says what is read.
+  measure: motion.easing
+  when_to_break: >-
+    A mechanical brand may move at constant speed on purpose, declared with break-a-rule first.
+  break_effect: >-
+    The motion reads as the brand's machine, at the cost of looking stiff wherever it is not expected.
+  test: >-
+    For each finite animation that changes a move property (transform, translate, scale, rotate, the inset properties, offset-distance), the curve is read from the Web Animations API: the effect's easing, or the keyframes' common easing when the effect is linear. Hint naming each one whose curve is linear or cubic-bezier(0, 0, 1, 1); pass when none is; nothing when no finite move was recorded. The CSS linear() function with stops is not read as constant speed; endless loops are not judged; script motion is not read.
+  example: >-
+    A toast that enters with the vocabulary's entering curve.
+  counterexample: >-
+    A modal that slides up at constant speed and stops abruptly.
+
+- id: MR4
+  name: Animate no layout property
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that no recorded animation changes a property that lays the page out again (MI4).
+  why: >-
+    Layout properties make the browser lay out and paint again on every frame, while opacity and transform can stay on the compositing stage.
+  origin: source
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    web.dev, How to create high-performance CSS animations, https://web.dev/articles/animations-guide (sections "Avoid properties that trigger layout or paint" and "Animate at the composite stage", opened 2026-11-26): avoid any property that triggers layout or paint unless it is absolutely necessary; where possible, restrict animations to opacity and transform. Our claim, beyond the page: that the LAYOUT_PROPS list read here is the set to avoid, and that a finding on a recorded animation is a useful hint (H4); the page names no list and no check.
+  measure: motion.properties
+  when_to_break: >-
+    An accordion that must push the content below it may animate its height, declared with break-a-rule first, on a small element with nothing heavy below.
+  break_effect: >-
+    The content below follows the panel smoothly, at the cost of a layout pass on every frame.
+  test: >-
+    Each recorded animation's properties are compared with LAYOUT_PROPS (sizes, insets, margins, paddings, border widths, font-size, line-height, letter-spacing, flex-basis, grid template sizes). Hint naming each animation and its layout properties; pass when none has one; nothing when no animation was recorded. Paint-only properties (color, background, shadow) are not named; script motion is not read.
+  example: >-
+    A card that lifts on hover with transform and fades its shadow through opacity.
+  counterexample: >-
+    A side menu that slides in by animating left.
+
+- id: MR5
+  name: Not every entrance is the same animation
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that the entrances of the page are not all one animation, the default the kit author's internal product plan names: "everything appears with the same fade" (MT2).
+  why: >-
+    One fade for every element says nothing about what each element is and reads as no decision at all. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H5
+  source: >-
+    Our claim: the default line comes from the kit author's internal product plan (award level for motion: default "everything appears with the same fade"); the cutoff is the round starting value of H5, set before any page was measured.
+  measure: motion.sameness
+  threshold: { minEntrances: 3 }
+  when_to_break: >-
+    A quiet brand may decide on one restrained entrance for everything, declared with break-a-rule first and logged with record-decision.
+  break_effect: >-
+    The page stays calm and consistent, at the cost of motion telling the roles apart.
+  test: >-
+    An entrance is a finite animation at load or after the scroll where opacity rises or a move property returns to rest. Two entrances are the same animation when they change the same properties between the same values over the same duration with the same curve; delay and name do not count, so a stagger of one fade is one animation. With at least minEntrances entrances, hint when all of them are one animation and pass when they differ; with fewer, nothing. Whether they differ by role and carry the brand is judged by the reviewer from the filmstrip (MR11), never by this count.
+  example: >-
+    A heading that rises, a figure revealed by a mask and list items that arrive from the side.
+  counterexample: >-
+    Heading, image, buttons and footer all fade in the same way.
+
+- id: MR6
+  name: No long frames while the page moves
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that no frame takes longer than the cutoff of H6 while the page loads and the scripted steps run.
+  why: >-
+    A long frame freezes every animation on the page and delays the answer to the person's action. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H6
+  source: >-
+    Our claim: the cutoff is the round starting value of H6, set before any page was measured. Chrome for Developers, Long Animation Frames API, https://developer.chrome.com/docs/web-platform/long-animation-frames (sections "Background: the Long Tasks API" and "The Long Animation Frames API", opened 2026-11-26): a long animation frame is a rendering update delayed beyond 50 milliseconds, the same threshold as the Long Tasks API; that page sets the floor of what is reported, not the cutoff.
+  measure: motion.long-frames
+  threshold: { maxFrameMs: 100 }
+  when_to_break: >-
+    A heavy first paint that no person can use yet (a loader screen) may hold a long frame, declared with break-a-rule first.
+  break_effect: >-
+    The page gets its heavy work done in one go, at the cost of a frozen moment.
+  test: >-
+    Long frames come from a PerformanceObserver of type long-animation-frame (longtask when unsupported, named in the report) in the run that captures no pixels, from load to the end of the steps. They are judged with TIMING_TOLERANCE_MS: hint when a frame is longer than the cutoff plus the tolerance (above 150 ms), nothing and a note when the longest is within the tolerance of the cutoff (from 50 to 150 ms), pass only when no frame over 50 ms was reported; the API reports only frames of 50 ms or more, so a pass means no entry above that floor. A reading depends on this machine and its load.
+  example: >-
+    A page whose load work is split so no frame blocks the first entrances.
+  counterexample: >-
+    A hero script that parses a large file in one task while the entrance plays.
+
+- id: MR7
+  name: Nothing jumps
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that the layout shift score of the recorded window stays at or under the cutoff of H7 (MT5).
+  why: >-
+    A late element that pushes the page moves what the person was reading or about to press.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H7
+  source: >-
+    Our claim, borrowing a published value: web.dev, Cumulative Layout Shift (CLS), https://web.dev/articles/cls (opened 2026-11-26) says sites should strive for a CLS score of 0.1 or less, at the 75th percentile of page loads, and defines a session window as shifts less than 1 second apart, at most 5 seconds in total, the largest window counting. Applying that value to one recorded window with scripted steps on this machine is our claim (H7).
+  measure: motion.layout-shift
+  threshold: { maxShift: 0.1 }
+  when_to_break: >-
+    Content whose size cannot be known may grow below the fold, declared with break-a-rule first, as long as nothing above the person's view moves.
+  break_effect: >-
+    The content takes the space it needs, and the reader's place stays put.
+  test: >-
+    Layout shifts come from a PerformanceObserver of type layout-shift; shifts with recent input are left out; the score is the largest session window (SHIFT_GAP_MS, SHIFT_WINDOW_MS). Compared to three decimals, with no tolerance: hint above the cutoff, naming the elements that moved most (hidden or clipped sources left out), pass at or under it. The recorder's hover and scroll steps are not input for the API, so a shift they cause counts.
+  example: >-
+    A hero image with width and height and a reviews panel with a minimum height.
+  counterexample: >-
+    A banner inserted at the top after load that pushes the heading down.
+
+- id: MR8
+  name: The screen settles soon after load
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that the screen stops changing within the cutoff of H8 after load.
+  why: >-
+    A screen that keeps rearranging after load leaves the person waiting before they can read or act. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H8
+  source: >-
+    Our claim: the cutoff is the round starting value of H8, set before any page was measured; the H8 row says how and lists what was observed afterwards, which is not evidence.
+  measure: motion.settle
+  threshold: { maxSettleMs: 1000 }
+  when_to_break: >-
+    A brand opening that is the content may hold the screen longer, declared with break-a-rule first, with a way to skip it.
+  break_effect: >-
+    The opening is watched as intended, at the cost of a later start for anyone who came to read.
+  test: >-
+    Frames captured at FRAME_SCALE over the load window give the last time any cell of CELL_PX frame px changed by more than PIXEL_NOISE levels. Areas that keep moving (moving content and endless animations) are left out with a note, since MR13 judges them. Judged with TIMING_TOLERANCE_MS: hint when the last change is past the cutoff plus the tolerance (after 1050 ms) or when the screen was still changing within QUIET_MS of the end of the recording, nothing and a note within the tolerance (950 to 1050 ms), pass at or before 950 ms. The capture sends no frame while nothing changes; a change that starts after the window is not read.
+  example: >-
+    A page whose entrances are done and whose fonts are in place well within a second.
+  counterexample: >-
+    A page whose sections keep sliding in one after another for seconds after load.
+
+- id: MR9
+  name: Gradients show no bands
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that no gradient in the first view shows flat bands wider than the cutoff of H9.
+  why: >-
+    A gradient that breaks into visible steps looks cheap and draws the eye to its edges. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H9
+  source: >-
+    Our claim: the cutoff is the round starting value of H9, set before any page was measured; the H9 row says how and lists what was observed afterwards, which is not evidence.
+  measure: motion.banding
+  threshold: { maxBandPx: 32 }
+  when_to_break: >-
+    A stepped gradient drawn on purpose (posterized art) may show bands, declared with break-a-rule first.
+  break_effect: >-
+    The steps read as a graphic choice, at the cost of a smooth surface.
+  test: >-
+    Each visible gradient (at most MAX_GRADIENTS) is clipped losslessly at rest, at device scale 1, back at the top of the page, and read along its axis: neighbor runs at most BAND_LEVELS levels apart per channel are bands, a larger step is a content edge. Hint when a gradient's widest band is wider than the cutoff, pass otherwise, nothing when no gradient was clipped. The clip shows what this browser painted on this machine; another screen, color profile or browser can band differently.
+  example: >-
+    A long dark gradient with a little noise, smooth at every width.
+  counterexample: >-
+    A full-width gradient between two close dark tones that shows wide stripes.
+
+- id: MR10
+  name: Reduced motion stops what moves
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Check that, with reduced motion asked for, the animations that moved in the default run no longer move (MT6).
+  why: >-
+    The setting tells the page the person wants motion removed, reduced or replaced; moving parts that keep moving ignore it.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H10
+  source: >-
+    Our claim, borrowing a criterion that is not a norm here: W3C, Understanding SC 2.3.3 Animation from Interactions, https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html (Level AAA, sections "Intent" and "Techniques", opened 2026-11-26) says some users experience distraction or nausea from animated content and lists C39, using the CSS prefers-reduced-motion query to prevent motion. 2.3.3 is AAA, so this rule is a hypothesis (H10), never a norm, and it applies to every moving animation, not only those triggered by interaction (our claim).
+  measure: motion.reduced
+  when_to_break: >-
+    Motion that is essential to the information may keep a reduced version that still moves, declared with break-a-rule first.
+  break_effect: >-
+    The information that only motion carries is kept, with the least movement that still shows it.
+  test: >-
+    Only when something moved in the default run, the page is recorded again with prefers-reduced-motion set to reduce and its inventory compared exactly with the default one, paired by element and animation name. Hint naming each moving animation that still runs with a duration above 0 ms (a reset to 1 ms reads as still moving; one to 0.01 ms rounds to 0 and does not); pass when none does; nothing when nothing moved. A fade that replaces a move is not a move. Script motion cannot be read or stopped by the setting check.
+  example: >-
+    A carousel that swaps slides with a short fade and stops advancing when reduced motion is set.
+  counterexample: >-
+    A parallax hero that keeps moving its layers when reduced motion is set.
+
+- id: MR11
+  name: The motion explains the interface and carries the brand
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Judge, from the filmstrip and the animation inventory, whether the motion tells where things came from and went, answers what the person did, and moves in a way that belongs to the brand (MI1, MI6, MT1, MT2).
+  why: >-
+    The award level of the kit author's internal product plan for motion is motion that explains the interface and has the brand's personality; no count can tell that. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H11
+  source: >-
+    Our claim: the award row of the kit author's internal product plan for motion (default "everything appears with the same fade", award "motion that explains the interface and has the brand's personality"). Judged in words by the reviewer (H11).
+  when_to_break: >-
+    A product that decides on almost no motion may skip this, declared with break-a-rule first and logged with record-decision.
+  break_effect: >-
+    The interface stays still and fast, and the brand speaks through everything but motion.
+  test: >-
+    The reviewer opens the filmstrip (filmstrip.png, written under .lazuli/motion with one row for the load window and one per scripted step that changed the screen) and the animation inventory in the report, and says in words what each movement explains and whether it carries the brand. This rule has no measure: the CLI never says motion has personality, explains anything or feels good.
+  example: >-
+    A review that names how the product cards grow into the detail view and why the brand's slow settle suits it.
+  counterexample: >-
+    A review that calls the motion smooth and delightful without naming a single movement.
+
+- id: MR12
+  name: Three flashes or below
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    WCAG 2.2 Success Criterion 2.3.1 Three Flashes or Below Threshold (Level A): web pages do not contain anything that flashes more than three times in any one second period, or the flash is below the general flash and red flash thresholds (MT7).
+  why: >-
+    Flashing can cause seizures in some people.
+  origin: norm
+  source: >-
+    W3C, Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation 12 December 2024, https://www.w3.org/TR/WCAG22/ (Success Criterion 2.3.1, Level A, and the definition "general flash and red flash thresholds", opened 2026-11-26): no more than three general flashes and no more than three red flashes within any one-second period, or a combined area of concurrent flashes of no more than 25% of any 10 degree visual field; a general flash is a pair of opposing changes in relative luminance of 10% or more where the darker image is below 0.80; a red flash is a pair of opposing transitions where one state has R/(R + G + B) of 0.8 or more and the difference is more than 0.2 in the CIE 1976 UCS chromaticity diagram; Note 1 gives a 341 x 256 pixel rectangle at 1024 x 768 as the 10 degree field. W3C, Understanding SC 2.3.1, https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html (section "Intent", opened 2026-11-26): substituting CSS pixels, the combined area becomes 341 x 256 CSS pixels. Reading that field in CSS px of the recorded viewport at any width is our reading.
+  measure: motion.flashes
+  threshold: { maxFlashes: 3, minLumaChange: 0.1, maxDarkLuma: 0.8, minAreaShare: 0.25, fieldWidth: 341, fieldHeight: 256, redRatio: 0.8, redChange: 0.2 }
+  when_to_break: >-
+    The criterion's own exception is the only room: a flash below the general flash and red flash thresholds. A declared break never waives this norm.
+  break_effect: >-
+    No effect is bought by flashing past the threshold.
+  test: >-
+    What is read: frames captured at FRAME_SCALE over the load window and the scripted steps are read in cells of CELL_PX frame px (32 CSS px); in each cell the mean luminance is followed from peak to valley, and a pair of opposing transitions of at least minLumaChange with the darker state under maxDarkLuma is a general flash, a pair touching a red ratio of redRatio or more with a change over redChange is a red flash (red has no luminance floor); flashes count when the cells that close them at the same time cover more than minAreaShare of a fieldWidth by fieldHeight CSS px field. Fail when more than maxFlashes flashes in one second happen in place. What is not seen: a cell mean can cancel a fine balanced pattern (stripes or a checkerboard finer than a cell), so such a pattern can pass, while the criterion's exception for patterns under 0.1 degree is not applied, so a pattern finer than that is never excused; frames during the scripted scroll and for SCROLL_SETTLE_MS after it are not read for flashes (the scroll is taken as over when the page stops scrolling for one frame); a flash whose cells cross the threshold in neighboring frames (a wipe) is split across frames and may be undercounted; content of period P that moves exactly P/2 per frame can read as flashing; movement of more than MAX_SHIFT_PX frame px between two captured frames, and zoom or rotation, are not recognized as movement. When the flashes over the limit involve movement (cells where a shift was found, or animations that move an element), the result is a hint to check the frames by eye with the filmstrip, never a fail and never a pass; only flashes in place fail. A count over the limit stands even when frames came slowly, since slow frames can only undercount; a count at or under the limit is not judged when frames came less often than one per 1000 / (2 x (maxFlashes + 1)) ms, and a pass says the interval it was read at, so a shorter flash is not seen. Changes within PIXEL_NOISE levels are no change; a pass counts the frames read, and when more than MAX_FRAMES came the later ones were not read (a note says so); the seconds a pass names are the load window, though the count covers the steps too; a time before load can read as a negative number of ms. Only the first view is read: a flash lower down the page, or shown only after a scroll, is not seen. Motion at the first width only, on this machine.
+  example: >-
+    An alert that blinks twice and stops, and a video whose cut sequence was checked frame by frame.
+  counterexample: >-
+    A hero that strobes between black and white several times a second.
+
+- id: MR13
+  name: Pause, stop, hide
+  area: motion
+  moment: review
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    WCAG 2.2 Success Criterion 2.2.2 Pause, Stop, Hide (Level A): for moving, blinking or scrolling information that starts automatically, lasts more than five seconds and is presented in parallel with other content, there is a mechanism for the user to pause, stop or hide it, unless the movement is part of an activity where it is essential (MT7).
+  why: >-
+    Moving content can be a severe distraction for some people, and five seconds is long enough to get attention but not so long that a person cannot wait it out.
+  origin: norm
+  source: >-
+    W3C, Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation 12 December 2024, https://www.w3.org/TR/WCAG22/ (Success Criterion 2.2.2, Level A, opened 2026-11-26). W3C, Understanding SC 2.2.2 Pause, Stop, Hide, https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html (section "Intent", opened 2026-11-26): five seconds was chosen because it is long enough to get attention but not so long that a user cannot wait out the distraction; moving content can be a severe distraction for some people; a mechanism to pause must not tie up the user or the focus. Reading moving content from frame cells is our reading.
+  measure: motion.moving
+  threshold: { maxMovingMs: 5000 }
+  when_to_break: >-
+    The criterion's own exceptions are the only room: movement essential to an activity, an animation in a preload phase where no interaction can happen. A declared break never waives this norm.
+  break_effect: >-
+    No effect is bought outside the exceptions; inside them, the motion is the activity itself.
+  test: >-
+    What is read: frames over the full load window (LOAD_WINDOW_MS) are read in cells of CELL_PX frame px; a cell moves when it changes by more than PIXEL_NOISE levels in at least MIN_MOVING_SECONDS distinct whole seconds over more than maxMovingMs, so one late image is not motion. Fail when content moves that long and the page has no control whose accessible name holds one of PAUSE_WORDS as a whole word (pause, stop, hide and their Portuguese forms) and no video or audio with controls, naming the moving element; pass with a note for the reviewer when such a control exists, since whether it pauses that content is not read; pass when nothing moved that long; nothing when the recording was not longer than maxMovingMs. The settle reading (MR8) leaves these areas out and they are judged here. What is not seen: content that starts after the first 2 s of the window (it cannot show more than maxMovingMs of movement before the window ends); an auto carousel whose cycle is longer than the window allows, so it changes in fewer than MIN_MOVING_SECONDS distinct seconds; a control whose name lacks the words, such as an icon button with no name or a name in another language; auto-updating content that changes rarely; content outside the first view (lower down the page, or shown only after a scroll), so a ticker or banner there is not read and its pass says nothing about it. Motion at the first width only, on this machine.
+  example: >-
+    A logo ticker with a visible Pause button before it in the focus order.
+  counterexample: >-
+    A hero carousel that advances on its own forever with no pause control, next to the page's main text.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Spacing cards</title>
+<style>
+  body { margin: 0; padding: 8px; font: 14px/1.2 Arial, sans-serif; }
+  /* A designed deck: cards stacked over each other before any spacing change. */
+  .deck { position: relative; height: 140px; }
+  .deck .card { position: absolute; left: 0; width: 220px; height: 80px; background: #eee; border: 1px solid #999; }
+  .deck .c1 { top: 0; }
+  .deck .c2 { top: 16px; left: 12px; }
+  .deck .c3 { top: 32px; left: 24px; }
+  /* In flow, pulled over the previous card by a negative margin. */
+  .pile .p { width: 220px; height: 60px; background: #eee; border: 1px solid #999; }
+  .pile .p + .p { margin-top: -30px; }
+  /* A real defect: a fixed height that the text spills out of once the spacing grows. */
+  .tight { width: 200px; height: 34px; background: #fdd; }
+  .next { width: 200px; background: #dfd; }
+</style></head>
+<body>
+<div class="deck">
+  <div class="card c1">Card one small</div>
+  <div class="card c2">Card two small</div>
+  <div class="card c3">Card three small</div>
+</div>
+<div class="pile">
+  <div class="p">Pile one text here</div>
+  <div class="p">Pile two text here</div>
+</div>
+<div class="tight">Tight box text that wraps onto a second line</div>
+<div class="next">The block right after the tight box</div>
+<div style="margin-top: 20px; width: 300px; height: 17px; overflow: hidden" class="shown-clip">One line that fits</div>
+<div aria-hidden="true"><div style="margin-top: 20px; width: 300px; height: 17px; overflow: hidden" class="hidden-clip">One line that fits</div></div>
+</body></html>

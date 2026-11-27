@@ -1,0 +1,8 @@
+area: graphic
+title: Graphic design
+summary: "A symbol with an idea only this brand could have, read from large down to 16 px on light and dark, and derived pieces that take every color, font and symbol from the Brand tokens."
+order: 60
+prefixes: [GI, GS, GD, GR]
+skills:
+  - lazuli-graphic-identity
+  - lazuli-graphic-derived-pieces

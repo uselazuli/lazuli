@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadow root, canvas and frame</title>
+<style>body { margin: 0; padding: 24px; font-family: Arial, sans-serif; } canvas, iframe { display: block; border: 1px solid #ccc; }</style>
+</head>
+<body>
+<main>
+  <h1>Widgets</h1>
+  <div id="host"></div>
+  <canvas width="200" height="100"></canvas>
+  <iframe src="frame.html" title="Partner frame" width="200" height="100"></iframe>
+</main>
+<script>
+  document.getElementById("host").attachShadow({ mode: "open" }).innerHTML = "<p>Text inside the shadow root</p>";
+</script>
+</body>
+</html>

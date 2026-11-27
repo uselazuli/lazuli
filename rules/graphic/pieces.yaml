@@ -1,0 +1,164 @@
+# Derived pieces. Social posts, Open Graph images, a favicon set and a presentation cover made from the
+# Brand tokens. These rules are for the moment a piece is made. check-design renders a piece at its declared
+# canvas and compares it with the Brand tokens; the reviewer judges the idea and the composition.
+
+- id: GD1
+  name: Every piece takes its brand from the Brand tokens
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Take every color, font and symbol of a piece from the `## Brand` section of LAZULI.md: colors from the `- Color:` lines, fonts from the `- Font:` lines, the symbol from a `- Symbol:` line (the small version where its range covers the size). Copy them into the piece as named values; never pick a color by eye from a screenshot or an old file.
+  why: >-
+    Pieces made one by one drift a little each time, and after a year of posts the brand has five blues; reading one list keeps them the same and makes each piece checkable. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It follows GI4, where the identity is declared as Brand tokens.
+  when_to_break: >-
+    A partner piece that must carry another brand's colors (a co-branded event) may add them, declared with break-a-rule first, naming the partner.
+  break_effect: >-
+    Both brands appear as themselves, and the off-brand colors are explained instead of looking like drift.
+  test: >-
+    check-design renders the piece and lists colors (GR7), fonts (GR8) and symbol files (GR9) that are not in `## Brand`; the reviewer checks any that are there on purpose.
+  example: >-
+    An Open Graph piece whose background, text and accent are the ink, paper and dawn Brand colors, set in the Brand font, with the small symbol file.
+  counterexample: >-
+    An Instagram post whose orange was picked from a photo of the shop front and whose font was the editor's default.
+
+- id: GD2
+  name: Each piece is an HTML file at its exact canvas
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Make each piece as an HTML file at the exact canvas it ships at, and declare it under `## Goals` as a goal with a `Target:` line (the HTML file) and a `Size:` line (the canvas in pixels, such as 1200x630, or square sizes such as 16, 32, 180, 512). The piece is rendered from that file at that size; no piece is resized after it is rendered.
+  why: >-
+    A piece made at its real canvas shows what will be cut, wrapped or crowded, and a declared size lets the render be checked against it instead of against a guess. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. Context: the Open Graph protocol, https://ogp.me/ (section "Structured Properties", opened 2026-11-26), gives og:image:width and og:image:height as pixel counts, so an image's size is a declared fact.
+  when_to_break: >-
+    A photograph used as a piece with no type or symbol on it may be exported from the photo tool, declared with break-a-rule first, with its size still declared.
+  break_effect: >-
+    The photo keeps its quality, and the size check still runs on the exported file.
+  test: >-
+    check-design renders the piece at its declared Size and reports when the content runs past the canvas (GR6); the reviewer checks that the goal has both lines.
+  example: >-
+    - Piece: link preview, - Target: pieces/og.html, - Size: 1200x630.
+  counterexample: >-
+    A link preview drawn on a 1000x1000 canvas and stretched to the platform's shape at upload.
+
+- id: GD3
+  name: One idea per piece, composed on purpose
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Give each piece one idea it must get across in the time a person looks at it, and compose it with the composition moves of the ui area (the lazuli-ui-composition skill), chosen for that idea. Do not fill a fixed layout with new words.
+  why: >-
+    A piece seen for a second in a feed carries one thought at most, and a composition chosen for that thought is remembered where a recycled layout is scrolled past. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states it. It follows the kit's practice of composing each page as one composition with named moves.
+  when_to_break: >-
+    A series of pieces meant to be recognized as a series (a weekly tip) may share one composition, declared with break-a-rule first, with the idea changing inside it.
+  break_effect: >-
+    People learn to spot the series at a glance, and each piece is told apart by its one idea.
+  test: >-
+    The reviewer names the one idea of the piece from the render and checks that its moves are named and fit that idea.
+  example: >-
+    A post announcing early opening hours: the whole canvas is the score-line horizon, with the time set large where the sun would rise.
+  counterexample: >-
+    Every post is the same photo on top, title in the middle and logo in the corner, with only the words changed.
+
+- id: GD4
+  name: Text and symbol stay inside the safe area
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Keep the text and the symbol of a piece inside the area the platform never crops or covers, taken from the platform's current page when the piece is made. Where no page gives a safe area, keep them away from the edges and check the piece in the platform's own preview.
+  why: >-
+    Platforms crop pieces to circles, squares and other ratios, and what sits at the edge is the first thing lost; that they also lay buttons over a piece is our claim.
+  origin: source
+  source: >-
+    MDN Web Docs, Define your app icons, https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Define_app_icons (section "Support masking", opened 2026-11-26): the safe zone of a maskable icon is a circle whose diameter is 80 percent of the icon's smaller side, and the content must stay inside it. LinkedIn Help, Make your website shareable on LinkedIn, https://www.linkedin.com/help/linkedin/answer/a521928 (section "Here's a tip", opened 2026-11-26): square and vertical images might be cropped when ads are shared organically. That the same cropping hits other shared pieces, that every platform has such an area, and the edge advice where none is given, are our claim.
+  when_to_break: >-
+    A piece whose idea is a crop (a symbol cut by the edge on purpose) may cross it, declared with break-a-rule first.
+  break_effect: >-
+    The cut reads as intended because the rest of the piece is inside the safe area.
+  test: >-
+    The reviewer checks the piece against the safe area written from the platform's page, with the page's URL in the record-decision entry; check-design reports content that runs past the canvas.
+  example: >-
+    A maskable app icon whose symbol sits inside the central circle of 80 percent of the side, on a full bleed brand color.
+  counterexample: >-
+    A square app icon whose symbol touches the corners and is cut by the round mask.
+
+- id: GD5
+  name: Judge social and Open Graph pieces at feed size
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Render an Open Graph or social piece at the canvas the platform's current page gives, then look at it scaled down to the size a feed or a link preview shows it, and judge the text and the symbol there. Give the Open Graph image its og:image:alt text. Text on the piece follows the color area's contrast rule RV2.
+  why: >-
+    LinkedIn shows images under 401 px wide as a thumbnail; that people see a shared link as a small card in a feed, where type that reads at full canvas can be unreadable, is our claim.
+  origin: source
+  source: >-
+    Meta for Developers, Images in Link Shares, https://developers.facebook.com/docs/sharing/webmasters/images/ (section "Requirements", opened 2026-11-26): images of at least 1200 x 630 pixels for the best display, at least 600 x 315 for link posts with larger images, and an aspect ratio close to 1.91:1 so the image shows uncropped. LinkedIn Help, Make your website shareable on LinkedIn, https://www.linkedin.com/help/linkedin/answer/a521928 (sections on the sharing module and "Important to know", opened 2026-11-26): at least 1200 x 627 pixels, ratio 1.91:1, and images under 401 pixels wide show as a thumbnail. The Open Graph protocol, https://ogp.me/ (section "Structured Properties", opened 2026-11-26): a page with og:image should give og:image:alt. Judging the piece at feed size is our claim.
+  when_to_break: >-
+    A piece meant to be opened full screen (a story read on a phone) may be judged at its full size, declared with break-a-rule first.
+  break_effect: >-
+    The piece can carry smaller text, because it is seen at its full canvas.
+  test: >-
+    The reviewer looks at the render scaled to feed size and checks that the main text and the symbol read there; check-design checks the render equals the declared Size.
+  example: >-
+    A 1200x630 link preview whose headline is set large enough to read when the card is scaled to the width the feed shows it, with og:image:alt describing the image.
+  counterexample: >-
+    A link preview with a line of small print that turns into a gray stripe in the feed.
+
+- id: GD6
+  name: A favicon set rendered from the Brand symbols
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Render the favicon set from the Brand Symbol lines: sizes inside the small version's range from the small symbol, larger sizes from the main one. The set holds 16 and 32 px, a favicon.ico holding them, an app icon size such as 180 px for Apple devices and 192 and 512 px for a web app manifest, and link them with rel icon and its sizes. Take each size from the pages opened for this rule and recheck them on the platform's current page before shipping.
+  why: >-
+    Browsers pick the icon they need by its sizes; that a set rendered from the Brand symbols keeps the mark the same in the tab, on the home screen and in the app list is our claim.
+  origin: source
+  source: >-
+    Evil Martians, How to Favicon (fetched title "How to Favicon in 2026: Three files that fit most needs"), https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs (sections on favicon.ico, the 180x180 PNG for Apple devices and the web app manifest with 192x192 and 512x512 icons, opened 2026-11-26): a favicon.ico at the root with a 32x32 image, plus a 16x16 one when 32 does not downscale well; a 180x180 apple-touch-icon; 192x192 and 512x512 manifest icons. web.dev, article on the web app manifest, https://web.dev/articles/add-manifest (section "icons", opened 2026-11-26): Chromium needs at least a 192x192 and a 512x512 icon. MDN Web Docs, rel attribute, https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel (section "icon", opened 2026-11-26): the favicon is linked with rel icon, and with several icons the browser chooses by media, type and sizes. Rendering every size from the Brand Symbol lines, each from the version whose range covers it, is our claim.
+  when_to_break: >-
+    A site that is never installed or saved to a home screen may ship only the favicon.ico and the SVG icon, declared with break-a-rule first.
+  break_effect: >-
+    Fewer files to keep, at the cost of a generic icon if someone does save it.
+  test: >-
+    check-design renders the set at the declared Size and writes favicon.ico when the sizes include 16 and 32; check-design --asset on the small symbol gives the symbol checks GR1, GR2, GR3 and GR4 on what the small sizes are drawn from, and the blind copy of its contact sheet is what the blind look GR5 reads; the reviewer checks the sizes against the opened pages.
+  example: >-
+    - Piece: favicon set, - Target: pieces/favicon.html, - Size: 16, 32, 180, 192, 512.
+  counterexample: >-
+    A 512 px photo of the shop front scaled by the browser into a 16 px tab icon.
+
+- id: GD7
+  name: A presentation cover carries the idea
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Make the cover of a presentation from the brand's idea and the Brand tokens, as a composition of its own, at the canvas of the presentation. Do not use a stock cover or a template theme with the logo placed on it.
+  why: >-
+    The cover is the first and often the only slide people remember, and a stock cover tells them the presentation is like any other. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states it. It comes from the kit author's internal product plan (graphic design covers presentations among the derived pieces).
+  when_to_break: >-
+    A presentation inside a client's own template (a talk at their event) uses their cover, declared with break-a-rule first.
+  break_effect: >-
+    The talk fits the host's event, and the brand appears in the content instead.
+  test: >-
+    The reviewer checks that the cover is built from the idea and the Brand tokens and is not a stock layout; check-design compares its colors, fonts and symbol with `## Brand`.
+  example: >-
+    A cover where the score-line horizon fills the slide and the title sits on it in the Brand font.
+  counterexample: >-
+    A stock gradient cover from the slide tool with the logo pasted in the corner.

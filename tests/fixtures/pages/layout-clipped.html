@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Layout clipped</title>
+<!-- A collapsed menu (height 0, overflow hidden) holding three 48 px items with more characters than
+     the one visible 16 px paragraph. Only the paragraph is visible, so it is the only block. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; }
+  nav ul { height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; }
+  nav li { font-size: 48px; }
+  p { margin: 32px; }
+</style></head>
+<body>
+<nav><ul><li>First menu item label</li><li>Second menu item label</li><li>Third menu item label</li></ul></nav>
+<p>One visible paragraph.</p>
+</body></html>

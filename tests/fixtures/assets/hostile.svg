@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" onload="top.__lazuliHostile = 'onload'">
+  <!-- Hostile on purpose: nothing here may run, load or reach the network when the symbol is measured. -->
+  <style>@import url("https://example.com/x.css"); .mark { fill: #23399a; }</style>
+  <script>top.__lazuliHostile = "script"; fetch("https://example.com/ran");</script>
+  <iframe xmlns="http://www.w3.org/1999/xhtml" srcdoc="&lt;script&gt;top.__lazuliHostile = 'iframe'&lt;/script&gt;"></iframe>
+  <rect class="mark" x="64" y="64" width="384" height="384"/>
+  <foreignObject x="0" y="0" width="64" height="64"><div xmlns="http://www.w3.org/1999/xhtml">x</div></foreignObject>
+  <image href="https://example.com/x.png" x="0" y="0" width="64" height="64"/>
+  <image xlink:href="https://example.com/y.png" x="448" y="0" width="64" height="64"/>
+  <use href="https://example.com/z.svg#a"/>
+  <rect x="0" y="448" width="64" height="64" fill="#23399a"><set attributeName="fill" to="#ff0000"/></rect>
+  <text x="96" y="300" font-size="64" fill="#ffffff">Lazuli</text>
+</svg>

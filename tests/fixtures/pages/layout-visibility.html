@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Layout visibility</title>
+<!-- A visibility: hidden parent with two paragraphs: one inherits hidden, one is set back to visible
+     and paints, so it is a block. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; }
+  .veil { visibility: hidden; }
+  .shown { visibility: visible; }
+</style></head>
+<body>
+<div class="veil"><p class="hidden">Hidden copy.</p><p class="shown">Shown copy.</p></div>
+</body></html>

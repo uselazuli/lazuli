@@ -1,0 +1,85 @@
+import fs from "node:fs/promises";
+
+// Resolution, not a composition rule: the first view is read as SPACE_CELLS by SPACE_CELLS cells for
+// where its empty space sits.
+const SPACE_CELLS = 3;
+// Listing limit, not a rule cutoff: bleeds and crossings listed (the report notes when it cuts the list).
+const MAX_LISTED = 20;
+
+let script;
+
+const round = (n) => (n === null ? null : Math.round(n * 100) / 100);
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+};
+const unique = (list) => [...new Set(list)];
+
+// First view scale contrast, empty space and focal point; sections and their grid edges; bleeds and crossings.
+// Report shape as in LayoutReport, except sections[].left and sections[].right are
+// number | null: null (and centered false) for a section with no blocks, which uniformGrid leaves out.
+export async function measureLayout(page) {
+  script ??= await fs.readFile(new URL("./in-page/composition.js", import.meta.url), "utf8");
+  const raw = await page.evaluate(`(${script})(${JSON.stringify({ read: "layout", spaceCells: SPACE_CELLS })})`);
+  const { w, h } = raw.viewport;
+  const notes = [];
+
+  // Areas and centers of the first-view blocks are read on their part inside the first view.
+  const areas = raw.clipped.map((c) => c.w * c.h);
+  const sized = raw.blocks.filter((b) => b.sizePx !== null).map((b) => b.sizePx);
+  const textRatio = raw.bodyPx && sized.length ? Math.max(...sized) / raw.bodyPx : null;
+  const areaRatio = areas.length >= 2 ? Math.max(...areas) / median(areas) : null;
+
+  let focal = null;
+  if (areas.length) {
+    // Largest area; ties go to the first block in document order.
+    const order = areas.map((a, i) => i).sort((a, b) => areas[b] - areas[a] || a - b);
+    const top = order[0];
+    const c = raw.clipped[top];
+    focal = {
+      selector: raw.blocks[top].selector,
+      dominance: areas.length >= 2 && areas[order[1]] > 0 ? round(areas[top] / areas[order[1]]) : null,
+      x: round((c.x + c.w / 2) / w),
+      y: round((c.y + c.h / 2) / h),
+    };
+  }
+
+  const emptyCells = raw.emptyCells.map(round);
+  if (raw.ground.length) notes.push(`Covers the whole first view, read as ground and not as a block: ${unique(raw.ground).join(", ")}.`);
+  if (raw.spaces.length) notes.push(`Space blocks are not counted as figure: ${unique(raw.spaces).join(", ")}.`);
+  if (!raw.scrolls) notes.push("The page does not scroll; it was read as one section.");
+  if (raw.noSections && raw.pinnedContent) notes.push("Content sits in a fixed container and was not measured.");
+  const textOnly = raw.sections.filter((s) => s.textOnly).map((s) => s.selector);
+  if (textOnly.length) notes.push(`Grid edges read from text only: ${unique(textOnly).join(", ")}.`);
+  if (raw.sideways) notes.push("The page scrolls sideways; blocks past the edge are not counted as bleeds.");
+  const listed = (list, what) => {
+    const all = unique(list);
+    if (all.length > MAX_LISTED) notes.push(`Showing ${MAX_LISTED} of ${all.length} ${what}.`);
+    return all.slice(0, MAX_LISTED);
+  };
+
+  return {
+    viewport: { w, h },
+    bodyPx: round(raw.bodyPx),
+    blocks: raw.blocks.map((b) => ({ ...b, x: round(b.x), y: round(b.y), w: round(b.w), h: round(b.h), sizePx: round(b.sizePx) })),
+    textRatio: round(textRatio),
+    areaRatio: round(areaRatio),
+    emptyShare: round(raw.emptyShare),
+    emptyCells,
+    emptySpread: round(Math.max(...raw.emptyCells) - Math.min(...raw.emptyCells)),
+    focal,
+    sections: raw.sections.map((s) => ({
+      selector: s.selector,
+      top: round(s.top),
+      height: round(s.height),
+      left: round(s.left),
+      right: round(s.right),
+      centered: s.centered,
+    })),
+    uniformGrid: raw.uniformGrid,
+    bleeds: listed(raw.bleeds, "bleeds"),
+    crossings: listed(raw.crossings, "crossings"),
+    notes,
+  };
+}

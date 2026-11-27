@@ -1,0 +1,7 @@
+[
+  { "prompt": "Fix this SQL query that returns duplicate rows", "expect": null },
+  { "prompt": "Write a Python script that renames files in a folder", "expect": null },
+  { "prompt": "Why is my git rebase failing with a merge conflict?", "expect": null },
+  { "prompt": "Summarize this meeting transcript into a short bulleted list", "expect": null },
+  { "prompt": "Add pagination to the users endpoint of my REST API", "expect": null }
+]

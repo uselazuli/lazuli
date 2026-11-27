@@ -1,0 +1,72 @@
+- id: AU1
+  name: The page declares its language
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Set the lang attribute on the html element to the main language of the page, for example pt-BR or en.
+  why: >-
+    Screen readers pick the voice and pronunciation from the declared language. A Portuguese page read with an English voice is close to unintelligible.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 3.1.1 Language of Page (level A): the default human language of each page can be programmatically determined. Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.lang
+  when_to_break: >-
+    The norm has no exemption for a missing language, and a declared break never waives it. What a designer can vary is which language tag is used (pt-BR or pt, en-US or en), and parts in another language can carry their own lang without changing the page default.
+  break_effect: >-
+    No effect is bought by leaving the language out. A regional tag lets the voice use local pronunciation, a plain tag leaves that to the reader's settings.
+  test: >-
+    The measurer reads the lang attribute of the html element. Fail if it is empty. It does not check that the tag matches the language of the text.
+  example: >-
+    html lang="pt-BR" on a Brazilian Portuguese page.
+  counterexample: >-
+    An html element with no lang on a page written in Portuguese.
+
+- id: AU2
+  name: Link text says where it goes
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Name links by their purpose. Avoid links whose whole name is a generic phrase such as "click here" or "read more", or make sure the surrounding text gives them a clear purpose.
+  why: >-
+    Screen reader users often list all the links of a page out of context. A list of ten "read more" tells them nothing.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Related to WCAG 2.2, success criterion 2.4.4 Link Purpose (In Context) (level A), which requires the purpose of a link to be determined from its text or its programmatic context. Opened 2026-11-25: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html. The criterion does not forbid generic text when context supplies the purpose, and it lists no phrases. The phrase list in the threshold is our claim, so findings are hints.
+  measure: a11y.generic-links
+  threshold:
+    phrases:
+      - click here
+      - here
+      - this link
+      - read more
+      - learn more
+      - more
+      - more info
+      - more information
+      - details
+      - clique aqui
+      - aqui
+      - este link
+      - leia mais
+      - saiba mais
+      - ver mais
+      - mais
+      - mais informações
+      - mais informacoes
+      - detalhes
+  when_to_break: >-
+    A generic link inside a card whose title sits in the same link or in its programmatic context (the criterion accepts purpose from context). What a designer can vary is how the purpose is given: the card title as the link name, visually hidden text after the phrase, or aria-labelledby pointing to the title.
+  break_effect: >-
+    A short "Read more" keeps the layout clean and repeatable, and costs nothing when the context carries the purpose. Without it, people who list links hear a wall of the same words.
+  test: >-
+    The measurer lists links whose accessible name, after lowercasing and trimming punctuation, is exactly one of the phrases in the threshold. Hint for each. It cannot tell whether context supplies the purpose, so a person or the agent decides.
+  example: >-
+    A link named "Read the 2026 annual report".
+  counterexample: >-
+    Ten cards that each end in a link named "Read more".
+

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stacked bars</title>
+<style>body { margin: 0; font-family: Arial, sans-serif; background: #fff; } figure { margin: 40px; }</style>
+</head>
+<body>
+<figure>
+  <svg class="chart" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="Sales by channel">
+    <g class="y-axis" font-size="14" fill="#333333" text-anchor="end" dominant-baseline="central">
+      <text x="60" y="280">0</text><text x="60" y="160">50</text><text x="60" y="40">100</text>
+    </g>
+    <g fill="#1f5fbf">
+      <rect x="100" y="232" width="60" height="48"/><rect x="220" y="208" width="60" height="72"/><rect x="340" y="184" width="60" height="96"/>
+    </g>
+    <g fill="#e07b00">
+      <rect x="100" y="160" width="60" height="72"/><rect x="220" y="112" width="60" height="96"/><rect x="340" y="136" width="60" height="48"/>
+    </g>
+    <g font-size="14" fill="#333333" text-anchor="middle">
+      <text x="130" y="305">Jan</text><text x="250" y="305">Feb</text><text x="370" y="305">Mar</text>
+    </g>
+  </svg>
+</figure>
+</body>
+</html>

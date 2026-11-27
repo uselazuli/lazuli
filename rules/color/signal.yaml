@@ -1,0 +1,189 @@
+- id: ES1
+  name: Follow the signal color convention
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    Follow the signal convention. Error and destructive action are red. Warning is yellow or amber. Success is green. Information is blue or neutral. Prohibition is red with a circular shape, and danger is a yellow triangle with dark. Do not reinvent them (error in purple, success in blue) without a strong reason.
+  why: >-
+    Red for stop, prohibition and error, yellow with black for caution and danger, orange for a very visible alert, and green for cleared and ok are international conventions precisely because they were standardized.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Red s.12 and s.16; ch. Yellow s.9; ch. Green s.21; ch. Orange s.7
+  when_to_break: >-
+    The brand is red or green and the state color collides (see ES6), or a financial market where the local up and down convention differs. The source records red for loss and black for profit in German accounting. Investment apps in Brazil tend to use green for up and red for down (a market hypothesis, to check in a competing product).
+  break_effect: >-
+    The viewer has to stop and decode an unfamiliar signal, so the state feels slower to read and easier to misjudge.
+  test: >-
+    A table of states with color, icon and text. Each color matches the convention or has a written, justified deviation.
+  example: >-
+    A red "Delete account" button, confirmed in a modal.
+  counterexample: >-
+    "Saved successfully" in red because red is the brand color.
+
+- id: ES2
+  name: Never rely on color alone
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    Never rely on color alone. Every state has at least two channels: color plus icon, color plus text, or color plus position. A field with an error gets a colored border, an icon and a written message. A table status is a badge with a word, not only a colored dot.
+  why: >-
+    When color is critical the information must also arrive through another channel. The traffic light solves this with a fixed position and a pictogram.
+  origin: norm
+  source: >-
+    WCAG 2.2, success criterion 1.4.1; Heller, Psychology of Color, ch. Red s.12 (fixed position in the traffic light, pictograms on the pedestrian signal); ch. Gray s.7 (color blindness)
+  when_to_break: >-
+    Not broken for critical states. For redundant decoration (a colored bar on a card that already has a title), it can be.
+  break_effect: >-
+    The viewer gets a quiet, minimal cue where nothing depends on it, which feels clean as long as no state is hidden by it.
+  test: >-
+    Take a grayscale render. Every state is still identifiable without color. Fail if two states look the same.
+  example: >-
+    "Payment declined" with an x icon and a light red background.
+  counterexample: >-
+    A table row that only turns red when overdue.
+
+- id: ES3
+  name: Success and error differ in lightness
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    Make the success green and the error red clearly different in lightness (for example, error much darker than success), on top of the icon (ES2). In charts with two poles, prefer blue against orange over green against red.
+  why: >-
+    The common form of color blindness confuses red and green, which can turn into the same brownish tone. People with it rely on prior knowledge and on lightness.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Gray s.7 (the red and green confusion, and the way a color-blind person compensates with prior knowledge and does not recognize an unexpected color). Blue against orange in charts is our own hypothesis.
+  when_to_break: >-
+    Not broken when the two states appear side by side.
+  break_effect: >-
+    The viewer who cannot tell red from green is forced to read the text, so the state loses speed for them and the icon becomes mandatory.
+  test: >-
+    Simulate deuteranopia and protanopia (browser DevTools, Rendering, Emulate vision deficiencies) and view the render in grayscale. Do success and error stay distinguishable without reading the icon? If not, fail, and the icon stops being optional even after fixing the lightness.
+  example: >-
+    Success #1A7F3C and error #7F1D1D (error much darker) with distinct icons.
+  counterexample: >-
+    Success #1E7B3C and error #B42318 with almost equal lightness and no icon; or dots #15803D (ok), #B45309 (pending) and #DC2626 (error) that turn into the same gray; or #22C55E and #EF4444 with no label.
+
+- id: ES4
+  name: A signal must stand out from its surroundings
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    A signal must contrast with its surroundings, not merely be a strong color. If the interface is already very colorful or the brand uses the state color, give the state another reinforcement (shape, border, position, discreet movement). Before choosing the alert tone, look at the palette around it.
+  why: >-
+    The red of a traffic light was chosen because it is rare in the landscape. Blue is lost in the sky and yellow is confused with street light.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Red s.12 (traffic light colors chosen for contrast with the environment); ch. Yellow s.8 (first rule of signage: contrast with the surroundings)
+  status: hypothesis
+  hypothesis: H9
+  when_to_break: >-
+    It is not broken; the reinforcement is adjusted.
+  break_effect: >-
+    The viewer finds the alert blending into its surroundings, so it feels easy to miss and the state loses its urgency.
+  test: >-
+    Blur the render until the text cannot be read. The error or alert state is still the most salient point of its area. Fail if a neighboring decorative element has equal or greater salience.
+  example: >-
+    In an orange brand app, a warning with an icon and a thick border, not only an orange background.
+  counterexample: >-
+    A red error on a page with a red promotional banner right above it.
+
+- id: ES5
+  name: Warnings are a yellow background with dark text
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    Yellow is the background and dark is the text. A yellow or amber warning is always a light background or an icon, with dark text (very dark brown or near black). Never yellow or light orange text on white. For a high-impact alert (maintenance, physical risk), black on saturated yellow.
+  why: >-
+    Black on yellow is the most legible combination at a distance. Use a light background with dark text, never the reverse, and combine chromatic color with white or black.
+  origin: norm
+  source: >-
+    WCAG 2.2, success criterion 1.4.3; Heller, Psychology of Color, ch. Yellow s.8 (signage rules: maximum contrast, light in the background and dark in the letter, chromatic colors with white or black) and s.9
+  measure: color.contrast
+  threshold: { normal: 4.5, large: 3, minHue: 40, maxHue: 70, minSaturation: 40 }
+  hypothesis: H21
+  hypothesis_keys: [minHue, maxHue, minSaturation]
+  when_to_break: >-
+    In dark mode, yellow may be the color of short text on a dark background, as long as it passes 4.5:1.
+  break_effect: >-
+    The viewer feels a glowing highlight against the dark, which draws the eye to a short piece of text and reads as modern and urgent.
+  test: >-
+    The contrast measurer shows no WCAG failures in the warning components. Also fail if any yellow or light orange text sits on a white or light background, even when it passes by a small margin. check-design applies this rule only to text whose color is yellow or amber (the yellow text band of hypothesis H21: HSL hue 40 to 70 degrees with saturation above 40%, a candidate value, not a norm); when no such text is listed, ES5 is skipped, not passed. The light-background part is checked by eye.
+  example: >-
+    A #FFF4CC band with #5C4400 text and a triangle icon.
+  counterexample: >-
+    "Attention: password expires today" in #FACC15 on white.
+
+- id: ES6
+  name: State colors are for states only
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    Reserve the state tones (error, warning and success tokens) for states only. "New", "promo" and marketing badges use the brand color or their own accent, never the error red. If the brand is red, the error uses a visibly different red (darker) and always carries an icon.
+  why: >-
+    Signal colors lose force when they appear everywhere. Yellow became unpleasant by being the warning color, red is the first color to tire when overused, and the red and orange of excessive advertising came to be ignored.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Yellow s.9; ch. Red s.1 and s.19; ch. Orange s.5
+  when_to_break: >-
+    Retail sales, where discount red is a price convention. Even so, keep it apart from the checkout error red.
+  break_effect: >-
+    The viewer reads red as price and excitement everywhere on the page, so an error loses its distinct, urgent meaning.
+  test: >-
+    Search the CSS and tokens for the error hex. Fail if it appears in a component that is not a state (badge, highlight, illustration). When the brand has the same hue as the error, put the brand button and the error message side by side in the render, in normal and grayscale. If they look like the same color, darken the error or shift its hue, and keep the icon on the error.
+  example: >-
+    A "New" badge in brand violet, with error in a reserved red.
+  counterexample: >-
+    A notification counter, a promotional price and a form error all in the same #EF4444.
+
+- id: ES7
+  name: Severity runs yellow, orange, red
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    For severity (low, medium, high, critical) use the yellow, orange, red progression, with decreasing lightness and growing icons. Do not use this ladder for categories without order (product types), which call for colors with no hierarchy.
+  why: >-
+    Yellow, orange and red form a ladder of intensity (light activity, agitation, peak), with orange as the road between the two.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Orange s.9 (intensification from yellow to red); ch. Red s.4 (the energy chord). The monotonic test is our own hypothesis.
+  when_to_break: >-
+    A scale from good to bad with a positive pole: green to neutral to red, taking the care of ES3.
+  break_effect: >-
+    The viewer reads a good-to-bad scale instead of an alarm ladder, so the positive end feels reassuring rather than merely mild.
+  test: >-
+    Put the levels side by side in grayscale: they should form a monotonic sequence from light to dark. Fail if two neighboring levels look like the same gray.
+  example: >-
+    Risk low #FCD34D, medium #F59E0B, high #EA580C, critical #B91C1C.
+  counterexample: >-
+    Low risk in light red and critical in vivid orange.
+
+- id: ES8
+  name: Few colors in a chart, one highlight
+  area: color
+  moment: signal
+  skill: lazuli-color-states-and-signals
+  rule: >-
+    Use few colors in a chart and one highlight. Secondary series go in neutral (gray with the palette undertone) and the series that tells the story in one strong color. For categories, use as few colors as possible with different lightness and a direct label on the line or bar where possible. If there are many categories, group them or highlight only the ones that matter. Sequential data uses one hue varying in lightness. Diverging data uses two opposite hues (blue against orange) with a neutral in the middle.
+  why: >-
+    Two chromatic colors together get in each other's way, worse at equal intensity, and up close too much color tires.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Yellow s.8 (fourth signage rule, and the difference between seeing from far and from near). Sequential and diverging schemes are our own hypothesis, aligned with common data visualization practice.
+  when_to_break: >-
+    Maps and dashboards with many categories of equal importance. There use patterns, labels and interaction (a filter) instead of more colors.
+  break_effect: >-
+    The viewer must work to tell many equal categories apart, so the chart feels dense and exploratory rather than told as one story.
+  test: >-
+    View the chart in grayscale: is every series still distinguishable or directly labeled? Is the main series the one that stands out most? Fail if not.
+  example: >-
+    This year's revenue in strong blue, earlier years in light gray, a label at the end of each line.
+  counterexample: >-
+    Nine categories in a saturated rainbow with a legend underneath.

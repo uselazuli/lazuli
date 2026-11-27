@@ -1,0 +1,8 @@
+area: content
+title: Content
+summary: "Interface text and voice: generic or long labels, error message parts, one term per thing across screens, and what breaks with longer, Portuguese, empty, single and hundreds of items."
+order: 80
+prefixes: [CW, CV, CR]
+skills:
+  - lazuli-content-interface-writing
+  - lazuli-content-voice

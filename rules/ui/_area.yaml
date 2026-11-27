@@ -1,0 +1,9 @@
+area: ui
+title: UI
+summary: "Pages composed as a whole (moves, grid, scroll as a sequence) and components with every state, looking the same on every screen."
+order: 40
+prefixes: [UC, UG, US, UR]
+skills:
+  - lazuli-ui-composition
+  - lazuli-ui-layout-review
+  - lazuli-ui-states-and-system

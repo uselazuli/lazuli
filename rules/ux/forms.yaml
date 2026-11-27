@@ -1,0 +1,142 @@
+# Forms. What a form asks and how it asks it: labels, input types, autofill tokens, required marks,
+# error links and the number of questions. These rules are for the moment the form is designed.
+# The CLI reads forms without typing into them or submitting them; the reviewer judges the rest.
+# That every field has an accessible name at all is AR1 (accessibility); these rules add the visible design.
+
+- id: XM1
+  name: Every field has a visible label, a placeholder is not one
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Give every field a label that stays visible while the person types, above or beside the field. Placeholder text is not a label and is not the place for hints or examples. That the field has an accessible name at all is AR1; this rule asks that the name be seen.
+  why: >-
+    A placeholder disappears as soon as the person types, so they cannot check their answers, recover from an error or remember what a field wanted; some screen readers do not announce it, and its default gray often fails contrast.
+  origin: source
+  source: >-
+    GOV.UK Design System, Text input, https://design-system.service.gov.uk/components/text-input/ (sections "Labels" and "Avoid placeholder text", opened 2026-11-25): all text inputs must have labels, in most cases visible; do not use placeholder text in place of a label or for hints. Nielsen Norman Group, Placeholders in Form Fields Are Harmful, https://www.nngroup.com/articles/form-design-placeholders/ (sections "Placeholders That Replace Labels" and "Placeholders and Accessibility", opened 2026-11-25). W3C, Understanding SC 3.3.2 Labels or Instructions, https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html (section "Intent", opened 2026-11-25): labels or instructions need to be persistently available; the page does not say a placeholder fails the criterion.
+  when_to_break: >-
+    A single search field in a header, whose purpose the magnifier icon and the button next to it make plain, may show its label only to screen readers, declared with break-a-rule first. AR1 still applies.
+  break_effect: >-
+    The header stays compact, and the cost is small because the field has one well-known purpose.
+  test: >-
+    check-design runs the forms measurer at review (XR1) and lists, as a hint, the fields with no visible label. The reviewer checks floating labels and labels drawn by a script in the capture.
+  example: >-
+    A field labeled "E-mail" above it, with "We only use it to confirm the booking" as a hint below the label.
+  counterexample: >-
+    A field whose only label is the gray text "Your e-mail" inside it, gone at the first keystroke.
+
+- id: XM2
+  name: The input type and keyboard match the data
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Use the input type and the inputmode that match the data, so a phone keyboard shows the right keys: type email for an e-mail, type tel for a phone, inputmode numeric for digits that are not a quantity (a postal code, a document number) and inputmode decimal for amounts with decimals.
+  why: >-
+    The right keyboard saves the person from switching layouts on a phone and cuts typing errors, at no cost on a desktop.
+  origin: source
+  source: >-
+    WHATWG HTML Living Standard, 6.8.9 Input modalities: the inputmode attribute, https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute (opened 2026-11-25): inputmode hints which virtual keyboard to show (text, tel, url, email, numeric, decimal, search, none); without it the browser chooses from the type. GOV.UK Design System, Text input, https://design-system.service.gov.uk/components/text-input/ (sections on numbers, opened 2026-11-25): inputmode numeric for whole numbers, decimal for decimals, and avoid type number unless research shows a need. That a wrong keyboard causes typing errors, and that the right one costs nothing on a desktop, are our claim.
+  when_to_break: >-
+    A field that accepts letters and digits mixed (a promo code, a postal code with letters) keeps the text keyboard, declared with break-a-rule first.
+  break_effect: >-
+    The person can type every character the field accepts without switching keyboards back.
+  test: >-
+    check-design runs the forms measurer at review (XR3) and lists, as a hint, the fields whose name or label reads as e-mail, phone or a number while their type and inputmode do not. The reviewer confirms on a phone width capture.
+  example: >-
+    A CEP field with inputmode numeric and a phone field with type tel.
+  counterexample: >-
+    An e-mail field of type text, so the phone keyboard has no at sign on its first screen.
+
+- id: XM3
+  name: Data about the person carries its autocomplete token
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Every field that collects information about the person (name, e-mail, phone, address, postal code, birthday, company) carries the autocomplete token for its purpose, for example autocomplete="email" or autocomplete="postal-code". Fields about something else (an amount, a message) do not need one.
+  why: >-
+    The token lets the browser fill the field and lets assistive tools show its purpose in a form the person knows, which saves typing, most of all for people with memory or motor disabilities.
+  origin: norm
+  source: >-
+    W3C, Understanding SC 1.3.5 Identify Input Purpose (level AA), https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html (sections "Success Criterion", "Intent" and the note on information about the user, opened 2026-11-25): the purpose of each field collecting information about the user can be programmatically determined; the autocomplete attribute is the technique; fields not about the user need not expose it. WHATWG HTML Living Standard, 4.10.19.7.1 Autofilling form controls: the autocomplete attribute, https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill (opened 2026-11-25): the token list, among them name, given-name, family-name, email, tel, tel-national, street-address, address-line1, postal-code, address-level2, organization, bday. GOV.UK Design System, Text input, https://design-system.service.gov.uk/components/text-input/ (section on autocomplete, opened 2026-11-25).
+  when_to_break: >-
+    The criterion leaves no room for a field about the person: a declared break never waives it. A form may still turn browser autofill off for one field (a one-time code) when that field is not information about the person.
+  break_effect: >-
+    No effect is bought by leaving the token out of a personal field; the person types again what the browser already knows.
+  test: >-
+    check-design runs the forms measurer at review (XR2) and lists, as a hint, the fields whose name or label reads as personal data and that carry no matching token (reading the purpose from words is a guess). The reviewer confirms each one.
+  example: >-
+    input type email autocomplete email, and a CEP field with autocomplete postal-code.
+  counterexample: >-
+    A delivery form whose name, phone and address fields carry no autocomplete attribute.
+
+- id: XM4
+  name: Required and optional are marked one way across the form
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Mark required or optional fields in one way, in the label, the same on every step of the form. Mark the smaller group: when most fields are required, mark the optional ones with "(optional)"; when most are optional, mark the required ones with the word "(required)" in the label, not an asterisk alone (GOV.UK, the source below, marks only optional fields and never uses asterisks; marking required fields at all is our departure from it). Never mix both kinds of mark in one form.
+  why: >-
+    A consistent mark lets the person see at a glance what they may skip; marking the smaller group keeps the labels quiet. A mark that changes between steps makes them guess. (the last two clauses are our claim)
+  origin: source
+  source: >-
+    GOV.UK Design System, Question pages, https://design-system.service.gov.uk/patterns/question-pages/ (section on optional and mandatory fields, opened 2026-11-25): add "(optional)" to the label of optional fields and never mark mandatory fields with asterisks. W3C, Understanding SC 3.3.2 Labels or Instructions, https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html (techniques H90 and ARIA2, opened 2026-11-25): required controls can be indicated in the label or legend. Marking the smaller group, and allowing a required mark when required fields are few, are our claim and depart from GOV.UK, which marks only optional fields.
+  when_to_break: >-
+    A form where every field is required may carry no mark at all, with one line above the form saying so, declared with break-a-rule first.
+  break_effect: >-
+    The labels stay clean, and the one line does the work of every mark.
+  test: >-
+    check-design runs the forms measurer at review (XR4) and lists, as a hint, forms that mix required and optional marks. The reviewer checks that the mark is the same on every step.
+  example: >-
+    A signup of five required fields and one field labeled "Company (optional)".
+  counterexample: >-
+    A form with asterisks on some required fields, "(optional)" on one field and no mark on the rest.
+
+- id: XM5
+  name: An error message is tied to its field and says the fix
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Tie each error message to its field in the markup, with aria-describedby (listing the hint and the error) or with aria-errormessage on a field marked aria-invalid, and write the message so it says how to fix the answer. XF6 covers where the message sits and that the input is kept.
+  why: >-
+    A message that is linked is read out when the person reaches the field, so a screen reader user hears the problem where it is; a message that names the fix saves them a guess.
+  origin: source
+  source: >-
+    W3C, WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/ (property definitions aria-describedby and aria-errormessage, opened 2026-11-25): aria-describedby identifies the element or elements that describe the object; aria-errormessage identifies the element that provides an error message for an object, see aria-invalid. GOV.UK Design System, Error message, https://design-system.service.gov.uk/components/error-message/ (opened 2026-11-25): explain what went wrong and how to fix it; the examples link hint and error to the input with aria-describedby. W3C, Understanding SC 3.3.3 Error Suggestion, https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html (opened 2026-11-25): a known correction is suggested. That a linked message is read out at the field is our claim about screen readers.
+  when_to_break: >-
+    None that the person benefits from: an error the form detects is always tied to its field. What a designer can vary is the wording and whether a summary at the top repeats it.
+  break_effect: >-
+    No effect is bought by an unlinked message.
+  test: >-
+    check-design runs the forms measurer at review (XR5) on a rendered error state (staged on a local run) and lists, as a hint, invalid fields with no linked message. The reviewer reads each message for the fix.
+  example: >-
+    An e-mail field with aria-invalid true and aria-describedby pointing to "Enter an e-mail address in the correct format, like name@example.com".
+  counterexample: >-
+    A red "Required" paragraph at the end of the form, not linked to any field.
+
+- id: XM6
+  name: Ask only what the task needs
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Keep in the form only the fields the task needs; each other field goes, or moves after the task (XF7), or becomes optional and marked so (XM4). Before adding a field, write why it is asked. XF2 applies the same test to the steps of the whole flow.
+  why: >-
+    Every field is work the person must do before the task is done, and a form that looks long is abandoned before it is started. (the second clause is our claim)
+  origin: source
+  source: >-
+    GOV.UK Design System, Question pages, https://design-system.service.gov.uk/patterns/question-pages/ (section on asking only what you need, opened 2026-11-25): make sure you know why you are asking every question and check each is needed with a question protocol. GOV.UK Service Manual, Designing good questions, https://www.gov.uk/service-manual/design/designing-good-questions (opened 2026-11-25): know why you are asking every question. No opened page gives a number of fields; any count the kit uses is a hypothesis.
+  when_to_break: >-
+    A form whose task is the information itself (an insurance quote, a tax return) asks many questions, declared with break-a-rule first, split into short steps.
+  break_effect: >-
+    The person gets an exact answer at the end, and the steps keep the length from showing all at once.
+  test: >-
+    check-design runs the forms measurer at review (XR6) and gives a hint when a form asks many questions. The reviewer checks that each field has a written reason.
+  example: >-
+    A newsletter signup with one e-mail field.
+  counterexample: >-
+    A newsletter signup asking for name, phone, city and date of birth.

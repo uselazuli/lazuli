@@ -1,0 +1,170 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { recordBreak } from "../src/commands/record-log.mjs";
+import { parseLazuliMd } from "../src/project/lazuli-md.mjs";
+import { gateStatus } from "../src/project/gate.mjs";
+import { targetKey } from "../src/project/match.mjs";
+import { appendRecord } from "../src/project/records.mjs";
+
+const MIN = 60000;
+const DASH = String.fromCharCode(0x2014);
+
+function lazuli({ target = "./index.html" } = {}) {
+  return ["# LAZULI.md", "", "## Mode", "", "delegate", "", "## Goals", "", "- Piece: Home", ...(target ? [`  - Target: ${target}`] : []), "  - Understand: a", "  - Feel: b", "  - Do: c", "", "## Breaks", "", "## Decisions", ""].join("\n");
+}
+
+async function withProject(opts, fn) {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli record log "));
+  try {
+    await fs.writeFile(path.join(cwd, "LAZULI.md"), lazuli(opts));
+    await fs.writeFile(path.join(cwd, "index.html"), "<p>x</p>");
+    const old = new Date(Date.now() - 30 * MIN);
+    await fs.utimes(path.join(cwd, "index.html"), old, old);
+    await fn(cwd);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+}
+
+// A capture of ./index.html taken at capturedAt, with its first look and a review that judged Home.
+async function reviewAt(cwd, capturedAt, { captureId = "20261126T100000000Z", verdict = "approve", feel = "met" } = {}) {
+  const key = targetKey("./index.html", cwd);
+  const dir = path.join(cwd, ".lazuli", "captures", key, captureId);
+  await fs.mkdir(dir, { recursive: true });
+  const manifest = { target: "./index.html", key, captureId, capturedAt: capturedAt.toISOString(), widths: [1440], dir: path.relative(cwd, dir), targetFile: "index.html", blind: { token: "aaaaaaaaaaaa", dir: path.join(os.tmpdir(), "lz-log-none"), prompt: "x", images: {} } };
+  await fs.writeFile(path.join(dir, "capture.json"), JSON.stringify(manifest));
+  await appendRecord({ cwd, kind: "first-look", data: { captureId, reader: "fresh agent", answers: [{ width: 1440, about: "a", mainAction: "b", feeling: "c" }] } });
+  await appendRecord({ cwd, kind: "review", data: { captureId, reviewer: "fresh agent", verdict, idea: "none", goals: [{ piece: "Home", understand: "met", feel, do: "met", evidence: "seen" }], fixes: verdict === "approve" ? [] : ["one change"] } });
+}
+
+const trying = (cwd, extra = {}) => recordBreak({ cwd, rule: "PA4", piece: "Home", effect: "The blue carries the brand.", check: "The reviewer sees the blue as the brand.", status: "trying", ...extra });
+const keep = (cwd, extra = {}) => recordBreak({ cwd, rule: "PA4", piece: "Home", status: "kept", ...extra });
+const statusOf = async (cwd) => parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).breaks.map((b) => b.status);
+
+async function refused(promise, pattern) {
+  await assert.rejects(promise, (err) => {
+    assert.equal(err.code, "RECORD_INVALID");
+    assert.match(err.message, pattern);
+    assert.ok(!err.message.includes(DASH));
+    return true;
+  });
+}
+
+test("kept with no review after the break was set is refused and nothing is written", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    const before = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    await refused(keep(cwd), /^Break PA4 on Home cannot be kept yet: no review of this piece was recorded on a capture taken after the break was last set\. Run review-design/);
+    assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
+  });
+});
+
+test("a review of a capture taken before the break was set does not count", async () => {
+  await withProject({}, async (cwd) => {
+    await reviewAt(cwd, new Date(Date.now() - 5 * MIN));
+    await trying(cwd);
+    await refused(keep(cwd), /no review of this piece was recorded on a capture taken after/);
+    assert.deepEqual(await statusOf(cwd), ["trying"]);
+  });
+});
+
+test("trying, then a review, then kept: written, and the gate passes", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    await reviewAt(cwd, new Date(Date.now() + 1000));
+    // The capture is in the future of the stamp but the page file is older than it, so the review stays fresh.
+    const r = await keep(cwd);
+    assert.equal(r.status, "kept");
+    assert.deepEqual(await statusOf(cwd), ["kept"]);
+    const md = parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"));
+    assert.equal((await gateStatus({ cwd, md })).passed, true);
+    // Kept again with nothing changed is a no-op, not a new refusal.
+    await keep(cwd);
+    assert.deepEqual(await statusOf(cwd), ["kept"]);
+  });
+});
+
+test("setting the break again after the review asks for a new review", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    await reviewAt(cwd, new Date(Date.now() + 1000));
+    await new Promise((r) => setTimeout(r, 1100));
+    await trying(cwd, { effect: "A new effect." });
+    await refused(keep(cwd), /no review of this piece was recorded/);
+  });
+});
+
+test("kept that changes the effect or the check is refused", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    await reviewAt(cwd, new Date(Date.now() + 1000));
+    await refused(keep(cwd, { effect: "Something else." }), /the effect would change\. Record the change with --status trying/);
+    await refused(keep(cwd, { effect: "Something else.", check: "Other." }), /the effect and check would change/);
+    assert.deepEqual(await statusOf(cwd), ["trying"]);
+  });
+});
+
+test("a break that was never recorded cannot start as kept", async () => {
+  await withProject({}, async (cwd) => {
+    await refused(keep(cwd, { effect: "e", check: "c" }), /record it with --status trying first/);
+    assert.deepEqual(await statusOf(cwd), []);
+  });
+});
+
+test("a break written without record-break has no time and is refused until set again", async () => {
+  await withProject({}, async (cwd) => {
+    const file = path.join(cwd, "LAZULI.md");
+    await fs.writeFile(file, (await fs.readFile(file, "utf8")).replace("## Breaks\n", "## Breaks\n\n- Rule: PA4\n  - Piece: Home\n  - Effect: e\n  - Check: c\n  - Status: trying\n"));
+    await reviewAt(cwd, new Date(Date.now() + 1000));
+    await refused(keep(cwd), /Lazuli has no record of when this break was last set\. Run record-break again with --status trying/);
+  });
+});
+
+test("a piece with no Target cannot keep a break", async () => {
+  await withProject({ target: null }, async (cwd) => {
+    await trying(cwd);
+    await refused(keep(cwd), /"Home" has no Target, so no review can check the declared effect/);
+  });
+});
+
+test("reverted needs no review", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    await recordBreak({ cwd, rule: "PA4", piece: "Home", status: "reverted" });
+    assert.deepEqual(await statusOf(cwd), ["reverted"]);
+  });
+});
+
+test("a breaks.json that holds no times is read as empty, never as a crash", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    for (const text of ['{"breaks": null}', "[1]", "{ not json"]) {
+      await fs.writeFile(path.join(cwd, ".lazuli", "breaks.json"), text);
+      await refused(keep(cwd), /Lazuli has no record of when this break was last set/);
+    }
+  });
+});
+
+test("a reverted break cannot go straight to kept", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    await recordBreak({ cwd, rule: "PA4", piece: "Home", status: "reverted" });
+    await reviewAt(cwd, new Date(Date.now() + 1000));
+    await refused(keep(cwd), /cannot be kept yet: it is reverted\. Set it to trying again with record-break --status trying/);
+    assert.deepEqual(await statusOf(cwd), ["reverted"]);
+  });
+});
+
+test("a latest review with verdict redo or a missed level does not let the break be kept", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    await reviewAt(cwd, new Date(Date.now() + 1000), { verdict: "redo" });
+    await refused(keep(cwd), /the latest review of this piece has verdict redo/);
+    await reviewAt(cwd, new Date(Date.now() + 2000), { captureId: "20261126T110000000Z", verdict: "fix", feel: "missed" });
+    await refused(keep(cwd), /the latest review judged feel missed for this piece/);
+    assert.deepEqual(await statusOf(cwd), ["trying"]);
+  });
+});

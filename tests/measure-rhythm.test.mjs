@@ -1,0 +1,245 @@
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
+import { openTarget } from "../src/browser.mjs";
+import { measureRhythm } from "../src/measure/rhythm.mjs";
+import { rhythmEvaluators } from "../src/report/evaluators/rhythm.mjs";
+import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
+
+// Stub thresholds (not kit data) chosen to sit between the fixtures' built values.
+const stubs = parse(await fs.readFile(new URL("../scripts/stub-rules/rhythm.yaml", import.meta.url), "utf8"));
+const stub = (id) => stubs.find((r) => r.measure === id);
+const NO_SCROLL = "The page does not scroll; rhythm was read on one viewport.";
+const FIXED = "Content sits in a fixed container and was not measured.";
+
+let browser;
+before(async () => {
+  if (noBrowser) return;
+  browser = await sharedBrowser();
+});
+
+async function measure(name, ctx, width = 1400) {
+  const file = fileURLToPath(new URL(`./fixtures/pages/${name}`, import.meta.url));
+  const page = await openTarget(browser, file, width);
+  try {
+    return await measureRhythm(page, ctx);
+  } finally {
+    await page.context().close();
+  }
+}
+
+const goal = (piece, map) => ({ piece, target: null, understand: "", feel: "", do: "", rhythm: map });
+const level = (id, r) => rhythmEvaluators[id](stub(id), { width: 1400, rhythm: r })?.level ?? null;
+const finding = (id, r) => rhythmEvaluators[id](stub(id), { width: 1400, rhythm: r });
+
+test("rhythm-sequence: five sections at their built heights, climax on the third", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html");
+  assert.equal(r.sections.length, 5, JSON.stringify(r.sections));
+  const built = [1, 0.5, 1.5, 1, 0.6];
+  r.sections.forEach((s, i) => assert.ok(Math.abs(s.heightVh - built[i]) <= 0.01, `${i}: ${s.heightVh}`));
+  assert.equal(r.climax.index, 2);
+  assert.equal(r.sections[2].scale, 10);
+  assert.equal(r.steps.length, Math.ceil(r.measuredPx / r.viewportPx));
+  // Built density order (see the fixture comment): fourth < first < third < fifth < second.
+  const d = r.sections.map((s) => s.density);
+  assert.ok(d[3] < d[0] && d[0] < d[2] && d[2] < d[4] && d[4] < d[1], JSON.stringify(d));
+  assert.equal(r.declared, null);
+  assert.equal(r.hasGoal, false);
+  assert.equal(level("rhythm.map", r), null);
+  assert.equal(level("rhythm.climax", r), null);
+  assert.equal(level("rhythm.pace", r), "pass");
+});
+
+test("rhythm-sequence: a map that matches passes; a climax declared first hints", { skip: noBrowser }, async () => {
+  const goals = [goal("Home", ["breathe", "accelerate", "climax", "breathe", "steady"])];
+  const copy = structuredClone(goals);
+  const r = await measure("rhythm-sequence.html", { goals });
+  assert.deepEqual(goals, copy, "ctx.goals is read-only");
+  assert.deepEqual(r.declared, { piece: "Home", beats: ["breathe", "accelerate", "climax", "breathe", "steady"] });
+  assert.equal(r.hasGoal, true);
+  assert.equal(level("rhythm.map", r), "pass");
+  assert.equal(level("rhythm.climax", r), "pass");
+
+  const early = await measure("rhythm-sequence.html", { goals: [goal("Home", ["climax", "breathe", "breathe", "breathe", "steady"])] });
+  const f = finding("rhythm.climax", early);
+  assert.equal(f.level, "hint");
+  assert.ok(f.message.includes("10%") && f.message.includes("49%"), f.message);
+});
+
+test("rhythm-sequence: a map of 3 beats names both counts; the climax still runs", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html", { goals: [goal("Home", ["breathe", "climax", "steady"])] });
+  const f = finding("rhythm.map", r);
+  assert.equal(f.level, "hint");
+  assert.equal(f.message, "The map declares 3 beats and the page has 5 sections.");
+  assert.equal(f.evidence.length, 5);
+  assert.match(f.evidence[2], /^section\.s3: 1\.5 viewports, density [0-9.]+, scale 10$/);
+  assert.notEqual(finding("rhythm.climax", r), null);
+});
+
+test("two goals with different maps: the first is used and a note names both", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html", {
+    goals: [goal("Home", ["breathe", "accelerate", "climax", "breathe", "steady"]), goal("Landing", ["climax", "steady"])],
+  });
+  assert.equal(r.declared.piece, "Home");
+  assert.ok(r.notes.includes("Goals Home and Landing declare different rhythm maps for this page; Home was used."), JSON.stringify(r.notes));
+});
+
+test("a goal without a map: rhythm.map asks for one", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html", { goals: [goal("Home", null)] });
+  const f = finding("rhythm.map", r);
+  assert.equal(f.level, "hint");
+  assert.equal(f.message, "No rhythm map is declared for this page. Add a Rhythm line under its goal in LAZULI.md.");
+});
+
+test("rhythm-flat: four equal sections give a pace hint", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-flat.html");
+  assert.equal(r.sections.length, 4);
+  assert.equal(level("rhythm.pace", r), "hint");
+});
+
+test("rhythm-divs: four sections under div wrappers, the sticky header in no section and no step", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-divs.html");
+  assert.deepEqual(r.sections.map((s) => s.selector), ["div.block", "div.block", "div.block", "div.block"]);
+  assert.equal(r.steps.length, Math.ceil(r.measuredPx / r.viewportPx));
+  assert.equal(r.steps.at(-1).density, 0);
+  // Counted, the header's 64 px image alone would cover 64/900 of the first step.
+  assert.ok(r.steps[0].density < 64 / 900, JSON.stringify(r.steps[0]));
+});
+
+test("app shell: one synthetic body section, two notes, no pace finding, no throw", { skip: noBrowser }, async () => {
+  const r = await measure("type-app-shell.html", { goals: [goal("App", null)] }, 1000);
+  assert.equal(r.sections.length, 1);
+  assert.deepEqual(r.sections[0], { selector: "body", top: 0, height: r.pageHeightPx, heightVh: r.sections[0].heightVh, density: 0, scale: null });
+  assert.ok(r.notes.includes(NO_SCROLL), JSON.stringify(r.notes));
+  assert.ok(r.notes.includes(FIXED), JSON.stringify(r.notes));
+  assert.equal(r.climax, null);
+  assert.equal(level("rhythm.pace", r), null);
+  assert.equal(level("rhythm.map", r), null, "no map hint on a page that does not scroll");
+  assert.equal(level("rhythm.climax", r), null);
+});
+
+test("a page taller than the cap is read to the cap, with a note", { skip: noBrowser }, async () => {
+  const r = await measure("very-tall.html");
+  assert.ok(r.pageHeightPx > r.measuredPx, JSON.stringify({ page: r.pageHeightPx, measured: r.measuredPx }));
+  assert.equal(r.measuredPx, 10000);
+  assert.equal(r.steps.length, Math.ceil(r.measuredPx / r.viewportPx));
+  assert.ok(r.sections.every((s) => s.top < r.measuredPx));
+  assert.ok(r.notes.some((n) => n.startsWith(`The page is ${r.pageHeightPx} px tall; rhythm was read on the first 10000 px`)), JSON.stringify(r.notes));
+});
+
+test("a page that does not scroll but has text: a climax is read, rhythm.climax gives no finding", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-short.html", { goals: [goal("Post", ["climax", "steady"])] });
+  assert.ok(r.notes.includes(NO_SCROLL), JSON.stringify(r.notes));
+  assert.deepEqual(r.sections.map((s) => s.selector), ["body"]);
+  assert.equal(r.sections[0].scale, 3);
+  assert.notEqual(r.climax, null);
+  assert.equal(level("rhythm.climax", r), null);
+  assert.equal(level("rhythm.map", r), null);
+});
+
+test("sections below the cap are not read: a note names the cap and the count, map and climax give no finding", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-tall.html", { goals: [goal("Long", ["breathe", "breathe", "breathe", "breathe", "breathe", "climax", "steady", "steady", "steady", "steady", "steady", "steady"])] });
+  assert.equal(r.pageHeightPx, 12000);
+  assert.equal(r.measuredPx, 10000);
+  assert.equal(r.sections.length, 10);
+  assert.ok(
+    r.notes.includes("The page is taller than 10000 px; 2 sections below it were not read, so the rhythm was not compared with the map."),
+    JSON.stringify(r.notes),
+  );
+  assert.notEqual(r.climax, null);
+  assert.equal(level("rhythm.map", r), null);
+  assert.equal(level("rhythm.climax", r), null);
+});
+
+test("the measurer gives the same report twice", { skip: noBrowser }, async () => {
+  assert.deepEqual(await measure("rhythm-sequence.html"), await measure("rhythm-sequence.html"));
+});
+
+// ---- evaluator unit tests ----
+const rule = (id, threshold) => ({ id: "U1", name: "Stub", area: "ui", measure: id, origin: "hypothesis", status: "hypothesis", threshold });
+const sec = (i, heightVh, density, scale) => ({ selector: `section.s${i}`, top: i * 900, height: heightVh * 900, heightVh, density, scale });
+const report = (over) => ({
+  width: 1000,
+  rhythm: {
+    viewportPx: 900, pageHeightPx: 3600, measuredPx: 3600,
+    sections: [sec(0, 1, 0.1, 2), sec(1, 1, 0.1, 1), sec(2, 1, 0.1, 1), sec(3, 1, 0.1, 1)],
+    steps: [], climax: { index: 0, position: 0.125 }, declared: null, hasGoal: false, notes: [],
+    ...over,
+  },
+});
+const pace = { minSections: 3, minHeightRatio: 1.5, minDensityRatio: 1.5 };
+
+test("evaluator: pace is null without a threshold or below minSections", () => {
+  assert.equal(rhythmEvaluators["rhythm.pace"](rule("rhythm.pace"), report({})), null);
+  assert.equal(rhythmEvaluators["rhythm.pace"](rule("rhythm.pace", pace), report({ sections: [sec(0, 1, 0.1, 1), sec(1, 3, 0.5, 1)] })), null);
+});
+
+test("evaluator: pace hints only when heights and densities both stay close; a sparsest density of 0 counts as above", () => {
+  const f = (sections) => rhythmEvaluators["rhythm.pace"](rule("rhythm.pace", pace), report({ sections })).level;
+  assert.equal(f([sec(0, 1, 0.1, 1), sec(1, 1, 0.1, 1), sec(2, 1, 0.1, 1)]), "hint");
+  assert.equal(f([sec(0, 1, 0.1, 1), sec(1, 2, 0.1, 1), sec(2, 1, 0.1, 1)]), "pass");
+  assert.equal(f([sec(0, 1, 0.1, 1), sec(1, 1, 0.3, 1), sec(2, 1, 0.1, 1)]), "pass");
+  assert.equal(f([sec(0, 1, 0, 1), sec(1, 1, 0.1, 1), sec(2, 1, 0.1, 1)]), "pass");
+  assert.equal(f([sec(0, 1, 0, 1), sec(1, 1, 0, 1), sec(2, 1, 0, 1)]), "pass");
+});
+
+test("evaluator: pace decides a sparsest density of 0 on the raw densities, not on the rounded ones", () => {
+  const f = (densityRaw) => rhythmEvaluators["rhythm.pace"](rule("rhythm.pace", pace), report({ sections: [sec(0, 1, 0, 1), sec(1, 1, 0, 1), sec(2, 1, 0, 1)], densityRaw })).level;
+  // Each rounds to 0, but none is 0: the densities stay close, so the pace is one beat.
+  assert.equal(f([0.0004, 0.0004, 0.0004]), "hint");
+  // A raw 0 still counts as above the cutoff.
+  assert.equal(f([0, 0.0004, 0.0004]), "pass");
+});
+
+test("the rhythm report carries the raw density of each section for the pace check", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html");
+  assert.equal(r.densityRaw.length, r.sections.length);
+  r.sections.forEach((s, i) => assert.equal(Math.round(r.densityRaw[i] * 1000) / 1000, s.density, s.selector));
+});
+
+test("evaluator: map is null with no map and no goal, and on a page that does not scroll", () => {
+  const m = rhythmEvaluators["rhythm.map"];
+  assert.equal(m(rule("rhythm.map"), report({})), null);
+  assert.equal(m(rule("rhythm.map"), report({ hasGoal: true, notes: [NO_SCROLL] })), null);
+  assert.equal(m(rule("rhythm.map"), report({ hasGoal: true })).level, "hint");
+});
+
+test("evaluator: map and climax are null when sections below the cap were not read; climax is null on a page that does not scroll", () => {
+  const declared = { piece: "Home", beats: ["climax", "steady", "steady", "steady"] };
+  const capped = "The page is taller than 10000 px; 3 sections below it were not read, so the rhythm was not compared with the map.";
+  assert.equal(rhythmEvaluators["rhythm.map"](rule("rhythm.map"), report({ declared, hasGoal: true, notes: [capped] })), null);
+  assert.equal(rhythmEvaluators["rhythm.climax"](rule("rhythm.climax", { maxShift: 0.2 }), report({ declared, hasGoal: true, notes: [capped] })), null);
+  assert.equal(rhythmEvaluators["rhythm.climax"](rule("rhythm.climax", { maxShift: 0.2 }), report({ declared, hasGoal: true, notes: [NO_SCROLL] })), null);
+  assert.equal(rhythmEvaluators["rhythm.climax"](rule("rhythm.climax", { maxShift: 0.2 }), report({ declared, hasGoal: true })).level, "pass");
+});
+
+test("evaluator: map evidence beyond the display limit ends with a count line", () => {
+  const sections = [0, 1, 2, 3, 4, 5, 6].map((i) => sec(i, 1, 0.1, 1));
+  const f = rhythmEvaluators["rhythm.map"](rule("rhythm.map"), report({ sections, hasGoal: true, declared: { piece: "Home", beats: ["climax", "steady"] } }));
+  assert.equal(f.message, "The map declares 2 beats and the page has 7 sections.");
+  assert.equal(f.evidence.length, 6);
+  assert.equal(f.evidence[5], "and 2 more");
+});
+
+test("evaluator: map hints on a breathe section above the median density and an accelerate one below", () => {
+  const sections = [sec(0, 1, 0.5, 1), sec(1, 1, 0.1, 1), sec(2, 1, 0.3, 3), sec(3, 1, 0.2, 1)];
+  const f = rhythmEvaluators["rhythm.map"](rule("rhythm.map"), report({ sections, hasGoal: true, declared: { piece: "Home", beats: ["breathe", "accelerate", "climax", "steady"] } }));
+  assert.equal(f.level, "hint");
+  assert.equal(f.evidence.length, 2);
+  assert.ok(f.evidence[0].startsWith("section.s0:") && f.evidence[1].startsWith("section.s1:"), JSON.stringify(f.evidence));
+});
+
+test("evaluator: climax is null without a map or a climax, compares by scroll position not index", () => {
+  const c = rhythmEvaluators["rhythm.climax"];
+  const t = { maxShift: 0.2 };
+  assert.equal(c(rule("rhythm.climax", t), report({})), null);
+  assert.equal(c(rule("rhythm.climax", t), report({ climax: null, declared: { piece: "Home", beats: ["climax", "steady"] } })), null);
+  assert.equal(c(rule("rhythm.climax"), report({ declared: { piece: "Home", beats: ["climax", "steady"] } })), null);
+  // Two beats, climax first: declared 25%; measured 12.5% passes, 60% hints.
+  assert.equal(c(rule("rhythm.climax", t), report({ declared: { piece: "Home", beats: ["climax", "steady"] } })).level, "pass");
+  const f = c(rule("rhythm.climax", t), report({ climax: { index: 2, position: 0.6 }, declared: { piece: "Home", beats: ["climax", "steady"] } }));
+  assert.equal(f.level, "hint");
+  assert.ok(f.message.includes("25%") && f.message.includes("60%"), f.message);
+});

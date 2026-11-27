@@ -1,0 +1,143 @@
+# Microinteractions. The small motion that answers a hover, a press, a focus or a result. These rules are for
+# the moment the motion is made. The reviewer judges them from the code and the filmstrip; check-design --area
+# motion records the timeline, and the review rules (review.yaml) read it.
+
+- id: MI1
+  name: Every microinteraction answers something the person did
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Give motion to a control only as an answer to something the person did or to its result: a hover, a press, a focus, a value saved, an item added. Before animating, name the action it answers in one line. Motion that answers nothing (a button that wobbles on its own, an icon that spins at rest) is not added.
+  why: >-
+    Motion draws the eye. When it answers an action, it tells the person the interface heard them; when it answers nothing, it pulls attention away from the task and teaches people to ignore motion, including the motion that matters. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It comes from the kit author's internal product plan (motion row: microinteractions, award level "motion that explains the interface"). Related reading, not the source of the rule: W3C, Understanding SC 2.2.2 Pause, Stop, Hide, https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html (section "Intent", opened 2026-11-26) says moving content can be a severe distraction for some people.
+  when_to_break: >-
+    A brand moment that is meant to be looked at, not used (a mascot in an empty state, a logo reveal), may move without an action, declared with break-a-rule first, and still stops on its own or has a pause control.
+  break_effect: >-
+    The moment carries personality where there is nothing to do, at the cost of attention wherever it sits next to a task.
+  test: >-
+    The reviewer lists every animated control in the code and names the action each answers; an animation with no action named is a finding.
+  example: >-
+    A save button whose check mark draws in after the server answers, and nothing moves before the press.
+  counterexample: >-
+    A call to action that pulses forever to attract clicks.
+
+- id: MI2
+  name: Short enough that the next action never waits
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    A microinteraction is short enough that the person's next action never waits on it: the control can be used again, and the next control can be reached, while or right after it plays. Keep feedback on a small control the shortest of the motion vocabulary (MI5) and never make a click wait for an animation to finish. The cutoff the kit uses is the hypothesis H1 in `HYPOTHESES.md` of this area.
+  why: >-
+    Feedback that outlasts the action makes a fast person wait and reads as a slow interface, even when the work behind it is done. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim: the limit is the round starting value of H1, set before any page was measured. Related reading, not the source of the limit and never a reason to move it: Nielsen Norman Group, Page Laubheimer, Executing UX Animations: Duration and Motion Characteristics, https://www.nngroup.com/articles/animation-duration/ (section "Animation Duration", opened 2026-11-26) gives a range for most UI animations and says small feedback should feel immediate; IBM Carbon Design System, Motion, https://carbondesignsystem.com/elements/motion/overview/ (section "Duration", opened 2026-11-26) names its shortest duration tokens for microinteractions such as a button and a toggle.
+  when_to_break: >-
+    A microinteraction that reports a slow result (an upload that finishes) may play longer, declared with break-a-rule first, as long as the control stays usable while it plays.
+  break_effect: >-
+    The result gets a moment of its own, and nothing waits on it because the control is free.
+  test: >-
+    The reviewer reads the duration and delay of each microinteraction in the code against H1 and tries the next action while it plays; check-design --area motion records the length of each microinteraction (MR1).
+  example: >-
+    A toggle whose knob slides with the shortest duration token of the vocabulary, and a second tap during the slide is taken at once.
+  counterexample: >-
+    A like button that runs a long burst animation and ignores taps until it ends.
+
+- id: MI3
+  name: The state change reads without the motion
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Motion adds to a visible state; it never is the state. The end state of every microinteraction (pressed, selected, open, saved, error) is visible at rest, designed with `lazuli-ui-states-and-system`, so with reduced motion or with the motion skipped the person loses nothing but the movement.
+  why: >-
+    A state that exists only while something moves is missed by anyone who looked away, by reduced motion and by a slow device that drops the frames. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. Related reading, not the source of the rule: W3C, Understanding SC 2.3.3 Animation from Interactions (level AAA, not a norm here), https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html (sections "Intent" and "Key Terms", opened 2026-11-26) says motion animation triggered by interaction can be disabled unless it is essential, and defines essential as what, if removed, would fundamentally change the information or functionality.
+  when_to_break: >-
+    Never for a state the person must know (an error, a saved value). A purely decorative flourish on top of a state that already reads may be skipped by this rule because it carries no state at all.
+  break_effect: >-
+    None to buy: a state carried only by motion is a state some people never see.
+  test: >-
+    The reviewer looks at the screenshot of each end state with motion turned off and names the state from the still image; the reduced motion run of check-design --area motion (MT6) shows what still moves.
+  example: >-
+    A selected tab that slides its underline and, at rest, keeps the underline and a bolder label.
+  counterexample: >-
+    A form that shakes on an error and shows no message once the shake ends.
+
+- id: MI4
+  name: Animate transform and opacity, not layout
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Move, scale, rotate and fade with `transform` and `opacity`. Do not animate properties that trigger layout or paint (width, height, top, left, margin, padding, font-size) unless the effect cannot be made otherwise, and then say so in the code.
+  why: >-
+    Transform and opacity can be animated at the composite stage without recomputing layout, while layout properties make the browser lay out and paint again on every frame, which drops frames and pushes other content around.
+  origin: source
+  source: >-
+    web.dev, How to create high-performance CSS animations, https://web.dev/articles/animations-guide (sections "Avoid properties that trigger layout or paint", "Check whether an animation triggers layout" and "Animate at the composite stage", opened 2026-11-26): restrict animations to opacity and transform where possible, avoid any property that triggers layout or paint unless it is absolutely necessary, and an animation that moves an element using something other than transform is likely to be slow. web.dev, Optimize Cumulative Layout Shift, https://web.dev/articles/optimize-cls (section on animations, opened 2026-11-26): changing top and left causes layout shifts, and composited animations using translate do not count toward CLS. The clause "say so in the code" is our claim.
+  when_to_break: >-
+    An accordion that must push the content below it may animate its height, declared with break-a-rule first, on a small element with nothing heavy below.
+  break_effect: >-
+    The content below follows the panel smoothly, at the cost of a layout pass on every frame.
+  test: >-
+    The reviewer reads the animated properties in the CSS and scripts and lists any layout property; check-design --area motion names the layout properties of each recorded animation (MR4).
+  example: >-
+    A card that lifts on hover with `transform: translateY` and a shadow that fades in through opacity on a pseudo-element.
+  counterexample: >-
+    A side menu that slides in by animating `left` from a negative value.
+
+- id: MI5
+  name: One motion vocabulary declared as tokens
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Declare a few named durations and curves once, as CSS custom properties (for example `--motion-fast`, `--motion-medium`, `--ease-enter`, `--ease-exit`), and use only those names everywhere. A new duration or curve is added to the tokens with a reason, never written inline in one component.
+  why: >-
+    A small named vocabulary makes the same kind of change move the same way across the product, which is how motion becomes recognizable, and it lets reduced motion and later tuning change one place. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule for every product. Related reading, not the source of the rule: IBM Carbon Design System, Motion, https://carbondesignsystem.com/elements/motion/overview/ (sections "Duration" and "Easing", opened 2026-11-26) ships named duration tokens and named easing curves for productive and expressive motion.
+  when_to_break: >-
+    A one-off brand piece (a launch animation) may use its own timing, declared with break-a-rule first, and stays out of the components.
+  break_effect: >-
+    The piece can be choreographed freely, and the product's vocabulary stays clean.
+  test: >-
+    The reviewer searches the CSS and scripts for durations and curves written inline instead of through the tokens and lists each one.
+  example: >-
+    `:root` declares four durations and three curves; every transition in the code reads `var(--motion-*)` and `var(--ease-*)`.
+  counterexample: >-
+    Each component picks its own duration and curve by eye, so no two dropdowns open the same way.
+
+- id: MI6
+  name: Motion starts from the element touched
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    The motion that answers an action starts at, or grows out of, the element the person touched: a menu unfolds from its button, a ripple spreads from the press point, a detail view grows from the item chosen.
+  why: >-
+    Motion that starts where the hand or pointer is ties the answer to the action, so the person sees what they caused without searching the screen. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It comes from the kit author's internal product plan (award level: motion that explains the interface).
+  when_to_break: >-
+    A global message (a connection lost banner) that answers no one element may enter from a screen edge, declared with break-a-rule first.
+  break_effect: >-
+    The message reads as about the whole screen, which is what it is.
+  test: >-
+    The reviewer watches the filmstrip of each scripted interaction and names where each answer starts; an answer that starts away from the touched element is a finding.
+  example: >-
+    A dropdown whose list scales from the top edge of its trigger.
+  counterexample: >-
+    A dropdown whose list fades in at the center of the screen.

@@ -1,0 +1,9 @@
+[
+  { "prompt": "Design a symbol for this brand that still works as a favicon", "expect": "lazuli-graphic-identity", "audience": "designer" },
+  { "prompt": "Our logo turns into a blob at 16 px, review it", "expect": "lazuli-graphic-identity", "audience": "designer" },
+  { "prompt": "Is this mark too close to every other logo in our sector?", "expect": "lazuli-graphic-identity", "audience": "designer" },
+  { "prompt": "Make the Open Graph image and the Instagram post from our brand", "expect": "lazuli-graphic-derived-pieces", "audience": "designer" },
+  { "prompt": "Render the favicon set from our small symbol", "expect": "lazuli-graphic-derived-pieces", "audience": "designer" },
+  { "prompt": "Check that this presentation cover uses only our brand colors and fonts", "expect": "lazuli-graphic-derived-pieces", "audience": "designer" },
+  { "prompt": "I just need a favicon and a share image for my side project, made from the logo I already have", "expect": "lazuli-graphic-derived-pieces", "audience": "developer" }
+]

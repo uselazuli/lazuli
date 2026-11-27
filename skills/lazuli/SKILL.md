@@ -1,0 +1,181 @@
+---
+name: lazuli
+description: Use when working on the design of a screen, page, brand or interface with Lazuli, or when the user types /lazuli or one of its commands (start-project, set-goals, show-options, create, improve, check-design, break-a-rule, review-design, remember-this, explain-decisions), or asks to make, improve, review, check or consciously break a design rule.
+---
+
+# Lazuli
+
+Lazuli is a design kit for AI agents. Its thesis is "from defect to effect": every design piece is a hypothesis about the effect it causes on people. Instead of only listing defects, the kit measures what it can on the rendered screen and leaves the effect itself to a separate reviewer or a test with people. Its golden facet: a correct rule can be broken on purpose, with the intended effect declared before and the check for it planned when the break is logged.
+
+## Two modes
+Set in `## Mode` of `LAZULI.md`.
+- `director`: the person decides. Ask before applying any change that breaks a rule.
+- `delegate`: the kit decides and explains. Apply a break only if its check passes, and list every break at the end of the answer.
+
+## Commands
+| Command | What it does | Who runs it |
+|---|---|---|
+| `start-project` | Creates `LAZULI.md` in the current folder. Never overwrites. | CLI (see "Running the CLI") |
+| `set-goals` | Procedure: ask what each screen or piece must make people understand, feel and do, then write it under `## Goals`. | You, the agent: `/lazuli set-goals` |
+| `show-options` | Procedure: explore 6 to 9 measured compositions as thumbnails and choose one before code. | You, the agent: `/lazuli show-options` |
+| `create` | Procedure: make the piece asked for, in any area, with each decision logged. | You, the agent: `/lazuli create` |
+| `improve` | Procedure: make something that exists better while keeping its identity. | You, the agent: `/lazuli improve` |
+| `check-design <target>` | Renders a URL or HTML file, measures it against the rules of every area that has a measurer and prints the report. Exit 1 when any rule fails. | CLI |
+| `break-a-rule` | Procedure: record and check a deliberate exception under `## Breaks`. | You, the agent: `/lazuli break-a-rule` |
+| `review-design` | Procedure: a separate first look and a separate reviewer give a verdict: redo, fix or approve. | You, the agent: `/lazuli review-design` |
+| `remember-this` | Procedure: turn a correction into a project rule with a condition and a test. | You, the agent: `/lazuli remember-this` |
+| `explain-decisions` | Procedure: write the memo that explains each decision to the client. | You, the agent: `/lazuli explain-decisions` |
+
+## Agent helpers
+The procedures below call these through the CLI (see "Running the CLI"). They are not slash commands.
+| Helper | What it does |
+|---|---|
+| `list-rules` | Lists the rules (kit and learned) for a moment or an area, as text or JSON. |
+| `record-break` | Writes or updates one entry of the Breaks log in LAZULI.md. |
+| `record-decision` | Writes or updates one entry of the Decisions log in LAZULI.md. |
+| `capture` | Screenshots a page and writes a blind first-look prompt and a reviewer packet under .lazuli/captures. |
+| `record-first-look` | Stores the blind first-look answers for a capture after checking every width is answered. |
+| `record-review` | Stores a reviewer verdict for a capture after checking it judges every goal of the page. |
+| `check-goals` | Reports each goal's recorded check (met, partly, missed, stale or not checked) and whether the gate passes. |
+| `draft-memo` | Gathers decisions, breaks, first looks and verdicts per goal into a draft for explain-decisions, and lists the gaps. |
+| `render-options` | Renders 6 to 9 option HTML files, measures each and writes one contact sheet per width, with no ranking. |
+| `compare-designs` | Reports the structural distance of a page from a baseline made without the kit, per width, with no verdict (hypothesis H1). |
+| `map-page` | Maps one step of a simulated task, read only: screenshots and a numbered list of what can be used, stopping at forms and checkout off local targets. |
+| `record-task` | Stores the tester's answer for the last mapped step of a simulated task and prints the next step, or closes the task with counts. |
+
+## Areas
+Each area is a folder of rules plus skills that carry the content. Use the area skills for the content: they point to rule ids instead of repeating them.
+- **Color** (`color`): Palette by intent, review on the rendered screen, culture and sector, states and signals. Skills: `lazuli-color-palette-by-intent` (choose a palette from an intent), `lazuli-color-screen-review` (review a finished screen), `lazuli-color-context-and-culture` (audience, country, sector, age), `lazuli-color-states-and-signals` (error, success, alert, status, color blindness of signals).
+- **Typography** (`typography`): Choosing and pairing type, and reviewing it on the rendered page. Skills: `lazuli-typography-choose-and-pair` (choose and pair fonts, build the scale, before a page exists), `lazuli-typography-screen-review` (judge type on a rendered page: fallbacks, line length, headings, translated text).
+- **UI** (`ui`): Pages composed as a whole (moves, grid, scroll as a sequence) and components with every state, looking the same on every screen. Skills: `lazuli-ui-composition` (compose a page as one composition, choose moves and the grid, write the rhythm map, sketch options before code), `lazuli-ui-layout-review` (judge the composition of a rendered page: scroll rhythm, climax, crossings, distance from the default), `lazuli-ui-states-and-system` (design and check every component state, and the same component looking the same across screens).
+- **Accessibility** (`accessibility`): WCAG 2.2 checks that run with every other area. Skills: `lazuli-accessibility-check` (check a finished page for names, focus, target size, reflow, text spacing, titles and language). Run it next to every other area, and never say a page "is accessible", only which criteria were checked.
+- **UX** (`ux`): Flows that cut the steps nobody needs and keep one moment worth remembering, forms that ask little and recover from errors, checked by a simulated task with the audience profile. Skills: `lazuli-ux-flows-and-forms` (design or review a flow or form: steps, fields, labels, input types, autocomplete, required marks, error recovery), `lazuli-ux-task-test` (run a simulated task with the audience profile, step by step, and record where it hesitates or gets stuck).
+- **Graphic design** (`graphic`): A symbol with an idea only this brand could have, read from large down to 16 px on light and dark, and derived pieces that take every color, font and symbol from the Brand tokens. Skills: `lazuli-graphic-identity` (create or review a logo, symbol or brand mark, its small version, light and dark versions and the Brand tokens), `lazuli-graphic-derived-pieces` (make social posts, Open Graph images, a favicon set or a presentation cover from the Brand tokens and check them against it).
+- **Motion** (`motion`): Microinteractions and transitions recorded frame by frame: durations, curves, jumps, long frames, bands, flashes, time to settle and reduced motion, measured, never described. Skills: `lazuli-motion-micro-and-transitions` (design or review hover, press and focus feedback, entrances, page and scroll transitions, durations and curves, jumps, flashing or endless motion, and reduced motion).
+- **Content** (`content`): Interface text and voice: generic or long labels, error message parts, one term per thing across screens, and what breaks with longer, Portuguese, empty, single and hundreds of items. Skills: `lazuli-content-interface-writing` (write or review button and link labels, headings, form labels, error and empty-state messages, one term per thing, and layouts under longer, Portuguese, empty, single and hundreds of items), `lazuli-content-voice` (define or review how the product speaks: voice, words to use and avoid, tone by moment, plain language, copy only this product could have).
+- **Data** (`data`): Charts and dashboards whose message shows at first look: bars from zero, readable labels, series named at the data, few colors, and colors that stay apart for color vision deficiencies. Skills: `lazuli-data-charts-and-dashboards` (design or review charts and dashboards: chart form, axes and baselines, labels and legends, chart colors and color blindness, key numbers and panel layout).
+
+Rules are in `rules/<area>/*.yaml` in a kit checkout. After install they sit in the `rules` folder of this skill (`<skills-folder>/lazuli/rules/<area>/*.yaml`), and the area skills reach them as `../lazuli/rules/<area>/<file>.yaml`. Each area folder also holds `_area.yaml` (title, summary, prefixes, skills) and `HYPOTHESES.md` (the numbers that are not from a source or a norm yet).
+
+## Running the CLI
+The package is not published yet, so do not assume `npx` works.
+1. Read the file `KIT_PATH` in this skill's folder (`<skills-folder>/lazuli/KIT_PATH`). It holds the absolute path of the kit checkout that ran `install`.
+2. Run `node "<KIT_PATH>/bin/lazuli.mjs" <command>`, for example `node "<KIT_PATH>/bin/lazuli.mjs" check-design ./index.html`.
+3. No `KIT_PATH` (the kit is loaded as a plugin): the kit root is two folders up from this skill's folder, so run `node "<this skill folder>/../../bin/lazuli.mjs" <command>`.
+4. Only if neither exists, and the package is published, use `npx @uselazuli/cli <command>`.
+
+If no CLI can run, do `start-project` by hand: copy `templates/LAZULI.md` from this skill's folder to `LAZULI.md` in the project folder, only when that file does not exist yet.
+
+Setup, once, from a kit checkout: `node bin/lazuli.mjs install` copies these skills into `~/.claude/skills` and writes `KIT_PATH`.
+
+## LAZULI.md
+`## Product`, `## Audience`, `## Brand`, `## Platform and constraints`, `## Language`, `## Voice`, `## Mode`, `## Goals`, `## Breaks`, `## Learned rules`. Read it before any design work. If it does not exist, offer to run `start-project`. If `## Goals` is empty, run `set-goals` before proposing visuals, because every effect is judged against a goal. The simulated task reads `## Audience` and the goal's `Do`.
+
+A goal is one entry per piece. The optional `Target:` line names the page it applies to; `check-design` shows the goals whose `Target:` is the page it checked, however the path or URL is written (relative path, absolute path, `file://` URL, trailing slash):
+
+```
+- Piece: checkout page
+  - Target: ./checkout.html
+  - Understand: what I pay and when
+  - Feel: safe
+  - Do: finish the payment
+```
+
+A derived piece (a social post, an Open Graph image, a favicon set, a presentation cover) is a goal with a `Size:` line: the canvas in pixels, `1200x630`, or square sizes `16, 32, 180, 512`. A goal with a `Size:` or a symbol or image `Target:` is not a screen, so `--site` and the post-edit hook leave it out.
+
+`## Brand` holds the Brand tokens, one bullet each, anywhere in the section. Every color, font and symbol of a derived piece is read from these lines; prose around them is ignored, and a token line that cannot be read is named as a problem:
+
+```
+- Color: ink #1a1a1a
+- Font: Inter
+- Symbol: brand/symbol.svg
+- Symbol: brand/symbol-small.svg (up to 32 px)
+```
+
+A color is an optional name and a hex. One Symbol line is the main symbol; a simplified version for small sizes says `(up to <n> px)`.
+
+## set-goals
+1. Read `LAZULI.md`. List the screens or pieces in play.
+2. For each one, get three short statements: what people must understand, feel and do (write `Do` as a task a person can try on that page, for example `book a first visit`), and the page it lives on if there is one (`Target:`). For a page that scrolls, ask for the rhythm map too: one `Rhythm:` line under the piece, one beat per section from top to bottom, each `breathe`, `steady`, `accelerate` or `climax`, separated by commas, with exactly one `climax` (for example `- Rhythm: breathe, steady, accelerate, climax, breathe`). Ask all questions in one batch.
+3. Write them under `## Goals`, one entry per piece, in the format above. In delegate mode, propose them from the brief, state the assumptions, and write them.
+
+## check-design
+Run `node "<KIT_PATH>/bin/lazuli.mjs" check-design <url-or-html-path>` (see "Running the CLI"). Options: `--width 1440,390`, `--area color` (a comma list; an unknown name exits 2 and lists the known areas), `--json`. More screens of the same product follow the first target (`check-design ./index.html ./about.html`); `--site` adds the `Target` line of every page goal in `LAZULI.md` (not the pieces and symbols), since those are the screens of one product. Page findings stay for the first target; findings that compare screens are marked "across N screens". With `--site` and fewer than two distinct screens it exits 2. `LAZULI_RULES_DIR` points the CLI at another rules folder; it is a debugging switch, so leave it unset in normal work.
+
+`check-design --asset <file-or-url>` checks one symbol or derived piece instead of a page: an SVG, PNG or ICO is a symbol; an HTML file, or a PNG, JPG or WebP with a size, is a piece. A piece takes its sizes from the `Size:` line of its goal or from `--size 1200x630`. Only the areas with a rule the asset measurers read are reported (unless `--area` names others); the report reads `Asset:` and `Sizes:` and lists the `Files written:`, and a finding's width is a size label such as `1200x630`. It takes no page target, `--site` or `--width`; a piece with no size exits 2 naming the line to write. A piece or a symbol is delivered like a page: `capture` it and have it reviewed (review-design) before check-goals counts its goal; `--asset` measures it but is not that review.
+
+`--area motion` records the page's motion (animations, frames, a run with reduced motion asked for) at the first width of the run, never in the post-edit hook, and writes `filmstrip.png` under `.lazuli/motion`. Run it yourself after motion work and quote its findings with the limits the `lazuli-motion-micro-and-transitions` skill lists.
+
+`--area content` reads the words of the page (button names, error messages, capitalization) and, on a script-free copy of the page (nothing runs, and nothing but styles, fonts and images is requested, on any host), what breaks when text grows, is long Portuguese, or lists hold none, one or hundreds of items; it reports only the breaks that the case adds. Navigation names and term spellings (CR5, CR6) compare screens and run only with two or more screens (`--site` or several targets). The area runs in `check-design` but not in the post-edit hook, so run it yourself after writing copy and quote its findings with the limits the `lazuli-content-interface-writing` skill lists.
+
+The data area reads the charts of the page (svg geometry and paint, canvas pixels) without hovering, clicking or scrolling, and writes the chart sheet `.lazuli/charts/<target key>/charts-<width>.png` (each chart as captured and in simulated protanopia, deuteranopia, tritanopia and grayscale), printed as `Charts for review: <path>`. The post-edit hook writes no chart sheet: the sheet comes only from a `check-design` run that includes the data area. The sheet is reviewer material, never for the first look; quote the findings with the limits the `lazuli-data-charts-and-dashboards` skill lists.
+
+What the report shows:
+- One block per area, with how many of its rules `check-design` measures (the others are checked by you or by people). An area with no measured rule says so instead of looking like a pass.
+- The goals declared for the page checked (`Target:`). They are shown, not measured.
+- `break` findings: a declared break whose `Status` is `trying` or `kept` and whose `Piece` is a goal of the page turns a fail or hint of that rule into a `break` that shows the declared effect. A `reverted` break changes nothing. Norms are never waived: a break on a norm rule leaves the fail as it is and the report says the break was not applied.
+- Notes, for example a measurer that failed while the others still ran.
+
+Quote the report's measurements, rule ids and notes. A finding names the rule, the widths where it appears and the measured evidence. A main action found without `data-primary` is a guess, so say so. A finding marked as a hypothesis is a hint from a claim that is not verified yet, never a verdict. Never say an effect was achieved because the report is clean: it measures, it does not ask people.
+
+## create
+1. Read `LAZULI.md`; if `## Goals` is empty, run set-goals first. Write one sentence under `## Idea`.
+2. Propose directions with show-options before any code. Director mode waits for the choice; delegate mode chooses and explains.
+3. Read only the rules of the moment: `list-rules --moment create --area <areas in play>`, plus `--area project`.
+4. Build. Log each decision with `record-decision` and each break through break-a-rule.
+5. `check-design` at 1440, 768 and 390, then review-design and `check-goals`, then deliver with explain-decisions.
+Full procedure: procedures/create.md
+
+## show-options
+1. Needs an idea in `LAZULI.md`; without one, write it first (create step 2).
+2. Write 6 to 9 option files from the template of `lazuli-ui-composition`, each a different composition (moves or grid, not colors), naming its moves by UC id.
+3. `render-options <folder> --width 1440`, then open the sheet (the option canvas is one 1440 px first view). It measures scale, empty space and focal point and never ranks; name the tension in words.
+4. Director waits for the choice. Delegate chooses and says why. Log it with `record-decision`, one call per rule id, each with its own decision text (the same text replaces the earlier entry); a pushed move or a broken grid goes through `break-a-rule` first.
+Full procedure: procedures/show-options.md
+
+## improve
+1. Before changing anything: `check-design`, `capture` and a first look of the existing piece are the baseline.
+2. Write the identity elements to keep as `record-decision` entries marked `followed`; an element no rule covers first becomes a project rule through remember-this, and that `LR` id is cited.
+3. Then work as in create. The review compares the new first look with the baseline answers.
+Full procedure: procedures/improve.md
+
+## review-design
+1. `check-design` at 1440, 768 and 390, then `capture`. Take the paths from the lines it prints (`First look prompt`, `Reviewer packet`).
+2. A fresh `lazuli-first-look` agent gets only the first look prompt path; store its JSON with `record-first-look`.
+3. A fresh `lazuli-design-reviewer` agent gets only the reviewer packet path; store its JSON unchanged with `record-review`; quote the verdict.
+4. `fix`: make the fixes and review again. `redo`: back to the directions step of create. No subagents: ask the person or a separate session; never answer yourself.
+Full procedure: procedures/review-design.md
+
+## remember-this
+1. Turn the correction into a condition (a CSS selector when visual), a rule and a test.
+2. Write it to `.lazuli/rules/learned.yaml` with the next free `LR` id, `origin: project`, and `measure: style.value` when it can be measured.
+3. Check it with `list-rules --area project` and `check-design`, then add one line under `## Learned rules`.
+Full procedure: procedures/remember-this.md
+
+## explain-decisions
+1. Run `draft-memo`; it gathers decisions, breaks, first looks and verdicts, and lists the gaps.
+2. Write `DECISIONS.md` for the client in plain language, one paragraph per decision, and state every gap.
+3. Update `DESIGN.md` with the visual system actually shipped.
+Full procedure: procedures/explain-decisions.md
+
+## break-a-rule
+Each rule has `when_to_break` and `break_effect`. To break one:
+1. Name the rule id (for example PA2) and the piece it applies to. The piece must be a goal under `## Goals`, with a `Target:`, or `check-design` cannot match the break to the page.
+2. State the intended effect: what people should feel or understand because of the break. Take it from the rule's `break_effect` and from `## Goals`.
+3. State how it will be checked: a measurement from `check-design`, or a short test with people from the audience.
+4. Director mode: ask the person before applying. Delegate mode: apply the break only if the check passes.
+5. Record it with `record-break`, then run the check after applying:
+   `node "<KIT_PATH>/bin/lazuli.mjs" record-break --rule PA2 --piece "checkout page" --effect "the black block makes the payment button feel heavy and final" --check "check-design on ./checkout.html, plus a short test with people from the audience" --status trying`
+6. Entries under `## Breaks` are written and changed only with `record-break`, never by hand. `--status` is `trying`, `kept` or `reverted`; call it again for the same rule and piece to change the status. The entry it writes looks like this:
+   ```
+   - Rule: PA2
+     - Piece: checkout page
+     - Effect: the black block makes the payment button feel heavy and final
+     - Check: check-design on ./checkout.html, plus a short test with people from the audience
+     - Status: trying
+   ```
+7. Keep a break only after review-design (`procedures/review-design.md`): the separate reviewer judges the declared effect from a new capture, and `record-review` stores its verdict. Only then run `record-break --rule PA2 --piece "checkout page" --status kept`. It refuses `kept` until a review of the piece is recorded on a capture taken after the break was last set; never mark a break kept on your own reading. A check that is a test with people not yet run keeps the break `trying` (the gate stays open and says so). If the intended effect is not confirmed, revert the change and run `record-break` with `--status reverted`. Once the break is kept, log the broken decision with `record-decision ... --rule "PA2 broken"`. In delegate mode, list every kept break at the end of the answer.
+8. A norm (a standard such as WCAG) cannot be waived by a break. Fix it, or tell the person it stays a fail. `check-design` lists breaks that were not applied, with the reason.
+
+## Learned rules
+A correction from the person becomes a rule of this project through remember-this (`procedures/remember-this.md`), which writes `.lazuli/rules/learned.yaml` and adds one line here. When a project shows an effect the rules did not predict, add it here with the evidence; it stays a hypothesis until it has been checked.

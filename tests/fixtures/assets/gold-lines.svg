@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Three gold lines 6 units wide over a blue square: 3 x 6 x 512 of 512 x 512 is about 3.5 percent of the area. -->
+  <rect x="0" y="0" width="512" height="512" fill="#2040a0"/>
+  <rect x="128" y="0" width="6" height="512" fill="#d0a030"/>
+  <rect x="256" y="0" width="6" height="512" fill="#d0a030"/>
+  <rect x="384" y="0" width="6" height="512" fill="#d0a030"/>
+</svg>

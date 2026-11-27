@@ -1,0 +1,196 @@
+# Lazuli
+
+A design kit for AI agents. Lazuli turns design knowledge into rules an agent can follow, check and, when it makes sense, break on purpose.
+
+**Thesis: from defect to effect.** Most design checkers list defects. Lazuli treats every design choice as a hypothesis about the effect it causes on people, then measures what it can on the rendered screen and leaves the effect itself to a separate reviewer or a test with people.
+
+**The golden facet: break a rule on purpose.** Knowing a rule is the easy part; knowing when to break it is the craft. Lazuli logs each break with the rule, the piece, the intended effect, declared before, and the check planned for it when the break is logged (a measurement, a separate reviewer or a test with people). A rule broken this way is a design decision. A rule broken by accident is a defect.
+
+## Status
+
+Version 1.0.0. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
+
+Every rule that uses a number says where the number comes from: it is a norm (a standard such as WCAG) or a hypothesis, labeled with its id in that area's `HYPOTHESES.md`. A hypothesis is a claim to test with people, and the report shows it as a hint, never as a failure.
+
+Nothing here claims that the kit improves your design: that is what the blind test is for, and its results will be published, losses included. Its protocol, fixed briefs and criteria template are in [docs/blind-test](docs/blind-test/README.md).
+
+Everything in this repository runs on your machine, with no account and no usage limit. The skills run inside your own agent, and `check-design` drives the Chrome or Edge you already have.
+
+`ask-the-jury` (Jury) and Studio are planned paid features and are not part of v1.0.
+
+## If you are a designer
+
+Use **director** mode (the default in a new `LAZULI.md`): you decide, and the agent proposes and asks before applying anything that breaks a rule.
+
+1. `/lazuli set-goals`: for each screen or piece, what people must understand, feel and do. Every effect is judged against a goal.
+2. `/lazuli show-options`: 6 to 9 different compositions as measured thumbnails (scale, empty space, focal point), unranked. You choose before any final code.
+3. `/lazuli create` for something new, or `/lazuli improve` for something that exists, keeping its identity elements as written decisions.
+4. `/lazuli break-a-rule` when the design calls for it: the rule, the effect you intend, declared before, and the check planned for it when the break is logged. A break stays `trying` until a separate reviewer has seen it.
+5. `/lazuli review-design`: a blind first look and a reviewer who did not take part in the work give a verdict (redo, fix or approve). `check-design` measures the page at the widths you name.
+6. `/lazuli explain-decisions`: the memo for your client, one decision at a time, with the breaks and what the review found.
+
+The rules speak design: hierarchy, grid, contrast, type pairing, rhythm, palette by intent. Each area page in [docs/areas](docs/areas/README.md) lists its rules, when to break each one and the effect the viewer gets.
+
+## If you build software and are not a designer
+
+Write `delegate` under `## Mode` in `LAZULI.md`. The agent then makes the design calls itself and explains each one in plain words. It applies a rule break only when the check for it passes, and lists every break at the end of its answer.
+
+What you get on your side:
+
+- `check-design <file-or-url>` opens the page in a real browser and reports what it found, rule by rule. Exit code 0 means no failures, 1 means at least one failure (or a required check that could not run), 2 means bad usage, a missing file or no browser. `--json` gives machine output for scripts and CI.
+- The post-edit hook (`install-hooks`, opt-in) runs `check-design` after the agent edits an HTML or CSS file and hands it a short list of failures to fix, so problems are caught while the agent works.
+- `check-goals` is the gate before delivery. It exits 0 only when every goal tied to a page was judged met and approved by a separate reviewer and no rule break on it is still being tried. In delegate mode the end-of-turn hook asks the agent, once, to close that gate before it finishes.
+
+You do not need to know the design vocabulary. Write down what the page is for under `## Goals` (`/lazuli set-goals` asks the questions), and read the report as a list of things to fix, each with the reason.
+
+## Install
+
+The npm package is not published yet. Install from a checkout:
+
+```
+git clone https://github.com/uselazuli/lazuli lazuli
+cd lazuli
+npm ci
+node bin/lazuli.mjs install
+```
+
+This copies the skills to `~/.claude/skills` (use `--target <dir>` for another folder). The rules go to `<target>/lazuli/rules`, the `LAZULI.md` template to `<target>/lazuli/templates`, and the absolute path of your checkout to `<target>/lazuli/KIT_PATH`. Your agent reads `KIT_PATH` to run `node "<KIT_PATH>/bin/lazuli.mjs" <command>`, so keep the checkout where it is (or run `install` again after moving it). The three subagents (`agents/lazuli-first-look.md`, `agents/lazuli-design-reviewer.md` and `agents/lazuli-task-tester.md`, all read-only: their only tool is `Read`) go to the `agents` folder beside the skills folder (`~/.claude/agents` for the default target). With any other `--target` they stay in `<target>/lazuli/agents` and `install` prints where to move them, or pass `--agents-target <dir>` to put them elsewhere. `install` replaces only the `lazuli-*.md` files there and leaves your other agents alone. `install` refuses a target that is a symlink or junction, or that sits inside the checkout.
+
+Once the package is published, `npx @uselazuli/cli <command>` will work in place of `node bin/lazuli.mjs <command>`.
+
+You can also load this repository as a Claude Code plugin (`.claude-plugin/plugin.json`). Do not do both: installing the plugin and the copy loads every skill twice. The plugin loads `agents/` by itself, so the host may show the agents under the plugin's name; procedures ask for the `lazuli-first-look`, `lazuli-design-reviewer` and `lazuli-task-tester` agents whatever prefix it shows.
+
+`check-design` needs Google Chrome or Microsoft Edge installed. Node 22.1 or newer.
+
+## Areas
+
+<!-- areas:start -->
+- **Color** (`color`): Palette by intent, review on the rendered screen, culture and sector, states and signals. [Rules and how it runs](docs/areas/color.md)
+- **Typography** (`typography`): Choosing and pairing type, and reviewing it on the rendered page. [Rules and how it runs](docs/areas/typography.md)
+- **Accessibility** (`accessibility`): WCAG 2.2 checks that run with every other area. [Rules and how it runs](docs/areas/accessibility.md)
+- **UI** (`ui`): Pages composed as a whole (moves, grid, scroll as a sequence) and components with every state, looking the same on every screen. [Rules and how it runs](docs/areas/ui.md)
+- **UX** (`ux`): Flows that cut the steps nobody needs and keep one moment worth remembering, forms that ask little and recover from errors, checked by a simulated task with the audience profile. [Rules and how it runs](docs/areas/ux.md)
+- **Graphic design** (`graphic`): A symbol with an idea only this brand could have, read from large down to 16 px on light and dark, and derived pieces that take every color, font and symbol from the Brand tokens. [Rules and how it runs](docs/areas/graphic.md)
+- **Motion** (`motion`): Microinteractions and transitions recorded frame by frame: durations, curves, jumps, long frames, bands, flashes, time to settle and reduced motion, measured, never described. [Rules and how it runs](docs/areas/motion.md)
+- **Content** (`content`): Interface text and voice: generic or long labels, error message parts, one term per thing across screens, and what breaks with longer, Portuguese, empty, single and hundreds of items. [Rules and how it runs](docs/areas/content.md)
+- **Data** (`data`): Charts and dashboards whose message shows at first look: bars from zero, readable labels, series named at the data, few colors, and colors that stay apart for color vision deficiencies. [Rules and how it runs](docs/areas/data.md)
+
+All areas: [docs/areas](docs/areas/README.md).
+<!-- areas:end -->
+
+## Commands
+
+Available now:
+
+| Command | What it does |
+| --- | --- |
+| `/lazuli start-project` | Creates `LAZULI.md` in the project folder (never overwrites). Your agent reads it before design work. |
+| `/lazuli set-goals` | Your agent asks what each screen must make people understand, feel and do, and writes it under `## Goals`. |
+| `check-design` | Measures a page in a real browser and reports findings by area and rule. It also shows each goal of that page with the check recorded for it (see below). |
+| `/lazuli break-a-rule` | Your agent records a conscious exception under `## Breaks`: the rule, the intended effect and the check planned for it when the break is logged. |
+| `/lazuli show-options` | Your agent writes 6 to 9 different compositions, renders them as thumbnails with their measures (scale, empty space, focal point) and a choice is made before any final code: you choose in director mode, your agent chooses and explains in delegate mode. Nothing is ranked, and the options are never delivered. |
+| `/lazuli create` | Your agent makes the piece: idea, 6 to 9 measured compositions to choose from, the rules of the moment, decisions logged, `check-design` at three widths, a review. |
+| `/lazuli improve` | Same, for something that exists: a baseline first, the identity elements to keep written as decisions, and a review against the baseline. |
+| `/lazuli review-design` | A blind first look and a separate reviewer (two read-only subagents) give a verdict: redo, fix or approve. Stored with `record-first-look` and `record-review`. |
+| `/lazuli remember-this` | Turns a correction into a rule in `.lazuli/rules/learned.yaml`, with a condition and a test. |
+| `/lazuli explain-decisions` | Runs `draft-memo`, then writes `DECISIONS.md` for the client and updates `DESIGN.md`. |
+
+Agent helpers, which the procedures above call through the CLI (they are not slash commands): `list-rules`, `record-break`, `record-decision`, `capture`, `record-first-look`, `record-review`, `check-goals`, `draft-memo`, `render-options`, `compare-designs`, `map-page`, `record-task`. Run `node bin/lazuli.mjs --help` for what each one does.
+
+Examples:
+
+```
+/lazuli start-project
+/lazuli set-goals checkout page
+node bin/lazuli.mjs check-design ./index.html
+/lazuli break-a-rule hero
+```
+
+`check-design` accepts a file path or a URL (a bare `example.com` opens as https, `localhost:3000` as http), `--width 1440,390` to test several viewports, `--area color` to run only some areas (a comma list; an unknown name exits 2 and lists the known areas), and `--json` for machine output. More screens of the same product can follow the first target (`check-design ./index.html ./about.html ./pricing.html`), and `--site` adds the `Target` line of every page goal in `LAZULI.md` (a goal with a `Size:` line or a symbol or image Target is a piece, not a screen). Page findings stay for the first target; findings that compare the screens are marked "across N screens" in the same area block. `--site` with fewer than two distinct screens exits 2. Mark your main action with `data-primary`; without it the report names its guess as a guess. Exit code 0 means no failures, 1 means at least one failure or a norm that could not be checked because its measurer failed (the report names those norms), 2 means bad usage, a missing file or no browser. `start-project` also runs from a terminal (`node bin/lazuli.mjs start-project`). `set-goals`, `show-options`, `break-a-rule`, `create`, `improve`, `review-design`, `remember-this` and `explain-decisions` run inside your agent; from a terminal they print a pointer.
+
+`check-design --asset <file-or-url>` checks one asset instead of a page. An SVG is a symbol; a PNG or ICO is a symbol, or a piece when it has sizes; an HTML file is a piece; a JPG or WebP is a rendered piece. A piece takes its canvas sizes from the `Size:` line of the goal whose `Target` is the asset, or from `--size 1200x630` (a comma list such as `16,32,180`); `--size` wins over `Size:`, and on a symbol it is ignored with a note. A URL whose path has no known extension is read by its content type. Only the asset measurers of that kind run, and the report shows only the areas with a rule they read unless `--area` names others; a page run never runs them and leaves out an area whose measured rules all read assets. A remote asset is fetched as bytes and never opened as a page, so nothing in it runs: redirects are followed for at most 5 hops and never to another scheme, from a public host to a private address (judged by the host name as written) or to a checkout page, and a file over 10 MB is refused. Each request asks for the first 10 MB only (a Range header), but a server may ignore that, so a large file may be downloaded before it is refused. An HTML piece is the one kind of asset opened as a page. Images the measurers render go to `.lazuli/assets/<key>/` and the report lists them under `Files written:`. An asset report reads `Asset:` and `Sizes:` where a page report reads `Target:` and `Widths:`, and a finding's `width`, in the text and in `--json`, is a size label such as `"1200x630"` or `"512 to 16"`, not a number. A piece with no size, another file type, a missing file or an asset that cannot be loaded exits 2 with a message; a page target, `--site` and `--width` do not combine with `--asset`.
+
+## What the report shows
+
+- **Counts are rules.** The top line counts rules, each at its worst level across widths (a rule that fails at 390 px and passes at 1440 px counts as one fail). It adds how many measurers failed, and says "Nothing was measured." when no rule was. Only the measurers that the selected rules use run.
+- **By area.** One block per area, with how many of its rules `check-design` measures (the line reads "N of M rules measured here"). The others are checked by your agent or by people. An area with no measured rule says so instead of looking like a clean pass.
+- **Your goals.** `LAZULI.md` can give a goal a `Target:` line with the page it applies to (a relative or absolute path, a `file://` URL, or a URL, with or without a trailing slash). The report lists the goals whose target is the page it checked. Next to each goal it prints the check recorded for it: `met`, `partly` or `missed` as a reviewer judged it, `stale` when the page changed after that review, `not-checked` when no review is recorded, and the review verdict. Lazuli does not judge an effect itself, so `met` means the named reviewer judged it met at the time of the capture, not that the effect is proven. `lazuli check-goals [<target>]` prints the same status for every goal with the open points and exits 0 only when every goal with a Target is met and approved and no break on it is still `trying`; in delegate mode that is the gate before delivery, in director mode it only informs you. A goal without a Target is listed as a note and never blocks. Freshness is tracked like this: for a file target, the page file and the local stylesheets, scripts and images it references directly (a `href` or `src` in the HTML, resolved next to the page; remote and root-relative ones are skipped, and `@import`, `srcset` and files that those load are not followed), plus the edits the agent hook recorded in `.lazuli/edits.json`; for a URL target, only those recorded edits. An unreadable `.lazuli/edits.json` makes every review stale. `check-goals` exits 1 when no goal has a Target, or when the target you name matches no goal.
+
+  ```
+  - Piece: checkout page
+    - Target: ./checkout.html
+    - Understand: what I pay and when
+    - Feel: safe
+    - Do: finish the payment
+  ```
+- **Your breaks.** A break is logged under `## Breaks` with `Rule`, `Piece`, `Effect`, `Check` and `Status` (`trying`, `kept` or `reverted`). When its `Piece` is a goal of the checked page, a fail or hint of that rule is reported as a `break` with the declared effect. A `reverted` break changes nothing. `record-break` sets a break to `kept` only when a review of its piece is recorded on a capture taken after the break was last set, so the separate reviewer, not the builder, has seen the declared effect.
+- **Norms are never waived.** A rule with `origin: norm` (a standard such as WCAG) keeps its fail even when a break is declared on it, and the report says the break was not applied.
+- **Hypotheses are hints.** A finding from a hypothesis rule is at most a hint and carries a label such as `(hypothesis H1, color)`, the id in that area's `HYPOTHESES.md` and the area.
+
+## How rules work
+
+Rules live in `rules/<area>/*.yaml` (`.yml` also works), one folder per area. Rules are grouped by the moment they apply, and every area, with its rule counts, is listed in [docs/areas](docs/areas/README.md). An area folder holds:
+
+- `_area.yaml`: the manifest. `area` (the folder name), `title`, `summary`, `order` (position in the report), `prefixes` (the rule id prefixes the area owns, for example `PA`, `RV`) and `skills` (the skill folders that carry its content). Loading fails with one clear message when a folder has no `_area.yaml`, a rule uses a prefix the area does not list, or two areas claim the same prefix.
+- the rule files.
+- `HYPOTHESES.md`: the hypotheses of that area (`color` has H1 onward), one row each with the candidate number and how to validate it.
+
+Each rule has:
+
+- `name`: a short human name for the rule. The report prints it next to the rule id.
+- `moment`: when the rule applies. `create` while making the piece, `review` when judging it, `adapt` when fitting it to a culture, sector or audience, `signal` for states and signals such as error or success, `check` for norm checks that run with every area (such as accessibility).
+- `rule` and `why`: what to do and the reason.
+- `origin`: where it comes from. `source` is a cited source, `norm` is a standard such as WCAG, `hypothesis` is our own claim that is not verified yet.
+- `source`: the citation.
+- `when_to_break` and `break_effect`: when breaking it is reasonable, and the effect the viewer gets when you do.
+- `test`: a pass or fail check.
+- `example` and `counterexample`.
+- `threshold` (only for measured rules): the cutoff the measurer compares against. Cutoffs live in rule data, never in code, and a hypothesis rule points to its ids in `HYPOTHESES.md`.
+- `hypothesis_keys` (optional): on a rule that is not itself a hypothesis but carries hypothesis ids, the threshold keys that belong to the hypothesis. The area pages in `docs/areas` label those keys with the hypothesis ids and never show them as the norm's cutoff.
+
+Rules marked `hypothesis` show up in reports as hints, never as failures, and are tracked in the area's `HYPOTHESES.md` (`rules/color/HYPOTHESES.md`).
+
+No invented numbers. A threshold comes from a norm, or it is a hypothesis labeled with its id in the area's `HYPOTHESES.md`, so the number is visible as a claim to test with your real audience, never presented as fact.
+
+Rules can also come from the project itself. `origin: project` is a rule the person stated in a correction, with the date and their words in `source`. These rules live in `.lazuli/rules/*.yaml` inside the project (flat folder, ids `LR1`, `LR2`, ...), load as the `project` area ("Learned rules") after the kit areas, and may fail like a norm. A broken file there is reported and skipped, never fatal.
+
+`LAZULI_RULES_DIR` points the CLI at another rules folder. It is a debugging switch for people working on rules, not a setting for normal use.
+
+## Hooks
+
+Two Claude Code hooks are available. They are opt-in: nothing is added to any settings file until you run `install-hooks`, and the plugin ships no hooks of its own.
+
+```
+node bin/lazuli.mjs install-hooks            # this project
+node bin/lazuli.mjs install-hooks --project <dir>
+node bin/lazuli.mjs install-hooks --remove   # take them out again
+```
+
+- **After an edit** (`lazuli hook post-edit`, on `Edit` and `Write`): in a project with `LAZULI.md`, an edited `.html`, `.htm` or `.css` file runs `check-design` at 1440 px and gives the agent a short summary of the fails and the path of the full report. It checks every area except motion and content, your learned rules included: a motion recording takes from about 13 to more than 40 seconds a page, and the extreme content cases add a source open and six case pages per width, too long for the hook, so run `check-design <target> --area motion` yourself after motion work and `check-design <target> --area content` after writing copy. It reads charts with the data area but writes no chart sheet into the project; chart sheets come only from a `check-design` run that includes the data area. An HTML edit checks that page; a CSS edit checks the goal targets that are local files or `localhost` URLs (at most three). When a goal has a URL Target, `.jsx`, `.tsx`, `.vue`, `.svelte`, `.astro`, `.scss`, `.sass` and `.less` edits are checked the same way as CSS. Other files are ignored. The check stops after 150 seconds for all targets of one edit; if it cannot run (no browser, a page that hangs, a missing file) you see a message and the edit is not blocked. Each check also keeps a copy of its report in `.lazuli/reports/hook-<n>.json` (n is the target's place in that edit; the next edit replaces them), and the summary names that copy. Every watched edit is noted in `.lazuli/edits.json`, which tells the effect gate a review is older than the last edit.
+- **At the end of a turn** (`lazuli hook stop`): when this session edited a design file, it reads the effect gate (the same recorded checks `check-goals` reads; it never measures or judges). In director mode an open gate is a message to you, and you decide whether to deliver. In delegate mode it asks the agent once to record the checks, and to review the breaks with review-design or revert them, before finishing; it never asks twice in a row, and a session that edited no design file is never stopped.
+
+`install-hooks` writes `.claude/settings.local.json` in the project and keeps every other setting and hook in it. The entries hold absolute paths for this machine: the Node program that ran `install-hooks`, this checkout's `bin/lazuli.mjs` and the project folder (so the hooks find `LAZULI.md` when the agent works from a subfolder). Run `install-hooks` again after moving the checkout or the project, or switching Node versions (with a version manager the Node path changes). An invalid settings file is left untouched and the command exits 2.
+
+## Blind first look and the reviewer
+
+`review-design` asks a fresh subagent to describe the screenshots without knowing the brief. To keep that blind, `capture` writes the first-look screenshots and their prompt to the system temp folder (a folder named `lz-<token>`; when the system temp folder sits inside the project it is `~/.lazuli-tmp/lz-<token>` instead), not into the project, and prints the prompt's path as `First look prompt: <path>`. `record-first-look` removes that folder once the answers are stored, so a first look cannot be redone without a new `capture`. The reviewer gets only the packet printed as `Reviewer packet: <path>`, which lists the full-page captures kept under `.lazuli/captures/`, and its only tool is `Read`. Both agents are read-only by construction: they have no tool to edit anything. The host may give every subagent the project's instructions (such as CLAUDE.md), its memory and recent commit messages, which Lazuli does not control; the first-look prompt itself carries no brief, so keep the goals, the idea and the decisions out of those, or the first look is not blind.
+
+## Tests
+
+```
+npm ci
+npm test
+npm run smoke
+```
+
+`npm run smoke` loads real public sites in a browser (read-only) and checks the shape of the report. It needs a network connection and Chrome or Edge, and is not part of `npm test`. The sites are not in the repository: copy `scripts/smoke.example.json` to `.local/smoke.json` (ignored by git) and list sites you may load read-only. Without that file the smoke exits 2 and says so. Its log names each site by its label (`test site A`, `test site B`), never by its host.
+
+The browser tests skip with a clear message when no Chrome or Edge is found. `tests/routing.test.mjs` is an offline check, with its cases in `tests/routing/<area>.json` and `tests/routing/none.json` (prompts no skill should match), that each skill description matches the prompts it should handle and ignores unrelated ones; it does not predict what a model will do. `evals/behavior/` is a manual harness that compares agent answers with and without the skills. It calls the model, so it is not part of `npm test`. See `evals/behavior/README.md`.
+
+## Changelog
+
+See [`CHANGELOG.md`](CHANGELOG.md).
+
+## License
+
+MIT. See `LICENSE`.

@@ -1,0 +1,23 @@
+[
+  { "prompt": "Choose colors for a fintech landing page that must feel trustworthy", "expect": "lazuli-color-palette-by-intent", "audience": "designer" },
+  { "prompt": "I need a palette for a brand that has to look premium, I only have adjectives", "expect": "lazuli-color-palette-by-intent", "audience": "designer" },
+  { "prompt": "Propose colors from scratch for a kids learning app, something fun", "expect": "lazuli-color-palette-by-intent", "audience": "designer" },
+  { "prompt": "The brief says calm and modern, which colors should the product use?", "expect": "lazuli-color-palette-by-intent", "audience": "designer" },
+  { "prompt": "Make the interface feel energetic and young, pick the brand colors", "expect": "lazuli-color-palette-by-intent", "audience": "designer" },
+  { "prompt": "Review the colors of this finished page before we ship it", "expect": "lazuli-color-screen-review", "audience": "designer" },
+  { "prompt": "Why does this screenshot feel cheap and noisy? Judge its use of color", "expect": "lazuli-color-screen-review", "audience": "designer" },
+  { "prompt": "Is the text readable on this mock, check the real contrast on the screen", "expect": "lazuli-color-screen-review", "audience": "designer" },
+  { "prompt": "The generated screen feels dull, review and fix its colors", "expect": "lazuli-color-screen-review", "audience": "designer" },
+  { "prompt": "Audit the color of this existing component and tell me what to fix", "expect": "lazuli-color-screen-review", "audience": "designer" },
+  { "prompt": "Does this palette work for an audience of people over 50 in Brazil?", "expect": "lazuli-color-context-and-culture", "audience": "designer" },
+  { "prompt": "We are launching in Japan and India, will these colors mean something different there?", "expect": "lazuli-color-context-and-culture", "audience": "designer" },
+  { "prompt": "Is pink for girls and blue for boys still a good idea for a baby brand?", "expect": "lazuli-color-context-and-culture", "audience": "designer" },
+  { "prompt": "Should a government or bank brand avoid these colors for its audience and country?", "expect": "lazuli-color-context-and-culture", "audience": "designer" },
+  { "prompt": "Someone told me red means danger everywhere, what does color mean across cultures and religions?", "expect": "lazuli-color-context-and-culture", "audience": "designer" },
+  { "prompt": "Pick colors for error, warning and success messages", "expect": "lazuli-color-states-and-signals", "audience": "designer" },
+  { "prompt": "Design a status badge system and a notification color set", "expect": "lazuli-color-states-and-signals", "audience": "designer" },
+  { "prompt": "Will color blind users tell our error and success badges apart?", "expect": "lazuli-color-states-and-signals", "audience": "designer" },
+  { "prompt": "Which colors for a traffic light style indicator in a dashboard?", "expect": "lazuli-color-states-and-signals", "audience": "designer" },
+  { "prompt": "Our form error red looks like our brand red, how do we separate state colors from brand colors?", "expect": "lazuli-color-states-and-signals", "audience": "designer" },
+  { "prompt": "Our app still uses the framework's default colors. How do I build a palette from scratch for it?", "expect": "lazuli-color-palette-by-intent", "audience": "developer" }
+]

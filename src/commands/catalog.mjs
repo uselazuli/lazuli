@@ -1,0 +1,37 @@
+// The commands of /lazuli, in the order the router and the usage text show them.
+// runs: "cli" is run by bin/lazuli.mjs, "agent" is a procedure your AI agent follows.
+// available: false means planned. Later sub-plans flip it when the command exists.
+// ask-the-jury is a paid plan and is not part of v1.0, so it is not listed.
+export const COMMANDS = [
+  { name: "start-project", summary: "Creates LAZULI.md for the project, where goals, mode and breaks are recorded.", runs: "cli", available: true },
+  { name: "set-goals", summary: "Writes what each piece must make people understand, feel and do.", runs: "agent", available: true },
+  { name: "show-options", summary: "Shows 6 to 9 measured alternatives as thumbnails to choose from.", runs: "agent", available: true },
+  { name: "create", summary: "Makes the piece you ask for, in any area.", runs: "agent", available: true },
+  { name: "improve", summary: "Makes something that already exists better while keeping its identity.", runs: "agent", available: true },
+  { name: "check-design", summary: "Measures a page against the kit's measurable rules (URL or HTML file) and reports findings by rule.", runs: "cli", available: true },
+  { name: "break-a-rule", summary: "Records a deliberate rule break with the effect you expect and the check planned for it.", runs: "agent", available: true },
+  { name: "review-design", summary: "A reviewer who did not take part in the work gives a verdict: redo, fix or approve.", runs: "agent", available: true },
+  { name: "remember-this", summary: "Turns a correction into a rule with a condition and a test.", runs: "agent", available: true },
+  { name: "explain-decisions", summary: "Writes the memo that explains each decision to the client.", runs: "agent", available: true },
+];
+
+export function availableCommands() {
+  return COMMANDS.filter((c) => c.available);
+}
+
+// Helpers the agent procedures call, in usage order. They are not slash commands; each is a CLI the agent runs.
+// Later sub-plan tasks append theirs.
+export const HELPERS = [
+  { name: "list-rules", summary: "Lists the rules (kit and learned) for a moment or an area, as text or JSON." },
+  { name: "record-break", summary: "Writes or updates one entry of the Breaks log in LAZULI.md." },
+  { name: "record-decision", summary: "Writes or updates one entry of the Decisions log in LAZULI.md." },
+  { name: "capture", summary: "Screenshots a page and writes a blind first-look prompt and a reviewer packet under .lazuli/captures." },
+  { name: "record-first-look", summary: "Stores the blind first-look answers for a capture after checking every width is answered." },
+  { name: "record-review", summary: "Stores a reviewer verdict for a capture after checking it judges every goal of the page." },
+  { name: "check-goals", summary: "Reports each goal's recorded check (met, partly, missed, stale or not checked) and whether the gate passes." },
+  { name: "draft-memo", summary: "Gathers decisions, breaks, first looks and verdicts per goal into a draft for explain-decisions, and lists the gaps." },
+  { name: "render-options", summary: "Renders 6 to 9 option HTML files, measures each and writes one contact sheet per width, with no ranking." },
+  { name: "compare-designs", summary: "Reports the structural distance of a page from a baseline made without the kit, per width, with no verdict (hypothesis H1)." },
+  { name: "map-page", summary: "Maps one step of a simulated task, read only: screenshots and a numbered list of what can be used, stopping at forms and checkout off local targets." },
+  { name: "record-task", summary: "Stores the tester's answer for the last mapped step of a simulated task and prints the next step, or closes the task with counts." },
+];

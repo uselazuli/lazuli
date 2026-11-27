@@ -1,0 +1,246 @@
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { openTarget } from "../src/browser.mjs";
+import { measureType, nameMatches, groupFamilies, countedFamilies } from "../src/measure/type.mjs";
+import { typeEvaluators } from "../src/report/evaluators/type.mjs";
+import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
+
+let browser;
+before(async () => {
+  if (noBrowser) return;
+  browser = await sharedBrowser();
+});
+
+async function measure(name, width = 1400) {
+  const file = fileURLToPath(new URL(`./fixtures/pages/${name}`, import.meta.url));
+  const page = await openTarget(browser, file, width);
+  try {
+    return await measureType(page);
+  } finally {
+    await page.context().close();
+  }
+}
+
+const rule = (id, threshold) => ({ id: "T1", name: "Stub", area: "typography", measure: id, origin: "hypothesis", status: "hypothesis", threshold });
+const report = (over) => ({
+  width: 1000,
+  type: { families: [], fallbacks: [], blocks: [], body: null, scale: { sizesPx: [], ratios: [] }, headings: [], notes: [], ...over },
+});
+const block = (over) => ({ selector: "p", chars: 400, lines: 4, charsPerLine: 100, sizePx: 16, lineHeightRatio: 1.5, ...over });
+
+test("type-good: monospace column of 60ch gives 50 to 60 chars per line", { skip: noBrowser }, async () => {
+  const r = await measure("type-good.html");
+  assert.ok(r.body, "body is not null");
+  assert.ok(r.body.lines >= 3, `lines ${r.body.lines}`);
+  assert.ok(r.body.charsPerLine >= 50 && r.body.charsPerLine <= 60, `charsPerLine ${r.body.charsPerLine}`);
+  assert.deepEqual(r.fallbacks, []);
+  assert.deepEqual(r.headings.map((h) => h.level), [1, 2]);
+  assert.ok(r.headings[0].sizePx > r.headings[1].sizePx);
+  assert.ok(r.families.length >= 1);
+});
+
+test("type-defects: long lines, many families, inverted headings, one-word last line", { skip: noBrowser }, async () => {
+  const r = await measure("type-defects.html");
+  assert.ok(r.body.charsPerLine > 100, `charsPerLine ${r.body.charsPerLine}`);
+  assert.ok(r.families.length >= 3, `families ${JSON.stringify(r.families)}`);
+  const m = { width: 1400, type: r };
+  assert.equal(typeEvaluators["type.hierarchy"](rule("type.hierarchy"), m).level, "hint");
+  assert.equal(typeEvaluators["type.heading-rag"](rule("type.heading-rag"), m).level, "hint");
+});
+
+test("type-fallback: a webfont that 404s is reported as a fallback, without hanging", { skip: noBrowser }, async () => {
+  const started = Date.now();
+  const r = await measure("type-fallback.html");
+  assert.ok(Date.now() - started < 10_000, "finished under 10 s");
+  assert.ok(r.fallbacks.length >= 1);
+  assert.equal(r.fallbacks[0].declared, "Missing Sans");
+  assert.ok(!r.fallbacks[0].rendered.includes("Missing Sans"));
+  assert.ok(r.fallbacks[0].rendered.length >= 1);
+});
+
+test("evaluator: line length outside the threshold is a hint", () => {
+  // The bounds sit around the stub block's own 60 characters per line; the 130 one is outside.
+  const inside = 60;
+  const t = { minChars: inside - 10, maxChars: inside + 10, minLines: 2 };
+  const m = report({ blocks: [block({ charsPerLine: 130 }), block({ charsPerLine: inside })] });
+  const f = typeEvaluators["type.line-length"](rule("type.line-length", t), m);
+  assert.equal(f.level, "hint");
+  assert.equal(f.width, 1000);
+  assert.equal(f.evidence.length, 1);
+  const ok = report({ blocks: [block({ charsPerLine: inside })] });
+  assert.equal(typeEvaluators["type.line-length"](rule("type.line-length", t), ok).level, "pass");
+});
+
+test("evaluator: no threshold gives no finding", () => {
+  const m = report({ blocks: [block({ charsPerLine: 300 })], scale: { sizesPx: [40, 16], ratios: [1.01] } });
+  for (const id of ["type.families", "type.line-length", "type.body-size", "type.line-height", "type.scale"]) {
+    assert.equal(typeEvaluators[id](rule(id), m), null, id);
+  }
+});
+
+test("evaluator: scale step below minStepRatio is a hint", () => {
+  // The cutoff sits between the two stub steps (20 to 19 and 19 to 16).
+  const t = { minStepRatio: (20 / 19 + 19 / 16) / 2 };
+  const low = report({ scale: { sizesPx: [20, 19, 16], ratios: [20 / 19, 19 / 16] } });
+  assert.equal(typeEvaluators["type.scale"](rule("type.scale", t), low).level, "hint");
+  const ok = report({ scale: { sizesPx: [32, 24, 16], ratios: [32 / 24, 24 / 16] } });
+  assert.equal(typeEvaluators["type.scale"](rule("type.scale", t), ok).level, "pass");
+});
+
+test("evaluator: a measurer result of null is skipped by evaluate, and empty reports do not throw", () => {
+  const m = report({});
+  assert.equal(typeEvaluators["type.fallback"](rule("type.fallback"), m).level, "pass");
+  assert.equal(typeEvaluators["type.hierarchy"](rule("type.hierarchy"), m).level, "pass");
+  assert.equal(typeEvaluators["type.heading-rag"](rule("type.heading-rag"), m).level, "pass");
+  assert.equal(typeEvaluators["type.body-size"](rule("type.body-size", { minPx: 1, maxPx: 2 }), m), null);
+});
+
+test("a declared webfont that loaded is not a fallback even when Chrome reports another name", { skip: noBrowser }, async (t) => {
+  const file = fileURLToPath(new URL("./fixtures/pages/type-local-face.html", import.meta.url));
+  const page = await openTarget(browser, file, 1000);
+  try {
+    const loaded = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts].some((f) => f.family.includes("Brand Sans") && f.status === "loaded");
+    });
+    if (!loaded) return t.skip("no local font available for the face on this machine");
+    const r = await measureType(page);
+    assert.deepEqual(r.fallbacks, []);
+  } finally {
+    await page.context().close();
+  }
+});
+
+test("script, style, noscript and display:none text is not counted as copy", { skip: noBrowser }, async () => {
+  const r = await measure("type-hidden-text.html", 1000);
+  assert.ok(r.body, "the visible wrapper is the body block");
+  assert.ok(r.body.chars < 100, `chars ${r.body.chars}`);
+  assert.ok(r.body.lines >= 2, `lines ${r.body.lines}`);
+  for (const b of r.blocks) assert.ok(b.lines >= 1);
+});
+
+test("visually hidden (sr-only) boxes are not copy or blocks", { skip: noBrowser }, async () => {
+  const r = await measure("type-hidden-text.html", 1000);
+  assert.ok(!r.blocks.some((b) => b.selector === "p.sr"), JSON.stringify(r.blocks));
+  assert.equal(r.blocks.length, 1);
+  assert.ok(r.body.chars < 100 && r.body.lines >= 2, JSON.stringify(r.body));
+});
+
+test("clip-only and clip-path-only text is not copy", { skip: noBrowser }, async () => {
+  const r = await measure("type-hidden-clip.html", 1000);
+  assert.deepEqual(r.blocks.map((b) => b.chars), [19], JSON.stringify(r.blocks));
+});
+
+test("text clipped away by an ancestor (collapsed menu, scrolled-out slide) or placed off the page is not read", { skip: noBrowser }, async () => {
+  const r = await measure("type-collapsed.html", 1000);
+  assert.equal(r.families.length, 1, JSON.stringify(r.families));
+  // Only "Visible copy in the page face." (30) and "The slide in view." (18) are read.
+  assert.deepEqual(r.blocks.map((b) => b.chars), [30, 18], JSON.stringify(r.blocks));
+  assert.deepEqual(r.headings.map((h) => h.level), [1]);
+});
+
+test("text below the first screen of a page-size scroll box counts; a small scroll box still clips", { skip: noBrowser }, async () => {
+  const r = await measure("type-scroll-shell.html", 1000);
+  // The paragraphs' face and the monospace heading at the end; the cursive ticker item scrolled out is not read.
+  assert.equal(r.families.length, 2, JSON.stringify(r.families));
+  assert.equal(r.blocks.length, 10, JSON.stringify(r.blocks));
+  assert.ok(r.blocks.every((b) => b.selector === "p"), JSON.stringify(r.blocks));
+});
+
+test("a scroll main that fills the viewport under a header is the page scroller: its last heading counts", { skip: noBrowser }, async () => {
+  const r = await measure("type-shell-header.html", 1000);
+  // The paragraphs' face and the monospace heading after 40 paragraphs, reached by scrolling main.
+  assert.equal(r.families.length, 2, JSON.stringify(r.families));
+  // The h2 (24 px) is read for the scale too.
+  assert.deepEqual(r.scale.sizesPx, [24, 16]);
+});
+
+test("an absolute box under a static clipping ancestor is not cut by it; its containing block's clip still applies", { skip: noBrowser }, async () => {
+  const r = await measure("type-escape-clip.html", 1000);
+  // Read: the page face and the monospace dropdown of the static nav. Not read: the cursive dropdown cut by its
+  // positioned menu, and the fantasy box pinned inside a transformed clip (that clip is its containing block).
+  assert.equal(r.families.length, 2, JSON.stringify(r.families));
+  assert.deepEqual(r.blocks.map((b) => `${b.selector}:${b.chars}`).sort(), ["div.drop:37", "p:38"], JSON.stringify(r.blocks));
+});
+
+test("an app shell (body overflow hidden, out-of-flow root) is still measured", { skip: noBrowser }, async () => {
+  const r = await measure("type-app-shell.html", 1000);
+  assert.ok(r.blocks.length > 0, JSON.stringify(r.blocks));
+  assert.equal(r.body.selector, "p");
+  assert.ok(r.body.lines >= 2);
+  assert.deepEqual(r.headings.map((h) => h.level), [1]);
+});
+
+test("nameMatches: same name, style words and punctuation match; other families do not", () => {
+  assert.equal(nameMatches("Raleway", ["Raleway Thin"]), true);
+  assert.equal(nameMatches("geistMono", ["Geist Mono"]), true);
+  assert.equal(nameMatches("satoshi", ["Satoshi Medium"]), true);
+  assert.equal(nameMatches("Inter", ["Inter SemiBold Italic"]), true);
+  assert.equal(nameMatches("Roboto Flex", ["Roboto Flex Variable"]), true);
+  assert.equal(nameMatches("Raleway", ["Arial"]), false);
+  assert.equal(nameMatches("Noto Sans", ["Noto Sans Mono"]), false);
+  assert.equal(nameMatches("Segoe UI", ["Segoe UI Emoji"]), false);
+  assert.equal(nameMatches("", ["Arial"]), false);
+  assert.equal(nameMatches("Noto Sans", ["Arial", "Noto Sans Bold"]), true);
+});
+
+test("countedFamilies: a family counts when an element asks for it first or it paints most of an element's glyphs", () => {
+  const font = (familyName, glyphCount) => ({ familyName, glyphCount });
+  const perElement = [
+    [font("Inter", 40), font("Segoe UI Symbol", 1)], // a symbol in a sentence: a per-glyph fallback
+    [font("Satoshi Medium", 20), font("Arial", 2)],
+    [font("Consolas", 10)], // asked for as a generic (monospace): it paints all of it
+    null,
+  ];
+  const { glyphs, ignored } = countedFamilies(perElement, ["Inter", "Satoshi"]);
+  assert.deepEqual([...glyphs.keys()].sort(), ["Consolas", "Inter", "Satoshi Medium"]);
+  assert.deepEqual(ignored, [{ family: "Arial", glyphs: 2 }, { family: "Segoe UI Symbol", glyphs: 1 }]);
+  // A fallback that paints a whole element (a webfont that failed) is counted.
+  const failed = countedFamilies([[font("Times New Roman", 30)]], ["Missing Sans"]);
+  assert.deepEqual([...failed.glyphs.keys()], ["Times New Roman"]);
+});
+
+test("evaluator: short lines are not hinted when a line as wide as the viewport could not hold the minimum", () => {
+  const t = { minChars: 45, maxChars: 90, minLines: 3 };
+  // 10 px per character: a 390 px viewport holds 39 characters at most, a 1440 px one 144.
+  const narrow = { ...report({ blocks: [block({ charsPerLine: 30, charAdvancePx: 10 })] }), width: 390 };
+  assert.equal(typeEvaluators["type.line-length"](rule("type.line-length", t), narrow), null);
+  const wide = { ...report({ blocks: [block({ charsPerLine: 30, charAdvancePx: 10 })] }), width: 1440 };
+  assert.equal(typeEvaluators["type.line-length"](rule("type.line-length", t), wide).level, "hint");
+  const long = { ...report({ blocks: [block({ charsPerLine: 120, charAdvancePx: 3 })] }), width: 390 };
+  assert.equal(typeEvaluators["type.line-length"](rule("type.line-length", t), long).level, "hint");
+});
+
+test("groupFamilies: style names merge into their family, distinct families stay apart", () => {
+  const pick = (g) => g.map((x) => [x.family, x.glyphs]);
+  assert.deepEqual(pick(groupFamilies(new Map([["Poppins", 10], ["Poppins Medium", 5]]), ["Poppins"])), [["Poppins", 15]]);
+  assert.deepEqual(pick(groupFamilies(new Map([["Raleway Thin", 4]]), ["Raleway"])), [["Raleway Thin", 4]]);
+  assert.deepEqual(
+    pick(groupFamilies(new Map([["Noto Sans", 10], ["Noto Sans Mono", 3]]), ["Noto Sans", "Noto Sans Mono"])),
+    [["Noto Sans", 10], ["Noto Sans Mono", 3]],
+  );
+  assert.deepEqual(
+    pick(groupFamilies(new Map([["Segoe UI", 7], ["Segoe UI Emoji", 2]]), ["Segoe UI"])),
+    [["Segoe UI", 7], ["Segoe UI Emoji", 2]],
+  );
+  assert.deepEqual(pick(groupFamilies(new Map([["Inter", 9], ["Inter Bold", 1]]), [])), [["Inter", 10]]);
+});
+
+test("a font request that never finishes ends at the cap with a note", { skip: noBrowser }, async () => {
+  const context = await browser.newContext({ viewport: { width: 1000, height: 800 } });
+  try {
+    const page = await context.newPage();
+    await page.route("**/slow-sans.woff2", () => {}); // never fulfilled, never aborted
+    const file = fileURLToPath(new URL("./fixtures/pages/type-slow-font.html", import.meta.url));
+    await page.goto(`file:///${file.replaceAll("\\", "/")}`, { waitUntil: "domcontentloaded" });
+    const started = Date.now();
+    const r = await measureType(page);
+    assert.ok(Date.now() - started < 10_000, "finished under 10 s");
+    assert.ok(r.notes.includes("Fonts were still loading after 3 s; measured what was rendered."), JSON.stringify(r.notes));
+    assert.ok(r.families.length >= 1);
+    assert.ok(r.fallbacks.some((f) => f.declared === "Slow Sans"), JSON.stringify(r.fallbacks));
+  } finally {
+    await context.close();
+  }
+});

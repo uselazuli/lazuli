@@ -1,0 +1,495 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+const MODES = ["director", "delegate"];
+const STATUSES = ["trying", "kept", "reverted"];
+const BEATS = ["breathe", "steady", "accelerate", "climax"];
+export const SECTION_NAMES = [
+  "platform and constraints",
+  "learned rules",
+  "product",
+  "audience",
+  "brand",
+  "language",
+  "mode",
+  "idea",
+  "goals",
+  "breaks",
+  "decisions",
+];
+const IDEA_PLACEHOLDER = "One sentence that links something only this client has to a visual device. Every screen carries it.";
+// The template sentence, and the one older templates carried, both mean "not written yet".
+const AUDIENCE_PLACEHOLDERS = [
+  "Who uses it, their age range, country, device and context of use. The simulated task walks the main task as this person.",
+  "Who uses it, their age range, country and context of use.",
+].map((s) => s.toLowerCase());
+export const HEADING = /^(#{1,6})[ \t]+(.*?)[ \t]*$/;
+export const BULLET = /^([ \t]*)(?:[-*+]|\d+[.)])[ \t]+(.*)$/;
+// A field name, optionally wrapped in bold or italic markers: Piece:, **Piece:**, __Piece__:, *Piece*:
+const EMPHASIS = String.raw`(?:\*\*|__|\*|_)?`;
+export const FIELD = new RegExp(String.raw`^(${EMPHASIS})([A-Za-z]+)${EMPHASIS}[ \t]*:${EMPHASIS}[ \t]*(.*?)[ \t]*$`);
+const RULE_ACTION = /^([A-Za-z]{2}\d{1,3})[ \t]+(followed|broken)$/i;
+
+function isPlaceholder(value) {
+  return /^\(.*\)$/.test(value.trim());
+}
+
+function isLive(head) {
+  return head.trim() !== "" && !isPlaceholder(head);
+}
+
+// Blanks every comment (keeping its line breaks so line numbers stay true). A comment that never
+// closes only loses the rest of its own line; the text after it is read and the file is told.
+export function stripComments(clean, problems) {
+  let out = "";
+  let at = 0;
+  for (;;) {
+    const open = clean.indexOf("<!--", at);
+    if (open === -1) {
+      return out + clean.slice(at);
+    }
+    out += clean.slice(at, open);
+    const close = clean.indexOf("-->", open + 4);
+    if (close !== -1) {
+      out += clean.slice(open, close + 3).replace(/[^\n]/g, "");
+      at = close + 3;
+      continue;
+    }
+    const line = clean.slice(0, open).split("\n").length;
+    problems.push(`LAZULI.md: a comment opened with <!-- on line ${line} never closes; the text after it was read`);
+    const end = clean.indexOf("\n", open);
+    if (end === -1) {
+      return out;
+    }
+    at = end;
+  }
+}
+
+// A heading maps to a known section when its text starts with the name and the next character is not a letter.
+export function knownSection(heading) {
+  const lower = heading.toLowerCase();
+  return SECTION_NAMES.find((name) => lower.startsWith(name) && !/^[a-z]/.test(lower.slice(name.length))) ?? null;
+}
+
+function titleCase(key) {
+  return key.charAt(0).toUpperCase() + key.slice(1);
+}
+
+// Splits the file into sections keyed by section name; text before the first heading is dropped.
+function sections(text, problems) {
+  const clean = stripComments(text.replace(/^﻿/, "").replace(/\r\n?/g, "\n"), problems);
+  const out = new Map();
+  let current = null;
+  const lines = clean.split("\n");
+  const open = (name) => {
+    current = name;
+    if (!out.has(current)) {
+      out.set(current, []);
+    }
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const heading = HEADING.exec(line);
+    // Level 2 may carry extra words; any other level opens a section only on the exact name,
+    // so a subheading like "### Mode of delivery" stays content of the section it sits in.
+    const exact = heading ? SECTION_NAMES.find((name) => name === heading[2].toLowerCase()) : undefined;
+    const plain = line.trim().toLowerCase();
+    const setext = !heading && SECTION_NAMES.includes(plain) && /^[ \t]*(?:=+|-+)[ \t]*$/.test(lines[i + 1] ?? "");
+    if (heading && heading[1] === "##") {
+      open(knownSection(heading[2]) ?? heading[2].toLowerCase());
+    } else if (exact) {
+      problems.push(`LAZULI.md: "${line.trim()}" is not a level-2 heading; its text was read as the ${exact} section`);
+      open(exact);
+    } else if (setext) {
+      problems.push(`LAZULI.md: "${line.trim()}" is underlined, not a level-2 heading; its text was read as the ${plain} section`);
+      open(plain);
+      i++;
+    } else if (current !== null) {
+      out.get(current).push(line);
+    }
+  }
+  return out;
+}
+
+// Groups bullets: a bullet whose key is `openKey` at the base indent starts an entry; bullets with a
+// key in `fields` fill the open entry, nested under it or (flat) beside it. Returns { entries, ignored }:
+// each entry is { head, fields, flat }; `ignored` lists bullets nothing read as { kind, text, entry }.
+function entries(lines, openKey, fields) {
+  const bullets = [];
+  for (const line of lines) {
+    const bullet = BULLET.exec(line);
+    if (!bullet) {
+      // A Key: value line that is not a bullet cannot open or fill an entry; name it.
+      if (FIELD.test(line.trim())) {
+        bullets.push({ loose: true, text: line.trim() });
+      }
+      continue;
+    }
+    const field = FIELD.exec(bullet[2]);
+    const indent = bullet[1].replace(/\t/g, "    ").length;
+    let value = field ? field[3] : bullet[2];
+    // A field wrapped whole in emphasis, - **Piece: Home**, carries the closing marker in its value.
+    if (field && field[1] && value.endsWith(field[1]) && !value.startsWith(field[1])) {
+      value = value.slice(0, -field[1].length).trim();
+    }
+    bullets.push({
+      indent,
+      key: field ? field[2].toLowerCase() : null,
+      value,
+      text: bullet[2].trim(),
+    });
+  }
+  const result = [];
+  const ignored = [];
+  if (bullets.length === 0) {
+    return { entries: result, ignored };
+  }
+  const indents = bullets.filter((b) => !b.loose).map((b) => b.indent);
+  const base = indents.length > 0 ? Math.min(...indents) : 0;
+  let current = null;
+  for (const bullet of bullets) {
+    if (bullet.loose) {
+      ignored.push({ kind: "line", text: bullet.text, entry: null });
+    } else if (bullet.key === openKey && bullet.indent <= base) {
+      current = { head: bullet.value, fields: {}, flat: false, dups: [] };
+      result.push(current);
+    } else if (bullet.key && fields.includes(bullet.key) && current) {
+      if (bullet.indent <= base) {
+        current.flat = true;
+      }
+      if (bullet.key in current.fields) {
+        current.dups.push(bullet.key);
+      } else {
+        current.fields[bullet.key] = bullet.value;
+      }
+    } else if (bullet.indent > base && current) {
+      ignored.push({ kind: "field", text: bullet.text, entry: current });
+    } else {
+      current = null;
+      ignored.push({ kind: "line", text: bullet.text, entry: null });
+    }
+  }
+  return { entries: result, ignored };
+}
+
+// Names what a section's bullets left unread. Placeholder entries (empty head or text in
+// parentheses) are skipped silently, with whatever sits under them.
+function ignoredProblems(found, ignored, section, label) {
+  const live = new Set(found.filter((e) => isLive(e.head)));
+  return ignored
+    .filter((i) => i.entry === null || live.has(i.entry))
+    .map((i) => (i.kind === "field" ? `${label(i.entry)}: field not read: "${i.text}"` : `${section}: line not read: "${i.text}"`));
+}
+
+// A placeholder entry stays silent only while its fields are empty or in parentheses.
+function orphanProblems(entry, noun, openName) {
+  return Object.entries(entry.fields)
+    .filter(([, value]) => value.trim() !== "" && !isPlaceholder(value))
+    .map(([key, value]) => `${noun} with no ${openName}: ${titleCase(key)} "${value.trim()}" was not read`);
+}
+
+function dupProblems(entry, label) {
+  return entry.dups.map((key) => `${label}: ${titleCase(key)} appears twice; the first was used`);
+}
+
+function parseMode(lines, problems) {
+  const first = lines.map((l) => l.trim()).find((l) => l !== "");
+  if (first === undefined) {
+    return null;
+  }
+  const words = first.toLowerCase().match(/[a-z]+/g) ?? [];
+  if (words.includes("director") && words.includes("delegate")) {
+    problems.push("Mode names both director and delegate; keep one");
+    return null;
+  }
+  const value = first
+    .replace(/^[-*][ \t]+/, "")
+    .replace(/[*_`]/g, "")
+    .replace(/^mode[ \t]*:/i, "")
+    .trim()
+    .replace(/[.!]+$/, "")
+    .trim()
+    .toLowerCase();
+  if (MODES.includes(value)) {
+    return value;
+  }
+  problems.push("Mode must be director or delegate");
+  return null;
+}
+
+// Paragraphs of a section: runs of non-blank lines, each joined by a space.
+function paragraphsOf(lines) {
+  const paragraphs = [];
+  let open = [];
+  for (const line of [...lines, ""]) {
+    if (line.trim() === "") {
+      if (open.length > 0) {
+        paragraphs.push(open.join(" "));
+        open = [];
+      }
+    } else {
+      open.push(line.trim());
+    }
+  }
+  return paragraphs;
+}
+
+function parseIdea(lines) {
+  const idea = paragraphsOf(lines).find((p) => p.toLowerCase() !== IDEA_PLACEHOLDER.toLowerCase() && !isPlaceholder(p));
+  return idea ?? null;
+}
+
+// The audience: every paragraph that is not the template sentence or a placeholder, joined by a space.
+function parseAudience(lines) {
+  const own = paragraphsOf(lines).filter((p) => !AUDIENCE_PLACEHOLDERS.includes(p.toLowerCase()) && !isPlaceholder(p));
+  return own.length > 0 ? own.join(" ") : null;
+}
+
+// The rhythm map: one beat per section, top to bottom, exactly one climax. A placeholder or an empty
+// value is null and silent; a map with an unknown beat or without exactly one climax is null and named.
+function parseRhythm(piece, value, problems) {
+  if (value === undefined || value.trim() === "" || isPlaceholder(value)) {
+    return null;
+  }
+  // An empty beat is kept so a map wrapped onto a second line is refused instead of read short.
+  const beats = value.split(",").map((b) => b.trim());
+  const unknown = beats.find((b) => !BEATS.includes(b.toLowerCase()));
+  if (unknown !== undefined) {
+    problems.push(`Goal "${piece}": Rhythm beat "${unknown}" is not one of breathe, steady, accelerate, climax; the map was not read`);
+    return null;
+  }
+  const lower = beats.map((b) => b.toLowerCase());
+  if (lower.filter((b) => b === "climax").length !== 1) {
+    problems.push(`Goal "${piece}": Rhythm needs exactly one climax; the map was not read`);
+    return null;
+  }
+  return lower;
+}
+
+// A canvas side in pixels: 16 is the smallest favicon size, 4000 a bound no piece reaches.
+const MIN_SIDE = 16;
+const MAX_SIDE = 4000;
+
+// A comma list of canvases, <w>x<h> or <n> for a square. Null for anything else, an empty item included,
+// so a list wrapped onto a second line is refused instead of read short. Duplicates are dropped, order kept.
+export function parseSizes(text) {
+  if (typeof text !== "string") {
+    return null;
+  }
+  const sizes = [];
+  for (const item of text.split(",").map((s) => s.trim())) {
+    const m = /^(\d+)(?:x(\d+))?$/i.exec(item);
+    if (!m) {
+      return null;
+    }
+    const width = Number(m[1]);
+    const height = m[2] === undefined ? width : Number(m[2]);
+    if (![width, height].every((n) => n >= MIN_SIDE && n <= MAX_SIDE)) {
+      return null;
+    }
+    if (!sizes.some((s) => s.width === width && s.height === height)) {
+      sizes.push({ width, height });
+    }
+  }
+  return sizes;
+}
+
+function parseSize(piece, value, problems) {
+  if (value === undefined || value.trim() === "" || isPlaceholder(value)) {
+    return null;
+  }
+  const sizes = parseSizes(value);
+  if (sizes === null) {
+    problems.push(`Goal "${piece}": Size "${value.trim()}" is not a list such as 1200x630 or 16, 32, 180; it was not read`);
+  }
+  return sizes;
+}
+
+// A goal that names a derived piece (it has a Size) or a symbol or image file. It is not a screen:
+// --site and the post-edit hook leave it out.
+export function isAssetGoal(goal) {
+  if (goal?.size) {
+    return true;
+  }
+  const target = String(goal?.target ?? "").replace(/[?#].*$/, "");
+  return /\.(?:svg|png|ico|jpe?g|webp)$/i.test(target);
+}
+
+export function emptyBrand() {
+  return { colors: [], fonts: [], symbols: [] };
+}
+
+// Brand tokens: bullets labelled exactly Color, Font or Symbol, anywhere in ## Brand. Prose, other
+// bullets and placeholders are ignored; a token line that cannot be read is named.
+function parseBrand(lines, problems) {
+  const brand = emptyBrand();
+  for (const line of lines) {
+    const bullet = BULLET.exec(line);
+    const field = bullet ? FIELD.exec(bullet[2]) : null;
+    if (!field) {
+      continue;
+    }
+    const label = field[2].toLowerCase();
+    if (!["color", "font", "symbol"].includes(label)) {
+      continue;
+    }
+    let value = field[3];
+    // A token wrapped whole in emphasis, - **Color: ink #1a1a1a**, carries the closing marker in its value.
+    if (field[1] && value.endsWith(field[1]) && !value.startsWith(field[1])) {
+      value = value.slice(0, -field[1].length).trim();
+    }
+    if (value === "" || isPlaceholder(value)) {
+      continue;
+    }
+    const text = bullet[2].trim();
+    if (label === "color") {
+      const m = /^(?:(.*?)[ \t]+)?#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
+      if (!m) {
+        problems.push(`Brand: "${text}" needs a hex color such as #23399A; it was not read`);
+        continue;
+      }
+      const digits = m[2].length === 3 ? [...m[2]].map((c) => c + c).join("") : m[2];
+      brand.colors.push({ name: (m[1] ?? "").trim(), hex: `#${digits.toLowerCase()}` });
+    } else if (label === "font") {
+      brand.fonts.push(value);
+    } else {
+      const range = /^(.*?)[ \t]+\(([^()]*)\)$/.exec(value);
+      let file = value;
+      let upTo = null;
+      if (range) {
+        const m = /^up to (\d+) px$/i.exec(range[2].trim());
+        if (!m || Number(m[1]) < 1) {
+          problems.push(`Brand: "${text}" has a size range that is not "(up to <n> px)"; it was not read`);
+          continue;
+        }
+        file = range[1].trim();
+        upTo = Number(m[1]);
+      }
+      if (upTo === null && brand.symbols.some((s) => s.upTo === null)) {
+        problems.push(`Brand: only one Symbol line can be the main symbol (the others say up to <n> px); "${file}" was not read`);
+        continue;
+      }
+      brand.symbols.push({ file, upTo });
+    }
+  }
+  return brand;
+}
+
+function parseGoals(lines, problems) {
+  const { entries: found, ignored } = entries(lines, "piece", ["target", "understand", "feel", "do", "rhythm", "size"]);
+  const goals = [];
+  for (const entry of found) {
+    const piece = entry.head.trim();
+    if (!isLive(piece)) {
+      problems.push(...orphanProblems(entry, "Goal", "Piece"));
+      continue;
+    }
+    problems.push(...dupProblems(entry, `Goal "${piece}"`));
+    if (entry.flat) {
+      problems.push(`Goal "${piece}": fields should be indented under Piece; read anyway`);
+    }
+    const f = entry.fields;
+    goals.push({
+      piece,
+      target: f.target ? f.target : null,
+      understand: f.understand ?? "",
+      feel: f.feel ?? "",
+      do: f.do ?? "",
+      rhythm: parseRhythm(piece, f.rhythm, problems),
+      size: parseSize(piece, f.size, problems),
+    });
+  }
+  problems.push(...ignoredProblems(found, ignored, "Goals", (e) => `Goal "${e.head.trim()}"`));
+  return goals;
+}
+
+function parseBreaks(lines, problems) {
+  const { entries: found, ignored } = entries(lines, "rule", ["piece", "effect", "check", "status"]);
+  const breaks = [];
+  for (const entry of found) {
+    const rule = entry.head.trim();
+    if (!isLive(rule)) {
+      problems.push(...orphanProblems(entry, "Break", "Rule"));
+      continue;
+    }
+    problems.push(...dupProblems(entry, `Break ${rule}`));
+    if (entry.flat) {
+      problems.push(`Break ${rule}: fields should be indented under Rule; read anyway`);
+    }
+    const f = entry.fields;
+    let status = null;
+    if (f.status && !isPlaceholder(f.status)) {
+      const value = f.status.toLowerCase();
+      if (STATUSES.includes(value)) {
+        status = value;
+      } else {
+        problems.push(`Break ${rule}: status must be trying, kept or reverted`);
+      }
+    }
+    breaks.push({ rule, piece: f.piece ?? "", effect: f.effect ?? "", check: f.check ?? "", status });
+  }
+  problems.push(...ignoredProblems(found, ignored, "Breaks", (e) => `Break ${e.head.trim()}`));
+  return breaks;
+}
+
+function parseDecisions(lines, problems) {
+  const { entries: found, ignored } = entries(lines, "decision", ["piece", "goal", "rule", "measure"]);
+  const decisions = [];
+  for (const entry of found) {
+    const decision = entry.head.trim();
+    if (!isLive(decision)) {
+      problems.push(...orphanProblems(entry, "Decision", "Decision"));
+      continue;
+    }
+    problems.push(...dupProblems(entry, `Decision "${decision}"`));
+    if (entry.flat) {
+      problems.push(`Decision "${decision}": fields should be indented under Decision; read anyway`);
+    }
+    const f = entry.fields;
+    const written = (f.rule ?? "").trim();
+    const match = RULE_ACTION.exec(written);
+    if (!match) {
+      problems.push(`Decision "${decision}": Rule must be a rule id followed by "followed" or "broken"`);
+    }
+    const piece = f.piece ?? "";
+    if (piece.trim() === "") {
+      problems.push(`Decision "${decision}": Piece is missing`);
+    }
+    decisions.push({
+      decision,
+      piece,
+      goal: f.goal ?? "",
+      rule: match ? match[1].toUpperCase() : written,
+      action: match ? match[2].toLowerCase() : null,
+      measure: f.measure ?? "",
+    });
+  }
+  problems.push(...ignoredProblems(found, ignored, "Decisions", (e) => `Decision "${e.head.trim()}"`));
+  return decisions;
+}
+
+export function parseLazuliMd(text) {
+  const problems = [];
+  const found = sections(typeof text === "string" ? text : "", problems);
+  const mode = parseMode(found.get("mode") ?? [], problems);
+  const idea = parseIdea(found.get("idea") ?? []);
+  const audience = parseAudience(found.get("audience") ?? []);
+  const brand = parseBrand(found.get("brand") ?? [], problems);
+  const goals = parseGoals(found.get("goals") ?? [], problems);
+  const breaks = parseBreaks(found.get("breaks") ?? [], problems);
+  const decisions = parseDecisions(found.get("decisions") ?? [], problems);
+  return { mode, idea, audience, brand, goals, breaks, decisions, problems };
+}
+
+export async function readLazuliMd(cwd = process.cwd()) {
+  for (const name of ["LAZULI.md", "lazuli.md"]) {
+    try {
+      return parseLazuliMd(await readFile(join(cwd, name), "utf8"));
+    } catch (error) {
+      if (error?.code !== "ENOENT" && error?.code !== "EISDIR") {
+        throw error;
+      }
+    }
+  }
+  return null;
+}

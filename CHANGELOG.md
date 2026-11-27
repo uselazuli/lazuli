@@ -1,0 +1,71 @@
+# Changelog
+
+## 1.0.0
+
+Lazuli 1.0.0 is a design kit for AI agents across nine areas. Every rule that uses a number says whether it is a norm or a hypothesis, and the blind test protocol is published with fixed briefs and a criteria template.
+
+### Areas
+
+- **Color**: Palette by intent, review on the rendered screen, culture and sector, states and signals.
+- **Typography**: Choosing and pairing type, and reviewing it on the rendered page.
+- **Accessibility**: WCAG 2.2 checks that run with every other area.
+- **UI**: Pages composed as a whole (moves, grid, scroll as a sequence) and components with every state, looking the same on every screen.
+- **UX**: Flows that cut the steps nobody needs and keep one moment worth remembering, forms that ask little and recover from errors, checked by a simulated task with the audience profile.
+- **Graphic design**: A symbol with an idea only this brand could have, read from large down to 16 px on light and dark, and derived pieces that take every color, font and symbol from the Brand tokens.
+- **Motion**: Microinteractions and transitions recorded frame by frame: durations, curves, jumps, long frames, bands, flashes, time to settle and reduced motion, measured, never described.
+- **Content**: Interface text and voice: generic or long labels, error message parts, one term per thing across screens, and what breaks with longer, Portuguese, empty, single and hundreds of items.
+- **Data**: Charts and dashboards whose message shows at first look: bars from zero, readable labels, series named at the data, few colors, and colors that stay apart for color vision deficiencies.
+
+### Commands
+
+- `start-project`: Creates LAZULI.md for the project, where goals, mode and breaks are recorded.
+- `set-goals`: Writes what each piece must make people understand, feel and do.
+- `show-options`: Shows 6 to 9 measured alternatives as thumbnails to choose from.
+- `create`: Makes the piece you ask for, in any area.
+- `improve`: Makes something that already exists better while keeping its identity.
+- `check-design`: Measures a page against the kit's measurable rules (URL or HTML file) and reports findings by rule.
+- `break-a-rule`: Records a deliberate rule break with the effect you expect and the check planned for it.
+- `review-design`: A reviewer who did not take part in the work gives a verdict: redo, fix or approve.
+- `remember-this`: Turns a correction into a rule with a condition and a test.
+- `explain-decisions`: Writes the memo that explains each decision to the client.
+
+### Agent helpers
+
+- `list-rules`: Lists the rules (kit and learned) for a moment or an area, as text or JSON.
+- `record-break`: Writes or updates one entry of the Breaks log in LAZULI.md.
+- `record-decision`: Writes or updates one entry of the Decisions log in LAZULI.md.
+- `capture`: Screenshots a page and writes a blind first-look prompt and a reviewer packet under .lazuli/captures.
+- `record-first-look`: Stores the blind first-look answers for a capture after checking every width is answered.
+- `record-review`: Stores a reviewer verdict for a capture after checking it judges every goal of the page.
+- `check-goals`: Reports each goal's recorded check (met, partly, missed, stale or not checked) and whether the gate passes.
+- `draft-memo`: Gathers decisions, breaks, first looks and verdicts per goal into a draft for explain-decisions, and lists the gaps.
+- `render-options`: Renders 6 to 9 option HTML files, measures each and writes one contact sheet per width, with no ranking.
+- `compare-designs`: Reports the structural distance of a page from a baseline made without the kit, per width, with no verdict (hypothesis H1).
+- `map-page`: Maps one step of a simulated task, read only: screenshots and a numbered list of what can be used, stopping at forms and checkout off local targets.
+- `record-task`: Stores the tester's answer for the last mapped step of a simulated task and prints the next step, or closes the task with counts.
+
+### Setup
+
+- `install`: Copy the Lazuli skills into your agent (default ~/.claude/skills). Options: --target <dir>, --agents-target <dir>.
+- `install-hooks`: Add the opt-in Claude Code hooks to .claude/settings.local.json. Options: --project <dir>, --remove.
+
+### Not in this version
+
+- `ask-the-jury` (Jury) and Studio: planned paid features.
+- Production data: nothing here reports results from real products. The results of the blind test will be published separately, losses included.
+
+### Known limits
+
+- Motion is recorded at the first width of the run only.
+- The post-edit hook leaves motion and content out, because a motion recording and the extreme content cases take too long for a hook. Run `check-design <target> --area motion` after motion work and `check-design <target> --area content` after writing copy.
+- A simulated task is read only on any target that is not local: the CLI loads, scrolls and moves the pointer, and never types, selects or submits.
+- Effects on people are judged by reviewers or tests with people, never by the CLI. A measurement is a hint, and a hypothesis is shown as a hint, never as a failure.
+
+## 0.1.0 (not published)
+
+The color pilot.
+
+- Color rules and the color and visual weight measurers.
+- `check-design`, which measures a page against the measurable rules.
+- `start-project`, which creates `LAZULI.md` for the project.
+- `install`, which puts the skills where your agent reads them.

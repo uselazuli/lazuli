@@ -1,0 +1,329 @@
+import { BULLET, FIELD, HEADING, SECTION_NAMES, knownSection, stripComments } from "./lazuli-md.mjs";
+
+// Writes one entry of the Breaks or Decisions log into the text of LAZULI.md and returns the new text.
+// Everything the entry does not own stays byte for byte: other sections, comments, hand-written lines
+// and the line ending (LF or CRLF), including a file that has no final newline.
+
+const STATUSES = ["trying", "kept", "reverted"];
+const norm = (s) => String(s ?? "").trim().toLowerCase();
+const label = (key) => key.charAt(0).toUpperCase() + key.slice(1);
+
+export class LogInputError extends Error {
+  constructor(problems) {
+    super(problems.join("\n"));
+    this.name = "LogInputError";
+    this.code = "LOG_INPUT";
+    this.problems = problems;
+  }
+}
+
+const BREAKS = { section: "breaks", heading: "Breaks", open: "rule", fields: ["piece", "effect", "check", "status"] };
+const DECISIONS = { section: "decisions", heading: "Decisions", open: "decision", fields: ["piece", "goal", "rule", "measure"] };
+
+// Lines keep their own terminator so nothing about them changes unless we edit them.
+function splitLines(text) {
+  const lines = [];
+  const re = /\r\n|\n|\r/g;
+  let at = 0;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    lines.push({ text: text.slice(at, m.index), eol: m[0] });
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) {
+    lines.push({ text: text.slice(at), eol: "" });
+  }
+  return lines;
+}
+
+// What the parser sees: comments removed, one string per line.
+function visibleLines(lines) {
+  const joined = lines.map((l) => l.text).join("\n").replace(new RegExp("^" + String.fromCharCode(0xfeff)), "");
+  return stripComments(joined, []).split("\n");
+}
+
+// Content ranges { start, end } (end exclusive) of every section with this name, as the parser opens them.
+function sectionRanges(vis, name) {
+  const opens = [];
+  for (let i = 0; i < vis.length; i++) {
+    const line = vis[i];
+    const heading = HEADING.exec(line);
+    const exact = heading ? SECTION_NAMES.find((n) => n === heading[2].toLowerCase()) : undefined;
+    const plain = line.trim().toLowerCase();
+    const setext = !heading && SECTION_NAMES.includes(plain) && /^[ \t]*(?:=+|-+)[ \t]*$/.test(vis[i + 1] ?? "");
+    if (heading && heading[1] === "##") {
+      opens.push({ at: i, start: i + 1, name: knownSection(heading[2]) ?? heading[2].toLowerCase() });
+    } else if (exact) {
+      opens.push({ at: i, start: i + 1, name: exact });
+    } else if (setext) {
+      opens.push({ at: i, start: i + 2, name: plain });
+      i++;
+    }
+  }
+  return opens
+    .map((o, n) => ({ ...o, end: n + 1 < opens.length ? opens[n + 1].at : vis.length }))
+    .filter((o) => o.name === name);
+}
+
+// A bullet read as { indent, key, value }, the way the parser reads it.
+function readBullet(line) {
+  const bullet = BULLET.exec(line);
+  if (!bullet) {
+    return null;
+  }
+  const field = FIELD.exec(bullet[2]);
+  let value = field ? field[3] : bullet[2];
+  if (field && field[1] && value.endsWith(field[1]) && !value.startsWith(field[1])) {
+    value = value.slice(0, -field[1].length).trim();
+  }
+  return { indent: bullet[1].replace(/\t/g, "    ").length, key: field ? field[2].toLowerCase() : null, value };
+}
+
+// Entries of one section range, grouped exactly as the parser groups them: a head bullet at the base
+// indent opens an entry, field bullets (nested or flat, across blank lines) fill it, a base-indent
+// bullet that is neither resets it. { head, last (line of its last bullet), end (range end), value,
+// fields: { key: { line, value } } }
+function scanEntries(vis, range, spec) {
+  const bullets = [];
+  for (let i = range.start; i < range.end; i++) {
+    const b = readBullet(vis[i]);
+    if (b !== null) {
+      bullets.push({ ...b, i });
+    }
+  }
+  const base = Math.min(...bullets.map((b) => b.indent));
+  const found = [];
+  let current = null;
+  for (const b of bullets) {
+    if (b.key === spec.open && b.indent <= base) {
+      current = { head: b.i, last: b.i, end: range.end, value: b.value, fields: {} };
+      found.push(current);
+    } else if (b.key && spec.fields.includes(b.key) && current) {
+      current.last = b.i;
+      if (!(b.key in current.fields)) {
+        current.fields[b.key] = { line: b.i, value: b.value };
+      }
+    } else if (b.indent > base && current) {
+      current.last = b.i;
+    } else {
+      current = null;
+    }
+  }
+  return found;
+}
+
+const leading = (line) => /^[ \t]*/.exec(line)[0];
+
+// Lines right after a field line that wrap its value: indented, not a bullet, not a Key: line.
+function continuation(lines, vis, line, end) {
+  const out = [];
+  for (let j = line + 1; j < end; j++) {
+    if (lines[j].text.trim() === "" || !/^[ \t]/.test(vis[j]) || readBullet(vis[j]) !== null || FIELD.test(vis[j].trim())) {
+      break;
+    }
+    out.push(j);
+  }
+  return out;
+}
+
+// True when the end of line k sits inside a closed comment; the entry must go after the comment ends.
+function commentEndLine(lines, k) {
+  const text = lines.map((l) => l.text).join("\n");
+  const ends = [];
+  let at = 0;
+  for (const l of lines) {
+    at += l.text.length + 1;
+    ends.push(at - 1);
+  }
+  let from = 0;
+  for (;;) {
+    const open = text.indexOf("<!--", from);
+    if (open === -1) {
+      return null;
+    }
+    const close = text.indexOf("-->", open + 4);
+    if (close === -1) {
+      from = text.indexOf("\n", open) === -1 ? text.length : text.indexOf("\n", open);
+      continue;
+    }
+    if (open < ends[k] && close >= ends[k]) {
+      return ends.findIndex((e) => e >= close);
+    }
+    from = close + 3;
+  }
+}
+
+function insertAfter(lines, after, texts, fileEol) {
+  let k = after;
+  for (let again = commentEndLine(lines, k); again !== null; again = commentEndLine(lines, k)) {
+    k = again;
+  }
+  const eol = lines[k].eol || fileEol;
+  const added = texts.map((text) => ({ text, eol }));
+  if (lines[k].eol === "") {
+    // The file had no final newline: it gets one here and the last new line ends the file instead.
+    lines[k].eol = fileEol;
+    added[added.length - 1].eol = "";
+  }
+  lines.splice(k + 1, 0, ...added);
+}
+
+function clean(value, name, problems) {
+  const text = String(value).replace(/\s+/g, " ").trim();
+  if (text.includes("<!--") || text.includes("-->")) {
+    problems.push(`${name} cannot contain <!-- or -->, it would hide text in LAZULI.md.`);
+  }
+  return text;
+}
+
+function fieldLine(key, value) {
+  return value === "" ? `- ${label(key)}:` : `- ${label(key)}: ${value}`;
+}
+
+// Rewrites only the value of a field line: its bullet, name style, closing emphasis and every comment stay.
+// The value goes where the old visible text was; a comment before the value stays before it.
+function withValue(raw, key, value) {
+  const emphasis = String.raw`(?:\*\*|__|\*|_)?`;
+  const re = new RegExp(String.raw`^([ \t]*(?:[-*+]|\d+[.)])[ \t]+(${emphasis})${key}${emphasis}[ \t]*:${emphasis}[ \t]*)(.*)$`, "i");
+  const m = re.exec(raw);
+  if (!m) {
+    return raw;
+  }
+  const parts = m[3].split(/(<!--.*?(?:-->|$))/);
+  const shown = parts.filter((_, n) => n % 2 === 0).join("").trim();
+  const closing = m[2] && shown.endsWith(m[2]) && !shown.startsWith(m[2]) ? m[2] : "";
+  let placed = false;
+  const body = parts.map((p, n) => {
+    if (n % 2 === 1 || p.trim() === "") {
+      return p;
+    }
+    if (placed) {
+      return "";
+    }
+    placed = true;
+    return `${leading(p)}${value}${closing}${/\s$/.test(p) ? " " : ""}`;
+  });
+  return placed ? `${m[1]}${body.join("").trimEnd()}` : `${m[1]}${value}${closing}${m[3].trim() === "" ? "" : ` ${m[3].trim()}`}`;
+}
+
+function write(text, spec, head, given, problems) {
+  const lines = splitLines(text);
+  const fileEol = lines.find((l) => l.eol !== "")?.eol ?? "\n";
+  const vis = visibleLines(lines);
+  const ranges = sectionRanges(vis, spec.section);
+  const entries = ranges.flatMap((r) => scanEntries(vis, r, spec));
+  const hit = entries.find((e) => norm(e.value) === norm(head) && norm(e.fields.piece?.value) === norm(given.piece));
+  const keys = spec.fields.filter((k) => given[k] !== undefined);
+
+  if (hit) {
+    if (problems.length > 0) {
+      throw new LogInputError(problems);
+    }
+    const added = [];
+    for (const key of keys) {
+      if (key === "piece") {
+        continue;
+      }
+      const have = hit.fields[key];
+      if (have === undefined) {
+        added.push(key);
+      } else if (have.value !== given[key]) {
+        lines[have.line].text = withValue(lines[have.line].text, key, given[key]);
+        // The parser reads one line of a value, so wrapped value text and a person's note look the same: never delete either.
+        if (continuation(lines, vis, have.line, hit.end).length > 0) {
+          throw new LogInputError(["Nothing was written: the field continues on lines Lazuli cannot safely replace."]);
+        }
+      }
+    }
+    if (added.length > 0) {
+      const last = Math.max(hit.head, ...Object.values(hit.fields).map((f) => f.line));
+      const sample = Object.values(hit.fields)[0]?.line;
+      const indent = sample === undefined ? `${leading(lines[hit.head].text)}  ` : leading(lines[sample].text);
+      insertAfter(lines, last, added.map((k) => `${indent}${fieldLine(k, given[k])}`), fileEol);
+    }
+    return lines.filter((l) => !l.gone).map((l) => l.text + l.eol).join("");
+  }
+
+  const absent = (k) => given[k] === undefined || given[k] === "";
+  if (spec === BREAKS && (absent("effect") || absent("check"))) {
+    problems.push("A new break needs an effect and a check.");
+  }
+  if (spec === BREAKS && absent("status")) {
+    problems.push("A new break needs a status.");
+  }
+  if (spec === DECISIONS && (absent("goal") || absent("rule") || absent("measure"))) {
+    problems.push("A new decision needs a goal, a rule and a measure.");
+  }
+  if (problems.length > 0) {
+    throw new LogInputError(problems);
+  }
+
+  if (entries.length > 0) {
+    // Same indent as the entries already there, so the base indent the parser reads does not move.
+    const prev = entries[entries.length - 1];
+    const sample = Object.values(prev.fields)[0]?.line;
+    const headIndent = leading(lines[prev.head].text);
+    const fieldIndent = sample === undefined ? `${headIndent}  ` : leading(lines[sample].text);
+    const block = [`${headIndent}${fieldLine(spec.open, head)}`, ...keys.map((k) => `${fieldIndent}${fieldLine(k, given[k])}`)];
+    // After the notes the person wrote under the previous entry, not between its last bullet and them.
+    let after = prev.last;
+    while (after + 1 < prev.end && lines[after + 1].text.trim() !== "" && /^[ \t]/.test(lines[after + 1].text) && readBullet(vis[after + 1]) === null) {
+      after++;
+    }
+    insertAfter(lines, after, block, fileEol);
+    return lines.map((l) => l.text + l.eol).join("");
+  }
+  const block = [fieldLine(spec.open, head), ...keys.map((k) => `  ${fieldLine(k, given[k])}`)];
+  if (ranges.length > 0) {
+    const range = ranges[ranges.length - 1];
+    let k = range.start - 1;
+    for (let j = range.end - 1; j >= range.start; j--) {
+      if (lines[j].text.trim() !== "") {
+        k = j;
+        break;
+      }
+    }
+    insertAfter(lines, k, ["", ...block], fileEol);
+  } else if (lines.length === 0) {
+    lines.push(...[`## ${spec.heading}`, "", ...block].map((t) => ({ text: t, eol: fileEol })));
+  } else {
+    const spacer = lines[lines.length - 1].text.trim() === "" ? [] : [""];
+    insertAfter(lines, lines.length - 1, [...spacer, `## ${spec.heading}`, "", ...block], fileEol);
+  }
+  return lines.map((l) => l.text + l.eol).join("");
+}
+
+export function writeBreak(text, brk) {
+  const problems = [];
+  const rule = clean(brk.rule ?? "", "Rule", problems);
+  const piece = clean(brk.piece ?? "", "Piece", problems);
+  if (rule === "" || piece === "") {
+    problems.push("A break needs a rule and a piece.");
+  }
+  const given = { piece };
+  for (const key of ["effect", "check", "status"]) {
+    if (brk[key] !== undefined) {
+      given[key] = clean(brk[key], label(key), problems);
+    }
+  }
+  if (given.status !== undefined && given.status !== "" && !STATUSES.includes(given.status)) {
+    problems.push("Status must be trying, kept or reverted.");
+  }
+  return write(text, BREAKS, rule, given, problems);
+}
+
+export function writeDecision(text, d) {
+  const problems = [];
+  const decision = clean(d.decision ?? "", "Decision", problems);
+  const piece = clean(d.piece ?? "", "Piece", problems);
+  if (decision === "" || piece === "") {
+    problems.push("A decision needs a decision text and a piece.");
+  }
+  const given = { piece };
+  for (const key of ["goal", "rule", "measure"]) {
+    if (d[key] !== undefined) {
+      given[key] = clean(d[key], label(key), problems);
+    }
+  }
+  return write(text, DECISIONS, decision, given, problems);
+}

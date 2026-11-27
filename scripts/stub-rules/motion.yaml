@@ -1,0 +1,88 @@
+# STUB RULES for scripts/run-measurer.mjs and the motion tests (tests/frames.test.mjs, then the measurer tests).
+# Not kit data: these rules only point at the twelve motion measure ids while rules/motion has no MR rules.
+# The thresholds equal the values fixed before any real page was measured (hypothesis cutoffs) and
+# the WCAG 2.2 values of the two norms: maxFlashes (2.3.1, "more than three times in any one second period"),
+# maxMovingMs (2.2.2, "lasts more than five seconds"), and the flash definition values copied
+# from the WCAG 2.2 definition "general flash and red flash thresholds" and Understanding 2.3.1
+# (relative luminance change 10% or more, darker image below 0.80, 25% of a 10 degree field, the 341 by
+# 256 px field at 1024 by 768, red ratio 0.8 or more, red change more than 0.2 in CIE 1976 UCS). The kit's
+# real rules (MR1 to MR13) carry the same values; a test checks that they are equal.
+- id: STUB-M1
+  name: Stub microinteraction duration
+  area: motion
+  measure: motion.micro-duration
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxMs: 400 }
+- id: STUB-M2
+  name: Stub transition duration
+  area: motion
+  measure: motion.transition-duration
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxMs: 1000 }
+- id: STUB-M3
+  name: Stub easing
+  area: motion
+  measure: motion.easing
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-M4
+  name: Stub animated properties
+  area: motion
+  measure: motion.properties
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-M5
+  name: Stub sameness
+  area: motion
+  measure: motion.sameness
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minEntrances: 3 }
+- id: STUB-M6
+  name: Stub reduced motion
+  area: motion
+  measure: motion.reduced
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-M7
+  name: Stub long frames
+  area: motion
+  measure: motion.long-frames
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxFrameMs: 100 }
+- id: STUB-M8
+  name: Stub layout shift
+  area: motion
+  measure: motion.layout-shift
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxShift: 0.1 }
+- id: STUB-M9
+  name: Stub settle
+  area: motion
+  measure: motion.settle
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxSettleMs: 1000 }
+- id: STUB-M10
+  name: Stub banding
+  area: motion
+  measure: motion.banding
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxBandPx: 32 }
+- id: STUB-M11
+  name: Stub flashes
+  area: motion
+  measure: motion.flashes
+  origin: norm
+  threshold: { maxFlashes: 3, maxDarkLuma: 0.8, minLumaChange: 0.1, minAreaShare: 0.25, fieldWidth: 341, fieldHeight: 256, redRatio: 0.8, redChange: 0.2 }
+- id: STUB-M12
+  name: Stub moving content
+  area: motion
+  measure: motion.moving
+  origin: norm
+  threshold: { maxMovingMs: 5000 }

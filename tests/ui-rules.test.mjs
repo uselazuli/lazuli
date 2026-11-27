@@ -83,7 +83,7 @@ const MEASURE_IDS = [
   "layout.scale-contrast", "layout.empty-space", "layout.focal-point", "layout.grid", "rhythm.pace", "rhythm.map", "rhythm.climax",
   "states.hover", "states.active", "states.disabled", "states.invalid", "coherence.same-component", "coherence.variants",
 ];
-const NO_THRESHOLD = new Set(["layout.grid", "rhythm.map", "states.hover", "states.active", "states.disabled", "states.invalid", "coherence.same-component"]);
+const NO_THRESHOLD = new Set(["rhythm.map", "states.hover", "states.active", "states.disabled", "states.invalid", "coherence.same-component"]);
 
 test("every layout and rhythm id has a rule", () => {
   for (const id of MEASURE_IDS) {
@@ -298,4 +298,16 @@ test("composition skill explains the sheet labels and break-a-rule", async () =>
   for (const w of ["scale", "spread", "focal", "break-a-rule", "record-decision", "show-options", "Rhythm:"]) assert.ok(text.includes(w), w);
   assert.match(text, /hypothesis H3, ui/);
   assert.match(text, /never rank/i);
+});
+
+test("H8 starts with the cutoff phrase", () => {
+  const ug2 = rules.find((r) => r.id === "UG2");
+  assert.deepEqual(ug2.threshold, { minViewport: 768 });
+  assert.ok(hypotheses.get("H8").limit.startsWith("Cutoff: minViewport 768. "), hypotheses.get("H8").limit);
+  assert.ok(hypotheses.get("H8").limit.includes("the kit's default middle width"), hypotheses.get("H8").limit);
+  assert.ok(cutoffMatches(ug2, hypotheses));
+});
+
+test("H7 says UR5 ignores a difference from the median below one row of the coverage grid", () => {
+  assert.ok(hypotheses.get("H7").limit.includes("by more than densityStep"), hypotheses.get("H7").limit);
 });

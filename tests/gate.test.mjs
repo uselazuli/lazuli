@@ -8,7 +8,7 @@ import { isStale, linkedFiles, readEdits, recordEdit } from "../src/project/edit
 import { readLazuliMd } from "../src/project/lazuli-md.mjs";
 import { targetKey } from "../src/project/match.mjs";
 import { appendRecord } from "../src/project/records.mjs";
-import { checkGoals } from "../src/commands/check-goals.mjs";
+import { checkGoals, formatGate } from "../src/commands/check-goals.mjs";
 import { draftMemo } from "../src/commands/draft-memo.mjs";
 import { action, fakeTask, stepMap } from "./helpers/task.mjs";
 import { capture } from "../src/commands/capture.mjs";
@@ -672,5 +672,28 @@ test("check-goals: a done task alone leaves passed false", async () => {
     assert.equal(g.passed, false);
     assert.equal(g.goals[0].status, "not-checked");
     assert.deepEqual(g.items, ["Home: no recorded check. Run capture, the first look and review-design."]);
+  });
+});
+
+test("the gate shows pending with its reason and does not pass", async () => {
+  await withProject(lazuli(), async (cwd) => {
+    const m = await fakeCapture(cwd);
+    await appendRecord({ cwd, kind: "review", data: { captureId: m.captureId, verdict: "pending", reason: "no fresh agent in this host" } });
+    const g = await checkGoals({ cwd });
+    assert.equal(g.passed, false);
+    assert.equal(g.goals[0].status, "pending");
+    assert.deepEqual(g.items, ["Home: review pending (no fresh agent in this host). Run the first look and the review, then record them, before delivery."]);
+    assert.ok(formatGate(g).includes("Home [pending], pending: no fresh agent in this host"));
+    const memo = await draftMemo({ cwd });
+    assert.ok(memo.gaps.includes("Home: The review is pending (no fresh agent in this host); no first look or review was run."), memo.gaps.join("\n"));
+  });
+});
+
+test("a real review recorded after a pending one passes the gate", async () => {
+  await withProject(lazuli(), async (cwd) => {
+    const m = await fakeCapture(cwd);
+    await appendRecord({ cwd, kind: "review", data: { captureId: m.captureId, verdict: "pending", reason: "no reviewer" } });
+    await review(cwd, m.captureId);
+    assert.equal((await gate(cwd)).passed, true);
   });
 });

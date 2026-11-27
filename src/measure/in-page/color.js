@@ -1,7 +1,14 @@
-// Evaluated inside the page as a function expression: (shotDataUrl, shotCssWidth, contrast) => report, where
-// contrast is the value of in-page/contrast.js ({ lin, lum, ratio }). Plain script, no imports.
-// Returns { area, contrast, textChroma, notes }.
-async (shotDataUrl, shotCssWidth, contrast) => {
+// Evaluated inside the page as a function expression: (shotDataUrl, shotCssWidth, contrast, tile, warn) => report,
+// where contrast is the value of in-page/contrast.js ({ lin, lum, ratio }) and tile ({ offsetY, heightPx }) is the
+// part of the page the screenshot shows, from offsetY down (no tile: the screenshot starts at the top). warn
+// ({ roles, marks }) holds the lists of the ES5 threshold that mark a warning (no lists: no row is a warning).
+// Plain script, no imports. Returns { area, contrast, textChroma, notes, uncertain }, with every contrast row (el,
+// the element's key, outside, true when its box lies outside the tile, and warning) and the count of uncertain
+// rows; Node merges the tiles, keeps the lowest rows and writes the uncertain note once.
+async (shotDataUrl, shotCssWidth, contrast, tile, warn) => {
+  const offsetY = tile?.offsetY ?? 0;
+  const tileH = tile?.heightPx ?? Infinity;
+  const pageH = Math.max(document.documentElement.scrollHeight, innerHeight);
   const notes = [];
   const noteOnce = (n) => {
     if (!notes.includes(n)) notes.push(n);
@@ -40,6 +47,24 @@ async (shotDataUrl, shotCssWidth, contrast) => {
     return { r: mix(top.r, bottom.r), g: mix(top.g, bottom.g), b: mix(top.b, bottom.b), a };
   };
   const { ratio } = contrast;
+  // A warning: the element or an ancestor up to its nearest section, article, aside or body has a role of
+  // warn.roles or a class or id token containing a word of warn.marks, or its own text starts with a marks word
+  // and a colon. Compared without case or accents.
+  const fold = (v) => String(v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const roles = (warn?.roles ?? []).map(fold);
+  const marks = (warn?.marks ?? []).map(fold);
+  const isWarning = (el, text) => {
+    const lead = fold(text);
+    if (marks.some((m) => lead.startsWith(m) && /^\s*:/.test(lead.slice(m.length)))) return true;
+    for (let e = el; e; e = e.parentElement) {
+      const role = (e.getAttribute("role") || "").split(/\s+/).map(fold);
+      if (role.some((r) => roles.includes(r))) return true;
+      const tokens = [...(e.getAttribute("class") || "").split(/\s+/), e.id || ""].filter(Boolean).map(fold);
+      if (tokens.some((t) => marks.some((m) => t.includes(m)))) return true;
+      if (/^(section|article|aside|body)$/i.test(e.tagName)) break;
+    }
+    return false;
+  };
   // Hypothesis H10 (rules/color/HYPOTHESES.md) defines chromatic text: channel spread above 40.
   const chromatic = ({ r, g, b }) => Math.max(r, g, b) - Math.min(r, g, b) > 40;
   const hsl = ({ r, g, b }) => {
@@ -109,9 +134,9 @@ async (shotDataUrl, shotCssWidth, contrast) => {
   // common bucket, so buckets close to it are skipped.
   const pixelBackground = (rect, avoid) => {
     const x0 = Math.max(0, Math.floor((rect.left + scrollX) * scaleX));
-    const y0 = Math.max(0, Math.floor((rect.top + scrollY) * scaleY));
+    const y0 = Math.max(0, Math.floor((rect.top + scrollY - offsetY) * scaleY));
     const x1 = Math.min(W, Math.ceil((rect.right + scrollX) * scaleX));
-    const y1 = Math.min(H, Math.ceil((rect.bottom + scrollY) * scaleY));
+    const y1 = Math.min(H, Math.ceil((rect.bottom + scrollY - offsetY) * scaleY));
     if (x1 <= x0 || y1 <= y0) return null;
     const local = new Map();
     sample(x0, y0, x1, y1, 1, local);
@@ -172,7 +197,9 @@ async (shotDataUrl, shotCssWidth, contrast) => {
   let textTotal = 0, textChromatic = 0, longColored = 0;
   const isSvgText = (el) => el instanceof SVGTextContentElement;
   const candidates = document.body.querySelectorAll("*");
+  let index = -1;
   for (const el of candidates) {
+    index += 1;
     const svg = isSvgText(el) && !(el.parentElement instanceof SVGTextContentElement);
     const own = [...el.childNodes]
       .filter((n) => n.nodeType === 3)
@@ -218,6 +245,18 @@ async (shotDataUrl, shotCssWidth, contrast) => {
     }
     let bgInfo = backgroundOf(el);
     let bg = bgInfo.bg;
+    // A box on the page but outside this tile is read on the tile that shows it; here it only counts for text chroma.
+    const boxTop = rect.top + scrollY;
+    const outside = boxTop + rect.height <= offsetY || boxTop >= offsetY + tileH;
+    if (outside && boxTop + rect.height > 0 && boxTop < pageH) {
+      const styled = over({ ...fgRaw, a: fgRaw.a * opacity }, { ...bg, a: 1 });
+      textTotal++;
+      if (chromatic(styled)) {
+        textChromatic++;
+        if (text.length > 80) longColored++;
+      }
+      continue;
+    }
     if (svg || bgInfo.usesImage) {
       const est = pixelBackground(rect, fgRaw);
       if (!est) {
@@ -264,7 +303,9 @@ async (shotDataUrl, shotCssWidth, contrast) => {
           // Box lies outside the capture; the opaque ancestor makes the computed result reliable.
           noteOnce("Some text was checked from styles only (outside the screenshot).");
         } else if (fails) {
-          uncertain++; // no usable pixels (and no opaque ancestor), or only the glyph color
+          // No usable pixels (and no opaque ancestor), or only the glyph color. A box off the page is read in
+          // every tile, so only the first tile counts it.
+          if (!outside || offsetY === 0) uncertain++;
           textTotal++;
           if (chromatic(fg)) {
             textChromatic++;
@@ -275,12 +316,15 @@ async (shotDataUrl, shotCssWidth, contrast) => {
       }
     }
     rows.push({
+      el: `${index}:${text.slice(0, 60)}`,
+      ...(outside ? { outside: true } : {}),
       text: text.slice(0, 60),
       fg: hex(fg),
       bg: hex(bg),
       ratio: +r.toFixed(2),
       size: large ? "large" : "normal",
       pass: r >= (large ? 3 : 4.5),
+      warning: isWarning(el, text),
     });
 
     textTotal++;
@@ -289,21 +333,14 @@ async (shotDataUrl, shotCssWidth, contrast) => {
       if (text.length > 80) longColored++;
     }
   }
-  if (uncertain > 0) {
-    notes.push(
-      `${uncertain} text element${uncertain === 1 ? "" : "s"} failed against the computed background but could not be checked against the screenshot; reported as uncertain, not as a fail.`,
-    );
-  }
-  rows.sort((a, b) => a.ratio - b.ratio);
-  const fails = rows.filter((r) => !r.pass);
-  const passes = rows.filter((r) => r.pass).slice(0, 5);
   return {
     area,
-    contrast: [...fails, ...passes],
+    contrast: rows,
     textChroma: {
       chromaticPct: textTotal ? +((100 * textChromatic) / textTotal).toFixed(1) : 0,
       longColoredBlocks: longColored,
     },
     notes,
+    uncertain,
   };
 }

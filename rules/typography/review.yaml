@@ -19,7 +19,7 @@
   break_effect: >-
     The viewer reads short lines as verse or ceremony and very long lines as a wall, so the line length itself sets the pace.
   test: >-
-    The measurer reports characters per line for every block of at least 3 lines. Hint for each block outside the candidate range.
+    The measurer reports characters per line for every block of at least 3 lines. A block with fewer characters in all than minLines times minChars is a caption, not running text, and is not judged. Hint for each other block outside the candidate range.
   example: >-
     An article column capped at 65ch.
   counterexample: >-

@@ -6,7 +6,8 @@ import { cdpSession } from "../browser.mjs";
 const MAX_TARGETS = 3000;
 // Unnamed controls, images and generic links kept in the report, each list on its own.
 const MAX_LISTED = 50;
-// Unnamed images looked at before the decorative ones are filtered out and the list is cut to MAX_LISTED.
+// Unnamed images looked at before the decorative ones are filtered out and the list is cut to MAX_LISTED;
+// also the large images read for decorative marks.
 const MAX_IMAGE_CANDIDATES = 1000;
 // DevTools calls in flight at once.
 const CDP_BATCH = 50;
@@ -320,11 +321,23 @@ export async function measureA11y(page, ctx) {
   const rawPhrases = thresholdOf(ctx, "a11y.generic-links")?.phrases;
   const phrases = Array.isArray(rawPhrases) ? rawPhrases.map((p) => normalizePhrase(String(p))).filter(Boolean) : [];
 
-  const opts = { globalKey: GLOBAL_KEY, minPx: Number.isFinite(minPx) ? minPx : null, maxTargets: MAX_TARGETS, clipGrow: FOCUS_CLIP_GROW };
+  const minSidePx = thresholdOf(ctx, "a11y.decorative-images")?.minSidePx;
+
+  const opts = {
+    globalKey: GLOBAL_KEY,
+    minPx: Number.isFinite(minPx) ? minPx : null,
+    maxTargets: MAX_TARGETS,
+    clipGrow: FOCUS_CLIP_GROW,
+    minSidePx: Number.isFinite(minSidePx) ? minSidePx : null,
+    maxImages: MAX_IMAGE_CANDIDATES,
+  };
   try {
     const parts = await page.evaluate(`(${script})(${JSON.stringify(opts)})`);
     if (parts.totalTargets > MAX_TARGETS) {
       notes.push(`Target size was checked for the first ${MAX_TARGETS} of ${parts.totalTargets} interactive elements.`);
+    }
+    if (parts.totalLarge > MAX_IMAGE_CANDIDATES) {
+      notes.push(`Read ${MAX_IMAGE_CANDIDATES} of ${parts.totalLarge} large images for decorative marks.`);
     }
     const ax = await axReport(page, phrases);
     const { unnamed: nu, images: ni, generic: ng, imageNodes } = ax.counts;
@@ -358,6 +371,7 @@ export async function measureA11y(page, ctx) {
       headings: parts.headings,
       genericLinks: ax.genericLinks,
       targets: parts.targets,
+      largeImages: parts.largeImages,
       focus,
       reflow,
       textSpacing,

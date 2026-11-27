@@ -293,3 +293,17 @@ test("a task record leaves the gate and the memo unchanged", async () => {
     assert.deepEqual(await checkGoals({ cwd }), gateBefore);
   });
 });
+
+test("draft-memo shows an accepted hint and flags an accepted fail", async () => {
+  await withProject(lazuli({ decisions: [{ decision: "Long lines stay", piece: "Home", rule: "TR1 accepted" }, { decision: "Ship in two steps", piece: "Home", rule: "none" }] }), async (cwd) => {
+    await report(cwd, "./index.html", [{ ruleId: "TR1", level: "hint", width: 1440, message: "x" }]);
+    const { text, gaps } = await draftMemo({ cwd });
+    assert.match(text, /\n### Long lines stay\nLogged by the builder \(not checked by the reviewer\):\nGoal: ask for a quote\nHint left open on purpose: TR1 \(.+\)\nMeasure: contrast 7:1\n/);
+    assert.match(text, /\n### Ship in two steps\nLogged by the builder \(not checked by the reviewer\):\nGoal: ask for a quote\nMeasure: contrast 7:1\n/);
+    assert.ok(!gaps.some((g) => g.includes("Ship in two steps") || g.includes("Long lines stay")), gaps.join("|"));
+    await report(cwd, "./index.html", [{ ruleId: "TR1", level: "fail", width: 1440, message: "x" }]);
+    const failed = await draftMemo({ cwd });
+    assert.ok(failed.gaps.includes('Decision "Long lines stay": TR1 is marked accepted but check-design reports a fail for TR1.'), failed.gaps.join("|"));
+    assert.ok(!failed.text.includes("### Long lines stay"));
+  });
+});

@@ -8,8 +8,10 @@ import { makeBlindFolder } from "../project/blind.mjs";
 import { PAGE_REPORT } from "./check-design.mjs";
 import { matchGoals, sameTarget, targetKey } from "../project/match.mjs";
 import { readRecords } from "../project/records.mjs";
+import { pageTiles } from "../measure/tiles.mjs";
 
-// The same cap the color measurer uses for a full-page capture (src/measure/color.mjs).
+// The tallest single screenshot taken (a technical limit): a taller page is shot in tiles of this height
+// (src/measure/tiles.mjs), by capture and by the color measurer.
 export const FULL_PAGE_CAP_PX = 10000;
 export const FULL_PAGE_CAP_WIDTH_PX = 4000;
 
@@ -179,7 +181,13 @@ function reviewText(manifest, md, goals, tasks) {
   }
   lines.push("## Captures", "");
   for (const w of manifest.widths) {
-    lines.push(`- ${w} px, full page: ${path.join(manifest.dir, manifest.full[String(w)])}`);
+    // A 1.0.0 capture.json has no fullTiles: its one full image is the whole list.
+    const tiles = manifest.fullTiles?.[String(w)] ?? [manifest.full[String(w)]];
+    if (tiles.length === 1) {
+      lines.push(`- ${w} px, full page: ${path.join(manifest.dir, tiles[0])}`);
+    } else {
+      lines.push(`- ${w} px, full page in ${tiles.length} tiles, top to bottom:`, ...tiles.map((t) => `  - ${path.join(manifest.dir, t)}`));
+    }
   }
   if (manifest.notes.length > 0) {
     lines.push("", ...manifest.notes.map((n) => `Note: ${n}`));
@@ -230,6 +238,7 @@ export async function capture({ target, widths: askedWidths = [1440, 768, 390], 
   let dir;
   const first = {};
   const full = {};
+  const fullTiles = {};
   const notes = [];
   try {
     // A missing or unloadable SVG fails here, before the capture folder is made.
@@ -241,6 +250,7 @@ export async function capture({ target, widths: askedWidths = [1440, 768, 390], 
         full[String(width)] = `full-${width}.png`;
         await shootSvg(browser, svgSrc, width, path.join(dir, first[String(width)]), capMs);
         await fs.copyFile(path.join(dir, first[String(width)]), path.join(dir, full[String(width)]));
+        fullTiles[String(width)] = [full[String(width)]];
         notes.push(`The target is an SVG: it was drawn through an image on white and on black on a ${width}x${VIEWPORT_HEIGHT} canvas, viewport only, and no script in it ran.`);
         continue;
       }
@@ -249,10 +259,15 @@ export async function capture({ target, widths: askedWidths = [1440, 768, 390], 
         const viewport = page.viewportSize();
         first[String(width)] = `first-${width}.png`;
         await page.screenshot({ path: path.join(dir, first[String(width)]), type: "png", clip: { x: 0, y: 0, width: viewport.width, height: viewport.height } });
-        const { clip, notes: cut } = await fullPageClip(page, width);
+        const { tiles, notes: cut } = await pageTiles(page, width);
         notes.push(...cut);
-        full[String(width)] = `full-${width}.png`;
-        await page.screenshot({ path: path.join(dir, full[String(width)]), type: "png", fullPage: true, clip });
+        // The first tile keeps the 1.0.0 name, so readers of full[<w>] still find the top of the page.
+        const names = tiles.map((_, i) => (i === 0 ? `full-${width}.png` : `full-${width}-${i + 1}.png`));
+        for (const [i, clip] of tiles.entries()) {
+          await page.screenshot({ path: path.join(dir, names[i]), type: "png", fullPage: true, clip });
+        }
+        full[String(width)] = names[0];
+        fullTiles[String(width)] = names;
       } finally {
         await page.context().close();
       }
@@ -282,7 +297,7 @@ export async function capture({ target, widths: askedWidths = [1440, 768, 390], 
     blindImages[String(w)] = copy;
   }
   const blind = { token, dir: blindDir, prompt: path.join(blindDir, "first-look.md"), images: blindImages };
-  const manifest = { target, key, captureId, capturedAt: now.toISOString(), widths, first, full, targetMtimeMs, targetFile, report, ...(pageReport ? { pageReport } : {}), notes, dir, blind };
+  const manifest = { target, key, captureId, capturedAt: now.toISOString(), widths, first, full, fullTiles, targetMtimeMs, targetFile, report, ...(pageReport ? { pageReport } : {}), notes, dir, blind };
   // capture.json keeps paths relative to the project where it can; blind.dir is outside the project on purpose.
   const inside = (p) => (p !== null && !path.relative(root, p).startsWith("..") && !path.isAbsolute(path.relative(root, p)) ? path.relative(root, p) : p);
   await fs.writeFile(path.join(dir, "capture.json"), JSON.stringify({ ...manifest, dir: inside(dir), targetFile: inside(targetFile) }, null, 2));

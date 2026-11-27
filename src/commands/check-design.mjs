@@ -4,6 +4,7 @@ import { openBrowser, openTarget, resolveTarget } from "../browser.mjs";
 import { MEASURERS, measurersFor } from "../measure/registry.mjs";
 import { KIT_RULES_DIR, loadKit } from "../rules/load.mjs";
 import { evaluate } from "../report/evaluate.mjs";
+import { noteGuessChanges } from "../report/evaluators/weight.mjs";
 import { emptyBrand, isAssetGoal, readLazuliMd } from "../project/lazuli-md.mjs";
 import { AssetInputError, assetDir, assetOfType, loadAssetBytes, resolveAsset } from "../measure/asset.mjs";
 import { applyBreaks, matchGoals, sameTarget } from "../project/match.mjs";
@@ -147,7 +148,7 @@ const SYMBOL_LABEL = "no size read";
 
 // check-design --asset: one asset, no page target. Areas: --area when given, else every area with a rule
 // read by an asset measurer of this kind. Goals, breaks and effects work as for a page.
-async function checkAsset({ asset: assetTarget, sizes, target, more, out, cwd, givenBrowser, registered, allMeasurers, wanted }) {
+async function checkAsset({ asset: assetTarget, sizes, target, more, out, copyTo, cwd, givenBrowser, registered, allMeasurers, wanted }) {
   if (target !== undefined || more.length > 0) throw new AssetInputError("check-design --asset checks one asset; give no page target with it.");
   // Read before any browser opens: a missing local file and a piece without a size fail here.
   const md = await readLazuliMd(cwd);
@@ -198,6 +199,7 @@ async function checkAsset({ asset: assetTarget, sizes, target, more, out, cwd, g
     target: t,
     cwd,
     out,
+    copyTo,
     kind,
     asset: { target: t, kind, raster, sizes: s, written: result.written, notes: [...notes, ...result.notes], ...(blindSheet ? { blindSheet } : {}) },
   });
@@ -245,6 +247,8 @@ export async function checkDesign({
   site = false,
   widths = [1440, 768, 390],
   out = ".lazuli/report.json",
+  // A second file the report is also written to (CLI --out); the report at `out` is always written.
+  copyTo,
   cwd = process.cwd(),
   browser: givenBrowser,
   measurers: registered = MEASURERS,
@@ -256,7 +260,7 @@ export async function checkDesign({
   sheets = process.env.LAZULI_SHEETS !== "off",
 }) {
   if (asset !== undefined) {
-    return checkAsset({ asset, sizes, target, more, out, cwd, givenBrowser, registered, allMeasurers, wanted });
+    return checkAsset({ asset, sizes, target, more, out, copyTo, cwd, givenBrowser, registered, allMeasurers, wanted });
   }
   // A missing local file fails here, before any browser starts.
   for (const s of [target, ...more]) resolveTarget(s, cwd);
@@ -353,12 +357,12 @@ export async function checkDesign({
     for (const c of opened) await c.close().catch(() => {});
     if (!givenBrowser) await browser.close();
   }
-  return summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out });
+  return summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out, copyTo });
 }
 
 // Coverage, findings, breaks and recorded effects of a run, written to the report file. kind and asset are set
 // on an asset run.
-async function summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out, kind = null, asset }) {
+async function summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out, copyTo, kind = null, asset }) {
   const failedNames = new Set([...measures, ...siteMeasures].flatMap((m) => Object.keys(m.errors)));
   const areas = areaCoverage(chosen, rules, measurers, { failed: failedNames, siteSkipped: siteShort, kind, all: registered });
   // The site measurers that did not run for want of a second screen, named in the report: every one when more
@@ -374,9 +378,9 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
     .map((r) => r.id);
 
   // Every kit and project rule id counts as known, not only the selected areas, so --area never makes a break look misspelled.
-  // Site findings carry the screens they compare.
+  // Site findings carry the screens they compare. A guessed main action that differs between widths says so.
   const siteFindings = evaluate(rules, siteMeasures, siteMeasurers).map((f) => ({ ...f, screens: [...screens] }));
-  const { findings, applied, unapplied: allUnapplied } = applyBreaks([...evaluate(rules, measures, measurers), ...siteFindings], md?.breaks ?? [], goals, kit.rules, new Set(kit.rules.map((r) => r.id)));
+  const { findings, applied, unapplied: allUnapplied } = applyBreaks([...noteGuessChanges(evaluate(rules, measures, measurers), measures), ...siteFindings], md?.breaks ?? [], goals, kit.rules, new Set(kit.rules.map((r) => r.id)));
   // With --area, a break on a rule of an area that was not selected has no findings here, which is not a fault of the break.
   const selected = new Set(rules.map((r) => r.id.toLowerCase()));
   const unapplied = allUnapplied.filter((u) => !(u.reason.startsWith("no fail or hint") || u.reason === "not measured by check-design") || selected.has(String(u.rule).trim().toLowerCase()));
@@ -389,6 +393,7 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
     problems.push(err?.message ?? String(err));
   }
   const outFile = path.resolve(cwd, out);
+  const copyFile = copyTo ? path.resolve(cwd, copyTo) : null;
   const result = {
     target,
     ...(asset ? { asset } : {}),
@@ -410,9 +415,14 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
     problems,
     projectProblems: kit.projectProblems,
     reportPath: outFile,
+    ...(copyFile ? { copiedTo: copyFile } : {}),
   };
 
   await fs.mkdir(path.dirname(outFile), { recursive: true });
   await fs.writeFile(outFile, JSON.stringify(result, null, 2));
+  if (copyFile) {
+    await fs.mkdir(path.dirname(copyFile), { recursive: true });
+    await fs.writeFile(copyFile, JSON.stringify(result, null, 2));
+  }
   return result;
 }

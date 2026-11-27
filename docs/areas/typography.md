@@ -96,7 +96,7 @@ Keep the lines of running text inside a comfortable length, measured on the rend
 - Source: Candidate range from Butterick, Practical Typography, "Line length" (opened 2026-11-25: "Aim for an average line length of 45-90 characters, including spaces"). The limit applies per block (the average line of a block of at least 3 lines), not per line; the 3-line minimum is our claim. Treated as a hypothesis until the A/B.
 - When to break: A narrow caption or sidebar, a poem or quote set in short lines, or a wide intro line that is only one or two lines long.
 - Effect of the break: The viewer reads short lines as verse or ceremony and very long lines as a wall, so the line length itself sets the pace.
-- Test: The measurer reports characters per line for every block of at least 3 lines. Hint for each block outside the candidate range.
+- Test: The measurer reports characters per line for every block of at least 3 lines. A block with fewer characters in all than minLines times minChars is a caption, not running text, and is not judged. Hint for each other block outside the candidate range.
 - Example: An article column capped at 65ch.
 - Counterexample: A paragraph that fills a 1440 px viewport at 150 characters per line.
 - Checked by: check-design, `type.line-length`, cutoff `minChars 45, maxChars 90, minLines 3`
@@ -191,7 +191,7 @@ Check that the chosen font has every accent and symbol the language needs (for P
 
 | ID | Principle | Candidate limit | How to validate |
 | --- | --- | --- | --- |
-| H1 | TR1 (line length) | Between 45 and 90 characters per line, judged per block (a block of 3 lines or more), not per line. Range from Butterick, Practical Typography, "Line length" (opened: "Aim for an average line length of 45-90 characters, including spaces"). The 3-line minimum is our claim | Reading time and comprehension of the same text at 40, 65 and 100 characters |
+| H1 | TR1 (line length) | Between 45 and 90 characters per line, judged per block (a block of 3 lines or more), not per line. Range from Butterick, Practical Typography, "Line length" (opened: "Aim for an average line length of 45-90 characters, including spaces"). The 3-line minimum is our claim. A block with fewer characters in all than minLines times minChars (135) is a caption, not running text, and is not judged. | Reading time and comprehension of the same text at 40, 65 and 100 characters |
 | H2 | TC5 (body size) | Body text between 15 and 25 px on the web. Range from Butterick, Practical Typography, "Point size" (opened: 15 to 25 pixels for body text on the web) | Reported comfort at the real viewing distance on desktop and phone |
 | H3 | TR2 (line height) | Between 1.2 and 1.5 times the font size in multi-line blocks. Range from Butterick, Practical Typography, "Line spacing" (opened: 120% to 145% of the point size), upper end raised to 1.5 to agree with WCAG 2.2 SC 1.4.8 (AAA: line spacing at least space-and-a-half) | Reading speed and "does the text feel airy or cramped?" at 1.1, 1.3 and 1.6 |
 | H4 | TC2 (few families) | At most 3 font families rendered on a page. Our claim | Compare pages with 2, 3 and 5 families on "does it look designed or assembled?" |

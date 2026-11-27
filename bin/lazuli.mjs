@@ -20,15 +20,46 @@ import { COMMANDS, HELPERS, availableCommands } from "../src/commands/catalog.mj
 import { formatReport } from "../src/report/format.mjs";
 import { parseSizes } from "../src/project/lazuli-md.mjs";
 
+// The one place usage text lives: the lines each command prints on bad input and on --help.
+const USAGE = {
+  "start-project": ["Usage: lazuli start-project [--mode director|delegate]"],
+  "check-design": [
+    "Usage: lazuli check-design <url-or-path> [<more screens>...] [--site] [--width 1440,390] [--area color,typography] [--json] [--out <file>]",
+    "       lazuli check-design --asset <file-or-url> [--size 1200x630] [--area graphic] [--json] [--out <file>]",
+  ],
+  capture: ["Usage: lazuli capture <url-or-path> [--width 1440,390]"],
+  "check-goals": ["Usage: lazuli check-goals [<url-or-path>]"],
+  "draft-memo": ["Usage: lazuli draft-memo [<url-or-path>] [--out <file>]"],
+  "list-rules": ["Usage: lazuli list-rules [--moment create] [--area color,project] [--json]"],
+  "render-options": ["Usage: lazuli render-options <folder> [--width 1440|390] [--json]"],
+  "compare-designs": ["Usage: lazuli compare-designs <url-or-path> --baseline <url-or-path> [--width 1440,390] [--json]"],
+  "map-page": ["Usage: lazuli map-page <url-or-path> --piece <name> [--width 390]", "       lazuli map-page --task <id> [<url-or-path>]"],
+  "record-task": ["Usage: lazuli record-task --file <json>"],
+  "record-break": ["Usage: lazuli record-break --rule <id>[,<id>...] --piece <name> [--effect <text>] [--check <text>] --status trying|kept|reverted"],
+  "record-decision": ['Usage: lazuli record-decision --decision <text> --piece <name> --goal <text> --rule "<id> followed|broken|accepted|none" --measure <text>'],
+  "record-first-look": ["Usage: lazuli record-first-look --file <json>"],
+  "record-review": ["Usage: lazuli record-review --file <json>"],
+  install: ["Usage: lazuli install [--target <dir>] [--agents-target <dir>]"],
+  "install-hooks": ["Usage: lazuli install-hooks [--project <dir>] [--remove]"],
+};
+
+function printUsage(name) {
+  for (const line of USAGE[name]) console.error(line);
+}
+
 function usage() {
-  const lines = ["Usage: lazuli <command>", "", "Commands:"];
   const setup = [
     { name: "install", summary: "Copy the Lazuli skills into your agent (default ~/.claude/skills). Options: --target <dir>, --agents-target <dir>." },
     { name: "install-hooks", summary: "Add the opt-in Claude Code hooks to .claude/settings.local.json. Options: --project <dir>, --remove." },
   ];
-  // Commands and Setup share one column, wide enough for the longest name.
-  const cpad = Math.max(...[...availableCommands(), ...setup].map((c) => c.name.length)) + 2;
-  for (const c of availableCommands()) lines.push(`  ${c.name.padEnd(cpad)}${c.summary}`);
+  const cli = availableCommands().filter((c) => c.runs === "cli");
+  const agent = availableCommands().filter((c) => c.runs === "agent");
+  // Commands, agent procedures and Setup share one column, wide enough for the longest name.
+  const cpad = Math.max(...[...cli, ...agent, ...setup].map((c) => c.name.length)) + 2;
+  const lines = ["Usage: lazuli <command>", "", "Commands (run here):"];
+  for (const c of cli) lines.push(`  ${c.name.padEnd(cpad)}${c.summary}`);
+  lines.push("", "In your AI agent (type /lazuli <name>):");
+  for (const c of agent) lines.push(`  ${c.name.padEnd(cpad)}${c.summary}`);
   const pad = Math.max(...HELPERS.map((h) => h.name.length)) + 2;
   lines.push("", "Agent helpers:");
   for (const h of HELPERS) lines.push(`  ${h.name.padEnd(pad)}${h.summary}`);
@@ -88,7 +119,7 @@ async function runInstallHooks(rest) {
       projectDir = rest[++i];
     } else {
       console.error(a === "--project" ? "--project needs a folder." : `Unknown argument ${a}.`);
-      console.error("Usage: lazuli install-hooks [--project <dir>] [--remove]");
+      printUsage("install-hooks");
       return 2;
     }
   }
@@ -121,9 +152,14 @@ function parseCheckArgs(args) {
   let json = false;
   let asset;
   let sizes;
+  let copyTo;
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
-    if (a === "--asset") {
+    if (a === "--out") {
+      const raw = args[++i];
+      if (!raw || raw.startsWith("--")) return { error: "--out needs a file path." };
+      copyTo = raw;
+    } else if (a === "--asset") {
       const raw = args[++i];
       if (!raw || raw.startsWith("--")) {
         return { error: "--asset needs a file path or URL of an SVG, PNG or ICO symbol, or an HTML, PNG, JPG or WebP piece." };
@@ -162,10 +198,10 @@ function parseCheckArgs(args) {
   if (asset !== undefined) {
     if (target) return { error: "check-design --asset checks one asset; give no page target with it." };
     if (site || widths) return { error: "--site and --width do not apply to --asset; a piece takes its size from Size: or --size." };
-    return { asset, sizes, areas, json };
+    return { asset, sizes, areas, json, copyTo };
   }
   if (!target) return { error: "check-design needs a URL or an HTML file path." };
-  return { target, screens, site, widths, areas, json };
+  return { target, screens, site, widths, areas, json, copyTo };
 }
 
 function parseCaptureArgs(args) {
@@ -241,11 +277,11 @@ function parseRecordArgs(args, names, required) {
   return errors.length > 0 ? { errors } : { values };
 }
 
-async function runRecord(rest, names, required, usageLine, act) {
+async function runRecord(rest, names, required, usageName, act) {
   const parsed = parseRecordArgs(rest, names, required);
   if (parsed.errors) {
     for (const e of parsed.errors) console.error(e);
-    console.error(usageLine);
+    printUsage(usageName);
     return 2;
   }
   try {
@@ -264,6 +300,11 @@ async function runRecord(rest, names, required, usageLine, act) {
 
 async function main(argv) {
   const [cmd, ...rest] = argv;
+  // --help or -h anywhere in the arguments prints that command's usage, before any parsing.
+  if (Object.hasOwn(USAGE, cmd) && rest.some((a) => a === "--help" || a === "-h")) {
+    console.log(USAGE[cmd].join("\n"));
+    return 0;
+  }
   if (cmd === "hook") {
     return runHook(rest[0], rest.slice(1));
   }
@@ -278,8 +319,7 @@ async function main(argv) {
     const parsed = parseCheckArgs(rest);
     if (parsed.error) {
       console.error(parsed.error);
-      console.error("Usage: lazuli check-design <url-or-path> [<more screens>...] [--site] [--width 1440,390] [--area color,typography] [--json]");
-      console.error("       lazuli check-design --asset <file-or-url> [--size 1200x630] [--area graphic] [--json]");
+      printUsage("check-design");
       return 2;
     }
     // Set by the post-edit hook: past this many milliseconds the check exits, and Playwright closes the browser it started on exit.
@@ -292,8 +332,8 @@ async function main(argv) {
     }
     try {
       const result = parsed.asset
-        ? await checkDesign({ asset: parsed.asset, ...(parsed.sizes ? { sizes: parsed.sizes } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}) })
-        : await checkDesign({ target: parsed.target, screens: parsed.screens, site: parsed.site, ...(parsed.widths ? { widths: parsed.widths } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}) });
+        ? await checkDesign({ asset: parsed.asset, ...(parsed.sizes ? { sizes: parsed.sizes } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}), ...(parsed.copyTo ? { copyTo: parsed.copyTo } : {}) })
+        : await checkDesign({ target: parsed.target, screens: parsed.screens, site: parsed.site, ...(parsed.widths ? { widths: parsed.widths } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}), ...(parsed.copyTo ? { copyTo: parsed.copyTo } : {}) });
       console.log(parsed.json ? JSON.stringify(result, null, 2) : formatReport(result));
       // A norm that could not be checked (its measurer failed) exits 1 like a fail.
       return result.findings.some((f) => f.level === "fail") || result.uncheckedNorms?.length > 0 ? 1 : 0;
@@ -307,13 +347,24 @@ async function main(argv) {
     const parsed = parseCaptureArgs(rest);
     if (parsed.error) {
       console.error(parsed.error);
-      console.error("Usage: lazuli capture <url-or-path> [--width 1440,390]");
+      printUsage("capture");
       return 2;
     }
     try {
       const m = await capture({ target: parsed.target, ...(parsed.widths ? { widths: parsed.widths } : {}) });
       for (const n of m.notes) console.error(n);
-      console.log([`Capture folder: ${m.dir}`, `First look prompt: ${m.blind.prompt}`, `Reviewer packet: ${path.join(m.dir, "review.md")}`].join("\n"));
+      console.log(
+        [
+          `Capture folder: ${m.dir}`,
+          "Next, in this order:",
+          `  1. First look: give ${m.blind.prompt} to a reader who has not seen the project.`,
+          "  2. lazuli record-first-look --file <answers.json>",
+          `  3. Review: give ${path.join(m.dir, "review.md")} to a separate reviewer; it reads the stored first look.`,
+          "  4. lazuli record-review --file <verdict.json>",
+          'No reader or reviewer available: record the review as pending (verdict "pending" with a reason). The gate stays closed.',
+          "The first look folder is outside the project on purpose and lives until record-first-look removes it. If the system cleaned it first, run capture again.",
+        ].join("\n"),
+      );
       return 0;
     } catch (err) {
       const known = err?.code === "BROWSER_NOT_FOUND" || err?.code === "FILE_NOT_FOUND";
@@ -325,7 +376,7 @@ async function main(argv) {
     const bad = rest.find((a) => a.startsWith("--"));
     if (bad || rest.length > 1) {
       console.error(bad ? `Unknown option ${bad}.` : "check-goals takes at most one URL or file path.");
-      console.error("Usage: lazuli check-goals [<url-or-path>]");
+      printUsage("check-goals");
       return 2;
     }
     try {
@@ -363,7 +414,7 @@ async function main(argv) {
     }
     if (errors.length > 0) {
       for (const e of errors) console.error(e);
-      console.error("Usage: lazuli draft-memo [<url-or-path>] [--out <file>]");
+      printUsage("draft-memo");
       return 2;
     }
     try {
@@ -390,7 +441,7 @@ async function main(argv) {
     const parsed = parseListRulesArgs(rest);
     if (parsed.error) {
       console.error(parsed.error);
-      console.error("Usage: lazuli list-rules [--moment create] [--area color,project] [--json]");
+      printUsage("list-rules");
       return 2;
     }
     try {
@@ -431,7 +482,7 @@ async function main(argv) {
     if (!error && folder === undefined) error = "render-options needs the folder that holds the option HTML files.";
     if (error) {
       console.error(error);
-      console.error("Usage: lazuli render-options <folder> [--width 1440] [--json]");
+      printUsage("render-options");
       return 2;
     }
     try {
@@ -443,6 +494,8 @@ async function main(argv) {
         for (const o of r.options) {
           lines.push(`${o.file}  ${r.widths.map((w) => `${w}: ${optionLabel(o.measures[String(w)], o.findings.filter((f) => f.width === w), o.notes?.[String(w)]).join("; ")}`).join(" | ")}`);
         }
+        if (r.kept?.length) lines.push(...r.kept.map((w) => `Kept the earlier measures at ${w} px.`));
+        if (r.dropped?.length) lines.push(...r.dropped.map((w) => `Option files changed since the last run; the earlier measures at ${w} px were dropped.`));
         lines.push(`Measures: ${r.jsonPath}`);
         console.log(lines.join("\n"));
       }
@@ -486,7 +539,7 @@ async function main(argv) {
     if (!error && baseline === undefined) error = "compare-designs needs --baseline <url-or-path>, a page made without the kit for the same brief.";
     if (error) {
       console.error(error);
-      console.error("Usage: lazuli compare-designs <url-or-path> --baseline <url-or-path> [--width 1440,390] [--json]");
+      printUsage("compare-designs");
       return 2;
     }
     try {
@@ -527,8 +580,7 @@ async function main(argv) {
     if (!error && piece === undefined && task === undefined) error = "map-page needs --piece <name> to start a task or --task <id> to continue one.";
     if (error) {
       console.error(error);
-      console.error("Usage: lazuli map-page <url-or-path> --piece <name> [--width 390]");
-      console.error("       lazuli map-page --task <id> [<url-or-path>]");
+      printUsage("map-page");
       return 2;
     }
     try {
@@ -552,23 +604,23 @@ async function main(argv) {
     }
   }
   if (cmd === "record-task") {
-    return runRecord(rest, ["file"], ["file"], "Usage: lazuli record-task --file <json>", async (v) => {
+    return runRecord(rest, ["file"], ["file"], "record-task", async (v) => {
       const r = await recordTaskStep({ cwd: process.cwd(), file: v.file });
       return r.summary ?? r.next;
     });
   }
   if (cmd === "record-break") {
     return runRecord(rest, ["rule", "piece", "effect", "check", "status"], ["rule", "piece", "status"],
-      "Usage: lazuli record-break --rule <id> --piece <name> [--effect <text>] [--check <text>] --status trying|kept|reverted",
+      "record-break",
       async (v) => {
         const r = await recordBreak({ cwd: process.cwd(), ...v });
         for (const n of r.notes) console.error(n);
-        return `Recorded break ${r.rule} on ${r.piece} (${r.status}) in ${r.path}`;
+        return r.rules.map((id) => `Recorded break ${id} on ${r.piece} (${r.status}) in ${r.path}`).join("\n");
       });
   }
   if (cmd === "record-decision") {
     return runRecord(rest, ["decision", "piece", "goal", "rule", "measure"], ["decision", "piece", "goal", "rule", "measure"],
-      'Usage: lazuli record-decision --decision <text> --piece <name> --goal <text> --rule "<id> followed|broken" --measure <text>',
+      "record-decision",
       async (v) => {
         const r = await recordDecision({ cwd: process.cwd(), ...v });
         for (const n of r.notes) console.error(n);
@@ -576,10 +628,10 @@ async function main(argv) {
       });
   }
   if (cmd === "record-first-look") {
-    return runRecord(rest, ["file"], ["file"], "Usage: lazuli record-first-look --file <json>", (v) => recordFirstLook({ cwd: process.cwd(), file: v.file }));
+    return runRecord(rest, ["file"], ["file"], "record-first-look", (v) => recordFirstLook({ cwd: process.cwd(), file: v.file }));
   }
   if (cmd === "record-review") {
-    return runRecord(rest, ["file"], ["file"], "Usage: lazuli record-review --file <json>", (v) => recordReview({ cwd: process.cwd(), file: v.file }));
+    return runRecord(rest, ["file"], ["file"], "record-review", (v) => recordReview({ cwd: process.cwd(), file: v.file }));
   }
   const known = COMMANDS.find((c) => c.name === cmd);
   if (known?.runs === "agent") {
@@ -587,9 +639,22 @@ async function main(argv) {
     return 0;
   }
   if (cmd === "start-project") {
+    let mode;
+    for (let i = 0; i < rest.length; i++) {
+      if (rest[i] === "--mode" && (rest[i + 1] === "director" || rest[i + 1] === "delegate")) {
+        mode = rest[++i];
+      } else if (rest[i] === "--mode") {
+        console.error("--mode needs director or delegate.");
+        return 2;
+      } else {
+        console.error(`Unknown argument ${rest[i]}.`);
+        printUsage("start-project");
+        return 2;
+      }
+    }
     try {
-      const { created, path } = await startProject({ cwd: process.cwd() });
-      console.log(created ? `Created ${path}` : `LAZULI.md already exists at ${path}, left untouched.`);
+      const { created, path } = await startProject({ cwd: process.cwd(), ...(mode ? { mode } : {}) });
+      console.log(created ? `Created ${path}` : `LAZULI.md already exists at ${path}, left untouched.${mode ? " Its mode was not changed." : ""}`);
       return 0;
     } catch (err) {
       console.error(`Error: ${err?.message ?? err}`);
@@ -608,7 +673,7 @@ async function main(argv) {
         console.error(`${rest[i]} needs a folder.`);
         return 2;
       } else {
-        console.error("Usage: lazuli install [--target <dir>] [--agents-target <dir>]");
+        printUsage("install");
         return 2;
       }
     }

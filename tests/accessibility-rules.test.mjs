@@ -11,6 +11,7 @@ const rules = kit.rules.filter((r) => r.area === "accessibility");
 const IDS = [
   "a11y.names", "a11y.alt", "a11y.lang", "a11y.title", "a11y.headings", "a11y.generic-links",
   "a11y.target-size", "a11y.focus-visible", "a11y.focus-obscured", "a11y.reflow", "a11y.text-spacing",
+  "a11y.decorative-images", "layout.sideways",
 ];
 
 test("accessibility loads through loadKit", () => {
@@ -83,4 +84,27 @@ test("the headings rule cites the technique page and gives hints, not failures",
   const r = rules.find((x) => x.measure === "a11y.headings");
   assert.equal(r.origin, "source");
   assert.match(r.source, /https:\/\/www\.w3\.org\/WAI\/WCAG22\/Techniques\/general\/G141/);
+});
+
+// A row carries "Cutoff: key value, key value." as a fixed phrase; the test builds that phrase from the rule data
+// and matches it exactly, so a number in the measured values of the row can never satisfy it.
+const cutoffPhrase = (threshold) => "Cutoff: " + Object.entries(threshold).map(([k, v]) => k + " " + v).join(", ") + ".";
+const cutoffMatches = (rule, map) => [rule.hypothesis].flat().some((id) => map.get(id)?.limit.startsWith(cutoffPhrase(rule.threshold) + " "));
+
+test("AP5 and AP6 load: AP5 cites the Reflow understanding page and has no threshold; H2 starts with the cutoff phrase", async () => {
+  const ap5 = rules.find((r) => r.id === "AP5");
+  const ap6 = rules.find((r) => r.id === "AP6");
+  assert.ok(ap5 && ap6);
+  assert.equal(ap5.measure, "layout.sideways");
+  assert.equal(ap5.origin, "source");
+  assert.equal(ap5.threshold, undefined);
+  assert.ok(ap5.source.includes("https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"), ap5.source);
+  assert.ok(ap5.source.includes("opened 2026-11-27"), ap5.source);
+  assert.ok(ap5.source.includes("our claim"), ap5.source);
+  assert.equal(ap6.measure, "a11y.decorative-images");
+  assert.equal(ap6.status, "hypothesis");
+  assert.equal(ap6.hypothesis, "H2");
+  assert.deepEqual(ap6.threshold, { minSidePx: 120 });
+  const text = await readFile(fileURLToPath(new URL("../rules/accessibility/HYPOTHESES.md", import.meta.url)), "utf8");
+  assert.ok(cutoffMatches(ap6, parseHypotheses(text)), `AP6 cutoff ${JSON.stringify(ap6.threshold)} is not the Cutoff phrase of H2`);
 });

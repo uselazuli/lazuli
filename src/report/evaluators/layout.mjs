@@ -57,9 +57,12 @@ function focalPoint(rule, m) {
   return makeFinding(rule, m.width, "pass", `${f.selector} leads the first view at ${f.dominance}x the next block.`, evidence);
 }
 
+// UG2: judged only from minViewport up; at a phone width almost every page is one centered column.
 function grid(rule, m) {
   const r = m.layout;
-  if (!r || (r.sections ?? []).length < 2) return null;
+  const t = rule.threshold;
+  if (!r || !hasNumbers(t, ["minViewport"]) || (r.sections ?? []).length < 2) return null;
+  if (!(m.width >= t.minViewport)) return null;
   if (r.uniformGrid) {
     const s = r.sections.find((x) => x.left !== null);
     return makeFinding(
@@ -73,7 +76,17 @@ function grid(rule, m) {
   return makeFinding(rule, m.width, "pass", "Sections do not all sit in one centered container.");
 }
 
+// AP5: read at every checked width; the composition tolerance decides, so the rule has no threshold.
+// Always a hint at most: the 320 px norm is AP2.
+function sideways(rule, m) {
+  const r = m.layout;
+  if (!r || typeof r.sideways !== "boolean") return null;
+  if (r.sideways) return makeFinding(rule, m.width, "hint", `At ${m.width} px the page scrolls sideways (content ${r.scrollWidth} px wide).`);
+  return makeFinding(rule, m.width, "pass", `At ${m.width} px the page does not scroll sideways.`);
+}
+
 export const layoutEvaluators = {
+  "layout.sideways": sideways,
   "layout.scale-contrast": scaleContrast,
   "layout.empty-space": emptySpace,
   "layout.focal-point": focalPoint,

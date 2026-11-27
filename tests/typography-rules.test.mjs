@@ -63,3 +63,11 @@ test("typography numbers match the opened sources", () => {
   assert.deepEqual(by.get("type.body-size").threshold, { minPx: 15, maxPx: 25 });
   assert.deepEqual(by.get("type.line-height").threshold, { minRatio: 1.2, maxRatio: 1.5 });
 });
+
+test("TR1 and H1 say a block under minLines times minChars is a caption, not running text", async () => {
+  const text = await readFile(fileURLToPath(new URL("../rules/typography/HYPOTHESES.md", import.meta.url)), "utf8");
+  const h1 = parseHypotheses(text).get("H1");
+  assert.ok(h1.limit.includes("A block with fewer characters in all than minLines times minChars (135) is a caption, not running text, and is not judged."), h1.limit);
+  const tr1 = rules.find((r) => r.id === "TR1");
+  assert.ok(tr1.test.includes("fewer characters in all than minLines times minChars"), tr1.test);
+});

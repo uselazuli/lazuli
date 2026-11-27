@@ -234,7 +234,7 @@ const ERROR_PHRASES = [
 
 test("every content id has a CR rule", () => {
   assert.equal(CONTENT_IDS.length, 11);
-  assert.deepEqual(cr.map((r) => r.id), Array.from({ length: 12 }, (_, i) => `CR${i + 1}`));
+  assert.deepEqual(cr.map((r) => r.id), Array.from({ length: 13 }, (_, i) => `CR${i + 1}`));
   const expected = [
     "content.generic-labels", "content.label-length", "content.label-case", "content.errors", "terms.same-target", "terms.spelling",
     "extreme.growth", "extreme.long-text", "extreme.empty", "extreme.one", "extreme.many",
@@ -244,7 +244,9 @@ test("every content id has a CR rule", () => {
   assert.equal(byId("CR12").measure, undefined);
   for (const r of cr) {
     assert.equal(r.moment, "review", r.id);
-    assert.equal(r.skill, r.id === "CR12" ? "lazuli-content-voice" : "lazuli-content-interface-writing", r.id);
+    assert.equal(r.skill, ["CR12", "CR13"].includes(r.id) ? "lazuli-content-voice" : "lazuli-content-interface-writing", r.id);
+    // CR13 rests on two opened sources, not on a hypothesis.
+    if (r.id === "CR13") continue;
     assert.equal(r.status, "hypothesis", r.id);
     assert.equal(r.origin, "hypothesis", r.id);
   }
@@ -324,6 +326,28 @@ test("CR12 is judged by the swap test and the CLI never says copy has a voice", 
   assert.ok(r.test.includes("a fresh agent that did not write the copy reads the capture and the page text"), r.test);
 });
 
+test("CR13 loads with no measure and names its regulated-sector sentence", () => {
+  const r = byId("CR13");
+  assert.ok(r, "CR13");
+  assert.equal(r.moment, "review");
+  assert.equal(r.measure, undefined);
+  assert.equal(r.threshold, undefined);
+  assert.equal(r.skill, "lazuli-content-voice");
+  assert.equal(r.origin, "source");
+  assert.equal(r.hypothesis, undefined);
+  const sentence = "In regulated sectors (food supplements, health, finance) a person who knows the local regulation reviews the claims; the kit does not.";
+  assert.ok(r.rule.includes(sentence), r.rule);
+  // Numbers, discounts against the page's own prices, scarcity and deadlines, and health, income or result claims.
+  for (const p of ["statistics", "the page's own prices", "countdown", "health, income or result claim"]) assert.ok(r.rule.includes(p), p);
+  assert.ok(r.when_to_break.startsWith("Never for numbers"), r.when_to_break);
+  assert.ok(r.when_to_break.includes("only when the deadline is real"), r.when_to_break);
+  assert.ok(r.test.includes("one line per claim") && r.test.includes("where its source is shown on the page"), r.test);
+  // Both sources were opened on the day of the task; what they do not say is our claim.
+  for (const p of ["https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm", "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance", "opened 2026-11-27", "our claim"]) {
+    assert.ok(r.source.includes(p), p);
+  }
+});
+
 test("every rule id mentioned in content rule text exists", () => {
   const ids = new Set(kit.rules.map((r) => r.id));
   for (const r of rules) {
@@ -338,10 +362,11 @@ test("every rule id mentioned in content rule text exists", () => {
 
 test("every CR hypothesis has an H row that is used", async (t) => {
   const used = new Set(rules.flatMap((r) => [r.hypothesis ?? []].flat()));
-  for (const r of cr) assert.ok(hypotheses.has(r.hypothesis), `${r.id} ${r.hypothesis}`);
+  const hcr = cr.filter((r) => r.origin === "hypothesis");
+  for (const r of hcr) assert.ok(hypotheses.has(r.hypothesis), `${r.id} ${r.hypothesis}`);
   for (const h of hypotheses.keys()) assert.ok(used.has(h), `${h} is used by no rule`);
   // Each H row names the CR ids that use it in its principle.
-  for (const r of cr) {
+  for (const r of hcr) {
     const principle = hypotheses.get(r.hypothesis).principle;
     const named = principle.includes(r.id) || (r.hypothesis === "H9" && principle.includes("CR9 to CR11"));
     assert.ok(named, `${r.hypothesis} principle names ${r.id}: ${principle}`);

@@ -52,7 +52,7 @@ test("README sections come in the planned order", () => {
 test("the status section carries the no-claim sentence and the paid-features sentence", () => {
   const body = section(readme, "## Status");
   assert.ok(body, "## Status");
-  assert.ok(body.includes("1.0.0"), "version");
+  assert.ok(body.includes("1.0.1"), "version");
   assert.ok(body.includes("Nothing here claims that the kit improves your design: that is what the blind test is for, and its results will be published, losses included."));
   assert.ok(body.includes("`ask-the-jury` (Jury) and Studio are planned paid features and are not part of v1.0."));
   assert.ok(/hypothesis/.test(body) && /norm/.test(body), "hypothesis or norm");
@@ -105,10 +105,10 @@ test("every relative link in README resolves", async () => {
 
 const readJson = async (p) => JSON.parse(await readFile(join(root, p), "utf8"));
 
-test("package.json, plugin.json, the lockfile and the README status are at 1.0.0", async () => {
+test("package.json, plugin.json, the lockfile and the README status are at 1.0.1", async () => {
   const pkg = await readJson("package.json");
-  assert.equal(pkg.version, "1.0.0");
-  assert.equal((await readJson(".claude-plugin/plugin.json")).version, "1.0.0");
+  assert.equal(pkg.version, "1.0.1");
+  assert.equal((await readJson(".claude-plugin/plugin.json")).version, "1.0.1");
   const lock = await readJson("package-lock.json");
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[""].version, pkg.version);
@@ -122,9 +122,9 @@ test("the first CHANGELOG version is the package version", async () => {
   assert.equal(changelog.split("\n")[0], "# Changelog");
   const versions = [...changelog.matchAll(/^## (\S+)/gm)].map((m) => m[1]);
   assert.equal(versions[0], pkg.version);
-  assert.deepEqual(versions, ["1.0.0", "0.1.0"]);
+  assert.deepEqual(versions, ["1.0.1", "1.0.0", "0.1.0"]);
   assert.ok(changelog.includes("## 0.1.0 (not published)"), "0.1.0 was never published");
-  assert.ok(!/^## 1\.0\.0.*\d{4}-\d{2}-\d{2}/m.test(changelog), "no date until the owner sets one");
+  assert.ok(!/^## 1\.0\.1.*\d{4}-\d{2}-\d{2}/m.test(changelog), "no date until the owner sets one");
   for (const h of ["### Areas", "### Commands", "### Agent helpers", "### Not in this version", "### Known limits"]) assert.ok(changelog.includes(`\n${h}\n`), h);
 });
 
@@ -152,4 +152,26 @@ test("the CHANGELOG lists the Setup commands exactly as --help does, and the hoo
   for (const [name, summary] of rows) assert.ok(v1.includes(`- \`${name}\`: ${summary}`), name);
   const hook = v1.split("\n").find((l) => l.startsWith("- The post-edit hook"));
   assert.ok(hook && /motion and content/.test(hook) && hook.includes("--area content"), hook);
+});
+
+test("README install starts with npm i -g @uselazuli/cli then lazuli install", () => {
+  const body = section(readme, "## Install");
+  const a = body.indexOf("npm i -g @uselazuli/cli");
+  const b = body.indexOf("lazuli install");
+  assert.ok(a >= 0 && b > a, "global install comes first, then lazuli install");
+  assert.ok(body.includes("After `npm update -g @uselazuli/cli`, run `lazuli install` again so the copied skills match."));
+  assert.ok(body.includes("npx @uselazuli/cli check-design ./index.html"));
+  assert.ok(/`install` needs the global package/.test(body), "install needs the global package");
+  assert.ok(body.includes("From a checkout"));
+});
+
+test("README no longer says the package is not published", () => {
+  assert.ok(!readme.includes("The npm package is not published yet."));
+  assert.ok(readme.split("\n").length < 220, "README under 220 lines");
+});
+
+test("CHANGELOG 1.0.1 has Fixed, Added and Install", async () => {
+  const changelog = lf(await readFile(join(root, "CHANGELOG.md"), "utf8"));
+  const body = changelog.slice(changelog.indexOf("## 1.0.1"), changelog.indexOf("## 1.0.0"));
+  for (const h of ["### Fixed", "### Added", "### Install"]) assert.ok(body.includes(`\n${h}\n`), h);
 });

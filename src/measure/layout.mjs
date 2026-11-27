@@ -19,9 +19,11 @@ const unique = (list) => [...new Set(list)];
 // First view scale contrast, empty space and focal point; sections and their grid edges; bleeds and crossings.
 // Report shape as in LayoutReport, except sections[].left and sections[].right are
 // number | null: null (and centered false) for a section with no blocks, which uniformGrid leaves out.
-export async function measureLayout(page) {
+// ctx.options true is the render-options reading: elements marked data-block are the option blocks. Any other
+// caller measures a finished page, and the marks it carries are ignored and noted.
+export async function measureLayout(page, ctx = {}) {
   script ??= await fs.readFile(new URL("./in-page/composition.js", import.meta.url), "utf8");
-  const raw = await page.evaluate(`(${script})(${JSON.stringify({ read: "layout", spaceCells: SPACE_CELLS })})`);
+  const raw = await page.evaluate(`(${script})(${JSON.stringify({ read: "layout", spaceCells: SPACE_CELLS, options: ctx?.options === true })})`);
   const { w, h } = raw.viewport;
   const notes = [];
 
@@ -47,6 +49,7 @@ export async function measureLayout(page) {
 
   const emptyCells = raw.emptyCells.map(round);
   if (raw.ground.length) notes.push(`Covers the whole first view, read as ground and not as a block: ${unique(raw.ground).join(", ")}.`);
+  if (raw.marks > 0 && ctx?.options !== true) notes.push("This page has data-block marks; check-design measures it as a finished page and ignores them (only render-options reads them).");
   if (raw.spaces.length) notes.push(`Space blocks are not counted as figure: ${unique(raw.spaces).join(", ")}.`);
   if (!raw.scrolls) notes.push("The page does not scroll; it was read as one section.");
   if (raw.noSections && raw.pinnedContent) notes.push("Content sits in a fixed container and was not measured.");
@@ -61,6 +64,9 @@ export async function measureLayout(page) {
 
   return {
     viewport: { w, h },
+    // Whether the page scrolls sideways (past ALIGN_PX, unless html or body hides that overflow) and its content width.
+    sideways: raw.sideways,
+    scrollWidth: raw.scrollWidth,
     bodyPx: round(raw.bodyPx),
     blocks: raw.blocks.map((b) => ({ ...b, x: round(b.x), y: round(b.y), w: round(b.w), h: round(b.h), sizePx: round(b.sizePx) })),
     textRatio: round(textRatio),

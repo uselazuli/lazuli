@@ -32,6 +32,9 @@ async function firstLookOf(cwd, target) {
   if (!review) {
     return { lines: [], gap: null };
   }
+  if (review.data?.verdict === "pending") {
+    return { lines: [], gap: `The review is pending (${review.data.reason}); no first look or review was run.` };
+  }
   const look = [...records].reverse().find((r) => r.kind === "first-look" && r.captureId === review.captureId);
   if (!look) {
     return { lines: [], gap: "No first look recorded for the reviewed capture." };
@@ -72,7 +75,7 @@ export async function draftMemo({ cwd = process.cwd(), target } = {}) {
     if (!allPieces.has(norm(d.piece))) {
       gaps.push(`Decision "${d.decision}": "${d.piece}" is not a goal.`);
     }
-    if (!ruleOf(d.rule)) {
+    if (d.action !== "none" && !ruleOf(d.rule)) {
       gaps.push(`Decision "${d.decision}": unknown rule ${d.rule}.`);
     }
     if (d.action === "broken" && !md.breaks.some((b) => b.status === "kept" && norm(b.rule) === norm(d.rule) && norm(b.piece) === norm(d.piece))) {
@@ -80,6 +83,9 @@ export async function draftMemo({ cwd = process.cwd(), target } = {}) {
     }
     if (d.action === "followed" && reportFails(d.piece, d.rule)) {
       gaps.push(`Decision "${d.decision}": ${d.rule} is marked followed but check-design reports a fail for ${d.rule}.`);
+    }
+    if (d.action === "accepted" && reportFails(d.piece, d.rule)) {
+      gaps.push(`Decision "${d.decision}": ${d.rule} is marked accepted but check-design reports a fail for ${d.rule}.`);
     }
     if (gaps.length === before) {
       printable.add(d);
@@ -124,8 +130,9 @@ export async function draftMemo({ cwd = process.cwd(), target } = {}) {
       const own = md.decisions.filter((d) => norm(d.piece) === piece);
       const keptBreaks = md.breaks.filter((b) => norm(b.piece) === piece && b.status === "kept" && !unknownBreaks.has(b));
       for (const d of own.filter((x) => printable.has(x))) {
-        const rule = ruleOf(d.rule);
-        out.push("", `### ${d.decision}`, BUILDER_LABEL, `Goal: ${d.goal}`, `Rule: ${rule.id} (${rule.name}) ${d.action}`, `Measure: ${d.measure}`);
+        const rule = d.action === "none" ? null : ruleOf(d.rule);
+        const line = rule === null ? [] : [d.action === "accepted" ? `Hint left open on purpose: ${rule.id} (${rule.name})` : `Rule: ${rule.id} (${rule.name}) ${d.action}`];
+        out.push("", `### ${d.decision}`, BUILDER_LABEL, `Goal: ${d.goal}`, ...line, `Measure: ${d.measure}`);
       }
       for (const b of keptBreaks) {
         const rule = ruleOf(b.rule);

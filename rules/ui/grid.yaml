@@ -37,6 +37,7 @@
   status: hypothesis
   hypothesis: H8
   measure: layout.grid
+  threshold: { minViewport: 768 }
   source: >-
     Our claim, not verified yet. Context only: the CSS Design Awards page https://www.cssdesignawards.com/about (opened 2026-11-25) says templates may be entered but winning depends on the originality of the design and the code; it says nothing about containers.
   when_to_break: >-
@@ -44,7 +45,7 @@
   break_effect: >-
     The page looks like every other page built on the same framework, so it reads as neutral and disposable, which is acceptable only where no one needs to remember it.
   test: >-
-    If the rendered page uses the framework's default container width and columns, the Decisions log has an entry citing UG2 that says why. The reviewer asks for the entry when it is missing. The layout measurer helps: it gives a hint when every section of the render sits between the same edges, centered in the viewport (the hint is a hypothesis, not a verdict).
+    If the rendered page uses the framework's default container width and columns, the Decisions log has an entry citing UG2 that says why. The reviewer asks for the entry when it is missing. The layout measurer helps: it gives a hint when every section of the render sits between the same edges, centered in the viewport (the hint is a hypothesis, not a verdict). The hint is read only at viewports of minViewport px and wider: at a phone width almost every page is one column between two margins, so a phone width is never judged.
   example: >-
     A marketing page inside a dashboard product keeps the product's container, logged as "kept for continuity with the app".
   counterexample: >-

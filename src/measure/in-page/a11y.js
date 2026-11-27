@@ -1,5 +1,6 @@
 // Evaluated inside the page as a function expression: (opts) => report parts.
-// Plain script, no imports. opts: { globalKey, minPx (number or null), maxTargets, clipGrow, helpersOnly }.
+// Plain script, no imports. opts: { globalKey, minPx (number or null), maxTargets, clipGrow, helpersOnly,
+// minSidePx (number or null), maxImages }.
 // Leaves { selectorOf, infoOf, focusProbe, blurFocus, focusClip, refocus, reflowProbe, spacingProbe } on
 // globalThis[opts.globalKey] so Node can describe the elements the accessibility tree points at and
 // run the keyboard, reflow and text spacing passes; the caller deletes it. With helpersOnly it returns
@@ -455,11 +456,34 @@
       .map(({ el, r }) => ({ selector: selectorOf(el), label: labelOf(el), w: round(r.width), h: round(r.height) }));
   }
 
+  // Visible img elements with both rendered sides at least minSidePx (from the rule data), and whether each is
+  // marked decorative: alt="", role presentation or none, or inside an aria-hidden subtree. Off without the cutoff.
+  const largeImages = [];
+  let totalLarge = 0;
+  if (Number.isFinite(opts.minSidePx) && opts.minSidePx > 0) {
+    for (const el of document.querySelectorAll("img")) {
+      const r = visibleRect(el);
+      if (!r || r.width < opts.minSidePx || r.height < opts.minSidePx) continue;
+      totalLarge += 1;
+      if (largeImages.length >= opts.maxImages) continue;
+      const info = infoOf(el);
+      largeImages.push({
+        selector: info.selector,
+        src: info.src.slice(0, 200),
+        decorative: info.decorative || Boolean(el.closest("[aria-hidden=true]")),
+        widthPx: round(r.width),
+        heightPx: round(r.height),
+      });
+    }
+  }
+
   return {
     title: document.title,
     lang: (document.documentElement.getAttribute("lang") || "").trim(),
     headings,
     targets,
     totalTargets,
+    largeImages,
+    totalLarge,
   };
 }

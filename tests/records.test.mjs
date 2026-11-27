@@ -314,7 +314,7 @@ test("evidence, levels and verdict are checked", async () => {
   await withFirstLook(async (cwd, c) => {
     const data = review(c.captureId, { verdict: "maybe", goals: [goal("Home", { evidence: "  ", do: "ok" }), goal("Pricing")] });
     const problems = await rejection(appendRecord({ cwd, kind: "review", data }));
-    assert.deepEqual(problems, ["verdict must be one of redo, fix, approve.", 'Goal "Home": do must be one of met, partly, missed.', 'Goal "Home": evidence is required.']);
+    assert.deepEqual(problems, ["verdict must be one of redo, fix, approve, or pending with a reason when no reviewer is available.", 'Goal "Home": do must be one of met, partly, missed.', 'Goal "Home": evidence is required.']);
   });
 });
 
@@ -496,6 +496,56 @@ test("the record file comes from the folder of the capture, not from a key in th
     await fs.writeFile(file, JSON.stringify(saved));
     await appendRecord({ cwd, kind: "first-look", data: firstLook(c.captureId) });
     assert.deepEqual(await fs.readdir(path.join(cwd, ".lazuli", "records")), [`${c.key}.json`]);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("a pending review needs a reason and no first look", async () => {
+  const cwd = await project();
+  try {
+    const c = await fakeCapture(cwd);
+    const problems = await rejection(appendRecord({ cwd, kind: "review", data: { captureId: c.captureId, verdict: "pending" } }));
+    assert.deepEqual(problems, ["A pending review needs a reason: say who or what was missing."]);
+    await appendRecord({ cwd, kind: "review", data: { captureId: c.captureId, verdict: "pending", reason: "no fresh agent in this host", reviewer: "x", idea: "shown" } });
+    const records = await readRecords(cwd, "./index.html");
+    assert.deepEqual(records.map((r) => r.kind), ["review"]);
+    assert.deepEqual(records[0].data, { captureId: c.captureId, verdict: "pending", reason: "no fresh agent in this host" });
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("a pending review with goals or fixes is refused", async () => {
+  const cwd = await project();
+  try {
+    const c = await fakeCapture(cwd);
+    const base = { captureId: c.captureId, verdict: "pending", reason: "no reviewer" };
+    const withGoals = await rejection(appendRecord({ cwd, kind: "review", data: { ...base, goals: [goal("Home")] } }));
+    assert.deepEqual(withGoals, ["A pending review judges no goals; leave goals out."]);
+    const withFixes = await rejection(appendRecord({ cwd, kind: "review", data: { ...base, fixes: ["change it"] } }));
+    assert.deepEqual(withFixes, ["A pending review lists no fixes; leave fixes out."]);
+    assert.deepEqual(await readRecords(cwd, "./index.html"), []);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("a later real review replaces pending", async () => {
+  await withFirstLook(async (cwd, c) => {
+    await appendRecord({ cwd, kind: "review", data: { captureId: c.captureId, verdict: "pending", reason: "no reviewer" } });
+    await appendRecord({ cwd, kind: "review", data: review(c.captureId) });
+    const records = await readRecords(cwd, "./index.html");
+    assert.deepEqual(records.map((r) => r.data.verdict ?? null), [null, "pending", "approve"]);
+  });
+});
+
+test("a first look can still be recorded after a pending review of the same capture", async () => {
+  const cwd = await project();
+  try {
+    const c = await fakeCapture(cwd);
+    await appendRecord({ cwd, kind: "review", data: { captureId: c.captureId, verdict: "pending", reason: "no reviewer" } });
+    await appendRecord({ cwd, kind: "first-look", data: firstLook(c.captureId) });
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
   }

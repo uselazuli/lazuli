@@ -126,6 +126,34 @@ Use heading elements to give the page an outline: one h1 for the page, and secti
 - Counterexample: An h1 followed directly by an h4 chosen because it looks the right size.
 - Checked by: check-design, `a11y.headings`
 
+#### AP5 The page does not scroll sideways at any checked width
+
+Make the page fit the viewport at every width you check, not only at 320 px: no content past the right edge that makes the whole page scroll sideways.
+
+- Why: When lines run past the edge of the viewport, people scroll back and forth to read each line, lose their place and spend more effort. A phone at 390 px meets this as surely as a zoomed window at 320 px.
+- Origin: Published source
+- Source: W3C, Understanding SC 1.4.10 Reflow (WCAG 2.2), https://www.w3.org/WAI/WCAG22/Understanding/reflow.html, section "Intent", opened 2026-11-27: the criterion lets users enlarge content without scrolling in two dimensions, and when lines of text extend beyond the edge of a viewport, users are forced to scroll back and forth to read line by line. The section "Why specifically 320px and 256px?" says 320 CSS px was chosen as a reasonable minimum size. Applying the same reading at widths other than 320 px is our claim, so findings are hints; AP2 stays the norm at 320 px.
+- When to break: Content that needs two-dimensional layout (a map, a wide data table, a diagram) may scroll inside its own box. The break that is not worth taking is the whole page scrolling sideways because one block is a few pixels too wide. Log a break when a width is consciously left out of the audience's devices.
+- Effect of the break: Letting the page scroll sideways at a width keeps a decorative block wider than the screen there, and readers at that width scroll back and forth along text lines that run past the edge.
+- Test: At each checked width the layout measurer compares the document's scroll width with the viewport width, within the composition tolerance (2 px), and leaves out pages whose html or body hides horizontal overflow. Hint if the page scrolls sideways, with the content width. It does not say which block causes it; AP2 lists offenders at 320 px.
+- Example: A 398 px wide promo strip that becomes 100% wide under the phone breakpoint.
+- Counterexample: A strip set to 398 px below a 768 px breakpoint, so a 390 px phone scrolls sideways by 8 px.
+- Checked by: check-design, `layout.sideways`
+
+#### AP6 Large images are not all marked decorative
+
+When a page has large images, check that the ones carrying content (a product, a person, a proof) have a text alternative. Marking every image decorative passes AP1 and still tells a screen reader user nothing about them.
+
+- Why: An empty alt attribute tells assistive technology to skip the image. On a page where the product shot and the customer photos all carry alt="", a person who cannot see them hears none of what they show.
+- Origin: Hypothesis H2
+- Source: Related to WCAG 2.2, success criterion 1.1.1 Non-text Content (level A), which exempts only images that are pure decoration (see AP1). Whether a given image is decorative needs a reader; the size cutoff that picks the images worth asking about is our claim (H2), so findings are hints.
+- When to break: A page whose large images really are decoration (a texture, a mood photo that the text beside it already describes) can leave them all decorative. Record it with break-a-rule (`record-break --rule AP6`) so the report shows a kept break, or log `--rule "AP6 accepted"` so the memo says it was left open on purpose; the hint still shows.
+- Effect of the break: Keeping every image decorative gives a shorter screen reader flow; it costs the content of any image that carried more than mood.
+- Test: The measurer lists the visible img elements whose rendered width and height are both at least minSidePx, and whether each is marked decorative (alt="", role presentation or none, or inside aria-hidden). Hint if every one of them is decorative. With no large image there is no finding. It does not judge whether an image carries content; a person or the agent looks at them.
+- Example: A product photo with alt "Blue ceramic mug, 300 ml", beside decorative leaf ornaments with alt="".
+- Counterexample: A sales page whose product shot and four customer portraits all have alt="".
+- Checked by: check-design, `a11y.decorative-images`, cutoff `minSidePx 120`
+
 #### AR1 Controls have a name
 
 Give every button, link and form field an accessible name: visible text, a label, aria-label, aria-labelledby or visually hidden text. Icon-only controls need one too.
@@ -173,5 +201,6 @@ Name links by their purpose. Avoid links whose whole name is a generic phrase su
 | ID | Principle | Candidate limit | How to validate |
 | --- | --- | --- | --- |
 | H1 | AU2 (link text) | A link whose whole accessible name is one of these phrases, in English and Portuguese, is flagged: click here, here, this link, read more, learn more, more, more info, more information, details, clique aqui, aqui, este link, leia mais, saiba mais, ver mais, mais, mais informações, mais informacoes, detalhes. The list is our claim, WCAG 2.4.4 names no phrases and accepts generic text when its context gives the purpose | Open the screen reader's list of links on pages with and without these phrases and ask people who use one whether they can tell where each link goes. Review the shortest entries ("more", "mais") first, since they are the likeliest to match a legitimate link name. Drop phrases nobody finds confusing and add the ones they do |
+| H2 | AP6 (large images are not all marked decorative) | Cutoff: minSidePx 120. How it was picked: carried over, not picked from a site: it is the kit's existing definition of icon-sized, the chart measurer's MIN_CHART_SIDE_PX (an svg or canvas smaller than 120 px on either side is an icon or a sparkline, not a chart), set before any page was measured. What is counted: visible img elements whose rendered width and height are both at least 120 px, and whether each is marked decorative (alt="", role presentation or none, or inside aria-hidden). Limits: a large image can be decoration and a small one can carry content; background images, svg and canvas are not read; the hint says only that every large image is decorative, not which one carries content. Observed so far, not evidence: decorative-photos.html at 1000 px, 5 large images all decorative (hint), icons of 24 px and a 100 px thumbnail not counted. | Needs pages whose large images were sorted by people into content and decoration, checked against the cutoff before it is applied; then compare neighboring cutoffs on how many content images each catches and how many decorative ones it asks about |
 
 Generated from rules/accessibility/ by scripts/gen-area-docs.mjs. Edit the rules or docs/areas/notes/accessibility.md, then run node scripts/gen-area-docs.mjs.

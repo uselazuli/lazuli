@@ -82,7 +82,7 @@ function blocksFor(result) {
 }
 
 export function formatReport(result) {
-  const { findings, hasLazuliMd, target, asset, measures = [], siteMeasures = [], screens = [], siteSkipped = false, reportPath, mode, goals = [], effects = [], unmatchedGoals = 0, problems = [], projectProblems = [], uncheckedNorms = [], unappliedBreaks = [] } = result;
+  const { findings, hasLazuliMd, target, asset, measures = [], siteMeasures = [], screens = [], siteSkipped = false, reportPath, copiedTo, mode, goals = [], effects = [], unmatchedGoals = 0, problems = [], projectProblems = [], uncheckedNorms = [], unappliedBreaks = [] } = result;
   // On an asset run a width is a size label ("1200x630", "512 to 16").
   const widths = [...new Set([...measures.map((m) => m.width), ...findings.map((f) => f.width)])];
   const allMeasures = [...measures, ...siteMeasures];
@@ -207,6 +207,7 @@ export function formatReport(result) {
   }
 
   if (reportPath) lines.push("", `Full report (JSON): ${reportPath}`);
+  if (copiedTo) lines.push(`Report also written to ${copiedTo}`);
   if (!hasLazuliMd) {
     lines.push("", "Tip: run lazuli start-project (or /lazuli start-project in your agent) to record your goals.");
   }

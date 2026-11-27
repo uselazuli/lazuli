@@ -81,10 +81,10 @@ test("a guessed main action is worded as a guess and names what is stronger", ()
   assert.match(f.message, /Mark your main action with data-primary to make this exact\./);
 });
 
-test("ES5 only judges yellow text and is skipped when none is listed", () => {
+test("ES5 only judges yellow text marked as a warning and is skipped when none is listed", () => {
   const es5 = { id: "ES5", measure: "color.contrast", threshold: { normal: 4.5, large: 3, minHue: 40, maxHue: 70, minSaturation: 40 }, origin: "norm", hypothesis: "H21" };
-  const gray = { text: "Gray", fg: "#999999", bg: "#ffffff", ratio: 2.8, size: "normal", pass: false };
-  const yellow = { text: "Attention", fg: "#facc15", bg: "#ffffff", ratio: 1.5, size: "normal", pass: false };
+  const gray = { text: "Gray", fg: "#999999", bg: "#ffffff", ratio: 2.8, size: "normal", pass: false, warning: true };
+  const yellow = { text: "Attention", fg: "#facc15", bg: "#ffffff", ratio: 1.5, size: "normal", pass: false, warning: true };
   const run = (contrast) => evaluate([es5, rv2], [{ width: 1440, color: { ...emptyMeasure, contrast }, weight: null }]);
   const onlyGray = run([gray]);
   assert.deepEqual(onlyGray.map((f) => f.ruleId), ["RV2"]);
@@ -174,6 +174,19 @@ test("checkDesign on defects.html writes the report and finds no LAZULI.md", { s
   assert.ok(result.findings.some((f) => f.level === "fail"));
   const saved = JSON.parse(await fs.readFile(path.join(cwd, ".lazuli", "report.json"), "utf8"));
   assert.equal(saved.findings.length, result.findings.length);
+  await fs.rm(cwd, { recursive: true, force: true });
+});
+
+test("check-design --out keeps .lazuli/report.json and writes the copy", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-"));
+  const target = fileURLToPath(new URL("./fixtures/pages/defects.html", import.meta.url));
+  const copy = path.join(cwd, "elsewhere", "copy.json");
+  const result = await checkDesign({ target, widths: [1000], cwd, browser: await sharedBrowser(), areas: NOT_MOTION, copyTo: "elsewhere/copy.json" });
+  const kept = JSON.parse(await fs.readFile(path.join(cwd, ".lazuli", "report.json"), "utf8"));
+  const copied = JSON.parse(await fs.readFile(copy, "utf8"));
+  assert.equal(copied.findings.length, kept.findings.length);
+  assert.equal(result.copiedTo, copy);
+  assert.ok(formatReport(result).includes(`Report also written to ${copy}`));
   await fs.rm(cwd, { recursive: true, force: true });
 });
 
@@ -1855,5 +1868,54 @@ test("check-design terms-a.html terms-b.html --area content gives terms findings
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
     await fs.rm(rulesDir, { recursive: true, force: true });
+  }
+});
+
+test("a guess that changes between widths says so in both findings", async () => {
+  const { noteGuessChanges } = await import("../src/report/evaluators/weight.mjs");
+  const guess = (label, href) => ({ blurPx: 20, order: [], primary: { selector: "a.go", label, href, rank: 1, explicit: false, top: 100, bottom: 160, viewportPx: 900 } });
+  const measures = [
+    { width: 1440, color: emptyMeasure, weight: guess("Start now", "#hero") },
+    { width: 390, color: emptyMeasure, weight: guess("COMPRAR AGORA", "#buy") },
+  ];
+  const out = noteGuessChanges(evaluate([pa11], measures), measures);
+  const line = 'The guessed main action differs between widths: "Start now" at 1440 px, "COMPRAR AGORA" at 390 px. Mark it with data-primary.';
+  assert.equal(out.length, 2);
+  for (const f of out) assert.ok(f.evidence.includes(line), JSON.stringify(f.evidence));
+});
+
+test("the same guess at every width adds no line", async () => {
+  const { noteGuessChanges } = await import("../src/report/evaluators/weight.mjs");
+  const guess = { blurPx: 20, order: [], primary: { selector: "a.go", label: "Start now", href: "#hero", rank: 1, explicit: false, top: 100, bottom: 160, viewportPx: 900 } };
+  const measures = [
+    { width: 1440, color: emptyMeasure, weight: guess },
+    { width: 390, color: emptyMeasure, weight: guess },
+  ];
+  const findings = evaluate([pa11], measures);
+  assert.deepEqual(noteGuessChanges(findings, measures), findings);
+});
+
+test("check-design measures a page with leftover data-block marks as a page", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-"));
+  try {
+    const target = fileURLToPath(new URL("./fixtures/pages/leftover-marks.html", import.meta.url));
+    const result = await checkDesign({ target, widths: [1000], cwd, browser: await sharedBrowser(), areas: NOT_MOTION });
+    const { layout, rhythm } = result.measures[0];
+    assert.ok(layout.blocks.every((b) => b.kind !== "block"), JSON.stringify(layout.blocks));
+    assert.equal(rhythm.sections[rhythm.climax.index].selector, "section.offer", JSON.stringify(rhythm.sections));
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("check-design notes the data-block marks it ignores", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-"));
+  try {
+    const target = fileURLToPath(new URL("./fixtures/pages/leftover-marks.html", import.meta.url));
+    const result = await checkDesign({ target, widths: [1000], cwd, browser: await sharedBrowser(), areas: NOT_MOTION });
+    const note = "This page has data-block marks; check-design measures it as a finished page and ignores them (only render-options reads them).";
+    assert.ok(result.measures[0].layout.notes.includes(note), JSON.stringify(result.measures[0].layout.notes));
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
   }
 });

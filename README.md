@@ -8,7 +8,7 @@ A design kit for AI agents. Lazuli turns design knowledge into rules an agent ca
 
 ## Status
 
-Version 1.0.0. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
+Version 1.0.1. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
 
 Every rule that uses a number says where the number comes from: it is a norm (a standard such as WCAG) or a hypothesis, labeled with its id in that area's `HYPOTHESES.md`. A hypothesis is a claim to test with people, and the report shows it as a hint, never as a failure.
 
@@ -37,7 +37,7 @@ Write `delegate` under `## Mode` in `LAZULI.md`. The agent then makes the design
 
 What you get on your side:
 
-- `check-design <file-or-url>` opens the page in a real browser and reports what it found, rule by rule. Exit code 0 means no failures, 1 means at least one failure (or a required check that could not run), 2 means bad usage, a missing file or no browser. `--json` gives machine output for scripts and CI.
+- `check-design <file-or-url>` opens the page in a real browser and reports what it found, rule by rule. Exit code 0 means no failures, 1 means at least one failure (or a required check that could not run), 2 means bad usage, a missing file or no browser. `--json` gives machine output for scripts and CI; `--out <file>` also writes the report to a file you name.
 - The post-edit hook (`install-hooks`, opt-in) runs `check-design` after the agent edits an HTML or CSS file and hands it a short list of failures to fix, so problems are caught while the agent works.
 - `check-goals` is the gate before delivery. It exits 0 only when every goal tied to a page was judged met and approved by a separate reviewer and no rule break on it is still being tried. In delegate mode the end-of-turn hook asks the agent, once, to close that gate before it finishes.
 
@@ -45,7 +45,16 @@ You do not need to know the design vocabulary. Write down what the page is for u
 
 ## Install
 
-The npm package is not published yet. Install from a checkout:
+```
+npm i -g @uselazuli/cli
+lazuli install
+```
+
+`install` copies the skills to `~/.claude/skills` (use `--target <dir>` for another folder). The rules go to `<target>/lazuli/rules`, the `LAZULI.md` template to `<target>/lazuli/templates`, and the absolute path of the kit to `<target>/lazuli/KIT_PATH`. `KIT_PATH` is the folder of the installed package, and your agent reads it to run `node "<KIT_PATH>/bin/lazuli.mjs" <command>`. After `npm update -g @uselazuli/cli`, run `lazuli install` again so the copied skills match. The three subagents (`agents/lazuli-first-look.md`, `agents/lazuli-design-reviewer.md` and `agents/lazuli-task-tester.md`, all read-only: their only tool is `Read`) go to the `agents` folder beside the skills folder (`~/.claude/agents` for the default target). With any other `--target` they stay in `<target>/lazuli/agents` and `install` prints where to move them, or pass `--agents-target <dir>` to put them elsewhere. `install` replaces only the `lazuli-*.md` files there and leaves your other agents alone. `install` refuses a target that is a symlink or junction, or that sits inside the kit.
+
+For a one-off check without installing, run `npx @uselazuli/cli check-design ./index.html`. `install` needs the global package: run from the npx cache, it stops and says so, because npm can clear that cache at any time.
+
+From a checkout (for contributors):
 
 ```
 git clone https://github.com/uselazuli/lazuli lazuli
@@ -54,9 +63,7 @@ npm ci
 node bin/lazuli.mjs install
 ```
 
-This copies the skills to `~/.claude/skills` (use `--target <dir>` for another folder). The rules go to `<target>/lazuli/rules`, the `LAZULI.md` template to `<target>/lazuli/templates`, and the absolute path of your checkout to `<target>/lazuli/KIT_PATH`. Your agent reads `KIT_PATH` to run `node "<KIT_PATH>/bin/lazuli.mjs" <command>`, so keep the checkout where it is (or run `install` again after moving it). The three subagents (`agents/lazuli-first-look.md`, `agents/lazuli-design-reviewer.md` and `agents/lazuli-task-tester.md`, all read-only: their only tool is `Read`) go to the `agents` folder beside the skills folder (`~/.claude/agents` for the default target). With any other `--target` they stay in `<target>/lazuli/agents` and `install` prints where to move them, or pass `--agents-target <dir>` to put them elsewhere. `install` replaces only the `lazuli-*.md` files there and leaves your other agents alone. `install` refuses a target that is a symlink or junction, or that sits inside the checkout.
-
-Once the package is published, `npx @uselazuli/cli <command>` will work in place of `node bin/lazuli.mjs <command>`.
+Then `KIT_PATH` is your checkout, so keep it where it is (or run `install` again after moving it).
 
 You can also load this repository as a Claude Code plugin (`.claude-plugin/plugin.json`). Do not do both: installing the plugin and the copy loads every skill twice. The plugin loads `agents/` by itself, so the host may show the agents under the plugin's name; procedures ask for the `lazuli-first-look`, `lazuli-design-reviewer` and `lazuli-task-tester` agents whatever prefix it shows.
 
@@ -84,7 +91,7 @@ Available now:
 
 | Command | What it does |
 | --- | --- |
-| `/lazuli start-project` | Creates `LAZULI.md` in the project folder (never overwrites). Your agent reads it before design work. |
+| `/lazuli start-project` | Creates `LAZULI.md` in the project folder (never overwrites). Your agent reads it before design work. `--mode director` or `--mode delegate` sets the mode. |
 | `/lazuli set-goals` | Your agent asks what each screen must make people understand, feel and do, and writes it under `## Goals`. |
 | `check-design` | Measures a page in a real browser and reports findings by area and rule. It also shows each goal of that page with the check recorded for it (see below). |
 | `/lazuli break-a-rule` | Your agent records a conscious exception under `## Breaks`: the rule, the intended effect and the check planned for it when the break is logged. |
@@ -95,7 +102,7 @@ Available now:
 | `/lazuli remember-this` | Turns a correction into a rule in `.lazuli/rules/learned.yaml`, with a condition and a test. |
 | `/lazuli explain-decisions` | Runs `draft-memo`, then writes `DECISIONS.md` for the client and updates `DESIGN.md`. |
 
-Agent helpers, which the procedures above call through the CLI (they are not slash commands): `list-rules`, `record-break`, `record-decision`, `capture`, `record-first-look`, `record-review`, `check-goals`, `draft-memo`, `render-options`, `compare-designs`, `map-page`, `record-task`. Run `node bin/lazuli.mjs --help` for what each one does.
+Agent helpers, which the procedures above call through the CLI (they are not slash commands): `list-rules`, `record-break`, `record-decision`, `capture`, `record-first-look`, `record-review`, `check-goals`, `draft-memo`, `render-options`, `compare-designs`, `map-page`, `record-task`. Run `lazuli --help` for what each one does, or `lazuli <command> --help` for one command's options (from a checkout, `node bin/lazuli.mjs <command> --help`).
 
 Examples:
 
@@ -173,7 +180,7 @@ node bin/lazuli.mjs install-hooks --remove   # take them out again
 
 ## Blind first look and the reviewer
 
-`review-design` asks a fresh subagent to describe the screenshots without knowing the brief. To keep that blind, `capture` writes the first-look screenshots and their prompt to the system temp folder (a folder named `lz-<token>`; when the system temp folder sits inside the project it is `~/.lazuli-tmp/lz-<token>` instead), not into the project, and prints the prompt's path as `First look prompt: <path>`. `record-first-look` removes that folder once the answers are stored, so a first look cannot be redone without a new `capture`. The reviewer gets only the packet printed as `Reviewer packet: <path>`, which lists the full-page captures kept under `.lazuli/captures/`, and its only tool is `Read`. Both agents are read-only by construction: they have no tool to edit anything. The host may give every subagent the project's instructions (such as CLAUDE.md), its memory and recent commit messages, which Lazuli does not control; the first-look prompt itself carries no brief, so keep the goals, the idea and the decisions out of those, or the first look is not blind.
+`review-design` asks a fresh subagent to describe the screenshots without knowing the brief. To keep that blind, `capture` writes the first-look screenshots and their prompt to the system temp folder (a folder named `lz-<token>`; when the system temp folder sits inside the project it is `~/.lazuli-tmp/lz-<token>` instead), not into the project, and prints the prompt's path in its order of next steps. `record-first-look` removes that folder once the answers are stored, so a first look cannot be redone without a new `capture`. The reviewer gets only the packet named in step 3 of that order (`review.md` in the capture folder), which lists the full-page captures kept under `.lazuli/captures/`, and its only tool is `Read`. Both agents are read-only by construction: they have no tool to edit anything. The host may give every subagent the project's instructions (such as CLAUDE.md), its memory and recent commit messages, which Lazuli does not control; the first-look prompt itself carries no brief, so keep the goals, the idea and the decisions out of those, or the first look is not blind.
 
 ## Tests
 

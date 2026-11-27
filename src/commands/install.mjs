@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url";
 
 const DEFAULT_KIT = resolve(fileURLToPath(new URL("../../", import.meta.url)));
 
+// A kit run through npx lives in the npm cache, which npm can clear at any time.
+export function isEphemeralKit(kitRoot) {
+  return resolve(kitRoot).split(/[\\/]/).includes("_npx");
+}
+
 export function defaultTarget() {
   return join(homedir(), ".claude", "skills");
 }
@@ -79,6 +84,11 @@ async function listAgents(kit) {
 
 export async function install({ target = defaultTarget(), kitRoot = DEFAULT_KIT, agentsTarget } = {}) {
   const KIT = resolve(kitRoot);
+  if (isEphemeralKit(KIT)) {
+    const err = new Error("Lazuli is running from the npx cache, which npm can clear at any time. Install it for good first: npm i -g @uselazuli/cli, then run lazuli install.");
+    err.code = "INSTALL_EPHEMERAL";
+    throw err;
+  }
   const agentFiles = await listAgents(KIT);
   const agents = resolveAgentsTarget({ target, agentsTarget });
   const skillsDir = join(KIT, "skills");

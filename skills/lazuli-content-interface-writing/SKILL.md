@@ -5,7 +5,7 @@ description: Use when writing or reviewing the words of an interface, such as bu
 
 # Interface writing
 
-The words of the interface say what happens, what went wrong and what a thing is called, and they keep working when they grow. Writing rules are CW1 to CW8 (`../lazuli/rules/content/writing.yaml`), review rules CR1 to CR12 (`review.yaml`) in the same folder, after install (in a kit checkout: `rules/content/`). The cutoffs and phrase lists of CR1 to CR11 are hypotheses with ids in `HYPOTHESES.md`, so those findings are hints. CW6 is WCAG 2.4.6, a norm.
+The words of the interface say what happens, what went wrong and what a thing is called, and they keep working when they grow. Writing rules are CW1 to CW8 (`../lazuli/rules/content/writing.yaml`), review rules CR1 to CR13 (`review.yaml`) in the same folder, after install (in a kit checkout: `rules/content/`). The cutoffs and phrase lists of CR1 to CR11 are hypotheses with ids in `HYPOTHESES.md`, so those findings are hints. CW6 is WCAG 2.4.6, a norm.
 
 Do not use when:
 - the question is how the product sounds (voice, tone, words to avoid): use `lazuli-content-voice`;

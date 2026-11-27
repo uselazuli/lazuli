@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tall opaque fail</title>
 <style>body{margin:0;font-family:system-ui,sans-serif}.t{height:20000px}</style></head><body>
 <p style="color:#333;font-size:20px">Top text</p><div class="t"></div>
-<div style="background:#1b2a4a;padding:8px"><p style="margin:0;color:#2a3b5c;font-size:16px">Dark on dark far below</p></div>
+<!-- Above the top of the page, so no screenshot tile shows it (a page this tall is now read to the end in tiles). -->
+<div style="position:absolute;top:-200px;left:0;background:#1b2a4a;padding:8px"><p style="margin:0;color:#2a3b5c;font-size:16px">Dark on dark above the page</p></div>
 </body></html>

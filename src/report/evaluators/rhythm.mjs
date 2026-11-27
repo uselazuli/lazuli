@@ -53,8 +53,11 @@ function map(rule, m) {
   const mid = median(sections.map((s) => s.density));
   const off = [];
   sections.forEach((s, i) => {
-    if (beats[i] === "breathe" && s.density > mid) off.push(`${s.selector}: the map says breathe and its density ${s.density} is above the median ${mid}`);
-    if (beats[i] === "accelerate" && s.density < mid) off.push(`${s.selector}: the map says accelerate and its density ${s.density} is below the median ${mid}`);
+    // A difference within one row of the coverage grid (densityStep) is below what was measured; reports
+    // made before 1.0.1 have no densityStep and compare with the median itself.
+    const step = Number.isFinite(s.densityStep) ? s.densityStep : 0;
+    if (beats[i] === "breathe" && s.density - mid > step) off.push(`${s.selector}: the map says breathe and its density ${s.density} is above the median ${mid}`);
+    if (beats[i] === "accelerate" && mid - s.density > step) off.push(`${s.selector}: the map says accelerate and its density ${s.density} is below the median ${mid}`);
   });
   if (off.length) {
     return makeFinding(rule, m.width, "hint", `${off.length} of ${sections.length} sections do not follow the rhythm map of ${r.declared.piece}.`, listed(off));

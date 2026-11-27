@@ -42,7 +42,13 @@ function lineLength(rule, m) {
   if (!m.type) return null;
   const t = rule.threshold;
   if (!hasNumbers(t, ["minChars", "maxChars", "minLines"])) return null;
-  const long = (m.type.blocks ?? []).filter((b) => b.lines >= t.minLines);
+  // A block with fewer characters in all than minLines full lines at minChars is a caption, not running
+  // text: the cutoff is derived from the two rule values, not a third number.
+  const captionChars = t.minLines * t.minChars;
+  const total = (b) => (Number.isFinite(b.chars) ? b.chars : b.charsPerLine * b.lines);
+  const tall = (m.type.blocks ?? []).filter((b) => b.lines >= t.minLines);
+  const long = tall.filter((b) => total(b) >= captionChars);
+  const skipped = long.length < tall.length ? `; blocks under ${captionChars} characters in all were read as captions and not judged` : "";
   if (long.length === 0) return null;
   // Short lines are not the type's fault when a line as wide as the whole viewport could not hold the
   // minimum at this block's size (its own measured character width).
@@ -51,7 +57,7 @@ function lineLength(rule, m) {
   const judged = long.filter((b) => b.charsPerLine > t.maxChars || roomy(b));
   if (judged.length === 0) return null;
   if (bad.length === 0) {
-    return makeFinding(rule, m.width, "pass", `Line length is between ${t.minChars} and ${t.maxChars} characters in every block of ${t.minLines} lines or more.`);
+    return makeFinding(rule, m.width, "pass", `Line length is between ${t.minChars} and ${t.maxChars} characters in every block of ${t.minLines} lines or more${skipped}.`);
   }
   return makeFinding(
     rule,

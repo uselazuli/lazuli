@@ -8,6 +8,7 @@ import { COMMANDS, HELPERS, availableCommands } from "../src/commands/catalog.mj
 
 const bin = fileURLToPath(new URL("../bin/lazuli.mjs", import.meta.url));
 const defects = fileURLToPath(new URL("./fixtures/pages/defects.html", import.meta.url));
+const AGENT_HEADING = "In your AI agent (type /lazuli <name>):";
 const run = (...args) => spawnSync(process.execPath, [bin, ...args], { encoding: "utf8", timeout: 90000 });
 
 test("check-design on defects.html exits 1 and reports fails", { skip: noBrowser }, () => {
@@ -23,11 +24,11 @@ test("--json prints the result object", { skip: noBrowser }, () => {
   assert.ok(Array.isArray(parsed.findings));
 });
 
-// The command names printed under "Commands:", read from the usage text, nothing else.
-function commandNames(text) {
+// The command names printed under a heading of the usage text, nothing else.
+function commandNames(text, heading = "Commands (run here):") {
   const lines = text.split(/\r?\n/);
-  const start = lines.indexOf("Commands:");
-  assert.ok(start >= 0, "usage has a Commands: heading");
+  const start = lines.indexOf(heading);
+  assert.ok(start >= 0, `usage has a ${heading} heading`);
   const names = [];
   for (const line of lines.slice(start + 1)) {
     if (line.trim() === "") break;
@@ -39,14 +40,40 @@ function commandNames(text) {
 test("no args lists exactly the available commands", () => {
   const r = run();
   assert.equal(r.status, 2);
-  assert.deepEqual(commandNames(r.stdout + r.stderr), availableCommands().map((c) => c.name));
+  const text = r.stdout + r.stderr;
+  assert.deepEqual(commandNames(text), availableCommands().filter((c) => c.runs === "cli").map((c) => c.name));
+  assert.deepEqual(commandNames(text, AGENT_HEADING), availableCommands().filter((c) => c.runs === "agent").map((c) => c.name));
+});
+
+test("the top usage lists agent procedures apart from commands", () => {
+  const text = run("--help").stdout;
+  assert.ok(commandNames(text, AGENT_HEADING).includes("set-goals"), text);
+  assert.ok(!commandNames(text).includes("set-goals"), text);
+  assert.ok(commandNames(text).includes("check-design"), text);
+});
+
+const USAGE_NAMES = ["start-project", "check-design", "capture", "check-goals", "draft-memo", "list-rules", "render-options", "compare-designs", "map-page", "record-task", "record-break", "record-decision", "record-first-look", "record-review", "install", "install-hooks"];
+for (const name of USAGE_NAMES) {
+  test(`${name} --help prints the ${name} usage and exits 0`, () => {
+    for (const flag of ["--help", "-h"]) {
+      const r = run(name, flag);
+      assert.equal(r.status, 0, r.stderr);
+      assert.ok(r.stdout.startsWith(`Usage: lazuli ${name}`), r.stdout);
+    }
+  });
+}
+
+test("--help after other arguments still prints usage before parsing", () => {
+  const r = run("capture", "--width", "abc", "--help");
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /^Usage: lazuli capture/);
 });
 
 test("usage lists every helper under Agent helpers", () => {
   const out = run("--help").stdout;
   const lines = out.split(/\r?\n/);
   const start = lines.indexOf("Agent helpers:");
-  assert.ok(start > lines.indexOf("Commands:"), out);
+  assert.ok(start > lines.indexOf("Commands (run here):"), out);
   const shown = [];
   for (const line of lines.slice(start + 1)) {
     if (line.trim() === "") break;
@@ -216,7 +243,7 @@ test("usage aligns every command and setup summary in one column", () => {
     }
     return out;
   };
-  const rows = [...block("Commands:"), ...block("Setup:")];
+  const rows = [...block("Commands (run here):"), ...block(AGENT_HEADING), ...block("Setup:")];
   const columns = rows.map((l) => l.match(/^ {2}\S+ +(?=\S)/)[0].length);
   assert.ok(rows.length > 5);
   assert.equal(new Set(columns).size, 1, rows.join("\n"));
@@ -516,7 +543,7 @@ test("record-decision writes the entry", async (t) => {
   assert.deepEqual(parsed.decisions.map((d) => [d.decision, d.piece, d.goal, d.rule, d.action, d.measure]), [["Use a single blue", "Home", "feel calm", "PA4", "followed", "one hue"]]);
   const bad = spawnSync(process.execPath, [bin, ...args.map((a) => (a === "pa4 followed" ? "PA4 maybe" : a))], { encoding: "utf8", cwd });
   assert.equal(bad.status, 2);
-  assert.match(bad.stderr, /--rule needs a rule id and followed or broken/);
+  assert.match(bad.stderr, /--rule needs a rule id and followed, broken or accepted/);
 });
 
 const CONSOLE = ["--rule", "PA4", "--piece", "Home", "--effect", "e", "--check", "c", "--status", "kept"];
@@ -588,6 +615,37 @@ test("capture without a target or with a bad width exits 2", () => {
   assert.match(r.stderr, /--width needs a comma list/);
 });
 
+// The first look prompt path inside the line "  1. First look: give <path> to a reader who has not seen the project."
+const promptOf = (stdout) => stdout.match(/^  1\. First look: give (.+) to a reader who has not seen the project\.$/m)[1];
+
+test("capture prints the four steps in order and the pending line", { skip: noBrowser }, async () => {
+  const fs = await import("node:fs/promises");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-capture-cli-"));
+  try {
+    const r = spawnSync(process.execPath, [bin, "capture", defects, "--width", "390"], { encoding: "utf8", cwd, timeout: 90000 });
+    assert.equal(r.status, 0, r.stderr);
+    const lines = r.stdout.trim().split(/\r?\n/);
+    const promptFile = promptOf(r.stdout);
+    const dir = lines[0].replace(/^Capture folder: /, "");
+    assert.equal(lines.length, 8, r.stdout);
+    assert.match(lines[0], /^Capture folder: /);
+    assert.equal(lines[1], "Next, in this order:");
+    assert.equal(lines[2], `  1. First look: give ${promptFile} to a reader who has not seen the project.`);
+    assert.equal(lines[3], "  2. lazuli record-first-look --file <answers.json>");
+    assert.equal(lines[4], `  3. Review: give ${path.join(dir, "review.md")} to a separate reviewer; it reads the stored first look.`);
+    assert.equal(lines[5], "  4. lazuli record-review --file <verdict.json>");
+    assert.equal(lines[6], 'No reader or reviewer available: record the review as pending (verdict "pending" with a reason). The gate stays closed.');
+    assert.equal(lines[7], "The first look folder is outside the project on purpose and lives until record-first-look removes it. If the system cleaned it first, run capture again.");
+    assert.ok(promptFile.endsWith("first-look.md"));
+    await fs.access(promptFile);
+    await fs.rm(path.dirname(promptFile), { recursive: true, force: true });
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
 test("capture prints the folder and the first-look path", { skip: noBrowser }, async () => {
   const fs = await import("node:fs/promises");
   const os = await import("node:os");
@@ -596,10 +654,9 @@ test("capture prints the folder and the first-look path", { skip: noBrowser }, a
   try {
     const r = spawnSync(process.execPath, [bin, "capture", defects, "--width", "390"], { encoding: "utf8", cwd, timeout: 90000 });
     assert.equal(r.status, 0, r.stderr);
-    const [folder, prompt] = r.stdout.trim().split(/\r?\n/);
-    assert.match(folder, /^Capture folder: /);
-    assert.ok(prompt.endsWith("first-look.md"));
-    const promptFile = prompt.replace(/^First look prompt: /, "");
+    assert.match(r.stdout.split(/\r?\n/)[0], /^Capture folder: /);
+    const promptFile = promptOf(r.stdout);
+    assert.ok(promptFile.endsWith("first-look.md"));
     await fs.access(promptFile);
     await fs.rm(path.dirname(promptFile), { recursive: true, force: true });
   } finally {
@@ -615,7 +672,7 @@ test("capture with a repeated width captures it once", { skip: noBrowser }, asyn
   try {
     const r = spawnSync(process.execPath, [bin, "capture", defects, "--width", "390,390"], { encoding: "utf8", cwd, timeout: 90000 });
     assert.equal(r.status, 0, r.stderr);
-    const promptFile = r.stdout.trim().split(/\r?\n/)[1].replace(/^First look prompt: /, "");
+    const promptFile = promptOf(r.stdout);
     assert.deepEqual((await fs.readdir(path.dirname(promptFile))).sort(), ["1.png", "first-look.md"]);
     await fs.rm(path.dirname(promptFile), { recursive: true, force: true });
   } finally {
@@ -936,7 +993,7 @@ test("render-options with five files exits 2 and names 6 to 9", () => {
   assert.equal(none.status, 2);
   assert.match(none.stderr, /render-options needs/);
   // The option canvas is one 1440 px first view: the usage never suggests a narrower width.
-  assert.match(none.stderr, /Usage: lazuli render-options <folder> \[--width 1440\]/);
+  assert.match(none.stderr, /Usage: lazuli render-options <folder> \[--width 1440\|390\]/);
   assert.ok(!none.stderr.includes("1440,390"), none.stderr);
 });
 

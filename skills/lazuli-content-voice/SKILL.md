@@ -5,7 +5,7 @@ description: Use when defining or reviewing how a product speaks, such as its br
 
 # Voice
 
-A voice is declared as three traits, kept in `## Voice` of `LAZULI.md`, and every line of copy can be held against it. Voice rules are CV1 to CV6 (`../lazuli/rules/content/voice.yaml`) and the swap test is CR12 (`review.yaml`) in the same folder, after install (in a kit checkout: `rules/content/`). `## Voice` is prose that the CLI does not parse: no measure reads it.
+A voice is declared as three traits, kept in `## Voice` of `LAZULI.md`, and every line of copy can be held against it. Voice rules are CV1 to CV6 (`../lazuli/rules/content/voice.yaml`), the swap test is CR12 and the claims check is CR13 (`review.yaml`) in the same folder, after install (in a kit checkout: `rules/content/`). `## Voice` is prose that the CLI does not parse: no measure reads it.
 
 Do not use when:
 - the question is a button label, an error message or one name per thing: use `lazuli-content-interface-writing`;
@@ -28,6 +28,7 @@ Do not use when:
 2. Quote its answer in words. A line that still holds with a competitor's name is rewritten around a fact only this product has, or kept through `break-a-rule` and `review-design`. A kept break is logged with `record-decision` under its own text.
 3. Without subagents, ask the person or a separate session that has not seen the work. If neither is possible, say the swap test was not run.
 4. Hold the copy against `## Voice` in words: which trait each line shows, which it ignores, which avoided word appears.
+5. On a page with sales copy, walk CR13 while writing and have the reviewer walk it again: one line per claim (a number, a discount, a scarcity or deadline line, a health, income or result claim) with where its source is shown on the page, or "no source on the page". A discount is checked against the page's own prices, and a countdown or "few left" line must be true for every visitor, never generated. In regulated sectors (food supplements, health, finance) a person who knows the local regulation reviews the claims; the kit does not.
 
 ## Closing checklist
 - Three "this, not that" traits in `## Voice`, chosen by the person in director mode, with a reason in delegate mode.

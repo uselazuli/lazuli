@@ -76,7 +76,7 @@ test("a11y-defects: without rule thresholds the threshold-driven lists stay empt
 test("registry: a11y ids and thresholds", () => {
   const m = MEASURERS.find((x) => x.name === "a11y");
   assert.ok(m);
-  for (const id of ["a11y.names", "a11y.alt", "a11y.lang", "a11y.title", "a11y.headings", "a11y.generic-links", "a11y.target-size", "a11y.focus-visible", "a11y.focus-obscured", "a11y.reflow", "a11y.text-spacing"]) {
+  for (const id of ["a11y.names", "a11y.alt", "a11y.lang", "a11y.title", "a11y.headings", "a11y.generic-links", "a11y.target-size", "a11y.focus-visible", "a11y.focus-obscured", "a11y.reflow", "a11y.text-spacing", "a11y.decorative-images"]) {
     assert.ok(m.ids.includes(id), id);
   }
   assert.equal(needsThreshold("a11y.target-size"), true);
@@ -86,6 +86,7 @@ test("registry: a11y ids and thresholds", () => {
   assert.equal(needsThreshold("a11y.text-spacing"), true);
   assert.equal(needsThreshold("a11y.focus-visible"), false);
   assert.equal(needsThreshold("a11y.focus-obscured"), false);
+  assert.equal(needsThreshold("a11y.decorative-images"), true);
   assert.equal(measurersFor([{ measure: "a11y.lang" }]).map((x) => x.name).join(), "a11y");
 });
 
@@ -348,4 +349,63 @@ test("evaluators part 2: reflow and text spacing", () => {
   assert.equal(c.level, "fail");
   assert.ok(c.evidence[0].includes("div.box"));
   assert.equal(ts(tr, f2({ textSpacing: { clipped: [], overlapped: [{ selector: "p.a and p.b", text: "x" }] } })).level, "fail");
+});
+
+// AP6: large images all marked decorative. The cutoff is a fixture value here; the kit's comes from the rule data.
+const DECO = stubRule("a11y.decorative-images", { minSidePx: 120 }, { id: "AP6", origin: "hypothesis", status: "hypothesis", hypothesis: "H2" });
+const DECO_HINT = '5 large images, all marked decorative (alt=""). If one carries content (a product, a person, a proof), give it a text alternative.';
+
+test('AP6 hints when the product photo and four portraits are all alt=""', { skip: noBrowser }, async () => {
+  const r = await measure("decorative-photos.html", [DECO]);
+  assert.deepEqual(r.largeImages.map((i) => i.selector), ["img.product", "img#face1", "img#face2", "img#face3", "img#face4"]);
+  assert.ok(r.largeImages.every((i) => i.decorative));
+  assert.deepEqual([r.largeImages[0].widthPx, r.largeImages[0].heightPx], [400, 400]);
+  const f = a11yEvaluators["a11y.decorative-images"](DECO, { width: 1000, a11y: r });
+  assert.equal(f.level, "hint");
+  assert.ok(f.message.includes(DECO_HINT), f.message);
+  assert.deepEqual(f.evidence, ["img.product", "img#face1", "img#face2", "img#face3", "img#face4"]);
+});
+
+test("AP6 passes when one large image has alt text", () => {
+  const img = (selector, decorative) => ({ selector, src: "a.png", decorative, widthPx: 200, heightPx: 200 });
+  const f = a11yEvaluators["a11y.decorative-images"](DECO, m({ largeImages: [img("img.a", true), img("img.b", false)] }));
+  assert.equal(f.level, "pass");
+  assert.ok(f.message.includes("Of 2 large images, 1 is not marked decorative."), f.message);
+});
+
+test("AP6 pass says what was read: an image with no alt attribute is not marked decorative, not described", () => {
+  // infoOf gives decorative false for an img without alt; AP1 reports the missing alternative.
+  const noAlt = { selector: "img.noalt", src: "a.png", decorative: false, widthPx: 200, heightPx: 200 };
+  const deco = { selector: "img.deco", src: "b.png", decorative: true, widthPx: 200, heightPx: 200 };
+  const f = a11yEvaluators["a11y.decorative-images"](DECO, m({ largeImages: [noAlt, deco, { ...noAlt, selector: "img.noalt2" }] }));
+  assert.equal(f.level, "pass");
+  assert.equal(f.message, "Of 3 large images, 2 are not marked decorative.");
+});
+
+test("AP6 ignores images smaller than minSidePx", { skip: noBrowser }, async () => {
+  const r = await measure("decorative-photos.html", [DECO]);
+  assert.ok(!r.largeImages.some((i) => /icon|thumb|hidden/.test(i.selector)), JSON.stringify(r.largeImages));
+  const big = await measure("decorative-photos.html", [stubRule("a11y.decorative-images", { minSidePx: 300 })]);
+  assert.deepEqual(big.largeImages.map((i) => i.selector), ["img.product"]);
+});
+
+test("AP6 says nothing on a page with no large image", { skip: noBrowser }, async () => {
+  const r = await measure("plain.html", [DECO]);
+  assert.deepEqual(r.largeImages, []);
+  assert.equal(a11yEvaluators["a11y.decorative-images"](DECO, { width: 1000, a11y: r }), null);
+  // Without the rule's cutoff the images are not read and the evaluator stays silent.
+  const none = await measure("decorative-photos.html", []);
+  assert.deepEqual(none.largeImages, []);
+  assert.equal(a11yEvaluators["a11y.decorative-images"](stubRule("a11y.decorative-images"), m({ largeImages: [{ selector: "img", src: "", decorative: true, widthPx: 200, heightPx: 200 }] })), null);
+});
+
+test("AP2 at 320 is unchanged by AP5", { skip: noBrowser }, async () => {
+  const rule = stubRule("a11y.reflow", { width: 320 });
+  const r = await measure2("sideways-390.html", [rule], 390);
+  assert.equal(r.reflow.width, 320);
+  assert.deepEqual(r.reflow.offenders, ["div.strip"]);
+  const f = a11yEvaluators["a11y.reflow"](rule, { width: 390, a11y: r });
+  assert.equal(f.level, "fail");
+  assert.deepEqual(f.measuredAt, [320]);
+  assert.equal(f.message, "At 320 px the page scrolls sideways (content 398 px wide).");
 });

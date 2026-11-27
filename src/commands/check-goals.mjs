@@ -28,7 +28,9 @@ export function formatGate(gate) {
     lines.push("Goals:");
     for (const g of gate.goals) {
       let text = `  ${g.piece} [${g.status}]`;
-      if (g.verdict) {
+      if (g.status === "pending") {
+        text += `, pending: ${g.reason}`;
+      } else if (g.verdict) {
         text += `, review ${g.verdict}`;
         if (g.reviewer) {
           text += ` by ${g.reviewer}`;

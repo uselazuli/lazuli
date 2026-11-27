@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0.1
+
+### Fixed
+
+- Long pages are captured, checked for text contrast and read for rhythm to the end, in tiles, instead of stopping at 10000 px. Color area is still read on the first view.
+- ES5 judges only text marked or worded as a warning.
+- The guessed main action skips sticky bars, states its place in the first view and notes when it changes between widths.
+- TR1 skips captions.
+- UG2 is judged from tablet width (768 px) up.
+- UR5 ignores differences below the measuring grid.
+- Data-block marks switch the measurer to option mode only under render-options, and check-design notes leftover marks.
+- Options use a phone canvas when the audience is on a phone, and render-options keeps the widths of earlier runs.
+
+### Added
+
+- AP5: sideways scroll at any checked width, as a hint.
+- AP6: large images that are all marked decorative, as a hint.
+- CR13: every number, scarcity line and claim shows its source.
+- `--help` on every command, the agent procedures listed apart from the commands, `start-project --mode` and `check-design --out`. `start-project` now refuses unknown arguments.
+- `record-decision` accepts `accepted` and `none`, and `record-break` takes a list of rules and names the rules that share a finding.
+- `capture` prints the first look and the review order, and a review recorded as pending keeps the `check-goals` gate closed.
+
+### Install
+
+- The kit installs from npm as `@uselazuli/cli`: `npm i -g @uselazuli/cli`, then `lazuli install`. The package carries only the kit's runtime folders.
+- `install` refuses to run from the npx cache, which npm can clear at any time, and says how to install for good.
+
 ## 1.0.0
 
 Lazuli 1.0.0 is a design kit for AI agents across nine areas. Every rule that uses a number says whether it is a norm or a hypothesis, and the blind test protocol is published with fixed briefs and a criteria template.

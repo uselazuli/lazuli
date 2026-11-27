@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { recordBreak } from "../src/commands/record-log.mjs";
+import { recordBreak, recordDecision } from "../src/commands/record-log.mjs";
 import { parseLazuliMd } from "../src/project/lazuli-md.mjs";
 import { gateStatus } from "../src/project/gate.mjs";
 import { targetKey } from "../src/project/match.mjs";
@@ -166,5 +166,47 @@ test("a latest review with verdict redo or a missed level does not let the break
     await reviewAt(cwd, new Date(Date.now() + 2000), { captureId: "20261126T110000000Z", verdict: "fix", feel: "missed" });
     await refused(keep(cwd), /the latest review judged feel missed for this piece/);
     assert.deepEqual(await statusOf(cwd), ["trying"]);
+  });
+});
+
+const decide = (cwd, rule, decision = "Long lines stay") => recordDecision({ cwd, decision, piece: "Home", goal: "feel calm", rule, measure: "seen" });
+const decisionsOf = async (cwd) => parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).decisions;
+
+test('record-decision accepts "TR1 accepted" and "none"', async () => {
+  await withProject({}, async (cwd) => {
+    await decide(cwd, "tr1 accepted");
+    await decide(cwd, "none", "Ship in two steps");
+    assert.deepEqual((await decisionsOf(cwd)).map((d) => [d.decision, d.rule, d.action]), [["Long lines stay", "TR1", "accepted"], ["Ship in two steps", "none", "none"]]);
+  });
+});
+
+test('"AP1 accepted" is refused as a norm', async () => {
+  await withProject({}, async (cwd) => {
+    await assert.rejects(decide(cwd, "AP1 accepted"), (err) => err.code === "RECORD_INPUT" && err.message === "AP1 is a norm and cannot be accepted. Fix it instead.");
+    assert.deepEqual(await decisionsOf(cwd), []);
+  });
+});
+
+test("record-break --rule PA11,RV9 writes two entries", async () => {
+  await withProject({}, async (cwd) => {
+    const r = await recordBreak({ cwd, rule: "PA11, rv9", piece: "Home", effect: "The photo leads.", check: "Reviewer sees the photo first.", status: "trying" });
+    assert.deepEqual(r.rules, ["PA11", "RV9"]);
+    const md = parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"));
+    assert.deepEqual(md.breaks.map((b) => b.rule), ["PA11", "RV9"]);
+    assert.ok(!r.notes.some((n) => n.includes("share the measure")));
+  });
+});
+
+test("record-break --rule PA11 names RV9 as sharing weight.order", async () => {
+  await withProject({}, async (cwd) => {
+    const r = await recordBreak({ cwd, rule: "PA11", piece: "Home", effect: "The photo leads.", check: "Reviewer sees the photo first.", status: "trying" });
+    assert.ok(r.notes.includes("RV9 share the measure of PA11 (weight.order), so the same finding is reported under them; add them to --rule to break them too."), r.notes.join("|"));
+  });
+});
+
+test("record-break --rule with a norm in the list writes nothing", async () => {
+  await withProject({}, async (cwd) => {
+    await assert.rejects(recordBreak({ cwd, rule: "PA11,AP1", piece: "Home", effect: "e", check: "c", status: "trying" }), /AP1 is a norm and cannot be broken/);
+    assert.deepEqual(parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).breaks, []);
   });
 });

@@ -56,11 +56,14 @@ async function prepare({ cwd, piece, rule }) {
     dirs: [process.env.LAZULI_RULES_DIR ?? KIT_RULES_DIR],
     projectDir: path.join(cwd, ".lazuli", "rules"),
   });
+  if (rule === null) {
+    return { file, text, goal, known: null, kit };
+  }
   const known = kit.rules.find((r) => norm(r.id) === norm(rule));
   if (!known) {
     throw new RecordInputError([`Unknown rule ${rule}.`]);
   }
-  return { file, text, goal, known };
+  return { file, text, goal, known, kit };
 }
 
 // Everything the person had, except the entry being written, must read the same from the new text,
@@ -198,8 +201,10 @@ async function assertReviewed({ cwd, goals, rule, piece, was, given }) {
   refuse("no review of this piece was recorded on a capture taken after the break was last set. Run review-design (check-design, capture, first look, record-review), then keep the break or revert it.");
 }
 
-export async function recordBreak({ cwd = process.cwd(), rule, piece, effect, check, status }) {
-  const { file, text, goal, known } = await prepare({ cwd, piece, rule });
+// What a break on one id must hold before anything is written: a known rule that is not a norm, and for kept a review.
+async function checkBreak({ cwd, rule, piece, status, effect, check }) {
+  const base = await prepare({ cwd, piece, rule });
+  const { text, goal, known } = base;
   if (known.origin === "norm") {
     throw new RecordInputError([`${known.id} is a norm and cannot be broken. Fix it instead.`]);
   }
@@ -211,6 +216,12 @@ export async function recordBreak({ cwd = process.cwd(), rule, piece, effect, ch
     const md = parseLazuliMd(text);
     await assertReviewed({ cwd, goals: md.goals, rule: known.id, piece: goal.piece, was: md.breaks.find(isTarget), given });
   }
+  return { ...base, given, next, isTarget, keeping };
+}
+
+async function breakOne(args) {
+  const { cwd, status } = args;
+  const { file, text, goal, known, given, next, isTarget, keeping } = await checkBreak(args);
   const copies = await commit({
     file,
     text,
@@ -227,14 +238,50 @@ export async function recordBreak({ cwd = process.cwd(), rule, piece, effect, ch
   return { path: file, rule: known.id, piece: goal.piece, status, notes };
 }
 
-export async function recordDecision({ cwd = process.cwd(), decision, piece, goal: served, rule, measure }) {
-  const match = /^(\S+)\s+(followed|broken)$/i.exec(String(rule ?? "").trim());
-  if (!match) {
-    throw new RecordInputError(['--rule needs a rule id and followed or broken, for example "PA4 followed".']);
+// One entry per id of a comma list. Every id is checked before the first is written, so a bad id writes nothing.
+// A rule that shares its measure with kit rules outside the list reports the same finding under them: they are named.
+export async function recordBreak({ cwd = process.cwd(), rule, piece, effect, check, status }) {
+  const ids = [...new Set(String(rule ?? "").split(",").map((s) => s.trim()).filter((s) => s !== ""))];
+  if (ids.length === 0) {
+    throw new RecordInputError(["--rule needs a rule id."]);
   }
-  const { file, text, goal, known } = await prepare({ cwd, piece, rule: match[1] });
-  const action = match[2].toLowerCase();
-  const given = { decision, piece: goal.piece, goal: served, rule: `${known.id} ${action}`, measure };
+  const args = (id) => ({ cwd, rule: id, piece, effect, check, status });
+  const checked = [];
+  for (const id of ids) {
+    checked.push(await checkBreak(args(id)));
+  }
+  const entries = [];
+  for (const id of ids) {
+    entries.push(await breakOne(args(id)));
+  }
+  const kit = checked[0].kit;
+  const listed = new Set(entries.map((e) => norm(e.rule)));
+  const notes = entries.flatMap((e) => e.notes);
+  for (const e of entries) {
+    const measure = kit.rules.find((r) => norm(r.id) === norm(e.rule))?.measure;
+    const others = measure === undefined ? [] : kit.rules.filter((r) => r.measure === measure && r.origin !== "norm" && !listed.has(norm(r.id))).map((r) => r.id);
+    if (others.length > 0) {
+      notes.push(`${others.join(", ")} share the measure of ${e.rule} (${measure}), so the same finding is reported under them; add them to --rule to break them too.`);
+    }
+  }
+  return { path: entries[0].path, rule: entries[0].rule, rules: entries.map((e) => e.rule), piece: entries[0].piece, status, entries, notes };
+}
+
+// --rule of a decision: "<id> followed|broken|accepted", or "none" for a decision tied to no rule.
+export async function recordDecision({ cwd = process.cwd(), decision, piece, goal: served, rule, measure }) {
+  const written = String(rule ?? "").trim();
+  const none = /^none$/i.test(written);
+  const match = /^(\S+)\s+(followed|broken|accepted)$/i.exec(written);
+  if (!match && !none) {
+    throw new RecordInputError(['--rule needs a rule id and followed, broken or accepted, for example "PA4 followed", or none.']);
+  }
+  const { file, text, goal, known } = await prepare({ cwd, piece, rule: none ? null : match[1] });
+  const action = none ? "none" : match[2].toLowerCase();
+  if (action === "accepted" && known.origin === "norm") {
+    throw new RecordInputError([`${known.id} is a norm and cannot be accepted. Fix it instead.`]);
+  }
+  const ruleId = none ? "none" : known.id;
+  const given = { decision, piece: goal.piece, goal: served, rule: none ? "none" : `${known.id} ${action}`, measure };
   const next = guard(() => writeDecision(text, given));
   const copies = await commit({
     file,
@@ -242,7 +289,7 @@ export async function recordDecision({ cwd = process.cwd(), decision, piece, goa
     next,
     kind: "decisions",
     isTarget: (d) => norm(d.decision) === norm(decision) && norm(d.piece) === norm(goal.piece),
-    expected: (now) => norm(now.goal) === norm(served) && now.rule === known.id && now.action === action && norm(now.measure) === norm(measure),
+    expected: (now) => norm(now.goal) === norm(served) && now.rule === ruleId && now.action === action && norm(now.measure) === norm(measure),
   });
   const notes = copies > 1 ? [`Another entry for decision "${decision}" on ${goal.piece} was left as it was.`] : [];
   return { path: file, decision, piece: goal.piece, notes };

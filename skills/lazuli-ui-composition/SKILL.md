@@ -16,7 +16,7 @@ Do not use when:
 2. The grid is chosen in the options step (5), because the options may vary it: modular, asymmetric or broken on purpose (UG1). Do not log it yet. `show-options` logs it once, after the choice, under its own decision text with the UG id it follows, naming the idea and the rejected alternatives. A framework's default container counts only when logged with its reason (UG2).
 3. Pick moves from `compose.yaml` by their `works_when` (UC1 to UC8). Read each move's `excess_when` and stop before it. Take the few the idea needs; a page that uses every move tends to be the same page again.
 4. Write the rhythm map before building: one `Rhythm:` line in the goal, one beat per section from top to bottom (`breathe`, `steady`, `accelerate`, `climax`), exactly one `climax`. Change it through `set-goals`, never by hand-editing `LAZULI.md`. The check later reads it (UR5, UR6).
-5. Explore before code with `show-options` (`../lazuli/procedures/show-options.md`): 6 to 9 compositions from `references/option-template.html`, rendered into one contact sheet with `render-options <folder> --width 1440` (the template canvas is one 1440 px first view). Show them; the person or the delegate choice picks.
+5. Explore before code with `show-options` (`../lazuli/procedures/show-options.md`): 6 to 9 compositions from `references/option-template.html`, rendered into one contact sheet with `render-options <folder> --width 1440` (the template canvas is one first view, 1440 px wide; `--width 390` with a 390 px body when `## Audience` names a phone). Show them; the person or the delegate choice picks.
 6. Build the chosen one, then run `check-design <target> --area ui --width 1440,768,390` and hand over to `lazuli-ui-layout-review`.
 
 ## Breaking on purpose

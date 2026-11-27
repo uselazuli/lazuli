@@ -15,7 +15,7 @@ Set in `## Mode` of `LAZULI.md`.
 ## Commands
 | Command | What it does | Who runs it |
 |---|---|---|
-| `start-project` | Creates `LAZULI.md` in the current folder. Never overwrites. | CLI (see "Running the CLI") |
+| `start-project` | Creates `LAZULI.md` in the current folder. Never overwrites. `--mode director` or `--mode delegate` sets the mode. | CLI (see "Running the CLI") |
 | `set-goals` | Procedure: ask what each screen or piece must make people understand, feel and do, then write it under `## Goals`. | You, the agent: `/lazuli set-goals` |
 | `show-options` | Procedure: explore 6 to 9 measured compositions as thumbnails and choose one before code. | You, the agent: `/lazuli show-options` |
 | `create` | Procedure: make the piece asked for, in any area, with each decision logged. | You, the agent: `/lazuli create` |
@@ -58,15 +58,14 @@ Each area is a folder of rules plus skills that carry the content. Use the area 
 Rules are in `rules/<area>/*.yaml` in a kit checkout. After install they sit in the `rules` folder of this skill (`<skills-folder>/lazuli/rules/<area>/*.yaml`), and the area skills reach them as `../lazuli/rules/<area>/<file>.yaml`. Each area folder also holds `_area.yaml` (title, summary, prefixes, skills) and `HYPOTHESES.md` (the numbers that are not from a source or a norm yet).
 
 ## Running the CLI
-The package is not published yet, so do not assume `npx` works.
-1. Read the file `KIT_PATH` in this skill's folder (`<skills-folder>/lazuli/KIT_PATH`). It holds the absolute path of the kit checkout that ran `install`.
+1. Read the file `KIT_PATH` in this skill's folder (`<skills-folder>/lazuli/KIT_PATH`). It holds the absolute path of the kit folder that ran `install` (the global npm package or a checkout).
 2. Run `node "<KIT_PATH>/bin/lazuli.mjs" <command>`, for example `node "<KIT_PATH>/bin/lazuli.mjs" check-design ./index.html`.
 3. No `KIT_PATH` (the kit is loaded as a plugin): the kit root is two folders up from this skill's folder, so run `node "<this skill folder>/../../bin/lazuli.mjs" <command>`.
-4. Only if neither exists, and the package is published, use `npx @uselazuli/cli <command>`.
+4. Only if neither exists, use `npx @uselazuli/cli <command>` (not for `install`).
 
 If no CLI can run, do `start-project` by hand: copy `templates/LAZULI.md` from this skill's folder to `LAZULI.md` in the project folder, only when that file does not exist yet.
 
-Setup, once, from a kit checkout: `node bin/lazuli.mjs install` copies these skills into `~/.claude/skills` and writes `KIT_PATH`.
+Setup, once: `npm i -g @uselazuli/cli`, then `lazuli install` copies these skills into `~/.claude/skills` and writes `KIT_PATH`.
 
 ## LAZULI.md
 `## Product`, `## Audience`, `## Brand`, `## Platform and constraints`, `## Language`, `## Voice`, `## Mode`, `## Goals`, `## Breaks`, `## Learned rules`. Read it before any design work. If it does not exist, offer to run `start-project`. If `## Goals` is empty, run `set-goals` before proposing visuals, because every effect is judged against a goal. The simulated task reads `## Audience` and the goal's `Do`.
@@ -100,7 +99,7 @@ A color is an optional name and a hex. One Symbol line is the main symbol; a sim
 3. Write them under `## Goals`, one entry per piece, in the format above. In delegate mode, propose them from the brief, state the assumptions, and write them.
 
 ## check-design
-Run `node "<KIT_PATH>/bin/lazuli.mjs" check-design <url-or-html-path>` (see "Running the CLI"). Options: `--width 1440,390`, `--area color` (a comma list; an unknown name exits 2 and lists the known areas), `--json`. More screens of the same product follow the first target (`check-design ./index.html ./about.html`); `--site` adds the `Target` line of every page goal in `LAZULI.md` (not the pieces and symbols), since those are the screens of one product. Page findings stay for the first target; findings that compare screens are marked "across N screens". With `--site` and fewer than two distinct screens it exits 2. `LAZULI_RULES_DIR` points the CLI at another rules folder; it is a debugging switch, so leave it unset in normal work.
+Run `node "<KIT_PATH>/bin/lazuli.mjs" check-design <url-or-html-path>` (see "Running the CLI"). Options: `--width 1440,390`, `--area color` (a comma list; an unknown name exits 2 and lists the known areas), `--json`, `--out <file>` (also writes the report there; `.lazuli/report.json` is still written). More screens of the same product follow the first target (`check-design ./index.html ./about.html`); `--site` adds the `Target` line of every page goal in `LAZULI.md` (not the pieces and symbols), since those are the screens of one product. Page findings stay for the first target; findings that compare screens are marked "across N screens". With `--site` and fewer than two distinct screens it exits 2. `LAZULI_RULES_DIR` points the CLI at another rules folder; it is a debugging switch, so leave it unset in normal work.
 
 `check-design --asset <file-or-url>` checks one symbol or derived piece instead of a page: an SVG, PNG or ICO is a symbol; an HTML file, or a PNG, JPG or WebP with a size, is a piece. A piece takes its sizes from the `Size:` line of its goal or from `--size 1200x630`. Only the areas with a rule the asset measurers read are reported (unless `--area` names others); the report reads `Asset:` and `Sizes:` and lists the `Files written:`, and a finding's width is a size label such as `1200x630`. It takes no page target, `--site` or `--width`; a piece with no size exits 2 naming the line to write. A piece or a symbol is delivered like a page: `capture` it and have it reviewed (review-design) before check-goals counts its goal; `--asset` measures it but is not that review.
 
@@ -129,7 +128,7 @@ Full procedure: procedures/create.md
 ## show-options
 1. Needs an idea in `LAZULI.md`; without one, write it first (create step 2).
 2. Write 6 to 9 option files from the template of `lazuli-ui-composition`, each a different composition (moves or grid, not colors), naming its moves by UC id.
-3. `render-options <folder> --width 1440`, then open the sheet (the option canvas is one 1440 px first view). It measures scale, empty space and focal point and never ranks; name the tension in words.
+3. `render-options <folder> --width 1440`, then open the sheet (the option canvas is one first view, 1440 px wide; 390 px with `--width 390` when `## Audience` names a phone). It measures scale, empty space and focal point and never ranks; name the tension in words.
 4. Director waits for the choice. Delegate chooses and says why. Log it with `record-decision`, one call per rule id, each with its own decision text (the same text replaces the earlier entry); a pushed move or a broken grid goes through `break-a-rule` first.
 Full procedure: procedures/show-options.md
 
@@ -140,10 +139,10 @@ Full procedure: procedures/show-options.md
 Full procedure: procedures/improve.md
 
 ## review-design
-1. `check-design` at 1440, 768 and 390, then `capture`. Take the paths from the lines it prints (`First look prompt`, `Reviewer packet`).
+1. `check-design` at 1440, 768 and 390, then `capture`. Take the paths from the order it prints (first look prompt in step 1, reviewer packet in step 3).
 2. A fresh `lazuli-first-look` agent gets only the first look prompt path; store its JSON with `record-first-look`.
 3. A fresh `lazuli-design-reviewer` agent gets only the reviewer packet path; store its JSON unchanged with `record-review`; quote the verdict.
-4. `fix`: make the fixes and review again. `redo`: back to the directions step of create. No subagents: ask the person or a separate session; never answer yourself.
+4. `fix`: make the fixes and review again. `redo`: back to the directions step of create. No subagents: ask the person or a separate session; never answer yourself. If neither can, record the review as pending with its reason (procedures/review-design.md); the gate stays closed.
 Full procedure: procedures/review-design.md
 
 ## remember-this
@@ -166,7 +165,7 @@ Each rule has `when_to_break` and `break_effect`. To break one:
 4. Director mode: ask the person before applying. Delegate mode: apply the break only if the check passes.
 5. Record it with `record-break`, then run the check after applying:
    `node "<KIT_PATH>/bin/lazuli.mjs" record-break --rule PA2 --piece "checkout page" --effect "the black block makes the payment button feel heavy and final" --check "check-design on ./checkout.html, plus a short test with people from the audience" --status trying`
-6. Entries under `## Breaks` are written and changed only with `record-break`, never by hand. `--status` is `trying`, `kept` or `reverted`; call it again for the same rule and piece to change the status. The entry it writes looks like this:
+6. Entries under `## Breaks` are written and changed only with `record-break`, never by hand. `--rule` takes one id or a comma list (`--rule PA11,RV9`), one entry per id; when a rule shares its measure with others, the command names them, because the same finding is reported under each id. `--status` is `trying`, `kept` or `reverted`; call it again for the same rule and piece to change the status. The entry it writes looks like this:
    ```
    - Rule: PA2
      - Piece: checkout page

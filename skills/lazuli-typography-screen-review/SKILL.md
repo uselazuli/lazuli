@@ -27,7 +27,7 @@ Do not stop at a clean report. Ask what the page would say if one rule were brok
 | Measure | Rule | A finding means |
 |---|---|---|
 | type.fallback | TR3 | the first declared family did not paint |
-| type.line-length | TR1 | a block of 3 lines or more outside the candidate range |
+| type.line-length | TR1 | a block of 3 lines or more outside the candidate range (a block of fewer than 135 characters in all is a caption and is not judged) |
 | type.line-height | TR2 | a multi-line block outside the candidate range |
 | type.body-size | TC5 | body text outside the candidate range |
 | type.scale, type.families | TC3, TC2 | two sizes too close, or many families |

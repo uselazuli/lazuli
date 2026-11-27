@@ -18,11 +18,11 @@ before(async () => {
   browser = await sharedBrowser();
 });
 
-async function measure(name, width = 1400) {
+async function measure(name, width = 1400, ctx = {}) {
   const file = fileURLToPath(new URL(`./fixtures/pages/${name}`, import.meta.url));
   const page = await openTarget(browser, file, width);
   try {
-    return await measureLayout(page);
+    return await measureLayout(page, ctx);
   } finally {
     await page.context().close();
   }
@@ -101,7 +101,7 @@ test("layout-backdrop: ground is not focal, fixed header has no blocks, numeral 
 });
 
 test("layout-options: [data-block] pages read title and text sizes, space blocks are not figure", { skip: noBrowser }, async () => {
-  const r = await measure("layout-options.html");
+  const r = await measure("layout-options.html", 1400, { options: true });
   assert.ok(r.blocks.every((b) => b.kind === "block"), JSON.stringify(r.blocks));
   assert.deepEqual(r.blocks.map((b) => b.selector).sort(), ["div#image", "h1#title", "p#text"]);
   assert.equal(r.bodyPx, 16);
@@ -155,7 +155,7 @@ test("the measurer gives the same report twice on an options page", { skip: noBr
 
 test("evaluator: grid evidence beyond the display limit ends with a count line", () => {
   const s = (i) => ({ selector: `section.s${i}`, top: i * 100, height: 100, left: 20, right: 980, centered: true });
-  const f = layoutEvaluators["layout.grid"](rule("layout.grid"), report({ sections: [0, 1, 2, 3, 4, 5, 6].map(s), uniformGrid: true }));
+  const f = layoutEvaluators["layout.grid"](rule("layout.grid", { minViewport: 768 }), report({ sections: [0, 1, 2, 3, 4, 5, 6].map(s), uniformGrid: true }));
   assert.equal(f.evidence.length, 6);
   assert.equal(f.evidence[5], "and 2 more");
 });
@@ -196,6 +196,45 @@ test("evaluator: scale contrast hints only when both ratios are below, a null ra
 
 test("evaluator: grid is null with fewer than 2 sections and passes when not uniform", () => {
   const s = (left) => ({ selector: "section", top: 0, height: 100, left, right: 1000 - left, centered: true });
-  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid"), report({ sections: [s(20)] })), null);
-  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid"), report({ sections: [s(20), s(40)], uniformGrid: false })).level, "pass");
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid", { minViewport: 768 }), report({ sections: [s(20)] })), null);
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid", { minViewport: 768 }), report({ sections: [s(20), s(40)], uniformGrid: false })).level, "pass");
+});
+
+// AP5: sideways scroll at any checked width, read with the kit's own rule.
+test("AP5 hints at 390 when the page is 8 px too wide and passes at 1440", { skip: noBrowser }, async () => {
+  const { loadKit, KIT_RULES_DIR } = await import("../src/rules/load.mjs");
+  const ap5 = (await loadKit({ dirs: [KIT_RULES_DIR] })).rules.find((r) => r.id === "AP5");
+  const narrow = await measure("sideways-390.html", 390);
+  assert.equal(narrow.sideways, true);
+  assert.equal(narrow.scrollWidth, 398);
+  const hint = layoutEvaluators["layout.sideways"](ap5, { width: 390, layout: narrow });
+  assert.equal(hint.level, "hint");
+  assert.equal(hint.message, "At 390 px the page scrolls sideways (content 398 px wide).");
+  assert.ok(narrow.notes.includes("The page scrolls sideways; blocks past the edge are not counted as bleeds."), JSON.stringify(narrow.notes));
+  const wide = await measure("sideways-390.html", 1440);
+  assert.equal(wide.sideways, false);
+  const pass = layoutEvaluators["layout.sideways"](ap5, { width: 1440, layout: wide });
+  assert.equal(pass.level, "pass");
+  assert.equal(pass.message, "At 1440 px the page does not scroll sideways.");
+});
+
+test("evaluator: sideways is null without a layout reading and never a fail", () => {
+  const src = { id: "AP5", name: "Stub", area: "accessibility", measure: "layout.sideways", origin: "source", status: "active" };
+  assert.equal(layoutEvaluators["layout.sideways"](src, { width: 390 }), null);
+  assert.equal(layoutEvaluators["layout.sideways"](src, report({ sideways: true, scrollWidth: 1200 })).level, "hint");
+  assert.equal(layoutEvaluators["layout.sideways"](src, report({ sideways: false, scrollWidth: 1000 })).level, "pass");
+});
+
+test("UG2 says nothing at 390 and still hints at 1440 for one centered container", () => {
+  const t = { minViewport: 768 };
+  const s = (i) => ({ selector: `section.s${i}`, top: i * 100, height: 100, left: 28, right: 362, centered: true });
+  const phone = { ...report({ sections: [s(0), s(1), s(2)], uniformGrid: true }), width: 390 };
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid", t), phone), null);
+  const w = (i) => ({ selector: `section.s${i}`, top: i * 100, height: 100, left: 120, right: 1320, centered: true });
+  const desk = { ...report({ sections: [w(0), w(1), w(2)], uniformGrid: true }), width: 1440 };
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid", t), desk).level, "hint");
+  // At exactly the cutoff width the grid is judged.
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid", t), { ...desk, width: 768 }).level, "hint");
+  // Without the cutoff in rule data there is no finding.
+  assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid"), desk), null);
 });

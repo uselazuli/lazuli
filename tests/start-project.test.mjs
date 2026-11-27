@@ -39,6 +39,38 @@ test("startProject creates LAZULI.md with all headings", async () => {
   assert.match(text, /^(director|delegate)$/m);
 });
 
+test("startProject with a mode writes it under ## Mode", async () => {
+  const cwd = await mkdtemp(join(tmpdir(), "lazuli-sp-"));
+  await startProject({ cwd, mode: "delegate" });
+  const text = await readFile(join(cwd, "LAZULI.md"), "utf8");
+  assert.match(text, /\n## Mode\n\ndelegate\n/);
+  assert.ok(!/\n## Mode\n\ndirector\n/.test(text));
+});
+
+test("start-project --mode delegate writes delegate under ## Mode", async () => {
+  const cwd = await mkdtemp(join(tmpdir(), "lazuli-sp-"));
+  const r = spawnSync(process.execPath, [bin, "start-project", "--mode", "delegate"], { cwd, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(await readFile(join(cwd, "LAZULI.md"), "utf8"), /\n## Mode\n\ndelegate\n/);
+});
+
+test("start-project --mode other exits 2", async () => {
+  const cwd = await mkdtemp(join(tmpdir(), "lazuli-sp-"));
+  const r = spawnSync(process.execPath, [bin, "start-project", "--mode", "other"], { cwd, encoding: "utf8" });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /--mode needs director or delegate\./);
+  await assert.rejects(readFile(join(cwd, "LAZULI.md"), "utf8"));
+});
+
+test("start-project --mode leaves an existing LAZULI.md and says so", async () => {
+  const cwd = await mkdtemp(join(tmpdir(), "lazuli-sp-"));
+  await writeFile(join(cwd, "LAZULI.md"), "mine", "utf8");
+  const r = spawnSync(process.execPath, [bin, "start-project", "--mode", "delegate"], { cwd, encoding: "utf8" });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /left untouched\. Its mode was not changed\./);
+  assert.equal(await readFile(join(cwd, "LAZULI.md"), "utf8"), "mine");
+});
+
 test("startProject never overwrites", async () => {
   const cwd = await mkdtemp(join(tmpdir(), "lazuli-sp-"));
   await writeFile(join(cwd, "LAZULI.md"), "mine", "utf8");
@@ -184,4 +216,56 @@ test("the template has the Brand token comment and the goal Size line", async ()
   // The sample lines sit inside a comment, so a fresh file declares no token.
   assert.ok(brand.indexOf("<!--") < brand.indexOf("- Color: ink #1a1a1a") && brand.indexOf("-->") > brand.indexOf("(up to 32 px)"));
   assert.ok(tpl.includes("  - Size: (derived pieces only: the canvas in pixels, 1200x630, or square sizes 16, 32, 180, 512)\n"));
+});
+
+test("install refuses a kit inside the npx cache and writes nothing", async () => {
+  const { isEphemeralKit } = await import("../src/commands/install.mjs");
+  const base = await mkdtemp(join(tmpdir(), "lazuli-npx-"));
+  const kit = join(base, "_npx", "abc123", "node_modules", "@uselazuli", "cli");
+  await mkdir(join(kit, "skills", "lazuli"), { recursive: true });
+  await mkdir(join(kit, "rules"), { recursive: true });
+  await mkdir(join(kit, "templates"), { recursive: true });
+  await writeFile(join(kit, "skills", "lazuli", "SKILL.md"), "x", "utf8");
+  assert.equal(isEphemeralKit(kit), true);
+  assert.equal(isEphemeralKit(join(base, "node_modules", "@uselazuli", "cli")), false);
+  const target = join(base, "target");
+  await assert.rejects(install({ target, kitRoot: kit }), (err) => {
+    assert.equal(err.code, "INSTALL_EPHEMERAL");
+    assert.equal(err.message, "Lazuli is running from the npx cache, which npm can clear at any time. Install it for good first: npm i -g @uselazuli/cli, then run lazuli install.");
+    return true;
+  });
+  await assert.rejects(stat(target), { code: "ENOENT" });
+});
+
+test("install from a folder with spaces writes that path to KIT_PATH", async () => {
+  const base = await mkdtemp(join(tmpdir(), "lazuli sp "));
+  const kit = join(base, "my kit", "node_modules", "@uselazuli", "cli");
+  await mkdir(join(kit, "skills", "lazuli"), { recursive: true });
+  await mkdir(join(kit, "rules"), { recursive: true });
+  await mkdir(join(kit, "templates"), { recursive: true });
+  await writeFile(join(kit, "skills", "lazuli", "SKILL.md"), "x", "utf8");
+  const target = join(base, "skills");
+  await install({ target, kitRoot: kit });
+  assert.equal((await readFile(join(target, "lazuli", "KIT_PATH"), "utf8")).trim(), kit);
+});
+
+test("lazuli install run from a kit path with _npx prints the refusal and exits 2", async () => {
+  const { cp, symlink, rmdir } = await import("node:fs/promises");
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const base = await mkdtemp(join(tmpdir(), "lazuli-npxcli-"));
+  const kit = join(base, "_npx", "abc", "node_modules", "@uselazuli", "cli");
+  await mkdir(kit, { recursive: true });
+  await cp(join(root, "bin"), join(kit, "bin"), { recursive: true });
+  await cp(join(root, "src"), join(kit, "src"), { recursive: true });
+  await writeFile(join(kit, "package.json"), '{"type":"module"}', "utf8");
+  await symlink(join(root, "node_modules"), join(kit, "node_modules"), "junction");
+  const target = join(base, "target");
+  try {
+    const r = spawnSync(process.execPath, [join(kit, "bin", "lazuli.mjs"), "install", "--target", target], { encoding: "utf8" });
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /Lazuli is running from the npx cache, which npm can clear at any time\. Install it for good first: npm i -g @uselazuli\/cli, then run lazuli install\./);
+    await assert.rejects(stat(target), { code: "ENOENT" });
+  } finally {
+    await rmdir(join(kit, "node_modules")).catch(() => {});
+  }
 });

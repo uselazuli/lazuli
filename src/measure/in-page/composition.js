@@ -2,6 +2,8 @@
 // The shared composition library (blocks, sections, coverage, body size) lives inside; opts.read picks
 // the reader that turns it into plain data ("layout", "rhythm", "components", "forms", "actions", "piece",
 // "motion" or "chart").
+// opts.options true is the render-options reading: elements marked data-block are the option blocks. Without it
+// the marks are ignored (a finished page measures as a page) and counted in the reader's marks.
 // lookOf is the look.js function, injected as source by the caller:
 // (${composition})(${JSON.stringify(opts)}, ${look}); only the components reader uses it.
 // The forms reader (fields grouped by form) and the actions reader (every visible link, button and
@@ -145,7 +147,7 @@
       const visible = r.width > 0 && r.height > 0 && overlaps(r, clip) && shown(el);
       if (collect && visible) found.seen.push(el);
       const option = el.getAttribute("data-block");
-      if (option !== null) {
+      if (option !== null && opts.options === true) {
         if (visible) {
           const kind = option.trim().toLowerCase();
           const sized = kind === "title" || kind === "text";
@@ -186,7 +188,7 @@
   const mediaBlocks = (scope) => walk().blocks.filter((b) => b.kind === "media").filter(within(scope));
   const controlBlocks = (scope) => walk().blocks.filter((b) => b.kind === "control").filter(within(scope));
   const optionBlocks = () => walk().options;
-  const isOptions = () => walk().options.length > 0 || walk().spaces.length > 0;
+  const isOptions = () => opts.options === true && (walk().options.length > 0 || walk().spaces.length > 0);
   // The figure blocks of a scope: option blocks on an options page, else text, media and control blocks.
   const blocksIn = (scope) => (isOptions() ? optionBlocks().filter(within(scope)) : walk().blocks.filter(within(scope)));
 
@@ -341,6 +343,7 @@
       viewport: { w, h },
       scrolls,
       sideways,
+      scrollWidth: root.scrollWidth,
       bodyPx: bodySize(),
       blocks: figure.map(plain),
       clipped,
@@ -385,7 +388,9 @@
       }
       const mine = all.filter(within(el));
       const area = { x: el === body ? 0 : r.left + scrollX, y: top, w: r.width, h: Math.min(top + r.height, measured) - top };
-      sections.push({ selector: el === body ? "body" : selectorOf(el), top, height: r.height, density: coverage(mine, area), maxPx: largest(mine) });
+      // densityStep: the share of one row of coverage cells in this section, the resolution of its density.
+      const densityStep = area.h > 0 ? CELL_PX / area.h : null;
+      sections.push({ selector: el === body ? "body" : selectorOf(el), top, height: r.height, density: coverage(mine, area), densityStep, maxPx: largest(mine) });
     }
 
     // Viewport steps: consecutive slices of the viewport height from the top to the cap.
@@ -1484,5 +1489,8 @@
   };
 
   const readers = { layout, rhythm, components, forms, actions, piece, motion, content, seen: contentKept, chart };
-  return readers[opts.read](opts);
+  // Every reader says how many data-block marks the page carries; Node notes them when they were not read.
+  const out = readers[opts.read](opts);
+  if (out && typeof out === "object" && !Array.isArray(out)) out.marks = document.querySelectorAll("[data-block]").length;
+  return out;
 }

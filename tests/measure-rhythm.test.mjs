@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { openTarget } from "../src/browser.mjs";
-import { measureRhythm } from "../src/measure/rhythm.mjs";
+import { isUnreadNote, measureRhythm } from "../src/measure/rhythm.mjs";
 import { rhythmEvaluators } from "../src/report/evaluators/rhythm.mjs";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 
@@ -111,7 +111,7 @@ test("rhythm-divs: four sections under div wrappers, the sticky header in no sec
 test("app shell: one synthetic body section, two notes, no pace finding, no throw", { skip: noBrowser }, async () => {
   const r = await measure("type-app-shell.html", { goals: [goal("App", null)] }, 1000);
   assert.equal(r.sections.length, 1);
-  assert.deepEqual(r.sections[0], { selector: "body", top: 0, height: r.pageHeightPx, heightVh: r.sections[0].heightVh, density: 0, scale: null });
+  assert.deepEqual(r.sections[0], { selector: "body", top: 0, height: r.pageHeightPx, heightVh: r.sections[0].heightVh, density: 0, densityStep: Math.round((8 / r.pageHeightPx) * 1e4) / 1e4, scale: null });
   assert.ok(r.notes.includes(NO_SCROLL), JSON.stringify(r.notes));
   assert.ok(r.notes.includes(FIXED), JSON.stringify(r.notes));
   assert.equal(r.climax, null);
@@ -120,13 +120,12 @@ test("app shell: one synthetic body section, two notes, no pace finding, no thro
   assert.equal(level("rhythm.climax", r), null);
 });
 
-test("a page taller than the cap is read to the cap, with a note", { skip: noBrowser }, async () => {
+test("a page taller than 10000 px is read to the end, with no cap note", { skip: noBrowser }, async () => {
   const r = await measure("very-tall.html");
-  assert.ok(r.pageHeightPx > r.measuredPx, JSON.stringify({ page: r.pageHeightPx, measured: r.measuredPx }));
-  assert.equal(r.measuredPx, 10000);
+  assert.ok(r.pageHeightPx > 10000, String(r.pageHeightPx));
+  assert.equal(r.measuredPx, r.pageHeightPx);
   assert.equal(r.steps.length, Math.ceil(r.measuredPx / r.viewportPx));
-  assert.ok(r.sections.every((s) => s.top < r.measuredPx));
-  assert.ok(r.notes.some((n) => n.startsWith(`The page is ${r.pageHeightPx} px tall; rhythm was read on the first 10000 px`)), JSON.stringify(r.notes));
+  assert.ok(!r.notes.some((n) => n.includes("rhythm was read on the first")), JSON.stringify(r.notes));
 });
 
 test("a page that does not scroll but has text: a climax is read, rhythm.climax gives no finding", { skip: noBrowser }, async () => {
@@ -139,18 +138,25 @@ test("a page that does not scroll but has text: a climax is read, rhythm.climax 
   assert.equal(level("rhythm.map", r), null);
 });
 
-test("sections below the cap are not read: a note names the cap and the count, map and climax give no finding", { skip: noBrowser }, async () => {
+test("sections below 10000 px are read: no unread note, the map and the climax are compared", { skip: noBrowser }, async () => {
   const r = await measure("rhythm-tall.html", { goals: [goal("Long", ["breathe", "breathe", "breathe", "breathe", "breathe", "climax", "steady", "steady", "steady", "steady", "steady", "steady"])] });
   assert.equal(r.pageHeightPx, 12000);
-  assert.equal(r.measuredPx, 10000);
-  assert.equal(r.sections.length, 10);
-  assert.ok(
-    r.notes.includes("The page is taller than 10000 px; 2 sections below it were not read, so the rhythm was not compared with the map."),
-    JSON.stringify(r.notes),
-  );
+  assert.equal(r.measuredPx, 12000);
+  assert.equal(r.sections.length, 12);
+  assert.ok(!r.notes.some(isUnreadNote), JSON.stringify(r.notes));
   assert.notEqual(r.climax, null);
-  assert.equal(level("rhythm.map", r), null);
-  assert.equal(level("rhythm.climax", r), null);
+  assert.notEqual(level("rhythm.map", r), null);
+  assert.notEqual(level("rhythm.climax", r), null);
+});
+
+test("rhythm reads every section of a tall page", { skip: noBrowser }, async () => {
+  const r = await measure("tall.html", {}, 390);
+  assert.equal(r.pageHeightPx, 25000);
+  assert.equal(r.measuredPx, 25000);
+  assert.equal(r.sections.length, 10);
+  assert.equal(r.sections[9].top, 23000);
+  assert.ok(!r.notes.some((n) => n.includes("rhythm was read on the first")), JSON.stringify(r.notes));
+  assert.ok(!r.notes.some(isUnreadNote), JSON.stringify(r.notes));
 });
 
 test("the measurer gives the same report twice", { skip: noBrowser }, async () => {
@@ -242,4 +248,29 @@ test("evaluator: climax is null without a map or a climax, compares by scroll po
   const f = c(rule("rhythm.climax", t), report({ climax: { index: 2, position: 0.6 }, declared: { piece: "Home", beats: ["climax", "steady"] } }));
   assert.equal(f.level, "hint");
   assert.ok(f.message.includes("25%") && f.message.includes("60%"), f.message);
+});
+
+const beats5 = { piece: "Home", beats: ["breathe", "steady", "steady", "steady", "steady"] };
+const step = (s, densityStep) => ({ ...s, densityStep });
+
+test("UR5 is silent when breathe is above the median by less than one cell row", () => {
+  // 0.314 against a median of 0.313, on sections 1000 px tall: one cell row is 8 / 1000 = 0.008.
+  const sections = [0.314, 0.313, 0.313, 0.2, 0.4].map((d, i) => step(sec(i, 1, d, 1), 0.008));
+  const f = rhythmEvaluators["rhythm.map"](rule("rhythm.map"), report({ sections, hasGoal: true, declared: beats5 }));
+  assert.equal(f.level, "pass");
+});
+
+test("UR5 still hints a breathe section clearly above the median", () => {
+  const sections = [0.5, 0.313, 0.313, 0.2, 0.4].map((d, i) => step(sec(i, 1, d, 1), 0.008));
+  const f = rhythmEvaluators["rhythm.map"](rule("rhythm.map"), report({ sections, hasGoal: true, declared: beats5 }));
+  assert.equal(f.level, "hint");
+  assert.deepEqual(f.evidence, ["section.s0: the map says breathe and its density 0.5 is above the median 0.313"]);
+});
+
+test("each rhythm section carries densityStep, one cell row of its measured height", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html");
+  for (const s of r.sections) {
+    assert.ok(s.densityStep > 0, JSON.stringify(s));
+    assert.ok(Math.abs(s.densityStep - 8 / s.height) < 0.0001, JSON.stringify(s));
+  }
 });

@@ -2,7 +2,7 @@ import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { openTarget } from "../src/browser.mjs";
-import { measureColor } from "../src/measure/color.mjs";
+import { measureColor, mergeColorReports } from "../src/measure/color.mjs";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 
 let browser;
@@ -133,7 +133,7 @@ test("default text on a dark color-scheme canvas is not measured against white",
 
 test("a failing row whose pixels are unavailable becomes an uncertain note, not a fail", { skip: noBrowser }, async () => {
   const r = await measure("tall-uncertain.html");
-  assert.ok(!r.contrast.some((c) => c.text.startsWith("Far below")), JSON.stringify(r.contrast));
+  assert.ok(!r.contrast.some((c) => c.text.startsWith("Above the top")), JSON.stringify(r.contrast));
   assert.ok(r.notes.some((n) => /uncertain/i.test(n)), r.notes.join("|"));
 });
 
@@ -184,11 +184,58 @@ test("visually hidden text is not measured", { skip: noBrowser }, async () => {
   assert.ok(!r.contrast.some((c) => c.text.startsWith("Clip path")), "clip-path skipped");
 });
 
-test("very tall page resolves and notes the clip", { skip: noBrowser }, async () => {
+test("very tall page resolves in tiles, with no height note", { skip: noBrowser }, async () => {
   const r = await measure("very-tall.html");
   assert.ok(r.area.length > 0);
-  assert.ok(r.notes.some((n) => /larger than|fell back/i.test(n)), r.notes.join("|"));
+  assert.ok(!r.notes.some((n) => /larger than|fell back|top-left/i.test(n)), r.notes.join("|"));
   assert.ok(r.contrast.some((c) => c.text.startsWith("Top text")));
+});
+
+test("text over an image placed only in the last tile gets a contrast row from that tile's pixels", { skip: noBrowser }, async () => {
+  const r = await measure("tall.html", 390);
+  const row = r.contrast.find((c) => c.text.startsWith("Last tile text"));
+  assert.ok(row, JSON.stringify(r.contrast));
+  assert.ok(near(row.bg, "#e00000", 3), row.bg);
+  assert.ok(near(row.fg, "#ffffff", 3), row.fg);
+  assert.ok(!r.notes.some((n) => n.includes("could not be located")), r.notes.join("|"));
+});
+
+test("uncertain rows in two tiles are summed in one note", { skip: noBrowser }, async () => {
+  const r = await measure("tall-uncertain-tiles.html", 390);
+  const counted = r.notes.filter((n) => n.includes("failed against the computed background but could not be checked against the screenshot"));
+  assert.deepEqual(counted, ["2 text elements failed against the computed background but could not be checked against the screenshot; reported as uncertain, not as a fail."]);
+  assert.ok(!r.contrast.some((c) => c.text.startsWith("Gray on gray")), JSON.stringify(r.contrast));
+});
+
+test("mergeColorReports sums uncertain rows of all parts in one note", () => {
+  const part = (uncertain) => ({ report: { area: [], contrast: [], textChroma: { chromaticPct: 0, longColoredBlocks: 0 }, notes: [], uncertain } });
+  const one = "1 text element failed against the computed background but could not be checked against the screenshot; reported as uncertain, not as a fail.";
+  const three = "3 text elements failed against the computed background but could not be checked against the screenshot; reported as uncertain, not as a fail.";
+  assert.deepEqual(mergeColorReports([part(1), part(0)]).notes, [one]);
+  assert.deepEqual(mergeColorReports([part(1), part(2)]).notes, [three]);
+  assert.deepEqual(mergeColorReports([part(0), part(0)]).notes, []);
+});
+
+test("mergeColorReports keeps area and textChroma from the first part and merges contrast across parts", () => {
+  const row = (el, text, ratio, extra = {}) => ({ el, text, fg: "#000000", bg: "#ffffff", ratio, size: "normal", pass: ratio >= 4.5, ...extra });
+  const first = {
+    area: [{ hex: "#ffffff", pct: 90, h: 0, s: 0, l: 100 }],
+    contrast: [row("0:Top", "Top", 21), row("1:Deep", "Deep", 21, { outside: true }), row("2:Edge", "Edge", 2.1)],
+    textChroma: { chromaticPct: 10, longColoredBlocks: 1 },
+    notes: ["Area comes from the first viewport.", "Note one."],
+  };
+  const last = {
+    area: [{ hex: "#e00000", pct: 100, h: 0, s: 100, l: 44 }],
+    contrast: [row("1:Deep", "Deep", 3.9), row("2:Edge", "Edge", 9), row("3:Low", "Low", 1.5)],
+    textChroma: { chromaticPct: 80, longColoredBlocks: 0 },
+    notes: ["Area comes from the first viewport.", "Note two."],
+  };
+  const m = mergeColorReports([{ report: first }, { report: last }]);
+  assert.deepEqual(m.area, first.area);
+  assert.deepEqual(m.textChroma, first.textChroma);
+  assert.deepEqual(m.notes, ["Area comes from the first viewport.", "Note one.", "Note two."]);
+  assert.deepEqual(m.contrast.map((c) => [c.text, c.ratio]), [["Low", 1.5], ["Edge", 2.1], ["Deep", 3.9], ["Top", 21]]);
+  assert.ok(m.contrast.every((c) => !("el" in c) && !("outside" in c)), JSON.stringify(m.contrast));
 });
 
 test("a background that loads only after user input and scroll is measured, not white-on-white", { skip: noBrowser }, async () => {
@@ -212,4 +259,51 @@ test("contrast.js gives the WCAG ratio this test computes", async () => {
     assert.equal(c.lum(rgb(fg)), lum(fg));
   }
   assert.equal(c.lin(255), 1);
+});
+
+// ES5 judges only text marked or worded as a warning (gap 3). The lists come from the kit's ES5 threshold.
+const colorRules = async () => {
+  const { loadRules } = await import("../src/rules/load.mjs");
+  const all = await loadRules(fileURLToPath(new URL("../rules/color", import.meta.url)));
+  return all.filter((r) => r.id === "ES5" || r.id === "RV2");
+};
+async function es5Run(name) {
+  const { evaluate } = await import("../src/report/evaluate.mjs");
+  const rules = await colorRules();
+  const file = fileURLToPath(new URL(`./fixtures/pages/${name}`, import.meta.url));
+  const page = await openTarget(browser, file, 1000);
+  try {
+    const color = await measureColor(page, { rules });
+    return { color, findings: evaluate(rules, [{ width: 1000, color }]) };
+  } finally {
+    await page.context().close();
+  }
+}
+
+test("ES5 skips yellow text that is not marked as a warning", { skip: noBrowser }, async () => {
+  const { color, findings } = await es5Run("es5-unmarked.html");
+  const row = color.contrast.find((c) => c.text.startsWith("Discount of 40"));
+  assert.ok(row && row.pass === false && row.warning === false, JSON.stringify(color.contrast));
+  assert.ok(!findings.some((f) => f.ruleId === "ES5"), JSON.stringify(findings));
+  assert.equal(findings.find((f) => f.ruleId === "RV2").level, "fail");
+});
+
+const es5Evidence = async () => (await es5Run("es5-marked.html")).findings.find((f) => f.ruleId === "ES5");
+
+test("ES5 fails yellow text inside role=alert", { skip: noBrowser }, async () => {
+  const es5 = await es5Evidence();
+  assert.equal(es5.level, "fail");
+  assert.ok(es5.evidence.some((e) => e.startsWith('"Role alert text in yellow"')), JSON.stringify(es5.evidence));
+});
+
+test("ES5 fails yellow text whose class contains warning", { skip: noBrowser }, async () => {
+  const es5 = await es5Evidence();
+  assert.equal(es5.level, "fail");
+  assert.ok(es5.evidence.some((e) => e.startsWith('"Class mark text in yellow"')), JSON.stringify(es5.evidence));
+});
+
+test('ES5 fails yellow text starting with "Atenção:"', { skip: noBrowser }, async () => {
+  const es5 = await es5Evidence();
+  assert.equal(es5.level, "fail");
+  assert.ok(es5.evidence.some((e) => e.startsWith('"Atenção: worded as a warning"')), JSON.stringify(es5.evidence));
 });

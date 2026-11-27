@@ -105,15 +105,22 @@
   source: >-
     WCAG 2.2, success criterion 1.4.3; Heller, Psychology of Color, ch. Yellow s.8 (signage rules: maximum contrast, light in the background and dark in the letter, chromatic colors with white or black) and s.9
   measure: color.contrast
-  threshold: { normal: 4.5, large: 3, minHue: 40, maxHue: 70, minSaturation: 40 }
+  threshold:
+    normal: 4.5
+    large: 3
+    minHue: 40
+    maxHue: 70
+    minSaturation: 40
+    roles: [alert, status]
+    marks: [warn, warning, alert, caution, aviso, atencao, cuidado]
   hypothesis: H21
-  hypothesis_keys: [minHue, maxHue, minSaturation]
+  hypothesis_keys: [minHue, maxHue, minSaturation, marks]
   when_to_break: >-
     In dark mode, yellow may be the color of short text on a dark background, as long as it passes 4.5:1.
   break_effect: >-
     The viewer feels a glowing highlight against the dark, which draws the eye to a short piece of text and reads as modern and urgent.
   test: >-
-    The contrast measurer shows no WCAG failures in the warning components. Also fail if any yellow or light orange text sits on a white or light background, even when it passes by a small margin. check-design applies this rule only to text whose color is yellow or amber (the yellow text band of hypothesis H21: HSL hue 40 to 70 degrees with saturation above 40%, a candidate value, not a norm); when no such text is listed, ES5 is skipped, not passed. The light-background part is checked by eye.
+    The contrast measurer shows no WCAG failures in the warning components. Also fail if any yellow or light orange text sits on a white or light background, even when it passes by a small margin. check-design applies this rule only to text whose color is yellow or amber (the yellow text band of hypothesis H21: HSL hue 40 to 70 degrees with saturation above 40%, a candidate value, not a norm) and that is marked or worded as a warning: the text or an ancestor up to its nearest section, article, aside or body has an ARIA role in the roles list, or a class or id containing a word of the marks list (our claim, hypothesis H21), or the text starts with a marks word followed by a colon. Yellow text that is not marked as a warning is judged by RV2 alone. When no such text is listed, ES5 is skipped, not passed. The light-background part is checked by eye.
   example: >-
     A #FFF4CC band with #5C4400 text and a triangle icon.
   counterexample: >-

@@ -28,7 +28,8 @@ export const BULLET = /^([ \t]*)(?:[-*+]|\d+[.)])[ \t]+(.*)$/;
 // A field name, optionally wrapped in bold or italic markers: Piece:, **Piece:**, __Piece__:, *Piece*:
 const EMPHASIS = String.raw`(?:\*\*|__|\*|_)?`;
 export const FIELD = new RegExp(String.raw`^(${EMPHASIS})([A-Za-z]+)${EMPHASIS}[ \t]*:${EMPHASIS}[ \t]*(.*?)[ \t]*$`);
-const RULE_ACTION = /^([A-Za-z]{2}\d{1,3})[ \t]+(followed|broken)$/i;
+const RULE_ACTION = /^([A-Za-z]{2}\d{1,3})[ \t]+(followed|broken|accepted)$/i;
+const RULE_NONE = /^none$/i;
 
 function isPlaceholder(value) {
   return /^\(.*\)$/.test(value.trim());
@@ -448,8 +449,9 @@ function parseDecisions(lines, problems) {
     const f = entry.fields;
     const written = (f.rule ?? "").trim();
     const match = RULE_ACTION.exec(written);
-    if (!match) {
-      problems.push(`Decision "${decision}": Rule must be a rule id followed by "followed" or "broken"`);
+    const none = RULE_NONE.test(written);
+    if (!match && !none) {
+      problems.push(`Decision "${decision}": Rule must be a rule id followed by "followed", "broken" or "accepted", or "none"`);
     }
     const piece = f.piece ?? "";
     if (piece.trim() === "") {
@@ -459,8 +461,8 @@ function parseDecisions(lines, problems) {
       decision,
       piece,
       goal: f.goal ?? "",
-      rule: match ? match[1].toUpperCase() : written,
-      action: match ? match[2].toLowerCase() : null,
+      rule: match ? match[1].toUpperCase() : none ? "none" : written,
+      action: match ? match[2].toLowerCase() : none ? "none" : null,
       measure: f.measure ?? "",
     });
   }

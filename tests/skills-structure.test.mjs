@@ -166,7 +166,7 @@ test("no file under skills/ or templates/ contains an em dash", async () => {
 test("plugin.json points at the skills", async () => {
   const p = JSON.parse(await readFile(join(root, ".claude-plugin", "plugin.json"), "utf8"));
   assert.equal(p.name, "lazuli");
-  assert.equal(p.version, "1.0.0");
+  assert.equal(p.version, "1.0.1");
   assert.ok(p.skills);
 });
 
@@ -230,7 +230,7 @@ test("procedures name the helpers they run", async () => {
   const expect = {
     create: ["list-rules", "record-decision", "check-goals", "record-break", "check-design", "install-hooks"],
     improve: ["list-rules", "record-decision", "check-goals", "capture", "record-first-look", "install-hooks"],
-    "review-design": ["capture", "record-first-look", "record-review", "lazuli-first-look", "lazuli-design-reviewer", "First look prompt", "Reviewer packet"],
+    "review-design": ["capture", "record-first-look", "record-review", "lazuli-first-look", "lazuli-design-reviewer", "first look prompt", "reviewer packet", "pending"],
     "show-options": ["render-options", "record-decision", "option-template.html"],
     "remember-this": ["learned.yaml", "origin: project", "style.value", "list-rules"],
     "explain-decisions": ["draft-memo", "DECISIONS.md", "DESIGN.md"],
@@ -417,14 +417,26 @@ test("show-options logs each rule id under its own decision text and warns that 
   assert.ok(step6.includes("replaces the earlier entry"), "step 6 must warn that the same text replaces the earlier entry");
 });
 
-test("options render at 1440 only: the canvas is one 1440 px first view", async () => {
+test("options render at their own canvas width: 1440 by default, 390 for a phone audience", async () => {
   const text = (await readFile(join(procDir, "show-options.md"), "utf8")).replace(/\r\n/g, "\n");
   assert.ok(text.includes("render-options .lazuli/options/<piece> --width 1440`"), "show-options step 3");
   assert.ok(!text.includes("1440,390"), "show-options mentions 390");
   const opts = section(routerText, "show-options");
   assert.ok(opts.includes("render-options <folder> --width 1440`") && !opts.includes("1440,390"), opts);
   const template = await readFile(join(skillsDir, "lazuli-ui-composition", "references", "option-template.html"), "utf8");
-  assert.ok(template.includes("read at 1440 px only"), "template comment");
+  assert.ok(template.includes("Read each option at its own canvas width only"), "template comment");
+});
+
+test("the show-options procedure picks the phone canvas from the audience", async () => {
+  const text = (await readFile(join(procDir, "show-options.md"), "utf8")).replace(/\r\n/g, "\n");
+  assert.ok(text.includes("When `## Audience` in `LAZULI.md` names a phone as the main device, set `body` to `390px` wide in each option and render with `--width 390`"), "show-options step 3");
+  assert.ok(text.includes("(or another folder you name)"), "show-options step 2");
+});
+
+test("the template comment names both canvases", async () => {
+  const template = await readFile(join(skillsDir, "lazuli-ui-composition", "references", "option-template.html"), "utf8");
+  assert.ok(template.includes("The canvas is 1440 px wide by default"), "1440 canvas");
+  assert.ok(template.includes("set body to 390px wide and render with --width 390"), "390 canvas");
 });
 
 const statesSkill = async () => (await readFile(join(skillsDir, "lazuli-ui-states-and-system", "SKILL.md"), "utf8")).replace(/\r\n/g, "\n");
@@ -773,6 +785,19 @@ test("review-design runs the swap test when the content area ran, and create wri
   assert.ok(body.includes("--area content") && body.includes("two or more screens") && body.includes("not in the post-edit hook"), "router line");
 });
 
+test("the review-design procedure asks the reviewer to walk CR13 on pages with sales copy", async () => {
+  const review = await readText("skills", "lazuli", "procedures", "review-design.md");
+  const line = "   On a page with sales copy (prices, discounts, a deadline or a stock line, numbers, or health, income or result claims), have the reviewer also walk CR13 as a checklist: one line per claim with where its source is shown on the page, or \"no source on the page\"; quote the list in the review. In regulated sectors (food supplements, health, finance) a person who knows the local regulation reviews the claims; the kit does not.";
+  assert.ok(review.split("\n").includes(line), "review-design lacks the CR13 line");
+});
+
+test("the content skill lists CR13", async () => {
+  const voice = await contentSkill("lazuli-content-voice");
+  assert.ok(voice.includes("the claims check is CR13"), "voice intro names CR13");
+  assert.ok(voice.split("\n").some((l) => l.includes("CR13") && l.includes("one line per claim") && l.includes("no source on the page")), "voice review step walks CR13");
+  assert.ok(voice.includes("In regulated sectors (food supplements, health, finance) a person who knows the local regulation reviews the claims; the kit does not."), "voice regulated-sector sentence");
+});
+
 test("behavior cases include the content cases", async () => {
   const cases = JSON.parse(await readText("evals", "behavior", "cases.json"));
   for (const id of ["content-button-labels", "content-errors-and-terms", "content-voice", "content-extreme-review"]) {
@@ -904,4 +929,15 @@ test("the no-sheet note says any check-design run with the data area writes the 
   const { NO_SHEET_NOTE } = await import("../src/measure/chart.mjs");
   assert.ok(NO_SHEET_NOTE.includes("a check-design run that includes the data area writes it"), NO_SHEET_NOTE);
   assert.ok(!NO_SHEET_NOTE.includes("--area data writes it"), NO_SHEET_NOTE);
+});
+
+test("the review-design procedure names the pending verdict", async () => {
+  const text = (await readFile(join(procDir, "review-design.md"), "utf8")).replace(/\r\n/g, "\n");
+  assert.ok(text.includes('"verdict": "pending"'), "review-design lacks the pending record");
+  assert.ok(text.includes("Never answer the first look or the review yourself"), "review-design lacks the never-answer rule");
+  assert.ok(text.includes("The gate stays closed"), "review-design must say the gate stays closed");
+  for (const n of ["improve", "create"]) {
+    const t = await readFile(join(procDir, `${n}.md`), "utf8");
+    assert.ok(t.includes("pending"), `${n}.md must name the pending review`);
+  }
 });

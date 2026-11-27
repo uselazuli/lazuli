@@ -103,3 +103,28 @@ test("a padded transparent nav link is neither primary nor a candidate", { skip:
   assert.ok(r.primary.selector.includes("go"), r.primary.selector);
   assert.ok(!r.order.some((e) => e.label === "Pricing"), JSON.stringify(r.order));
 });
+
+const pa11 = { id: "PA11", measure: "weight.order", origin: "source", status: "hypothesis", hypothesis: "H9" };
+async function weightFinding(name) {
+  const { evaluate } = await import("../src/report/evaluate.mjs");
+  const weight = await measure(name);
+  return { weight, finding: evaluate([pa11], [{ width: 1000, weight }])[0] };
+}
+
+test("a sticky bar's button is not the guessed main action", { skip: noBrowser }, async () => {
+  const r = await measure("weight-sticky-bar.html");
+  assert.ok(r.primary, "expected a primary");
+  assert.match(r.primary.selector, /cta/);
+  assert.equal(r.primary.label, "Start free");
+});
+
+test("the weight finding states the bottom edge in the first view", { skip: noBrowser }, async () => {
+  const { weight, finding } = await weightFinding("weight-place.html");
+  assert.deepEqual([weight.primary.top, weight.primary.bottom, weight.primary.viewportPx], [200, 260, 900]);
+  assert.ok(finding.message.includes(" Its bottom edge is at 260 px of the 900 px first view."), finding.message);
+});
+
+test("a main action below the first view states where it starts", { skip: noBrowser }, async () => {
+  const { finding } = await weightFinding("weight-below-fold.html");
+  assert.ok(finding.message.includes(" It starts at 1200 px, below the 900 px first view."), finding.message);
+});

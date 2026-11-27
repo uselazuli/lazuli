@@ -5,6 +5,9 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { capture as realCapture } from "../src/commands/capture.mjs";
+import { pageTiles } from "../src/measure/tiles.mjs";
+import { recordFirstLook, recordReview } from "../src/commands/record-answers.mjs";
+import { checkGoals } from "../src/commands/check-goals.mjs";
 import { checkDesign } from "../src/commands/check-design.mjs";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 import { NOT_MOTION } from "./helpers/areas.mjs";
@@ -294,5 +297,110 @@ test("the reviewer packet says when no task is recorded", opts, async () => {
     const m = await capture({ target: "./index.html", widths: [1440], cwd, browser });
     const text = await fs.readFile(path.join(m.dir, "review.md"), "utf8");
     assert.ok(text.includes("## Simulated tasks\n\nNo simulated task is recorded for this page.\n"), text);
+  });
+});
+
+// ---- long pages in 10000 px tiles ----
+const TALL = fileURLToPath(new URL("./fixtures/pages/tall.html", import.meta.url));
+
+async function pageOfHeight(browser, h) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const page = await context.newPage();
+  await page.setContent(`<!doctype html><html><body style="margin:0"><div style="height:${h}px"></div></body></html>`);
+  return page;
+}
+
+test("pageTiles cuts a 25000 px page into three tiles that cover it", opts, async () => {
+  const browser = await sharedBrowser();
+  const page = await pageOfHeight(browser, 25000);
+  try {
+    const { tiles, notes } = await pageTiles(page, 390);
+    assert.deepEqual(tiles, [
+      { x: 0, y: 0, width: 390, height: 10000 },
+      { x: 0, y: 10000, width: 390, height: 10000 },
+      { x: 0, y: 20000, width: 390, height: 5000 },
+    ]);
+    assert.deepEqual(notes, []);
+  } finally {
+    await page.context().close();
+  }
+});
+
+test("a 10000 px page is one tile and 10001 px is two", opts, async () => {
+  const browser = await sharedBrowser();
+  for (const [h, expected] of [[10000, [10000]], [10001, [10000, 1]]]) {
+    const page = await pageOfHeight(browser, h);
+    try {
+      const { tiles } = await pageTiles(page, 390);
+      assert.deepEqual(tiles.map((t) => t.height), expected, String(h));
+      assert.deepEqual(tiles.map((t) => t.y), expected.map((_, i) => i * 10000), String(h));
+    } finally {
+      await page.context().close();
+    }
+  }
+});
+
+test("capture writes every tile and lists them in review.md", opts, async () => {
+  await withSite(async (cwd, browser) => {
+    await fs.copyFile(TALL, path.join(cwd, "tall.html"));
+    const m = await capture({ target: "./tall.html", widths: [390], cwd, browser });
+    assert.equal(m.full["390"], "full-390.png");
+    assert.deepEqual(m.fullTiles["390"], ["full-390.png", "full-390-2.png", "full-390-3.png"]);
+    const saved = JSON.parse(await fs.readFile(path.join(m.dir, "capture.json"), "utf8"));
+    assert.equal(saved.fullTiles["390"].length, 3);
+    const review = await fs.readFile(path.join(m.dir, "review.md"), "utf8");
+    for (const name of m.fullTiles["390"]) {
+      const bytes = await fs.readFile(path.join(m.dir, name));
+      assert.deepEqual(bytes.subarray(0, 8), PNG);
+      assert.ok(review.includes(path.join(m.dir, name)), name);
+    }
+    assert.ok(!m.notes.some((n) => n.includes("stops at 10000 px")), JSON.stringify(m.notes));
+  });
+});
+
+test("the last tile of a tall page is not blank", opts, async () => {
+  await withSite(async (cwd, browser) => {
+    await fs.copyFile(TALL, path.join(cwd, "tall.html"));
+    const m = await capture({ target: "./tall.html", widths: [390], cwd, browser });
+    const bytes = await fs.readFile(path.join(m.dir, m.fullTiles["390"][2]));
+    const context = await browser.newContext();
+    try {
+      const page = await context.newPage();
+      const red = await page.evaluate(async (src) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        // y 4000 of the third tile is y 24000 of the page, inside the red section.
+        const d = ctx.getImageData(2, 4000, 1, 1).data;
+        return { h: img.naturalHeight, px: [d[0], d[1], d[2]] };
+      }, `data:image/png;base64,${bytes.toString("base64")}`);
+      assert.equal(red.h, 5000);
+      assert.deepEqual(red.px, [224, 0, 0]);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
+test("a 1.0.0 capture.json without fullTiles still passes check-goals and record-review", opts, async () => {
+  await withSite(async (cwd, browser) => {
+    await fs.writeFile(path.join(cwd, "LAZULI.md"), ["# LAZULI.md", "", "## Mode", "", "delegate", "", "## Goals", "", "- Piece: Home", "  - Target: ./index.html", "  - Understand: a", "  - Feel: b", "  - Do: c", ""].join("\n"));
+    const m = await capture({ target: "./index.html", widths: [1440], cwd, browser });
+    const file = path.join(m.dir, "capture.json");
+    const saved = JSON.parse(await fs.readFile(file, "utf8"));
+    delete saved.fullTiles;
+    await fs.writeFile(file, JSON.stringify(saved, null, 2));
+    await fs.writeFile(path.join(cwd, "look.json"), JSON.stringify({ captureId: m.captureId, reader: "fresh agent", answers: [{ width: 1440, about: "a", mainAction: "b", feeling: "c" }] }));
+    await recordFirstLook({ cwd, file: "look.json" });
+    await fs.writeFile(path.join(cwd, "verdict.json"), JSON.stringify({ captureId: m.captureId, reviewer: "fresh agent", verdict: "approve", idea: "none", goals: [{ piece: "Home", understand: "met", feel: "met", do: "met", evidence: "seen" }], fixes: [] }));
+    await recordReview({ cwd, file: "verdict.json" });
+    const g = await checkGoals({ cwd });
+    assert.deepEqual(g.goals.map((x) => [x.piece, x.status]), [["Home", "met"]]);
+    assert.equal(g.passed, true, JSON.stringify(g.items));
   });
 });

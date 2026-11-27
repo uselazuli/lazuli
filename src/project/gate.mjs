@@ -82,6 +82,12 @@ export async function gateStatus({ cwd = process.cwd(), md, target }) {
     } else {
       fileChecked = true;
     }
+    if (review.data?.verdict === "pending") {
+      const reason = review.data.reason ?? "no reason recorded";
+      goals.push({ ...base, status: "pending", reason });
+      items.push(`${g.piece}: review pending (${reason}). Run the first look and the review, then record them, before delivery.`);
+      continue;
+    }
     if (!manifest) {
       goals.push({ ...base, status: "stale" });
       items.push(`${g.piece}: the capture of the last review is missing. Capture and review again.`);

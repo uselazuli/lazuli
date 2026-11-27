@@ -77,7 +77,7 @@ Design decisions that follow or break a rule, one entry each. Copy the format be
 - Decision: (what you decided, in a few words)
   - Piece: (name of the piece, as in Goals)
   - Goal: (the goal it serves)
-  - Rule: (rule id and followed or broken, for example PA4 followed)
+  - Rule: (rule id and followed, broken or accepted, for example PA4 followed; accepted is a hint left open on purpose, its reason in the decision; none when the decision is tied to no rule)
   - Measure: (what you measured)
 -->
 

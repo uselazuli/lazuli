@@ -244,3 +244,24 @@ test("a font request that never finishes ends at the cap with a note", { skip: n
     await context.close();
   }
 });
+
+test("TR1 skips a five-line caption of 84 characters", () => {
+  const t = { minChars: 45, maxChars: 90, minLines: 3 };
+  const caption = block({ selector: "p.caption", chars: 84, lines: 5, charsPerLine: 16.8, charAdvancePx: 8 });
+  const m = { ...report({ blocks: [caption] }), width: 1440 };
+  assert.equal(typeEvaluators["type.line-length"](rule("type.line-length", t), m), null);
+  // Next to a paragraph that passes, the caption is not listed and the pass says what was skipped.
+  const body = block({ chars: 600, lines: 10, charsPerLine: 60, charAdvancePx: 8 });
+  const both = { ...report({ blocks: [caption, body] }), width: 1440 };
+  const f = typeEvaluators["type.line-length"](rule("type.line-length", t), both);
+  assert.equal(f.level, "pass");
+  assert.equal(f.message, "Line length is between 45 and 90 characters in every block of 3 lines or more; blocks under 135 characters in all were read as captions and not judged.");
+});
+
+test("TR1 still hints a long narrow paragraph", () => {
+  const t = { minChars: 45, maxChars: 90, minLines: 3 };
+  const narrow = block({ selector: "p.narrow", chars: 600, lines: 20, charsPerLine: 30, charAdvancePx: 8 });
+  const f = typeEvaluators["type.line-length"](rule("type.line-length", t), { ...report({ blocks: [narrow] }), width: 1440 });
+  assert.equal(f.level, "hint");
+  assert.deepEqual(f.evidence, ["p.narrow: 30 characters per line over 20 lines"]);
+});

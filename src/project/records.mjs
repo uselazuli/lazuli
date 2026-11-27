@@ -30,7 +30,8 @@ const LEVELS = ["met", "partly", "missed"];
 
 function validateFirstLook(data, { manifest, records }) {
   const problems = [];
-  if (records.some((r) => r.kind === "review" && r.captureId === manifest.captureId)) {
+  // A pending review holds no first look, so it does not lock the capture: the real review replaces it.
+  if (records.some((r) => r.kind === "review" && r.captureId === manifest.captureId && r.data?.verdict !== "pending")) {
     problems.push(`A review is already recorded for ${manifest.captureId}; its first look cannot be replaced.`);
   }
   if (!isText(data.reader)) {
@@ -74,7 +75,26 @@ function validateFirstLook(data, { manifest, records }) {
   return problems;
 }
 
+// A review nobody could run: it records why, needs no first look, goals or fixes, and never opens the gate.
+function validatePendingReview(data) {
+  const problems = [];
+  if (!isText(data.reason)) {
+    problems.push("A pending review needs a reason: say who or what was missing.");
+  }
+  const given = (v) => v !== undefined && !(Array.isArray(v) && v.length === 0);
+  if (given(data.goals)) {
+    problems.push("A pending review judges no goals; leave goals out.");
+  }
+  if (given(data.fixes)) {
+    problems.push("A pending review lists no fixes; leave fixes out.");
+  }
+  return problems;
+}
+
 function validateReview(data, { manifest, goals, records, idea }) {
+  if (data.verdict === "pending") {
+    return validatePendingReview(data);
+  }
   const problems = [];
   if (!records.some((r) => r.kind === "first-look" && r.captureId === manifest.captureId)) {
     problems.push(`Record the first look for ${manifest.captureId} before the review.`);
@@ -83,7 +103,7 @@ function validateReview(data, { manifest, goals, records, idea }) {
     problems.push("reviewer is required.");
   }
   if (!VERDICTS.includes(data.verdict)) {
-    problems.push(`verdict must be one of ${VERDICTS.join(", ")}.`);
+    problems.push(`verdict must be one of ${VERDICTS.join(", ")}, or pending with a reason when no reviewer is available.`);
   }
   if (!IDEAS.includes(data.idea)) {
     problems.push(`idea must be one of ${IDEAS.join(", ")}.`);
@@ -145,6 +165,9 @@ function normalizeFirstLook(d) {
 
 // ctx carries the goals of the page and the idea as LAZULI.md has them now; the review keeps that text so the gate can tell when it changed.
 function normalizeReview(d, ctx) {
+  if (d.verdict === "pending") {
+    return { captureId: d.captureId, verdict: "pending", reason: d.reason };
+  }
   const textOf = (piece) => {
     const g = ctx.goals.find((x) => norm(x.piece) === norm(piece));
     return { understand: g?.understand ?? "", feel: g?.feel ?? "", do: g?.do ?? "" };

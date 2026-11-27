@@ -85,6 +85,25 @@ function targetSize(rule, m) {
   );
 }
 
+// AP6: silent without the cutoff or without a large image; a hint only when every large image is decorative.
+function decorativeImages(rule, m) {
+  if (!m.a11y || !Number.isFinite(rule.threshold?.minSidePx)) return null;
+  const list = m.a11y.largeImages ?? [];
+  if (list.length === 0) return null;
+  // Counts images not marked decorative; whether they have a text alternative is AP1's reading.
+  const marked = list.filter((i) => !i.decorative).length;
+  if (marked > 0) {
+    return makeFinding(rule, m.width, "pass", `Of ${plural(list.length, "large image")}, ${marked} ${marked === 1 ? "is" : "are"} not marked decorative.`);
+  }
+  return makeFinding(
+    rule,
+    m.width,
+    "hint",
+    `${plural(list.length, "large image")}, all marked decorative (alt=""). If one carries content (a product, a person, a proof), give it a text alternative.`,
+    list.slice(0, SHOWN).map((i) => clip(i.selector)),
+  );
+}
+
 const who = (e) => `${clip(e.selector)}${e.label ? ` "${clip(e.label, 24)}"` : ""}`;
 
 function focusVisible(rule, m) {
@@ -178,6 +197,7 @@ export const a11yEvaluators = {
   "a11y.text-spacing": textSpacing,
   "a11y.names": names,
   "a11y.alt": alt,
+  "a11y.decorative-images": decorativeImages,
   "a11y.lang": lang,
   "a11y.title": title,
   "a11y.headings": headings,

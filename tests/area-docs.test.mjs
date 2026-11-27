@@ -79,7 +79,7 @@ test("a norm with hypothesis ids names them, and their threshold part is never t
   const block = ruleBlock(await page("color"), "ES5");
   assert.ok(block.includes("- Origin: Norm, with hypothesis H21"), block);
   const line = block.split("\n").find((l) => l.startsWith("- Checked by: "));
-  assert.equal(line, "- Checked by: check-design, `color.contrast`, cutoff `normal 4.5, large 3`, hypothesis H21 `minHue 40, maxHue 70, minSaturation 40`");
+  assert.equal(line, "- Checked by: check-design, `color.contrast`, cutoff `normal 4.5, large 3`, hypothesis H21 `minHue 40, maxHue 70, minSaturation 40`, list `roles`: alert, status, list `marks`: warn, warning, alert, caution, aviso, atencao, cuidado");
   const cutoff = line.match(/cutoff `([^`]*)`/)[1];
   for (const k of ["minHue", "maxHue", "minSaturation"]) assert.ok(!cutoff.includes(k), k);
 });

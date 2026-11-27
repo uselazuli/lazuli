@@ -168,7 +168,7 @@ test("a bad decision rule is a problem", () => {
   assert.equal(parsed.decisions[0].action, null);
   assert.equal(parsed.decisions[1].action, "followed");
   assert.deepEqual(parsed.problems, [
-    'Decision "Hero": Rule must be a rule id followed by "followed" or "broken"',
+    'Decision "Hero": Rule must be a rule id followed by "followed", "broken" or "accepted", or "none"',
     'Decision "Nav": Piece is missing',
   ]);
 });
@@ -503,4 +503,11 @@ test("a piece or symbol goal is an asset goal; a page goal is not", () => {
   for (const t of ["./index.html", "https://example.com/", null, "./svg-guide.html"]) {
     assert.equal(isAssetGoal(goal(t)), false, String(t));
   }
+});
+
+test("LAZULI.md with an accepted decision and a none decision parses with no problem", () => {
+  const text = "## Decisions\n\n- Decision: Long lines stay\n  - Piece: Home\n  - Goal: g\n  - Rule: tr1 accepted\n  - Measure: m\n- Decision: Ship in two steps\n  - Piece: Home\n  - Goal: g\n  - Rule: None\n  - Measure: m\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.problems, []);
+  assert.deepEqual(parsed.decisions.map((d) => [d.rule, d.action]), [["TR1", "accepted"], ["none", "none"]]);
 });

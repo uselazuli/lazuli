@@ -32,3 +32,4 @@
   measure: layout.grid
   origin: hypothesis
   status: hypothesis
+  threshold: { minViewport: 768 }

@@ -75,7 +75,18 @@ async function optionFiles(folder) {
   return files;
 }
 
+// The earlier options.json of the folder, or null when there is none or it cannot be read.
+async function readEarlier(jsonPath) {
+  try {
+    const prev = JSON.parse(await fs.readFile(jsonPath, "utf8"));
+    return Array.isArray(prev?.options) && prev.options.every((o) => typeof o?.file === "string") ? prev : null;
+  } catch {
+    return null;
+  }
+}
+
 // Renders and measures the option files of a folder and writes one contact sheet per width.
+// Measures of widths rendered in an earlier run are kept when the option files are the same ones, and dropped otherwise.
 // The CLI renders and measures; choosing is the agent's or the person's job.
 export async function renderOptions({ folder: given, widths = [1440], cwd = process.cwd(), browser: givenBrowser, rules: givenRules }) {
   const folder = path.resolve(cwd, given);
@@ -83,11 +94,29 @@ export async function renderOptions({ folder: given, widths = [1440], cwd = proc
   const all = givenRules ?? (await loadKit({ dirs: [process.env.LAZULI_RULES_DIR ?? KIT_RULES_DIR], projectDir: path.join(cwd, ".lazuli", "rules") })).rules;
   const rules = all.filter((r) => typeof r.measure === "string" && r.measure.startsWith("layout."));
 
+  const jsonPath = path.join(folder, "options.json");
+  const prev = await readEarlier(jsonPath);
+  const prevWidths = prev ? [...new Set(Object.values(prev.options).flatMap((o) => Object.keys(o.measures ?? {})).map(Number))] : [];
+  const sameFiles = prev !== null && prev.options.length === files.length && prev.options.every((o, i) => o.file === files[i]);
+  const earlier = prevWidths.filter((w) => !widths.includes(w));
+  const kept = sameFiles ? earlier : [];
+  const dropped = prev && !sameFiles ? earlier : [];
+
   const thumbs = path.join(folder, "thumbs");
   await fs.mkdir(thumbs, { recursive: true });
-  const options = files.map((file) => ({ file, measures: {}, findings: [], notes: {} }));
+  const options = files.map((file, i) => {
+    const old = sameFiles ? prev.options[i] : null;
+    const option = { file, measures: {}, findings: [], notes: {} };
+    for (const w of kept) {
+      if (old.measures?.[String(w)]) option.measures[String(w)] = old.measures[String(w)];
+      if (old.notes?.[String(w)]) option.notes[String(w)] = old.notes[String(w)];
+      option.findings.push(...(old.findings ?? []).filter((f) => f.width === w));
+    }
+    return option;
+  });
   const pngs = new Map();
   const sheets = {};
+  for (const w of kept) if (prev.sheets?.[String(w)]) sheets[String(w)] = prev.sheets[String(w)];
   const browser = givenBrowser ?? (await openBrowser());
   try {
     for (const option of options) {
@@ -95,7 +124,7 @@ export async function renderOptions({ folder: given, widths = [1440], cwd = proc
       for (const width of widths) {
         const page = await openTarget(browser, path.join(folder, option.file), width, { cwd });
         try {
-          const layout = await measureLayout(page);
+          const layout = await measureLayout(page, { options: true });
           if ((await canvasWidth(page)) > width) option.notes[String(width)] = cropNote(width);
           const png = await page.screenshot();
           await fs.writeFile(path.join(thumbs, `${name}-${width}.png`), png);
@@ -128,8 +157,8 @@ export async function renderOptions({ folder: given, widths = [1440], cwd = proc
     if (!givenBrowser) await browser.close();
   }
 
-  const jsonPath = path.join(folder, "options.json");
-  const result = { folder, widths, options, sheets, jsonPath };
+  const allWidths = [...new Set([...(sameFiles ? prevWidths : []), ...widths])];
+  const result = { folder, widths: allWidths, kept, dropped, options, sheets, jsonPath };
   await fs.writeFile(jsonPath, JSON.stringify(result, null, 2));
   return result;
 }

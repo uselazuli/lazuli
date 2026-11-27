@@ -27,7 +27,7 @@ Do not use when:
 | layout.scale-contrast | UR1 | neither the biggest text nor the biggest block stands out in the first view |
 | layout.empty-space | UR2 | empty space is spread evenly, so it reads as leftovers |
 | layout.focal-point | UR3 | no block leads the first view |
-| layout.grid | UG2 | every section sits between the same centered edges |
+| layout.grid | UG2 | every section sits between the same centered edges (judged at 768 px and wider) |
 | rhythm.pace | UR4 | sections do not change pace |
 | rhythm.map | UR5 | sections do not follow the declared map, or there is none |
 | rhythm.climax | UR6 | the largest-type section is far from the declared climax |

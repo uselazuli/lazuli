@@ -99,3 +99,55 @@
     h1 for the page title, h2 for sections, h3 inside a section.
   counterexample: >-
     An h1 followed directly by an h4 chosen because it looks the right size.
+
+- id: AP5
+  name: The page does not scroll sideways at any checked width
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Make the page fit the viewport at every width you check, not only at 320 px: no content past the right edge that makes the whole page scroll sideways.
+  why: >-
+    When lines run past the edge of the viewport, people scroll back and forth to read each line, lose their place and spend more effort. A phone at 390 px meets this as surely as a zoomed window at 320 px.
+  origin: source
+  status: active
+  source: >-
+    W3C, Understanding SC 1.4.10 Reflow (WCAG 2.2), https://www.w3.org/WAI/WCAG22/Understanding/reflow.html, section "Intent", opened 2026-11-27: the criterion lets users enlarge content without scrolling in two dimensions, and when lines of text extend beyond the edge of a viewport, users are forced to scroll back and forth to read line by line. The section "Why specifically 320px and 256px?" says 320 CSS px was chosen as a reasonable minimum size. Applying the same reading at widths other than 320 px is our claim, so findings are hints; AP2 stays the norm at 320 px.
+  measure: layout.sideways
+  when_to_break: >-
+    Content that needs two-dimensional layout (a map, a wide data table, a diagram) may scroll inside its own box. The break that is not worth taking is the whole page scrolling sideways because one block is a few pixels too wide. Log a break when a width is consciously left out of the audience's devices.
+  break_effect: >-
+    Letting the page scroll sideways at a width keeps a decorative block wider than the screen there, and readers at that width scroll back and forth along text lines that run past the edge.
+  test: >-
+    At each checked width the layout measurer compares the document's scroll width with the viewport width, within the composition tolerance (2 px), and leaves out pages whose html or body hides horizontal overflow. Hint if the page scrolls sideways, with the content width. It does not say which block causes it; AP2 lists offenders at 320 px.
+  example: >-
+    A 398 px wide promo strip that becomes 100% wide under the phone breakpoint.
+  counterexample: >-
+    A strip set to 398 px below a 768 px breakpoint, so a 390 px phone scrolls sideways by 8 px.
+
+- id: AP6
+  name: Large images are not all marked decorative
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    When a page has large images, check that the ones carrying content (a product, a person, a proof) have a text alternative. Marking every image decorative passes AP1 and still tells a screen reader user nothing about them.
+  why: >-
+    An empty alt attribute tells assistive technology to skip the image. On a page where the product shot and the customer photos all carry alt="", a person who cannot see them hears none of what they show.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Related to WCAG 2.2, success criterion 1.1.1 Non-text Content (level A), which exempts only images that are pure decoration (see AP1). Whether a given image is decorative needs a reader; the size cutoff that picks the images worth asking about is our claim (H2), so findings are hints.
+  measure: a11y.decorative-images
+  threshold: { minSidePx: 120 }
+  when_to_break: >-
+    A page whose large images really are decoration (a texture, a mood photo that the text beside it already describes) can leave them all decorative. Record it with break-a-rule (`record-break --rule AP6`) so the report shows a kept break, or log `--rule "AP6 accepted"` so the memo says it was left open on purpose; the hint still shows.
+  break_effect: >-
+    Keeping every image decorative gives a shorter screen reader flow; it costs the content of any image that carried more than mood.
+  test: >-
+    The measurer lists the visible img elements whose rendered width and height are both at least minSidePx, and whether each is marked decorative (alt="", role presentation or none, or inside aria-hidden). Hint if every one of them is decorative. With no large image there is no finding. It does not judge whether an image carries content; a person or the agent looks at them.
+  example: >-
+    A product photo with alt "Blue ceramic mug, 300 ml", beside decorative leaf ornaments with alt="".
+  counterexample: >-
+    A sales page whose product shot and four customer portraits all have alt="".

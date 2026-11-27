@@ -112,10 +112,17 @@ async (shotDataUrl, blurPx) => {
   };
   const inFirstView = (r) => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   const buttonish = (el) => el.matches("button, a[role=button], input[type=submit]") || styledLink(el);
-  // Guessing the main action: a menu toggle in the header or an icon button is not it.
-  // 44x44 CSS px is the WCAG 2.2 target size (enhanced, SC 2.5.5).
+  // Guessing the main action: a menu toggle in the header, a button in a fixed or sticky bar or an icon button
+  // is not it. 44x44 CSS px is the WCAG 2.2 target size (enhanced, SC 2.5.5).
   const MIN_TARGET = 44;
-  const inChrome = (el) => el.closest("nav, header, [role=navigation], [role=banner]");
+  const pinned = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const p = getComputedStyle(e).position;
+      if (p === "fixed" || p === "sticky") return true;
+    }
+    return false;
+  };
+  const inChrome = (el) => el.closest("nav, header, [role=navigation], [role=banner]") || pinned(el);
   const explicitEl = document.querySelector("[data-primary]");
   let primaryEl = explicitEl;
   let primaryReason = null;
@@ -183,11 +190,17 @@ async (shotDataUrl, blurPx) => {
   let primary = null;
   if (primaryEl) {
     const idx = scored.findIndex((s) => s.el === primaryEl);
+    // Its place on the page (page px) against the height of the first view.
+    const box = primaryEl.getBoundingClientRect();
     primary = {
       selector: idx === -1 ? selectorOf(primaryEl) : scored[idx].selector,
       label: labelOf(primaryEl),
+      href: primaryEl.getAttribute("href"),
       rank: idx === -1 ? null : idx + 1,
       explicit: primaryEl === explicitEl,
+      top: Math.round(box.top + scrollY),
+      bottom: Math.round(box.bottom + scrollY),
+      viewportPx: innerHeight,
     };
   }
   return { order, primary, primaryReason };

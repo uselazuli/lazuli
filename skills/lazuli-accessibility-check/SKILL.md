@@ -5,7 +5,7 @@ description: Use when a page, mock or component exists and needs checking agains
 
 # Accessibility check on a finished screen
 
-Accessibility is not a phase. This skill runs next to every other area: color, type and layout decisions all land on a page that people use with keyboards, screen readers, zoom and small screens. The rules are AP1 to AP4 (`../lazuli/rules/accessibility/perceivable.yaml`), AO1 to AO4 (`../lazuli/rules/accessibility/operable.yaml`), AU1, AU2 (`../lazuli/rules/accessibility/understandable.yaml`) and AR1 (`../lazuli/rules/accessibility/robust.yaml`) after install (in a kit checkout: `rules/accessibility/perceivable.yaml` and its siblings). The WCAG 2.2 rules are norms, which means a published standard that is met or not met and cannot be traded away: each cites its success criterion and level. Only AP4 (a W3C technique) and AU2 (a phrase list, `HYPOTHESES.md` H1) are hints.
+Accessibility is not a phase. This skill runs next to every other area: color, type and layout decisions all land on a page that people use with keyboards, screen readers, zoom and small screens. The rules are AP1 to AP6 (`../lazuli/rules/accessibility/perceivable.yaml`), AO1 to AO4 (`../lazuli/rules/accessibility/operable.yaml`), AU1, AU2 (`../lazuli/rules/accessibility/understandable.yaml`) and AR1 (`../lazuli/rules/accessibility/robust.yaml`) after install (in a kit checkout: `rules/accessibility/perceivable.yaml` and its siblings). The WCAG 2.2 rules are norms, which means a published standard that is met or not met and cannot be traded away: each cites its success criterion and level. Only AP4 (a W3C technique), AP5 (WCAG 1.4.10 read at every checked width, our claim), AP6 (hypothesis H2) and AU2 (a phrase list, `HYPOTHESES.md` H1) are hints.
 
 Do not use when:
 - the question is only text contrast: that is `lazuli-color-screen-review` (rule RV2), not repeated here;
@@ -14,7 +14,7 @@ Do not use when:
 ## Procedure
 1. Render and measure: `check-design <target> --area accessibility --width 1440,390`. Without a render, nothing is checked.
 2. Read the fails first. A norm fail stays a fail: a declared break never waives it (`break-a-rule` does not apply to a norm). Say which criteria failed by number.
-3. Read the hints (AP4, AU2) and decide for each whether it is a real problem or has context that answers it.
+3. Read the hints (AP4, AP5, AP6, AU2) and decide for each whether it is a real problem or has context that answers it.
 4. Fix, then measure again. The job is done only when the second measurement shows the fails gone.
 5. Do the part the measurer cannot do (below), or say clearly that it was not done.
 
@@ -37,6 +37,8 @@ Give these to the agent or a person, and list them in the answer as not checked:
 | a11y.alt | AP1 | a content image has no text alternative | add alt text, or alt="" if purely decorative |
 | a11y.reflow | AP2 | the page scrolls sideways at 320 px | stack the layout in one column |
 | a11y.text-spacing | AP3 | text is cut off with the spacing override | let boxes grow, no fixed heights |
+| layout.sideways | AP5 | the page scrolls sideways at a checked width (hint) | find the block wider than the viewport |
+| a11y.decorative-images | AP6 | every large image is alt="" (hint) | give each image that carries content a text alternative |
 | a11y.headings | AP4 | no h1 or a skipped level (hint) | one h1, then h2, h3 in order |
 | a11y.focus-visible | AO1 | focus shows no change | add a visible outline on focus |
 | a11y.focus-obscured | AO2 | focus is entirely covered | add scroll-padding-top equal to the sticky bar height |

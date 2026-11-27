@@ -74,6 +74,15 @@ test("every color.contrast rule carries normal and large thresholds", async () =
   }
   assert.deepEqual(
     (await loadRules(dir)).find((r) => r.id === "ES5").threshold,
-    { normal: 4.5, large: 3, minHue: 40, maxHue: 70, minSaturation: 40 },
+    {
+      normal: 4.5,
+      large: 3,
+      minHue: 40,
+      maxHue: 70,
+      minSaturation: 40,
+      roles: ["alert", "status"],
+      marks: ["warn", "warning", "alert", "caution", "aviso", "atencao", "cuidado"],
+    },
   );
+  assert.deepEqual((await loadRules(dir)).find((r) => r.id === "ES5").hypothesis_keys, ["minHue", "maxHue", "minSaturation", "marks"]);
 });

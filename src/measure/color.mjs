@@ -1,47 +1,79 @@
 import fs from "node:fs/promises";
-
-const MAX_HEIGHT = 10000;
-const MAX_WIDTH = 4000;
+import { pageTiles } from "./tiles.mjs";
 
 let script;
 let contrast;
 
-async function capture(page, clip) {
-  const buf = await page.screenshot({ type: "png", fullPage: true, clip });
-  return `data:image/png;base64,${buf.toString("base64")}`;
-}
+const toDataUrl = (buf) => `data:image/png;base64,${buf.toString("base64")}`;
 
-// Measures color from the rendered page: dominant areas from screenshot pixels,
-// text contrast from computed styles (with transparency composited).
-export async function measureColor(page) {
-  script ??= await fs.readFile(new URL("./in-page/color.js", import.meta.url), "utf8");
-  contrast ??= await fs.readFile(new URL("./in-page/contrast.js", import.meta.url), "utf8");
-  const run = (dataUrl, cssWidth) =>
-    page.evaluate(`(${script})(${JSON.stringify(dataUrl)}, ${cssWidth}, ${contrast})`);
-
-  const size = await page.evaluate(() => ({
-    w: Math.max(document.documentElement.scrollWidth, innerWidth),
-    h: Math.max(document.documentElement.scrollHeight, innerHeight),
-  }));
-  const width = Math.min(size.w, MAX_WIDTH);
-  const height = Math.min(size.h, MAX_HEIGHT);
-  const clipped = width < size.w || height < size.h;
-  const extra = [];
-  if (clipped) {
-    extra.push(
-      `Page is larger than ${MAX_WIDTH}x${MAX_HEIGHT}px; pixel measurements cover only the top-left part.`,
+// The color reports of the tiles of one page, in order, as one report. Area and text chroma come from the
+// first part (area is the first view, which lies in the first tile). Contrast rows are merged by element:
+// the first row whose box is not outside its tile, else the first row. Then, as on one screenshot, fails
+// sorted by ratio and the five lowest passes. Notes are kept once each, in order, then one note with the
+// uncertain rows of all parts summed. Pure.
+export function mergeColorReports(parts) {
+  const byElement = new Map();
+  for (const { report } of parts) {
+    for (const row of report.contrast) {
+      const kept = byElement.get(row.el);
+      if (!kept || (kept.outside && !row.outside)) {
+        byElement.set(row.el, row);
+      }
+    }
+  }
+  const rows = [...byElement.values()].map(({ el, outside, ...row }) => row);
+  rows.sort((a, b) => a.ratio - b.ratio);
+  const notes = [];
+  for (const { report } of parts) {
+    for (const n of report.notes) {
+      if (!notes.includes(n)) notes.push(n);
+    }
+  }
+  const uncertain = parts.reduce((sum, { report }) => sum + (report.uncertain ?? 0), 0);
+  if (uncertain > 0) {
+    notes.push(
+      `${uncertain} text element${uncertain === 1 ? "" : "s"} failed against the computed background but could not be checked against the screenshot; reported as uncertain, not as a fail.`,
     );
   }
-  let report;
+  return {
+    area: parts[0].report.area,
+    contrast: [...rows.filter((r) => !r.pass), ...rows.filter((r) => r.pass).slice(0, 5)],
+    textChroma: parts[0].report.textChroma,
+    notes,
+  };
+}
+
+// Measures color from the rendered page: dominant areas from screenshot pixels of the first view,
+// text contrast from computed styles (with transparency composited) and, where styles cannot tell, from
+// the pixels of the tile the text sits in. ctx.rules: the run's color rules; the roles and marks lists of a
+// color.contrast threshold (ES5) say which text counts as a warning (row.warning).
+export async function measureColor(page, ctx = {}) {
+  script ??= await fs.readFile(new URL("./in-page/color.js", import.meta.url), "utf8");
+  contrast ??= await fs.readFile(new URL("./in-page/contrast.js", import.meta.url), "utf8");
+  const lists = (ctx.rules ?? []).find((r) => r.measure === "color.contrast" && Array.isArray(r.threshold?.marks))?.threshold;
+  const warn = { roles: lists?.roles ?? [], marks: lists?.marks ?? [] };
+  const run = (dataUrl, cssWidth, tile) =>
+    page.evaluate(
+      `(${script})(${JSON.stringify(dataUrl)}, ${cssWidth}, ${contrast}, ${JSON.stringify(tile)}, ${JSON.stringify(warn)})`,
+    );
+
+  const { tiles, notes: extra } = await pageTiles(page, page.viewportSize()?.width);
+  let parts;
   try {
-    report = await run(await capture(page, { x: 0, y: 0, width, height }), width);
+    parts = [];
+    for (const tile of tiles) {
+      const buf = await page.screenshot({ type: "png", fullPage: true, clip: tile });
+      const report = await run(toDataUrl(buf), tile.width, { offsetY: tile.y, heightPx: tile.height });
+      parts.push({ report });
+    }
   } catch {
     const vp = page.viewportSize();
-    const w = vp?.width ?? width;
+    const w = vp?.width ?? tiles[0].width;
     const buf = await page.screenshot({ type: "png" });
-    report = await run(`data:image/png;base64,${buf.toString("base64")}`, w);
+    parts = [{ report: await run(toDataUrl(buf), w, { offsetY: 0 }) }];
     extra.push("Full-page capture failed; fell back to the first viewport only.");
   }
+  const report = mergeColorReports(parts);
   report.notes.push(...extra);
   return report;
 }

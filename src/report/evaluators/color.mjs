@@ -13,7 +13,8 @@ const hslOf = (hex) => {
   return { h: h * 60, s: s * 100, l: l * 100 };
 };
 
-// ES5 is about yellow text. The band comes from the rule's threshold (hypothesis H21).
+// ES5 is about yellow text marked or worded as a warning (row.warning, from the threshold's roles and marks).
+// The band comes from the rule's threshold (hypothesis H21). Unmarked yellow text is left to RV2.
 // A filter takes the rule and gives a row predicate, or null when its keys are missing.
 const yellowText = (rule) => {
   const t = rule.threshold;
@@ -21,7 +22,7 @@ const yellowText = (rule) => {
   return (row) => {
     if (!/^#[0-9a-f]{6}$/i.test(row.fg ?? "")) return false;
     const { h, s } = hslOf(row.fg);
-    return h >= t.minHue && h <= t.maxHue && s > t.minSaturation;
+    return row.warning === true && h >= t.minHue && h <= t.maxHue && s > t.minSaturation;
   };
 };
 const ROW_FILTERS = { ES5: yellowText };

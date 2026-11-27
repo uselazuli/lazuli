@@ -124,11 +124,66 @@ test("a flat option gets the hints a flat page gets", { skip: noBrowser }, async
   const page = await openTarget(await sharedBrowser(), flatPage, 1440);
   let layout;
   try {
-    layout = await measureLayout(page);
+    layout = await measureLayout(page, { options: true });
   } finally {
     await page.context().close();
   }
   const expected = hints(evaluate(stubs, [{ width: 1440, layout }], MEASURERS));
   assert.deepEqual(expected, ["STUB-L1", "STUB-L2", "STUB-L3"]);
   assert.deepEqual(hints(r.options.find((o) => o.file === "option-2-flat.html").findings), expected);
+});
+
+test("render-options still reads the marks of an option file", { skip: noBrowser }, async () => {
+  const r = await renderSix();
+  const m = r.options.find((o) => o.file === "option-1-bleed.html").measures["1440"];
+  assert.ok(m.blocks.every((b) => b.kind === "block"), JSON.stringify(m.blocks));
+  assert.ok(!m.notes.some((n) => n.includes("data-block marks")), JSON.stringify(m.notes));
+});
+
+test("rendering 390 then 1440 keeps both widths in options.json", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const browser = await sharedBrowser();
+  const first = await renderOptions({ folder, widths: [390], browser, rules: stubs });
+  assert.deepEqual(first.kept, []);
+  assert.deepEqual(first.dropped, []);
+  const firstJson = JSON.parse(JSON.stringify(first));
+  const second = await renderOptions({ folder, widths: [1440], browser, rules: stubs });
+  assert.deepEqual(second.widths, [390, 1440]);
+  assert.deepEqual(second.kept, [390]);
+  assert.deepEqual(second.dropped, []);
+  const json = JSON.parse(await fs.readFile(second.jsonPath, "utf8"));
+  assert.deepEqual(json.widths, [390, 1440]);
+  assert.deepEqual(Object.keys(json.sheets).sort(), ["1440", "390"]);
+  for (const o of json.options) {
+    assert.ok(o.measures["390"] && o.measures["1440"], o.file);
+    assert.ok(o.findings.every((f) => f.width === 390 || f.width === 1440), o.file);
+  }
+  // The kept 390 data is the first run's, file by file; sheet and thumb names carry the width, so the 1440 run overwrote nothing.
+  assert.equal(second.sheets["390"], first.sheets["390"]);
+  await fs.access(first.sheets["390"]);
+  assert.notEqual(second.sheets["1440"], first.sheets["390"]);
+  assert.deepEqual(json.options.map((o) => o.file), firstJson.options.map((o) => o.file));
+  json.options.forEach((o, i) => {
+    const before = firstJson.options[i];
+    assert.ok(Object.keys(before.measures["390"]).length > 0, o.file);
+    assert.deepEqual(o.measures["390"], before.measures["390"], o.file);
+    assert.deepEqual(o.notes["390"], before.notes["390"], o.file);
+    assert.deepEqual(o.findings.filter((f) => f.width === 390), before.findings.filter((f) => f.width === 390), o.file);
+  });
+  for (const o of json.options) {
+    await fs.access(path.join(folder, "thumbs", `${path.basename(o.file, ".html")}-390.png`));
+  }
+});
+
+test("changing an option file name drops the earlier width and says so", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const browser = await sharedBrowser();
+  await renderOptions({ folder, widths: [390], browser, rules: stubs });
+  await fs.rename(path.join(folder, "option-6-split.html"), path.join(folder, "option-7-split.html"));
+  const r = await renderOptions({ folder, widths: [1440], browser, rules: stubs });
+  assert.deepEqual(r.widths, [1440]);
+  assert.deepEqual(r.kept, []);
+  assert.deepEqual(r.dropped, [390]);
+  for (const o of r.options) assert.equal(o.measures["390"], undefined, o.file);
+  assert.deepEqual(Object.keys(r.sheets), ["1440"]);
 });

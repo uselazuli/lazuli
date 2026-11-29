@@ -104,6 +104,26 @@ function decorativeImages(rule, m) {
   );
 }
 
+// CR14: silent without the filter list or without a large image; a hint naming the large images shown recolored.
+function imageTreatment(rule, m) {
+  if (!m.a11y || !Array.isArray(rule.threshold?.filters)) return null;
+  const list = m.a11y.largeImages ?? [];
+  if (list.length === 0) return null;
+  const treated = list.filter((i) => i.treatment);
+  // The measurer reads at most a fixed number of large images; past it the count says so.
+  const read = Number.isFinite(m.a11y.totalLarge) && m.a11y.totalLarge > list.length ? `, of the first ${plural(list.length, "large image")} read` : "";
+  if (treated.length === 0) return makeFinding(rule, m.width, "pass", `No large image is shown recolored by a filter or a blend mode${read}.`);
+  const lines = treated.map((i) => `${clip(i.selector)} (${i.treatment})`);
+  const shown = lines.slice(0, SHOWN).join(", ") + (lines.length > SHOWN ? `, and ${lines.length - SHOWN} more` : "");
+  return makeFinding(
+    rule,
+    m.width,
+    "hint",
+    `${treated.length} large ${treated.length === 1 ? "image is" : "images are"} shown recolored${read}: ${shown}. If one is proof (a customer, a result, the product as received), it may read as staged; keep proof close to the original or declare the treatment.`,
+    lines,
+  );
+}
+
 const who = (e) => `${clip(e.selector)}${e.label ? ` "${clip(e.label, 24)}"` : ""}`;
 
 function focusVisible(rule, m) {
@@ -198,6 +218,7 @@ export const a11yEvaluators = {
   "a11y.names": names,
   "a11y.alt": alt,
   "a11y.decorative-images": decorativeImages,
+  "a11y.image-treatment": imageTreatment,
   "a11y.lang": lang,
   "a11y.title": title,
   "a11y.headings": headings,

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 import { distance, signatureOf } from "../src/measure/signature.mjs";
 import { spawnSync } from "node:child_process";
-import { COMPARE_NOTE, compareDesigns, formatCompare } from "../src/commands/compare-designs.mjs";
+import { COMPARE_NOTE, H1_LINE, compareDesigns, compareOptions, formatCompare, formatCompareOptions } from "../src/commands/compare-designs.mjs";
 
 const sequence = fileURLToPath(new URL("./fixtures/pages/rhythm-sequence.html", import.meta.url));
 const flat = fileURLToPath(new URL("./fixtures/pages/rhythm-flat.html", import.meta.url));
@@ -211,4 +211,68 @@ test("compare-designs --json carries the note next to the number", { skip: noBro
   assert.equal(typeof out.value, "number");
   assert.equal(out.note, COMPARE_NOTE);
   assert.equal(JSON.parse(await fs.readFile(path.join(cwd, ".lazuli", "compare.json"), "utf8")).note, COMPARE_NOTE);
+});
+
+// Three synthetic options copied into a temp folder, with a baseline page outside it.
+async function optionsFolder() {
+  const cwd = await tempCwd();
+  const folder = path.join(cwd, "three options");
+  await fs.mkdir(folder);
+  const src = fileURLToPath(new URL("./fixtures/options/six/", import.meta.url));
+  for (const f of ["option-1-bleed.html", "option-2-flat.html", "option-3-side.html"]) await fs.copyFile(path.join(src, f), path.join(folder, f));
+  return { cwd, folder };
+}
+
+test("compare-designs --options places three fixture options near to far against a baseline", { skip: noBrowser }, async () => {
+  const { cwd, folder } = await optionsFolder();
+  const r = await compareOptions({ folder, baseline: sequence, widths: [1440], cwd, browser: await sharedBrowser() });
+  assert.deepEqual(r.options.map((o) => o.file), ["option-1-bleed.html", "option-2-flat.html", "option-3-side.html"]);
+  assert.equal(r.order.length, 3);
+  const values = r.order.map((f) => r.options.find((o) => o.file === f).value);
+  assert.deepEqual(values, [...values].sort((a, b) => a - b));
+  for (const o of r.options) {
+    assert.equal(typeof o.value, "number");
+    assert.deepEqual(o.widths.map((w) => w.width), [1440]);
+  }
+  assert.equal(r.note, COMPARE_NOTE);
+  assert.equal(r.path, path.join(cwd, ".lazuli", "compare.json"));
+  const text = formatCompareOptions(r);
+  assert.ok(text.includes("Near to far: "), text);
+  assert.ok(text.indexOf("option-1-bleed.html") < text.indexOf("option-2-flat.html"), "file order first");
+});
+
+test("the text names the H1 caveat", () => {
+  const r = { baseline: "b.html", widths: [1440], path: "compare.json", note: COMPARE_NOTE,
+    options: [{ file: "a.html", value: 0.4, widths: [] }, { file: "b2.html", value: 0.1, widths: [] }], order: ["b2.html", "a.html"] };
+  const text = formatCompareOptions(r);
+  assert.ok(text.includes(H1_LINE));
+  assert.ok(text.includes(COMPARE_NOTE));
+  assert.ok(text.includes("Near to far: b2.html 0.1, a.html 0.4"), text);
+});
+
+test("a folder with no html file exits 2 with a message, and a baseline inside the folder is left out", async () => {
+  const cwd = await tempCwd();
+  const empty = path.join(cwd, "empty");
+  await fs.mkdir(empty);
+  await assert.rejects(compareOptions({ folder: empty, baseline: sequence, cwd, browser: untouchable }), (err) => err.code === "COMPARE_INPUT" && err.message === `No .html option file in ${empty}.`);
+  const bin = fileURLToPath(new URL("../bin/lazuli.mjs", import.meta.url));
+  const r = spawnSync(process.execPath, [bin, "compare-designs", "--options", empty, "--baseline", sequence], { encoding: "utf8", cwd });
+  assert.equal(r.status, 2);
+  assert.ok(r.stderr.includes("No .html option file"));
+});
+
+test("--options reads one width, 1440, by default, and takes a height", { skip: noBrowser }, async () => {
+  const { cwd, folder } = await optionsFolder();
+  const r = await compareOptions({ folder, baseline: sequence, cwd, height: 844, browser: await sharedBrowser() });
+  assert.deepEqual(r.widths, [1440]);
+  assert.equal(r.height, 844);
+  assert.ok(r.options.every((o) => o.widths.length === 1 && o.widths[0].width === 1440));
+  await assert.rejects(compareOptions({ folder, baseline: sequence, cwd, height: 50, browser: untouchable }), (err) => err.code === "HEIGHT_INPUT");
+});
+
+test("compare-designs --height without --options exits 2", () => {
+  const bin = fileURLToPath(new URL("../bin/lazuli.mjs", import.meta.url));
+  const r = spawnSync(process.execPath, [bin, "compare-designs", flat, "--baseline", sequence, "--height", "844"], { encoding: "utf8" });
+  assert.equal(r.status, 2);
+  assert.ok(r.stderr.includes("--height goes with --options"));
 });

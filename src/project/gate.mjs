@@ -1,6 +1,7 @@
 import path from "node:path";
 import { toUrl } from "../browser.mjs";
 import { isStale, readEdits } from "./edits.mjs";
+import { isOptionsGoal } from "./lazuli-md.mjs";
 import { matchGoals, targetKey } from "./match.mjs";
 import { findCapture, readRecords } from "./records.mjs";
 
@@ -63,6 +64,12 @@ export async function gateStatus({ cwd = process.cwd(), md, target }) {
     if (!g.target) {
       goals.push({ piece: g.piece, target: null, status: "no-target", verdict: null, reviewedAt: null, reviewer: null });
       notes.push(`"${g.piece}" has no Target, so Lazuli cannot check it; check it by hand.`);
+      continue;
+    }
+    // An options goal covers option files; an option review never counts for the page.
+    if (isOptionsGoal(g)) {
+      goals.push({ piece: g.piece, target: g.target, status: "options", verdict: null, reviewedAt: null, reviewer: null });
+      notes.push(`"${g.piece}" covers option files (${g.target}); options are not gated. Give the chosen page its own goal.`);
       continue;
     }
     const key = targetKey(g.target, root);
@@ -129,7 +136,8 @@ export async function gateStatus({ cwd = process.cwd(), md, target }) {
     }
   }
 
-  const gated = new Set(goals.filter((g) => g.target).map((g) => norm(g.piece)));
+  const isGated = (g) => g.target && g.status !== "options";
+  const gated = new Set(goals.filter(isGated).map((g) => norm(g.piece)));
   const tryingBreaks = [];
   for (const b of md?.breaks ?? []) {
     if (b.status === "trying" && gated.has(norm(b.piece)) && !tryingBreaks.some((t) => norm(t.rule) === norm(b.rule) && norm(t.piece) === norm(b.piece))) {
@@ -140,8 +148,9 @@ export async function gateStatus({ cwd = process.cwd(), md, target }) {
   if (urlChecked) {
     notes.push("A URL target is checked for freshness only from edits the hook recorded; a change made outside the agent is not seen.");
   }
-  const gatedGoals = goals.filter((g) => g.target);
-  if (gatedGoals.length === 0) {
+  const gatedGoals = goals.filter(isGated);
+  // With only options goals, their note already says why nothing is gated.
+  if (gatedGoals.length === 0 && !goals.some((g) => g.status === "options")) {
     if (target && (md?.goals ?? []).length > 0) {
       items.push(`No goal in LAZULI.md has this Target: ${target}`);
     } else {

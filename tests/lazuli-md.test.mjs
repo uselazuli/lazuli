@@ -4,7 +4,7 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { emptyBrand, isAssetGoal, parseLazuliMd, parseSizes, readLazuliMd } from "../src/project/lazuli-md.mjs";
+import { emptyBrand, isAssetGoal, isOptionsGoal, parseLazuliMd, parseSizes, readLazuliMd } from "../src/project/lazuli-md.mjs";
 
 const TEMPLATE = fileURLToPath(new URL("../templates/LAZULI.md", import.meta.url));
 
@@ -63,8 +63,8 @@ test("goals and breaks parse", () => {
       { piece: "Pricing", target: null, understand: "the plans", feel: "fair", do: "pick one", rhythm: null, size: null },
     ],
     breaks: [
-      { rule: "PA4", piece: "Home", effect: "louder hero", check: "weight map", status: "kept" },
-      { rule: "RV2", piece: "Pricing", effect: "tension", check: "eyes", status: "trying" },
+      { rule: "PA4", piece: "Home", effect: "louder hero", check: "weight map", status: "kept", target: null },
+      { rule: "RV2", piece: "Pricing", effect: "tension", check: "eyes", status: "trying", target: null },
     ],
     problems: [],
   });
@@ -155,8 +155,8 @@ test("decisions parse with followed and broken", () => {
   ].join("\n");
   const parsed = parseLazuliMd(text);
   assert.deepEqual(parsed.decisions, [
-    { decision: "Calmer hero", piece: "Home", goal: "feel calm", rule: "PA4", action: "followed", measure: "weight map, hero 31%" },
-    { decision: "Louder price", piece: "Pricing", goal: "do pick one", rule: "RV2", action: "broken", measure: "eyes" },
+    { decision: "Calmer hero", piece: "Home", goal: "feel calm", rule: "PA4", action: "followed", measure: "weight map, hero 31%", target: null },
+    { decision: "Louder price", piece: "Pricing", goal: "do pick one", rule: "RV2", action: "broken", measure: "eyes", target: null },
   ]);
   assert.deepEqual(parsed.problems, []);
 });
@@ -510,4 +510,88 @@ test("LAZULI.md with an accepted decision and a none decision parses with no pro
   const parsed = parseLazuliMd(text);
   assert.deepEqual(parsed.problems, []);
   assert.deepEqual(parsed.decisions.map((d) => [d.rule, d.action]), [["TR1", "accepted"], ["none", "none"]]);
+});
+
+test("a 1.0.1 LAZULI.md parses with no new problem", async () => {
+  const parsed = parseLazuliMd(await readFile(fileURLToPath(new URL("./fixtures/lazuli-md/filled-1.0.1.md", import.meta.url)), "utf8"));
+  assert.deepEqual(parsed.problems, []);
+  assert.deepEqual(parsed.goals.map((g) => [g.piece, g.target, isOptionsGoal(g)]), [["Home", "./index.html", false], ["Open Graph", "./og.html", false]]);
+  assert.deepEqual(parsed.breaks, [{ rule: "PA11", piece: "Home", effect: "a dark sea band on top anchors the page", check: "check-design on ./index.html and a separate reviewer", status: "trying", target: null }]);
+  assert.deepEqual(parsed.decisions, [{ decision: "Grid: twelve columns, the wave crosses them", piece: "Home", goal: "calm", rule: "UG1", action: "followed", measure: "the options sheet", target: null }]);
+});
+
+test("a break and a decision read an optional Target; a goal with * is an options goal", () => {
+  const text = [
+    "## Goals",
+    "",
+    "- Piece: Options",
+    "  - Target: ./options/*.html",
+    "",
+    "## Breaks",
+    "",
+    "- Rule: PA11",
+    "  - Piece: Options",
+    "  - Target: ./options/a.html",
+    "  - Effect: e",
+    "  - Check: c",
+    "  - Status: trying",
+    "",
+    "## Decisions",
+    "",
+    "- Decision: d",
+    "  - Piece: Options",
+    "  - Target: ./options/b.html",
+    "  - Goal: g",
+    "  - Rule: none",
+    "  - Measure: m",
+    "",
+  ].join("\n");
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.problems, []);
+  assert.equal(isOptionsGoal(parsed.goals[0]), true);
+  assert.equal(isOptionsGoal({ piece: "Home", target: "./index.html" }), false);
+  assert.equal(isOptionsGoal({ piece: "Loose", target: null }), false);
+  assert.equal(parsed.breaks[0].target, "./options/a.html");
+  assert.equal(parsed.decisions[0].target, "./options/b.html");
+});
+
+test("a glob in a break or decision Target and an options goal that is not a relative path are problems", () => {
+  const text = [
+    "## Goals",
+    "",
+    "- Piece: Far",
+    "  - Target: https://example.com/options/*.html",
+    "- Piece: Abs",
+    "  - Target: /work/options/*.html",
+    "- Piece: Url",
+    "  - Target: file:///work/options/*.html",
+    "- Piece: Near",
+    "  - Target: options/*.html",
+    "",
+    "## Breaks",
+    "",
+    "- Rule: PA11",
+    "  - Piece: Near",
+    "  - Target: ./options/*.html",
+    "  - Effect: e",
+    "  - Check: c",
+    "  - Status: trying",
+    "",
+    "## Decisions",
+    "",
+    "- Decision: d",
+    "  - Piece: Near",
+    "  - Target: options/*.html",
+    "  - Goal: g",
+    "  - Rule: none",
+    "  - Measure: m",
+    "",
+  ].join("\n");
+  assert.deepEqual(parseLazuliMd(text).problems, [
+    'Goal "Far": Target https://example.com/options/*.html covers option files but is not a relative path, so it matches no file',
+    'Goal "Abs": Target /work/options/*.html covers option files but is not a relative path, so it matches no file',
+    'Goal "Url": Target file:///work/options/*.html covers option files but is not a relative path, so it matches no file',
+    "Break PA11: Target ./options/*.html holds a *, but a break names one file, so it never applies",
+    'Decision "d": Target options/*.html holds a *, but a decision names one file, so it never applies',
+  ]);
 });

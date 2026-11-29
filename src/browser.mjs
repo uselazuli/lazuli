@@ -113,9 +113,10 @@ export function cdpSession(page) {
 }
 
 // Callers close the returned page's context via page.context().close().
+// opts.height: the viewport height in px, VIEWPORT_HEIGHT when not given.
 export async function openTarget(browser, target, width, opts = {}) {
   const context = await browser.newContext({
-    viewport: { width, height: VIEWPORT_HEIGHT },
+    viewport: { width, height: opts.height ?? VIEWPORT_HEIGHT },
     // The measurers load the screenshot back into the page as a data: image; a strict CSP would block it.
     bypassCSP: true,
     ...(opts.still === true ? { reducedMotion: "reduce" } : {}),

@@ -1,15 +1,35 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { openBrowser, openTarget, resolveTarget } from "../browser.mjs";
+import { VIEWPORT_HEIGHT, openBrowser, openTarget, resolveTarget } from "../browser.mjs";
+import { FULL_PAGE_CAP_PX } from "./capture.mjs";
 import { MEASURERS, measurersFor } from "../measure/registry.mjs";
 import { KIT_RULES_DIR, loadKit } from "../rules/load.mjs";
 import { evaluate } from "../report/evaluate.mjs";
 import { noteGuessChanges } from "../report/evaluators/weight.mjs";
-import { emptyBrand, isAssetGoal, readLazuliMd } from "../project/lazuli-md.mjs";
+import { emptyBrand, isAssetGoal, isOptionsGoal, readLazuliMd } from "../project/lazuli-md.mjs";
 import { AssetInputError, assetDir, assetOfType, loadAssetBytes, resolveAsset } from "../measure/asset.mjs";
-import { applyBreaks, matchGoals, sameTarget } from "../project/match.mjs";
+import { applyBreaks, applyDeclarations, matchGoals, sameTarget } from "../project/match.mjs";
 import { gateStatus } from "../project/gate.mjs";
 import { makeBlindFolder, removeBlindFolder } from "../project/blind.mjs";
+
+// Technical limits of the viewport height in px, not rules: below 100 px no page lays out as a screen, and
+// above the full-page capture cap (FULL_PAGE_CAP_PX) a first view would be taller than anything the kit captures.
+// capture.mjs imports this file, so the cap is read when called, never while this module loads.
+export const MIN_HEIGHT_PX = 100;
+export const maxHeightPx = () => FULL_PAGE_CAP_PX;
+
+export class HeightInputError extends Error {
+  constructor() {
+    super(`--height needs a whole number of px from ${MIN_HEIGHT_PX} to ${maxHeightPx()}.`);
+    this.name = "HeightInputError";
+    this.code = "HEIGHT_INPUT";
+  }
+}
+
+// A height is a whole number from MIN_HEIGHT_PX to maxHeightPx(); anything else is refused, never turned into the default.
+export function checkHeight(height) {
+  if (height !== undefined && !(Number.isInteger(height) && height >= MIN_HEIGHT_PX && height <= maxHeightPx())) throw new HeightInputError();
+}
 
 export class UnknownAreaError extends Error {
   constructor(name, known) {
@@ -60,14 +80,14 @@ export function areaCoverage(areas, rules, measurers, { failed = new Set(), site
 
 // Opens every screen at one width and runs the site measurers on them. A screen that cannot be opened
 // stops the site measurers at that width with an error naming it. Every context closes in finally.
-async function measureSite({ browser, screens, width, cwd, siteMeasurers, rules, goals }) {
-  const m = { width, errors: {} };
+async function measureSite({ browser, screens, width, height, cwd, siteMeasurers, rules, goals }) {
+  const m = { width, height, errors: {} };
   const pages = [];
   try {
     let failure = null;
     for (const target of screens) {
       try {
-        pages.push({ target, page: await openTarget(browser, target, width, { cwd }) });
+        pages.push({ target, page: await openTarget(browser, target, width, { cwd, height }) });
       } catch (err) {
         failure = `Screen ${target} could not be opened: ${String(err?.message ?? err).split("\n")[0]}`;
         break;
@@ -246,6 +266,8 @@ export async function checkDesign({
   screens: more = [],
   site = false,
   widths = [1440, 768, 390],
+  // The viewport height of every page this run opens, in px.
+  height = VIEWPORT_HEIGHT,
   out = ".lazuli/report.json",
   // A second file the report is also written to (CLI --out); the report at `out` is always written.
   copyTo,
@@ -259,6 +281,7 @@ export async function checkDesign({
   // Review sheets (the chart sheet) are written unless the post-edit hook turned them off (LAZULI_SHEETS=off).
   sheets = process.env.LAZULI_SHEETS !== "off",
 }) {
+  checkHeight(height);
   if (asset !== undefined) {
     return checkAsset({ asset, sizes, target, more, out, copyTo, cwd, givenBrowser, registered, allMeasurers, wanted });
   }
@@ -282,8 +305,8 @@ export async function checkDesign({
   const md = await readLazuliMd(cwd);
   const goals = matchGoals(md, target, cwd);
   // The distinct screens, in order: the target, the other targets given, then with --site the Target of
-  // every goal that is a page (a derived piece or a symbol is not a screen). The same page written two ways counts once.
-  const fromGoals = site ? (md?.goals ?? []).filter((g) => g.target && !isAssetGoal(g)) : [];
+  // every goal that is a page (a derived piece, a symbol or a folder of options is not a screen). The same page written two ways counts once.
+  const fromGoals = site ? (md?.goals ?? []).filter((g) => g.target && !isAssetGoal(g) && !isOptionsGoal(g)) : [];
   const candidates = [...more, ...fromGoals.map((g) => g.target)];
   const screens = [target];
   for (const s of candidates) if (!screens.some((x) => sameTarget(x, s, cwd))) screens.push(s);
@@ -317,6 +340,7 @@ export async function checkDesign({
         width,
         target,
         goals,
+        brand: md?.brand ?? emptyBrand(),
         once,
         cwd,
         sheets,
@@ -324,14 +348,14 @@ export async function checkDesign({
         // bare and prepare: a raw open with an init script and a route (the motion recorder); noScript and
         // navigate: a script-free open whose document the caller serves (the extreme case pages).
         openPage: async (opts = {}) => {
-          const p = await openTarget(browser, target, opts.width ?? width, { still: opts.still, bare: opts.bare, prepare: opts.prepare, noScript: opts.noScript, navigate: opts.navigate, cwd });
+          const p = await openTarget(browser, target, opts.width ?? width, { still: opts.still, bare: opts.bare, prepare: opts.prepare, noScript: opts.noScript, navigate: opts.navigate, cwd, height });
           opened.push(p.context());
           return p;
         },
       };
-      const page = await openTarget(browser, target, width, { cwd });
+      const page = await openTarget(browser, target, width, { cwd, height });
       try {
-        const m = { width, errors: {} };
+        const m = { width, height, errors: {} };
         for (const measurer of pageMeasurers) {
           try {
             // ctx.rules: the selected rules whose measure is one of this measurer's ids.
@@ -350,19 +374,19 @@ export async function checkDesign({
     // Site measurers compare the screens after the page phase, once per width.
     if (siteMeasurers.length > 0 && screens.length >= 2) {
       for (const width of widths) {
-        siteMeasures.push(await measureSite({ browser, screens, width, cwd, siteMeasurers, rules, goals }));
+        siteMeasures.push(await measureSite({ browser, screens, width, height, cwd, siteMeasurers, rules, goals }));
       }
     }
   } finally {
     for (const c of opened) await c.close().catch(() => {});
     if (!givenBrowser) await browser.close();
   }
-  return summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out, copyTo });
+  return summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out, copyTo, viewportHeight: height });
 }
 
 // Coverage, findings, breaks and recorded effects of a run, written to the report file. kind and asset are set
 // on an asset run.
-async function summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out, copyTo, kind = null, asset }) {
+async function summarize({ kit, chosen, rules, measurers, registered, measures, siteMeasures, siteMeasurers, screens, siteShort, siteSkipped, md, goals, target, cwd, out, copyTo, kind = null, asset, viewportHeight }) {
   const failedNames = new Set([...measures, ...siteMeasures].flatMap((m) => Object.keys(m.errors)));
   const areas = areaCoverage(chosen, rules, measurers, { failed: failedNames, siteSkipped: siteShort, kind, all: registered });
   // The site measurers that did not run for want of a second screen, named in the report: every one when more
@@ -380,10 +404,19 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
   // Every kit and project rule id counts as known, not only the selected areas, so --area never makes a break look misspelled.
   // Site findings carry the screens they compare. A guessed main action that differs between widths says so.
   const siteFindings = evaluate(rules, siteMeasures, siteMeasurers).map((f) => ({ ...f, screens: [...screens] }));
-  const { findings, applied, unapplied: allUnapplied } = applyBreaks([...noteGuessChanges(evaluate(rules, measures, measurers), measures), ...siteFindings], md?.breaks ?? [], goals, kit.rules, new Set(kit.rules.map((r) => r.id)));
+  const broken = applyBreaks([...noteGuessChanges(evaluate(rules, measures, measurers), measures), ...siteFindings], md?.breaks ?? [], goals, kit.rules, new Set(kit.rules.map((r) => r.id)), target, cwd);
+  const { applied, unapplied: allUnapplied } = broken;
+  // A declared move (UC9 for UR3) changes a hint only where the finding measured the move.
+  const { findings, applied: declarations } = applyDeclarations(broken.findings, md, goals, kit.rules, target, cwd);
   // With --area, a break on a rule of an area that was not selected has no findings here, which is not a fault of the break.
   const selected = new Set(rules.map((r) => r.id.toLowerCase()));
-  const unapplied = allUnapplied.filter((u) => !(u.reason.startsWith("no fail or hint") || u.reason === "not measured by check-design") || selected.has(String(u.rule).trim().toLowerCase()));
+  // A break on a move that declared a finding did its work, so it is not listed as unapplied.
+  const declaredBy = (u) => declarations.some((d) => d.by === "break" && d.move.toLowerCase() === String(u.rule).trim().toLowerCase() && d.piece === u.piece);
+  // A break on a move that a finding read here, where the move did not hold, was measured: it says so.
+  const readNotHeld = (u) => findings.some((f) => Object.entries(f.moves ?? {}).some(([move, read]) => move.toLowerCase() === String(u.rule).trim().toLowerCase() && read?.holds === false));
+  const unapplied = allUnapplied
+    .filter((u) => (!(u.reason.startsWith("no fail or hint") || u.reason === "not measured by check-design") || selected.has(String(u.rule).trim().toLowerCase())) && !declaredBy(u))
+    .map((u) => (u.reason === "not measured by check-design" && readNotHeld(u) ? { ...u, reason: "the move was read and did not hold on this page" } : u));
   // A records file that cannot be read never stops the measuring: the goals just show no recorded check.
   let effects = [];
   const problems = [...(md?.problems ?? [])];
@@ -397,6 +430,7 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
   const result = {
     target,
     ...(asset ? { asset } : {}),
+    ...(viewportHeight ? { viewportHeight } : {}),
     screens,
     areas,
     findings,
@@ -411,6 +445,7 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
     effects,
     unmatchedGoals: (md?.goals.length ?? 0) - goals.length,
     breaks: applied,
+    declarations,
     unappliedBreaks: unapplied,
     problems,
     projectProblems: kit.projectProblems,

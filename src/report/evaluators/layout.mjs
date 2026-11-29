@@ -44,6 +44,14 @@ function emptySpace(rule, m) {
   return makeFinding(rule, m.width, "pass", `Empty space gathers in part of the first view (the emptiest and fullest areas differ by ${pct(r.emptySpread)}).`, evidence);
 }
 
+// UC9 read through UR3: the pair of the two largest blocks leads the rest at the UR3 cutoff applied to the
+// pair. With no third block nothing shows the pair leading, so the move does not hold.
+function tensionPair(f, cutoff) {
+  const space = f.pairGapPx === null ? "" : f.pairGapPx < 0 ? `; they overlap by ${-f.pairGapPx} px` : `; ${f.pairGapPx} px apart`;
+  if (f.pairLead === null) return { holds: false, detail: `the first view has only two blocks, ${f.selector} and ${f.second}, so no third block shows the pair leading${space}` };
+  return { holds: f.pairLead >= cutoff, detail: `the two largest blocks, ${f.selector} and ${f.second}, lead the rest at ${f.pairLead}x the third (cutoff ${cutoff}x)${space}` };
+}
+
 function focalPoint(rule, m) {
   const r = m.layout;
   const t = rule.threshold;
@@ -52,7 +60,8 @@ function focalPoint(rule, m) {
   if (f.dominance === null) return makeFinding(rule, m.width, "pass", `The first view has one block, ${f.selector}.`);
   const evidence = [`${f.selector}: ${f.dominance}x the next largest block, center at ${pct(f.x)} across and ${pct(f.y)} down`];
   if (f.dominance < t.minDominance) {
-    return makeFinding(rule, m.width, "hint", `No block leads the first view: the largest is ${f.dominance}x the next (cutoff ${t.minDominance}x).`, evidence);
+    const hint = makeFinding(rule, m.width, "hint", `No block leads the first view: the largest is ${f.dominance}x the next (cutoff ${t.minDominance}x).`, evidence);
+    return f.second ? { ...hint, moves: { UC9: tensionPair(f, t.minDominance) } } : hint;
   }
   return makeFinding(rule, m.width, "pass", `${f.selector} leads the first view at ${f.dominance}x the next block.`, evidence);
 }

@@ -38,8 +38,8 @@ The procedures below call these through the CLI (see "Running the CLI"). They ar
 | `record-review` | Stores a reviewer verdict for a capture after checking it judges every goal of the page. |
 | `check-goals` | Reports each goal's recorded check (met, partly, missed, stale or not checked) and whether the gate passes. |
 | `draft-memo` | Gathers decisions, breaks, first looks and verdicts per goal into a draft for explain-decisions, and lists the gaps. |
-| `render-options` | Renders 6 to 9 option HTML files, measures each and writes one contact sheet per width, with no ranking. |
-| `compare-designs` | Reports the structural distance of a page from a baseline made without the kit, per width, with no verdict (hypothesis H1). |
+| `render-options` | Renders 6 to 9 option HTML files, measures each and writes one contact sheet per width, with no ranking. `--height <px>` sets the viewport height and `--screens <n>` shows the first n screens in each thumbnail, and `--baseline <page>` adds each option's distance from that page to its label. |
+| `compare-designs` | Reports the structural distance of a page from a baseline made without the kit, per width, with no verdict (hypothesis H1). `--options <folder>` places each option file of a folder from near to far against the baseline. |
 | `map-page` | Maps one step of a simulated task, read only: screenshots and a numbered list of what can be used, stopping at forms and checkout off local targets. |
 | `record-task` | Stores the tester's answer for the last mapped step of a simulated task and prints the next step, or closes the task with counts. |
 
@@ -82,6 +82,8 @@ A goal is one entry per piece. The optional `Target:` line names the page it app
 
 A derived piece (a social post, an Open Graph image, a favicon set, a presentation cover) is a goal with a `Size:` line: the canvas in pixels, `1200x630`, or square sizes `16, 32, 180, 512`. A goal with a `Size:` or a symbol or image `Target:` is not a screen, so `--site` and the post-edit hook leave it out.
 
+For the options stage, one goal can cover the folder of option files: a `*` in its `Target:` (`Target: ./.lazuli/options/home/*.html`) matches any file name in that one folder. It is never a screen and never gated, because an option review never counts for the page: the chosen page gets its own goal.
+
 `## Brand` holds the Brand tokens, one bullet each, anywhere in the section. Every color, font and symbol of a derived piece is read from these lines; prose around them is ignored, and a token line that cannot be read is named as a problem:
 
 ```
@@ -97,9 +99,10 @@ A color is an optional name and a hex. One Symbol line is the main symbol; a sim
 1. Read `LAZULI.md`. List the screens or pieces in play.
 2. For each one, get three short statements: what people must understand, feel and do (write `Do` as a task a person can try on that page, for example `book a first visit`), and the page it lives on if there is one (`Target:`). For a page that scrolls, ask for the rhythm map too: one `Rhythm:` line under the piece, one beat per section from top to bottom, each `breathe`, `steady`, `accelerate` or `climax`, separated by commas, with exactly one `climax` (for example `- Rhythm: breathe, steady, accelerate, climax, breathe`). Ask all questions in one batch.
 3. Write them under `## Goals`, one entry per piece, in the format above. In delegate mode, propose them from the brief, state the assumptions, and write them.
+4. When a goal line changes later (`Understand`, `Feel`, `Do`, `Target`, `Rhythm`), log it with `lazuli record-decision --rule none --decision "<Field> changed: was <old>; now <new>. <reason>"`, so `explain-decisions` can say why the goal moved.
 
 ## check-design
-Run `node "<KIT_PATH>/bin/lazuli.mjs" check-design <url-or-html-path>` (see "Running the CLI"). Options: `--width 1440,390`, `--area color` (a comma list; an unknown name exits 2 and lists the known areas), `--json`, `--out <file>` (also writes the report there; `.lazuli/report.json` is still written). More screens of the same product follow the first target (`check-design ./index.html ./about.html`); `--site` adds the `Target` line of every page goal in `LAZULI.md` (not the pieces and symbols), since those are the screens of one product. Page findings stay for the first target; findings that compare screens are marked "across N screens". With `--site` and fewer than two distinct screens it exits 2. `LAZULI_RULES_DIR` points the CLI at another rules folder; it is a debugging switch, so leave it unset in normal work.
+Run `node "<KIT_PATH>/bin/lazuli.mjs" check-design <url-or-html-path>` (see "Running the CLI"). Options: `--width 1440,390`, `--height <px>` (the viewport height, 100 to 10000, 900 by default; `--height 844` reads a phone's first view; not with `--asset`), `--area color` (a comma list; an unknown name exits 2 and lists the known areas), `--json`, `--out <file>` (also writes the report there; `.lazuli/report.json` is still written). More screens of the same product follow the first target (`check-design ./index.html ./about.html`); `--site` adds the `Target` line of every page goal in `LAZULI.md` (not the pieces and symbols), since those are the screens of one product. Page findings stay for the first target; findings that compare screens are marked "across N screens". With `--site` and fewer than two distinct screens it exits 2. `LAZULI_RULES_DIR` points the CLI at another rules folder; it is a debugging switch, so leave it unset in normal work.
 
 `check-design --asset <file-or-url>` checks one symbol or derived piece instead of a page: an SVG, PNG or ICO is a symbol; an HTML file, or a PNG, JPG or WebP with a size, is a piece. A piece takes its sizes from the `Size:` line of its goal or from `--size 1200x630`. Only the areas with a rule the asset measurers read are reported (unless `--area` names others); the report reads `Asset:` and `Sizes:` and lists the `Files written:`, and a finding's width is a size label such as `1200x630`. It takes no page target, `--site` or `--width`; a piece with no size exits 2 naming the line to write. A piece or a symbol is delivered like a page: `capture` it and have it reviewed (review-design) before check-goals counts its goal; `--asset` measures it but is not that review.
 
@@ -128,7 +131,7 @@ Full procedure: procedures/create.md
 ## show-options
 1. Needs an idea in `LAZULI.md`; without one, write it first (create step 2).
 2. Write 6 to 9 option files from the template of `lazuli-ui-composition`, each a different composition (moves or grid, not colors), naming its moves by UC id.
-3. `render-options <folder> --width 1440`, then open the sheet (the option canvas is one first view, 1440 px wide; 390 px with `--width 390` when `## Audience` names a phone). It measures scale, empty space and focal point and never ranks; name the tension in words.
+3. `render-options <folder> --width 1440`, then open the sheet (the option canvas is one first view, 1440 px wide; 390 px with `--width 390 --height 844` when `## Audience` names a phone). It measures scale, empty space and focal point and never ranks; name the tension in words.
 4. Director waits for the choice. Delegate chooses and says why. Log it with `record-decision`, one call per rule id, each with its own decision text (the same text replaces the earlier entry); a pushed move or a broken grid goes through `break-a-rule` first.
 Full procedure: procedures/show-options.md
 
@@ -165,7 +168,7 @@ Each rule has `when_to_break` and `break_effect`. To break one:
 4. Director mode: ask the person before applying. Delegate mode: apply the break only if the check passes.
 5. Record it with `record-break`, then run the check after applying:
    `node "<KIT_PATH>/bin/lazuli.mjs" record-break --rule PA2 --piece "checkout page" --effect "the black block makes the payment button feel heavy and final" --check "check-design on ./checkout.html, plus a short test with people from the audience" --status trying`
-6. Entries under `## Breaks` are written and changed only with `record-break`, never by hand. `--rule` takes one id or a comma list (`--rule PA11,RV9`), one entry per id; when a rule shares its measure with others, the command names them, because the same finding is reported under each id. `--status` is `trying`, `kept` or `reverted`; call it again for the same rule and piece to change the status. The entry it writes looks like this:
+6. Entries under `## Breaks` are written and changed only with `record-break`, never by hand. `--rule` takes one id or a comma list (`--rule PA11,RV9`), one entry per id; when a rule shares its measure with others, the command names them, because the same finding is reported under each id. `--status` is `trying`, `kept` or `reverted`; call it again for the same rule and piece to change the status. `--target <file>` limits the entry to one file the piece covers (one option of a folder goal), written relative to the project folder; a file outside the piece or a glob is refused; `record-decision` takes it too. The entry it writes looks like this:
    ```
    - Rule: PA2
      - Piece: checkout page

@@ -323,7 +323,14 @@ export async function measureA11y(page, ctx) {
 
   const minSidePx = thresholdOf(ctx, "a11y.decorative-images")?.minSidePx;
 
+  const treatRule = thresholdOf(ctx, "a11y.image-treatment");
+  const treatment = treatRule && Array.isArray(treatRule.filters) ? { filters: treatRule.filters, blends: treatRule.blends === true } : null;
+  if (treatment && !Number.isFinite(minSidePx)) {
+    notes.push("Treated images were not read: the large image size comes from rule AP6, which was not part of this run.");
+  }
+
   const opts = {
+    treatment,
     globalKey: GLOBAL_KEY,
     minPx: Number.isFinite(minPx) ? minPx : null,
     maxTargets: MAX_TARGETS,
@@ -372,6 +379,7 @@ export async function measureA11y(page, ctx) {
       genericLinks: ax.genericLinks,
       targets: parts.targets,
       largeImages: parts.largeImages,
+      totalLarge: parts.totalLarge,
       focus,
       reflow,
       textSpacing,

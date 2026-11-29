@@ -9,6 +9,7 @@ import { parse, stringify } from "yaml";
 import { openTarget } from "../src/browser.mjs";
 import { checkDesign } from "../src/commands/check-design.mjs";
 import { measureExtreme } from "../src/measure/extreme.mjs";
+import { extremeEvaluators } from "../src/report/evaluators/extreme.mjs";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 
 const DIR = fileURLToPath(new URL("./fixtures/extreme/", import.meta.url));
@@ -124,12 +125,88 @@ async function settled(counts) {
   for (let i = 0; i < 50 && counts.opened !== counts.closed; i++) await new Promise((r) => setTimeout(r, 100));
 }
 
+// A growth reading as the measurer writes it, for the evaluator alone.
+const grown = (breaks) => ({ width: 1440, extreme: { cases: { growth: { ran: true, breaks: { overflowX: null, spills: [], cut: [], lost: [], overlaps: [], wide: [], restBleeds: 0, ...breaks } } } } });
+const t = (id, selector, text, bleedsAtRest = false, extra = {}) => ({ id, selector, text, bleedsAtRest, ...extra });
+
+test("CR7 evidence has one line per element", () => {
+  const a = t("4", "h2.title", "Plans");
+  const b = t("9", "p.lede", "Pick one");
+  const w = t("2", "h1.word", "2026", true);
+  const f = extremeEvaluators["extreme.growth"](ruleFor("extreme.growth"), grown({
+    overflowX: 120,
+    spills: [a],
+    cut: [{ ...a, cut: "ellipsis" }, { ...b, cut: "cut" }],
+    overlaps: [[a, b]],
+    wide: [w, a],
+    restBleeds: 1,
+  }));
+  assert.equal(f.level, "hint");
+  assert.equal(f.message, `With ${GROWTH}, things break at 1440 px: the page scrolls sideways by 120 px, 1 text spills out of its box, 2 texts are cut, 1 pair of texts overlaps. (hypothesis H7, content)`);
+  assert.deepEqual(f.evidence, [
+    'h2.title "Plans": spills, cut with an ellipsis, overlaps "Pick one", runs past the right edge',
+    'p.lede "Pick one": cut, overlaps "Plans"',
+    'h1.word "2026": runs past the right edge (bleeds at rest)',
+  ]);
+  assert.deepEqual(f.moves, { UC1: { holds: false, detail: "2 of 3 elements that break do not bleed at rest: h2.title, p.lede" } });
+});
+
+test("UC1 holds when every element that breaks bleeds at rest, and is not read when nothing bleeds", () => {
+  const rule = ruleFor("extreme.growth");
+  const w = t("2", "h1.word", "2026", true);
+  const only = extremeEvaluators["extreme.growth"](rule, grown({ overflowX: 200, wide: [w], restBleeds: 1 }));
+  assert.equal(only.level, "hint");
+  assert.deepEqual(only.evidence, ['h1.word "2026": runs past the right edge (bleeds at rest)']);
+  assert.deepEqual(only.moves, { UC1: { holds: true, detail: "the elements that break are the ones that already bleed at rest: h1.word" } });
+  // A sideways scroll no listed element accounts for does not hold.
+  const unnamed = extremeEvaluators["extreme.growth"](rule, grown({ overflowX: 200, restBleeds: 1 }));
+  assert.deepEqual(unnamed.moves, { UC1: { holds: false, detail: "no element was named for the sideways scroll" } });
+  const unexplained = extremeEvaluators["extreme.growth"](rule, grown({ overflowX: 200, spills: [w], restBleeds: 1 }));
+  assert.deepEqual(unexplained.moves, { UC1: { holds: false, detail: "no element was named for the sideways scroll" } });
+  // A page that hides its sideways overflow does not scroll: the clipped extent is said apart and gates the move.
+  const clipped = extremeEvaluators["extreme.growth"](rule, grown({ clippedX: 300, wide: [w], restBleeds: 1 }));
+  assert.equal(clipped.message, `With ${GROWTH}, things break at 1440 px: 300 px of text runs past the clipped right edge. (hypothesis H7, content)`);
+  assert.deepEqual(clipped.moves, { UC1: { holds: true, detail: "the elements that break are the ones that already bleed at rest: h1.word" } });
+  const clippedUnnamed = extremeEvaluators["extreme.growth"](rule, grown({ clippedX: 300, restBleeds: 1 }));
+  assert.deepEqual(clippedUnnamed.moves, { UC1: { holds: false, detail: "no element was named for the text past the clipped right edge" } });
+  // A page where nothing bleeds at rest does not show the move: no reading, so a declaration says it was not measured.
+  for (const restBleeds of [0, null, undefined]) {
+    const none = extremeEvaluators["extreme.growth"](rule, grown({ cut: [t("4", "p.a", "A", false, { cut: "cut" })], restBleeds }));
+    assert.equal(none.level, "hint");
+    assert.equal(none.moves, undefined, String(restBleeds));
+  }
+  assert.equal(extremeEvaluators["extreme.growth"](rule, grown({ restBleeds: 1 })).moves, undefined, "a pass reads no move");
+});
+
+test("bleed-word: the growth and long-text hints name only the bleeding word", { skip: noBrowser, timeout: 120000 }, async () => {
+  const result = await run("bleed-word.html");
+  for (const measure of ["extreme.growth", "extreme.long-text"]) {
+    const f = findingOf(result, measure);
+    assert.equal(f?.level, "hint", show(result));
+    // html hides the overflow: the page cannot scroll, so the grown word is read past the clipped edge.
+    assert.match(f.message, /things break at 1440 px: \d+ px of text runs past the clipped right edge\. /);
+    assert.ok(!f.message.includes("scrolls sideways"), f.message);
+    assert.deepEqual(f.evidence, ['h1.word "2026": runs past the right edge (bleeds at rest)'], measure);
+    assert.deepEqual(f.moves, { UC1: { holds: true, detail: "the elements that break are the ones that already bleed at rest: h1.word" } }, measure);
+  }
+});
+
+test("bleed-word-scroll: a word that scrolls the page sideways at rest gives no UC1 reading", { skip: noBrowser, timeout: 120000 }, async () => {
+  const result = await run("bleed-word-scroll.html");
+  for (const measure of ["extreme.growth", "extreme.long-text"]) {
+    const f = findingOf(result, measure);
+    assert.equal(f?.level, "hint", show(result));
+    assert.deepEqual(f.evidence, ['h1.word "2026": runs past the right edge'], measure);
+    assert.equal(f.moves, undefined, measure);
+  }
+});
+
 test("tight-label gives the growth hint at 1440 px naming \"Pending\" as cut", { skip: noBrowser, timeout: 120000 }, async () => {
   const result = await run("tight-label.html");
   const f = findingOf(result, "extreme.growth");
   assert.equal(f?.level, "hint", show(result));
   assert.ok(f.message.startsWith(`With ${GROWTH}, things break at 1440 px: `), f.message);
-  assert.ok(f.evidence.includes('cut: "Pending" (span.status)'), f.evidence.join("\n"));
+  assert.ok(f.evidence.includes('span.status "Pending": cut'), f.evidence.join("\n"));
   assert.ok(reportOf(result).notes.includes(SCRIPT_FREE));
 });
 
@@ -139,8 +216,8 @@ test("fixed-card gives the long-text hint with a cut text and one cut away", { s
   assert.equal(f?.level, "hint", show(result));
   assert.ok(f.message.startsWith(`With ${LONG}, things break at 1440 px: `), f.message);
   assert.ok(f.message.includes("1 text is cut away entirely"), f.message);
-  assert.ok(f.evidence.some((e) => e.startsWith("cut: ")), f.evidence.join("\n"));
-  assert.ok(f.evidence.includes('cut away: "See details" (a)'), f.evidence.join("\n"));
+  assert.ok(f.evidence.some((e) => e.endsWith(": cut")), f.evidence.join("\n"));
+  assert.ok(f.evidence.includes('a "See details": cut away'), f.evidence.join("\n"));
 });
 
 // The brief expected a pass at 1440 px; five links of the 52-character long label in one nowrap row are wider
@@ -169,11 +246,11 @@ test("list-clip: many cuts away cards in the clipped box, empty adds the overlap
   assert.equal(many?.level, "hint", show(result));
   assert.ok(many.message.startsWith("With 300 items in every list (2 lists), things break at 1440 px: "), many.message);
   assert.ok(/\d+ texts are cut away entirely/.test(many.message), many.message);
-  assert.ok(many.evidence.some((e) => /^cut away: "Linen shirt \(\d+ copies\)" \(h3\)$/.test(e)), many.evidence.join("\n"));
+  assert.ok(many.evidence.some((e) => /^h3 "Linen shirt \(\d+ copies\)": cut away$/.test(e)), many.evidence.join("\n"));
   const empty = findingOf(result, "extreme.empty");
   assert.equal(empty?.level, "hint", show(result));
   assert.ok(empty.message.startsWith("With every list emptied (2 lists), things break at 1440 px: 1 pair of texts overlaps."), empty.message);
-  assert.deepEqual(empty.evidence, ['overlap: "Journal" (h2.later) and "Stories from the studio, every month." (p.pull)']);
+  assert.deepEqual(empty.evidence, ['h2.later "Journal": overlaps "Stories from the studio, every month."', 'p.pull "Stories from the studio, every month.": overlaps "Journal"']);
   const one = findingOf(result, "extreme.one");
   assert.equal(one?.level, "pass", show(result));
   assert.ok(one.message.startsWith("With one item in every list (2 lists), nothing new spills, is cut or overlaps at 1440 px."), one.message);
@@ -240,7 +317,7 @@ test("a clipped list and a heavy list: the many text names the short list and st
   assert.equal(f?.level, "hint", show(result));
   assert.ok(f.message.startsWith("With up to 300 items in every list (2 lists; 1 list got fewer, see notes), things break at 1440 px: "), f.message);
   assert.ok(!f.message.includes(`With ${r.cases.many.added} items`), f.message);
-  assert.ok(f.evidence.some((e) => /^cut away: "Linen shirt \(\d+ copies\)" \(h3\)$/.test(e)), f.evidence.join("\n"));
+  assert.ok(f.evidence.some((e) => /^h3 "Linen shirt \(\d+ copies\)": cut away$/.test(e)), f.evidence.join("\n"));
 });
 
 test("a tight-leading heading whose inline texts wrap passes growth and long text (one block container is no overlap)", { skip: noBrowser, timeout: 120000 }, async () => {

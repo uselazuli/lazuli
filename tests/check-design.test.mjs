@@ -550,8 +550,8 @@ test("site measurers get every distinct screen at each width", { skip: noBrowser
     assert.deepEqual(result.screens, [plainPage, homePage]);
     assert.equal(result.siteSkipped, false);
     assert.deepEqual(result.siteMeasures, [
-      { width: 1000, errors: {}, sitestub: { notes: ["site stub note"] } },
-      { width: 500, errors: {}, sitestub: { notes: ["site stub note"] } },
+      { width: 1000, height: 900, errors: {}, sitestub: { notes: ["site stub note"] } },
+      { width: 500, height: 900, errors: {}, sitestub: { notes: ["site stub note"] } },
     ]);
     assert.ok(formatReport(result).includes("sitestub: site stub note"), formatReport(result));
   } finally {
@@ -1487,16 +1487,15 @@ test("the piece template fits its canvas and shows the Brand symbol it points to
   }
 });
 
-test("a page run on the real kit is quiet about the graphic area", { skip: noBrowser }, async () => {
+test("a page run on the real kit has no graphic finding without Brand colors (GR10 is its one page rule)", { skip: noBrowser }, async () => {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-quiet-graphic-"));
   try {
     const result = await checkDesign({ target: plainPage, widths: [1000], cwd, browser: await sharedBrowser(), areas: NOT_MOTION });
     const graphic = result.areas.find((a) => a.area === "graphic");
-    assert.equal(graphic.assetOnly, true, JSON.stringify(graphic));
-    assert.equal(graphic.measured, 0);
+    assert.equal(graphic.assetOnly, undefined, JSON.stringify(graphic));
+    assert.equal(graphic.measured, 1);
     assert.ok(!result.findings.some((f) => f.area === "graphic"));
     const out = formatReport(result);
-    assert.ok(!out.includes("Graphic"), out);
     assert.ok(!out.includes("Graphic design: no rule of this area is measured by check-design yet."), out);
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
@@ -1826,7 +1825,7 @@ test("fixed-card.html --area content --width 390 gives the CR8 hint", { skip: no
     assert.equal(cr8?.level, "hint", JSON.stringify(result.findings));
     assert.ok(cr8.message.startsWith("With long Portuguese text in every label, heading and paragraph, things break at 390 px: "), cr8.message);
     assert.ok(cr8.message.endsWith("(hypothesis H8, content)"), cr8.message);
-    assert.ok(cr8.evidence.includes('cut away: "See details" (a)'), cr8.evidence.join("\n"));
+    assert.ok(cr8.evidence.includes('a "See details": cut away'), cr8.evidence.join("\n"));
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
   }
@@ -1915,6 +1914,146 @@ test("check-design notes the data-block marks it ignores", { skip: noBrowser }, 
     const result = await checkDesign({ target, widths: [1000], cwd, browser: await sharedBrowser(), areas: NOT_MOTION });
     const note = "This page has data-block marks; check-design measures it as a finished page and ignores them (only render-options reads them).";
     assert.ok(result.measures[0].layout.notes.includes(note), JSON.stringify(result.measures[0].layout.notes));
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("check-design --height 844 reads the first view at 844 px", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-"));
+  try {
+    const target = fileURLToPath(new URL("./fixtures/pages/weight-phone-edge.html", import.meta.url));
+    const result = await checkDesign({ target, widths: [390], height: 844, cwd, browser: await sharedBrowser(), areas: ["color"] });
+    assert.equal(result.viewportHeight, 844);
+    assert.equal(result.measures[0].height, 844);
+    const finding = result.findings.find((f) => f.ruleId === "PA11");
+    assert.ok(finding, JSON.stringify(result.findings.map((f) => f.ruleId)));
+    assert.ok(finding.message.includes("of the 844 px first view."), finding.message);
+    const normal = await checkDesign({ target, widths: [390], cwd, browser: await sharedBrowser(), areas: ["color"] });
+    assert.equal(normal.viewportHeight, 900);
+    assert.equal(normal.measures[0].height, 900);
+    assert.ok(normal.findings.find((f) => f.ruleId === "PA11").message.includes("of the 900 px first view."));
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("checkDesign refuses a height that is not a whole number from 100 to 10000", async () => {
+  const target = fileURLToPath(new URL("./fixtures/pages/plain.html", import.meta.url));
+  for (const height of [50, 10001, 844.5, NaN]) {
+    await assert.rejects(checkDesign({ target, height, browser: null }), (err) => err.code === "HEIGHT_INPUT" && err.message === "--height needs a whole number of px from 100 to 10000.");
+  }
+});
+
+test("--site leaves an options goal out", async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-screens-"));
+  try {
+    await fs.copyFile(plainPage, path.join(cwd, "a.html"));
+    await fs.mkdir(path.join(cwd, "options"), { recursive: true });
+    await fs.writeFile(path.join(cwd, "options", "one.html"), "<p>1</p>");
+    const browser = {
+      newContext: async () => {
+        throw new Error("the browser was used");
+      },
+      close: async () => {},
+    };
+    // An options goal is not a screen, whether its glob matches files or none.
+    await fs.writeFile(path.join(cwd, "LAZULI.md"), ["## Goals", "", "- Piece: Home", "  - Target: ./a.html", "- Piece: Options", "  - Target: ./options/*.html", "- Piece: Drafts", "  - Target: ./drafts/*.html", ""].join("\n"));
+    await assert.rejects(
+      () => checkDesign({ target: path.join(cwd, "a.html"), site: true, widths: [1000], cwd, browser }),
+      (err) => err.code === "SCREENS_INPUT",
+    );
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("the text report counts declared", () => {
+  const areas = [{ area: "ui", title: "UI", rules: 20, measured: 10 }];
+  const findings = [
+    { ruleId: "UR3", name: "One focal point leads the first view", area: "ui", level: "declared", width: 1400, message: "Declared move UC9 (x). Measured: y.", evidence: ["No block leads."] },
+    { ruleId: "UR2", name: "Empty space", area: "ui", level: "hint", width: 1400, message: "Even.", evidence: [] },
+  ];
+  const out = formatReport({ findings, areas, measures: [], hasLazuliMd: true });
+  assert.ok(out.includes("Lazuli design check: 0 fail, 1 hint, 0 pass, 1 declared (rules)"), out);
+  assert.ok(out.includes("UI: 0 fail, 1 hint, 0 pass, 1 declared"), out);
+  const lines = out.split("\n");
+  assert.ok(lines.findIndex((l) => l.startsWith("  hint")) < lines.findIndex((l) => l.startsWith("  declared")), out);
+});
+
+test("check-design with UC1 followed on bleed-word reports CR7 and CR8 declared", { skip: noBrowser, timeout: 180000 }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-declared-uc1-"));
+  try {
+    await fs.copyFile(fileURLToPath(new URL("./fixtures/extreme/bleed-word.html", import.meta.url)), path.join(cwd, "word.html"));
+    await fs.writeFile(
+      path.join(cwd, "LAZULI.md"),
+      ["## Goals", "", "- Piece: Opening", "  - Target: ./word.html", "", "## Decisions", "", "- Decision: The year runs off the edge", "  - Piece: Opening", "  - Rule: UC1 followed", ""].join("\n"),
+    );
+    const result = await checkDesign({ target: path.join(cwd, "word.html"), widths: [1440], cwd, browser: await sharedBrowser(), areas: ["content"] });
+    for (const id of ["CR7", "CR8"]) {
+      const f = result.findings.find((x) => x.ruleId === id);
+      assert.equal(f?.level, "declared", JSON.stringify(result.findings));
+      assert.equal(f.message, "Declared move UC1 (The year runs off the edge). Measured: the elements that break are the ones that already bleed at rest: h1.word.");
+      assert.match(f.evidence[0], /things break at 1440 px: \d+ px of text runs past the clipped right edge\. /);
+      assert.ok(!f.evidence[0].includes("scrolls sideways"), f.evidence[0]);
+      assert.equal(f.evidence[1], 'h1.word "2026": runs past the right edge (bleeds at rest)');
+    }
+    assert.deepEqual(result.declarations.map((d) => d.ruleId).sort(), ["CR7", "CR8"]);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("check-design with UC1 followed on a word that scrolls the page sideways keeps CR7 and CR8 hints, not measured there", { skip: noBrowser, timeout: 180000 }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-declared-uc1-scroll-"));
+  try {
+    await fs.copyFile(fileURLToPath(new URL("./fixtures/extreme/bleed-word-scroll.html", import.meta.url)), path.join(cwd, "word.html"));
+    await fs.writeFile(
+      path.join(cwd, "LAZULI.md"),
+      ["## Goals", "", "- Piece: Opening", "  - Target: ./word.html", "", "## Decisions", "", "- Decision: The year runs off the edge", "  - Piece: Opening", "  - Rule: UC1 followed", ""].join("\n"),
+    );
+    const result = await checkDesign({ target: path.join(cwd, "word.html"), widths: [1440], cwd, browser: await sharedBrowser(), areas: ["content"] });
+    for (const id of ["CR7", "CR8"]) {
+      const f = result.findings.find((x) => x.ruleId === id);
+      assert.equal(f?.level, "hint", JSON.stringify(result.findings));
+      assert.equal(f.evidence[0], "UC1 is declared for Opening, but the move was not measured here.");
+    }
+    assert.deepEqual(result.declarations, []);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("a UC9 break whose pair does not hold is listed unapplied as read and not held", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-uc9-break-"));
+  try {
+    await fs.copyFile(fileURLToPath(new URL("./fixtures/pages/tension-flat.html", import.meta.url)), path.join(cwd, "flat.html"));
+    await fs.writeFile(
+      path.join(cwd, "LAZULI.md"),
+      ["## Goals", "", "- Piece: Hero", "  - Target: ./flat.html", "", "## Breaks", "", "- Rule: UC9", "  - Piece: Hero", "  - Effect: Two blocks fight", "  - Check: The reviewer sees the pair", "  - Status: trying", ""].join("\n"),
+    );
+    const result = await checkDesign({ target: path.join(cwd, "flat.html"), widths: [1400], cwd, browser: await sharedBrowser(), areas: ["ui"] });
+    assert.equal(result.findings.find((f) => f.ruleId === "UR3")?.level, "hint", JSON.stringify(result.findings));
+    assert.deepEqual(result.unappliedBreaks, [{ rule: "UC9", piece: "Hero", reason: "the move was read and did not hold on this page" }]);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("check-design with UC9 followed on tension-pair reports UR3 declared and lists the declaration", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-declared-"));
+  try {
+    await fs.copyFile(fileURLToPath(new URL("./fixtures/pages/tension-pair.html", import.meta.url)), path.join(cwd, "pair.html"));
+    await fs.writeFile(
+      path.join(cwd, "LAZULI.md"),
+      ["## Goals", "", "- Piece: Hero", "  - Target: ./pair.html", "", "## Decisions", "", "- Decision: Photo and title fight on purpose", "  - Piece: Hero", '  - Rule: UC9 followed', ""].join("\n"),
+    );
+    const result = await checkDesign({ target: path.join(cwd, "pair.html"), widths: [1400], cwd, browser: await sharedBrowser(), areas: ["ui"] });
+    const ur3 = result.findings.find((f) => f.ruleId === "UR3");
+    assert.equal(ur3.level, "declared");
+    assert.ok(ur3.message.startsWith("Declared move UC9 (Photo and title fight on purpose). Measured: the two largest blocks, img.lead and img.rival"), ur3.message);
+    assert.ok(ur3.evidence[0].startsWith("No block leads the first view"), ur3.evidence[0]);
+    assert.deepEqual(result.declarations, [{ ruleId: "UR3", move: "UC9", piece: "Hero", width: 1400, by: "decision", text: "Photo and title fight on purpose" }]);
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
   }

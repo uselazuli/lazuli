@@ -103,6 +103,22 @@ const PROJECT_AREA = {
   skills: [],
 };
 
+// Each declared_by id of a rule must be a rule of the kit with moment create (a move).
+function declaredByProblems(own, kit) {
+  const problems = [];
+  for (const rule of own) {
+    for (const id of rule.declared_by ?? []) {
+      const move = kit.find((r) => r.id === id);
+      if (!move) {
+        problems.push(`${rule.id}: declared_by ${id} is not a rule of the kit`);
+      } else if (move.moment !== "create") {
+        problems.push(`${rule.id}: declared_by ${id} is not a create rule`);
+      }
+    }
+  }
+  return problems;
+}
+
 export async function loadKit({ dirs, projectDir }) {
   const problems = [];
   const seen = new Map();
@@ -218,6 +234,7 @@ export async function loadKit({ dirs, projectDir }) {
     }
   }
 
+  problems.push(...declaredByProblems(rules, rules));
   if (problems.length > 0) {
     throw new Error(`Invalid rules:\n${problems.join("\n")}`);
   }
@@ -239,6 +256,7 @@ export async function loadKit({ dirs, projectDir }) {
       if (rule.origin === "norm") {
         errs.push(`${rule.id}: a learned rule cannot be a norm`);
       }
+      errs.push(...declaredByProblems([rule], [...rules, ...projectRules]));
       if (errs.length > 0) {
         projectProblems.push(...errs);
       } else {

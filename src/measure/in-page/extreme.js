@@ -12,14 +12,19 @@
 // item (many) has its data-lazuli-x and those of its descendants rewritten to <original>~c<k> and its id
 // attributes removed, so every copy stays apart and is compared through its original. The caller runs
 // the at-rest walk again (restStill) before read().
-// read() -> { overflowX, texts: { id, selector, text, spills, cut, whole }[], kept, overlaps, rectsCut, away,
-// fonts, sheets, brokenImages }. whole: every line box of the text was read for overlap. away: the
+// read() -> { overflowX, clippedX, texts: { id, selector, text, spills, cut, whole, bleeds, pastRight, right }[], kept, overlaps,
+// rectsCut, away, fonts, sheets, brokenImages }. overflowX: how far the page scrolls sideways, null when the
+// viewport hides its sideways overflow (html, or body when html is visible, has overflow-x hidden or clip, as
+// composition reads it); clippedX: on such a page, how far the content runs past the clipped right edge, else
+// null. whole: every line box of the text was read for overlap. bleeds:
+// the text's box (its element's box joined with its line boxes) is partly in the viewport and crosses its left
+// or right edge by more than ALIGN_PX, on a page that does not scroll sideways (the gate of composition's bleeds); pastRight: that box's right edge passes the viewport by more than ALIGN_PX; right: that edge in px. away: the
 // tagged text elements the walk did not keep whose every line box lies outside the padding box of a hidden or
 // clip ancestor, walked by containing block. fonts: the font faces loaded, loading or failed; sheets: the
 // linked stylesheets and how many rules each holds; brokenImages: the ids of images that failed.
 (composition, defs) => {
   const {
-    SLACK_PX, MANY_ITEMS, LIST_SELECTOR, NOT_LIST, REPEATED_MIN, LABEL_SCOPE, HEADING_SCOPE, DECORATIVE, INLINE_ITEMS,
+    SLACK_PX, ALIGN_PX, MANY_ITEMS, LIST_SELECTOR, NOT_LIST, REPEATED_MIN, LABEL_SCOPE, HEADING_SCOPE, DECORATIVE, INLINE_ITEMS,
     LONG_LABEL, LONG_HEADING, LONG_TEXT, GROWTH_FILL, MAX_LISTS, MAX_CLONE_ELEMENTS, MAX_RECTS,
   } = defs;
   const ATTR = "data-lazuli-x";
@@ -257,9 +262,23 @@
     );
   };
 
+  // The text's box across: its element's box joined with its line boxes (a word can run out of its box).
+  const across = (el, rects) => {
+    const b = el.getBoundingClientRect();
+    return { left: Math.min(b.left, ...rects.map((r) => r.left)), right: Math.max(b.right, ...rects.map((r) => r.right)) };
+  };
+
   const read = () => {
     const kept = keptEls();
     const keptSet = new Set(kept);
+    const root = document.documentElement;
+    const vw = root.clientWidth;
+    // As composition's bleeds: a page that scrolls sideways (html, or body when html is visible, does not
+    // hide that overflow) has no bleed.
+    const rootStyle = getComputedStyle(root);
+    const viewStyle = rootStyle.overflowX === "visible" && rootStyle.overflowY === "visible" ? getComputedStyle(document.body) : rootStyle;
+    const lockedX = CLIPS.has(viewStyle.overflowX);
+    const sideways = root.scrollWidth > vw + ALIGN_PX && !lockedX;
     const entries = [];
     for (const el of kept) {
       const id = idOf(el);
@@ -268,9 +287,12 @@
       if (nodes.length === 0) continue;
       const rects = rectsOf(nodes);
       const container = containerOf(el);
+      const box = across(el, rects);
+      const pastRight = box.right > vw + ALIGN_PX;
+      const bleeds = !sideways && box.right > 0 && box.left < vw && (box.left < -ALIGN_PX || pastRight);
       entries.push({
         el, rects, container,
-        text: { id, selector: selectorOf(el), text: collapse(nodes.map((n) => n.nodeValue).join(" ")).slice(0, 40), spills: spillsOf(container, rects), cut: cutOf(container, rects), whole: true },
+        text: { id, selector: selectorOf(el), text: collapse(nodes.map((n) => n.nodeValue).join(" ")).slice(0, 40), spills: spillsOf(container, rects), cut: cutOf(container, rects), whole: true, bleeds, pastRight, right: box.right },
       });
     }
     // Overlaps over the first MAX_RECTS line boxes, in document order.
@@ -337,9 +359,9 @@
       })
       .sort((a, b) => (a.href < b.href ? -1 : a.href > b.href ? 1 : 0));
     const brokenImages = [...new Set([...document.images].filter((img) => img.complete && img.naturalWidth === 0 && idOf(img) !== null).map(idOf))].sort(byId);
-    const root = document.documentElement;
     return {
-      overflowX: root.scrollWidth - root.clientWidth,
+      overflowX: lockedX ? null : root.scrollWidth - root.clientWidth,
+      clippedX: lockedX ? root.scrollWidth - root.clientWidth : null,
       texts: entries.map((e) => e.text),
       kept: kept.map(idOf).filter((id) => id !== null),
       overlaps,

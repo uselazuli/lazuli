@@ -2,7 +2,8 @@ import { readFile, writeFile, access, rename, rm, mkdir } from "node:fs/promises
 import { isDeepStrictEqual } from "node:util";
 import path from "node:path";
 import { KIT_RULES_DIR, loadKit } from "../rules/load.mjs";
-import { parseLazuliMd } from "../project/lazuli-md.mjs";
+import { isOptionsGoal, parseLazuliMd } from "../project/lazuli-md.mjs";
+import { entryTargetForm, matchGoals, sameEntryTarget } from "../project/match.mjs";
 import { writeBreak, writeDecision, LogInputError } from "../project/log.mjs";
 import { RecordError, findCapture, readRecords, withLock, writeFileAtomic } from "../project/records.mjs";
 
@@ -44,13 +45,30 @@ async function readText(file) {
   }
 }
 
-async function prepare({ cwd, piece, rule }) {
+// --target names one file: a glob is refused (it would match only its own text and never apply).
+function oneFile(target, cwd) {
+  if (target === undefined) {
+    return undefined;
+  }
+  if (String(target).includes("*")) {
+    throw new RecordInputError([`--target takes one file, not a glob: ${String(target).trim()}.`]);
+  }
+  return entryTargetForm(target, cwd);
+}
+
+// asWritten: --target as the person wrote it, for the messages.
+async function prepare({ cwd, piece, rule, target, asWritten = target }) {
   const file = await findFile(cwd);
   const text = await readText(file);
-  const goals = parseLazuliMd(text).goals;
+  const md = parseLazuliMd(text);
+  const goals = md.goals;
   const goal = goals.find((g) => norm(g.piece) === norm(piece));
   if (!goal) {
     throw new RecordInputError([`Piece "${piece}" is not a goal in LAZULI.md. Goals: ${goals.length > 0 ? goals.map((g) => g.piece).join(", ") : "none"}.`]);
+  }
+  // A Target names one file of the piece: an exact Target of the goal or a file its glob covers.
+  if (target !== undefined && !matchGoals(md, target, path.resolve(cwd)).some((g) => norm(g.piece) === norm(goal.piece))) {
+    throw new RecordInputError([`--target ${String(asWritten).trim()} is not covered by the goal "${goal.piece}".`]);
   }
   const kit = await loadKit({
     dirs: [process.env.LAZULI_RULES_DIR ?? KIT_RULES_DIR],
@@ -132,7 +150,7 @@ function guard(fn) {
 // .lazuli/breaks.json: when each break was last set by record-break with a status other than kept.
 // { "breaks": { "<rule>|<piece>": "<ISO time>" } }, keys lower case. A file that cannot be read holds no times.
 const stampsFile = (cwd) => path.join(path.resolve(cwd), ".lazuli", "breaks.json");
-const stampKey = (rule, piece) => `${norm(rule)}|${norm(piece)}`;
+const stampKey = (rule, piece, target) => `${norm(rule)}|${norm(piece)}${target ? `|${norm(target)}` : ""}`;
 
 async function readStamps(cwd) {
   try {
@@ -143,18 +161,18 @@ async function readStamps(cwd) {
   }
 }
 
-async function stampBreak(cwd, rule, piece) {
+async function stampBreak(cwd, rule, piece, target) {
   const file = stampsFile(cwd);
   await mkdir(path.dirname(file), { recursive: true });
   await withLock(file, async () => {
-    const breaks = { ...(await readStamps(cwd)), [stampKey(rule, piece)]: new Date().toISOString() };
+    const breaks = { ...(await readStamps(cwd)), [stampKey(rule, piece, target)]: new Date().toISOString() };
     await writeFileAtomic(file, JSON.stringify({ breaks }, null, 2));
   });
 }
 
 // A break becomes kept only after the separate reviewer has seen its declared effect: the latest review of a page
 // of the piece judged the piece, on a capture taken after the break was last set. The builder never confirms it alone.
-async function assertReviewed({ cwd, goals, rule, piece, was, given }) {
+async function assertReviewed({ cwd, goals, rule, piece, target, was, given }) {
   const refuse = (why) => {
     throw new RecordError([`Break ${rule} on ${piece} cannot be kept yet: ${why}`]);
   };
@@ -171,12 +189,17 @@ async function assertReviewed({ cwd, goals, rule, piece, was, given }) {
   if (was.status === "reverted") {
     refuse("it is reverted. Set it to trying again with record-break --status trying, then review the page with review-design.");
   }
-  const at = Date.parse((await readStamps(cwd))[stampKey(rule, piece)]);
+  const at = Date.parse((await readStamps(cwd))[stampKey(rule, piece, target)]);
   if (Number.isNaN(at)) {
     refuse("Lazuli has no record of when this break was last set. Run record-break again with --status trying, then review the page with review-design.");
   }
-  const pages = goals.filter((g) => norm(g.piece) === norm(piece) && g.target);
+  // A break on one file is reviewed on that file; an options goal is never a page that a review counts for.
+  const pages = target ? [{ target }] : goals.filter((g) => norm(g.piece) === norm(piece) && g.target && !isOptionsGoal(g));
   if (pages.length === 0) {
+    const options = goals.filter((g) => norm(g.piece) === norm(piece) && isOptionsGoal(g)).map((g) => g.target);
+    if (options.length > 0) {
+      refuse(`"${piece}" covers option files (${options.join(", ")}); a break on it is kept per file: give --target <option file>.`);
+    }
     refuse(`"${piece}" has no Target, so no review can check the declared effect. Add a Target with set-goals, or revert the break.`);
   }
   for (const g of pages) {
@@ -202,25 +225,25 @@ async function assertReviewed({ cwd, goals, rule, piece, was, given }) {
 }
 
 // What a break on one id must hold before anything is written: a known rule that is not a norm, and for kept a review.
-async function checkBreak({ cwd, rule, piece, status, effect, check }) {
-  const base = await prepare({ cwd, piece, rule });
+async function checkBreak({ cwd, rule, piece, target, targetArg, status, effect, check }) {
+  const base = await prepare({ cwd, piece, rule, target, asWritten: targetArg });
   const { text, goal, known } = base;
   if (known.origin === "norm") {
     throw new RecordInputError([`${known.id} is a norm and cannot be broken. Fix it instead.`]);
   }
-  const given = { rule: known.id, piece: goal.piece, status, ...(effect !== undefined ? { effect } : {}), ...(check !== undefined ? { check } : {}) };
-  const next = guard(() => writeBreak(text, given));
-  const isTarget = (b) => norm(b.rule) === norm(known.id) && norm(b.piece) === norm(goal.piece);
+  const given = { rule: known.id, piece: goal.piece, ...(target !== undefined ? { target } : {}), status, ...(effect !== undefined ? { effect } : {}), ...(check !== undefined ? { check } : {}) };
+  const next = guard(() => writeBreak(text, given, { sameTarget: (a, b) => sameEntryTarget(a, b, cwd) }));
+  const isTarget = (b) => norm(b.rule) === norm(known.id) && norm(b.piece) === norm(goal.piece) && sameEntryTarget(b.target, target, cwd);
   const keeping = String(status ?? "").trim() === "kept";
   if (keeping) {
     const md = parseLazuliMd(text);
-    await assertReviewed({ cwd, goals: md.goals, rule: known.id, piece: goal.piece, was: md.breaks.find(isTarget), given });
+    await assertReviewed({ cwd, goals: md.goals, rule: known.id, piece: goal.piece, target, was: md.breaks.find(isTarget), given });
   }
   return { ...base, given, next, isTarget, keeping };
 }
 
 async function breakOne(args) {
-  const { cwd, status } = args;
+  const { cwd, status, target } = args;
   const { file, text, goal, known, given, next, isTarget, keeping } = await checkBreak(args);
   const copies = await commit({
     file,
@@ -232,7 +255,7 @@ async function breakOne(args) {
       ["effect", "check", "status"].every((k) => (k in given ? norm(now[k]) === norm(given[k]) : was !== undefined && now[k] === was[k])) &&
       (was === undefined || now.piece === was.piece),
     // Stamped before LAZULI.md is written: a write that fails after it only asks for a newer review.
-    beforeWrite: keeping ? undefined : () => stampBreak(cwd, known.id, goal.piece),
+    beforeWrite: keeping ? undefined : () => stampBreak(cwd, known.id, goal.piece, target),
   });
   const notes = copies > 1 ? [`Another entry for ${known.id} on ${goal.piece} was left as it was.`] : [];
   return { path: file, rule: known.id, piece: goal.piece, status, notes };
@@ -240,12 +263,17 @@ async function breakOne(args) {
 
 // One entry per id of a comma list. Every id is checked before the first is written, so a bad id writes nothing.
 // A rule that shares its measure with kit rules outside the list reports the same finding under them: they are named.
-export async function recordBreak({ cwd = process.cwd(), rule, piece, effect, check, status }) {
-  const ids = [...new Set(String(rule ?? "").split(",").map((s) => s.trim()).filter((s) => s !== ""))];
+export async function recordBreak({ cwd = process.cwd(), rule, piece, target: targetArg, effect, check, status }) {
+  const target = oneFile(targetArg, cwd);
+  // One entry per id, however it is written: pa11,PA11 is one id.
+  const ids = String(rule ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s, i, all) => s !== "" && all.findIndex((x) => norm(x) === norm(s)) === i);
   if (ids.length === 0) {
     throw new RecordInputError(["--rule needs a rule id."]);
   }
-  const args = (id) => ({ cwd, rule: id, piece, effect, check, status });
+  const args = (id) => ({ cwd, rule: id, piece, target, targetArg, effect, check, status });
   const checked = [];
   for (const id of ids) {
     checked.push(await checkBreak(args(id)));
@@ -268,27 +296,28 @@ export async function recordBreak({ cwd = process.cwd(), rule, piece, effect, ch
 }
 
 // --rule of a decision: "<id> followed|broken|accepted", or "none" for a decision tied to no rule.
-export async function recordDecision({ cwd = process.cwd(), decision, piece, goal: served, rule, measure }) {
+export async function recordDecision({ cwd = process.cwd(), decision, piece, target: targetArg, goal: served, rule, measure }) {
+  const target = oneFile(targetArg, cwd);
   const written = String(rule ?? "").trim();
   const none = /^none$/i.test(written);
   const match = /^(\S+)\s+(followed|broken|accepted)$/i.exec(written);
   if (!match && !none) {
     throw new RecordInputError(['--rule needs a rule id and followed, broken or accepted, for example "PA4 followed", or none.']);
   }
-  const { file, text, goal, known } = await prepare({ cwd, piece, rule: none ? null : match[1] });
+  const { file, text, goal, known } = await prepare({ cwd, piece, target, asWritten: targetArg, rule: none ? null : match[1] });
   const action = none ? "none" : match[2].toLowerCase();
   if (action === "accepted" && known.origin === "norm") {
     throw new RecordInputError([`${known.id} is a norm and cannot be accepted. Fix it instead.`]);
   }
   const ruleId = none ? "none" : known.id;
-  const given = { decision, piece: goal.piece, goal: served, rule: none ? "none" : `${known.id} ${action}`, measure };
-  const next = guard(() => writeDecision(text, given));
+  const given = { decision, piece: goal.piece, ...(target !== undefined ? { target } : {}), goal: served, rule: none ? "none" : `${known.id} ${action}`, measure };
+  const next = guard(() => writeDecision(text, given, { sameTarget: (a, b) => sameEntryTarget(a, b, cwd) }));
   const copies = await commit({
     file,
     text,
     next,
     kind: "decisions",
-    isTarget: (d) => norm(d.decision) === norm(decision) && norm(d.piece) === norm(goal.piece),
+    isTarget: (d) => norm(d.decision) === norm(decision) && norm(d.piece) === norm(goal.piece) && sameEntryTarget(d.target, target, cwd),
     expected: (now) => norm(now.goal) === norm(served) && now.rule === ruleId && now.action === action && norm(now.measure) === norm(measure),
   });
   const notes = copies > 1 ? [`Another entry for decision "${decision}" on ${goal.piece} was left as it was.`] : [];

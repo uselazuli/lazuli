@@ -121,7 +121,8 @@ async (shotDataUrl, shotCssWidth, contrast, tile, warn) => {
   const area = [...buckets.values()]
     .map((b) => {
       const c = meanOf(b);
-      return { hex: hex(c), pct: +((100 * b.n) / total).toFixed(1), ...hsl(c) };
+      // pct is rounded for the report; share is the unrounded fraction of the view.
+      return { hex: hex(c), pct: +((100 * b.n) / total).toFixed(1), share: b.n / total, ...hsl(c) };
     })
     .sort((a, b) => b.pct - a.pct);
   noteOnce("Area comes from the first viewport; text backgrounds over images use the full-page screenshot.");
@@ -323,6 +324,7 @@ async (shotDataUrl, shotCssWidth, contrast, tile, warn) => {
       bg: hex(bg),
       ratio: +r.toFixed(2),
       size: large ? "large" : "normal",
+      hidden: !!el.closest('[aria-hidden="true"]'),
       pass: r >= (large ? 3 : 4.5),
       warning: isWarning(el, text),
     });

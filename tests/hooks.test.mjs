@@ -550,3 +550,23 @@ test("a kit that cannot be loaded gives the could-not-check message and runs no 
     else process.env.LAZULI_RULES_DIR = previous;
   }
 });
+
+test("the hook leaves an options goal out", async () => {
+  const md = lazuli({ goals: [GOAL("Options", "./options/*.html"), GOAL("Home", "./index.html")] });
+  await withProject({ md }, async (cwd) => {
+    await fs.mkdir(path.join(cwd, "options"), { recursive: true });
+    await fs.writeFile(path.join(cwd, "options", "a.html"), "x");
+    // A file literally named with a star, where the file system allows it, is still a glob, never a screen.
+    await fs.writeFile(path.join(cwd, "options", "*.html"), "x").catch(() => {});
+    const s = stub();
+    await handlePostEdit(edit(cwd, path.join(cwd, "style.css")), { runCheck: s.runCheck });
+    assert.deepEqual(s.calls.map((c) => c.target), ["./index.html"]);
+  });
+});
+
+test("a declared finding is counted in the summary and never as a fail", () => {
+  const findings = [{ ruleId: "UR3", name: "One focal point", level: "declared", width: 1440, message: "Declared move UC9 (x). Measured: y." }];
+  const text = summarizeForAgent({ target: "a.html", findings, uncheckedNorms: [], reportPath: "r.json" }, "a.html");
+  assert.ok(text.startsWith("Lazuli check-design after editing a.html: a.html at 1440 px, 0 fail, 0 hint, 1 declared."), text);
+  assert.ok(!text.includes("Fails:"), text);
+});

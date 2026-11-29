@@ -75,5 +75,12 @@ export async function measureColor(page, ctx = {}) {
   }
   const report = mergeColorReports(parts);
   report.notes.push(...extra);
+  // GR10: the Brand colors travel with the report so the evaluator can compare them with the area entries.
+  if ((ctx.rules ?? []).some((r) => r.measure === "color.brand")) {
+    report.brand = ctx.brand?.colors ?? [];
+    if (report.brand.length === 0) {
+      report.notes.push("LAZULI.md has no Brand Color lines, so the brand in the first view was not checked.");
+    }
+  }
   return report;
 }

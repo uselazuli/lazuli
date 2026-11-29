@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
+import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { openBrowser, openTarget, resolveTarget } from "../browser.mjs";
+import { checkHeight } from "./check-design.mjs";
 import { measureLayout } from "../measure/layout.mjs";
 import { measureRhythm } from "../measure/rhythm.mjs";
 import { distance, signatureOf } from "../measure/signature.mjs";
@@ -23,8 +25,8 @@ export class CompareInputError extends Error {
 
 const round = (n) => Math.round(n * 100) / 100;
 
-async function signatureAt(browser, target, width, cwd) {
-  const page = await openTarget(browser, target, width, { cwd });
+export async function signatureAt(browser, target, width, cwd, height) {
+  const page = await openTarget(browser, target, width, { cwd, ...(height === undefined ? {} : { height }) });
   try {
     const layout = await measureLayout(page);
     const rhythm = await measureRhythm(page, {});
@@ -92,6 +94,67 @@ export function formatCompare(r) {
   }
   lines.push(`Distance from default: ${r.value} (0 is the same structure, 1 shares nothing). ${H1_LINE}`);
   lines.push(COMPARE_NOTE);
+  lines.push(`Measures: ${r.path}`);
+  return lines.join("\n");
+}
+
+// The name a baseline goes by in a label: its file name, or the URL as given.
+export const baselineName = (baseline) => (/^https?:\/\//i.test(baseline.trim()) ? baseline.trim() : path.basename(baseline.trim()));
+
+// A folder of options placed from near to far against one baseline, per width (1440 by default, like render-options: an option is one canvas).
+// Give it the same widths and height render-options used, so each option is read at its own canvas.
+// The baseline is read once per width; ties keep file order. Like compareDesigns, it measures and gives no verdict (H1).
+export async function compareOptions({ folder: given, baseline, widths = [1440], height, cwd = process.cwd(), out = path.join(".lazuli", "compare.json"), browser: givenBrowser }) {
+  if (typeof baseline !== "string" || baseline.trim() === "") {
+    throw new CompareInputError("compare-designs needs a baseline: a page made without the kit for the same brief.");
+  }
+  checkHeight(height);
+  const folder = path.resolve(cwd, given);
+  if (!existsSync(folder) || !statSync(folder).isDirectory()) throw new CompareInputError(`Options folder not found: ${folder}`);
+  resolveTarget(baseline, cwd);
+  const entries = await fs.readdir(folder, { withFileTypes: true });
+  const files = entries
+    .filter((e) => e.isFile() && /\.html$/i.test(e.name))
+    .map((e) => e.name)
+    .sort()
+    .filter((name) => !sameTarget(path.join(folder, name), baseline, cwd));
+  if (files.length === 0) throw new CompareInputError(`No .html option file in ${folder}.`);
+
+  const options = files.map((file) => ({ file, value: 0, widths: [] }));
+  const browser = givenBrowser ?? (await openBrowser());
+  try {
+    for (const width of widths) {
+      const b = await signatureAt(browser, baseline, width, cwd, height);
+      for (const option of options) {
+        const a = await signatureAt(browser, path.join(folder, option.file), width, cwd, height);
+        const d = distance(a, b);
+        option.widths.push({ width, value: d.value, components: d.components });
+      }
+    }
+  } finally {
+    if (!givenBrowser) await browser.close();
+  }
+  for (const option of options) option.value = round(option.widths.reduce((s, w) => s + w.value, 0) / option.widths.length);
+  const order = options
+    .map((o, i) => ({ o, i }))
+    .sort((x, y) => x.o.value - y.o.value || x.i - y.i)
+    .map(({ o }) => o.file);
+
+  const file = path.resolve(cwd, out);
+  const result = { baseline, options, order, widths, ...(height === undefined ? {} : { height }), path: file, note: COMPARE_NOTE };
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(file, JSON.stringify(result, null, 2));
+  return result;
+}
+
+// Each option in file order with its value, then the near-to-far line, the H1 caveat and the measures path.
+export function formatCompareOptions(r) {
+  const value = (file) => r.options.find((o) => o.file === file).value;
+  const lines = [`Baseline: ${r.baseline}`];
+  for (const o of r.options) lines.push(`${o.file}: ${o.value}`);
+  lines.push(`Near to far: ${r.order.map((f) => `${f} ${value(f)}`).join(", ")}`);
+  lines.push(`Distance from the baseline: 0 is the same structure, 1 shares nothing. ${H1_LINE}`);
+  lines.push(r.note ?? COMPARE_NOTE);
   lines.push(`Measures: ${r.path}`);
   return lines.join("\n");
 }

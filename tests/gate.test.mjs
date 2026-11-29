@@ -697,3 +697,24 @@ test("a real review recorded after a pending one passes the gate", async () => {
     assert.equal((await gate(cwd)).passed, true);
   });
 });
+
+test("the gate gives an options goal status options and passes on the page goal alone", async () => {
+  const brk = ["- Rule: PA11", "  - Piece: Options", "  - Effect: loud", "  - Check: ask", "  - Status: trying"];
+  await withProject(lazuli({ goals: [GOAL("Options", "./options/*.html"), GOAL("Home")], breaks: [brk] }), async (cwd) => {
+    const c = await fakeCapture(cwd);
+    await review(cwd, c.captureId);
+    const g = await gate(cwd);
+    assert.deepEqual(g.goals[0], { piece: "Options", target: "./options/*.html", status: "options", verdict: null, reviewedAt: null, reviewer: null });
+    assert.equal(g.goals[1].status, "met");
+    assert.ok(g.notes.includes('"Options" covers option files (./options/*.html); options are not gated. Give the chosen page its own goal.'));
+    assert.deepEqual(g.tryingBreaks, []);
+    assert.deepEqual(g.items, []);
+    assert.equal(g.passed, true);
+  });
+  // Alone, an options goal gates nothing, so the gate cannot pass.
+  await withProject(lazuli({ goals: [GOAL("Options", "./options/*.html")] }), async (cwd) => {
+    const g = await gate(cwd);
+    assert.equal(g.passed, false);
+    assert.equal(g.goals[0].status, "options");
+  });
+});

@@ -992,9 +992,7 @@ test("render-options with five files exits 2 and names 6 to 9", () => {
   const none = run("render-options");
   assert.equal(none.status, 2);
   assert.match(none.stderr, /render-options needs/);
-  // The option canvas is one 1440 px first view: the usage never suggests a narrower width.
-  assert.match(none.stderr, /Usage: lazuli render-options <folder> \[--width 1440\|390\]/);
-  assert.ok(!none.stderr.includes("1440,390"), none.stderr);
+  assert.ok(none.stderr.includes("Usage: lazuli render-options <folder> [--width 1440,390] [--height <px>] [--screens <n>]"), none.stderr);
 });
 
 test("render-options prints the crop note for a template rendered narrower than its canvas", { skip: noBrowser }, async () => {
@@ -1065,4 +1063,40 @@ test("map-page never prints a link of the page", { skip: noBrowser }, async () =
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
   }
+});
+
+test("--height 50, --height abc and --height with --asset exit 2 with the usage message", () => {
+  const msg = "--height needs a whole number of px from 100 to 10000.";
+  for (const bad of ["50", "abc", "10001", "844.5"]) {
+    const r = run("check-design", defects, "--height", bad);
+    assert.equal(r.status, 2, bad);
+    assert.ok(r.stderr.includes(msg), r.stderr);
+    assert.match(r.stderr, /Usage: lazuli check-design/);
+  }
+  const missing = run("check-design", defects, "--height");
+  assert.equal(missing.status, 2);
+  assert.ok(missing.stderr.includes(msg), missing.stderr);
+  const asset = run("check-design", "--asset", defects, "--height", "844");
+  assert.equal(asset.status, 2);
+  assert.ok(asset.stderr.includes("--height does not apply to --asset"), asset.stderr);
+  const five = fileURLToPath(new URL("./fixtures/options/five/", import.meta.url));
+  const opt = run("render-options", five, "--height", "50");
+  assert.equal(opt.status, 2);
+  assert.ok(opt.stderr.includes(msg), opt.stderr);
+  const screens = run("render-options", five, "--screens", "0");
+  assert.equal(screens.status, 2);
+  assert.match(screens.stderr, /--screens needs a whole number/);
+});
+
+test("render-options --screens taller than 10000 px exits 2 with the figures", () => {
+  const six = fileURLToPath(new URL("./fixtures/options/six/", import.meta.url));
+  const r = run("render-options", six, "--height", "844", "--screens", "12");
+  assert.equal(r.status, 2, r.stdout);
+  assert.ok(r.stderr.includes("--screens 12 at 844 px is taller than 10000 px."), r.stderr);
+});
+
+test("the USAGE of render-options and check-design lists --height, and render-options lists --screens", () => {
+  const options = run("render-options", "--help");
+  assert.ok(options.stdout.includes("Usage: lazuli render-options <folder> [--width 1440,390] [--height <px>] [--screens <n>] [--baseline <url-or-path>] [--json]"), options.stdout);
+  assert.ok(run("check-design", "--help").stdout.includes("[--width 1440,390] [--height <px>] [--area"), "check-design usage");
 });

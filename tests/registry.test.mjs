@@ -10,11 +10,11 @@ import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 
 test("measureIds lists the v0.1 ids, the type ids, the accessibility ids, style.value, the layout ids, the rhythm ids, the symbol ids, the piece ids, the content, terms and extreme ids and the chart ids", () => {
   assert.deepEqual([...measureIds()].sort(), [
-    "a11y.alt", "a11y.decorative-images", "a11y.focus-obscured", "a11y.focus-visible", "a11y.generic-links", "a11y.headings", "a11y.lang", "a11y.names",
+    "a11y.alt", "a11y.decorative-images", "a11y.focus-obscured", "a11y.focus-visible", "a11y.generic-links", "a11y.headings", "a11y.image-treatment", "a11y.lang", "a11y.names",
     "a11y.reflow", "a11y.target-size", "a11y.text-spacing", "a11y.title",
     "chart.baseline", "chart.categories", "chart.cvd", "chart.direct-labels", "chart.label-size",
     "coherence.same-component", "coherence.variants",
-    "color.area", "color.contrast", "color.text-chroma",
+    "color.area", "color.brand", "color.contrast", "color.text-chroma",
     "content.errors", "content.generic-labels", "content.label-case", "content.label-length",
     "extreme.empty", "extreme.growth", "extreme.long-text", "extreme.many", "extreme.one",
     "forms.autocomplete", "forms.errors", "forms.field-count", "forms.input-mode", "forms.labels", "forms.required",

@@ -72,12 +72,13 @@
     Our claim, not verified yet. Weight here is the visible area of a block; the cutoff is a starting value set before any real page was measured; the H4 row says how and lists what was observed afterwards, which is not evidence.
   measure: layout.focal-point
   threshold: { minDominance: 2 }
+  declared_by: [UC9]
   when_to_break: >-
     A deliberate standoff between two equal halves (a split view, a before and after), declared with break-a-rule first.
   break_effect: >-
     The viewer feels tension between two claims and has to choose, so the view reads as a comparison.
   test: >-
-    The layout report names the largest block of the first view and gives its area as a multiple of the next largest. Hint when the multiple is below the cutoff.
+    The layout report names the largest block of the first view and gives its area as a multiple of the next largest. Hint when the multiple is below the cutoff. When the hint comes from two blocks in deliberate tension, declared as move UC9 (record-decision --rule "UC9 followed" or a live break on UC9), the hint becomes declared only where the pair leads the rest at the same cutoff; elsewhere it stays a hint and says the move reads as its excess.
   example: >-
     A full-height photo that is twice the area of any other block in the view.
   counterexample: >-

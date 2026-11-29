@@ -5,7 +5,7 @@ description: Use when a rendered page needs its layout judged as a composition (
 
 # Reviewing the composition of a rendered page
 
-A page can pass every check and still look like what any tool would make for the same brief. This skill reads the render as a composition: the first view, the sequence down the scroll and the distance from the default. The rules are UR1 to UR8 (`../lazuli/rules/ui/review.yaml`), with UC1 to UC8 and UG1 to UG3 as the choices they review (`compose.yaml`, `grid.yaml` in the same folder), after install (in a kit checkout: `rules/ui/`). Every cutoff is a hypothesis in `HYPOTHESES.md`: the report gives hints, never verdicts.
+A page can pass every check and still look like what any tool would make for the same brief. This skill reads the render as a composition: the first view, the sequence down the scroll and the distance from the default. The rules are UR1 to UR8 (`../lazuli/rules/ui/review.yaml`), with UC1 to UC9 and UG1 to UG3 as the choices they review (`compose.yaml`, `grid.yaml` in the same folder), after install (in a kit checkout: `rules/ui/`). Every cutoff is a hypothesis in `HYPOTHESES.md`: the report gives hints, never verdicts.
 
 Do not use when:
 - no page exists yet: use `lazuli-ui-composition`;
@@ -26,7 +26,7 @@ Do not use when:
 |---|---|---|
 | layout.scale-contrast | UR1 | neither the biggest text nor the biggest block stands out in the first view |
 | layout.empty-space | UR2 | empty space is spread evenly, so it reads as leftovers |
-| layout.focal-point | UR3 | no block leads the first view |
+| layout.focal-point | UR3 | no block leads the first view; `declared` when move UC9 is declared and the two largest blocks lead the rest at the same cutoff |
 | layout.grid | UG2 | every section sits between the same centered edges (judged at 768 px and wider) |
 | rhythm.pace | UR4 | sections do not change pace |
 | rhythm.map | UR5 | sections do not follow the declared map, or there is none |

@@ -240,3 +240,32 @@
     A favicon piece whose img points to brand/symbol-small.svg, the Brand symbol declared up to 32 px.
   counterexample: >-
     An Open Graph piece with the symbol's paths pasted inline, a copy that still shows last year's mark.
+
+# GR10 is the one page rule of this area: check-design on a page reads the first view's colors and compares them
+# with the Brand Color lines of LAZULI.md. The cutoffs are carried over (H10), not picked from a page.
+- id: GR10
+  name: The first view shows a Brand color
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-identity
+  rule: >-
+    Check that the first view of a page shows at least one color of the Brand (a `- Color:` line of `## Brand` in LAZULI.md): the colors the first view is made of include one within the cutoff distance of a Brand color, over at least the cutoff share of the view. When none is, either bring a Brand color into the first view or declare the move away from the brand.
+  why: >-
+    The Brand colors are how a page is recognized as this brand. A first view made only of other colors reads as another brand, and nothing else in a page check would say so. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H10
+  source: >-
+    Our claim, not verified yet. Both cutoffs are carried over from numbers the kit already uses, set before any page was read; the H10 row says where each comes from and lists what was observed afterwards, which is not evidence. Declaring the Brand tokens is GI4.
+  measure: color.brand
+  threshold: { maxDeltaE: 10, minShare: 0.005 }
+  when_to_break: >-
+    A page that moves the brand to another color on purpose (a campaign, a rebrand in progress), declared with break-a-rule first.
+  break_effect: >-
+    The page shows the new color in the first view, and a visitor who knows the brand may not recognize it at first sight.
+  test: >-
+    check-design reads the colors of the first view from the screenshot and takes, for each Brand Color line, the colors within the cutoff distance (Delta E 1976). A Brand color is present when those colors cover at least the cutoff share of the first view, summed on the unrounded shares. Hint when none is, naming for each Brand color the nearest color of the view, its distance and its share, and the share covered within the cutoff distance. With no Brand Color line there is no finding, and a note says so.
+  example: >-
+    A first view whose hero is the brand's blue, or whose button and logo carry it.
+  counterexample: >-
+    A first view in red and white for a brand whose only Color line is a green.

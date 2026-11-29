@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { toUrl } from "../browser.mjs";
-import { isAssetGoal, readLazuliMd } from "../project/lazuli-md.mjs";
+import { isAssetGoal, isOptionsGoal, readLazuliMd } from "../project/lazuli-md.mjs";
 import { gateStatus as realGateStatus } from "../project/gate.mjs";
 import { identity } from "../project/match.mjs";
 import { readEdits, recordEdit } from "../project/edits.mjs";
@@ -150,7 +150,9 @@ export function summarizeForAgent(result, file) {
   const findings = result?.findings ?? [];
   const fails = findings.filter((f) => f.level === "fail");
   const hints = findings.filter((f) => f.level === "hint");
-  const parts = [`Lazuli check-design after editing ${file}: ${result?.target} at ${HOOK_WIDTHS.join(", ")} px, ${fails.length} fail, ${hints.length} hint.`];
+  // A declared move is never a fail; it is counted so the agent sees the hint was explained.
+  const declared = findings.filter((f) => f.level === "declared");
+  const parts = [`Lazuli check-design after editing ${file}: ${result?.target} at ${HOOK_WIDTHS.join(", ")} px, ${fails.length} fail, ${hints.length} hint${declared.length > 0 ? `, ${declared.length} declared` : ""}.`];
   if (fails.length > 0) {
     parts.push(`Fails: ${fails.map((f) => `${f.ruleId} ${f.name}: ${String(f.message ?? "").replace(/\.+$/, "")}`).join("; ")}.`);
   }
@@ -176,8 +178,8 @@ function pickTargets(file, ext, md, cwd) {
   const found = [];
   const bad = [];
   for (const g of md.goals ?? []) {
-    // A derived piece or a symbol is not a page: it is checked with --asset, so it never takes a page's place.
-    if (!g.target || isAssetGoal(g)) {
+    // A derived piece or a symbol is not a page: it is checked with --asset, so it never takes a page's place. Nor is a folder of options.
+    if (!g.target || isAssetGoal(g) || isOptionsGoal(g)) {
       continue;
     }
     try {
@@ -235,7 +237,7 @@ export async function handlePostEdit(input, deps = {}) {
     return SILENT;
   }
   const ext = path.extname(file).toLowerCase();
-  const watched = HTML.has(ext) || STYLE.has(ext) || (SOURCE.has(ext) && (md.goals ?? []).some((g) => g.target && isUrlTarget(g.target, cwd)));
+  const watched = HTML.has(ext) || STYLE.has(ext) || (SOURCE.has(ext) && (md.goals ?? []).some((g) => g.target && !isOptionsGoal(g) && isUrlTarget(g.target, cwd)));
   if (!watched) {
     return SILENT;
   }

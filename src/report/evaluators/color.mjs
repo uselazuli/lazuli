@@ -1,4 +1,5 @@
 import { makeFinding } from "../finding.mjs";
+import { cvd } from "../../measure/cvd.mjs";
 
 const clip = (s, n = 40) => (s.length > n ? `${s.slice(0, n - 3)}...` : s);
 const hasNumbers = (t, keys) => t && typeof t === "object" && keys.every((k) => Number.isFinite(t[k]));
@@ -41,7 +42,12 @@ function contrast(rule, m) {
   if (bad.length === 0) return makeFinding(rule, m.width, "pass", "Text contrast meets the minimum.");
   const evidence = bad
     .slice(0, 5)
-    .map((r) => `"${clip(r.text)}" ${r.fg} on ${r.bg}: ${r.ratio}:1 (${r.size} text needs ${t[r.size]}:1)`);
+    .flatMap((r) => [
+      `"${clip(r.text)}" ${r.fg} on ${r.bg}: ${r.ratio}:1 (${r.size} text needs ${t[r.size]}:1)`,
+      ...(r.hidden === true
+        ? [`"${clip(r.text)}" is hidden from assistive technology (aria-hidden). WCAG 1.4.3 exempts text that is pure decoration; if it is, record that as a decision. The fail stays.`]
+        : []),
+    ]);
   return makeFinding(
     rule,
     m.width,
@@ -79,7 +85,48 @@ function textChroma(rule, m) {
   return makeFinding(rule, m.width, "hint", "Much of the text is in a chromatic color.", evidence);
 }
 
+const rgbOf = (hex) => ({ r: parseInt(hex.slice(1, 3), 16), g: parseInt(hex.slice(3, 5), 16), b: parseInt(hex.slice(5, 7), 16) });
+const round1 = (n) => Math.round(n * 10) / 10;
+const round2 = (n) => Math.round(n * 100) / 100;
+// The unrounded fraction of the view an area entry covers (pct, in percent and rounded, for older readings).
+const shareOf = (a) => (Number.isFinite(a.share) ? a.share : a.pct / 100);
+
+// GR10: a Brand color is present when the first-view area entries within maxDeltaE of it (Delta E 1976, the
+// chart measurer's conversion) cover at least minShare of the view, on the unrounded shares. Silent without
+// Brand colors or area entries; the measurer notes the missing lines.
+function brand(rule, m) {
+  const t = rule.threshold;
+  if (!m.color || !hasNumbers(t, ["maxDeltaE", "minShare"])) return null;
+  const tokens = m.color.brand ?? [];
+  const area = (m.color.area ?? []).filter((a) => /^#[0-9a-f]{6}$/i.test(a.hex ?? ""));
+  if (tokens.length === 0 || area.length === 0) return null;
+  const rows = tokens.map((tok) => {
+    const rgb = rgbOf(tok.hex);
+    let covered = 0;
+    let nearest = null;
+    for (const a of area) {
+      const d = cvd.deltaE(rgb, rgbOf(a.hex));
+      if (d <= t.maxDeltaE) covered += shareOf(a);
+      if (!nearest || d < nearest.d) nearest = { hex: a.hex, d, pct: a.pct };
+    }
+    return { tok, covered, nearest };
+  });
+  const label = (tok) => (tok.name ? `${tok.name} ${tok.hex}` : tok.hex);
+  const present = rows.filter((r) => r.covered >= t.minShare).sort((a, b) => b.covered - a.covered);
+  if (present.length > 0) {
+    return makeFinding(rule, m.width, "pass", `${label(present[0].tok)} covers ${round1(present[0].covered * 100)}% of the first view.`);
+  }
+  return makeFinding(
+    rule,
+    m.width,
+    "hint",
+    "None of the Brand colors is in the first view.",
+    rows.map((r) => `${label(r.tok)}: nearest ${r.nearest.hex} at Delta E ${round1(r.nearest.d)}, ${round1(r.nearest.pct)}% of the first view, covered ${round2(r.covered * 100)}% within Delta E ${t.maxDeltaE}`),
+  );
+}
+
 export const colorEvaluators = {
+  "color.brand": brand,
   "color.contrast": contrast,
   "color.area": area,
   "color.text-chroma": textChroma,

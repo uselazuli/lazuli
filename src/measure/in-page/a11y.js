@@ -458,6 +458,38 @@
 
   // Visible img elements with both rendered sides at least minSidePx (from the rule data), and whether each is
   // marked decorative: alt="", role presentation or none, or inside an aria-hidden subtree. Off without the cutoff.
+  // treatment (opts.treatment: { filters, blends } from the CR14 rule data, or null): the color-changing filter
+  // functions of the image or an ancestor up to its nearest section, article or body, and its mix-blend-mode
+  // when not normal, as one text; null when none.
+  // The identity value of each color filter function (CSS Filter Effects: the function leaves the image as it
+  // is); an omitted argument is the function's default, never the identity except for hue-rotate. url() always
+  // counts.
+  const FILTER_IDENTITY = { grayscale: 0, sepia: 0, invert: 0, saturate: 1, contrast: 1, brightness: 1, "hue-rotate": 0 };
+  const identity = (name, arg) => {
+    if (!(name in FILTER_IDENTITY)) return false;
+    const a = arg.trim();
+    if (a === "") return name === "hue-rotate";
+    const n = parseFloat(a);
+    if (!Number.isFinite(n)) return false;
+    return (a.endsWith("%") ? n / 100 : n) === FILTER_IDENTITY[name];
+  };
+  const treatmentOf = (el) => {
+    const rule = opts.treatment;
+    if (!rule || !Array.isArray(rule.filters)) return null;
+    const names = [];
+    let blend = null;
+    for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+      const cs = getComputedStyle(node);
+      for (const m of String(cs.filter).matchAll(/([a-z-]+)\(((?:[^()]|\([^()]*\))*)\)/g)) {
+        if (identity(m[1], m[2])) continue;
+        if (rule.filters.includes(m[1]) && !names.includes(m[1])) names.push(m[1]);
+      }
+      if (rule.blends === true && !blend && cs.mixBlendMode && cs.mixBlendMode !== "normal") blend = cs.mixBlendMode;
+      if (/^(section|article|body)$/i.test(node.tagName) && node !== el) break;
+    }
+    const parts = [...names, ...(blend ? ["mix-blend-mode " + blend] : [])];
+    return parts.length > 0 ? parts.join(", ") : null;
+  };
   const largeImages = [];
   let totalLarge = 0;
   if (Number.isFinite(opts.minSidePx) && opts.minSidePx > 0) {
@@ -473,6 +505,7 @@
         decorative: info.decorative || Boolean(el.closest("[aria-hidden=true]")),
         widthPx: round(r.width),
         heightPx: round(r.height),
+        treatment: treatmentOf(el),
       });
     }
   }

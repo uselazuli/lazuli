@@ -27,7 +27,8 @@ Each rule id gets its own decision text, because the same text replaces the earl
 2. Look at `symbol-sheet.png` yourself. The measures are hints with hypothesis ids, not a verdict.
 3. The blind look (GR5): start a plain fresh agent that did not draw the symbol (not `lazuli-first-look`, whose prompt is for pages) and give it only the path printed as `Blind look sheet:`. That is `sheet.png`, a copy of the sheet in a `lz-<token>` folder outside the project, each tile labeled with its size only. Give it nothing else: not the Brand or the goals, not the name, not the symbol's file name or its `.lazuli/assets/` path. The host may give every subagent the project's instructions (such as CLAUDE.md), its memory and recent commit messages, which Lazuli does not control; keep the brand, the idea and the goals out of those, or the look is not blind. Ask what it sees at 16 and 32 px and whether those are the same mark as the large one. With no subagent, ask the person, or a session that has not seen the work. Report the answer in the agent's words, never as a measure. It is not recorded as data and the effect gate does not count it.
 4. A hint judged false is noted with evidence, never silenced. To keep a failing rule on purpose, declare it with `break-a-rule` and keep it only after `review-design`. WCAG A and AA norms are fixed, never broken.
-5. A symbol goal is delivered like a page: `capture` it and run `review-design` (its step runs `check-design --asset` for you); `--asset` measures but is not that review.
+5. On a page run, GR10 reads the first view against the Brand Color lines: a hint names the nearest color of the view for each Brand color. Bring a Brand color into the first view, or declare the move away from the brand with `break-a-rule`. With no Brand Color line it says nothing, and the report notes it.
+6. A symbol goal is delivered like a page: `capture` it and run `review-design` (its step runs `check-design --asset` for you); `--asset` measures but is not that review.
 
 ## Rule index
 | Ids | Theme |
@@ -38,6 +39,7 @@ Each rule id gets its own decision text, because the same text replaces the earl
 | GS1 to GS6 | smallest size first, small version, strokes, flat color, light and dark, no live text |
 | GR1 to GR4 | measured: silhouette, parts, strokes, edge on light and dark |
 | GR5 | the blind look at small sizes |
+| GR10 | measured on a page: the first view shows a Brand color |
 
 ## What never to say
 Never say the symbol is recognizable, memorable or distinctive, or that an effect was achieved. The CLI measures pixels and geometry; the blind answer is one agent's reading.

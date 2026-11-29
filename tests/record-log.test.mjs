@@ -210,3 +210,105 @@ test("record-break --rule with a norm in the list writes nothing", async () => {
     assert.deepEqual(parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).breaks, []);
   });
 });
+
+const OPTIONS_MD = ["# LAZULI.md", "", "## Goals", "", "- Piece: Options", "  - Target: ./options/*.html", "  - Understand: a", "  - Feel: b", "  - Do: c", "", "## Breaks", "", "## Decisions", ""].join("\n");
+
+async function withOptions(fn) {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli record log "));
+  try {
+    await fs.writeFile(path.join(cwd, "LAZULI.md"), OPTIONS_MD);
+    await fs.mkdir(path.join(cwd, "options"), { recursive: true });
+    for (const f of ["a.html", "b.html"]) await fs.writeFile(path.join(cwd, "options", f), "<p>x</p>");
+    await fs.writeFile(path.join(cwd, "index.html"), "<p>x</p>");
+    await fn(cwd);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+}
+
+test("record-break --target outside the glob is refused", async () => {
+  await withOptions(async (cwd) => {
+    const args = { cwd, rule: "PA11", piece: "options", effect: "e", check: "c", status: "trying" };
+    await assert.rejects(recordBreak({ ...args, target: "./index.html" }), (err) => err.code === "RECORD_INPUT" && err.message === '--target ./index.html is not covered by the goal "Options".');
+    await assert.rejects(
+      recordDecision({ cwd, decision: "d", piece: "Options", goal: "g", rule: "none", measure: "m", target: "./index.html" }),
+      (err) => err.code === "RECORD_INPUT" && err.message === '--target ./index.html is not covered by the goal "Options".',
+    );
+    const md = () => fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    assert.equal(await md(), OPTIONS_MD);
+    // Inside the glob it is written relative to the project with forward slashes, and each file keeps its own entry.
+    await recordBreak({ ...args, target: "options/a.html" });
+    await recordBreak({ ...args, target: "./options/b.html" });
+    await recordDecision({ cwd, decision: "d", piece: "Options", goal: "g", rule: "none", measure: "m", target: "options/a.html" });
+    const parsed = parseLazuliMd(await md());
+    assert.deepEqual(parsed.problems, []);
+    assert.deepEqual(parsed.breaks.map((b) => [b.rule, b.target]), [["PA11", "options/a.html"], ["PA11", "options/b.html"]]);
+    assert.deepEqual(parsed.decisions.map((d) => d.target), ["options/a.html"]);
+    // Setting the status again for one file changes that entry only.
+    await recordBreak({ cwd, rule: "PA11", piece: "Options", status: "reverted", target: "options/a.html" });
+    assert.deepEqual(parseLazuliMd(await md()).breaks.map((b) => b.status), ["reverted", "trying"]);
+  });
+});
+
+test("record-break and record-decision refuse a glob in --target", async () => {
+  await withOptions(async (cwd) => {
+    const md = () => fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    await assert.rejects(
+      recordBreak({ cwd, rule: "PA11", piece: "Options", effect: "e", check: "c", status: "trying", target: "./options/*.html" }),
+      (err) => err.code === "RECORD_INPUT" && err.message === "--target takes one file, not a glob: ./options/*.html.",
+    );
+    await assert.rejects(
+      recordDecision({ cwd, decision: "d", piece: "Options", goal: "g", rule: "none", measure: "m", target: "./options/*.html" }),
+      (err) => err.code === "RECORD_INPUT" && err.message === "--target takes one file, not a glob: ./options/*.html.",
+    );
+    assert.equal(await md(), OPTIONS_MD);
+  });
+});
+
+test("--target is compared in one form: ./a, a and the absolute path are the same file", async () => {
+  await withOptions(async (cwd) => {
+    const args = { cwd, rule: "PA11", piece: "Options", effect: "e", check: "c", status: "trying" };
+    const md = async () => parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"));
+    await recordBreak({ ...args, target: "./options/a.html" });
+    await recordBreak({ ...args, target: "options/a.html", status: "reverted" });
+    await recordBreak({ ...args, target: path.join(cwd, "options", "a.html"), status: "trying" });
+    assert.deepEqual((await md()).breaks.map((b) => [b.target, b.status]), [["options/a.html", "trying"]]);
+    // Kept with the other form finds the break and its time, and asks for the review.
+    await refused(
+      recordBreak({ cwd, rule: "PA11", piece: "Options", status: "kept", target: "./options/a.html" }),
+      /^Break PA11 on Options cannot be kept yet: no review of this piece was recorded on a capture taken after the break was last set\./,
+    );
+    await recordDecision({ cwd, decision: "d", piece: "Options", goal: "g", rule: "none", measure: "m", target: "./options/b.html" });
+    await recordDecision({ cwd, decision: "d", piece: "Options", goal: "g2", rule: "none", measure: "m", target: "options/b.html" });
+    assert.deepEqual((await md()).decisions.map((d) => [d.target, d.goal]), [["options/b.html", "g2"]]);
+  });
+});
+
+test("an entry written by hand with ./ is the same entry, and its Target line is kept as written", async () => {
+  await withOptions(async (cwd) => {
+    const file = path.join(cwd, "LAZULI.md");
+    await fs.writeFile(file, OPTIONS_MD.replace("## Breaks\n", "## Breaks\n\n- Rule: PA11\n  - Piece: Options\n  - Target: ./options/a.html\n  - Effect: e\n  - Check: c\n  - Status: trying\n"));
+    await recordBreak({ cwd, rule: "PA11", piece: "Options", status: "reverted", target: "options/a.html" });
+    const text = await fs.readFile(file, "utf8");
+    assert.ok(text.includes("  - Target: ./options/a.html\n"), text);
+    assert.deepEqual(parseLazuliMd(text).breaks.map((b) => [b.target, b.status]), [["./options/a.html", "reverted"]]);
+  });
+});
+
+test("kept without --target on an options goal says to name the option file", async () => {
+  await withOptions(async (cwd) => {
+    await recordBreak({ cwd, rule: "PA11", piece: "Options", effect: "e", check: "c", status: "trying" });
+    await refused(
+      recordBreak({ cwd, rule: "PA11", piece: "Options", status: "kept" }),
+      /^Break PA11 on Options cannot be kept yet: "Options" covers option files \(\.\/options\/\*\.html\); a break on it is kept per file: give --target <option file>\.$/,
+    );
+  });
+});
+
+test("record-break --rule pa11,PA11 writes one entry", async () => {
+  await withProject({}, async (cwd) => {
+    const r = await recordBreak({ cwd, rule: "pa11,PA11", piece: "Home", effect: "The photo leads.", check: "Reviewer sees the photo first.", status: "trying" });
+    assert.deepEqual(r.rules, ["PA11"]);
+    assert.deepEqual(parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).breaks.map((b) => b.rule), ["PA11"]);
+  });
+});

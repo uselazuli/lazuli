@@ -25,7 +25,7 @@
   break_effect: >-
     The result gets a moment of its own, and nothing waits on it because the control is free.
   test: >-
-    The recorder hovers and focuses the first first-view controls on every page and clicks disclosure controls on a local page only. An animation counts for this rule when it starts within STEP_WINDOW_MS of the step on the element the step acted on, an element inside it or one that holds it; anything else that starts during a step is not judged by any duration (a note counts it). Its length is delay plus duration times iterations, read from the Web Animations API; the reverse transition after the pointer leaves counts once; endless animations are not judged. Hint when one is longer than the cutoff, pass when every one is within it, nothing when no microinteraction was recorded. Motion driven by script (requestAnimationFrame, canvas, video) is not in the API, so its length is not read.
+    The recorder hovers and focuses the first first-view controls on every page and clicks disclosure controls on a local page only. An animation counts for this rule when it starts within STEP_WINDOW_MS of the step on the element the step acted on, an element inside it or one that holds it; anything else that starts during a step is not judged by any duration (a note counts it). Its length is delay plus duration times iterations, read from the Web Animations API; the reverse transition after the pointer leaves counts once; endless animations and animations linked to scroll (animation-timeline), which have no length, are not judged. Hint when one is longer than the cutoff, pass when every one is within it, nothing when no microinteraction was recorded. Motion driven by script (requestAnimationFrame, canvas, video) is not in the API, so its length is not read.
   example: >-
     A button whose hover lift uses the shortest duration token of the vocabulary.
   counterexample: >-
@@ -52,7 +52,7 @@
   break_effect: >-
     The opening is watched as intended, and anyone in a hurry skips it.
   test: >-
-    Each finite animation that starts in the load window or within STEP_WINDOW_MS of the scripted scroll is measured as delay plus duration times iterations, so the last item of a stagger carries the whole stagger in its delay. Hint when one is longer than the cutoff, pass when every one is within it, nothing when none was recorded. The load window ends early after QUIET_MS with no animation, so an animation that starts later is not read (the report says when the recording ended); a stagger made of script timers is read per animation; script motion is not read.
+    Each finite animation that starts in the load window or within STEP_WINDOW_MS of the scripted scroll, other than one linked to scroll (animation-timeline), which has no length, is measured as delay plus duration times iterations, so the last item of a stagger carries the whole stagger in its delay. Hint when one is longer than the cutoff, pass when every one is within it, nothing when none was recorded. The load window ends early after QUIET_MS with no animation, so an animation that starts later is not read (the report says when the recording ended); a stagger made of script timers is read per animation; script motion is not read.
   example: >-
     A list whose items arrive a short step apart, the last one in place soon after the first.
   counterexample: >-
@@ -78,7 +78,7 @@
   break_effect: >-
     The motion reads as the brand's machine, at the cost of looking stiff wherever it is not expected.
   test: >-
-    For each finite animation that changes a move property (transform, translate, scale, rotate, the inset properties, offset-distance), the curve is read from the Web Animations API: the effect's easing, or the keyframes' common easing when the effect is linear. Hint naming each one whose curve is linear or cubic-bezier(0, 0, 1, 1); pass when none is; nothing when no finite move was recorded. The CSS linear() function with stops is not read as constant speed; endless loops are not judged; script motion is not read.
+    For each finite animation that changes a move property (transform, translate, scale, rotate, the inset properties, offset-distance), the curve is read from the Web Animations API: the effect's easing, or the keyframes' common easing when the effect is linear. Hint naming each one whose curve is linear or cubic-bezier(0, 0, 1, 1); pass when none is; nothing when no finite move was recorded. The CSS linear() function with stops is not read as constant speed; endless loops are not judged; script motion is not read; an animation linked to scroll (animation-timeline) is not judged and is counted in a note.
   example: >-
     A toast that enters with the vocabulary's entering curve.
   counterexample: >-
@@ -131,7 +131,7 @@
   break_effect: >-
     The page stays calm and consistent, at the cost of motion telling the roles apart.
   test: >-
-    An entrance is a finite animation at load or after the scroll where opacity rises or a move property returns to rest. Two entrances are the same animation when they change the same properties between the same values over the same duration with the same curve; delay and name do not count, so a stagger of one fade is one animation. With at least minEntrances entrances, hint when all of them are one animation and pass when they differ; with fewer, nothing. Whether they differ by role and carry the brand is judged by the reviewer from the filmstrip (MR11), never by this count.
+    An entrance is a finite animation at load or after the scroll, not linked to scroll (animation-timeline), where opacity rises or a move property returns to rest. Two entrances are the same animation when they change the same properties between the same values over the same duration with the same curve; delay and name do not count, so a stagger of one fade is one animation. With at least minEntrances entrances, hint when all of them are one animation and pass when they differ; with fewer, nothing. Whether they differ by role and carry the brand is judged by the reviewer from the filmstrip (MR11), never by this count.
   example: >-
     A heading that rises, a figure revealed by a mask and list items that arrive from the side.
   counterexample: >-

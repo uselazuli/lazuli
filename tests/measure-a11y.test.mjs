@@ -409,3 +409,69 @@ test("AP2 at 320 is unchanged by AP5", { skip: noBrowser }, async () => {
   assert.deepEqual(f.measuredAt, [320]);
   assert.equal(f.message, "At 320 px the page scrolls sideways (content 398 px wide).");
 });
+
+// CR14: large images shown recolored. The list is a fixture value here; the kit's comes from the rule data.
+const TREAT = stubRule("a11y.image-treatment", { filters: ["grayscale", "sepia", "saturate", "hue-rotate", "invert", "contrast", "brightness", "url"], blends: true }, { id: "CR14", area: "content", origin: "hypothesis", status: "hypothesis", hypothesis: "H11" });
+const TREAT_SIDE = stubRule("a11y.decorative-images", { minSidePx: 120 });
+
+test("CR14 hints on a portrait in grayscale with multiply", { skip: noBrowser }, async () => {
+  const r = await measure("proof-duotone.html", [TREAT, TREAT_SIDE]);
+  const by = Object.fromEntries(r.largeImages.map((i) => [i.selector, i.treatment]));
+  assert.equal(by["img.portrait"], "grayscale, contrast, mix-blend-mode multiply");
+  const f = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: r });
+  assert.equal(f.level, "hint");
+  assert.ok(
+    f.message.startsWith("1 large image is shown recolored: img.portrait (grayscale, contrast, mix-blend-mode multiply). If one is proof (a customer, a result, the product as received), it may read as staged; keep proof close to the original or declare the treatment."),
+    f.message,
+  );
+});
+
+test("CR14 ignores drop-shadow, small images and a filter above the section", { skip: noBrowser }, async () => {
+  const r = await measure("proof-duotone.html", [TREAT, TREAT_SIDE]);
+  const by = Object.fromEntries(r.largeImages.map((i) => [i.selector, i.treatment]));
+  assert.equal(by["img.shadow"], null);
+  assert.equal(by["img.plain"], null);
+  assert.equal(by["img.outside"], null);
+  assert.ok(!("img.small" in by), JSON.stringify(by));
+});
+
+test("CR14 skips a filter function at its identity value; url() always counts", { skip: noBrowser }, async () => {
+  const r = await measure("identity-filters.html", [TREAT, TREAT_SIDE]);
+  const by = Object.fromEntries(r.largeImages.map((i) => [i.selector, i.treatment]));
+  assert.deepEqual(by, { "img.identity": null, "img.mixed": "sepia", "img.svg": "url" });
+});
+
+test("CR14 says when the large images read were capped", () => {
+  const img = (selector, treatment) => ({ selector, src: "", decorative: false, widthPx: 300, heightPx: 300, treatment });
+  const capped = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: { largeImages: [img("img.a", "sepia"), img("img.b", null)], totalLarge: 5 } });
+  assert.ok(capped.message.startsWith("1 large image is shown recolored, of the first 2 large images read: img.a (sepia). "), capped.message);
+  const none = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: { largeImages: [img("img.b", null)], totalLarge: 5 } });
+  assert.equal(none.message, "No large image is shown recolored by a filter or a blend mode, of the first 1 large image read.");
+  const all = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: { largeImages: [img("img.a", "sepia")], totalLarge: 1 } });
+  assert.ok(all.message.startsWith("1 large image is shown recolored: img.a (sepia). "), all.message);
+});
+
+test("CR14 passes untreated large images and is silent without large images", { skip: noBrowser }, async () => {
+  const r = await measure("decorative-photos.html", [TREAT, TREAT_SIDE]);
+  assert.ok(r.largeImages.every((i) => i.treatment === null));
+  const f = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: r });
+  assert.equal(f.level, "pass");
+  assert.equal(f.message, "No large image is shown recolored by a filter or a blend mode.");
+  const none = await measure("plain.html", [TREAT, TREAT_SIDE]);
+  assert.equal(a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: none }), null);
+});
+
+test("CR14 reads blends only when the rule says so, and notes a missing large-image cutoff", { skip: noBrowser }, async () => {
+  const noBlend = stubRule("a11y.image-treatment", { ...TREAT.threshold, blends: false });
+  const r = await measure("proof-duotone.html", [noBlend, TREAT_SIDE]);
+  assert.equal(r.largeImages.find((i) => i.selector === "img.portrait").treatment, "grayscale, contrast");
+  const alone = await measure("proof-duotone.html", [TREAT]);
+  assert.deepEqual(alone.largeImages, []);
+  assert.ok(alone.notes.includes("Treated images were not read: the large image size comes from rule AP6, which was not part of this run."), alone.notes.join("\n"));
+});
+
+test("a11y registry lists the image-treatment measure and its threshold", () => {
+  const a11y = MEASURERS.find((x) => x.name === "a11y");
+  assert.ok(a11y.ids.includes("a11y.image-treatment"));
+  assert.equal(needsThreshold("a11y.image-treatment"), true);
+});

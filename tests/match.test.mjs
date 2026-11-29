@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { sameTarget, matchGoals, applyBreaks, targetKey } from "../src/project/match.mjs";
+import { sameTarget, matchGoals, applyBreaks, applyDeclarations, targetKey } from "../src/project/match.mjs";
 
 async function tempSite() {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-match-"));
@@ -193,4 +193,148 @@ test("a break on a rule with no measure says check-design does not measure it", 
   assert.deepEqual(r.unapplied, [{ rule: "PA9", piece: "home", reason: "not measured by check-design" }]);
   const m = applyBreaks([], [brk({ rule: "PA4" })], [goal], judged, new Set(["PA4", "PA9"]));
   assert.deepEqual(m.unapplied.map((u) => u.reason), ["no fail or hint for this rule on this page"]);
+});
+
+test("a glob goal matches a file in the folder and not one outside it", async () => {
+  const cwd = await tempSite();
+  try {
+    await fs.mkdir(path.join(cwd, "options", "sub"), { recursive: true });
+    for (const f of ["options/a.html", "options/b.html", "options/sub/c.html"]) await fs.writeFile(path.join(cwd, f), "<p>x</p>");
+    const md = {
+      goals: [
+        { piece: "Options", target: "./options/*.html" },
+        { piece: "A", target: "./options/a.html" },
+        { piece: "None", target: "./drafts/*.html" },
+      ],
+    };
+    const pieces = (t) => matchGoals(md, t, cwd).map((g) => g.piece);
+    assert.deepEqual(pieces("./options/a.html"), ["Options", "A"]);
+    assert.deepEqual(pieces(path.join(cwd, "options", "b.html")), ["Options"]);
+    assert.deepEqual(pieces(pathToFileURL(path.join(cwd, "options", "b.html")).href), ["Options"]);
+    assert.deepEqual(pieces("./index.html"), []);
+    assert.deepEqual(pieces("./options/sub/c.html"), []);
+    assert.deepEqual(pieces("./options/a.htm"), []);
+    if (process.platform === "win32") assert.deepEqual(pieces("./OPTIONS/B.HTML"), ["Options"]);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("a glob never matches a URL", () => {
+  const md = { goals: [{ piece: "Options", target: "./options/*.html" }, { piece: "Web", target: "https://x.com/options/*" }] };
+  assert.deepEqual(matchGoals(md, "https://x.com/options/a.html", "."), []);
+  assert.deepEqual(matchGoals(md, "http://localhost:3000/options/a.html", "."), []);
+});
+
+test("a break with Target applies to that file only and is not listed unapplied on another file", async () => {
+  const cwd = await tempSite();
+  try {
+    await fs.mkdir(path.join(cwd, "options"), { recursive: true });
+    for (const f of ["options/a.html", "options/b.html"]) await fs.writeFile(path.join(cwd, f), "<p>x</p>");
+    const options = { piece: "Options", target: "./options/*.html" };
+    const pa11 = { ruleId: "PA11", area: "color", level: "hint", width: 1440, message: "The background stands out.", evidence: [] };
+    const scoped = brk({ rule: "PA11", piece: "Options", status: "trying", target: "options/a.html" });
+    const onA = applyBreaks([pa11], [scoped], [options], rules, known, path.join(cwd, "options", "a.html"), cwd);
+    assert.equal(onA.findings[0].level, "break");
+    assert.deepEqual(onA.unapplied, []);
+    const onB = applyBreaks([pa11], [scoped], [options], rules, known, "./options/b.html", cwd);
+    assert.equal(onB.findings[0].level, "hint");
+    assert.deepEqual(onB.applied, []);
+    assert.deepEqual(onB.unapplied, []);
+    // A break with no Target on the folder goal applies to every option.
+    const folder = brk({ rule: "PA11", piece: "Options", status: "trying" });
+    assert.equal(applyBreaks([pa11], [folder], [options], rules, known, "./options/b.html", cwd).findings[0].level, "break");
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+// ---- declared moves (UC9 read through UR3) ----
+const ur3Rules = [
+  { id: "UR3", origin: "hypothesis", status: "hypothesis", measure: "layout.focal-point", declared_by: ["UC9"] },
+  { id: "UC9", origin: "hypothesis", moment: "create" },
+];
+const PAIR_DETAIL = "the two largest blocks, img.lead and img.rival, lead the rest at 22.4x the third (cutoff 2x); they overlap by 100 px";
+const FLAT_DETAIL = "the two largest blocks, img.one and img.two, lead the rest at 1.03x the third (cutoff 2x); 80 px apart";
+const ur3Hint = (holds, detail) => ({
+  ruleId: "UR3",
+  area: "ui",
+  level: "hint",
+  width: 1400,
+  message: "No block leads the first view: the largest is 1.12x the next (cutoff 2x). (hypothesis H4, ui)",
+  evidence: ["img.lead: 1.12x the next largest block, center at 30% across and 39% down"],
+  moves: { UC9: { holds, detail } },
+});
+const pageGoal = { piece: "Hero", target: "https://x.com/" };
+const decision = (over = {}) => ({ decision: "Photo and title fight on purpose", piece: "Hero", goal: "", rule: "UC9", action: "followed", measure: "", target: null, ...over });
+const md = (over = {}) => ({ goals: [pageGoal], breaks: [], decisions: [decision()], ...over });
+
+test("UR3 with UC9 followed on tension-pair becomes declared and keeps the hint message as evidence", () => {
+  const f = ur3Hint(true, PAIR_DETAIL);
+  const { findings, applied } = applyDeclarations([f], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.equal(findings[0].level, "declared");
+  assert.equal(findings[0].message, `Declared move UC9 (Photo and title fight on purpose). Measured: ${PAIR_DETAIL}.`);
+  assert.deepEqual(findings[0].evidence, [f.message, ...f.evidence]);
+  assert.deepEqual(applied, [{ ruleId: "UR3", move: "UC9", piece: "Hero", width: 1400, by: "decision", text: "Photo and title fight on purpose" }]);
+});
+
+test("UR3 with UC9 followed on tension-flat stays a hint and says the move reads as excess", () => {
+  const f = ur3Hint(false, FLAT_DETAIL);
+  const { findings, applied } = applyDeclarations([f], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.equal(findings[0].level, "hint");
+  assert.equal(findings[0].message, f.message);
+  assert.deepEqual(findings[0].evidence, [`UC9 is declared for Hero, but here ${FLAT_DETAIL}, so it reads as the move's excess, not the move.`, ...f.evidence]);
+  assert.deepEqual(applied, []);
+});
+
+test("UR3 with no declaration is unchanged", () => {
+  const f = ur3Hint(true, PAIR_DETAIL);
+  for (const m of [md({ decisions: [] }), md({ decisions: [decision({ action: "accepted" })] }), md({ decisions: [decision({ piece: "Footer" })] }), null]) {
+    const { findings, applied } = applyDeclarations([f], m, [pageGoal], ur3Rules, "https://x.com/", ".");
+    assert.deepEqual(findings, [f]);
+    assert.deepEqual(applied, []);
+  }
+});
+
+test("a live break on the move declares it with its effect; a reverted one does not", () => {
+  const f = ur3Hint(true, PAIR_DETAIL);
+  const live = { rule: "UC9", piece: "Hero", effect: "two claims fight", check: "the sheet", status: "trying", target: null };
+  const on = applyDeclarations([f], md({ decisions: [], breaks: [live] }), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.equal(on.findings[0].level, "declared");
+  assert.equal(on.findings[0].message, `Declared move UC9 (two claims fight). Measured: ${PAIR_DETAIL}.`);
+  assert.equal(on.applied[0].by, "break");
+  const off = applyDeclarations([f], md({ decisions: [], breaks: [{ ...live, status: "reverted" }] }), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.equal(off.findings[0].level, "hint");
+});
+
+test("a declared move the measure did not read keeps the hint and says it was not measured there", () => {
+  const f = { ...ur3Hint(true, PAIR_DETAIL), moves: undefined };
+  const { findings } = applyDeclarations([f], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.equal(findings[0].level, "hint");
+  assert.equal(findings[0].evidence[0], "UC9 is declared for Hero, but the move was not measured here.");
+});
+
+test("a decision with Target on another file declares nothing", async () => {
+  const cwd = await tempSite();
+  try {
+    await fs.mkdir(path.join(cwd, "options"), { recursive: true });
+    for (const f of ["options/a.html", "options/b.html"]) await fs.writeFile(path.join(cwd, f), "<p>x</p>");
+    const options = { piece: "Options", target: "./options/*.html" };
+    const scoped = md({ goals: [options], decisions: [decision({ piece: "Options", target: "options/a.html" })] });
+    const f = ur3Hint(true, PAIR_DETAIL);
+    assert.equal(applyDeclarations([f], scoped, [options], ur3Rules, "./options/b.html", cwd).findings[0].level, "hint");
+    assert.deepEqual(applyDeclarations([f], scoped, [options], ur3Rules, "./options/b.html", cwd).findings[0].evidence, f.evidence);
+    assert.equal(applyDeclarations([f], scoped, [options], ur3Rules, path.join(cwd, "options", "a.html"), cwd).findings[0].level, "declared");
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("UC9 followed on a first view of only two blocks stays a hint with the excess line", () => {
+  const detail = "the first view has only two blocks, img.lead and img.rival, so no third block shows the pair leading; they overlap by 100 px";
+  const f = ur3Hint(false, detail);
+  const { findings, applied } = applyDeclarations([f], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.equal(findings[0].level, "hint");
+  assert.equal(findings[0].evidence[0], `UC9 is declared for Hero, but here ${detail}, so it reads as the move's excess, not the move.`);
+  assert.deepEqual(applied, []);
 });

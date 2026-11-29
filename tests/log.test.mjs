@@ -14,7 +14,7 @@ test("writeBreak appends to the template without touching the comment", () => {
   assert.equal(out.replace(`\n${entry(brk)}`, ""), TEMPLATE);
   assert.ok(out.includes("<!--\n- Rule: (rule id, for example PA4)"));
   const parsed = parseLazuliMd(out);
-  assert.deepEqual(parsed.breaks, [{ ...brk }]);
+  assert.deepEqual(parsed.breaks, [{ ...brk, target: null }]);
   assert.deepEqual(parsed.problems, []);
 });
 
@@ -49,11 +49,11 @@ test("writeBreak adds a missing section at the end", () => {
   const text = "# L\n\n## Goals\n\n- Piece: Home\n  - Do: buy\n";
   const out = writeBreak(text, brk);
   assert.equal(out, `${text}\n## Breaks\n\n${entry(brk)}`);
-  assert.deepEqual(parseLazuliMd(out).breaks, [{ ...brk }]);
+  assert.deepEqual(parseLazuliMd(out).breaks, [{ ...brk, target: null }]);
   const noNewline = writeBreak("## Goals\n- Piece: Home", brk);
   assert.ok(noNewline.startsWith("## Goals\n- Piece: Home\n\n## Breaks\n"));
   assert.ok(!noNewline.endsWith("\n"), "the file had no final newline and still has none");
-  assert.deepEqual(parseLazuliMd(noNewline).breaks, [{ ...brk }]);
+  assert.deepEqual(parseLazuliMd(noNewline).breaks, [{ ...brk, target: null }]);
 });
 
 test("writeBreak appends after the last entry and leaves other sections and a BOM alone", () => {

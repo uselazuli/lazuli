@@ -49,6 +49,8 @@ One entry per screen or piece: what it must make people understand, feel and do.
 
 <!-- Do: is written as a task a person can try on that page (for example book a first visit). The simulated task walks it. -->
 
+<!-- For the options stage, one goal can cover a folder: Target: ./options/*.html. A break or decision can add Target: <one file> to apply to that file only. -->
+
 - Piece: (name)
   - Target: (URL or file path of the page, optional)
   - Understand:

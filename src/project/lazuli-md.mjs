@@ -316,6 +316,19 @@ export function isAssetGoal(goal) {
   return /\.(?:svg|png|ico|jpe?g|webp)$/i.test(target);
 }
 
+// A goal whose Target holds a * covers a folder of option files (Target: ./options/*.html). It is not a
+// screen and it is never gated: an option review never counts for the page.
+export function isOptionsGoal(goal) {
+  return typeof goal?.target === "string" && goal.target.includes("*");
+}
+
+// An optional Target of a break or decision: one file the entry applies to, or null.
+const entryTarget = (value) => (value && value.trim() !== "" && !isPlaceholder(value) ? value.trim() : null);
+
+// The glob of an options goal is matched against paths relative to the project: an absolute path, a drive, a
+// file:// or a web URL matches no file.
+const relativeGlob = (target) => !/^(?:[\\/]|[a-z][a-z0-9+.-]*:)/i.test(target.trim());
+
 export function emptyBrand() {
   return { colors: [], fonts: [], symbols: [] };
 }
@@ -390,6 +403,9 @@ function parseGoals(lines, problems) {
       problems.push(`Goal "${piece}": fields should be indented under Piece; read anyway`);
     }
     const f = entry.fields;
+    if (f.target && f.target.includes("*") && !relativeGlob(f.target)) {
+      problems.push(`Goal "${piece}": Target ${f.target.trim()} covers option files but is not a relative path, so it matches no file`);
+    }
     goals.push({
       piece,
       target: f.target ? f.target : null,
@@ -405,7 +421,7 @@ function parseGoals(lines, problems) {
 }
 
 function parseBreaks(lines, problems) {
-  const { entries: found, ignored } = entries(lines, "rule", ["piece", "effect", "check", "status"]);
+  const { entries: found, ignored } = entries(lines, "rule", ["piece", "target", "effect", "check", "status"]);
   const breaks = [];
   for (const entry of found) {
     const rule = entry.head.trim();
@@ -427,14 +443,18 @@ function parseBreaks(lines, problems) {
         problems.push(`Break ${rule}: status must be trying, kept or reverted`);
       }
     }
-    breaks.push({ rule, piece: f.piece ?? "", effect: f.effect ?? "", check: f.check ?? "", status });
+    const target = entryTarget(f.target);
+    if (target?.includes("*")) {
+      problems.push(`Break ${rule}: Target ${target} holds a *, but a break names one file, so it never applies`);
+    }
+    breaks.push({ rule, piece: f.piece ?? "", effect: f.effect ?? "", check: f.check ?? "", status, target });
   }
   problems.push(...ignoredProblems(found, ignored, "Breaks", (e) => `Break ${e.head.trim()}`));
   return breaks;
 }
 
 function parseDecisions(lines, problems) {
-  const { entries: found, ignored } = entries(lines, "decision", ["piece", "goal", "rule", "measure"]);
+  const { entries: found, ignored } = entries(lines, "decision", ["piece", "target", "goal", "rule", "measure"]);
   const decisions = [];
   for (const entry of found) {
     const decision = entry.head.trim();
@@ -457,6 +477,9 @@ function parseDecisions(lines, problems) {
     if (piece.trim() === "") {
       problems.push(`Decision "${decision}": Piece is missing`);
     }
+    if (entryTarget(f.target)?.includes("*")) {
+      problems.push(`Decision "${decision}": Target ${entryTarget(f.target)} holds a *, but a decision names one file, so it never applies`);
+    }
     decisions.push({
       decision,
       piece,
@@ -464,6 +487,7 @@ function parseDecisions(lines, problems) {
       rule: match ? match[1].toUpperCase() : none ? "none" : written,
       action: match ? match[2].toLowerCase() : none ? "none" : null,
       measure: f.measure ?? "",
+      target: entryTarget(f.target),
     });
   }
   problems.push(...ignoredProblems(found, ignored, "Decisions", (e) => `Decision "${e.head.trim()}"`));

@@ -217,3 +217,30 @@
     A long technical page that, after the specifications, gives one open view to a single sentence from a customer.
   counterexample: >-
     Specifications, pricing, questions and contact packed one after another with the same tight spacing.
+
+- id: UC9
+  name: Two blocks in deliberate tension
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Give the first view two protagonists of near-equal weight, set so they press on each other (they touch, overlap or face each other across a narrow gap), with everything else clearly smaller.
+  why: >-
+    Two masses that neither wins keep the eye moving between them, so the view reads as a contest or a dialogue instead of a single statement.
+  works_when: >-
+    The two blocks carry two halves of one message (a claim and its proof, a product and its price, a before and an after), and together they clearly outweigh the rest of the view.
+  excess_when: >-
+    A third block of similar weight joins them, so the view has no pair and no lead, or the two blocks say the same thing, so the tension has no meaning.
+  origin: hypothesis
+  source: >-
+    Our claim, grown from the when_to_break of UR3 (a deliberate standoff between two equal halves); the effect is our claim.
+  when_to_break: >-
+    Let the two blocks collide so hard that one partly hides the other, for a single statement moment such as an opening, declared with break-a-rule first.
+  break_effect: >-
+    The viewer feels a clash rather than a dialogue, so the view reads as loud and physical, at the cost of reading one of the two in full.
+  test: >-
+    UR3 reads the pair: the layout report names the two largest blocks of the first view, gives the second as a multiple of the third (the pair leads when it reaches the UR3 cutoff) and says whether their boxes overlap or how far apart they are. The move is declared with record-decision --rule "UC9 followed"; then a UR3 hint where the pair leads reads as the declared move, and one where it does not stays a hint that says the move reads as its excess.
+  example: >-
+    A giant headline and a giant product photo that overlap at the center of the view, with one small line of text in a corner.
+  counterexample: >-
+    Four cards of the same size across the first view, with the headline as large as each of them.

@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { toUrl } from "../browser.mjs";
+import { isOptionsGoal } from "./lazuli-md.mjs";
 
 // A page identity string: file URLs decoded, web URLs by origin + path (no trailing slash) + query.
 export function identity(target, cwd) {
@@ -52,19 +55,62 @@ export function targetKey(target, cwd) {
   return `${slug || "page"}-${hash}`;
 }
 
+// A path relative to cwd with forward slashes and no leading ./, or null for a URL target.
+export function relativeFile(target, cwd) {
+  const url = toUrl(String(target).trim(), cwd);
+  if (!/^file:/i.test(url)) {
+    return null;
+  }
+  let file;
+  try {
+    file = fileURLToPath(url);
+  } catch {
+    return null;
+  }
+  return path.relative(path.resolve(cwd), file).split(path.sep).join("/");
+}
+
+// The Target glob of an options goal against a local file: * matches any run of characters except /.
+function globMatches(glob, target, cwd) {
+  const rel = relativeFile(target, cwd);
+  if (rel === null) {
+    return false;
+  }
+  const pattern = path.posix.normalize(glob.trim().replace(/\\/g, "/")).replace(/^\.\//, "");
+  const source = pattern
+    .split("*")
+    .map((p) => p.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
+    .join("[^/]*");
+  return new RegExp(`^${source}$`, process.platform === "win32" ? "i" : "").test(rel);
+}
+
+// The Target of a break or decision as record-break and record-decision write it: a local file relative to cwd
+// with forward slashes and no leading ./, a URL as written.
+export function entryTargetForm(target, cwd) {
+  return relativeFile(target, cwd) ?? String(target).trim();
+}
+
+// Two optional entry Targets name the same file: both absent, or the same page.
+export function sameEntryTarget(a, b, cwd) {
+  const blank = (t) => t === undefined || t === null || String(t).trim() === "";
+  return blank(a) || blank(b) ? blank(a) && blank(b) : sameTarget(a, b, cwd);
+}
+
+// The goals of this page in file order: an exact Target, or the glob of an options goal that covers it.
 export function matchGoals(md, target, cwd) {
-  return (md?.goals ?? []).filter((g) => g.target && sameTarget(g.target, target, cwd));
+  return (md?.goals ?? []).filter((g) => g.target && (isOptionsGoal(g) ? globMatches(g.target, target, cwd) : sameTarget(g.target, target, cwd)));
 }
 
 const norm = (s) => String(s ?? "").trim().toLowerCase();
 
 // Applies the declared breaks of the goals of this page to the findings. `unapplied` lists the breaks
 // that did nothing and why: any break whose rule id is not in knownIds, and each break of a goal of this
-// page that was not applied. A break of another page is not listed.
-export function applyBreaks(findings, breaks, goals, rules, knownIds) {
+// page that was not applied. A break of another page, or one whose Target names another file, is not listed.
+export function applyBreaks(findings, breaks, goals, rules, knownIds, target, cwd) {
   const pieces = new Set(goals.map((g) => norm(g.piece)));
   const known = knownIds ? new Set([...knownIds].map(norm)) : null;
-  const live = breaks.filter((b) => (b.status === "kept" || b.status === "trying") && pieces.has(norm(b.piece)));
+  const here = (b) => !b.target || sameTarget(b.target, target, cwd);
+  const live = breaks.filter((b) => (b.status === "kept" || b.status === "trying") && pieces.has(norm(b.piece)) && here(b));
   const applied = new Set();
   const out = findings.map((f) => {
     if (f.level !== "fail" && f.level !== "hint") {
@@ -92,7 +138,7 @@ export function applyBreaks(findings, breaks, goals, rules, knownIds) {
     let reason = null;
     if (known && !known.has(norm(b.rule))) {
       reason = "unknown rule id";
-    } else if (!pieces.has(norm(b.piece))) {
+    } else if (!pieces.has(norm(b.piece)) || !here(b)) {
       continue;
     } else if (b.status === "reverted") {
       reason = "status is reverted";
@@ -109,4 +155,46 @@ export function applyBreaks(findings, breaks, goals, rules, knownIds) {
     }
   }
   return { findings: out, applied: [...applied], unapplied };
+}
+
+// Applies the declared moves of the goals of this page, after applyBreaks. A hint whose rule lists
+// declared_by is explained by a decision "<move> followed|broken" or a live break (trying or kept) on the
+// move, of a goal of this page, with no Target or this Target. Only where the finding measured the move
+// (moves[move].holds) does the hint become level declared; elsewhere it stays a hint and says why.
+// The original message always stays as the first evidence line of a declared finding.
+export function applyDeclarations(findings, md, goals, rules, target, cwd) {
+  const pieces = new Set(goals.map((g) => norm(g.piece)));
+  const here = (e) => pieces.has(norm(e.piece)) && (!e.target || sameTarget(e.target, target, cwd));
+  const declarationOf = (move) => {
+    const d = (md?.decisions ?? []).find((x) => norm(x.rule) === norm(move) && (x.action === "followed" || x.action === "broken") && here(x));
+    if (d) {
+      return { piece: d.piece, by: "decision", text: d.decision };
+    }
+    const b = (md?.breaks ?? []).find((x) => norm(x.rule) === norm(move) && (x.status === "trying" || x.status === "kept") && here(x));
+    return b ? { piece: b.piece, by: "break", text: b.effect } : null;
+  };
+  const applied = [];
+  const out = findings.map((f) => {
+    if (f.level !== "hint") {
+      return f;
+    }
+    const rule = rules.find((r) => norm(r.id) === norm(f.ruleId));
+    for (const move of rule?.declared_by ?? []) {
+      const found = declarationOf(move);
+      if (!found) {
+        continue;
+      }
+      const read = f.moves?.[move];
+      if (!read) {
+        return { ...f, evidence: [`${move} is declared for ${found.piece}, but the move was not measured here.`, ...(f.evidence ?? [])] };
+      }
+      if (!read.holds) {
+        return { ...f, evidence: [`${move} is declared for ${found.piece}, but here ${read.detail}, so it reads as the move's excess, not the move.`, ...(f.evidence ?? [])] };
+      }
+      applied.push({ ruleId: f.ruleId, move, piece: found.piece, width: f.width, by: found.by, text: found.text });
+      return { ...f, level: "declared", message: `Declared move ${move} (${found.text}). Measured: ${read.detail}.`, evidence: [f.message, ...(f.evidence ?? [])] };
+    }
+    return f;
+  });
+  return { findings: out, applied };
 }

@@ -11,6 +11,8 @@ import { CASE_WORD_LETTERS, MIN_WORD_LETTERS, WORD } from "../src/measure/conten
 import * as cases from "../src/measure/cases.mjs";
 import { CASES } from "../src/measure/extreme.mjs";
 import { MEASURERS } from "../src/measure/registry.mjs";
+import { extremeEvaluators } from "../src/report/evaluators/extreme.mjs";
+import { applyDeclarations } from "../src/project/match.mjs";
 
 const kit = await loadKit({ dirs: [KIT_RULES_DIR] });
 const fileText = (rel) => readFile(fileURLToPath(new URL(rel, import.meta.url)), "utf8").catch(() => "");
@@ -90,7 +92,7 @@ test("CW2 uses H5 and H6, CW7 uses H7 and H8, CW8 uses H9", () => {
     assert.equal(r.hypothesis, undefined, r.id);
   }
   const used = new Set(rules.flatMap((r) => [r.hypothesis ?? []].flat()));
-  assert.deepEqual([...hypotheses.keys()], ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10"]);
+  assert.deepEqual([...hypotheses.keys()], ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11"]);
   for (const h of hypotheses.keys()) assert.ok(used.has(h), `${h} is used by no rule`);
 });
 
@@ -234,7 +236,7 @@ const ERROR_PHRASES = [
 
 test("every content id has a CR rule", () => {
   assert.equal(CONTENT_IDS.length, 11);
-  assert.deepEqual(cr.map((r) => r.id), Array.from({ length: 13 }, (_, i) => `CR${i + 1}`));
+  assert.deepEqual(cr.map((r) => r.id), Array.from({ length: 14 }, (_, i) => `CR${i + 1}`));
   const expected = [
     "content.generic-labels", "content.label-length", "content.label-case", "content.errors", "terms.same-target", "terms.spelling",
     "extreme.growth", "extreme.long-text", "extreme.empty", "extreme.one", "extreme.many",
@@ -244,7 +246,7 @@ test("every content id has a CR rule", () => {
   assert.equal(byId("CR12").measure, undefined);
   for (const r of cr) {
     assert.equal(r.moment, "review", r.id);
-    assert.equal(r.skill, ["CR12", "CR13"].includes(r.id) ? "lazuli-content-voice" : "lazuli-content-interface-writing", r.id);
+    assert.equal(r.skill, ["CR12", "CR13", "CR14"].includes(r.id) ? "lazuli-content-voice" : "lazuli-content-interface-writing", r.id);
     // CR13 rests on two opened sources, not on a hypothesis.
     if (r.id === "CR13") continue;
     assert.equal(r.status, "hypothesis", r.id);
@@ -298,8 +300,8 @@ test("the content cutoffs are the pre-measurement values", () => {
   // Phrase lists are rule data, not cutoffs; every other CR rule has no threshold.
   assert.deepEqual(Object.keys(byMeasure("content.generic-labels").threshold), ["phrases"]);
   assert.deepEqual(Object.keys(byMeasure("content.errors").threshold), ["phrases"]);
-  for (const r of cr.filter((x) => !["CR1", "CR2", "CR4", "CR7"].includes(x.id))) assert.equal(r.threshold, undefined, r.id);
-  for (const [id, h] of [["CR1", "H1"], ["CR3", "H3"], ["CR4", "H4"], ["CR5", "H5"], ["CR6", "H6"], ["CR8", "H8"], ["CR9", "H9"], ["CR10", "H9"], ["CR11", "H9"], ["CR12", "H10"]]) {
+  for (const r of cr.filter((x) => !["CR1", "CR2", "CR4", "CR7", "CR14"].includes(x.id))) assert.equal(r.threshold, undefined, r.id);
+  for (const [id, h] of [["CR1", "H1"], ["CR3", "H3"], ["CR4", "H4"], ["CR5", "H5"], ["CR6", "H6"], ["CR8", "H8"], ["CR9", "H9"], ["CR10", "H9"], ["CR11", "H9"], ["CR12", "H10"], ["CR14", "H11"]]) {
     assert.equal(byId(id).hypothesis, h, id);
     assert.ok(!hypotheses.get(h).limit.includes("Cutoff:"), `${h} has no cutoff`);
   }
@@ -405,6 +407,9 @@ test("the content definitions and sampling limits are the fixed values", async (
   assert.ok(composition.includes(`const NAV_REGIONS = "${NAV}";`), "composition.js NAV_REGIONS");
   assert.ok(composition.includes(`const HEADING_SCOPE = "${HEADINGS}";`), "composition.js HEADING_SCOPE");
   assert.equal(cases.SLACK_PX, 1);
+  // The edge tolerance of a bleed at rest is the composition one.
+  assert.equal(cases.ALIGN_PX, 2);
+  assert.ok(composition.includes(`const ALIGN_PX = ${cases.ALIGN_PX};`), "composition.js ALIGN_PX");
   assert.equal(cases.MANY_ITEMS, 300);
   assert.equal(cases.LIST_SELECTOR, "ul, ol, tbody, [role=list], [role=feed]");
   assert.equal(cases.REPEATED_MIN, 3);
@@ -433,4 +438,70 @@ test("the content definitions and sampling limits are the fixed values", async (
   for (const k of ["SLACK_PX", "MANY_ITEMS", "LIST_SELECTOR", "REPEATED_MIN", "NOT_LIST", "LABEL_SCOPE", "HEADING_SCOPE", "DECORATIVE", "INLINE_ITEMS", "LONG_LABEL", "LONG_HEADING", "LONG_TEXT", "GROWTH_FILL", "MAX_LISTS", "MAX_CLONE_ELEMENTS", "MAX_RECTS"]) {
     assert.deepEqual(cases.EXTREME_DEFS[k], cases[k], k);
   }
+});
+
+// ---- UC1 declared through CR7 and CR8 ----
+const uc1Goal = { piece: "Opening", target: "https://x.com/" };
+const uc1Md = { goals: [uc1Goal], breaks: [], decisions: [{ decision: "The year runs off the edge", piece: "Opening", goal: "", rule: "UC1", action: "followed", measure: "", target: null }] };
+const word = { id: "2", selector: "h1.word", text: "2026", bleedsAtRest: true };
+const note = { id: "3", selector: "p.note", text: "A short paragraph", bleedsAtRest: false };
+const caseOf = (kind, breaks) => ({ width: 1440, extreme: { cases: { [kind]: { ran: true, breaks: { overflowX: 180, spills: [], cut: [], lost: [], overlaps: [], wide: [word], restBleeds: 1, ...breaks } } } } });
+const declare = (id, kind, breaks) => {
+  const rule = byId(id);
+  const f = extremeEvaluators[rule.measure](rule, caseOf(kind, breaks));
+  return { f, ...applyDeclarations([{ ...f, ruleId: rule.id }], uc1Md, [uc1Goal], kit.rules, "https://x.com/", ".") };
+};
+
+test("CR7 and CR8 are declared by UC1", () => {
+  for (const id of ["CR7", "CR8"]) assert.deepEqual(byId(id).declared_by, ["UC1"], id);
+  for (const id of ["CR7", "CR8"]) {
+    assert.ok(byId(id).test.includes("grouped by element, one line each, marked (bleeds at rest) when its box already crossed the left or right edge of the viewport in the untouched copy"), id);
+    assert.ok(byId(id).test.includes("With UC1 followed or broken for the piece, the hint becomes declared only when every element that breaks already bleeds at rest"), id);
+  }
+});
+
+for (const [id, kind] of [["CR7", "growth"], ["CR8", "long-text"]]) {
+  test(`with UC1 followed, ${id} on bleed-word becomes declared when only the bleeding word breaks`, () => {
+    const { f, findings, applied } = declare(id, kind, {});
+    assert.equal(findings[0].level, "declared");
+    assert.equal(findings[0].message, "Declared move UC1 (The year runs off the edge). Measured: the elements that break are the ones that already bleed at rest: h1.word.");
+    assert.deepEqual(findings[0].evidence, [f.message, 'h1.word "2026": runs past the right edge (bleeds at rest)']);
+    assert.deepEqual(applied, [{ ruleId: id, move: "UC1", piece: "Opening", width: 1440, by: "decision", text: "The year runs off the edge" }]);
+  });
+
+  test(`${id}: a paragraph that also breaks keeps the hint and names it`, () => {
+    const { f, findings, applied } = declare(id, kind, { spills: [note] });
+    assert.equal(findings[0].level, "hint");
+    assert.equal(findings[0].message, f.message);
+    assert.deepEqual(findings[0].evidence, [
+      "UC1 is declared for Opening, but here 1 of 2 elements that break do not bleed at rest: p.note, so it reads as the move's excess, not the move.",
+      'p.note "A short paragraph": spills',
+      'h1.word "2026": runs past the right edge (bleeds at rest)',
+    ]);
+    assert.deepEqual(applied, []);
+  });
+
+  test(`${id}: an option where nothing bleeds at rest keeps the hint and says the move was not measured there`, () => {
+    const { findings } = declare(id, kind, { wide: [], overflowX: null, spills: [note], restBleeds: 0 });
+    assert.equal(findings[0].level, "hint");
+    assert.equal(findings[0].evidence[0], "UC1 is declared for Opening, but the move was not measured here.");
+  });
+}
+
+test("CR14 names treated proof images, lists the filters as our claim and keeps its skill", async () => {
+  const r = byId("CR14");
+  assert.ok(r, "CR14");
+  assert.equal(r.name, "Proof images keep the look of the original");
+  assert.equal(r.measure, "a11y.image-treatment");
+  assert.deepEqual(r.threshold, { filters: ["grayscale", "sepia", "saturate", "hue-rotate", "invert", "contrast", "brightness", "url"], blends: true });
+  assert.equal(r.status, "hypothesis");
+  assert.equal(r.skill, "lazuli-content-voice");
+  const row = hypotheses.get("H11");
+  assert.ok(row.limit.startsWith("Our claim") && row.limit.includes("the list is our claim"), row.limit);
+  assert.ok(!row.limit.includes("Cutoff:"), "H11 has no cutoff");
+  assert.ok(r.rule.includes("whether it is proof"), r.rule);
+  const skill = await fileText("../skills/lazuli-content-voice/SKILL.md");
+  assert.ok(skill.includes("CR14"), "the content skill lists CR14");
+  const review = await fileText("../skills/lazuli/procedures/review-design.md");
+  assert.ok(review.includes("whether each treated image is proof"), "review-design asks about proof");
 });

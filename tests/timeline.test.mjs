@@ -15,7 +15,7 @@ const WIDTH = 1000;
 
 // A ctx as check-design builds it, opening the target in the shared browser; logs collects the console
 // lines of every page it opens (the recorder's page is closed when the recording ends).
-function ctxFor(browser, target, { route = null, socket = null } = {}) {
+function ctxFor(browser, target, { route = null, socket = null, height } = {}) {
   const logs = [];
   const ctx = {
     width: WIDTH,
@@ -25,6 +25,7 @@ function ctxFor(browser, target, { route = null, socket = null } = {}) {
       const page = await openTarget(browser, target, o.width ?? WIDTH, {
         still: o.still,
         bare: o.bare,
+        height,
         prepare: async (c) => {
           if (route) await c.route("**/*", route);
           if (socket) await c.routeWebSocket(() => true, socket);
@@ -357,5 +358,25 @@ test("the shared page is never touched", { skip: noBrowser }, async () => {
     assert.deepEqual(seen.shared, [0, 0]);
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("the scroll step is one wheel of the page's viewport height", { skip: noBrowser }, async () => {
+  for (const height of [400, 844]) {
+    const ys = [];
+    const { ctx } = ctxFor(await sharedBrowser(), fixture("scroll-count.html"), { height });
+    const open = ctx.openPage;
+    ctx.openPage = (o = {}) =>
+      open({
+        ...o,
+        prepare: async (c) => {
+          await c.exposeFunction("__lazuliTestY", (y) => ys.push(y));
+          await c.addInitScript(() => addEventListener("scroll", () => window.__lazuliTestY(scrollY)));
+          await o.prepare?.(c);
+        },
+      });
+    const pass = await recordPass(ctx, {});
+    assert.ok(pass.steps.some((s) => s.kind === "scroll"), `height ${height}`);
+    assert.equal(Math.max(...ys), height, `height ${height}: ${JSON.stringify(ys)}`);
   }
 });

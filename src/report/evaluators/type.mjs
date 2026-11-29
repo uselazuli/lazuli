@@ -45,7 +45,7 @@ function lineLength(rule, m) {
   // A block with fewer characters in all than minLines full lines at minChars is a caption, not running
   // text: the cutoff is derived from the two rule values, not a third number.
   const captionChars = t.minLines * t.minChars;
-  const total = (b) => (Number.isFinite(b.chars) ? b.chars : b.charsPerLine * b.lines);
+  const total = (b) => (Number.isFinite(b.chars) ? b.chars : Number.isFinite(b.charsPerLine * b.lines) ? b.charsPerLine * b.lines : Infinity);
   const tall = (m.type.blocks ?? []).filter((b) => b.lines >= t.minLines);
   const long = tall.filter((b) => total(b) >= captionChars);
   const skipped = long.length < tall.length ? `; blocks under ${captionChars} characters in all were read as captions and not judged` : "";
@@ -87,9 +87,12 @@ function lineHeight(rule, m) {
   if (!hasNumbers(t, ["minRatio", "maxRatio"])) return null;
   const multi = (m.type.blocks ?? []).filter((b) => b.lines >= 2);
   if (multi.length === 0) return null;
-  const bad = multi.filter((b) => b.lineHeightRatio < t.minRatio || b.lineHeightRatio > t.maxRatio);
+  // Display type (WCAG large scale) is judged for the upper bound only: large headings need less.
+  const bad = multi.filter((b) => (b.large !== true && b.lineHeightRatio < t.minRatio) || b.lineHeightRatio > t.maxRatio);
   if (bad.length === 0) {
-    return makeFinding(rule, m.width, "pass", `Line height is between ${t.minRatio} and ${t.maxRatio} times the font size in every multi-line block.`);
+    const display = multi.filter((b) => b.large === true).length;
+    const tail = display > 0 ? `; ${plural(display, "display block")} (large scale) ${display === 1 ? "was" : "were"} checked for the upper bound only` : "";
+    return makeFinding(rule, m.width, "pass", `Line height is between ${t.minRatio} and ${t.maxRatio} times the font size in every multi-line block${tail}.`);
   }
   return makeFinding(
     rule,

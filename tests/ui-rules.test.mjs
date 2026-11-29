@@ -311,3 +311,24 @@ test("H8 starts with the cutoff phrase", () => {
 test("H7 says UR5 ignores a difference from the median below one row of the coverage grid", () => {
   assert.ok(hypotheses.get("H7").limit.includes("by more than densityStep"), hypotheses.get("H7").limit);
 });
+
+const ruleById = (id) => rules.find((r) => r.id === id);
+
+test("UC9 loads and UR3 lists it in declared_by", () => {
+  const uc9 = ruleById("UC9");
+  assert.ok(uc9, "UC9");
+  assert.equal(uc9.name, "Two blocks in deliberate tension");
+  assert.equal(uc9.moment, "create");
+  assert.equal(uc9.origin, "hypothesis");
+  assert.equal(uc9.skill, "lazuli-ui-composition");
+  assert.equal(uc9.measure, undefined);
+  for (const k of ["works_when", "excess_when", "when_to_break", "break_effect"]) assert.ok(nonEmpty(uc9[k]), k);
+  assert.ok(uc9.test.includes('record-decision --rule "UC9 followed"'), uc9.test);
+  assert.deepEqual(ruleById("UR3").declared_by, ["UC9"]);
+});
+
+test("H4 says the pair leads at the same cutoff", async () => {
+  const text = await readFile(fileURLToPath(new URL("../rules/ui/HYPOTHESES.md", import.meta.url)), "utf8");
+  const h4 = parseHypotheses(text).get("H4");
+  assert.ok(h4.limit.includes("The pair of the two largest blocks (UC9) leads when the second is at least 2 times the third, the same cutoff applied to the pair."), h4.limit);
+});

@@ -1,4 +1,4 @@
-const ORDER = { fail: 0, hint: 1, break: 2, pass: 3 };
+const ORDER = { fail: 0, hint: 1, break: 2, declared: 3, pass: 4 };
 
 // Rules that share a measure give identical findings; show them once with all rule ids.
 function group(rows) {
@@ -31,7 +31,7 @@ function ruleCounts(findings) {
     const cur = worst.get(f.ruleId);
     if (cur === undefined || ORDER[f.level] < ORDER[cur]) worst.set(f.ruleId, f.level);
   }
-  const counts = { fail: 0, hint: 0, break: 0, pass: 0 };
+  const counts = { fail: 0, hint: 0, break: 0, declared: 0, pass: 0 };
   for (const level of worst.values()) counts[level] = (counts[level] ?? 0) + 1;
   return counts;
 }
@@ -97,7 +97,7 @@ export function formatReport(result) {
   const top =
     findings.length === 0
       ? `Nothing was measured${failedText ? `, ${failedText}` : ""}.`
-      : `${total.fail} fail, ${total.hint} hint, ${total.pass} pass${total.break > 0 ? `, ${total.break} break` : ""} (rules)${failedText ? `, ${failedText}` : ""}`;
+      : `${total.fail} fail, ${total.hint} hint, ${total.pass} pass${total.break > 0 ? `, ${total.break} break` : ""}${total.declared > 0 ? `, ${total.declared} declared` : ""} (rules)${failedText ? `, ${failedText}` : ""}`;
   const lines = [`Lazuli design check: ${top}`];
   if (uncheckedNorms.length > 0) {
     lines.push(`Norms and learned rules not checked because their measurer failed: ${uncheckedNorms.join(", ")}.`);
@@ -163,7 +163,7 @@ export function formatReport(result) {
       b.rules === undefined
         ? ""
         : ` (${b.measured} of ${b.rules} rules measured here; ${failedNote ? `${failedNote}; ` : ""}the others are checked by your agent or by people)`;
-    const brk = count("break") > 0 ? `, ${count("break")} break` : "";
+    const brk = `${count("break") > 0 ? `, ${count("break")} break` : ""}${count("declared") > 0 ? `, ${count("declared")} declared` : ""}`;
     lines.push(`${b.title}: ${count("fail")} fail, ${count("hint")} hint, ${count("pass")} pass${brk}${coverage}`);
 
     const shown = b.groups.filter((g) => g.level !== "pass").sort((a, c) => ORDER[a.level] - ORDER[c.level]);

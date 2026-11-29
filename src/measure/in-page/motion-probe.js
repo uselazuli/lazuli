@@ -98,6 +98,8 @@
       from: valuesAt(frames[0]),
       to: valuesAt(frames[frames.length - 1]),
       related,
+      // A scroll or view timeline: the scroll position is the curve, not the timing function.
+      scrollLinked: !!a.timeline && a.timeline !== document.timeline,
     });
   };
   const scan = () => {

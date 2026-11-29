@@ -307,3 +307,102 @@ test('ES5 fails yellow text starting with "Atenção:"', { skip: noBrowser }, as
   assert.equal(es5.level, "fail");
   assert.ok(es5.evidence.some((e) => e.startsWith('"Atenção: worded as a warning"')), JSON.stringify(es5.evidence));
 });
+
+test("hidden-low-contrast: rows under aria-hidden are marked hidden, visible rows are not", { skip: noBrowser }, async () => {
+  const c = await measure("hidden-low-contrast.html");
+  const row = (start) => c.contrast.find((r) => r.text.startsWith(start));
+  assert.equal(row("Decorative ghost").hidden, true);
+  assert.equal(row("Ghost text inside").hidden, true);
+  assert.equal(row("Visible faint").hidden, false);
+});
+
+const rv2 = { id: "RV2", name: "Stub", area: "color", measure: "color.contrast", origin: "norm", status: "active", threshold: { normal: 4.5, large: 3 } };
+const rv2Report = (rows) => ({ width: 1000, color: { area: [], contrast: rows, textChroma: { chromaticPct: 0, longColoredBlocks: 0 }, notes: [] } });
+const faint = (over) => ({ text: "Ghost", fg: "#eeeeee", bg: "#ffffff", ratio: 1.16, size: "normal", pass: false, hidden: false, ...over });
+
+test("RV2 fails aria-hidden low contrast text and says it is hidden", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const f = colorEvaluators["color.contrast"](rv2, rv2Report([faint({ hidden: true })]));
+  assert.equal(f.level, "fail");
+  assert.ok(
+    f.evidence.includes('"Ghost" is hidden from assistive technology (aria-hidden). WCAG 1.4.3 exempts text that is pure decoration; if it is, record that as a decision. The fail stays.'),
+    f.evidence.join("\n"),
+  );
+});
+
+test("RV2 on visible text has no hidden line", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const f = colorEvaluators["color.contrast"](rv2, rv2Report([faint({})]));
+  assert.equal(f.level, "fail");
+  assert.ok(!f.evidence.some((e) => e.includes("hidden from assistive technology")), f.evidence.join("\n"));
+});
+
+// GR10: the first view shows a Brand color. The cutoffs are fixture values here; the kit's come from the rule data.
+const GR10 = { id: "GR10", name: "Stub", area: "graphic", measure: "color.brand", origin: "hypothesis", status: "hypothesis", hypothesis: "H10", threshold: { maxDeltaE: 10, minShare: 0.005 } };
+const BLUE = [{ name: "ink", hex: "#23399a" }];
+
+async function measureBrand(name, brand) {
+  const file = fileURLToPath(new URL(`./fixtures/pages/${name}`, import.meta.url));
+  const page = await openTarget(browser, file, 1000);
+  try {
+    return await measureColor(page, { rules: [GR10], brand: { colors: brand, fonts: [], symbols: [] } });
+  } finally {
+    await page.context().close();
+  }
+}
+
+test("GR10 passes when a Brand color covers the first view", { skip: noBrowser }, async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const r = await measureBrand("brand-present.html", BLUE);
+  const f = colorEvaluators["color.brand"](GR10, { width: 1000, color: r });
+  assert.equal(f.level, "pass");
+  assert.equal(f.message, "ink #23399a covers 85.8% of the first view.");
+});
+
+test("GR10 hints when a color within Delta E 10 holds under the minimum share", { skip: noBrowser }, async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const r = await measureBrand("brand-absent.html", BLUE);
+  const f = colorEvaluators["color.brand"](GR10, { width: 1000, color: r });
+  assert.equal(f.level, "hint");
+  assert.equal(f.message, "None of the Brand colors is in the first view. (hypothesis H10, graphic)");
+  assert.deepEqual(f.evidence, ["ink #23399a: nearest #113a94 at Delta E 5.3, 0% of the first view, covered 0.01% within Delta E 10"]);
+});
+
+test("GR10 says nothing without Brand colors and notes it", { skip: noBrowser }, async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const r = await measureBrand("brand-present.html", []);
+  assert.ok(r.notes.includes("LAZULI.md has no Brand Color lines, so the brand in the first view was not checked."), r.notes.join("\n"));
+  assert.equal(colorEvaluators["color.brand"](GR10, { width: 1000, color: r }), null);
+});
+
+test("GR10 reads the nearest and the share from the area entries, with Delta E 1976", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const color = {
+    area: [{ hex: "#ffffff", pct: 70, h: 0, s: 0, l: 100 }, { hex: "#243a9b", pct: 30, h: 0, s: 0, l: 0 }],
+    brand: BLUE,
+  };
+  const f = colorEvaluators["color.brand"](GR10, { width: 1000, color });
+  assert.equal(f.level, "pass");
+  assert.equal(f.message, "ink #23399a covers 30% of the first view.");
+  const thin = { ...color, area: [{ hex: "#ffffff", pct: 99.9, h: 0, s: 0, l: 100 }, { hex: "#243a9b", pct: 0.1, h: 0, s: 0, l: 0 }] };
+  assert.equal(colorEvaluators["color.brand"](GR10, { width: 1000, color: thin }).level, "hint");
+  assert.equal(colorEvaluators["color.brand"]({ ...GR10, threshold: undefined }, { width: 1000, color }), null);
+});
+
+test("GR10 judges the unrounded share and says how much is covered within the distance", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  // 0.49% of the view rounds to 0.5% in the area entry; the cutoff (0.5%) is judged on 0.49%.
+  const color = { area: [{ hex: "#ffffff", pct: 99.5, share: 0.9951, h: 0, s: 0, l: 100 }, { hex: "#243a9b", pct: 0.5, share: 0.0049, h: 0, s: 0, l: 0 }], brand: BLUE };
+  const f = colorEvaluators["color.brand"](GR10, { width: 1000, color });
+  assert.equal(f.level, "hint");
+  assert.deepEqual(f.evidence, ["ink #23399a: nearest #243a9b at Delta E 0.4, 0.5% of the first view, covered 0.49% within Delta E 10"]);
+});
+
+test("GR10 hints when every color of the first view is farther than Delta E 10", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const color = { area: [{ hex: "#ffffff", pct: 70, h: 0, s: 0, l: 100 }, { hex: "#c8102e", pct: 30, h: 0, s: 0, l: 0 }], brand: BLUE };
+  const f = colorEvaluators["color.brand"](GR10, { width: 1000, color });
+  assert.equal(f.level, "hint");
+  assert.equal(f.message, "None of the Brand colors is in the first view. (hypothesis H10, graphic)");
+  assert.deepEqual(f.evidence, ["ink #23399a: nearest #ffffff at Delta E 94.3, 70% of the first view, covered 0% within Delta E 10"]);
+});

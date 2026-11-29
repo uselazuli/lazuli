@@ -166,7 +166,7 @@ test("no file under skills/ or templates/ contains an em dash", async () => {
 test("plugin.json points at the skills", async () => {
   const p = JSON.parse(await readFile(join(root, ".claude-plugin", "plugin.json"), "utf8"));
   assert.equal(p.name, "lazuli");
-  assert.equal(p.version, "1.0.1");
+  assert.equal(p.version, "1.0.2");
   assert.ok(p.skills);
 });
 
@@ -250,7 +250,7 @@ test("improve cites no closest rule and sends uncovered identity elements to rem
 });
 
 test("procedures only use flags the CLI has", async () => {
-  const known = new Set(["--moment", "--area", "--json", "--decision", "--piece", "--goal", "--rule", "--measure", "--effect", "--check", "--status", "--width", "--file", "--out", "--project", "--remove", "--target", "--agents-target", "--baseline", "--site", "--task", "--asset", "--size"]);
+  const known = new Set(["--moment", "--area", "--json", "--decision", "--piece", "--goal", "--rule", "--measure", "--effect", "--check", "--status", "--width", "--file", "--out", "--project", "--remove", "--target", "--agents-target", "--baseline", "--site", "--task", "--asset", "--size", "--height", "--screens", "--options"]);
   for (const file of (await walk(procDir)).filter((p) => p.endsWith(".md"))) {
     for (const flag of (await readFile(file, "utf8")).match(/(?<![\w-])--[a-z][a-z-]*/g) ?? []) {
       assert.ok(known.has(flag), `${file}: unknown flag ${flag}`);
@@ -429,7 +429,7 @@ test("options render at their own canvas width: 1440 by default, 390 for a phone
 
 test("the show-options procedure picks the phone canvas from the audience", async () => {
   const text = (await readFile(join(procDir, "show-options.md"), "utf8")).replace(/\r\n/g, "\n");
-  assert.ok(text.includes("When `## Audience` in `LAZULI.md` names a phone as the main device, set `body` to `390px` wide in each option and render with `--width 390`"), "show-options step 3");
+  assert.ok(text.includes("When `## Audience` in `LAZULI.md` names a phone as the main device, set `body` to `390px` wide in each option and render with `--width 390 --height 844`"), "show-options step 3");
   assert.ok(text.includes("(or another folder you name)"), "show-options step 2");
 });
 
@@ -940,4 +940,15 @@ test("the review-design procedure names the pending verdict", async () => {
     const t = await readFile(join(procDir, `${n}.md`), "utf8");
     assert.ok(t.includes("pending"), `${n}.md must name the pending review`);
   }
+});
+
+test("show-options names the phone height and the screens flag for a phone audience", async () => {
+  const text = (await readFile(join(procDir, "show-options.md"), "utf8")).replace(/\r\n/g, "\n");
+  assert.ok(text.includes("--width 390 --height 844"), "phone height");
+  assert.ok(text.includes("--screens 3"), "screens flag");
+});
+
+test("the set-goals step names record-decision --rule none for a changed goal", () => {
+  const text = section(routerText, "set-goals");
+  assert.ok(text.includes('lazuli record-decision --rule none --decision "<Field> changed: was <old>; now <new>. <reason>"'), "set-goals section");
 });

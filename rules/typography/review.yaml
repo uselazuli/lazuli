@@ -38,7 +38,7 @@
   status: hypothesis
   hypothesis: H3
   source: >-
-    Candidate range from Butterick, Practical Typography, "Line spacing" (opened 2026-11-25: 120% to 145% of the point size). The upper end is raised to 1.5 so the hint never argues against WCAG 2.2 Success Criterion 1.4.8 Visual Presentation (Level AAA, https://www.w3.org/TR/WCAG22/#visual-presentation, opened 2026-11-25), which asks that line spacing can be at least space-and-a-half within paragraphs. Treated as a hypothesis until the A/B.
+    Candidate range from Butterick, Practical Typography, "Line spacing" (opened 2026-11-25: 120% to 145% of the point size). The upper end is raised to 1.5 so the hint never argues against WCAG 2.2 Success Criterion 1.4.8 Visual Presentation (Level AAA, https://www.w3.org/TR/WCAG22/#visual-presentation, opened 2026-11-25), which asks that line spacing can be at least space-and-a-half within paragraphs. The same page says nothing about headings or display type, so the lower bound being skipped for display type (24 px and up, or 18.66 px and up at weight 700 or more, the WCAG 2.2 large scale that RV2 reads) is our claim, not the source's. Treated as a hypothesis until the A/B.
   measure: type.line-height
   threshold: { minRatio: 1.2, maxRatio: 1.5 }
   when_to_break: >-
@@ -46,7 +46,7 @@
   break_effect: >-
     A tight huge headline reads as one block with force, like a poster. An airy quote reads as slow and contemplative.
   test: >-
-    The measurer reports the line height ratio of each multi-line block. Hint for blocks outside the candidate range.
+    The measurer reports the line height ratio of each multi-line block. Hint for blocks outside the candidate range; a block at WCAG large scale is display type and is hinted only above the upper bound.
   example: >-
     Body at 1.4, a display headline at 1.05 on purpose.
   counterexample: >-

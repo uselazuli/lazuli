@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { checkDesign } from "../src/commands/check-design.mjs";
+import { checkDesign, checkHeight } from "../src/commands/check-design.mjs";
 import { startProject } from "../src/commands/start-project.mjs";
 import { install, defaultTarget, resolveAgentsTarget } from "../src/commands/install.mjs";
 import { listRules, formatRules } from "../src/commands/list-rules.mjs";
@@ -10,8 +10,8 @@ import { capture } from "../src/commands/capture.mjs";
 import { recordFirstLook, recordReview } from "../src/commands/record-answers.mjs";
 import { checkGoals, formatGate } from "../src/commands/check-goals.mjs";
 import { draftMemo } from "../src/commands/draft-memo.mjs";
-import { optionLabel, renderOptions } from "../src/commands/render-options.mjs";
-import { compareDesigns, formatCompare } from "../src/commands/compare-designs.mjs";
+import { droppedLine, optionLabel, renderOptions, screensNote } from "../src/commands/render-options.mjs";
+import { compareDesigns, compareOptions, formatCompare, formatCompareOptions } from "../src/commands/compare-designs.mjs";
 import { mapPage } from "../src/commands/map-page.mjs";
 import { recordTaskStep } from "../src/commands/record-task.mjs";
 import { handlePostEdit, handleStop } from "../src/commands/hooks.mjs";
@@ -24,19 +24,19 @@ import { parseSizes } from "../src/project/lazuli-md.mjs";
 const USAGE = {
   "start-project": ["Usage: lazuli start-project [--mode director|delegate]"],
   "check-design": [
-    "Usage: lazuli check-design <url-or-path> [<more screens>...] [--site] [--width 1440,390] [--area color,typography] [--json] [--out <file>]",
+    "Usage: lazuli check-design <url-or-path> [<more screens>...] [--site] [--width 1440,390] [--height <px>] [--area color,typography] [--json] [--out <file>]",
     "       lazuli check-design --asset <file-or-url> [--size 1200x630] [--area graphic] [--json] [--out <file>]",
   ],
   capture: ["Usage: lazuli capture <url-or-path> [--width 1440,390]"],
   "check-goals": ["Usage: lazuli check-goals [<url-or-path>]"],
   "draft-memo": ["Usage: lazuli draft-memo [<url-or-path>] [--out <file>]"],
   "list-rules": ["Usage: lazuli list-rules [--moment create] [--area color,project] [--json]"],
-  "render-options": ["Usage: lazuli render-options <folder> [--width 1440|390] [--json]"],
-  "compare-designs": ["Usage: lazuli compare-designs <url-or-path> --baseline <url-or-path> [--width 1440,390] [--json]"],
+  "render-options": ["Usage: lazuli render-options <folder> [--width 1440,390] [--height <px>] [--screens <n>] [--baseline <url-or-path>] [--json]"],
+  "compare-designs": ["Usage: lazuli compare-designs <url-or-path> --baseline <url-or-path> [--width 1440,390] [--json]", "       lazuli compare-designs --options <folder> --baseline <url-or-path> [--width 1440] [--height <px>] [--json]"],
   "map-page": ["Usage: lazuli map-page <url-or-path> --piece <name> [--width 390]", "       lazuli map-page --task <id> [<url-or-path>]"],
   "record-task": ["Usage: lazuli record-task --file <json>"],
-  "record-break": ["Usage: lazuli record-break --rule <id>[,<id>...] --piece <name> [--effect <text>] [--check <text>] --status trying|kept|reverted"],
-  "record-decision": ['Usage: lazuli record-decision --decision <text> --piece <name> --goal <text> --rule "<id> followed|broken|accepted|none" --measure <text>'],
+  "record-break": ["Usage: lazuli record-break --rule <id>[,<id>...] --piece <name> [--target <path>] [--effect <text>] [--check <text>] --status trying|kept|reverted"],
+  "record-decision": ['Usage: lazuli record-decision --decision <text> --piece <name> [--target <path>] --goal <text> --rule "<id> followed|broken|accepted|none" --measure <text>'],
   "record-first-look": ["Usage: lazuli record-first-look --file <json>"],
   "record-review": ["Usage: lazuli record-review --file <json>"],
   install: ["Usage: lazuli install [--target <dir>] [--agents-target <dir>]"],
@@ -143,11 +143,23 @@ async function runInstallHooks(rest) {
   }
 }
 
+// A --height value: the number, or { error } with the usage message. Never a silent default.
+function parseHeight(raw) {
+  const height = /^[0-9]+$/.test(raw ?? "") ? Number(raw) : NaN;
+  try {
+    checkHeight(height);
+    return { height };
+  } catch (err) {
+    return { error: err.message };
+  }
+}
+
 function parseCheckArgs(args) {
   let target;
   const screens = [];
   let site = false;
   let widths;
+  let height;
   let areas;
   let json = false;
   let asset;
@@ -179,6 +191,10 @@ function parseCheckArgs(args) {
         return { error: "--width needs a comma list of pixel widths, for example --width 1440,390." };
       }
       widths = parts.map(Number);
+    } else if (a === "--height") {
+      const parsed = parseHeight(args[++i]);
+      if (parsed.error) return parsed;
+      height = parsed.height;
     } else if (a === "--area") {
       const raw = args[++i];
       const parts = (raw ?? "").split(",");
@@ -198,10 +214,11 @@ function parseCheckArgs(args) {
   if (asset !== undefined) {
     if (target) return { error: "check-design --asset checks one asset; give no page target with it." };
     if (site || widths) return { error: "--site and --width do not apply to --asset; a piece takes its size from Size: or --size." };
+    if (height !== undefined) return { error: "--height does not apply to --asset; a piece takes its size from Size: or --size." };
     return { asset, sizes, areas, json, copyTo };
   }
   if (!target) return { error: "check-design needs a URL or an HTML file path." };
-  return { target, screens, site, widths, areas, json, copyTo };
+  return { target, screens, site, widths, height, areas, json, copyTo };
 }
 
 function parseCaptureArgs(args) {
@@ -333,12 +350,12 @@ async function main(argv) {
     try {
       const result = parsed.asset
         ? await checkDesign({ asset: parsed.asset, ...(parsed.sizes ? { sizes: parsed.sizes } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}), ...(parsed.copyTo ? { copyTo: parsed.copyTo } : {}) })
-        : await checkDesign({ target: parsed.target, screens: parsed.screens, site: parsed.site, ...(parsed.widths ? { widths: parsed.widths } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}), ...(parsed.copyTo ? { copyTo: parsed.copyTo } : {}) });
+        : await checkDesign({ target: parsed.target, screens: parsed.screens, site: parsed.site, ...(parsed.widths ? { widths: parsed.widths } : {}), ...(parsed.height ? { height: parsed.height } : {}), ...(parsed.areas ? { areas: parsed.areas } : {}), ...(parsed.copyTo ? { copyTo: parsed.copyTo } : {}) });
       console.log(parsed.json ? JSON.stringify(result, null, 2) : formatReport(result));
       // A norm that could not be checked (its measurer failed) exits 1 like a fail.
       return result.findings.some((f) => f.level === "fail") || result.uncheckedNorms?.length > 0 ? 1 : 0;
     } catch (err) {
-      const known = err?.code === "BROWSER_NOT_FOUND" || err?.code === "FILE_NOT_FOUND" || err?.code === "UNKNOWN_AREA" || err?.code === "RULES_DIR_NOT_FOUND" || err?.code === "SCREENS_INPUT" || err?.code === "ASSET_INPUT";
+      const known = err?.code === "BROWSER_NOT_FOUND" || err?.code === "FILE_NOT_FOUND" || err?.code === "UNKNOWN_AREA" || err?.code === "RULES_DIR_NOT_FOUND" || err?.code === "SCREENS_INPUT" || err?.code === "ASSET_INPUT" || err?.code === "HEIGHT_INPUT";
       console.error(known ? err.message : `Error: ${err?.message ?? err}`);
       return 2;
     }
@@ -457,12 +474,18 @@ async function main(argv) {
   if (cmd === "render-options") {
     let folder;
     let widths;
+    let height;
+    let screens;
+    let baseline;
     let json = false;
     let error;
     for (let i = 0; i < rest.length && !error; i++) {
       const a = rest[i];
       if (a === "--json") {
         json = true;
+      } else if (a === "--baseline") {
+        baseline = rest[++i];
+        if (!baseline || baseline.startsWith("--")) error = "--baseline needs a URL or an HTML file path made without the kit for the same brief.";
       } else if (a === "--width") {
         const raw = rest[++i];
         const parts = (raw ?? "").split(",");
@@ -471,6 +494,14 @@ async function main(argv) {
         } else {
           widths = [...new Set(parts.map(Number))];
         }
+      } else if (a === "--height") {
+        const parsed = parseHeight(rest[++i]);
+        if (parsed.error) error = parsed.error;
+        else height = parsed.height;
+      } else if (a === "--screens") {
+        const raw = rest[++i];
+        if (!/^[0-9]+$/.test(raw ?? "") || Number(raw) < 1) error = "--screens needs a whole number of 1 or more, for example --screens 3.";
+        else screens = Number(raw);
       } else if (a.startsWith("--")) {
         error = `Unknown option ${a}.`;
       } else if (folder === undefined) {
@@ -486,22 +517,23 @@ async function main(argv) {
       return 2;
     }
     try {
-      const r = await renderOptions({ folder, ...(widths ? { widths } : {}) });
+      const r = await renderOptions({ folder, ...(widths ? { widths } : {}), ...(height ? { height } : {}), ...(screens ? { screens } : {}), ...(baseline ? { baseline } : {}) });
       if (json) {
         console.log(JSON.stringify(r, null, 2));
       } else {
-        const lines = r.widths.map((w) => `Sheet at ${w} px: ${r.sheets[String(w)]}`);
+        const lines = r.widths.filter((w) => r.sheets[String(w)]).map((w) => `Sheet at ${w} px: ${r.sheets[String(w)]}`);
         for (const o of r.options) {
-          lines.push(`${o.file}  ${r.widths.map((w) => `${w}: ${optionLabel(o.measures[String(w)], o.findings.filter((f) => f.width === w), o.notes?.[String(w)]).join("; ")}`).join(" | ")}`);
+          lines.push(`${o.file}  ${r.widths.map((w) => `${w}: ${optionLabel(o.measures[String(w)], o.findings.filter((f) => f.width === w), o.notes?.[String(w)], screensNote(r.screensAt?.[String(w)] ?? r.screens, r.height), o.distances?.[String(w)]).join("; ")}`).join(" | ")}`);
         }
         if (r.kept?.length) lines.push(...r.kept.map((w) => `Kept the earlier measures at ${w} px.`));
-        if (r.dropped?.length) lines.push(...r.dropped.map((w) => `Option files changed since the last run; the earlier measures at ${w} px were dropped.`));
+        if (r.dropped?.length) lines.push(...r.dropped.map((w) => droppedLine(r, w)));
+        if (r.missingSheets?.length) lines.push(...r.missingSheets.map((w) => `The earlier sheet at ${w} px is missing; run that width again.`));
         lines.push(`Measures: ${r.jsonPath}`);
         console.log(lines.join("\n"));
       }
       return 0;
     } catch (err) {
-      const known = err?.code === "OPTIONS_INPUT" || err?.code === "BROWSER_NOT_FOUND" || err?.code === "RULES_DIR_NOT_FOUND";
+      const known = err?.code === "OPTIONS_INPUT" || err?.code === "HEIGHT_INPUT" || err?.code === "COMPARE_INPUT" || err?.code === "FILE_NOT_FOUND" || err?.code === "BROWSER_NOT_FOUND" || err?.code === "RULES_DIR_NOT_FOUND";
       console.error(known ? err.message : `Error: ${err?.message ?? err}`);
       return 2;
     }
@@ -509,6 +541,8 @@ async function main(argv) {
   if (cmd === "compare-designs") {
     let target;
     let baseline;
+    let options;
+    let height;
     let widths;
     let json = false;
     let error;
@@ -516,6 +550,13 @@ async function main(argv) {
       const a = rest[i];
       if (a === "--json") {
         json = true;
+      } else if (a === "--height") {
+        const parsed = parseHeight(rest[++i]);
+        if (parsed.error) error = parsed.error;
+        else height = parsed.height;
+      } else if (a === "--options") {
+        options = rest[++i];
+        if (!options || options.startsWith("--")) error = "--options needs the folder that holds the option HTML files.";
       } else if (a === "--baseline") {
         baseline = rest[++i];
         if (!baseline || baseline.startsWith("--")) error = "--baseline needs a URL or an HTML file path made without the kit for the same brief.";
@@ -535,7 +576,9 @@ async function main(argv) {
         error = "compare-designs takes one target; give the baseline with --baseline.";
       }
     }
-    if (!error && target === undefined) error = "compare-designs needs a URL or an HTML file path.";
+    if (!error && height !== undefined && options === undefined) error = "--height goes with --options: it is the viewport height each option is read at.";
+    if (!error && options !== undefined && target !== undefined) error = "compare-designs takes a target or --options <folder>, not both.";
+    if (!error && target === undefined && options === undefined) error = "compare-designs needs a URL or an HTML file path.";
     if (!error && baseline === undefined) error = "compare-designs needs --baseline <url-or-path>, a page made without the kit for the same brief.";
     if (error) {
       console.error(error);
@@ -543,6 +586,11 @@ async function main(argv) {
       return 2;
     }
     try {
+      if (options !== undefined) {
+        const many = await compareOptions({ folder: options, baseline, ...(widths ? { widths } : {}), ...(height ? { height } : {}) });
+        console.log(json ? JSON.stringify(many, null, 2) : formatCompareOptions(many));
+        return 0;
+      }
       const r = await compareDesigns({ target, baseline, ...(widths ? { widths } : {}) });
       console.log(json ? JSON.stringify(r, null, 2) : formatCompare(r));
       return 0;
@@ -610,7 +658,7 @@ async function main(argv) {
     });
   }
   if (cmd === "record-break") {
-    return runRecord(rest, ["rule", "piece", "effect", "check", "status"], ["rule", "piece", "status"],
+    return runRecord(rest, ["rule", "piece", "target", "effect", "check", "status"], ["rule", "piece", "status"],
       "record-break",
       async (v) => {
         const r = await recordBreak({ cwd: process.cwd(), ...v });
@@ -619,7 +667,7 @@ async function main(argv) {
       });
   }
   if (cmd === "record-decision") {
-    return runRecord(rest, ["decision", "piece", "goal", "rule", "measure"], ["decision", "piece", "goal", "rule", "measure"],
+    return runRecord(rest, ["decision", "piece", "target", "goal", "rule", "measure"], ["decision", "piece", "goal", "rule", "measure"],
       "record-decision",
       async (v) => {
         const r = await recordDecision({ cwd: process.cwd(), ...v });

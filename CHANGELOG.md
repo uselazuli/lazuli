@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.2
+
+### Added
+
+- An options goal in `LAZULI.md` can take a file glob as its Target, so one goal covers a folder of options. Breaks and decisions can name one file of the folder with a Target. A glob that matches no file is ignored, and a glob is never read as a screen by `--site`, the post-edit hook or the gate.
+- Declared moves: a rule lists in `declared_by` the moves that can explain its finding. A move is declared for a piece with `record-decision --rule "<move> followed"` or broken, or with a break on the move, and the hint becomes level `declared` only where the move is measured, with the original message kept as the first evidence line. An option where the move is not measured keeps its hint and says so.
+- UC9: two blocks in deliberate tension, read by UR3. It holds when the two largest blocks of the first view lead the third at the UR3 cutoff; with only two blocks it does not hold, and the UR3 hint stays.
+- GR10: the first view shows a Brand color.
+- CR14: proof images keep the look of the original, and large images that were recolored are named.
+- `--height <px>` on `check-design` and `render-options` (100 to 10000, 900 by default; not with `--asset`). Anything else exits 2 with a usage message. Earlier widths in `options.json` are kept only when read at the same height; an `options.json` from 1.0.1 counts as 900, and a dropped width is said.
+- `--screens <n>` on `render-options`: the thumbnail on the options sheet shows the first n screens, and says so. Measures read the first view.
+- `compare-designs --options <folder>` places a folder of options from near to far, read at 1440 by default and at the `--height` you give.
+- `render-options --baseline <url-or-path>` adds each option's distance from a page, read at the same height as the options.
+
+### Fixed
+
+- CR7 and CR8 group longer-text cases by element, and a declared UC1 bleed is named, not counted as an accident. A word past the edge bleeds at rest only where the page does not scroll sideways. On a page that hides its sideways overflow they say how much text runs past the clipped right edge, not that the page scrolls sideways.
+- TR2 checks display type (the WCAG large scale) for the upper bound only.
+- RV2 says when failing text is hidden from assistive technology.
+- MR3 skips scroll-linked animations, and MR1 and MR2 no longer count them as a transition that finishes in time. The motion scroll step is one wheel of the page's viewport height.
+- `set-goals` logs a goal change with `record-decision --rule none`.
+
 ## 1.0.1
 
 ### Fixed

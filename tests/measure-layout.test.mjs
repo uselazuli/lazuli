@@ -238,3 +238,40 @@ test("UG2 says nothing at 390 and still hints at 1440 for one centered container
   // Without the cutoff in rule data there is no finding.
   assert.equal(layoutEvaluators["layout.grid"](rule("layout.grid"), desk), null);
 });
+
+// ---- the pair of the first view (UC9 read through UR3) ----
+test("focal reads the pair lead and the overlap on tension-pair", { skip: noBrowser }, async () => {
+  const r = await measure("tension-pair.html");
+  assert.equal(r.focal.selector, "img.lead");
+  assert.equal(r.focal.second, "img.rival");
+  assert.equal(r.focal.dominance, 1.12);
+  assert.equal(r.focal.pairLead, 22.4);
+  assert.equal(r.focal.pairGapPx, -100);
+  const f = layoutEvaluators["layout.focal-point"](rule("layout.focal-point", { minDominance: 2 }), { width: 1400, layout: r });
+  assert.equal(f.level, "hint");
+  assert.deepEqual(f.moves, {
+    UC9: { holds: true, detail: "the two largest blocks, img.lead and img.rival, lead the rest at 22.4x the third (cutoff 2x); they overlap by 100 px" },
+  });
+});
+
+test("on tension-flat the pair does not lead", { skip: noBrowser }, async () => {
+  const r = await measure("tension-flat.html");
+  assert.equal(r.focal.selector, "img.one");
+  assert.equal(r.focal.second, "img.two");
+  assert.equal(r.focal.pairLead, 1.03);
+  assert.equal(r.focal.pairGapPx, 80);
+  const f = layoutEvaluators["layout.focal-point"](rule("layout.focal-point", { minDominance: 2 }), { width: 1400, layout: r });
+  assert.equal(f.level, "hint");
+  assert.deepEqual(f.moves, {
+    UC9: { holds: false, detail: "the two largest blocks, img.one and img.two, lead the rest at 1.03x the third (cutoff 2x); 80 px apart" },
+  });
+});
+
+test("evaluator: a focal point that leads carries no moves; a pair with no third block has a null pair lead", () => {
+  const t = { minDominance: 2 };
+  const pass = layoutEvaluators["layout.focal-point"](rule("layout.focal-point", t), report({ focal: { selector: "img", second: "p", dominance: 3, pairLead: 1, pairGapPx: 10, x: 0.5, y: 0.5 } }));
+  assert.equal(pass.level, "pass");
+  assert.equal(pass.moves, undefined);
+  const two = layoutEvaluators["layout.focal-point"](rule("layout.focal-point", t), report({ focal: { selector: "img", second: "p", dominance: 1, pairLead: null, pairGapPx: 10, x: 0.5, y: 0.5 } }));
+  assert.deepEqual(two.moves, { UC9: { holds: false, detail: "the first view has only two blocks, img and p, so no third block shows the pair leading; 10 px apart" } });
+});

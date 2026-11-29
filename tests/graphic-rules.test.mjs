@@ -108,10 +108,11 @@ test("every symbol id has a GR rule", () => {
     assert.ok(used[0].threshold && typeof used[0].threshold === "object", `${id} needs a threshold`);
     assert.deepEqual(Object.keys(used[0].threshold), Object.keys(threshold), id);
   }
-  assert.deepEqual(gr.map((r) => r.id), ["GR1", "GR2", "GR3", "GR4", "GR5", "GR6", "GR7", "GR8", "GR9"]);
+  assert.deepEqual(gr.map((r) => r.id), ["GR1", "GR2", "GR3", "GR4", "GR5", "GR6", "GR7", "GR8", "GR9", "GR10"]);
   for (const r of gr) {
     assert.equal(r.moment, "review", r.id);
-    assert.equal(r.skill, Number(r.id.slice(2)) <= 5 ? "lazuli-graphic-identity" : "lazuli-graphic-derived-pieces", r.id);
+    const n = Number(r.id.slice(2));
+    assert.equal(r.skill, n <= 5 || n === 10 ? "lazuli-graphic-identity" : "lazuli-graphic-derived-pieces", r.id);
     assert.notEqual(r.origin, "norm", r.id);
   }
 });
@@ -254,8 +255,8 @@ test("every GR rule is a hypothesis with an H row that is used", () => {
     assert.ok(!own.has(ids[0]), `${ids[0]} used by ${own.get(ids[0])} and ${r.id}`);
     own.set(ids[0], r.id);
   }
-  assert.deepEqual(gr.map((r) => r.id), ["GR1", "GR2", "GR3", "GR4", "GR5", "GR6", "GR7", "GR8", "GR9"]);
-  assert.deepEqual([...hypotheses.keys()], ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9"]);
+  assert.deepEqual(gr.map((r) => r.id), ["GR1", "GR2", "GR3", "GR4", "GR5", "GR6", "GR7", "GR8", "GR9", "GR10"]);
+  assert.deepEqual([...hypotheses.keys()], ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10"]);
   for (const id of hypotheses.keys()) assert.ok(rules.some((r) => [r.hypothesis].flat().includes(id)), `${id} is not used by any rule`);
   for (const r of rules.filter((x) => x.measure || x.threshold !== undefined)) assert.equal(r.status, "hypothesis", r.id);
   for (const id of hypotheses.keys()) {
@@ -284,4 +285,19 @@ test("the H rows state size as the longer side and scale 1", () => {
   assert.ok(limit("H4").includes("the median edge pixel") && limit("H4").includes("white (#ffffff) and black (#000000)"), limit("H4"));
   // Observed readings of the kit's symbol are listed, never used to move a cutoff.
   assert.ok(limit("H1").includes("Observed so far, not evidence: lazuli-symbol.svg"), limit("H1"));
+});
+
+test("GR10 is a page rule: color.brand with its cutoffs carried over from H4 of data and the chart series share", () => {
+  const r = rules.find((x) => x.id === "GR10");
+  assert.ok(r, "GR10");
+  assert.equal(r.name, "The first view shows a Brand color");
+  assert.equal(r.measure, "color.brand");
+  assert.deepEqual(r.threshold, { maxDeltaE: 10, minShare: 0.005 });
+  assert.equal(r.status, "hypothesis");
+  assert.equal(r.origin, "hypothesis");
+  assert.equal(r.hypothesis, "H10");
+  const row = hypotheses.get("H10");
+  assert.ok(row.limit.startsWith("Cutoff: maxDeltaE 10, minShare 0.005. "), row.limit);
+  assert.ok(row.limit.includes("carried over") && row.limit.includes("MIN_SERIES_SHARE") && row.limit.includes("data H4"), row.limit);
+  assert.ok(r.test.includes("With no Brand Color line there is no finding"), r.test);
 });

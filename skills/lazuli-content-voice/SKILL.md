@@ -29,6 +29,7 @@ Do not use when:
 3. Without subagents, ask the person or a separate session that has not seen the work. If neither is possible, say the swap test was not run.
 4. Hold the copy against `## Voice` in words: which trait each line shows, which it ignores, which avoided word appears.
 5. On a page with sales copy, walk CR13 while writing and have the reviewer walk it again: one line per claim (a number, a discount, a scarcity or deadline line, a health, income or result claim) with where its source is shown on the page, or "no source on the page". A discount is checked against the page's own prices, and a countdown or "few left" line must be true for every visitor, never generated. In regulated sectors (food supplements, health, finance) a person who knows the local regulation reviews the claims; the kit does not.
+6. When CR14 names large images shown recolored (a filter or a blend mode), ask for each whether it is proof: a customer, a result, the product as received. Proof stays close to the original, or the treatment is declared with `break-a-rule` and kept only after `review-design`.
 
 ## Closing checklist
 - Three "this, not that" traits in `## Voice`, chosen by the person in director mode, with a reason in delegate mode.

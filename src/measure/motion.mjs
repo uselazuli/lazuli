@@ -144,11 +144,12 @@ function inventory(pass) {
         delayMs: Math.round(a.delayMs),
         durationMs: Math.round(a.durationMs),
         easing: a.easing,
+        scrollLinked: a.scrollLinked === true,
         properties,
         from,
         to,
         moves,
-        entrance: (trigger === "load" || trigger === "scroll") && endMs !== null && (opacityRises || returns),
+        entrance: (trigger === "load" || trigger === "scroll") && endMs !== null && a.scrollLinked !== true && (opacityRises || returns),
         layoutProps: properties.filter((p) => LAYOUT_PROPS.includes(p)),
       },
     });

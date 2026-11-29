@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readLazuliMd } from "../project/lazuli-md.mjs";
+import { isOptionsGoal, readLazuliMd } from "../project/lazuli-md.mjs";
 import { gateStatus } from "../project/gate.mjs";
 import { matchGoals, sameTarget } from "../project/match.mjs";
 import { readRecords } from "../project/records.mjs";
@@ -118,7 +118,8 @@ export async function draftMemo({ cwd = process.cwd(), target } = {}) {
       check += `, review ${checked.verdict} by ${checked.reviewer ?? "unknown reviewer"} on ${checked.reviewedAt.slice(0, 10)}`;
     }
     out.push(check);
-    if (goal.target) {
+    // An options goal is a glob, not a page with records of its own.
+    if (goal.target && !isOptionsGoal(goal)) {
       const look = await firstLookOf(root, goal.target);
       out.push(...look.lines);
       if (look.gap) {
@@ -150,7 +151,7 @@ export async function draftMemo({ cwd = process.cwd(), target } = {}) {
         gaps.push(`${goal.piece}: no decision is logged.`);
       }
     }
-    if (checked && checked.status !== "met") {
+    if (checked && checked.status !== "met" && checked.status !== "options") {
       gaps.push(`${goal.piece}: the effect is ${checked.status}, not met.`);
     }
   }

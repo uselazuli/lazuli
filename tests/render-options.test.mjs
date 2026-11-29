@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
-import { optionLabel, renderOptions } from "../src/commands/render-options.mjs";
+import { droppedLine, optionLabel, renderOptions, screensNote } from "../src/commands/render-options.mjs";
 import { openTarget } from "../src/browser.mjs";
 import { measureLayout } from "../src/measure/layout.mjs";
 import { evaluate } from "../src/report/evaluate.mjs";
@@ -184,6 +184,205 @@ test("changing an option file name drops the earlier width and says so", { skip:
   assert.deepEqual(r.widths, [1440]);
   assert.deepEqual(r.kept, []);
   assert.deepEqual(r.dropped, [390]);
+  assert.equal(r.droppedReason, "files");
+  assert.equal(droppedLine(r, 390), "Option files changed since the last run; the earlier measures at 390 px were dropped.");
   for (const o of r.options) assert.equal(o.measures["390"], undefined, o.file);
   assert.deepEqual(Object.keys(r.sheets), ["1440"]);
+});
+
+const pngSize = async (file) => {
+  const b = await fs.readFile(file);
+  return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+};
+
+// One option of the six grows to 3000 px so a taller thumbnail has something to show.
+async function copyWithTallOption() {
+  const folder = await copyOf("six");
+  const file = path.join(folder, "option-1-bleed.html");
+  const html = await fs.readFile(file, "utf8");
+  await fs.writeFile(file, html.replace("</body>", '<div style="height:3000px"></div></body>'));
+  return folder;
+}
+
+test("render-options --height 844 --screens 2 writes thumbnails 1688 px tall at device scale 1, or the page height when shorter", { skip: noBrowser }, async () => {
+  const folder = await copyWithTallOption();
+  const r = await renderOptions({ folder, widths: [390], height: 844, screens: 2, browser: await sharedBrowser(), rules: stubs });
+  assert.equal(r.height, 844);
+  assert.equal(r.screens, 2);
+  const tall = await pngSize(path.join(folder, "thumbs", "option-1-bleed-390.png"));
+  assert.deepEqual(tall, { width: 390, height: 1688 });
+  const short = await pngSize(path.join(folder, "thumbs", "option-2-flat-390.png"));
+  assert.equal(short.width, 390);
+  assert.ok(short.height <= 1688, String(short.height));
+  const json = JSON.parse(await fs.readFile(r.jsonPath, "utf8"));
+  assert.equal(json.height, 844);
+  assert.equal(json.screens, 2);
+});
+
+test("with --screens 1 the thumbnail is the viewport at the given height and the label has no screens line", { skip: noBrowser }, async () => {
+  const folder = await copyWithTallOption();
+  const r = await renderOptions({ folder, widths: [390], height: 844, browser: await sharedBrowser(), rules: stubs });
+  assert.equal(r.screens, 1);
+  assert.deepEqual(await pngSize(path.join(folder, "thumbs", "option-1-bleed-390.png")), { width: 390, height: 844 });
+  assert.equal(screensNote(1, 844), null);
+});
+
+test("a screens label names the screens and says the measures read the first view", () => {
+  assert.equal(screensNote(3, 844), "thumbnail shows 3 screens of 844 px; measures read the first view");
+  const layout = { textRatio: 1, areaRatio: 1, emptyShare: 0.5, emptySpread: 0.1, focal: null };
+  assert.equal(optionLabel(layout, [], null, screensNote(3, 844)).at(-1), "thumbnail shows 3 screens of 844 px; measures read the first view");
+});
+
+test("--screens taller than 10000 px throws OPTIONS_INPUT and a bad height throws HEIGHT_INPUT, before any browser starts", async () => {
+  const folder = await copyOf("six");
+  await assert.rejects(renderOptions({ folder, height: 844, screens: 12 }), (err) => {
+    assert.equal(err.code, "OPTIONS_INPUT");
+    assert.equal(err.message, "--screens 12 at 844 px is taller than 10000 px.");
+    return true;
+  });
+  await assert.rejects(renderOptions({ folder, height: 50 }), (err) => err.code === "HEIGHT_INPUT");
+});
+
+test("an options.json from 1.0.1 (no height) read at another height drops the earlier width and says so", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const browser = await sharedBrowser();
+  await renderOptions({ folder, widths: [390], browser, rules: stubs });
+  const jsonPath = path.join(folder, "options.json");
+  const old = JSON.parse(await fs.readFile(jsonPath, "utf8"));
+  delete old.height;
+  delete old.screens;
+  await fs.writeFile(jsonPath, JSON.stringify(old));
+  const sameHeight = await renderOptions({ folder, widths: [1440], browser, rules: stubs });
+  assert.deepEqual(sameHeight.kept, [390]);
+  const again = JSON.parse(JSON.stringify(old));
+  await fs.writeFile(jsonPath, JSON.stringify(again));
+  const other = await renderOptions({ folder, widths: [1440], height: 844, browser, rules: stubs });
+  assert.deepEqual(other.kept, []);
+  assert.deepEqual(other.dropped, [390]);
+  assert.deepEqual(other.widths, [1440]);
+  // Only the height changed: the line says so, not that the option files changed.
+  assert.equal(other.droppedReason, "height");
+  assert.equal(droppedLine(other, 390), "The earlier measures at 390 px were read at 900 px, not 844 px; they were dropped.");
+});
+
+test("a kept width keeps the screens it was rendered with", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const browser = await sharedBrowser();
+  await renderOptions({ folder, widths: [390], screens: 2, browser, rules: stubs });
+  const second = await renderOptions({ folder, widths: [1440], browser, rules: stubs });
+  assert.deepEqual(second.kept, [390]);
+  assert.deepEqual(second.screensAt, { 390: 2, 1440: 1 });
+  const json = JSON.parse(await fs.readFile(second.jsonPath, "utf8"));
+  assert.deepEqual(json.screensAt, { 390: 2, 1440: 1 });
+});
+
+test("render-options --baseline inside the options folder is not counted as an option", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const baseline = path.join(folder, "baseline.html");
+  await fs.copyFile(fileURLToPath(new URL("./fixtures/pages/rhythm-sequence.html", import.meta.url)), baseline);
+  const r = await renderOptions({ folder, browser: await sharedBrowser(), rules: stubs, baseline });
+  assert.equal(r.options.length, 6);
+  assert.ok(r.options.every((o) => o.file !== "baseline.html"), r.options.map((o) => o.file).join(", "));
+});
+
+test("a kept sheet that is missing on disk is dropped from sheets and named", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const browser = await sharedBrowser();
+  const first = await renderOptions({ folder, widths: [390], browser, rules: stubs });
+  await fs.rm(first.sheets["390"]);
+  const second = await renderOptions({ folder, widths: [1440], browser, rules: stubs });
+  assert.deepEqual(second.kept, [390]);
+  assert.deepEqual(second.missingSheets, [390]);
+  assert.deepEqual(Object.keys(second.sheets), ["1440"]);
+});
+
+test("render-options shows a folder break on the sheet line as breaks PA11", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli options project "));
+  made.push(cwd);
+  await fs.cp(path.join(fixtures, "six"), path.join(cwd, "options"), { recursive: true });
+  // STUB-L1 stands in for PA11 so a layout finding carries a kit id a break can name.
+  const rules = stubs.map((r) => (r.id === "STUB-L1" ? { ...r, id: "PA11" } : r));
+  await fs.writeFile(
+    path.join(cwd, "LAZULI.md"),
+    [
+      "## Goals",
+      "",
+      "- Piece: Options",
+      "  - Target: ./options/*.html",
+      "",
+      "## Breaks",
+      "",
+      "- Rule: PA11",
+      "  - Piece: Options",
+      "  - Effect: one flat scale on purpose",
+      "  - Check: the sheet",
+      "  - Status: trying",
+      "- Rule: STUB-L2",
+      "  - Piece: Options",
+      "  - Target: ./options/option-2-flat.html",
+      "  - Effect: even space on purpose",
+      "  - Check: the sheet",
+      "  - Status: trying",
+      "",
+    ].join("\n"),
+  );
+  const r = await renderOptions({ folder: "options", cwd, browser: await sharedBrowser(), rules });
+  const flat = r.options.find((o) => o.file === "option-2-flat.html");
+  assert.equal(optionLabel(flat.measures["1440"], flat.findings)[1], "breaks PA11, STUB-L2; hints STUB-L3");
+  for (const o of r.options.filter((x) => x !== flat)) {
+    assert.ok(!o.findings.some((f) => f.ruleId === "STUB-L2" && f.level === "break"), o.file);
+    assert.ok(!o.findings.some((f) => f.ruleId === "PA11" && f.level === "hint"), o.file);
+  }
+});
+
+test("the sheet label names declared rules", () => {
+  const layout = { textRatio: 1, areaRatio: 1, emptyShare: 0.5, emptySpread: 0.1, focal: null };
+  const f = (ruleId, level) => ({ ruleId, level });
+  assert.equal(optionLabel(layout, [f("UR3", "declared"), f("UR2", "hint")])[1], "declared UR3; hints UR2");
+});
+
+test("render-options labels declared UR3", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli options declared "));
+  made.push(cwd);
+  await fs.cp(path.join(fixtures, "six"), path.join(cwd, "options"), { recursive: true });
+  await fs.copyFile(fileURLToPath(new URL("./fixtures/pages/tension-pair.html", import.meta.url)), path.join(cwd, "options", "option-7-pair.html"));
+  await fs.writeFile(
+    path.join(cwd, "LAZULI.md"),
+    ["## Goals", "", "- Piece: Options", "  - Target: ./options/*.html", "", "## Decisions", "", "- Decision: Two protagonists", "  - Piece: Options", "  - Rule: UC9 followed", ""].join("\n"),
+  );
+  const { loadKit, KIT_RULES_DIR } = await import("../src/rules/load.mjs");
+  const rules = (await loadKit({ dirs: [KIT_RULES_DIR] })).rules;
+  const r = await renderOptions({ folder: "options", cwd, browser: await sharedBrowser(), rules });
+  const pair = r.options.find((o) => o.file === "option-7-pair.html");
+  assert.ok(optionLabel(pair.measures["1440"], pair.findings)[1].includes("declared UR3"), optionLabel(pair.measures["1440"], pair.findings)[1]);
+  // An option where the pair does not lead keeps its UR3 hint, with the line that the move reads as excess.
+  const flat = r.options.find((o) => o.file === "option-2-flat.html");
+  const ur3 = flat.findings.find((f) => f.ruleId === "UR3");
+  assert.equal(ur3.level, "hint");
+  assert.ok(ur3.evidence[0].startsWith("UC9 is declared for Options, but here"), ur3.evidence[0]);
+});
+
+test("render-options --baseline adds the distance line", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const baseline = fileURLToPath(new URL("./fixtures/pages/rhythm-sequence.html", import.meta.url));
+  const r = await renderOptions({ folder, browser: await sharedBrowser(), rules: stubs, baseline });
+  assert.equal(r.options.length, 6);
+  for (const o of r.options) {
+    const line = o.distances?.["1440"];
+    assert.match(line, /^distance \d(\.\d+)? from rhythm-sequence\.html \(H1\)$/, o.file);
+  }
+});
+
+test("a label without a baseline has no distance line", () => {
+  const layout = { textRatio: 2, areaRatio: 2, emptyShare: 0.5, emptySpread: 0.2, focal: null };
+  assert.ok(!optionLabel(layout, [], null, null).some((l) => l.startsWith("distance ")));
+  assert.ok(optionLabel(layout, [], null, null, "distance 0.4 from b.html (H1)").includes("distance 0.4 from b.html (H1)"));
+});
+
+test("render-options --baseline with --height 844 reads the distance at 844", { skip: noBrowser }, async () => {
+  const folder = await copyOf("six");
+  const baseline = fileURLToPath(new URL("./fixtures/pages/rhythm-sequence.html", import.meta.url));
+  const r = await renderOptions({ folder, browser: await sharedBrowser(), rules: stubs, baseline, height: 844 });
+  assert.equal(r.baselineHeight, 844);
+  assert.ok(r.options.every((o) => typeof o.distances["1440"] === "string"));
 });

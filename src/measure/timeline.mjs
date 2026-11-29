@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { cdpSession, toUrl, VIEWPORT_HEIGHT } from "../browser.mjs";
+import { cdpSession, toUrl } from "../browser.mjs";
 import { flowStopUrl, hasStopWord, isLocalTarget } from "../project/tasks.mjs";
 import { restOff, restOn } from "./at-rest.mjs";
 import { bounded } from "./states.mjs";
@@ -327,16 +327,16 @@ function scrollEnd([y0, start, maxMs]) {
 const heldKey = (step) => JSON.stringify([step.selector, step.name, step.box]);
 
 // Hover: the pointer over the vetted element's center. Focus: element.focus() on the same element (no key
-// event), through the handle its hover vetted when there is one. Scroll: one wheel of VIEWPORT_HEIGHT from
+// event), through the handle its hover vetted when there is one. Scroll: one wheel of the page's viewport height from
 // the viewport center; step.scrollEndMs is when scrollY stopped changing. Returns the start time, or null.
 async function runStep(page, step, mark, notes, live, held) {
   if (step.kind === "click") return clickVetted(page, step, mark, notes, live);
   if (step.kind === "scroll") {
-    const { width } = page.viewportSize();
+    const { width, height } = page.viewportSize();
     const y0 = await page.evaluate(() => scrollY);
     const startMs = await mark();
-    await page.mouse.move(width / 2, VIEWPORT_HEIGHT / 2);
-    await page.mouse.wheel(0, VIEWPORT_HEIGHT);
+    await page.mouse.move(width / 2, height / 2);
+    await page.mouse.wheel(0, height);
     step.scrollEndMs = await page.evaluate(scrollEnd, [y0, startMs, STEP_WINDOW_MS]);
     return startMs;
   }

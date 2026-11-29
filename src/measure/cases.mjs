@@ -15,6 +15,9 @@ import { flowStopUrl } from "../project/tasks.mjs";
 // Definitions, not cutoffs (fixed before any page was measured, never edited after a reading).
 // A spill, cut or overlap must exceed this many px (subpixel rounding).
 export const SLACK_PX = 1;
+// A box bleeds when it crosses the left or right edge of the viewport by more than this many px: the
+// composition tolerance (the same value as ALIGN_PX in in-page/composition.js, which its bleeds use).
+export const ALIGN_PX = 2;
 // "centenas de itens": the many case fills each list to this many items.
 export const MANY_ITEMS = 300;
 // Lists by markup; an element with REPEATED_MIN or more visible element children sharing tag and class list
@@ -51,7 +54,7 @@ export const MAX_LISTED = 10;
 export const MAX_MEMORY_BYTES = 100_000_000;
 
 export const EXTREME_DEFS = {
-  SLACK_PX, MANY_ITEMS, LIST_SELECTOR, REPEATED_MIN, NOT_LIST, LABEL_SCOPE, HEADING_SCOPE, DECORATIVE, INLINE_ITEMS,
+  SLACK_PX, ALIGN_PX, MANY_ITEMS, LIST_SELECTOR, REPEATED_MIN, NOT_LIST, LABEL_SCOPE, HEADING_SCOPE, DECORATIVE, INLINE_ITEMS,
   LONG_LABEL, LONG_HEADING, LONG_TEXT, GROWTH_FILL, MAX_LISTS, MAX_CLONE_ELEMENTS, MAX_RECTS,
 };
 
@@ -468,7 +471,12 @@ export function loadsDiffer(base, kase) {
 // still in the case DOM (not removed), not kept in the case and cut away entirely by a hidden or clip box;
 // an overlap counts only when the base had none between the same originals and both members had every
 // line box read in the base and in the case. Copies of one original are reported once, with
-// "(<n> copies)" after the text; texts carry the base text of the original.
+// "(<n> copies)" after the text; texts carry the base text of the original and bleedsAtRest, true when the
+// original's box crossed the viewport's left or right edge in the base. overflowX: the sideways scroll the case
+// adds (null on a page that hides its sideways overflow); clippedX: on such a page, how much further the content
+// runs past the clipped right edge. wide: the texts whose right edge passes the viewport in the case and did not
+// at rest, or passes it further than at rest, listed only when the case adds one of the two. restBleeds: how many texts of the
+// base bleed at rest (null when the base reading has no bleed fields).
 export function compareBreaks(base, kase, injected = { removed: [] }) {
   const baseText = new Map(base.texts.map((t) => [t.id, t]));
   const baseKept = new Set(base.kept);
@@ -490,7 +498,7 @@ export function compareBreaks(base, kase, injected = { removed: [] }) {
   const describe = (o, copies, fallback, extra = {}) => {
     const b = baseText.get(o) ?? fallback;
     const suffix = copies > 0 ? ` (${copies} ${plural(copies, "copy", "copies")})` : "";
-    return { id: o, selector: b?.selector ?? "", text: `${b?.text ?? ""}${suffix}`, ...extra };
+    return { id: o, selector: b?.selector ?? "", text: `${b?.text ?? ""}${suffix}`, bleedsAtRest: baseText.get(o)?.bleeds === true, ...extra };
   };
 
   const spills = group(kase.texts.filter((t) => t.spills && !baseText.get(originOf(t.id))?.spills).map((t) => t.id));
@@ -528,8 +536,17 @@ export function compareBreaks(base, kase, injected = { removed: [] }) {
     describe(g.ob, g.cb.size, caseText.get(g.ob)),
   ]);
 
-  const dx = kase.overflowX - base.overflowX;
-  return { overflowX: dx > SLACK_PX ? dx : null, spills, cut, lost, overlaps };
+  const grew = (k, b) => (Number.isFinite(k) && Number.isFinite(b) && k - b > SLACK_PX ? k - b : null);
+  const overflowX = grew(kase.overflowX, base.overflowX);
+  const clippedX = grew(kase.clippedX, base.clippedX);
+  // Past the right edge in the case and not at rest, or further past it than at rest.
+  const newlyPast = (t) => {
+    const b = baseText.get(originOf(t.id));
+    return !b?.pastRight || grew(t.right, b.right) !== null;
+  };
+  const wide = overflowX === null && clippedX === null ? [] : group(kase.texts.filter((t) => t.pastRight && newlyPast(t)).map((t) => t.id));
+  const restBleeds = base.texts.some((t) => "bleeds" in t) ? base.texts.filter((t) => t.bleeds).length : null;
+  return { overflowX, clippedX, spills, cut, lost, overlaps, wide, restBleeds };
 }
 
 // The verdict of one case: breaks are reported only when every stylesheet was

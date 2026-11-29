@@ -39,9 +39,18 @@ export async function measureLayout(page, ctx = {}) {
     const order = areas.map((a, i) => i).sort((a, b) => areas[b] - areas[a] || a - b);
     const top = order[0];
     const c = raw.clipped[top];
+    // The pair of the two largest blocks: the second over the third, and the gap between their boxes
+    // (the larger of the gaps across and down; negative when the boxes overlap, the overlap depth).
+    const pair = order.length >= 2 ? raw.clipped[order[1]] : null;
+    const gap = pair
+      ? Math.max(Math.max(c.x, pair.x) - Math.min(c.x + c.w, pair.x + pair.w), Math.max(c.y, pair.y) - Math.min(c.y + c.h, pair.y + pair.h))
+      : null;
     focal = {
       selector: raw.blocks[top].selector,
+      second: pair ? raw.blocks[order[1]].selector : null,
       dominance: areas.length >= 2 && areas[order[1]] > 0 ? round(areas[top] / areas[order[1]]) : null,
+      pairLead: areas.length >= 3 && areas[order[2]] > 0 ? round(areas[order[1]] / areas[order[2]]) : null,
+      pairGapPx: round(gap),
       x: round((c.x + c.w / 2) / w),
       y: round((c.y + c.h / 2) / h),
     };

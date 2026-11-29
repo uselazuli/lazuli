@@ -233,6 +233,31 @@ test("long text in overlap.html adds one overlap", { skip: noBrowser, timeout: 6
   assert.deepEqual(cmp.overlaps[0].map((t) => t.text).sort(), ["New", "Plans"]);
 });
 
+test("the base copy marks a word past the edge as bleeding at rest", { skip: noBrowser, timeout: 60000 }, async () => {
+  for (const [kind, params] of [["growth", GROWTH], ["long-text", {}]]) {
+    const { cmp, base } = await caseOf("bleed-word.html", 1440, kind, params);
+    const word = base.breaks.texts.find((t) => t.selector === "h1.word");
+    const note = base.breaks.texts.find((t) => t.selector === "p.note");
+    assert.equal(word.bleeds, true, JSON.stringify(word));
+    assert.equal(note.bleeds, false, JSON.stringify(note));
+    assert.equal(cmp.restBleeds, 1, kind);
+    // html hides the overflow: no sideways scroll, the grown word runs further past the clipped edge.
+    assert.equal(base.breaks.overflowX, null, kind);
+    assert.equal(cmp.overflowX, null, kind);
+    assert.ok(cmp.clippedX > 0, `${kind}: ${cmp.clippedX}`);
+    assert.deepEqual(cmp.wide, [{ id: word.id, selector: "h1.word", text: "2026", bleedsAtRest: true }], kind);
+    assert.deepEqual([...cmp.spills, ...cmp.cut, ...cmp.lost, ...cmp.overlaps.flat()], [], `${kind}: ${JSON.stringify(cmp)}`);
+  }
+});
+
+test("a word past the edge on a page that scrolls sideways at rest does not bleed (the composition gate)", { skip: noBrowser, timeout: 60000 }, async () => {
+  const { cmp, base } = await caseOf("bleed-word-scroll.html", 1440, "growth", GROWTH);
+  assert.ok(base.breaks.overflowX > 0, "nothing hides the overflow, so the base scrolls sideways");
+  assert.deepEqual(base.breaks.texts.map((t) => t.bleeds), [false, false]);
+  assert.equal(cmp.restBleeds, 0);
+  assert.deepEqual(cmp.wide.map((t) => [t.selector, t.bleedsAtRest]), [["h1.word", false]]);
+});
+
 test("hidden content is never reported", { skip: noBrowser, timeout: 120000 }, async () => {
   for (const [kind, params] of [["growth", GROWTH], ["long-text", {}], ["empty", {}], ["one", {}], ["many", {}]]) {
     const { cmp, kase } = await caseOf("hidden.html", 1440, kind, params);
@@ -303,8 +328,9 @@ test("compareBreaks drops what the base already had", () => {
   };
   const out = compareBreaks(base, kase, { removed: ["7"] });
   assert.equal(out.overflowX, null, "half a pixel is within the slack");
-  assert.deepEqual(out.spills, [{ id: "3", selector: "p.t3", text: "Text 3 (2 copies)" }]);
-  assert.deepEqual(out.cut, [{ id: "4", selector: "p.t4", text: "Text 4", cut: "ellipsis" }]);
+  assert.deepEqual(out.wide, [], "no sideways scroll, no wide list");
+  assert.deepEqual(out.spills, [{ id: "3", selector: "p.t3", text: "Text 3 (2 copies)", bleedsAtRest: false }]);
+  assert.deepEqual(out.cut, [{ id: "4", selector: "p.t4", text: "Text 4", bleedsAtRest: false, cut: "ellipsis" }]);
   assert.deepEqual(out.lost.map((t) => t.id), ["5"], "7 was removed by the case");
   assert.equal(out.overlaps.length, 1, "3 and 4 overlapped in the base, copy included");
   assert.deepEqual(out.overlaps[0].map((t) => t.text), ["Text 4", "Text 6"]);
@@ -312,6 +338,41 @@ test("compareBreaks drops what the base already had", () => {
   const partial = compareBreaks(base, { ...kase, texts: kase.texts.map((t) => (t.id === "4" ? { ...t, whole: false } : t)) }, { removed: [] });
   assert.equal(partial.overlaps.length, 0);
   assert.equal(compareBreaks(base, { ...kase, overflowX: 260 }).overflowX, 60);
+  // The wide list names the texts past the right edge in the case, through their original, with the base's
+  // bleed at rest; a reading with no bleed fields (an older page library) gives no count.
+  const bleeding = { ...base, texts: base.texts.map((t) => ({ ...t, bleeds: t.id === "6" })) };
+  const wideCase = { ...kase, overflowX: 260, texts: kase.texts.map((t) => ({ ...t, pastRight: ["3~c1", "6"].includes(t.id) })) };
+  const wide = compareBreaks(bleeding, wideCase);
+  assert.deepEqual(wide.wide, [
+    { id: "3", selector: "p.t3", text: "Text 3 (1 copy)", bleedsAtRest: false },
+    { id: "6", selector: "p.t6", text: "Text 6", bleedsAtRest: true },
+  ]);
+  assert.equal(wide.restBleeds, 1);
+  assert.equal(compareBreaks(base, kase).restBleeds, null);
+});
+
+test("compareBreaks on a page that hides its sideways overflow: no scroll, the clipped extent, only texts newly past the edge", () => {
+  const text = (id, extra = {}) => ({ id, selector: `p.t${id}`, text: `Text ${id}`, spills: false, cut: null, whole: true, bleeds: false, pastRight: false, ...extra });
+  const base = {
+    overflowX: null,
+    clippedX: 80,
+    texts: [text("1", { bleeds: true, pastRight: true, right: 1520 }), text("2", { bleeds: true, pastRight: true, right: 1500 }), text("3", { right: 900 })],
+    kept: ["1", "2", "3"],
+    overlaps: [],
+    rectsCut: false,
+    away: [],
+  };
+  const kase = {
+    ...base,
+    clippedX: 400,
+    texts: [text("1", { pastRight: true, right: 1840 }), text("2", { pastRight: true, right: 1500 }), text("3", { pastRight: true, right: 1600 })],
+  };
+  const out = compareBreaks(base, kase);
+  assert.equal(out.overflowX, null, "the page cannot scroll sideways");
+  assert.equal(out.clippedX, 320);
+  // 1 runs further past the edge, 3 is newly past it, 2 was past it at rest and did not move.
+  assert.deepEqual(out.wide.map((t) => t.id), ["1", "3"]);
+  assert.equal(compareBreaks(base, { ...kase, clippedX: 80.5 }).clippedX, null, "half a pixel is within the slack");
 });
 
 test("a case that loaded fonts or images differently from the base is told apart", () => {

@@ -208,12 +208,15 @@
       const pad = ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"].reduce((s, k) => s + (parseFloat(cs[k]) || 0), 0);
       ratio = (box - pad) / size;
     }
+    const weight = parseInt(cs.fontWeight, 10) || 400;
     return {
       selector: selectorOf(el),
       chars,
       lines,
       charsPerLine: round(chars / lines),
       sizePx: round(size, 2),
+      // WCAG 2.2 large scale (24 px, or 18.66 px at weight 700 or more), the same rule the color reading uses.
+      large: size >= 24 || (size >= 18.66 && weight >= 700),
       lineHeightRatio: round(ratio, 3),
       charAdvancePx: round(textWidth / chars, 2),
     };

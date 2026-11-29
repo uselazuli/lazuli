@@ -297,3 +297,29 @@ test("a style.value threshold needs selector, property and a limit", () => {
     assert.ok(res.errors.includes(msg), `${JSON.stringify(t)}: ${res.errors.join("; ")}`);
   }
 });
+
+test("declared_by must be a list of rule ids", () => {
+  assert.equal(validateRule({ ...base(), declared_by: ["UC9"] }).ok, true);
+  for (const bad of ["UC9", [], ["uc 9"], [1]]) {
+    const res = validateRule({ ...base(), declared_by: bad });
+    assert.equal(res.ok, false, JSON.stringify(bad));
+    assert.ok(res.errors.includes("declared_by must be a non-empty list of rule ids"), res.errors.join("; "));
+  }
+});
+
+test("a declared_by id that is not a create rule fails the schema", async () => {
+  const { loadKit } = await import("../src/rules/load.mjs");
+  const dir = await tmp();
+  await mkdir(join(dir, "alpha"));
+  await writeFile(join(dir, "alpha", "_area.yaml"), "area: alpha\ntitle: Alpha\nsummary: Fixture.\norder: 10\nprefixes: [AA]\nskills: []\n");
+  const rule = (id, moment, extra = {}) => ({ ...base(), id, area: "alpha", moment, ...extra });
+  await writeFile(join(dir, "alpha", "rules.yaml"), YAML.stringify([rule("AA1", "review", { declared_by: ["AA2", "AA9"] }), rule("AA2", "review"), rule("AA3", "create")]));
+  await assert.rejects(loadKit({ dirs: [dir] }), (e) => {
+    assert.match(e.message, /AA1: declared_by AA2 is not a create rule/);
+    assert.match(e.message, /AA1: declared_by AA9 is not a rule of the kit/);
+    return true;
+  });
+  await writeFile(join(dir, "alpha", "rules.yaml"), YAML.stringify([rule("AA1", "review", { declared_by: ["AA3"] }), rule("AA3", "create")]));
+  const kit = await loadKit({ dirs: [dir] });
+  assert.deepEqual(kit.rules.find((r) => r.id === "AA1").declared_by, ["AA3"]);
+});

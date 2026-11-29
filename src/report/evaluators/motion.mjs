@@ -10,6 +10,8 @@ const plural = (n, one, many) => (n === 1 ? one : many);
 const MICRO = new Set(["hover", "focus", "click"]);
 const PAGE = new Set(["load", "scroll"]);
 const finite = (a) => a.endMs !== null;
+// A scroll-linked animation (animation-timeline) runs with the scroll position, not with time: it has no length.
+const timed = (a) => finite(a) && a.scrollLinked !== true;
 const LINEAR = new Set(["linear", "cubic-bezier(0, 0, 1, 1)"]);
 const listing = (props) => props.join(" and ");
 
@@ -27,7 +29,7 @@ function microDuration(rule, m) {
   const all = animationsOf(m);
   const maxMs = rule.threshold?.maxMs;
   if (!all || !Number.isFinite(maxMs)) return null;
-  const list = all.filter((a) => MICRO.has(a.trigger) && finite(a));
+  const list = all.filter((a) => MICRO.has(a.trigger) && timed(a));
   if (list.length === 0) return null;
   const long = list.filter((a) => a.endMs > maxMs);
   if (long.length > 0) {
@@ -42,7 +44,7 @@ function transitionDuration(rule, m) {
   const all = animationsOf(m);
   const maxMs = rule.threshold?.maxMs;
   if (!all || !Number.isFinite(maxMs)) return null;
-  const list = all.filter((a) => PAGE.has(a.trigger) && finite(a));
+  const list = all.filter((a) => PAGE.has(a.trigger) && timed(a));
   if (list.length === 0) return null;
   const long = list.filter((a) => a.endMs > maxMs);
   if (long.length > 0) {
@@ -56,7 +58,12 @@ function transitionDuration(rule, m) {
 function easing(rule, m) {
   const all = animationsOf(m);
   if (!all) return null;
-  const list = all.filter((a) => finite(a) && a.moves);
+  const linked = all.filter((a) => a.scrollLinked === true && a.moves);
+  if (linked.length > 0) {
+    const n = linked.length;
+    noteOn(m, `${n} ${plural(n, "animation linked to scroll (animation-timeline) is not judged for easing: the scroll position is its curve.", "animations linked to scroll (animation-timeline) are not judged for easing: the scroll position is their curve.")}`);
+  }
+  const list = all.filter((a) => a.scrollLinked !== true && finite(a) && a.moves);
   if (list.length === 0) return null;
   const linear = list.filter((a) => LINEAR.has(a.easing));
   if (linear.length > 0) {

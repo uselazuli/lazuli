@@ -137,6 +137,14 @@ export function validateRule(rule) {
     }
   }
 
+  // The moves (create rules) whose declaration can explain this rule's finding; the loader checks they exist.
+  if (rule.declared_by !== undefined) {
+    const d = rule.declared_by;
+    if (!Array.isArray(d) || d.length === 0 || !d.every((x) => typeof x === "string" && ID_RE.test(x))) {
+      errors.push("declared_by must be a non-empty list of rule ids");
+    }
+  }
+
   if (rule.name === undefined || rule.name === null || rule.name === "") {
     errors.push("name is required");
   } else if (!isText(rule.name)) {

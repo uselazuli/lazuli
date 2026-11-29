@@ -17,8 +17,8 @@ export class LogInputError extends Error {
   }
 }
 
-const BREAKS = { section: "breaks", heading: "Breaks", open: "rule", fields: ["piece", "effect", "check", "status"] };
-const DECISIONS = { section: "decisions", heading: "Decisions", open: "decision", fields: ["piece", "goal", "rule", "measure"] };
+const BREAKS = { section: "breaks", heading: "Breaks", open: "rule", fields: ["piece", "target", "effect", "check", "status"] };
+const DECISIONS = { section: "decisions", heading: "Decisions", open: "decision", fields: ["piece", "target", "goal", "rule", "measure"] };
 
 // Lines keep their own terminator so nothing about them changes unless we edit them.
 function splitLines(text) {
@@ -206,13 +206,15 @@ function withValue(raw, key, value) {
   return placed ? `${m[1]}${body.join("").trimEnd()}` : `${m[1]}${value}${closing}${m[3].trim() === "" ? "" : ` ${m[3].trim()}`}`;
 }
 
-function write(text, spec, head, given, problems) {
+// sameTarget(a, b): whether two Target values name the same file; written text compared case-insensitively by default.
+function write(text, spec, head, given, problems, sameTarget = (a, b) => norm(a) === norm(b)) {
   const lines = splitLines(text);
   const fileEol = lines.find((l) => l.eol !== "")?.eol ?? "\n";
   const vis = visibleLines(lines);
   const ranges = sectionRanges(vis, spec.section);
   const entries = ranges.flatMap((r) => scanEntries(vis, r, spec));
-  const hit = entries.find((e) => norm(e.value) === norm(head) && norm(e.fields.piece?.value) === norm(given.piece));
+  // An entry is its head, its piece and its Target: the same rule on two files of one piece is two entries.
+  const hit = entries.find((e) => norm(e.value) === norm(head) && norm(e.fields.piece?.value) === norm(given.piece) && sameTarget(e.fields.target?.value, given.target));
   const keys = spec.fields.filter((k) => given[k] !== undefined);
 
   if (hit) {
@@ -225,6 +227,10 @@ function write(text, spec, head, given, problems) {
         continue;
       }
       const have = hit.fields[key];
+      // The same file written another way keeps the person's text.
+      if (key === "target" && have !== undefined && sameTarget(have.value, given[key])) {
+        continue;
+      }
       if (have === undefined) {
         added.push(key);
       } else if (have.value !== given[key]) {
@@ -293,7 +299,7 @@ function write(text, spec, head, given, problems) {
   return lines.map((l) => l.text + l.eol).join("");
 }
 
-export function writeBreak(text, brk) {
+export function writeBreak(text, brk, { sameTarget } = {}) {
   const problems = [];
   const rule = clean(brk.rule ?? "", "Rule", problems);
   const piece = clean(brk.piece ?? "", "Piece", problems);
@@ -301,7 +307,7 @@ export function writeBreak(text, brk) {
     problems.push("A break needs a rule and a piece.");
   }
   const given = { piece };
-  for (const key of ["effect", "check", "status"]) {
+  for (const key of ["target", "effect", "check", "status"]) {
     if (brk[key] !== undefined) {
       given[key] = clean(brk[key], label(key), problems);
     }
@@ -309,10 +315,10 @@ export function writeBreak(text, brk) {
   if (given.status !== undefined && given.status !== "" && !STATUSES.includes(given.status)) {
     problems.push("Status must be trying, kept or reverted.");
   }
-  return write(text, BREAKS, rule, given, problems);
+  return write(text, BREAKS, rule, given, problems, sameTarget);
 }
 
-export function writeDecision(text, d) {
+export function writeDecision(text, d, { sameTarget } = {}) {
   const problems = [];
   const decision = clean(d.decision ?? "", "Decision", problems);
   const piece = clean(d.piece ?? "", "Piece", problems);
@@ -320,10 +326,10 @@ export function writeDecision(text, d) {
     problems.push("A decision needs a decision text and a piece.");
   }
   const given = { piece };
-  for (const key of ["goal", "rule", "measure"]) {
+  for (const key of ["target", "goal", "rule", "measure"]) {
     if (d[key] !== undefined) {
       given[key] = clean(d[key], label(key), problems);
     }
   }
-  return write(text, DECISIONS, decision, given, problems);
+  return write(text, DECISIONS, decision, given, problems, sameTarget);
 }

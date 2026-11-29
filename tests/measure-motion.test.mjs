@@ -565,3 +565,45 @@ test("banding gives nothing without a gradient", () => {
   const pass = motionEvaluators["motion.banding"](rule, built({}, { banding: [{ selector: "div#smooth", axis: "row", steps: 256, widestBandPx: 2, levelStep: 1 }] }));
   assert.equal(pass.message, "1 gradient shows no band wider than 32 px.");
 });
+
+test("MR3 skips a scroll-linked animation and notes it", { skip: noBrowser }, async () => {
+  const result = await run("scroll-linked-only.html");
+  const r = report(result);
+  const linked = r.exact.animations.filter((a) => a.scrollLinked === true);
+  assert.equal(linked.length, 1, show(result));
+  assert.equal(findingOf(result, "motion.easing"), undefined, show(result));
+  assert.ok(
+    r.notes.includes("1 animation linked to scroll (animation-timeline) is not judged for easing: the scroll position is its curve."),
+    r.notes.join("\n"),
+  );
+});
+
+test("MR1 and MR2 give nothing on a page whose only animation is linked to scroll", { skip: noBrowser }, async () => {
+  const result = await run("scroll-linked-only.html");
+  for (const id of ["motion.micro-duration", "motion.transition-duration", "motion.sameness"]) assert.equal(findingOf(result, id), undefined, `${id}\n${show(result)}`);
+  assert.ok(report(result).exact.animations.every((a) => a.entrance === false), show(result));
+});
+
+test("a scroll-linked animation has no length: MR1 and MR2 leave it out", () => {
+  const linked = (trigger) => ({ selector: "div.bar", name: "grow", kind: "animation", trigger, step: "load", endMs: 0, delayMs: 0, durationMs: 0, easing: "linear", scrollLinked: true, properties: ["transform"], from: {}, to: {}, moves: true, entrance: false, layoutProps: [] });
+  for (const [id, trigger] of [["motion.micro-duration", "hover"], ["motion.transition-duration", "load"], ["motion.transition-duration", "scroll"]]) {
+    assert.equal(motionEvaluators[id](ruleFor(id), built({}, { animations: [linked(trigger)] })), null, `${id} ${trigger}`);
+  }
+  const both = motionEvaluators["motion.transition-duration"](ruleFor("motion.transition-duration"), built({}, { animations: [linked("load"), { ...linked("load"), selector: "p.in", scrollLinked: false, endMs: 300 }] }));
+  assert.equal(both.message, "1 transition or entrance finishes within 1000 ms, delay included.");
+});
+
+test("the MR3 note is plural for more than one scroll-linked animation", () => {
+  const linked = (selector) => ({ selector, name: "grow", kind: "animation", trigger: "load", step: "load", endMs: 0, delayMs: 0, durationMs: 0, easing: "linear", scrollLinked: true, properties: ["transform"], from: {}, to: {}, moves: true, entrance: false, layoutProps: [] });
+  const m = built({}, { animations: [linked("div.a"), linked("div.b")] });
+  motionEvaluators["motion.easing"](ruleFor("motion.easing"), m);
+  assert.deepEqual(m.motion.notes, ["2 animations linked to scroll (animation-timeline) are not judged for easing: the scroll position is their curve."]);
+});
+
+test("MR3 still hints a linear time animation", { skip: noBrowser }, async () => {
+  const result = await run("scroll-linked.html");
+  const f = findingOf(result, "motion.easing");
+  assert.equal(f?.level, "hint", show(result));
+  assert.ok(f.message.startsWith("1 moving animation runs at a constant speed (linear)."), f.message);
+  assert.ok(f.evidence.every((e) => !e.includes("grow")), f.evidence.join("\n"));
+});

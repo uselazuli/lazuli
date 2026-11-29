@@ -265,3 +265,40 @@ test("TR1 still hints a long narrow paragraph", () => {
   assert.equal(f.level, "hint");
   assert.deepEqual(f.evidence, ["p.narrow: 30 characters per line over 20 lines"]);
 });
+
+const lineHeightRule = rule("type.line-height", { minRatio: 1.2, maxRatio: 1.5 });
+const lineHeight = (blocks) => typeEvaluators["type.line-height"](lineHeightRule, report({ blocks }));
+
+test("TR2 passes a 64 px heading at 0.95", () => {
+  const f = lineHeight([block({ lines: 2, sizePx: 64, lineHeightRatio: 0.95, large: true })]);
+  assert.equal(f.level, "pass", JSON.stringify(f));
+  assert.ok(f.message.endsWith("; 1 display block (large scale) was checked for the upper bound only."), f.message);
+});
+
+test("TR2 still hints a 16 px paragraph at 1.1", () => {
+  const f = lineHeight([block({ lines: 4, sizePx: 16, lineHeightRatio: 1.1, large: false })]);
+  assert.equal(f.level, "hint", JSON.stringify(f));
+  assert.ok(f.evidence.some((e) => e === "p: 1.1 at 16 px"), f.evidence.join("\n"));
+});
+
+test("TR2 still hints a 64 px heading at 1.8", () => {
+  const f = lineHeight([block({ lines: 2, sizePx: 64, lineHeightRatio: 1.8, large: true })]);
+  assert.equal(f.level, "hint", JSON.stringify(f));
+});
+
+test("TR1 does not read a NaN count as a caption", () => {
+  const t = { minChars: 45, maxChars: 90, minLines: 3 };
+  const f = typeEvaluators["type.line-length"](rule("type.line-length", t), report({ blocks: [block({ chars: NaN, charsPerLine: 100, lines: 4 })] }));
+  assert.equal(f.level, "hint", JSON.stringify(f));
+});
+
+test("display-tight: the measurer marks large scale blocks", { skip: noBrowser }, async () => {
+  const { blocks } = await measure("display-tight.html");
+  const by = (cls) => blocks.find((b) => b.selector === `p.${cls}`);
+  assert.equal(by("display").large, true);
+  assert.equal(by("bold").large, true);
+  assert.equal(by("copy").large, false);
+  const f = lineHeight(blocks.filter((b) => b.lines >= 2));
+  assert.equal(f.level, "hint", JSON.stringify(f));
+  assert.ok(f.evidence.every((e) => e.startsWith("p.copy")), f.evidence.join("\n"));
+});

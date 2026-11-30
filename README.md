@@ -1,3 +1,7 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/banner-dark.svg"><img src="https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/banner-light.svg" alt="Lazuli: a lapis lazuli stone with one facet in gold, beside the line From defect to effect. Break a rule on purpose. A design kit for AI agents." width="100%"></picture></p>
+
+<p align="center"><a href="https://www.npmjs.com/package/@uselazuli/cli"><img src="https://img.shields.io/npm/v/@uselazuli/cli?style=flat&color=23399A&label=npm" alt="npm version"></a> <a href="https://github.com/uselazuli/lazuli/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/uselazuli/lazuli/test.yml?branch=main&style=flat&label=test" alt="test workflow status"></a> <a href="https://github.com/uselazuli/lazuli/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-23399A?style=flat" alt="license MIT"></a> <a href="https://www.npmjs.com/package/@uselazuli/cli"><img src="https://img.shields.io/node/v/@uselazuli/cli?style=flat&color=23399A&label=node" alt="node version"></a> <img src="https://img.shields.io/badge/runs_locally-no_account-8A6516?style=flat" alt="runs locally, no account"></p>
+
 # Lazuli
 
 A design kit for AI agents. Lazuli turns design knowledge into rules an agent can follow, check and, when it makes sense, break on purpose.
@@ -6,9 +10,19 @@ A design kit for AI agents. Lazuli turns design knowledge into rules an agent ca
 
 **The golden facet: break a rule on purpose.** Knowing a rule is the easy part; knowing when to break it is the craft. Lazuli logs each break with the rule, the piece, the intended effect, declared before, and the check planned for it when the break is logged (a measurement, a separate reviewer or a test with people). A rule broken this way is a design decision. A rule broken by accident is a defect.
 
+<p align="center"><img src="https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/check-design.svg" alt="Terminal output of lazuli check-design on a test page: 5 fail, 9 hint, 22 pass. Each line names its rule, such as AO3 Targets are at least 24 px, and the hints carry their hypothesis label." width="530"><br><sub><code>check-design</code> on a test page from this repository: each finding names its rule, and a hint labeled as a hypothesis never counts as a failure.</sub></p>
+
+Install it and run a first check. If something fails, run `lazuli doctor`: it checks Node, Chrome or Edge and the install, and says how to fix what is missing.
+
+```
+npm i -g @uselazuli/cli
+lazuli install
+lazuli check-design ./index.html
+```
+
 ## Status
 
-Version 1.0.4. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
+Version 1.0.5. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
 
 Every rule that uses a number says where the number comes from: it is a norm (a standard such as WCAG) or a hypothesis, labeled with its id in that area's `HYPOTHESES.md`. A hypothesis is a claim to test with people, and the report shows it as a hint, never as a failure.
 
@@ -67,7 +81,7 @@ Then `KIT_PATH` is your checkout, so keep it where it is (or run `install` again
 
 You can also load this repository as a Claude Code plugin (`.claude-plugin/plugin.json`). Do not do both: installing the plugin and the copy loads every skill twice. The plugin loads `agents/` by itself, so the host may show the agents under the plugin's name; procedures ask for the `lazuli-first-look`, `lazuli-design-reviewer` and `lazuli-task-tester` agents whatever prefix it shows.
 
-`check-design` needs Google Chrome or Microsoft Edge installed. Node 22.1 or newer.
+`check-design` needs Google Chrome or Microsoft Edge installed. Node 22.1 or newer. `lazuli doctor` checks both, and the install, and prints a one-line fix for each thing missing (exit code 0 when everything is in place, 1 otherwise).
 
 ## Areas
 

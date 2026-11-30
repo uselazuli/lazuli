@@ -16,7 +16,8 @@ import { mapPage } from "../src/commands/map-page.mjs";
 import { recordTaskStep } from "../src/commands/record-task.mjs";
 import { handlePostEdit, handleStop } from "../src/commands/hooks.mjs";
 import { installHooks } from "../src/commands/install-hooks.mjs";
-import { COMMANDS, HELPERS, availableCommands } from "../src/commands/catalog.mjs";
+import { COMMANDS, HELPERS, SETUP, availableCommands } from "../src/commands/catalog.mjs";
+import { doctor, formatDoctor } from "../src/commands/doctor.mjs";
 import { formatReport } from "../src/report/format.mjs";
 import { parseSizes } from "../src/project/lazuli-md.mjs";
 
@@ -42,6 +43,7 @@ const USAGE = {
   "record-review": ["Usage: lazuli record-review --file <json>"],
   install: ["Usage: lazuli install [--target <dir>] [--agents-target <dir>]"],
   "install-hooks": ["Usage: lazuli install-hooks [--project <dir>] [--remove]"],
+  doctor: ["Usage: lazuli doctor [--json]", "Exits 0 when everything the kit needs is in place, 1 when a required item is missing."],
 };
 
 function printUsage(name) {
@@ -49,14 +51,10 @@ function printUsage(name) {
 }
 
 function usage() {
-  const setup = [
-    { name: "install", summary: "Copy the Lazuli skills into your agent (default ~/.claude/skills). Options: --target <dir>, --agents-target <dir>." },
-    { name: "install-hooks", summary: "Add the opt-in Claude Code hooks to .claude/settings.local.json. Options: --project <dir>, --remove." },
-  ];
   const cli = availableCommands().filter((c) => c.runs === "cli");
   const agent = availableCommands().filter((c) => c.runs === "agent");
   // Commands, agent procedures and Setup share one column, wide enough for the longest name.
-  const cpad = Math.max(...[...cli, ...agent, ...setup].map((c) => c.name.length)) + 2;
+  const cpad = Math.max(...[...cli, ...agent, ...SETUP].map((c) => c.name.length)) + 2;
   const lines = ["Usage: lazuli <command>", "", "Commands (run here):"];
   for (const c of cli) lines.push(`  ${c.name.padEnd(cpad)}${c.summary}`);
   lines.push("", "In your AI agent (type /lazuli <name>):");
@@ -65,7 +63,7 @@ function usage() {
   lines.push("", "Agent helpers:");
   for (const h of HELPERS) lines.push(`  ${h.name.padEnd(pad)}${h.summary}`);
   lines.push("", "Setup:");
-  for (const s of setup) lines.push(`  ${s.name.padEnd(cpad)}${s.summary}`);
+  for (const s of SETUP) lines.push(`  ${s.name.padEnd(cpad)}${s.summary}`);
   return lines.join("\n");
 }
 
@@ -328,6 +326,22 @@ async function main(argv) {
   }
   if (cmd === "install-hooks") {
     return runInstallHooks(rest);
+  }
+  if (cmd === "doctor") {
+    const bad = rest.find((a) => a !== "--json");
+    if (bad) {
+      console.error(bad.startsWith("--") ? `Unknown option ${bad}.` : "doctor takes no arguments, only --json.");
+      printUsage("doctor");
+      return 2;
+    }
+    try {
+      const result = await doctor({ cwd: process.cwd() });
+      console.log(rest.includes("--json") ? JSON.stringify(result, null, 2) : formatDoctor(result));
+      return result.ok ? 0 : 1;
+    } catch (err) {
+      console.error(`Error: ${err?.message ?? err}`);
+      return 2;
+    }
   }
   if (cmd === "--help" || cmd === "-h") {
     console.log(usage());

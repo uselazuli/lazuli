@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.5
+
+### Added
+
+- `doctor`: Check that the kit can run here (Node, playwright-core, Chrome or Edge, the Claude Code install) and say how to fix what is missing. Option: --json.
+- `doctor` prints one line per check, ok or missing, with a one-line fix for each missing item, and exits 0 when everything the kit needs is in place and 1 otherwise. It also says whether the current folder has a `LAZULI.md`, for information only. It writes no file and makes no network call.
+- The README opens with a banner, badges, a `check-design` capture sized to read on a phone and a quick start.
+
+### Fixed
+
+- Two tests failed on a slow or busy machine while passing alone: the canvas round test now reads the order of its captures instead of the clock, and the piece tests allow a longer safety limit while the limit itself is still tested. No change to the kit, its rules or its cutoffs.
+- CI runs on macOS as well as Windows and Linux, with the current major versions of the checkout and setup-node actions.
+
 ## 1.0.4
 
 ### Fixed

@@ -1,6 +1,6 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { openTarget } from "../src/browser.mjs";
 import { measureType, nameMatches, groupFamilies, countedFamilies } from "../src/measure/type.mjs";
 import { typeEvaluators } from "../src/report/evaluators/type.mjs";
@@ -233,7 +233,7 @@ test("a font request that never finishes ends at the cap with a note", { skip: n
     const page = await context.newPage();
     await page.route("**/slow-sans.woff2", () => {}); // never fulfilled, never aborted
     const file = fileURLToPath(new URL("./fixtures/pages/type-slow-font.html", import.meta.url));
-    await page.goto(`file:///${file.replaceAll("\\", "/")}`, { waitUntil: "domcontentloaded" });
+    await page.goto(pathToFileURL(file).href, { waitUntil: "domcontentloaded" });
     const started = Date.now();
     const r = await measureType(page);
     assert.ok(Date.now() - started < 10_000, "finished under 10 s");

@@ -197,15 +197,30 @@ test("canvas-entry is read after its bars stop", { skip: noBrowser }, async () =
 });
 
 test("canvas-busy gives null colors and the still-changing note, and still reads the svg chart", { skip: noBrowser }, async () => {
-  const { out } = await direct("canvas-busy.html");
+  const clips = [];
+  const { out } = await direct("canvas-busy.html", {
+    before: async (page) => {
+      const original = page.screenshot.bind(page);
+      page.screenshot = (opts, ...rest) => {
+        clips.push(`${opts.clip.x},${opts.clip.y}`);
+        return original(opts, ...rest);
+      };
+    },
+  });
   const [a, b, svg] = out.charts;
   assert.equal(a.colors, null);
   assert.equal(b.colors, null);
   assert.ok(out.notes.includes(STILL_NOTE("canvas#live-a")), out.notes.join("\n"));
   assert.ok(out.notes.includes(STILL_NOTE("canvas#live-b")), out.notes.join("\n"));
   assert.deepEqual(svg.colors, { source: "dom", list: [{ hex: "#1f5fbf", share: null }] });
-  // The canvas wait is rounds over every canvas, not a wait per canvas.
-  assert.ok(out.elapsedMs < 2 * CANVAS_TRIES * CANVAS_GAP_MS, String(out.elapsedMs));
+  // The canvas wait is rounds over every canvas, not a wait per canvas: after the svg clip, the two canvases are
+  // clipped in turn, CANVAS_TRIES times each. Read from the order of the clips, not the clock, so a slow machine
+  // gives the same answer.
+  const [svgClip, ...canvasClips] = clips;
+  const [first, second] = canvasClips;
+  assert.notEqual(first, second, clips.join(" "));
+  assert.ok(![first, second].includes(svgClip), clips.join(" "));
+  assert.deepEqual(canvasClips, Array.from({ length: 2 * CANVAS_TRIES }, (_, i) => (i % 2 === 0 ? first : second)));
 });
 
 test("not-chart gives every chart finding null, no note, no written file and opens no context", { skip: noBrowser }, async () => {

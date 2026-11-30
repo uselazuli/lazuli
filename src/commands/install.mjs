@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DEFAULT_KIT = resolve(fileURLToPath(new URL("../../", import.meta.url)));
+export const DEFAULT_KIT = resolve(fileURLToPath(new URL("../../", import.meta.url)));
 
 // A kit run through npx lives in the npm cache, which npm can clear at any time.
 export function isEphemeralKit(kitRoot) {
@@ -74,12 +74,17 @@ export function resolveAgentsTarget({ target, agentsTarget }) {
   return { dir: join(target, "lazuli", "agents"), beside: false };
 }
 
-async function listAgents(kit) {
+export async function listAgents(kit) {
   try {
     return (await readdir(join(kit, "agents"), { withFileTypes: true })).filter((e) => e.isFile() && /^lazuli-.*\.md$/.test(e.name)).map((e) => e.name);
   } catch {
     return [];
   }
+}
+
+// The skill folders the kit ships, by name.
+export async function listSkills(kit) {
+  return (await readdir(join(kit, "skills"), { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name);
 }
 
 export async function install({ target = defaultTarget(), kitRoot = DEFAULT_KIT, agentsTarget } = {}) {
@@ -92,9 +97,9 @@ export async function install({ target = defaultTarget(), kitRoot = DEFAULT_KIT,
   const agentFiles = await listAgents(KIT);
   const agents = resolveAgentsTarget({ target, agentsTarget });
   const skillsDir = join(KIT, "skills");
-  const entries = (await readdir(skillsDir, { withFileTypes: true })).filter((e) => e.isDirectory());
+  const entries = await listSkills(KIT);
   await guard(target, KIT, [
-    ...entries.map((e) => join(target, e.name)),
+    ...entries.map((name) => join(target, name)),
     join(target, "lazuli", "rules"),
     join(target, "lazuli", "templates"),
   ]);
@@ -103,7 +108,7 @@ export async function install({ target = defaultTarget(), kitRoot = DEFAULT_KIT,
   }
   await mkdir(target, { recursive: true });
   const installed = [];
-  for (const { name } of entries) {
+  for (const name of entries) {
     const dest = join(target, name);
     await replace(join(skillsDir, name), dest);
     installed.push(dest);

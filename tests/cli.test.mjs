@@ -53,7 +53,7 @@ test("the top usage lists agent procedures apart from commands", () => {
   assert.ok(commandNames(text).includes("check-design"), text);
 });
 
-const USAGE_NAMES = ["start-project", "check-design", "capture", "check-goals", "draft-memo", "list-rules", "render-options", "compare-designs", "map-page", "record-task", "record-break", "record-decision", "record-first-look", "record-review", "install", "install-hooks"];
+const USAGE_NAMES = ["start-project", "check-design", "capture", "check-goals", "draft-memo", "list-rules", "render-options", "compare-designs", "map-page", "record-task", "record-break", "record-decision", "record-first-look", "record-review", "install", "install-hooks", "doctor"];
 for (const name of USAGE_NAMES) {
   test(`${name} --help prints the ${name} usage and exits 0`, () => {
     for (const flag of ["--help", "-h"]) {

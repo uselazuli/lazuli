@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { finishPiece, measurePiece, writeIco } from "../src/measure/piece.mjs";
-import { resolveAsset } from "../src/measure/asset.mjs";
+import { ASSET_RUN_CAP_MS, resolveAsset } from "../src/measure/asset.mjs";
 import { emptyBrand, parseSizes, readLazuliMd } from "../src/project/lazuli-md.mjs";
 import { pieceEvaluators } from "../src/report/evaluators/piece.mjs";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
@@ -75,7 +75,12 @@ after(async () => {
 
 const piece = (name) => path.join(cwd, "pieces", name);
 const sizeOf = (text) => parseSizes(text)[0];
-const ctxOf = (extra = {}) => ({ browser, cwd, brand: emptyBrand(), dir: path.join(cwd, "out"), ...extra });
+// The product cap (ASSET_RUN_CAP_MS, a safety limit) is sized for one check on an idle machine. The full suite
+// runs many browsers at once, and a 32 px piece once took past 60 s there while it passes alone in seconds, so
+// these runs get four times the cap. A run that truly hangs still stops at that cap and fails, and the cap
+// itself is tested below with capMs 1.
+const TEST_CAP_MS = 4 * ASSET_RUN_CAP_MS;
+const ctxOf = (extra = {}) => ({ browser, cwd, brand: emptyBrand(), dir: path.join(cwd, "out"), capMs: TEST_CAP_MS, ...extra });
 const measure = (name, size, extra) => measurePiece(resolveAsset({ target: piece(name), sizes: parseSizes(size), cwd }), ctxOf({ size: sizeOf(size), ...extra }));
 
 // The Brand, read from a LAZULI.md: the two colors of og-good.html, the family the browser renders for its

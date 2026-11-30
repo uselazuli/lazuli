@@ -65,7 +65,7 @@ Rules are in `rules/<area>/*.yaml` in a kit checkout. After install they sit in 
 
 If no CLI can run, do `start-project` by hand: copy `templates/LAZULI.md` from this skill's folder to `LAZULI.md` in the project folder, only when that file does not exist yet.
 
-Setup, once: `npm i -g @uselazuli/cli`, then `lazuli install` copies these skills into `~/.claude/skills` and writes `KIT_PATH`.
+Setup, once: `npm i -g @uselazuli/cli`, then `lazuli install` copies these skills into `~/.claude/skills` and writes `KIT_PATH`. When the CLI fails to run (no browser, an old Node, a missing install), run `lazuli doctor` (or `node "<KIT_PATH>/bin/lazuli.mjs" doctor`) and pass on the fix it prints.
 
 ## LAZULI.md
 `## Product`, `## Audience`, `## Brand`, `## Platform and constraints`, `## Language`, `## Voice`, `## Mode`, `## Goals`, `## Breaks`, `## Learned rules`. Read it before any design work. If it does not exist, offer to run `start-project`. If `## Goals` is empty, run `set-goals` before proposing visuals, because every effect is judged against a goal. The simulated task reads `## Audience` and the goal's `Do`.

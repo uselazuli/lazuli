@@ -8,7 +8,7 @@ A design kit for AI agents. Lazuli turns design knowledge into rules an agent ca
 
 ## Status
 
-Version 1.0.3. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
+Version 1.0.4. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
 
 Every rule that uses a number says where the number comes from: it is a norm (a standard such as WCAG) or a hypothesis, labeled with its id in that area's `HYPOTHESES.md`. A hypothesis is a claim to test with people, and the report shows it as a hint, never as a failure.
 

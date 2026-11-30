@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { recordFirstLook, recordReview } from "../src/commands/record-answers.mjs";
 import { blindRoot, removeBlindFolder } from "../src/project/blind.mjs";
 import { targetKey } from "../src/project/match.mjs";
@@ -338,7 +339,8 @@ test("records for two forms of the same target land in one file", async () => {
     await appendRecord({ cwd, kind: "first-look", data: firstLook(rel.captureId) });
     await appendRecord({ cwd, kind: "first-look", data: firstLook(abs.captureId) });
     assert.deepEqual(await fs.readdir(path.join(cwd, ".lazuli", "records")), [`${rel.key}.json`]);
-    const all = await readRecords(cwd, `file:///${path.join(cwd, "index.html").replace(/\\/g, "/")}`);
+    // pathToFileURL gives file:///tmp/... on Linux; prefixing file:/// to a POSIX path gave file:////tmp/...
+    const all = await readRecords(cwd, pathToFileURL(path.join(cwd, "index.html")).href);
     assert.deepEqual(all.map((r) => r.captureId), [rel.captureId, abs.captureId]);
     for (const c of [rel, abs]) {
       await fs.rm(c.blindDir, { recursive: true, force: true });

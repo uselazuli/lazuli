@@ -365,7 +365,7 @@ test("GR10 hints when a color within Delta E 10 holds under the minimum share", 
   const f = colorEvaluators["color.brand"](GR10, { width: 1000, color: r });
   assert.equal(f.level, "hint");
   assert.equal(f.message, "None of the Brand colors is in the first view. (hypothesis H10, graphic)");
-  assert.deepEqual(f.evidence, ["ink #23399a: nearest #113a94 at Delta E 5.3, 0% of the first view, covered 0.01% within Delta E 10"]);
+  assert.deepEqual(f.evidence, ["ink #23399a: nearest #2f45a6 at Delta E 5.2, 0.2% of the first view, covered 0.18% within Delta E 10"]);
 });
 
 test("GR10 says nothing without Brand colors and notes it", { skip: noBrowser }, async () => {

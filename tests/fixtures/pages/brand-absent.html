@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Brand absent</title>
+<!-- No text on purpose: text edges are smoothed differently on each system and add colors that change the nearest one.
+     The small blue mark is the only color within Delta E 10 of the test's Brand color, under the minimum share. -->
 <style>
-  body { margin: 0; font: 16px/1.5 sans-serif; background: #ffffff; color: #111111; }
-  .hero { background: #c8102e; color: #ffffff; height: 700px; padding: 40px; }
-  h1 { margin: 0; font-size: 44px; }
+  body { margin: 0; background: #ffffff; }
+  .hero { background: #c8102e; height: 700px; }
+  .mark { position: absolute; top: 400px; left: 400px; width: 40px; height: 40px; background: #2f45a6; }
 </style></head>
 <body>
-  <div class="hero"><h1>Baked every morning</h1><p>Bread from the corner oven.</p></div>
-  <p>More below.</p>
+  <div class="hero"></div>
+  <div class="mark"></div>
 </body></html>

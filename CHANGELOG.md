@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+### Fixed
+
+- The test suite passes on Linux as well as Windows. Five tests depended on system font metrics, text antialiasing or a Windows-style file URL; their fixtures now pin the sizes they measure. No change to the kit, its rules or its cutoffs.
+
 ## 1.0.3
 
 ### Added

@@ -105,6 +105,18 @@ test("review.md carries goals and breaks but not decisions", opts, async () => {
   });
 });
 
+test("review.md leaves out a superseded break", opts, async () => {
+  await withSite(async (cwd, browser) => {
+    const file = path.join(cwd, "LAZULI.md");
+    const text = await fs.readFile(file, "utf8");
+    await fs.writeFile(file, text.replace("## Decisions", ["- Rule: PA11", "  - Piece: Home", "  - Effect: retired-effect", "  - Check: c", "  - Status: superseded", "", "## Decisions"].join("\n")));
+    const m = await capture({ target: "./index.html", widths: [1440], cwd, browser });
+    const review = await fs.readFile(path.join(m.dir, "review.md"), "utf8");
+    assert.ok(review.includes("PA4"));
+    assert.ok(!review.includes("PA11") && !review.includes("retired-effect"));
+  });
+});
+
 test("the review packet carries the rhythm map", opts, async () => {
   await withSite(async (cwd, browser) => {
     const m = await capture({ target: "./index.html", widths: [1440], cwd, browser });

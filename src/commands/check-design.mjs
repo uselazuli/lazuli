@@ -5,6 +5,7 @@ import { FULL_PAGE_CAP_PX } from "./capture.mjs";
 import { MEASURERS, measurersFor } from "../measure/registry.mjs";
 import { KIT_RULES_DIR, loadKit } from "../rules/load.mjs";
 import { evaluate } from "../report/evaluate.mjs";
+import { formatReport } from "../report/format.mjs";
 import { noteGuessChanges } from "../report/evaluators/weight.mjs";
 import { emptyBrand, isAssetGoal, isOptionsGoal, readLazuliMd } from "../project/lazuli-md.mjs";
 import { AssetInputError, assetDir, assetOfType, loadAssetBytes, resolveAsset } from "../measure/asset.mjs";
@@ -340,6 +341,8 @@ export async function checkDesign({
         width,
         target,
         goals,
+        // A file an options goal covers is read as an option, by its data-block marks, as render-options reads it.
+        options: goals.some(isOptionsGoal),
         brand: md?.brand ?? emptyBrand(),
         once,
         cwd,
@@ -407,16 +410,21 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
   const broken = applyBreaks([...noteGuessChanges(evaluate(rules, measures, measurers), measures), ...siteFindings], md?.breaks ?? [], goals, kit.rules, new Set(kit.rules.map((r) => r.id)), target, cwd);
   const { applied, unapplied: allUnapplied } = broken;
   // A declared move (UC9 for UR3) changes a hint only where the finding measured the move.
-  const { findings, applied: declarations } = applyDeclarations(broken.findings, md, goals, kit.rules, target, cwd);
+  const { findings, applied: declarations, notHeld } = applyDeclarations(broken.findings, md, goals, kit.rules, target, cwd);
   // With --area, a break on a rule of an area that was not selected has no findings here, which is not a fault of the break.
   const selected = new Set(rules.map((r) => r.id.toLowerCase()));
   // A break on a move that declared a finding did its work, so it is not listed as unapplied.
   const declaredBy = (u) => declarations.some((d) => d.by === "break" && d.move.toLowerCase() === String(u.rule).trim().toLowerCase() && d.piece === u.piece);
-  // A break on a move that a finding read here, where the move did not hold, was measured: it says so.
-  const readNotHeld = (u) => findings.some((f) => Object.entries(f.moves ?? {}).some(([move, read]) => move.toLowerCase() === String(u.rule).trim().toLowerCase() && read?.holds === false));
+  // A break on a move that a finding read here for its piece, where the move did not hold, was measured: it says so,
+  // and says the move is not on the page when every such reading was absent.
+  const readReason = (u) => {
+    const reads = notHeld.filter((n) => n.move.toLowerCase() === String(u.rule).trim().toLowerCase() && n.piece.trim().toLowerCase() === String(u.piece).trim().toLowerCase());
+    if (reads.length === 0) return null;
+    return reads.every((n) => n.absent) ? "the move was read and is not on this page" : "the move was read and did not hold on this page";
+  };
   const unapplied = allUnapplied
     .filter((u) => (!(u.reason.startsWith("no fail or hint") || u.reason === "not measured by check-design") || selected.has(String(u.rule).trim().toLowerCase())) && !declaredBy(u))
-    .map((u) => (u.reason === "not measured by check-design" && readNotHeld(u) ? { ...u, reason: "the move was read and did not hold on this page" } : u));
+    .map((u) => (u.reason === "not measured by check-design" && readReason(u) ? { ...u, reason: readReason(u) } : u));
   // A records file that cannot be read never stops the measuring: the goals just show no recorded check.
   let effects = [];
   const problems = [...(md?.problems ?? [])];
@@ -457,7 +465,9 @@ async function summarize({ kit, chosen, rules, measurers, registered, measures, 
   await fs.writeFile(outFile, JSON.stringify(result, null, 2));
   if (copyFile) {
     await fs.mkdir(path.dirname(copyFile), { recursive: true });
-    await fs.writeFile(copyFile, JSON.stringify(result, null, 2));
+    // A .txt name (any case) gets the text report the CLI prints; any other name gets the JSON.
+    const asText = path.extname(copyFile).toLowerCase() === ".txt";
+    await fs.writeFile(copyFile, asText ? formatReport(result) + "\n" : JSON.stringify(result, null, 2));
   }
   return result;
 }

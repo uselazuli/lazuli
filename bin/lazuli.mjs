@@ -11,7 +11,7 @@ import { recordFirstLook, recordReview } from "../src/commands/record-answers.mj
 import { checkGoals, formatGate } from "../src/commands/check-goals.mjs";
 import { draftMemo } from "../src/commands/draft-memo.mjs";
 import { droppedLine, optionLabel, renderOptions, screensNote } from "../src/commands/render-options.mjs";
-import { compareDesigns, compareOptions, formatCompare, formatCompareOptions } from "../src/commands/compare-designs.mjs";
+import { STRUCTURE_READS, compareDesigns, compareOptions, formatCompare, formatCompareOptions } from "../src/commands/compare-designs.mjs";
 import { mapPage } from "../src/commands/map-page.mjs";
 import { recordTaskStep } from "../src/commands/record-task.mjs";
 import { handlePostEdit, handleStop } from "../src/commands/hooks.mjs";
@@ -26,6 +26,7 @@ const USAGE = {
   "check-design": [
     "Usage: lazuli check-design <url-or-path> [<more screens>...] [--site] [--width 1440,390] [--height <px>] [--area color,typography] [--json] [--out <file>]",
     "       lazuli check-design --asset <file-or-url> [--size 1200x630] [--area graphic] [--json] [--out <file>]",
+    "--out <file> writes the text report to a .txt name and the JSON otherwise.",
   ],
   capture: ["Usage: lazuli capture <url-or-path> [--width 1440,390]"],
   "check-goals": ["Usage: lazuli check-goals [<url-or-path>]"],
@@ -35,7 +36,7 @@ const USAGE = {
   "compare-designs": ["Usage: lazuli compare-designs <url-or-path> --baseline <url-or-path> [--width 1440,390] [--json]", "       lazuli compare-designs --options <folder> --baseline <url-or-path> [--width 1440] [--height <px>] [--json]"],
   "map-page": ["Usage: lazuli map-page <url-or-path> --piece <name> [--width 390]", "       lazuli map-page --task <id> [<url-or-path>]"],
   "record-task": ["Usage: lazuli record-task --file <json>"],
-  "record-break": ["Usage: lazuli record-break --rule <id>[,<id>...] --piece <name> [--target <path>] [--effect <text>] [--check <text>] --status trying|kept|reverted"],
+  "record-break": ["Usage: lazuli record-break --rule <id>[,<id>...] --piece <name> [--target <path>] [--effect <text>] [--check <text>] --status trying|kept|reverted|superseded"],
   "record-decision": ['Usage: lazuli record-decision --decision <text> --piece <name> [--target <path>] --goal <text> --rule "<id> followed|broken|accepted|none" --measure <text>'],
   "record-first-look": ["Usage: lazuli record-first-look --file <json>"],
   "record-review": ["Usage: lazuli record-review --file <json>"],
@@ -525,6 +526,7 @@ async function main(argv) {
         for (const o of r.options) {
           lines.push(`${o.file}  ${r.widths.map((w) => `${w}: ${optionLabel(o.measures[String(w)], o.findings.filter((f) => f.width === w), o.notes?.[String(w)], screensNote(r.screensAt?.[String(w)] ?? r.screens, r.height), o.distances?.[String(w)]).join("; ")}`).join(" | ")}`);
         }
+        if (r.options.some((o) => o.distances && Object.keys(o.distances).length > 0)) lines.push(STRUCTURE_READS);
         if (r.kept?.length) lines.push(...r.kept.map((w) => `Kept the earlier measures at ${w} px.`));
         if (r.dropped?.length) lines.push(...r.dropped.map((w) => droppedLine(r, w)));
         if (r.missingSheets?.length) lines.push(...r.missingSheets.map((w) => `The earlier sheet at ${w} px is missing; run that width again.`));

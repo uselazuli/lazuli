@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
@@ -10,6 +10,7 @@ import { formatReport } from "../src/report/format.mjs";
 import http from "node:http";
 import { spawnSync } from "node:child_process";
 import { areaCoverage, checkDesign, measureAsset } from "../src/commands/check-design.mjs";
+import { renderOptions } from "../src/commands/render-options.mjs";
 import { MEASURERS } from "../src/measure/registry.mjs";
 import { sheetHtml, sheetLabel } from "../src/measure/symbol.mjs";
 import { AssetInputError, MAX_ASSET_BYTES, assetDir, hopRefusal, loadAssetBytes, resolveAsset } from "../src/measure/asset.mjs";
@@ -189,6 +190,24 @@ test("check-design --out keeps .lazuli/report.json and writes the copy", { skip:
   assert.ok(formatReport(result).includes(`Report also written to ${copy}`));
   await fs.rm(cwd, { recursive: true, force: true });
 });
+
+for (const [name, kind] of [["report.txt", "text"], ["report.TXT", "text"], ["report.json", "json"]]) {
+  test(`check-design --out ${name} holds ${kind}`, { skip: noBrowser }, async () => {
+    const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-"));
+    const target = fileURLToPath(new URL("./fixtures/pages/defects.html", import.meta.url));
+    const result = await checkDesign({ target, widths: [1000], cwd, browser: await sharedBrowser(), areas: NOT_MOTION, copyTo: `sub/${name}` });
+    const body = await fs.readFile(path.join(cwd, "sub", name), "utf8");
+    if (kind === "text") {
+      assert.ok(body.startsWith("Lazuli design check:"), body.slice(0, 80));
+      assert.equal(body, formatReport(result) + "\n");
+    } else {
+      assert.equal(JSON.parse(body).findings.length, result.findings.length);
+    }
+    const kept = JSON.parse(await fs.readFile(path.join(cwd, ".lazuli", "report.json"), "utf8"));
+    assert.equal(kept.findings.length, result.findings.length);
+    await fs.rm(cwd, { recursive: true, force: true });
+  });
+}
 
 test("formatReport shows fail, rule id and the tip without LAZULI.md", () => {
   const findings = [
@@ -1907,12 +1926,12 @@ test("check-design measures a page with leftover data-block marks as a page", { 
   }
 });
 
-test("check-design notes the data-block marks it ignores", { skip: noBrowser }, async () => {
+test("the marks-ignored note names the options goal condition", { skip: noBrowser }, async () => {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-"));
   try {
     const target = fileURLToPath(new URL("./fixtures/pages/leftover-marks.html", import.meta.url));
     const result = await checkDesign({ target, widths: [1000], cwd, browser: await sharedBrowser(), areas: NOT_MOTION });
-    const note = "This page has data-block marks; check-design measures it as a finished page and ignores them (only render-options reads them).";
+    const note = "This page has data-block marks; check-design measures it as a finished page and ignores them (only a file covered by an options goal is read by its marks).";
     assert.ok(result.measures[0].layout.notes.includes(note), JSON.stringify(result.measures[0].layout.notes));
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
@@ -1990,11 +2009,14 @@ test("check-design with UC1 followed on bleed-word reports CR7 and CR8 declared"
       ["## Goals", "", "- Piece: Opening", "  - Target: ./word.html", "", "## Decisions", "", "- Decision: The year runs off the edge", "  - Piece: Opening", "  - Rule: UC1 followed", ""].join("\n"),
     );
     const result = await checkDesign({ target: path.join(cwd, "word.html"), widths: [1440], cwd, browser: await sharedBrowser(), areas: ["content"] });
-    for (const id of ["CR7", "CR8"]) {
+    const breaks = result.measures.find((m) => m.width === 1440).extreme.cases;
+    for (const [id, kind] of [["CR7", "growth"], ["CR8", "long-text"]]) {
       const f = result.findings.find((x) => x.ruleId === id);
       assert.equal(f?.level, "declared", JSON.stringify(result.findings));
       assert.equal(f.message, "Declared move UC1 (The year runs off the edge). Measured: the elements that break are the ones that already bleed at rest: h1.word.");
-      assert.match(f.evidence[0], /things break at 1440 px: \d+ px of text runs past the clipped right edge\. /);
+      const clippedX = breaks[kind].breaks.clippedX;
+      assert.ok(clippedX > 0, JSON.stringify(breaks[kind].breaks));
+      assert.ok(f.evidence[0].includes(`things break at 1440 px: ${Math.round(clippedX)} px of text runs past the clipped right edge. `), f.evidence[0]);
       assert.ok(!f.evidence[0].includes("scrolls sideways"), f.evidence[0]);
       assert.equal(f.evidence[1], 'h1.word "2026": runs past the right edge (bleeds at rest)');
     }
@@ -2004,7 +2026,7 @@ test("check-design with UC1 followed on bleed-word reports CR7 and CR8 declared"
   }
 });
 
-test("check-design with UC1 followed on a word that scrolls the page sideways keeps CR7 and CR8 hints, not measured there", { skip: noBrowser, timeout: 180000 }, async () => {
+test("check-design with UC1 followed on a word that scrolls the page sideways keeps CR7 and CR8 hints: no text bleeds there", { skip: noBrowser, timeout: 180000 }, async () => {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-declared-uc1-scroll-"));
   try {
     await fs.copyFile(fileURLToPath(new URL("./fixtures/extreme/bleed-word-scroll.html", import.meta.url)), path.join(cwd, "word.html"));
@@ -2016,12 +2038,57 @@ test("check-design with UC1 followed on a word that scrolls the page sideways ke
     for (const id of ["CR7", "CR8"]) {
       const f = result.findings.find((x) => x.ruleId === id);
       assert.equal(f?.level, "hint", JSON.stringify(result.findings));
-      assert.equal(f.evidence[0], "UC1 is declared for Opening, but the move was not measured here.");
+      assert.equal(f.evidence[0], "UC1 is declared for Opening, but here the page scrolls sideways at rest, and a text past the edge of a scrolling page is not a bleed, so the move is not on this page at this width.");
     }
     assert.deepEqual(result.declarations, []);
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
   }
+});
+
+// UC1 followed for Opening on a synthetic page in tests/fixtures/pages; extra goals and breaks lines are appended.
+async function uc1Run(fixture, tmp, { goals = [], breaks = [] } = {}) {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), tmp));
+  await fs.copyFile(fileURLToPath(new URL(`./fixtures/pages/${fixture}`, import.meta.url)), path.join(cwd, "page.html"));
+  await fs.writeFile(
+    path.join(cwd, "LAZULI.md"),
+    ["## Goals", "", "- Piece: Opening", "  - Target: ./page.html", ...goals, "", "## Decisions", "", "- Decision: The price runs off the edge", "  - Piece: Opening", "  - Rule: UC1 followed", "", ...(breaks.length ? ["## Breaks", "", ...breaks, ""] : [])].join("\n"),
+  );
+  try {
+    return await checkDesign({ target: path.join(cwd, "page.html"), widths: [1440], cwd, browser: await sharedBrowser(), areas: ["content", "ui"] });
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+}
+
+test("with UC1 followed on bleed-decorative, CR7 stays a hint naming the paragraph as not bleeding at rest", { skip: noBrowser, timeout: 180000 }, async () => {
+  const result = await uc1Run("bleed-decorative.html", "lazuli-uc1-decorative-");
+  const f = result.findings.find((x) => x.ruleId === "CR7");
+  assert.equal(f?.level, "hint", JSON.stringify(result.findings));
+  assert.equal(f.evidence[0], "UC1 is declared for Opening, but here 1 of 1 elements that break do not bleed at rest: p.lede, so it reads as the move's excess, not the move.");
+  assert.deepEqual(result.declarations, []);
+});
+
+test("with UC1 followed on no-bleed, CR7 says no text crosses the edge at rest", { skip: noBrowser, timeout: 180000 }, async () => {
+  const result = await uc1Run("no-bleed.html", "lazuli-uc1-none-");
+  const f = result.findings.find((x) => x.ruleId === "CR7");
+  assert.equal(f?.level, "hint", JSON.stringify(result.findings));
+  assert.equal(f.evidence[0], "UC1 is declared for Opening, but here no text crosses the edge of the view at rest, so the move is not on this page at this width.");
+});
+
+test("a UC1 break on a page where the move is not there is listed as read and not on this page", { skip: noBrowser, timeout: 180000 }, async () => {
+  const brk = ["- Rule: UC1", "  - Piece: Opening", "  - Effect: The names shout", "  - Check: The reviewer reads the names", "  - Status: trying"];
+  const result = await uc1Run("no-bleed.html", "lazuli-uc1-none-break-", { breaks: brk });
+  assert.deepEqual(result.unappliedBreaks, [{ rule: "UC1", piece: "Opening", reason: "the move was read and is not on this page" }]);
+});
+
+test("a UC1 break on another piece is not relabeled as read and not held", { skip: noBrowser, timeout: 240000 }, async () => {
+  const brk = (piece) => [`- Rule: UC1`, `  - Piece: ${piece}`, "  - Effect: The price shouts", "  - Check: The reviewer reads the price", "  - Status: trying"];
+  // Two goals on the page; the move is read for Opening only (the decision), so the break on Footer was not read.
+  const other = await uc1Run("bleed-decorative.html", "lazuli-uc1-other-", { goals: ["", "- Piece: Footer", "  - Target: ./page.html"], breaks: brk("Footer") });
+  assert.deepEqual(other.unappliedBreaks, [{ rule: "UC1", piece: "Footer", reason: "not measured by check-design" }]);
+  const same = await uc1Run("bleed-decorative.html", "lazuli-uc1-same-", { goals: ["", "- Piece: Footer", "  - Target: ./page.html"], breaks: brk("Opening") });
+  assert.deepEqual(same.unappliedBreaks, [{ rule: "UC1", piece: "Opening", reason: "the move was read and did not hold on this page" }]);
 });
 
 test("a UC9 break whose pair does not hold is listed unapplied as read and not held", { skip: noBrowser }, async () => {
@@ -2057,4 +2124,107 @@ test("check-design with UC9 followed on tension-pair reports UR3 declared and li
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
   }
+});
+
+// ---- one first-view reading of an option (check-design and render-options) ----
+
+// A temp copy of tests/fixtures/options-read: render-options writes options.json, thumbs/ and sheet-*.png
+// into the folder it reads, so nothing lands under tests/. It needs 6 option files, so pair.html gets five copies.
+const optionsReadDir = fileURLToPath(new URL("./fixtures/options-read/", import.meta.url));
+const optionsReadCopies = [];
+async function optionsReadCopy() {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli options read "));
+  optionsReadCopies.push(cwd);
+  await fs.cp(optionsReadDir, cwd, { recursive: true });
+  for (let i = 1; i <= 5; i++) await fs.copyFile(path.join(cwd, "opts", "pair.html"), path.join(cwd, "opts", `fill-${i}.html`));
+  return cwd;
+}
+after(async () => {
+  for (const dir of optionsReadCopies) await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
+});
+
+let bothReadings;
+async function readBoth() {
+  bothReadings ??= (async () => {
+    const cwd = await optionsReadCopy();
+    const browser = await sharedBrowser();
+    const check = await checkDesign({ target: path.join(cwd, "opts", "pair.html"), widths: [390], height: 844, cwd, browser, areas: ["ui"] });
+    const rules = (await loadKit({ dirs: [KIT_RULES_DIR] })).rules;
+    const sheet = await renderOptions({ folder: "opts", widths: [390], height: 844, cwd, browser, rules });
+    return { check, option: sheet.options.find((o) => o.file === "pair.html") };
+  })();
+  return bothReadings;
+}
+
+test("check-design reads an option file by its data-block marks when an options goal covers it", { skip: noBrowser }, async () => {
+  const { check, option } = await readBoth();
+  const focal = check.measures[0].layout.focal;
+  assert.equal(focal.selector, "div.one", JSON.stringify(focal));
+  assert.equal(focal.selector, option.measures["390"].focal.selector);
+  assert.equal(focal.pairLead, 18);
+  assert.equal(focal.pairLead, option.measures["390"].focal.pairLead);
+  const ur3 = check.findings.find((f) => f.ruleId === "UR3");
+  assert.equal(ur3.level, option.findings.find((f) => f.ruleId === "UR3").level);
+  assert.ok(
+    check.measures[0].layout.notes.includes('Read as an option (covered by the options goal "Options read"): its data-block marks are the blocks, as render-options reads them.'),
+    JSON.stringify(check.measures[0].layout.notes),
+  );
+});
+
+test("check-design and render-options give the same UR3 level and UC9 detail on the fixture option", { skip: noBrowser }, async () => {
+  const { check, option } = await readBoth();
+  const here = check.findings.find((f) => f.ruleId === "UR3");
+  const there = option.findings.find((f) => f.ruleId === "UR3");
+  assert.equal(here.level, "declared");
+  assert.equal(there.level, "declared");
+  assert.equal(here.moves.UC9.detail, there.moves.UC9.detail);
+  assert.equal(here.moves.UC9.detail, "the two largest blocks, div.one and h1.two, lead the rest at 18x the third (cutoff 2x); 20 px apart");
+});
+
+test("a covered file with no marks is read as a finished page with no options note", { skip: noBrowser }, async () => {
+  const cwd = await optionsReadCopy();
+  const plain = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-plain-"));
+  optionsReadCopies.push(plain);
+  const page = fileURLToPath(new URL("./fixtures/pages/tension-pair.html", import.meta.url));
+  await fs.copyFile(page, path.join(cwd, "opts", "plain.html"));
+  await fs.copyFile(page, path.join(plain, "plain.html"));
+  const browser = await sharedBrowser();
+  const covered = await checkDesign({ target: path.join(cwd, "opts", "plain.html"), widths: [1400], cwd, browser, areas: ["ui"] });
+  const alone = await checkDesign({ target: path.join(plain, "plain.html"), widths: [1400], cwd: plain, browser, areas: ["ui"] });
+  assert.deepEqual(covered.goals.map((g) => g.piece), ["Options read"]);
+  assert.deepEqual(covered.measures[0].layout, alone.measures[0].layout);
+  // The rhythm reading is the same; only hasGoal, optionsOnly and its note differ, since one run has an options goal and the other none.
+  const { hasGoal, optionsOnly, notes, ...reading } = covered.measures[0].rhythm;
+  assert.equal(hasGoal, true);
+  assert.equal(optionsOnly, true);
+  assert.deepEqual(notes.filter((n) => !n.startsWith("The goals of this page cover a folder of options")), alone.measures[0].rhythm.notes);
+  assert.deepEqual(reading, (({ hasGoal: h, optionsOnly: o, notes: n, ...rest }) => rest)(alone.measures[0].rhythm));
+  assert.ok(!covered.measures[0].layout.notes.some((n) => n.startsWith("Read as an option")), JSON.stringify(covered.measures[0].layout.notes));
+});
+
+test("a file covered by a page goal and an options goal is read as an option", { skip: noBrowser }, async () => {
+  const cwd = await optionsReadCopy();
+  const md = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+  await fs.writeFile(path.join(cwd, "LAZULI.md"), md.replace("## Goals\n", "## Goals\n\n- Piece: Pair page\n  - Target: ./opts/pair.html\n"));
+  const result = await checkDesign({ target: path.join(cwd, "opts", "pair.html"), widths: [390], height: 844, cwd, browser: await sharedBrowser(), areas: ["ui"] });
+  assert.deepEqual(result.goals.map((g) => g.piece).sort(), ["Options read", "Pair page"]);
+  const { focal, notes } = result.measures[0].layout;
+  assert.equal(focal.selector, "div.one", JSON.stringify(focal));
+  assert.ok(notes.includes('Read as an option (covered by the options goal "Options read"): its data-block marks are the blocks, as render-options reads them.'), JSON.stringify(notes));
+  assert.equal(result.findings.find((f) => f.ruleId === "UR3").level, "declared");
+});
+
+test("a covered file whose only marks are hidden is read as a finished page and says so", { skip: noBrowser }, async () => {
+  const cwd = await optionsReadCopy();
+  const html = [
+    "<!doctype html><html><head><meta charset=\"utf-8\"><title>Hidden marks</title>",
+    "<style>html, body { margin: 0; height: 100%; overflow: hidden; } .gone { display: none; } h1 { font-size: 40px; margin: 0; }</style></head>",
+    "<body><div class=\"gone\" data-block=\"image\">Hidden block</div><h1>Visible heading</h1><p>One line of copy.</p></body></html>",
+  ].join("\n");
+  await fs.writeFile(path.join(cwd, "opts", "hidden.html"), html);
+  const result = await checkDesign({ target: path.join(cwd, "opts", "hidden.html"), widths: [390], height: 844, cwd, browser: await sharedBrowser(), areas: ["ui"] });
+  const { focal, notes } = result.measures[0].layout;
+  assert.equal(focal.selector, "h1", JSON.stringify(focal));
+  assert.ok(notes.includes("This file is covered by an options goal, but none of its data-block marks is in the first view, so it was read as a finished page."), JSON.stringify(notes));
+  assert.ok(!notes.some((n) => n.startsWith("Read as an option") || n.startsWith("This page has data-block marks")), JSON.stringify(notes));
 });

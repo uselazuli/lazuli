@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.3
+
+### Added
+
+- Break status `superseded`: `record-break --status superseded` marks a break whose piece or break no longer exists as written; nothing is claimed about its effect. `draft-memo` and the review packet leave superseded breaks out, and `LAZULI.md` reports a live break whose piece matches no goal.
+- GR10: when the first view holds no Brand color, the hint names colors of a Brand color's hue at another lightness or chroma. The cutoffs are `maxHueDeg` 30 and `minChroma` 10, both hypotheses.
+
+### Fixed
+
+- `check-design` reads a file covered by an options goal by its data-block marks, as `render-options` does, and says so in a note. The options sheet names the UR3 pair it compared.
+- UR5 gives no finding on a file covered only by an options goal with no Rhythm line, and a note says why.
+- A declared UC1 bleed is read on any text past the edge at rest, decorative (`aria-hidden`) text included. A page with no such text, or a page that scrolls sideways at rest, says so.
+- CR14 names each recolored image by its alt text or file name, and reads filters at any nesting.
+- `check-design --out` writes the text report to a `.txt` name.
+- `compare-designs` and `render-options` call the distance a structure distance, list options from low to high, and say it does not read color, typefaces, images or texture.
+- An unapplied break on a move is matched by its piece, and says when the move is not on the page.
+
 ## 1.0.2
 
 ### Added

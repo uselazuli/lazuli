@@ -151,7 +151,7 @@ test("CR7 evidence has one line per element", () => {
   assert.deepEqual(f.moves, { UC1: { holds: false, detail: "2 of 3 elements that break do not bleed at rest: h2.title, p.lede" } });
 });
 
-test("UC1 holds when every element that breaks bleeds at rest, and is not read when nothing bleeds", () => {
+test("UC1 holds when every element that breaks bleeds at rest, and reads as absent when no text crosses the edge at rest", () => {
   const rule = ruleFor("extreme.growth");
   const w = t("2", "h1.word", "2026", true);
   const only = extremeEvaluators["extreme.growth"](rule, grown({ overflowX: 200, wide: [w], restBleeds: 1 }));
@@ -169,8 +169,14 @@ test("UC1 holds when every element that breaks bleeds at rest, and is not read w
   assert.deepEqual(clipped.moves, { UC1: { holds: true, detail: "the elements that break are the ones that already bleed at rest: h1.word" } });
   const clippedUnnamed = extremeEvaluators["extreme.growth"](rule, grown({ clippedX: 300, restBleeds: 1 }));
   assert.deepEqual(clippedUnnamed.moves, { UC1: { holds: false, detail: "no element was named for the text past the clipped right edge" } });
-  // A page where nothing bleeds at rest does not show the move: no reading, so a declaration says it was not measured.
-  for (const restBleeds of [0, null, undefined]) {
+  // A page where no text crosses the edge at rest is read: the move is absent there.
+  const absent = extremeEvaluators["extreme.growth"](rule, grown({ cut: [t("4", "p.a", "A", false, { cut: "cut" })], restBleeds: 0 }));
+  assert.equal(absent.level, "hint");
+  assert.deepEqual(absent.moves, { UC1: { holds: false, absent: true, detail: "no text crosses the edge of the view at rest" } });
+  const sideways = extremeEvaluators["extreme.growth"](rule, grown({ overflowX: 200, cut: [t("4", "p.a", "A", false, { cut: "cut" })], restBleeds: 0, restSideways: true }));
+  assert.deepEqual(sideways.moves, { UC1: { holds: false, absent: true, detail: "the page scrolls sideways at rest, and a text past the edge of a scrolling page is not a bleed" } });
+  // A reading without the bleed count gives no reading, so a declaration says it was not measured.
+  for (const restBleeds of [null, undefined]) {
     const none = extremeEvaluators["extreme.growth"](rule, grown({ cut: [t("4", "p.a", "A", false, { cut: "cut" })], restBleeds }));
     assert.equal(none.level, "hint");
     assert.equal(none.moves, undefined, String(restBleeds));
@@ -180,24 +186,26 @@ test("UC1 holds when every element that breaks bleeds at rest, and is not read w
 
 test("bleed-word: the growth and long-text hints name only the bleeding word", { skip: noBrowser, timeout: 120000 }, async () => {
   const result = await run("bleed-word.html");
-  for (const measure of ["extreme.growth", "extreme.long-text"]) {
+  for (const [measure, kind] of [["extreme.growth", "growth"], ["extreme.long-text", "long-text"]]) {
     const f = findingOf(result, measure);
     assert.equal(f?.level, "hint", show(result));
     // html hides the overflow: the page cannot scroll, so the grown word is read past the clipped edge.
-    assert.match(f.message, /things break at 1440 px: \d+ px of text runs past the clipped right edge\. /);
+    const clippedX = reportOf(result).cases[kind].breaks.clippedX;
+    assert.ok(clippedX > 0, show(result));
+    assert.ok(f.message.includes(`things break at 1440 px: ${Math.round(clippedX)} px of text runs past the clipped right edge. `), f.message);
     assert.ok(!f.message.includes("scrolls sideways"), f.message);
     assert.deepEqual(f.evidence, ['h1.word "2026": runs past the right edge (bleeds at rest)'], measure);
     assert.deepEqual(f.moves, { UC1: { holds: true, detail: "the elements that break are the ones that already bleed at rest: h1.word" } }, measure);
   }
 });
 
-test("bleed-word-scroll: a word that scrolls the page sideways at rest gives no UC1 reading", { skip: noBrowser, timeout: 120000 }, async () => {
+test("bleed-word-scroll: a word that scrolls the page sideways at rest does not bleed, so UC1 reads as absent", { skip: noBrowser, timeout: 120000 }, async () => {
   const result = await run("bleed-word-scroll.html");
   for (const measure of ["extreme.growth", "extreme.long-text"]) {
     const f = findingOf(result, measure);
     assert.equal(f?.level, "hint", show(result));
     assert.deepEqual(f.evidence, ['h1.word "2026": runs past the right edge'], measure);
-    assert.equal(f.moves, undefined, measure);
+    assert.deepEqual(f.moves, { UC1: { holds: false, absent: true, detail: "the page scrolls sideways at rest, and a text past the edge of a scrolling page is not a bleed" } }, measure);
   }
 });
 
@@ -357,7 +365,7 @@ for (const name of ["split-words.html", "split-letters.html"]) {
   });
 }
 
-// aria-hidden: a decorative aria-hidden layer is neither changed nor read in any case.
+// aria-hidden: a decorative aria-hidden layer is never changed, and is read only for the count of decorative texts at rest (UC1).
 test("ghost: an aria-hidden ghost word gives no sideways scroll and no overlap in any case", { skip: noBrowser, timeout: 120000 }, async () => {
   const result = await run("ghost.html");
   const r = reportOf(result);

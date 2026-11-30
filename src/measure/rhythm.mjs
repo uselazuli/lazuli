@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isOptionsGoal } from "../project/lazuli-md.mjs";
 
 let script;
 
@@ -62,6 +63,12 @@ export async function measureRhythm(page, ctx = {}) {
     }
   }
 
+  // A page covered only by options goals, none with a Rhythm line: the map belongs to the chosen page, not to a folder of options.
+  const optionsOnly = goals.length > 0 && goals.every(isOptionsGoal) && declared === null;
+  if (optionsOnly) {
+    notes.push(`The goals of this page cover a folder of options (${goals.map((g) => g.piece).join(", ")}) and none has a Rhythm line, so the rhythm map was not compared; give the chosen page its own goal with a Rhythm line.`);
+  }
+
   if (!raw.scrolls) notes.push(NO_SCROLL_NOTE);
   if (raw.noSections && raw.pinnedContent) notes.push("Content sits in a fixed container and was not measured.");
 
@@ -76,6 +83,7 @@ export async function measureRhythm(page, ctx = {}) {
     climax,
     declared,
     hasGoal: goals.length > 0,
+    optionsOnly,
     notes,
   };
 }

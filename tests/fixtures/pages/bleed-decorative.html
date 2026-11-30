@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bleed decorative price</title>
+<style>
+  body { margin: 0; overflow-x: clip; font-family: Arial, Helvetica, sans-serif; }
+  /* A 92 px price hidden from assistive technology, set so its last digits run past the right edge at rest; body clips the overflow, so the page does not scroll sideways. */
+  div.price { display: inline-block; margin: 0 0 0 calc(100vw - 200px); font-size: 92px; line-height: 1; white-space: nowrap; }
+  /* A paragraph in a monospace box that fits its text at rest and cuts it when the text grows by 1.3. */
+  p.lede { margin: 24px; width: 14ch; white-space: nowrap; overflow: hidden; font: 16px "Courier New", monospace; }
+</style>
+</head>
+<body>
+<div class="price" aria-hidden="true">$ 1290</div>
+<p class="lede">Fresh produce</p>
+</body>
+</html>

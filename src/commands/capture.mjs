@@ -154,7 +154,7 @@ function tasksText(tasks) {
 // The reviewer packet: declared effects, captures and measures. Never the Decisions log.
 function reviewText(manifest, md, goals, tasks) {
   const pieces = new Set(goals.map((g) => norm(g.piece)));
-  const breaks = (md?.breaks ?? []).filter((b) => pieces.has(norm(b.piece)));
+  const breaks = (md?.breaks ?? []).filter((b) => pieces.has(norm(b.piece)) && b.status !== "superseded");
   const lines = ["# Review packet", "", `Target: ${oneLine(manifest.target)}`, `Capture: ${manifest.captureId}`, "", "## Idea", "", md?.idea ? oneLine(md.idea) : "No idea is written for this project.", "", "## Goals for this page", ""];
   if (goals.length === 0) {
     lines.push("No goal is written for this page.", "");

@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Options read pair</title>
+<!-- An option sheet for a view of 390 by 844 px. Read by its data-block marks, the blocks are
+     div.one (360 x 400 = 144000), h1.two (360 x 300 = 108000) and p.three (100 x 60 = 6000): the largest is
+     144000 / 108000 = 1.33x the second, and the pair leads the third at 108000 / 6000 = 18x, 20 px apart
+     (div.one ends at 420, h1.two starts at 440). Read as a finished page (marks ignored) the blocks are the
+     small image inside div.one, the title and copy lines and the unmarked img.wide (200 x 70 = 14000),
+     which is the largest there. The page does not scroll. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: monospace; }
+  .one, .two, .three, .wide { position: absolute; display: block; margin: 0; }
+  .one { left: 15px; top: 20px; width: 360px; height: 400px; }
+  .one img { display: block; width: 60px; height: 60px; }
+  .two { left: 15px; top: 440px; width: 360px; height: 300px; font-size: 24px; line-height: 30px; }
+  .three { left: 15px; top: 760px; width: 100px; height: 60px; font-size: 12px; line-height: 16px; }
+  .wide { left: 150px; top: 765px; width: 200px; height: 70px; }
+</style></head>
+<body>
+<div class="one" data-block="image"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23888'/%3E%3C/svg%3E"></div>
+<h1 class="two" data-block="title">Pair</h1>
+<p class="three" data-block="text">Note</p>
+<img class="wide" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23444'/%3E%3C/svg%3E">
+</body></html>

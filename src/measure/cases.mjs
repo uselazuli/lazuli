@@ -476,7 +476,8 @@ export function loadsDiffer(base, kase) {
 // adds (null on a page that hides its sideways overflow); clippedX: on such a page, how much further the content
 // runs past the clipped right edge. wide: the texts whose right edge passes the viewport in the case and did not
 // at rest, or passes it further than at rest, listed only when the case adds one of the two. restBleeds: how many texts of the
-// base bleed at rest (null when the base reading has no bleed fields).
+// base bleed at rest, the kept texts that bleed plus restDecorative (null when the base reading has no bleed fields);
+// restSideways: the base scrolls sideways at rest (overflowX past ALIGN_PX on a page that does not hide it), where no text bleeds.
 export function compareBreaks(base, kase, injected = { removed: [] }) {
   const baseText = new Map(base.texts.map((t) => [t.id, t]));
   const baseKept = new Set(base.kept);
@@ -545,8 +546,9 @@ export function compareBreaks(base, kase, injected = { removed: [] }) {
     return !b?.pastRight || grew(t.right, b.right) !== null;
   };
   const wide = overflowX === null && clippedX === null ? [] : group(kase.texts.filter((t) => t.pastRight && newlyPast(t)).map((t) => t.id));
-  const restBleeds = base.texts.some((t) => "bleeds" in t) ? base.texts.filter((t) => t.bleeds).length : null;
-  return { overflowX, clippedX, spills, cut, lost, overlaps, wide, restBleeds };
+  const restBleeds = Array.isArray(base.restDecorative) || base.texts.some((t) => "bleeds" in t) ? base.texts.filter((t) => t.bleeds).length + (base.restDecorative?.length ?? 0) : null;
+  const restSideways = Number.isFinite(base.overflowX) && base.overflowX > ALIGN_PX;
+  return { overflowX, clippedX, spills, cut, lost, overlaps, wide, restBleeds, restSideways };
 }
 
 // The verdict of one case: breaks are reported only when every stylesheet was

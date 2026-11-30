@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 import { distance, signatureOf } from "../src/measure/signature.mjs";
 import { spawnSync } from "node:child_process";
-import { COMPARE_NOTE, H1_LINE, compareDesigns, compareOptions, formatCompare, formatCompareOptions } from "../src/commands/compare-designs.mjs";
+import { COMPARE_NOTE, H1_LINE, STRUCTURE_READS, compareDesigns, compareOptions, formatCompare, formatCompareOptions } from "../src/commands/compare-designs.mjs";
 
 const sequence = fileURLToPath(new URL("./fixtures/pages/rhythm-sequence.html", import.meta.url));
 const flat = fileURLToPath(new URL("./fixtures/pages/rhythm-flat.html", import.meta.url));
@@ -191,8 +191,8 @@ test("rhythm-flat against rhythm-sequence is above 0 and names sections among th
   const text = formatCompare(r);
   assert.match(text, /At 1440 px: \d/);
   assert.match(text, /sections/);
-  assert.ok(text.includes('Distance from default: '), text);
-  assert.ok(text.includes('This is hypothesis H1 (ui): it is not yet validated that this distance tracks what people call "looks different".'), text);
+  assert.ok(text.includes('Structure distance from default: '), text);
+  assert.ok(text.includes('This is hypothesis H1 (ui): it is not yet validated that this structure distance tracks what people call "looks different".'), text);
   assert.ok(text.includes("not a verdict"), text);
   assert.ok(text.includes(COMPARE_NOTE), text);
   assert.ok(!/\b(pass|fail)\b/i.test(text), text);
@@ -223,7 +223,7 @@ async function optionsFolder() {
   return { cwd, folder };
 }
 
-test("compare-designs --options places three fixture options near to far against a baseline", { skip: noBrowser }, async () => {
+test("compare-designs --options places three fixture options low to high against a baseline", { skip: noBrowser }, async () => {
   const { cwd, folder } = await optionsFolder();
   const r = await compareOptions({ folder, baseline: sequence, widths: [1440], cwd, browser: await sharedBrowser() });
   assert.deepEqual(r.options.map((o) => o.file), ["option-1-bleed.html", "option-2-flat.html", "option-3-side.html"]);
@@ -237,8 +237,23 @@ test("compare-designs --options places three fixture options near to far against
   assert.equal(r.note, COMPARE_NOTE);
   assert.equal(r.path, path.join(cwd, ".lazuli", "compare.json"));
   const text = formatCompareOptions(r);
-  assert.ok(text.includes("Near to far: "), text);
+  assert.ok(text.includes("Structure distance, low to high: "), text);
+  assert.ok(text.includes(STRUCTURE_READS), text);
   assert.ok(text.indexOf("option-1-bleed.html") < text.indexOf("option-2-flat.html"), "file order first");
+});
+
+test("STRUCTURE_READS says what the distance reads and what it does not", () => {
+  assert.equal(STRUCTURE_READS, "It reads layout structure only: sections (height, density, scale), section count, centering, uniform grid, text and area scale, empty space and the focal point. It does not read color, typefaces, images or texture, so it does not rank how different the options look.");
+  const r = { baseline: "b.html", widths: [1440], path: "compare.json", note: COMPARE_NOTE, options: [{ file: "a.html", value: 0.4, widths: [] }], order: ["a.html"] };
+  const lines = formatCompareOptions(r).split("\n");
+  assert.ok(lines.indexOf(STRUCTURE_READS) > lines.findIndex((l) => l.startsWith("a.html: ")), "after the per-option lines");
+});
+
+test("a single compare says structure distance and carries STRUCTURE_READS", () => {
+  const w = { width: 1440, value: 0.3, components: [{ name: "centered", a: true, b: false, diff: 1 }] };
+  const text = formatCompare({ target: "t.html", baseline: "b.html", widths: [w], value: 0.3, path: "compare.json" });
+  assert.ok(text.includes("Structure distance from default: 0.3"), text);
+  assert.ok(text.includes(STRUCTURE_READS), text);
 });
 
 test("the text names the H1 caveat", () => {
@@ -247,7 +262,7 @@ test("the text names the H1 caveat", () => {
   const text = formatCompareOptions(r);
   assert.ok(text.includes(H1_LINE));
   assert.ok(text.includes(COMPARE_NOTE));
-  assert.ok(text.includes("Near to far: b2.html 0.1, a.html 0.4"), text);
+  assert.ok(text.includes("Structure distance, low to high: b2.html 0.1, a.html 0.4"), text);
 });
 
 test("a folder with no html file exits 2 with a message, and a baseline inside the folder is left out", async () => {
@@ -275,4 +290,13 @@ test("compare-designs --height without --options exits 2", () => {
   const r = spawnSync(process.execPath, [bin, "compare-designs", flat, "--baseline", sequence, "--height", "844"], { encoding: "utf8" });
   assert.equal(r.status, 2);
   assert.ok(r.stderr.includes("--height goes with --options"));
+});
+
+test("no kit text says near to far", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const files = execFileSync("git", ["ls-files", "src", "bin", "skills", "docs/areas", "README.md", "templates", "rules"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+  const hits = [];
+  for (const f of files) if (/near to far|near-to-far/i.test(await fs.readFile(path.join(root, f), "utf8"))) hits.push(f);
+  assert.deepEqual(hits, []);
 });

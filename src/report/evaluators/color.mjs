@@ -93,7 +93,18 @@ const shareOf = (a) => (Number.isFinite(a.share) ? a.share : a.pct / 100);
 
 // GR10: a Brand color is present when the first-view area entries within maxDeltaE of it (Delta E 1976, the
 // chart measurer's conversion) cover at least minShare of the view, on the unrounded shares. Silent without
-// Brand colors or area entries; the measurer notes the missing lines.
+// Brand colors or area entries; the measurer notes the missing lines. The hint only gains a line per token when
+// the view holds the token's hue at another lightness or chroma (maxHueDeg, minChroma; LCH hue and chroma from
+// the Lab the kit already computes, CSS Color 4 section 19); it never turns a hint into a pass.
+const lch = (rgb) => {
+  const { a, b } = cvd.toLab(rgb);
+  return { h: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360, c: Math.hypot(a, b) };
+};
+const hueGap = (h1, h2) => {
+  const d = Math.abs(h1 - h2);
+  return Math.min(d, 360 - d);
+};
+
 function brand(rule, m) {
   const t = rule.threshold;
   if (!m.color || !hasNumbers(t, ["maxDeltaE", "minShare"])) return null;
@@ -109,9 +120,27 @@ function brand(rule, m) {
       if (d <= t.maxDeltaE) covered += shareOf(a);
       if (!nearest || d < nearest.d) nearest = { hex: a.hex, d, pct: a.pct };
     }
-    return { tok, covered, nearest };
+    return { tok, rgb, covered, nearest };
   });
   const label = (tok) => (tok.name ? `${tok.name} ${tok.hex}` : tok.hex);
+  const hueLine = (r) => {
+    if (!hasNumbers(t, ["maxHueDeg", "minChroma"])) return "";
+    const tok = lch(r.rgb);
+    if (tok.c < t.minChroma) return "";
+    let sum = 0;
+    let largest = null;
+    for (const a of area) {
+      const rgb = rgbOf(a.hex);
+      const e = lch(rgb);
+      if (e.c < t.minChroma || cvd.deltaE(r.rgb, rgb) <= t.maxDeltaE) continue;
+      const gap = hueGap(tok.h, e.h);
+      if (gap > t.maxHueDeg) continue;
+      sum += shareOf(a);
+      if (!largest || shareOf(a) > largest.share) largest = { hex: a.hex, share: shareOf(a), gap };
+    }
+    if (!largest || sum < t.minShare) return "";
+    return `; the first view has ${round1(sum * 100)}% in its hue at another lightness or chroma (largest ${largest.hex} at ${round1(largest.share * 100)}%, hue ${Math.round(largest.gap)} degrees off)`;
+  };
   const present = rows.filter((r) => r.covered >= t.minShare).sort((a, b) => b.covered - a.covered);
   if (present.length > 0) {
     return makeFinding(rule, m.width, "pass", `${label(present[0].tok)} covers ${round1(present[0].covered * 100)}% of the first view.`);
@@ -121,7 +150,7 @@ function brand(rule, m) {
     m.width,
     "hint",
     "None of the Brand colors is in the first view.",
-    rows.map((r) => `${label(r.tok)}: nearest ${r.nearest.hex} at Delta E ${round1(r.nearest.d)}, ${round1(r.nearest.pct)}% of the first view, covered ${round2(r.covered * 100)}% within Delta E ${t.maxDeltaE}`),
+    rows.map((r) => `${label(r.tok)}: nearest ${r.nearest.hex} at Delta E ${round1(r.nearest.d)}, ${round1(r.nearest.pct)}% of the first view, covered ${round2(r.covered * 100)}% within Delta E ${t.maxDeltaE}${hueLine(r)}`),
   );
 }
 

@@ -261,16 +261,18 @@ test("every content id has a CR rule", () => {
       "a box under a clipping parent that is not its containing block",
       "content below an app shell's scroll area",
       "inline elements moved by position relative or negative margins inside one block are never compared for overlap",
-      "text hidden from assistive technology (aria-hidden) is neither changed nor read",
       "each line box is clamped to its computed line-height, so texts of two blocks that touch only through tight leading are not reported",
       "a visible layer behind the text can form overlap pairs",
     ]) assert.ok(t.includes(phrase), `${id} test lacks: ${phrase}`);
+    // CR7 and CR8 read decorative text for the UC1 count at rest; the list cases never read it.
+    const hidden = id === "CR7" || id === "CR8" ? "text hidden from assistive technology (aria-hidden) is never changed, and is read only for the UC1 count at rest" : "text hidden from assistive technology (aria-hidden) is neither changed nor read";
+    assert.ok(t.includes(hidden), `${id} test lacks: ${hidden}`);
     assert.ok(!t.includes("text hidden from assistive technology or a layer behind the text can form overlap pairs"), `${id} keeps the old aria-hidden limit`);
   }
   // The same limits in the H rows.
   for (const h of ["H7", "H8", "H9"]) {
     const limit = hypotheses.get(h).limit;
-    assert.ok(limit.includes("text hidden from assistive technology (aria-hidden) is neither changed nor read"), `${h} aria-hidden`);
+    assert.ok(limit.includes(h === "H9" ? "text hidden from assistive technology (aria-hidden) is neither changed nor read" : "text hidden from assistive technology (aria-hidden) is never changed, and is read only for the UC1 count at rest"), `${h} aria-hidden`);
     assert.ok(limit.includes("each line box is clamped to its computed line-height"), `${h} line-height`);
   }
   const h8 = hypotheses.get("H8").limit;
@@ -481,10 +483,17 @@ for (const [id, kind] of [["CR7", "growth"], ["CR8", "long-text"]]) {
     assert.deepEqual(applied, []);
   });
 
-  test(`${id}: an option where nothing bleeds at rest keeps the hint and says the move was not measured there`, () => {
-    const { findings } = declare(id, kind, { wide: [], overflowX: null, spills: [note], restBleeds: 0 });
+  test(`${id}: an option where no text crosses the edge at rest keeps the hint and says the move is not on that page`, () => {
+    const { findings, notHeld } = declare(id, kind, { wide: [], overflowX: null, spills: [note], restBleeds: 0 });
     assert.equal(findings[0].level, "hint");
-    assert.equal(findings[0].evidence[0], "UC1 is declared for Opening, but the move was not measured here.");
+    assert.equal(findings[0].evidence[0], "UC1 is declared for Opening, but here no text crosses the edge of the view at rest, so the move is not on this page at this width.");
+    assert.deepEqual(notHeld, [{ ruleId: id, move: "UC1", piece: "Opening", width: 1440, absent: true }]);
+  });
+
+  test(`${id}: a page that scrolls sideways at rest says why the move is not there`, () => {
+    const { findings } = declare(id, kind, { wide: [], overflowX: 200, spills: [note], restBleeds: 0, restSideways: true });
+    assert.equal(findings[0].level, "hint");
+    assert.equal(findings[0].evidence[0], "UC1 is declared for Opening, but here the page scrolls sideways at rest, and a text past the edge of a scrolling page is not a bleed, so the move is not on this page at this width.");
   });
 }
 

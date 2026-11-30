@@ -93,6 +93,29 @@ test("a goal without a map: rhythm.map asks for one", { skip: noBrowser }, async
   assert.equal(f.message, "No rhythm map is declared for this page. Add a Rhythm line under its goal in LAZULI.md.");
 });
 
+const optGoal = (piece, map) => ({ ...goal(piece, map), target: "pieces/*.html" });
+const OPT_NOTE = "The goals of this page cover a folder of options (Home options) and none has a Rhythm line, so the rhythm map was not compared; give the chosen page its own goal with a Rhythm line.";
+
+test("UR5 gives no finding and notes it on a file covered only by an options goal with no Rhythm", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html", { goals: [optGoal("Home options", null)], options: true });
+  assert.equal(r.optionsOnly, true);
+  assert.ok(r.notes.includes(OPT_NOTE), JSON.stringify(r.notes));
+  assert.equal(finding("rhythm.map", r), null);
+});
+
+test("UR5 compares the map of an options goal that has a Rhythm line", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html", { goals: [optGoal("Home options", ["breathe", "accelerate", "climax", "breathe", "steady"])], options: true });
+  assert.equal(r.optionsOnly, false);
+  assert.ok(!r.notes.includes(OPT_NOTE));
+  assert.notEqual(finding("rhythm.map", r), null);
+});
+
+test("UR5 still hints for a page goal with no Rhythm", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html", { goals: [goal("Home", null)] });
+  assert.equal(r.optionsOnly, false);
+  assert.equal(finding("rhythm.map", r).level, "hint");
+});
+
 test("rhythm-flat: four equal sections give a pace hint", { skip: noBrowser }, async () => {
   const r = await measure("rhythm-flat.html");
   assert.equal(r.sections.length, 4);
@@ -210,6 +233,7 @@ test("evaluator: map is null with no map and no goal, and on a page that does no
   assert.equal(m(rule("rhythm.map"), report({})), null);
   assert.equal(m(rule("rhythm.map"), report({ hasGoal: true, notes: [NO_SCROLL] })), null);
   assert.equal(m(rule("rhythm.map"), report({ hasGoal: true })).level, "hint");
+  assert.equal(m(rule("rhythm.map"), report({ hasGoal: true, optionsOnly: true })), null);
 });
 
 test("evaluator: map and climax are null when sections below the cap were not read; climax is null on a page that does not scroll", () => {
@@ -273,4 +297,11 @@ test("each rhythm section carries densityStep, one cell row of its measured heig
     assert.ok(s.densityStep > 0, JSON.stringify(s));
     assert.ok(Math.abs(s.densityStep - 8 / s.height) < 0.0001, JSON.stringify(s));
   }
+});
+
+test("UR5 still hints when a page goal and an options goal both lack a Rhythm line, and adds no options note", { skip: noBrowser }, async () => {
+  const r = await measure("rhythm-sequence.html", { goals: [goal("Home", null), optGoal("Home options", null)], options: true });
+  assert.equal(r.optionsOnly, false);
+  assert.ok(!r.notes.includes(OPT_NOTE), JSON.stringify(r.notes));
+  assert.equal(finding("rhythm.map", r).level, "hint");
 });

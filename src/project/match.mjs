@@ -136,6 +136,9 @@ export function applyBreaks(findings, breaks, goals, rules, knownIds, target, cw
   const unapplied = [];
   for (const b of breaks) {
     let reason = null;
+    if (b.status === "superseded") {
+      continue;
+    }
     if (known && !known.has(norm(b.rule))) {
       reason = "unknown rule id";
     } else if (!pieces.has(norm(b.piece)) || !here(b)) {
@@ -161,7 +164,8 @@ export function applyBreaks(findings, breaks, goals, rules, knownIds, target, cw
 // declared_by is explained by a decision "<move> followed|broken" or a live break (trying or kept) on the
 // move, of a goal of this page, with no Target or this Target. Only where the finding measured the move
 // (moves[move].holds) does the hint become level declared; elsewhere it stays a hint and says why.
-// The original message always stays as the first evidence line of a declared finding.
+// The original message always stays as the first evidence line of a declared finding. notHeld lists every
+// move read here that did not hold, with the piece it was declared for and absent: true when the move is not on the page.
 export function applyDeclarations(findings, md, goals, rules, target, cwd) {
   const pieces = new Set(goals.map((g) => norm(g.piece)));
   const here = (e) => pieces.has(norm(e.piece)) && (!e.target || sameTarget(e.target, target, cwd));
@@ -174,6 +178,7 @@ export function applyDeclarations(findings, md, goals, rules, target, cwd) {
     return b ? { piece: b.piece, by: "break", text: b.effect } : null;
   };
   const applied = [];
+  const notHeld = [];
   const out = findings.map((f) => {
     if (f.level !== "hint") {
       return f;
@@ -189,6 +194,10 @@ export function applyDeclarations(findings, md, goals, rules, target, cwd) {
         return { ...f, evidence: [`${move} is declared for ${found.piece}, but the move was not measured here.`, ...(f.evidence ?? [])] };
       }
       if (!read.holds) {
+        notHeld.push({ ruleId: f.ruleId, move, piece: found.piece, width: f.width, ...(read.absent ? { absent: true } : {}) });
+        if (read.absent) {
+          return { ...f, evidence: [`${move} is declared for ${found.piece}, but here ${read.detail}, so the move is not on this page at this width.`, ...(f.evidence ?? [])] };
+        }
         return { ...f, evidence: [`${move} is declared for ${found.piece}, but here ${read.detail}, so it reads as the move's excess, not the move.`, ...(f.evidence ?? [])] };
       }
       applied.push({ ruleId: f.ruleId, move, piece: found.piece, width: f.width, by: found.by, text: found.text });
@@ -196,5 +205,5 @@ export function applyDeclarations(findings, md, goals, rules, target, cwd) {
     }
     return f;
   });
-  return { findings: out, applied };
+  return { findings: out, applied, notHeld };
 }

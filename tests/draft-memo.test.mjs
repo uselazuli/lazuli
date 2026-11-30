@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { draftMemo } from "../src/commands/draft-memo.mjs";
 import { targetKey } from "../src/project/match.mjs";
 import { appendRecord, readRecords } from "../src/project/records.mjs";
@@ -305,5 +307,25 @@ test("draft-memo shows an accepted hint and flags an accepted fail", async () =>
     const failed = await draftMemo({ cwd });
     assert.ok(failed.gaps.includes('Decision "Long lines stay": TR1 is marked accepted but check-design reports a fail for TR1.'), failed.gaps.join("|"));
     assert.ok(!failed.text.includes("### Long lines stay"));
+  });
+});
+
+test("superseded breaks are no gap, on a missing piece or with an unknown rule", async () => {
+  const md = lazuli({
+    breaks: [
+      { rule: "PA4", piece: "Old name", effect: "lost", status: "superseded" },
+      { rule: "ZZ99", piece: "Home", effect: "gone", status: "superseded" },
+    ],
+    decisions: [{ decision: "One blue button", piece: "Home", rule: "PA4 followed" }],
+  });
+  await withProject(md, async (cwd) => {
+    const c = await fakeCapture(cwd);
+    await review(cwd, c.captureId);
+    const { gaps, text } = await draftMemo({ cwd });
+    assert.deepEqual(gaps, []);
+    assert.ok(!text.includes("lost") && !text.includes("gone"));
+    await fs.writeFile(path.join(cwd, "LAZULI.md"), md);
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/lazuli.mjs", import.meta.url)), "draft-memo"], { encoding: "utf8", cwd });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
   });
 });

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const MODES = ["director", "delegate"];
-const STATUSES = ["trying", "kept", "reverted"];
+const STATUSES = ["trying", "kept", "reverted", "superseded"];
 const BEATS = ["breathe", "steady", "accelerate", "climax"];
 export const SECTION_NAMES = [
   "platform and constraints",
@@ -440,7 +440,7 @@ function parseBreaks(lines, problems) {
       if (STATUSES.includes(value)) {
         status = value;
       } else {
-        problems.push(`Break ${rule}: status must be trying, kept or reverted`);
+        problems.push(`Break ${rule}: status must be trying, kept, reverted or superseded`);
       }
     }
     const target = entryTarget(f.target);
@@ -503,6 +503,12 @@ export function parseLazuliMd(text) {
   const brand = parseBrand(found.get("brand") ?? [], problems);
   const goals = parseGoals(found.get("goals") ?? [], problems);
   const breaks = parseBreaks(found.get("breaks") ?? [], problems);
+  const pieces = new Set(goals.map((g) => g.piece.trim().toLowerCase()));
+  for (const b of breaks) {
+    if ((b.status === "trying" || b.status === "kept") && !pieces.has(b.piece.trim().toLowerCase())) {
+      problems.push(`Break ${b.rule}: Piece "${b.piece}" matches no goal under ## Goals, so it never applies. If the piece is gone, set its status to superseded with record-break.`);
+    }
+  }
   const decisions = parseDecisions(found.get("decisions") ?? [], problems);
   return { mode, idea, audience, brand, goals, breaks, decisions, problems };
 }

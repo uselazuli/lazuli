@@ -255,7 +255,25 @@ test("a word past the edge on a page that scrolls sideways at rest does not blee
   assert.ok(base.breaks.overflowX > 0, "nothing hides the overflow, so the base scrolls sideways");
   assert.deepEqual(base.breaks.texts.map((t) => t.bleeds), [false, false]);
   assert.equal(cmp.restBleeds, 0);
+  assert.equal(cmp.restSideways, true);
   assert.deepEqual(cmp.wide.map((t) => [t.selector, t.bleedsAtRest]), [["h1.word", false]]);
+});
+
+test("a decorative price past the edge counts as a rest bleed and is never changed", { skip: noBrowser, timeout: 60000 }, async () => {
+  const name = path.join("..", "pages", "bleed-decorative.html");
+  for (const [kind, params] of [["growth", GROWTH], ["long-text", {}]]) {
+    const { cmp, base, kase } = await caseOf(name, 1440, kind, params);
+    const price = { selector: "div.price", text: "$ 1290" };
+    assert.deepEqual(base.breaks.restDecorative, [price], kind);
+    // Read only: the case page holds the price as it was at rest.
+    assert.deepEqual(kase.breaks.restDecorative, [price], kind);
+    assert.ok(!base.breaks.texts.some((t) => t.selector === "div.price"), "the decorative price is not a kept text");
+    assert.equal(base.breaks.texts.find((t) => t.selector === "p.lede")?.bleeds, false, JSON.stringify(base.breaks.texts));
+    assert.equal(cmp.restBleeds, 1, kind);
+    assert.equal(cmp.restSideways, false, kind);
+    // A decorative rest bleed never makes a breaking element count as bleeding.
+    assert.deepEqual(cmp.cut.map((t) => [t.selector, t.bleedsAtRest]), [["p.lede", false]], `${kind}: ${JSON.stringify(cmp)}`);
+  }
 });
 
 test("hidden content is never reported", { skip: noBrowser, timeout: 120000 }, async () => {

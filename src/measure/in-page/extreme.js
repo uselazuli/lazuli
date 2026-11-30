@@ -5,15 +5,17 @@
 // the case page only: it never clicks, focuses, types, selects or submits, and sends nothing.
 //
 // Kept elements are those the composition walk keeps (read "seen", keepPinned) outside DECORATIVE (aria-hidden)
-// subtrees: hidden, clipped, off-page and decorative content is never read, changed or reported.
+// subtrees: hidden, clipped, off-page and decorative content is never changed or reported; decorative text the
+// walk keeps is read only for restDecorative.
 // tag(): data-lazuli-x on body and every element in it, a sequential index in document order; returns the count.
 // inject(kind, params) -> { lists, added, shortLists, cut, removed } for kind "base", "growth", "long-text",
 // "empty", "one", "many". shortLists: the lists many filled with fewer than MANY_ITEMS items. removed lists the data-lazuli-x of every element removed, descendants included. The k-th copy of an
 // item (many) has its data-lazuli-x and those of its descendants rewritten to <original>~c<k> and its id
 // attributes removed, so every copy stays apart and is compared through its original. The caller runs
 // the at-rest walk again (restStill) before read().
-// read() -> { overflowX, clippedX, texts: { id, selector, text, spills, cut, whole, bleeds, pastRight, right }[], kept, overlaps,
-// rectsCut, away, fonts, sheets, brokenImages }. overflowX: how far the page scrolls sideways, null when the
+// read() -> { overflowX, clippedX, texts: { id, selector, text, spills, cut, whole, bleeds, pastRight, right }[], restDecorative, kept, overlaps,
+// rectsCut, away, fonts, sheets, brokenImages }. restDecorative: { selector, text }[], the decorative text elements
+// the walk keeps whose box crosses the left or right edge, with the gate of bleeds; read only, no case changes them. overflowX: how far the page scrolls sideways, null when the
 // viewport hides its sideways overflow (html, or body when html is visible, has overflow-x hidden or clip, as
 // composition reads it); clippedX: on such a page, how far the content runs past the clipped right edge, else
 // null. whole: every line box of the text was read for overlap. bleeds:
@@ -34,7 +36,8 @@
   const SCROLLS = new Set(["auto", "scroll", "overlay"]);
 
   const INLINE = new Set(INLINE_ITEMS);
-  const keptEls = () => composition({ read: "seen", keepPinned: true }).filter((el) => !el.closest(DECORATIVE));
+  const seenEls = () => composition({ read: "seen", keepPinned: true });
+  const keptEls = () => seenEls().filter((el) => !el.closest(DECORATIVE));
   const idOf = (el) => el.getAttribute(ATTR);
   const ownTexts = (el) => [...el.childNodes].filter((n) => n.nodeType === 3 && /\S/.test(n.nodeValue));
   const isInputButton = (el) => el.tagName === "INPUT" && INPUT_BUTTONS.has((el.getAttribute("type") || "").toLowerCase());
@@ -269,16 +272,23 @@
   };
 
   const read = () => {
-    const kept = keptEls();
+    const seen = seenEls();
+    const kept = seen.filter((el) => !el.closest(DECORATIVE));
     const keptSet = new Set(kept);
     const root = document.documentElement;
     const vw = root.clientWidth;
     // As composition's bleeds: a page that scrolls sideways (html, or body when html is visible, does not
     // hide that overflow) has no bleed.
-    const rootStyle = getComputedStyle(root);
-    const viewStyle = rootStyle.overflowX === "visible" && rootStyle.overflowY === "visible" ? getComputedStyle(document.body) : rootStyle;
-    const lockedX = CLIPS.has(viewStyle.overflowX);
+    const { lockedX } = composition({ read: "viewport" });
     const sideways = root.scrollWidth > vw + ALIGN_PX && !lockedX;
+    const crosses = (box) => !sideways && box.right > 0 && box.left < vw && (box.left < -ALIGN_PX || box.right > vw + ALIGN_PX);
+    const restDecorative = [];
+    for (const el of seen) {
+      if (!el.closest(DECORATIVE)) continue;
+      const nodes = ownTexts(el);
+      if (nodes.length === 0 || !crosses(across(el, rectsOf(nodes)))) continue;
+      restDecorative.push({ selector: selectorOf(el), text: collapse(nodes.map((n) => n.nodeValue).join(" ")).slice(0, 40) });
+    }
     const entries = [];
     for (const el of kept) {
       const id = idOf(el);
@@ -289,7 +299,7 @@
       const container = containerOf(el);
       const box = across(el, rects);
       const pastRight = box.right > vw + ALIGN_PX;
-      const bleeds = !sideways && box.right > 0 && box.left < vw && (box.left < -ALIGN_PX || pastRight);
+      const bleeds = crosses(box);
       entries.push({
         el, rects, container,
         text: { id, selector: selectorOf(el), text: collapse(nodes.map((n) => n.nodeValue).join(" ")).slice(0, 40), spills: spillsOf(container, rects), cut: cutOf(container, rects), whole: true, bleeds, pastRight, right: box.right },
@@ -363,6 +373,7 @@
       overflowX: lockedX ? null : root.scrollWidth - root.clientWidth,
       clippedX: lockedX ? root.scrollWidth - root.clientWidth : null,
       texts: entries.map((e) => e.text),
+      restDecorative,
       kept: kept.map(idOf).filter((id) => id !== null),
       overlaps,
       rectsCut,

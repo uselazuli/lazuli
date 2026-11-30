@@ -166,7 +166,7 @@ test("no file under skills/ or templates/ contains an em dash", async () => {
 test("plugin.json points at the skills", async () => {
   const p = JSON.parse(await readFile(join(root, ".claude-plugin", "plugin.json"), "utf8"));
   assert.equal(p.name, "lazuli");
-  assert.equal(p.version, "1.0.2");
+  assert.equal(p.version, "1.0.3");
   assert.ok(p.skills);
 });
 
@@ -951,4 +951,9 @@ test("show-options names the phone height and the screens flag for a phone audie
 test("the set-goals step names record-decision --rule none for a changed goal", () => {
   const text = section(routerText, "set-goals");
   assert.ok(text.includes('lazuli record-decision --rule none --decision "<Field> changed: was <old>; now <new>. <reason>"'), "set-goals section");
+});
+
+test("the record-break usage lists superseded", async () => {
+  const bin = await readFile(join(dirname(fileURLToPath(import.meta.url)), "..", "bin", "lazuli.mjs"), "utf8");
+  assert.ok(bin.includes("--status trying|kept|reverted|superseded"));
 });

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { noBrowser } from "./helpers/browser.mjs";
 import { NOT_MOTION } from "./helpers/areas.mjs";
 import { COMMANDS, HELPERS, availableCommands } from "../src/commands/catalog.mjs";
+import { STRUCTURE_READS } from "../src/commands/compare-designs.mjs";
 
 const bin = fileURLToPath(new URL("../bin/lazuli.mjs", import.meta.url));
 const defects = fileURLToPath(new URL("./fixtures/pages/defects.html", import.meta.url));
@@ -62,6 +63,12 @@ for (const name of USAGE_NAMES) {
     }
   });
 }
+
+test("check-design --help states the .txt rule for --out", () => {
+  const r = run("check-design", "--help");
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(r.stdout.includes("--out <file> writes the text report to a .txt name and the JSON otherwise."), r.stdout);
+});
 
 test("--help after other arguments still prints usage before parsing", () => {
   const r = run("capture", "--width", "abc", "--help");
@@ -1099,4 +1106,25 @@ test("the USAGE of render-options and check-design lists --height, and render-op
   const options = run("render-options", "--help");
   assert.ok(options.stdout.includes("Usage: lazuli render-options <folder> [--width 1440,390] [--height <px>] [--screens <n>] [--baseline <url-or-path>] [--json]"), options.stdout);
   assert.ok(run("check-design", "--help").stdout.includes("[--width 1440,390] [--height <px>] [--area"), "check-design usage");
+});
+
+test("render-options --baseline prints the structure caveat once after the option lines", { skip: noBrowser }, async () => {
+  const fs = await import("node:fs/promises");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const six = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-caveat-cli-"));
+  try {
+  await fs.cp(fileURLToPath(new URL("./fixtures/options/six/", import.meta.url)), six, { recursive: true });
+  const baseline = fileURLToPath(new URL("./fixtures/pages/rhythm-sequence.html", import.meta.url));
+  const withBase = run("render-options", six, "--width", "1440", "--baseline", baseline);
+  assert.equal(withBase.status, 0, withBase.stderr);
+  assert.equal(withBase.stdout.split(STRUCTURE_READS).length - 1, 1, withBase.stdout);
+  const lines = withBase.stdout.split("\n");
+  assert.ok(lines.findIndex((l) => l === STRUCTURE_READS) > lines.reduce((m, l, i) => (l.startsWith("option-") ? i : m), -1), withBase.stdout);
+  const without = run("render-options", six, "--width", "1440");
+  assert.equal(without.status, 0, without.stderr);
+  assert.ok(!without.stdout.includes(STRUCTURE_READS), without.stdout);
+  } finally {
+    await fs.rm(six, { recursive: true, force: true });
+  }
 });

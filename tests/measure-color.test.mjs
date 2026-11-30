@@ -406,3 +406,87 @@ test("GR10 hints when every color of the first view is farther than Delta E 10",
   assert.equal(f.message, "None of the Brand colors is in the first view. (hypothesis H10, graphic)");
   assert.deepEqual(f.evidence, ["ink #23399a: nearest #ffffff at Delta E 94.3, 70% of the first view, covered 0% within Delta E 10"]);
 });
+
+// GR10 hue line: the cutoffs are fixture values (the kit's come from the rule data).
+const GR10_HUE = { ...GR10, threshold: { maxDeltaE: 10, minShare: 0.005, maxHueDeg: 30, minChroma: 10 } };
+const GREEN = [{ hex: "#0c6b31", name: "leaf" }];
+
+test("GR10 hint names a deep shade of the brand green as its hue", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const color = { area: [{ hex: "#0d3326", pct: 40, h: 0, s: 0, l: 0 }, { hex: "#ffffff", pct: 60, h: 0, s: 0, l: 100 }], brand: GREEN };
+  const f = colorEvaluators["color.brand"](GR10_HUE, { width: 1000, color });
+  assert.equal(f.level, "hint");
+  assert.equal(f.message, "None of the Brand colors is in the first view. (hypothesis H10, graphic)");
+  assert.deepEqual(f.evidence, [
+    "leaf #0c6b31: nearest #0d3326 at Delta E 35.7, 40% of the first view, covered 0% within Delta E 10; the first view has 40% in its hue at another lightness or chroma (largest #0d3326 at 40%, hue 20 degrees off)",
+  ]);
+});
+
+test("GR10 hint has no hue line for an unrelated red", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const color = { area: [{ hex: "#c8102e", pct: 40, h: 0, s: 0, l: 0 }, { hex: "#ffffff", pct: 60, h: 0, s: 0, l: 100 }], brand: GREEN };
+  const f = colorEvaluators["color.brand"](GR10_HUE, { width: 1000, color });
+  assert.equal(f.level, "hint");
+  assert.equal(f.evidence.length, 1);
+  assert.ok(!f.evidence[0].includes("in its hue"), f.evidence[0]);
+});
+
+const hueEntry = (hex, pct) => ({ hex, pct: Math.round(pct * 10) / 10, share: pct / 100, h: 0, s: 0, l: 0 });
+const hueRow = async (brand, area) => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const f = colorEvaluators["color.brand"](GR10_HUE, { width: 1000, color: { brand, area } });
+  assert.equal(f.level, "hint");
+  return f.evidence;
+};
+
+test("a low-chroma entry is never in a hue family", async () => {
+  // #9aaa9f has h 153.7 and C 8.3 (Lab D50): its hue is 7 degrees from the green token (h 146.4), so only minChroma 10 leaves it out.
+  assert.deepEqual(await hueRow(GREEN, [hueEntry("#9aaa9f", 40), hueEntry("#ffffff", 60)]), [
+    "leaf #0c6b31: nearest #9aaa9f at Delta E 46.5, 40% of the first view, covered 0% within Delta E 10",
+  ]);
+});
+
+test("a low-chroma token never gets a hue line", async () => {
+  // #7a8a80 has h 156.4 and C 8.3: the green #0c6b31 (h 146.4, C 44.6) is 10 degrees away and far in Delta E, so only the token's minChroma leaves the line out.
+  assert.deepEqual(await hueRow([{ hex: "#7a8a80", name: "mist" }], [hueEntry("#0c6b31", 40), hueEntry("#ffffff", 60)]), [
+    "mist #7a8a80: nearest #0c6b31 at Delta E 40.2, 40% of the first view, covered 0% within Delta E 10",
+  ]);
+});
+
+test("an entry within Delta E 10 of the token is left out of the hue sum", async () => {
+  // #0c6c31 is at Delta E 0.6 (0.3%, under minShare): it is covered, not a different shade.
+  assert.deepEqual(await hueRow(GREEN, [hueEntry("#0c6c31", 0.3), hueEntry("#0d3326", 40), hueEntry("#ffffff", 59.7)]), [
+    "leaf #0c6b31: nearest #0c6c31 at Delta E 0.6, 0.3% of the first view, covered 0.3% within Delta E 10; the first view has 40% in its hue at another lightness or chroma (largest #0d3326 at 40%, hue 20 degrees off)",
+  ]);
+});
+
+test("same-hue entries are summed before minShare, one small entry gives no line", async () => {
+  assert.deepEqual(await hueRow(GREEN, [hueEntry("#0d3326", 0.3), hueEntry("#a0b8a8", 0.3), hueEntry("#ffffff", 99.4)]), [
+    "leaf #0c6b31: nearest #0d3326 at Delta E 35.7, 0.3% of the first view, covered 0% within Delta E 10; the first view has 0.6% in its hue at another lightness or chroma (largest #0d3326 at 0.3%, hue 20 degrees off)",
+  ]);
+  assert.deepEqual(await hueRow(GREEN, [hueEntry("#0d3326", 0.3), hueEntry("#ffffff", 99.7)]), [
+    "leaf #0c6b31: nearest #0d3326 at Delta E 35.7, 0.3% of the first view, covered 0% within Delta E 10",
+  ]);
+});
+
+test("the hue difference wraps around 0 and 360 degrees", async () => {
+  // Token #c0305a has h 11.4, entry #b0407a has h 350.8: 20.6 degrees apart across 0, not 339.
+  assert.deepEqual(await hueRow([{ hex: "#c0305a", name: "berry" }], [hueEntry("#b0407a", 40), hueEntry("#ffffff", 60)]), [
+    "berry #c0305a: nearest #b0407a at Delta E 21.8, 40% of the first view, covered 0% within Delta E 10; the first view has 40% in its hue at another lightness or chroma (largest #b0407a at 40%, hue 21 degrees off)",
+  ]);
+});
+
+test("a token just under minShare stays a hint however large its hue family", async () => {
+  assert.deepEqual(await hueRow(GREEN, [hueEntry("#0c6c31", 0.49), hueEntry("#0d3326", 40), hueEntry("#ffffff", 59.51)]), [
+    "leaf #0c6b31: nearest #0c6c31 at Delta E 0.6, 0.5% of the first view, covered 0.49% within Delta E 10; the first view has 40% in its hue at another lightness or chroma (largest #0d3326 at 40%, hue 20 degrees off)",
+  ]);
+});
+
+test("GR10 pass is unchanged by the hue cutoffs", async () => {
+  const { colorEvaluators } = await import("../src/report/evaluators/color.mjs");
+  const color = { area: [{ hex: "#0c6b31", pct: 30, h: 0, s: 0, l: 0 }, { hex: "#0d3326", pct: 30, h: 0, s: 0, l: 0 }, { hex: "#ffffff", pct: 40, h: 0, s: 0, l: 100 }], brand: GREEN };
+  const f = colorEvaluators["color.brand"](GR10_HUE, { width: 1000, color });
+  assert.equal(f.level, "pass");
+  assert.equal(f.message, "leaf #0c6b31 covers 30% of the first view.");
+  assert.deepEqual(f.evidence, []);
+});

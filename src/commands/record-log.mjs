@@ -186,6 +186,9 @@ async function assertReviewed({ cwd, goals, rule, piece, target, was, given }) {
   if (was.status === "kept") {
     return;
   }
+  if (was.status === "superseded") {
+    refuse("it is superseded. Set it to trying again with record-break --status trying, then review the page with review-design.");
+  }
   if (was.status === "reverted") {
     refuse("it is reverted. Set it to trying again with record-break --status trying, then review the page with review-design.");
   }
@@ -242,6 +245,19 @@ async function checkBreak({ cwd, rule, piece, target, targetArg, status, effect,
   return { ...base, given, next, isTarget, keeping };
 }
 
+// Retiring a break: the entry must already exist for this rule, piece and target. The piece may have no goal any more,
+// so the goal and the rule are not looked up; only the status changes, with no review and no stamp.
+async function supersedeOne({ cwd, rule, piece, target, targetArg }) {
+  const file = await findFile(cwd);
+  const text = await readText(file);
+  const was = parseLazuliMd(text).breaks.find((b) => norm(b.rule) === norm(rule) && norm(b.piece) === norm(piece) && sameEntryTarget(b.target, target, cwd));
+  if (!was) {
+    throw new RecordInputError([`No break ${rule} on ${piece} to supersede.`]);
+  }
+  const isTarget = (b) => norm(b.rule) === norm(was.rule) && norm(b.piece) === norm(was.piece) && sameEntryTarget(b.target, target, cwd);
+  return { file, isTarget, rule: was.rule, piece: was.piece };
+}
+
 async function breakOne(args) {
   const { cwd, status, target } = args;
   const { file, text, goal, known, given, next, isTarget, keeping } = await checkBreak(args);
@@ -272,6 +288,23 @@ export async function recordBreak({ cwd = process.cwd(), rule, piece, target: ta
     .filter((s, i, all) => s !== "" && all.findIndex((x) => norm(x) === norm(s)) === i);
   if (ids.length === 0) {
     throw new RecordInputError(["--rule needs a rule id."]);
+  }
+  if (String(status ?? "").trim() === "superseded") {
+    if (effect !== undefined || check !== undefined) {
+      throw new RecordInputError(["--status superseded changes only the status; give no --effect or --check."]);
+    }
+    const planned = [];
+    for (const id of ids) {
+      planned.push(await supersedeOne({ cwd, rule: id, piece, target, targetArg }));
+    }
+    const entries = [];
+    for (const p of planned) {
+      const text = await readText(p.file);
+      const next = guard(() => writeBreak(text, { rule: p.rule, piece: p.piece, ...(target !== undefined ? { target } : {}), status: "superseded" }, { sameTarget: (a, b) => sameEntryTarget(a, b, cwd) }));
+      await commit({ file: p.file, text, next, kind: "breaks", isTarget: p.isTarget, expected: (now, was) => now.status === "superseded" && ["effect", "check", "piece"].every((k) => now[k] === was?.[k]) });
+      entries.push({ path: p.file, rule: p.rule, piece: p.piece, status, notes: [] });
+    }
+    return { path: entries[0].path, rule: entries[0].rule, rules: entries.map((e) => e.rule), piece: entries[0].piece, status, entries, notes: [] };
   }
   const args = (id) => ({ cwd, rule: id, piece, target, targetArg, effect, check, status });
   const checked = [];

@@ -369,14 +369,14 @@ test("render-options --baseline adds the distance line", { skip: noBrowser }, as
   assert.equal(r.options.length, 6);
   for (const o of r.options) {
     const line = o.distances?.["1440"];
-    assert.match(line, /^distance \d(\.\d+)? from rhythm-sequence\.html \(H1\)$/, o.file);
+    assert.match(line, /^structure distance \d(\.\d+)? from rhythm-sequence\.html \(H1\)$/, o.file);
   }
 });
 
 test("a label without a baseline has no distance line", () => {
   const layout = { textRatio: 2, areaRatio: 2, emptyShare: 0.5, emptySpread: 0.2, focal: null };
-  assert.ok(!optionLabel(layout, [], null, null).some((l) => l.startsWith("distance ")));
-  assert.ok(optionLabel(layout, [], null, null, "distance 0.4 from b.html (H1)").includes("distance 0.4 from b.html (H1)"));
+  assert.ok(!optionLabel(layout, [], null, null).some((l) => l.startsWith("structure distance ")));
+  assert.ok(optionLabel(layout, [], null, null, "structure distance 0.4 from b.html (H1)").includes("structure distance 0.4 from b.html (H1)"));
 });
 
 test("render-options --baseline with --height 844 reads the distance at 844", { skip: noBrowser }, async () => {
@@ -385,4 +385,14 @@ test("render-options --baseline with --height 844 reads the distance at 844", { 
   const r = await renderOptions({ folder, browser: await sharedBrowser(), rules: stubs, baseline, height: 844 });
   assert.equal(r.baselineHeight, 844);
   assert.ok(r.options.every((o) => typeof o.distances["1440"] === "string"));
+});
+
+test("the sheet label names the UR3 pair", () => {
+  const layout = { textRatio: 1, areaRatio: 1, emptyShare: 0.5, emptySpread: 0.1, focal: null };
+  const detail = "the two largest blocks, div.one and h1.two, lead the rest at 18x the third (cutoff 2x); 20 px apart";
+  const ur3 = { ruleId: "UR3", level: "declared", moves: { UC9: { holds: true, detail } } };
+  const lines = optionLabel(layout, [ur3, { ruleId: "UR2", level: "hint" }], "crop note");
+  assert.deepEqual(lines.slice(1, 4), ["declared UR3; hints UR2", `UR3 pair: ${detail}`, "crop note"]);
+  // Without a UC9 reading there is no pair line.
+  assert.ok(!optionLabel(layout, [{ ruleId: "UR3", level: "hint" }]).some((l) => l.startsWith("UR3 pair:")));
 });

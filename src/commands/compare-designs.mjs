@@ -11,9 +11,11 @@ import { sameTarget } from "../project/match.mjs";
 // Listing limit, not a rule: how many of the most different components the text names per width.
 const TOP_PARTS = 3;
 
-export const H1_LINE = 'This is hypothesis H1 (ui): it is not yet validated that this distance tracks what people call "looks different".';
+export const H1_LINE = 'This is hypothesis H1 (ui): it is not yet validated that this structure distance tracks what people call "looks different".';
 // Carried by the text output, --json and compare.json, so the number never travels without it.
-export const COMPARE_NOTE = 'Hypothesis H1 (ui): a measurement, not a verdict. No cutoff says what distance is "different enough".';
+export const COMPARE_NOTE = 'Hypothesis H1 (ui): a measurement, not a verdict. No cutoff says what structure distance is "different enough".';
+// Printed after the value of a compare and after the per-option lines of --options, so the number never travels without what it reads.
+export const STRUCTURE_READS = "It reads layout structure only: sections (height, density, scale), section count, centering, uniform grid, text and area scale, empty space and the focal point. It does not read color, typefaces, images or texture, so it does not rank how different the options look.";
 
 export class CompareInputError extends Error {
   constructor(message) {
@@ -36,7 +38,7 @@ export async function signatureAt(browser, target, width, cwd, height) {
   }
 }
 
-// Structural distance of a page from a baseline made without the kit for the same brief, per width.
+// Structure distance of a page from a baseline made without the kit for the same brief, per width.
 // It measures; it gives no verdict, because no cutoff for "different enough" exists yet (H1).
 export async function compareDesigns({ target, baseline, widths = [1440, 390], cwd = process.cwd(), out = path.join(".lazuli", "compare.json"), browser: givenBrowser }) {
   if (typeof baseline !== "string" || baseline.trim() === "") {
@@ -92,7 +94,8 @@ export function formatCompare(r) {
       .map(({ c }) => `${c.name} ${c.diff} (target ${shown(c.name, c.a)}, baseline ${shown(c.name, c.b)})`);
     lines.push(`At ${w.width} px: ${w.value}; differs most in ${top.join("; ")}`);
   }
-  lines.push(`Distance from default: ${r.value} (0 is the same structure, 1 shares nothing). ${H1_LINE}`);
+  lines.push(`Structure distance from default: ${r.value} (0 is the same structure, 1 shares nothing). ${H1_LINE}`);
+  lines.push(STRUCTURE_READS);
   lines.push(COMPARE_NOTE);
   lines.push(`Measures: ${r.path}`);
   return lines.join("\n");
@@ -101,7 +104,7 @@ export function formatCompare(r) {
 // The name a baseline goes by in a label: its file name, or the URL as given.
 export const baselineName = (baseline) => (/^https?:\/\//i.test(baseline.trim()) ? baseline.trim() : path.basename(baseline.trim()));
 
-// A folder of options placed from near to far against one baseline, per width (1440 by default, like render-options: an option is one canvas).
+// A folder of options placed from low to high structure distance against one baseline, per width (1440 by default, like render-options: an option is one canvas).
 // Give it the same widths and height render-options used, so each option is read at its own canvas.
 // The baseline is read once per width; ties keep file order. Like compareDesigns, it measures and gives no verdict (H1).
 export async function compareOptions({ folder: given, baseline, widths = [1440], height, cwd = process.cwd(), out = path.join(".lazuli", "compare.json"), browser: givenBrowser }) {
@@ -147,13 +150,14 @@ export async function compareOptions({ folder: given, baseline, widths = [1440],
   return result;
 }
 
-// Each option in file order with its value, then the near-to-far line, the H1 caveat and the measures path.
+// Each option in file order with its value, then the low-to-high line, the H1 caveat and the measures path.
 export function formatCompareOptions(r) {
   const value = (file) => r.options.find((o) => o.file === file).value;
   const lines = [`Baseline: ${r.baseline}`];
   for (const o of r.options) lines.push(`${o.file}: ${o.value}`);
-  lines.push(`Near to far: ${r.order.map((f) => `${f} ${value(f)}`).join(", ")}`);
-  lines.push(`Distance from the baseline: 0 is the same structure, 1 shares nothing. ${H1_LINE}`);
+  lines.push(`Structure distance, low to high: ${r.order.map((f) => `${f} ${value(f)}`).join(", ")}`);
+  lines.push(`Structure distance from the baseline: 0 is the same structure, 1 shares nothing. ${H1_LINE}`);
+  lines.push(STRUCTURE_READS);
   lines.push(r.note ?? COMPARE_NOTE);
   lines.push(`Measures: ${r.path}`);
   return lines.join("\n");

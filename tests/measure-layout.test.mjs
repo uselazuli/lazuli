@@ -1,6 +1,8 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { openTarget } from "../src/browser.mjs";
@@ -274,4 +276,52 @@ test("evaluator: a focal point that leads carries no moves; a pair with no third
   assert.equal(pass.moves, undefined);
   const two = layoutEvaluators["layout.focal-point"](rule("layout.focal-point", t), report({ focal: { selector: "img", second: "p", dominance: 1, pairLead: null, pairGapPx: 10, x: 0.5, y: 0.5 } }));
   assert.deepEqual(two.moves, { UC9: { holds: false, detail: "the first view has only two blocks, img and p, so no third block shows the pair leading; 10 px apart" } });
+});
+
+// ---- which reading a page with data-block marks gets ----
+
+test("a finished-page reading notes the marks it ignores and names the options goal condition", { skip: noBrowser }, async () => {
+  const r = await measure("leftover-marks.html", 1000);
+  assert.ok(r.notes.includes("This page has data-block marks; check-design measures it as a finished page and ignores them (only a file covered by an options goal is read by its marks)."), JSON.stringify(r.notes));
+  assert.ok(!r.notes.some((n) => n.startsWith("Read as an option")), JSON.stringify(r.notes));
+});
+
+test("an options reading names the options goals that cover the page", { skip: noBrowser }, async () => {
+  const goals = [{ piece: "Hero", target: "./leftover-marks.html" }, { piece: "Sketches", target: "./*.html" }, { piece: "Drafts", target: "./pages/*.html" }];
+  const r = await measure("leftover-marks.html", 1000, { options: true, goals });
+  assert.ok(r.notes.includes('Read as an option (covered by the options goals "Sketches", "Drafts"): its data-block marks are the blocks, as render-options reads them.'), JSON.stringify(r.notes));
+  assert.ok(!r.notes.some((n) => n.startsWith("This page has data-block marks")), JSON.stringify(r.notes));
+});
+
+test("an options reading names a single options goal in the singular", { skip: noBrowser }, async () => {
+  const r = await measure("leftover-marks.html", 1000, { options: true, goals: [{ piece: "Sketches", target: "./*.html" }] });
+  assert.ok(r.notes.includes('Read as an option (covered by the options goal "Sketches"): its data-block marks are the blocks, as render-options reads them.'), JSON.stringify(r.notes));
+});
+
+// ---- the viewport overflow lock, read in one place ----
+
+test("composition read viewport reports lockedX on a body with overflow-x clip and on html with overflow hidden, false on a visible page", { skip: noBrowser }, async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-viewport-"));
+  const composition = await fs.readFile(new URL("../src/measure/in-page/composition.js", import.meta.url), "utf8");
+  const pages = [
+    ["body-clip.html", "<body style=\"overflow-x:clip\"><p>One</p></body>", { lockedX: true, lockedY: false }],
+    ["html-hidden.html", "<html style=\"overflow:hidden\"><body><p>One</p></body></html>", { lockedX: true, lockedY: true }],
+    ["visible.html", "<body><p>One</p></body>", { lockedX: false, lockedY: false }],
+  ];
+  try {
+    for (const [name, html, expected] of pages) {
+      const file = path.join(dir, name);
+      await fs.writeFile(file, `<!doctype html><meta charset="utf-8"><title>Viewport</title>${html}`);
+      const page = await openTarget(browser, file, 1000);
+      try {
+        const got = await page.evaluate(`(${composition})(${JSON.stringify({ read: "viewport" })})`);
+        assert.equal(got.lockedX, expected.lockedX, `${name} ${JSON.stringify(got)}`);
+        assert.equal(got.lockedY, expected.lockedY, `${name} ${JSON.stringify(got)}`);
+      } finally {
+        await page.context().close();
+      }
+    }
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });

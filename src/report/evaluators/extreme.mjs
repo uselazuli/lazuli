@@ -29,10 +29,12 @@ function byElement(b) {
 }
 
 // UC1 read through CR7 and CR8: the move holds when every element the case names already bleeds at rest and
-// the sideways scroll or the text past a clipped right edge, if any, is named by an element past the right edge. A page where no text bleeds at rest
-// does not show the move: no reading.
+// the sideways scroll or the text past a clipped right edge, if any, is named by an element past the right edge. A page where no text
+// (decorative included) bleeds at rest does not show the move: it reads as absent, and says when that is because the page
+// scrolls sideways at rest. A reading without the count gives none.
 function bleedMove(b, els) {
-  if (!Number.isFinite(b.restBleeds) || b.restBleeds === 0) return null;
+  if (!Number.isFinite(b.restBleeds)) return null;
+  if (b.restBleeds === 0) return { holds: false, absent: true, detail: b.restSideways ? "the page scrolls sideways at rest, and a text past the edge of a scrolling page is not a bleed" : "no text crosses the edge of the view at rest" };
   if (!(b.wide?.length > 0)) {
     if (Number.isFinite(b.overflowX) && b.overflowX > 0) return { holds: false, detail: "no element was named for the sideways scroll" };
     if (Number.isFinite(b.clippedX) && b.clippedX > 0) return { holds: false, detail: "no element was named for the text past the clipped right edge" };

@@ -1,7 +1,7 @@
 // Evaluated inside the page as a function expression: (opts, lookOf) => plain data. Plain script, no imports.
 // The shared composition library (blocks, sections, coverage, body size) lives inside; opts.read picks
 // the reader that turns it into plain data ("layout", "rhythm", "components", "forms", "actions", "piece",
-// "motion" or "chart").
+// "motion", "chart" or "viewport").
 // opts.options true is the render-options reading: elements marked data-block are the option blocks. Without it
 // the marks are ignored (a finished page measures as a page) and counted in the reader's marks.
 // lookOf is the look.js function, injected as source by the caller:
@@ -1488,9 +1488,16 @@
     return { charts, notes };
   };
 
-  const readers = { layout, rhythm, components, forms, actions, piece, motion, content, seen: contentKept, chart };
+  // The viewport reader: whether the page hides its overflow on each axis (the one place this lock is read).
+  const viewport = () => ({ lockedX: locked(viewportOverflow("x")), lockedY: locked(viewportOverflow("y")) });
+
+  const readers = { layout, rhythm, components, forms, actions, piece, motion, content, seen: contentKept, chart, viewport };
   // Every reader says how many data-block marks the page carries; Node notes them when they were not read.
   const out = readers[opts.read](opts);
-  if (out && typeof out === "object" && !Array.isArray(out)) out.marks = document.querySelectorAll("[data-block]").length;
+  if (out && typeof out === "object" && !Array.isArray(out)) {
+    out.marks = document.querySelectorAll("[data-block]").length;
+    // With options asked, whether the blocks were the marks (a mark in the walk) or the finished-page blocks.
+    if (opts.options === true) out.byMarks = isOptions();
+  }
   return out;
 }

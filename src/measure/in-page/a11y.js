@@ -473,6 +473,38 @@
     if (!Number.isFinite(n)) return false;
     return (a.endsWith("%") ? n / 100 : n) === FILTER_IDENTITY[name];
   };
+  // The top-level name(argument) calls of a filter value, in order. Parentheses are counted to any depth and
+  // a quoted string (a url) is skipped whole, so an argument that holds its own calls or parentheses never hides
+  // the function after it.
+  const filterCalls = (text) => {
+    const calls = [];
+    const s = String(text);
+    let i = 0;
+    while (i < s.length) {
+      const m = /[a-z-]+\(/y;
+      m.lastIndex = i;
+      const hit = m.exec(s);
+      if (!hit) { i += 1; continue; }
+      const name = hit[0].slice(0, -1);
+      let depth = 1;
+      let j = i + hit[0].length;
+      const from = j;
+      let quote = null;
+      for (; j < s.length && depth > 0; j += 1) {
+        const c = s[j];
+        if (quote) {
+          if (c === "\\") j += 1;
+          else if (c === quote) quote = null;
+        } else if (c === '"' || c === "'") quote = c;
+        else if (c === "(") depth += 1;
+        else if (c === ")") depth -= 1;
+      }
+      if (depth > 0) break;
+      calls.push([name, s.slice(from, j - 1)]);
+      i = j;
+    }
+    return calls;
+  };
   const treatmentOf = (el) => {
     const rule = opts.treatment;
     if (!rule || !Array.isArray(rule.filters)) return null;
@@ -480,15 +512,32 @@
     let blend = null;
     for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
       const cs = getComputedStyle(node);
-      for (const m of String(cs.filter).matchAll(/([a-z-]+)\(((?:[^()]|\([^()]*\))*)\)/g)) {
-        if (identity(m[1], m[2])) continue;
-        if (rule.filters.includes(m[1]) && !names.includes(m[1])) names.push(m[1]);
+      for (const [name, arg] of filterCalls(cs.filter)) {
+        if (identity(name, arg)) continue;
+        if (rule.filters.includes(name) && !names.includes(name)) names.push(name);
       }
       if (rule.blends === true && !blend && cs.mixBlendMode && cs.mixBlendMode !== "normal") blend = cs.mixBlendMode;
       if (/^(section|article|body)$/i.test(node.tagName) && node !== el) break;
     }
     const parts = [...names, ...(blend ? ["mix-blend-mode " + blend] : [])];
     return parts.length > 0 ? parts.join(", ") : null;
+  };
+  // The last path segment of an image's full address, for naming an image that has no alt: query, fragment and
+  // host dropped, decoded when percent-encoded, whitespace collapsed, clipped to 40. A data: or blob: source, or
+  // an address with no path segment, has no name ("").
+  const fileNameOf = (el) => {
+    // No source at all would resolve to the page itself and name the image after it.
+    if (!(el.currentSrc || el.getAttribute("src"))) return "";
+    try {
+      const u = new URL(el.currentSrc || el.getAttribute("src") || "", document.baseURI);
+      if (!/^(https?|file):$/.test(u.protocol)) return "";
+      const seg = u.pathname.split("/").filter(Boolean).pop() || "";
+      let name = seg;
+      try { name = decodeURIComponent(seg); } catch { /* keep the raw segment */ }
+      return clip(norm(name), 40);
+    } catch {
+      return "";
+    }
   };
   const largeImages = [];
   let totalLarge = 0;
@@ -502,6 +551,8 @@
       largeImages.push({
         selector: info.selector,
         src: info.src.slice(0, 200),
+        alt: clip(norm(el.getAttribute("alt")), 40),
+        fileName: fileNameOf(el),
         decorative: info.decorative || Boolean(el.closest("[aria-hidden=true]")),
         widthPx: round(r.width),
         heightPx: round(r.height),

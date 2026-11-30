@@ -8,7 +8,7 @@ A design kit for AI agents. Lazuli turns design knowledge into rules an agent ca
 
 ## Status
 
-Version 1.0.2. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
+Version 1.0.3. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
 
 Every rule that uses a number says where the number comes from: it is a norm (a standard such as WCAG) or a hypothesis, labeled with its id in that area's `HYPOTHESES.md`. A hypothesis is a claim to test with people, and the report shows it as a hint, never as a failure.
 
@@ -37,7 +37,7 @@ Write `delegate` under `## Mode` in `LAZULI.md`. The agent then makes the design
 
 What you get on your side:
 
-- `check-design <file-or-url>` opens the page in a real browser and reports what it found, rule by rule. Exit code 0 means no failures, 1 means at least one failure (or a required check that could not run), 2 means bad usage, a missing file or no browser. `--json` gives machine output for scripts and CI; `--out <file>` also writes the report to a file you name.
+- `check-design <file-or-url>` opens the page in a real browser and reports what it found, rule by rule. Exit code 0 means no failures, 1 means at least one failure (or a required check that could not run), 2 means bad usage, a missing file or no browser. `--json` gives machine output for scripts and CI; `--out <file>` also writes the report to a file you name (the text report for a `.txt` name, JSON otherwise).
 - The post-edit hook (`install-hooks`, opt-in) runs `check-design` after the agent edits an HTML or CSS file and hands it a short list of failures to fix, so problems are caught while the agent works.
 - `check-goals` is the gate before delivery. It exits 0 only when every goal tied to a page was judged met and approved by a separate reviewer and no rule break on it is still being tried. In delegate mode the end-of-turn hook asks the agent, once, to close that gate before it finishes.
 
@@ -102,7 +102,7 @@ Available now:
 | `/lazuli remember-this` | Turns a correction into a rule in `.lazuli/rules/learned.yaml`, with a condition and a test. |
 | `/lazuli explain-decisions` | Runs `draft-memo`, then writes `DECISIONS.md` for the client and updates `DESIGN.md`. |
 
-Agent helpers, which the procedures above call through the CLI (they are not slash commands): `list-rules`, `record-break`, `record-decision`, `capture`, `record-first-look`, `record-review`, `check-goals`, `draft-memo`, `render-options` (`--height` sets the viewport height, `--screens` shows the first screens of each option on the sheet, `--baseline` adds each option's distance from a page), `compare-designs` (`--options <folder>` places a folder of options from near to far), `map-page`, `record-task`. Run `lazuli --help` for what each one does, or `lazuli <command> --help` for one command's options (from a checkout, `node bin/lazuli.mjs <command> --help`).
+Agent helpers, which the procedures above call through the CLI (they are not slash commands): `list-rules`, `record-break`, `record-decision`, `capture`, `record-first-look`, `record-review`, `check-goals`, `draft-memo`, `render-options` (`--height` sets the viewport height, `--screens` shows the first screens of each option on the sheet, `--baseline` adds each option's structure distance from a page), `compare-designs` (`--options <folder>` lists a folder of options by structure distance, low to high; it reads layout structure only, not color, typefaces, images or texture), `map-page`, `record-task`. Run `lazuli --help` for what each one does, or `lazuli <command> --help` for one command's options (from a checkout, `node bin/lazuli.mjs <command> --help`).
 
 Examples:
 
@@ -130,7 +130,7 @@ node bin/lazuli.mjs check-design ./index.html
     - Feel: safe
     - Do: finish the payment
   ```
-- **Your breaks.** A break is logged under `## Breaks` with `Rule`, `Piece`, `Effect`, `Check` and `Status` (`trying`, `kept` or `reverted`). When its `Piece` is a goal of the checked page, a fail or hint of that rule is reported as a `break` with the declared effect. A `reverted` break changes nothing. `record-break` sets a break to `kept` only when a review of its piece is recorded on a capture taken after the break was last set, so the separate reviewer, not the builder, has seen the declared effect.
+- **Your breaks.** A break is logged under `## Breaks` with `Rule`, `Piece`, `Effect`, `Check` and `Status` (`trying`, `kept`, `reverted` or `superseded`). When its `Piece` is a goal of the checked page, a fail or hint of that rule is reported as a `break` with the declared effect. A `reverted` or `superseded` break changes nothing; `superseded` retires a break whose piece or break no longer exists as written. `record-break` sets a break to `kept` only when a review of its piece is recorded on a capture taken after the break was last set, so the separate reviewer, not the builder, has seen the declared effect.
 - **Norms are never waived.** A rule with `origin: norm` (a standard such as WCAG) keeps its fail even when a break is declared on it, and the report says the break was not applied.
 - **Hypotheses are hints.** A finding from a hypothesis rule is at most a hint and carries a label such as `(hypothesis H1, color)`, the id in that area's `HYPOTHESES.md` and the area.
 

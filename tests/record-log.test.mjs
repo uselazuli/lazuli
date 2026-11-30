@@ -312,3 +312,58 @@ test("record-break --rule pa11,PA11 writes one entry", async () => {
     assert.deepEqual(parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).breaks.map((b) => b.rule), ["PA11"]);
   });
 });
+
+test("record-break --status superseded on a piece with no goal changes only the status", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    const file = path.join(cwd, "LAZULI.md");
+    const text = await fs.readFile(file, "utf8");
+    await fs.writeFile(file, text.replace("- Piece: Home\n  - Target: ./index.html", "- Piece: Elsewhere\n  - Target: ./index.html"));
+    const before = parseLazuliMd(await fs.readFile(file, "utf8")).breaks[0];
+    const stamps = await fs.readFile(path.join(cwd, ".lazuli", "breaks.json"), "utf8");
+    const r = await recordBreak({ cwd, rule: "pa4", piece: "home", status: "superseded" });
+    assert.equal(r.status, "superseded");
+    const after = parseLazuliMd(await fs.readFile(file, "utf8")).breaks;
+    assert.equal(after.length, 1);
+    assert.deepEqual(after[0], { ...before, status: "superseded" });
+    assert.equal(await fs.readFile(path.join(cwd, ".lazuli", "breaks.json"), "utf8"), stamps);
+  });
+});
+
+test("record-break --status superseded with no entry is refused and writes nothing", async () => {
+  await withProject({}, async (cwd) => {
+    const before = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    await assert.rejects(recordBreak({ cwd, rule: "PA4", piece: "Home", status: "superseded" }), (err) => {
+      assert.equal(err.code, "RECORD_INPUT");
+      assert.equal(err.message, "No break PA4 on Home to supersede.");
+      return true;
+    });
+    assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
+  });
+});
+
+test("a superseded break cannot go straight to kept", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    await recordBreak({ cwd, rule: "PA4", piece: "Home", status: "superseded" });
+    await reviewAt(cwd, new Date(Date.now() + 1000));
+    await refused(keep(cwd), /cannot be kept yet: it is superseded\. Set it to trying again with record-break --status trying/);
+    assert.deepEqual(await statusOf(cwd), ["superseded"]);
+  });
+});
+
+test("record-break --status superseded with --effect or --check is refused and writes nothing", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    const before = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    for (const extra of [{ effect: "New effect" }, { check: "New check" }]) {
+      await assert.rejects(recordBreak({ cwd, rule: "PA4", piece: "Home", status: "superseded", ...extra }), (err) => {
+        assert.equal(err.code, "RECORD_INPUT");
+        assert.equal(err.message, "--status superseded changes only the status; give no --effect or --check.");
+        return true;
+      });
+    }
+    assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
+    assert.deepEqual(await statusOf(cwd), ["trying"]);
+  });
+});

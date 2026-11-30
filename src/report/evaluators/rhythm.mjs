@@ -40,7 +40,7 @@ function pace(rule, m) {
 
 function map(rule, m) {
   const r = m.rhythm;
-  if (!r || notComparable(r)) return null;
+  if (!r || notComparable(r) || r.optionsOnly) return null;
   if (!r.declared) {
     if (!r.hasGoal) return null;
     return makeFinding(rule, m.width, "hint", "No rhythm map is declared for this page. Add a Rhythm line under its goal in LAZULI.md.");

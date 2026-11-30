@@ -131,7 +131,7 @@
   break_effect: >-
     The page keeps its freedom to find its own sequence while it is built, at the cost of a check that the sequence was meant.
   test: >-
-    The rhythm report compares each section with its beat. Hint when the counts differ, when a section marked breathe is denser than the median, or when one marked accelerate is sparser. A goal with no map gets a hint asking for one.
+    The rhythm report compares each section with its beat. Hint when the counts differ, when a section marked breathe is denser than the median, or when one marked accelerate is sparser. A goal with no map gets a hint asking for one. On a file covered only by an options goal with no Rhythm line there is no finding, and a note says so.
   example: >-
     A map of five beats that the page follows with five sections, the third the densest.
   counterexample: >-
@@ -172,7 +172,7 @@
   rule: >-
     Compare the page with a baseline built for the same brief without the kit, using compare-designs, and read the distance together with the reviewer's own look: the page should not sit where the default sits.
   why: >-
-    A page can pass every check and still look like what any tool would produce for the same brief; the distance from that default is the only way to see how far the composition went.
+    A page can pass every check and still look like what any tool would produce for the same brief; the structure distance from that default shows how far the layout structure moved. Color, type, images and texture are not in that distance; the reviewer judges them.
   origin: hypothesis
   status: hypothesis
   hypothesis: H1

@@ -32,7 +32,8 @@ const show = (v, unit = "") => (v === null || v === undefined ? "n/a" : `${v}${u
 
 // One line under a thumbnail: the measures the agent reads to name scale, empty space, focal point and tension.
 // The sheet gives no ranking and no combined score.
-// A failed rule is never hidden: fails, breaks and declared moves are named next to the hints. A crop note, when given, is a third line.
+// A failed rule is never hidden: fails, breaks and declared moves are named next to the hints. A UR3 finding that read
+// the UC9 pair names the pair it compared on the next line. A crop note, when given, follows.
 export function optionLabel(layout, findings, note, screensLine, distanceLine) {
   const f = layout.focal;
   const focal = f ? `focal ${f.selector} ${show(f.dominance, "x")} at (${show(f.x)}, ${show(f.y)})` : "focal none";
@@ -41,9 +42,11 @@ export function optionLabel(layout, findings, note, screensLine, distanceLine) {
   const named = [["fails", ids("fail")], ["breaks", ids("break")], ["declared", ids("declared")], ["hints", ids("hint")]]
     .filter(([, list]) => list.length)
     .map(([word, list]) => `${word} ${list.join(", ")}`);
+  const pair = findings.find((x) => x.ruleId === "UR3" && x.moves?.UC9)?.moves.UC9.detail;
   return [
     `scale ${show(layout.textRatio, "x")} text, ${show(layout.areaRatio, "x")} area; empty ${empty}, spread ${show(layout.emptySpread)}; ${focal}`,
     named.length ? named.join("; ") : "no hints",
+    ...(pair ? [`UR3 pair: ${pair}`] : []),
     ...(note ? [note] : []),
     ...(screensLine ? [screensLine] : []),
     ...(distanceLine ? [distanceLine] : []),
@@ -191,7 +194,7 @@ export async function renderOptions({ folder: given, widths = [1440], height = V
             // The baseline is read once per width, not once per option.
             if (!baselineSigs.has(width)) baselineSigs.set(width, await signatureAt(browser, baseline, width, cwd, height));
             const d = distance(await signatureAt(browser, file, width, cwd, height), baselineSigs.get(width));
-            (option.distances ??= {})[String(width)] = `distance ${d.value} from ${baselineName(baseline)} (H1)`;
+            (option.distances ??= {})[String(width)] = `structure distance ${d.value} from ${baselineName(baseline)} (H1)`;
           }
           option.findings.push(...declared(evaluate(rules, [{ width, layout }], MEASURERS), file));
         } finally {

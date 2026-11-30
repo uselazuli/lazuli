@@ -421,7 +421,7 @@ test("CR14 hints on a portrait in grayscale with multiply", { skip: noBrowser },
   const f = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: r });
   assert.equal(f.level, "hint");
   assert.ok(
-    f.message.startsWith("1 large image is shown recolored: img.portrait (grayscale, contrast, mix-blend-mode multiply). If one is proof (a customer, a result, the product as received), it may read as staged; keep proof close to the original or declare the treatment."),
+    f.message.startsWith("1 large image is shown recolored: img.portrait \"Customer portrait\" (grayscale, contrast, mix-blend-mode multiply). If one is proof (a customer, a result, the product as received), it may read as staged; keep proof close to the original or declare the treatment."),
     f.message,
   );
 });
@@ -474,4 +474,55 @@ test("a11y registry lists the image-treatment measure and its threshold", () => 
   const a11y = MEASURERS.find((x) => x.name === "a11y");
   assert.ok(a11y.ids.includes("a11y.image-treatment"));
   assert.equal(needsThreshold("a11y.image-treatment"), true);
+});
+
+test("CR14 names an image by its alt", { skip: noBrowser }, async () => {
+  const r = await measure("proof-named.html", [TREAT, TREAT_SIDE]);
+  assert.equal(r.largeImages[0].alt, "Maria at the studio");
+  const f = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: r });
+  assert.ok(f.evidence.includes('img "Maria at the studio" (sepia)'), JSON.stringify(f.evidence));
+  assert.ok(f.message.includes('img "Maria at the studio" (sepia)'), f.message);
+});
+
+test("CR14 names an image with empty alt by its file name", { skip: noBrowser }, async () => {
+  const r = await measure("proof-named.html", [TREAT, TREAT_SIDE]);
+  assert.equal(r.largeImages[1].alt, "");
+  const f = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: r });
+  assert.ok(f.evidence.includes("img team photo.jpg (sepia)"), JSON.stringify(f.evidence));
+  const bare = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: { largeImages: [{ selector: "img", src: "", alt: "", decorative: true, widthPx: 300, heightPx: 300, treatment: "sepia" }] } });
+  assert.ok(bare.evidence.includes("img (sepia)"), JSON.stringify(bare.evidence));
+});
+
+test("filters: a drop-shadow with a color argument keeps the grayscale after it; two nested levels and a quoted parenthesis do not hide the function after them", { skip: noBrowser }, async () => {
+  const r = await measure("proof-named.html", [TREAT, TREAT_SIDE]);
+  const by = Object.fromEntries(r.largeImages.map((i) => [i.selector, i.treatment]));
+  assert.equal(by["img.shaded"], "grayscale");
+  // Two levels of parentheses inside one function, then a color filter after it.
+  assert.equal(by["img.deep"], "url, grayscale");
+  // An unbalanced parenthesis inside quotes does not count toward the depth.
+  assert.equal(by["img.quoted"], "url, grayscale");
+});
+
+test("CR14 file names: data: has none, a host-only address has none, a long path is read whole, spaces collapse", { skip: noBrowser }, async () => {
+  const r = await measure("proof-named.html", [TREAT, TREAT_SIDE]);
+  const by = Object.fromEntries(r.largeImages.map((i) => [i.selector, i.fileName]));
+  assert.equal(by["img.datauri"], "");
+  assert.equal(by["img.rootonly"], "");
+  assert.equal(by["img.longpath"], "long-name.jpg");
+  assert.equal(by["img.spaced"], "a b.jpg");
+  const f = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: r });
+  assert.ok(f.evidence.includes("img.datauri (sepia)"), JSON.stringify(f.evidence));
+  assert.ok(f.evidence.includes("img.rootonly (sepia)"), JSON.stringify(f.evidence));
+  assert.ok(f.evidence.includes("img.longpath long-name.jpg (sepia)"), JSON.stringify(f.evidence));
+  assert.ok(f.evidence.includes("img.spaced a b.jpg (sepia)"), JSON.stringify(f.evidence));
+});
+
+test("CR14 names an image with no source by its selector, not by the page", { skip: noBrowser }, async () => {
+  const r = await measure("proof-named.html", [TREAT, TREAT_SIDE]);
+  const img = r.largeImages.find((i) => i.selector === "img.nosrc");
+  assert.ok(img, JSON.stringify(r.largeImages.map((i) => i.selector)));
+  assert.equal(img.fileName, "");
+  const f = a11yEvaluators["a11y.image-treatment"](TREAT, { width: 1000, a11y: r });
+  assert.ok(f.evidence.includes("img.nosrc (sepia)"), JSON.stringify(f.evidence));
+  assert.ok(!f.evidence.some((e) => e.includes("proof-named.html")), JSON.stringify(f.evidence));
 });

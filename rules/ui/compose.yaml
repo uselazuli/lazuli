@@ -23,7 +23,7 @@
   break_effect: >-
     The viewer feels the page shout one fact, so the number becomes the memory of the page and everything else reads as its footnote.
   test: >-
-    The layout report shows a text element whose box crosses the viewport edge and is the largest element of the first view (the focal point). The reviewer checks the figure is still readable at every width. Choosing the move is logged with record-decision as followed; pushing it past its excess is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+    The longer-text cases (CR7, CR8) read the move: a text element whose box crosses the viewport edge at rest, decorative ones included. The reviewer checks that the bleeding text is the subject of the view and still readable at every width. Choosing the move is logged with record-decision as followed; pushing it past its excess is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
   example: >-
     An architecture studio opens with the year it was founded set so large that the last digit is sliced by the right edge, with one line of text below.
   counterexample: >-

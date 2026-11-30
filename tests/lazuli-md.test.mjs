@@ -111,7 +111,7 @@ test("bad break status is a problem", () => {
   const parsed = parseLazuliMd("## Breaks\n\n- Rule: PA4\n  - Piece: Home\n  - Status: maybe\n");
   assert.equal(parsed.breaks.length, 1);
   assert.equal(parsed.breaks[0].status, null);
-  assert.deepEqual(parsed.problems, ["Break PA4: status must be trying, kept or reverted"]);
+  assert.deepEqual(parsed.problems, ["Break PA4: status must be trying, kept, reverted or superseded"]);
 });
 
 test("readLazuliMd returns null without a file", async () => {
@@ -198,7 +198,7 @@ test("flat goal fields attach and are named", () => {
 });
 
 test("flat break and decision fields attach and are named", () => {
-  const text = "## Breaks\n\n- Rule: PA4\n- Piece: Home\n- Status: kept\n\n## Decisions\n\n- Decision: Hero\n- Piece: Home\n- Rule: PA4 followed\n";
+  const text = "## Goals\n\n- Piece: Home\n  - Feel: calm\n\n## Breaks\n\n- Rule: PA4\n- Piece: Home\n- Status: kept\n\n## Decisions\n\n- Decision: Hero\n- Piece: Home\n- Rule: PA4 followed\n";
   const parsed = parseLazuliMd(text);
   assert.equal(parsed.breaks[0].piece, "Home");
   assert.equal(parsed.breaks[0].status, "kept");
@@ -594,4 +594,32 @@ test("a glob in a break or decision Target and an options goal that is not a rel
     "Break PA11: Target ./options/*.html holds a *, but a break names one file, so it never applies",
     'Decision "d": Target options/*.html holds a *, but a decision names one file, so it never applies',
   ]);
+});
+
+const GOAL_HOME = "## Goals\n\n- Piece: Home\n  - Target: ./index.html\n  - Understand: a\n  - Feel: b\n  - Do: c\n\n";
+
+test("a live break whose piece matches no goal is a problem line", () => {
+  for (const status of ["trying", "kept"]) {
+    const parsed = parseLazuliMd(`${GOAL_HOME}## Breaks\n\n- Rule: PA4\n  - Piece: Pricing\n  - Status: ${status}\n`);
+    assert.deepEqual(parsed.problems, ['Break PA4: Piece "Pricing" matches no goal under ## Goals, so it never applies. If the piece is gone, set its status to superseded with record-break.']);
+  }
+  const same = parseLazuliMd(`${GOAL_HOME}## Breaks\n\n- Rule: PA4\n  - Piece: home\n  - Status: kept\n`);
+  assert.deepEqual(same.problems, []);
+});
+
+test("a superseded break on a missing piece is no problem", () => {
+  const parsed = parseLazuliMd(`${GOAL_HOME}## Breaks\n\n- Rule: PA4\n  - Piece: Pricing\n  - Status: superseded\n`);
+  assert.equal(parsed.breaks[0].status, "superseded");
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("a superseded break on a piece that still has a goal is no problem", () => {
+  const parsed = parseLazuliMd(`${GOAL_HOME}## Breaks
+
+- Rule: PA4
+  - Piece: Home
+  - Status: superseded
+`);
+  assert.equal(parsed.breaks[0].status, "superseded");
+  assert.deepEqual(parsed.problems, []);
 });

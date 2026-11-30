@@ -94,6 +94,9 @@ export async function draftMemo({ cwd = process.cwd(), target } = {}) {
   // Every break on a piece that is not a goal, and every break whose rule does not exist, once.
   const unknownBreaks = new Set();
   for (const b of md.breaks) {
+    if (b.status === "superseded") {
+      continue;
+    }
     if (!allPieces.has(norm(b.piece))) {
       gaps.push(`Break "${b.rule}" on ${b.piece}: "${b.piece}" is not a goal.`);
     } else if (!ruleOf(b.rule)) {

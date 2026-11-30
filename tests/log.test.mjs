@@ -15,7 +15,8 @@ test("writeBreak appends to the template without touching the comment", () => {
   assert.ok(out.includes("<!--\n- Rule: (rule id, for example PA4)"));
   const parsed = parseLazuliMd(out);
   assert.deepEqual(parsed.breaks, [{ ...brk, target: null }]);
-  assert.deepEqual(parsed.problems, []);
+  // the template has no goal yet, so the piece is reported
+  assert.deepEqual(parsed.problems, ['Break PA2: Piece "Home" matches no goal under ## Goals, so it never applies. If the piece is gone, set its status to superseded with record-break.']);
 });
 
 test("writeBreak updates status in place and keeps effect and check", () => {
@@ -79,7 +80,7 @@ test("writeBreak edits a hand-written entry (bold names, flat fields) and keeps 
 });
 
 test("writeBreak refuses bad input without changing anything", () => {
-  assert.throws(() => writeBreak(TEMPLATE, { ...brk, status: "maybe" }), /Status must be trying, kept or reverted/);
+  assert.throws(() => writeBreak(TEMPLATE, { ...brk, status: "maybe" }), /Status must be trying, kept, reverted or superseded/);
   assert.throws(() => writeBreak(TEMPLATE, { rule: "PA2", piece: "Home", status: "kept" }), /new break needs an effect and a check/);
   assert.throws(() => writeBreak(TEMPLATE, { ...brk, effect: "a <!-- b" }), /cannot contain/);
   assert.equal(writeBreak(TEMPLATE, { ...brk, effect: "line one\nline two" }).includes("Effect: line one line two\n"), true);

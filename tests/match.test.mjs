@@ -307,6 +307,20 @@ test("a live break on the move declares it with its effect; a reverted one does 
   assert.equal(off.findings[0].level, "hint");
 });
 
+test("applyDeclarations lists notHeld with its piece", () => {
+  const held = applyDeclarations([ur3Hint(true, PAIR_DETAIL)], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.deepEqual(held.notHeld, []);
+  const flat = applyDeclarations([ur3Hint(false, FLAT_DETAIL)], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.deepEqual(flat.notHeld, [{ ruleId: "UR3", move: "UC9", piece: "Hero", width: 1400 }]);
+  // A move with no reading was not read, so it is not listed.
+  const unread = applyDeclarations([{ ...ur3Hint(true, PAIR_DETAIL), moves: undefined }], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.deepEqual(unread.notHeld, []);
+  // A move read as absent did not hold: it is listed, and the hint says the move is not on the page.
+  const absent = applyDeclarations([{ ...ur3Hint(false, "no pair here"), moves: { UC9: { holds: false, absent: true, detail: "no pair here" } } }], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
+  assert.deepEqual(absent.notHeld, [{ ruleId: "UR3", move: "UC9", piece: "Hero", width: 1400, absent: true }]);
+  assert.equal(absent.findings[0].evidence[0], "UC9 is declared for Hero, but here no pair here, so the move is not on this page at this width.");
+});
+
 test("a declared move the measure did not read keeps the hint and says it was not measured there", () => {
   const f = { ...ur3Hint(true, PAIR_DETAIL), moves: undefined };
   const { findings } = applyDeclarations([f], md(), [pageGoal], ur3Rules, "https://x.com/", ".");
@@ -337,4 +351,13 @@ test("UC9 followed on a first view of only two blocks stays a hint with the exce
   assert.equal(findings[0].level, "hint");
   assert.equal(findings[0].evidence[0], `UC9 is declared for Hero, but here ${detail}, so it reads as the move's excess, not the move.`);
   assert.deepEqual(applied, []);
+});
+
+test("a superseded break is not applied and not listed unapplied", () => {
+  const { findings, applied, unapplied } = run([hint], [brk({ status: "superseded" })]);
+  assert.equal(findings[0].level, "hint");
+  assert.equal(applied.length, 0);
+  assert.deepEqual(unapplied, []);
+  // not listed even with an unknown rule id
+  assert.deepEqual(run([hint], [brk({ rule: "PA44", status: "superseded" })]).unapplied, []);
 });

@@ -4,7 +4,7 @@ import { BULLET, FIELD, HEADING, SECTION_NAMES, knownSection, stripComments } fr
 // Everything the entry does not own stays byte for byte: other sections, comments, hand-written lines
 // and the line ending (LF or CRLF), including a file that has no final newline.
 
-const STATUSES = ["trying", "kept", "reverted"];
+const STATUSES = ["trying", "kept", "reverted", "superseded"];
 const norm = (s) => String(s ?? "").trim().toLowerCase();
 const label = (key) => key.charAt(0).toUpperCase() + key.slice(1);
 
@@ -313,7 +313,7 @@ export function writeBreak(text, brk, { sameTarget } = {}) {
     }
   }
   if (given.status !== undefined && given.status !== "" && !STATUSES.includes(given.status)) {
-    problems.push("Status must be trying, kept or reverted.");
+    problems.push("Status must be trying, kept, reverted or superseded.");
   }
   return write(text, BREAKS, rule, given, problems, sameTarget);
 }

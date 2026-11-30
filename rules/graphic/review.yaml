@@ -256,15 +256,15 @@
   status: hypothesis
   hypothesis: H10
   source: >-
-    Our claim, not verified yet. Both cutoffs are carried over from numbers the kit already uses, set before any page was read; the H10 row says where each comes from and lists what was observed afterwards, which is not evidence. Declaring the Brand tokens is GI4.
+    Our claim, not verified yet. maxDeltaE and minShare are carried over from numbers the kit already uses; maxHueDeg and minChroma are our claim; all four were set before any page was read; the H10 row says where each comes from and lists what was observed afterwards, which is not evidence. Declaring the Brand tokens is GI4.
   measure: color.brand
-  threshold: { maxDeltaE: 10, minShare: 0.005 }
+  threshold: { maxDeltaE: 10, minShare: 0.005, maxHueDeg: 30, minChroma: 10 }
   when_to_break: >-
     A page that moves the brand to another color on purpose (a campaign, a rebrand in progress), declared with break-a-rule first.
   break_effect: >-
     The page shows the new color in the first view, and a visitor who knows the brand may not recognize it at first sight.
   test: >-
-    check-design reads the colors of the first view from the screenshot and takes, for each Brand Color line, the colors within the cutoff distance (Delta E 1976). A Brand color is present when those colors cover at least the cutoff share of the first view, summed on the unrounded shares. Hint when none is, naming for each Brand color the nearest color of the view, its distance and its share, and the share covered within the cutoff distance. With no Brand Color line there is no finding, and a note says so.
+    check-design reads the colors of the first view from the screenshot and takes, for each Brand Color line, the colors within the cutoff distance (Delta E 1976). A Brand color is present when those colors cover at least the cutoff share of the first view, summed on the unrounded shares. Hint when none is, naming for each Brand color the nearest color of the view, its distance and its share, and the share covered within the cutoff distance. When a Brand color has a chroma of at least minChroma, the hint also says how much of the first view is in its hue at another lightness or chroma: the colors of the view with a chroma of at least minChroma, a hue within maxHueDeg of the token's and a distance above the cutoff distance, summed on the unrounded shares, when that sum reaches the cutoff share; this line never turns a hint into a pass. With no Brand Color line there is no finding, and a note says so.
   example: >-
     A first view whose hero is the brand's blue, or whose button and logo carry it.
   counterexample: >-

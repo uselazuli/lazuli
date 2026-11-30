@@ -68,7 +68,7 @@ A log of rules broken on purpose, one entry each. Copy the format below outside 
   - Piece: (name of the piece, as in Goals)
   - Effect: (the effect you intend)
   - Check: (the check planned for the effect when the break is logged: a measurement, a separate reviewer or a test with people)
-  - Status: (trying, kept or reverted)
+  - Status: (trying, kept, reverted or superseded)
 -->
 
 ## Decisions

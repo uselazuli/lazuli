@@ -113,7 +113,10 @@ function imageTreatment(rule, m) {
   // The measurer reads at most a fixed number of large images; past it the count says so.
   const read = Number.isFinite(m.a11y.totalLarge) && m.a11y.totalLarge > list.length ? `, of the first ${plural(list.length, "large image")} read` : "";
   if (treated.length === 0) return makeFinding(rule, m.width, "pass", `No large image is shown recolored by a filter or a blend mode${read}.`);
-  const lines = treated.map((i) => `${clip(i.selector)} (${i.treatment})`);
+  const lines = treated.map((i) => {
+    const file = i.alt ? "" : clip(i.fileName ?? "");
+    return `${clip(i.selector)}${i.alt ? ` "${clip(i.alt)}"` : file ? ` ${file}` : ""} (${i.treatment})`;
+  });
   const shown = lines.slice(0, SHOWN).join(", ") + (lines.length > SHOWN ? `, and ${lines.length - SHOWN} more` : "");
   return makeFinding(
     rule,

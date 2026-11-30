@@ -292,12 +292,12 @@ test("GR10 is a page rule: color.brand with its cutoffs carried over from H4 of 
   assert.ok(r, "GR10");
   assert.equal(r.name, "The first view shows a Brand color");
   assert.equal(r.measure, "color.brand");
-  assert.deepEqual(r.threshold, { maxDeltaE: 10, minShare: 0.005 });
+  assert.deepEqual(r.threshold, { maxDeltaE: 10, minShare: 0.005, maxHueDeg: 30, minChroma: 10 });
   assert.equal(r.status, "hypothesis");
   assert.equal(r.origin, "hypothesis");
   assert.equal(r.hypothesis, "H10");
   const row = hypotheses.get("H10");
-  assert.ok(row.limit.startsWith("Cutoff: maxDeltaE 10, minShare 0.005. "), row.limit);
+  assert.ok(row.limit.startsWith("Cutoff: maxDeltaE 10, minShare 0.005, maxHueDeg 30, minChroma 10. "), row.limit);
   assert.ok(row.limit.includes("carried over") && row.limit.includes("MIN_SERIES_SHARE") && row.limit.includes("data H4"), row.limit);
   assert.ok(r.test.includes("With no Brand Color line there is no finding"), r.test);
 });

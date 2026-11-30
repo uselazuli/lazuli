@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isOptionsGoal } from "../project/lazuli-md.mjs";
 
 // Resolution, not a composition rule: the first view is read as SPACE_CELLS by SPACE_CELLS cells for
 // where its empty space sits.
@@ -19,8 +20,9 @@ const unique = (list) => [...new Set(list)];
 // First view scale contrast, empty space and focal point; sections and their grid edges; bleeds and crossings.
 // Report shape as in LayoutReport, except sections[].left and sections[].right are
 // number | null: null (and centered false) for a section with no blocks, which uniformGrid leaves out.
-// ctx.options true is the render-options reading: elements marked data-block are the option blocks. Any other
-// caller measures a finished page, and the marks it carries are ignored and noted.
+// ctx.options true is the options reading: elements marked data-block are the option blocks (render-options, and
+// check-design on a file an options goal covers, whose pieces come from ctx.goals). Any other caller measures a
+// finished page, and the marks it carries are ignored and noted.
 export async function measureLayout(page, ctx = {}) {
   script ??= await fs.readFile(new URL("./in-page/composition.js", import.meta.url), "utf8");
   const raw = await page.evaluate(`(${script})(${JSON.stringify({ read: "layout", spaceCells: SPACE_CELLS, options: ctx?.options === true })})`);
@@ -58,7 +60,14 @@ export async function measureLayout(page, ctx = {}) {
 
   const emptyCells = raw.emptyCells.map(round);
   if (raw.ground.length) notes.push(`Covers the whole first view, read as ground and not as a block: ${unique(raw.ground).join(", ")}.`);
-  if (raw.marks > 0 && ctx?.options !== true) notes.push("This page has data-block marks; check-design measures it as a finished page and ignores them (only render-options reads them).");
+  if (raw.marks > 0 && ctx?.options !== true) notes.push("This page has data-block marks; check-design measures it as a finished page and ignores them (only a file covered by an options goal is read by its marks).");
+  const pieces = (ctx?.goals ?? []).filter(isOptionsGoal).map((g) => g.piece);
+  if (ctx?.options === true && pieces.length && raw.byMarks) {
+    const named = pieces.length === 1 ? `the options goal "${pieces[0]}"` : `the options goals ${pieces.map((p) => `"${p}"`).join(", ")}`;
+    notes.push(`Read as an option (covered by ${named}): its data-block marks are the blocks, as render-options reads them.`);
+  } else if (ctx?.options === true && pieces.length && raw.marks > 0) {
+    notes.push("This file is covered by an options goal, but none of its data-block marks is in the first view, so it was read as a finished page.");
+  }
   if (raw.spaces.length) notes.push(`Space blocks are not counted as figure: ${unique(raw.spaces).join(", ")}.`);
   if (!raw.scrolls) notes.push("The page does not scroll; it was read as one section.");
   if (raw.noSections && raw.pinnedContent) notes.push("Content sits in a fixed container and was not measured.");

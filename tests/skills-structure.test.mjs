@@ -166,7 +166,7 @@ test("no file under skills/ or templates/ contains an em dash", async () => {
 test("plugin.json points at the skills", async () => {
   const p = JSON.parse(await readFile(join(root, ".claude-plugin", "plugin.json"), "utf8"));
   assert.equal(p.name, "lazuli");
-  assert.equal(p.version, "1.1.0");
+  assert.equal(p.version, "1.1.1");
   assert.ok(p.skills);
 });
 

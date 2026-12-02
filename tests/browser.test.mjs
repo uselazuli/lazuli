@@ -172,6 +172,35 @@ test("openTarget leaves a page that still moves after the wheel at rest at the t
   }
 });
 
+// A page that moves once more 900 ms after the last wheel (later than the rest window), while the open waits for
+// an animation the page started: the open checks the top again at its end, so the page is at 0 or marked.
+test("openTarget checks the top again after the wait for animations", { skip: noBrowser }, async () => {
+  const file = fileURLToPath(new URL("./fixtures/pages/late-wheel-animated.html", import.meta.url));
+  const page = await openTarget(await sharedBrowser(), file, 800);
+  try {
+    assert.deepEqual({ y: await page.evaluate(() => scrollY), offTop: offTop(page) }, { y: 0, offTop: false });
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => scrollY), 0);
+  } finally {
+    await page.context().close();
+  }
+});
+
+// A page that moves once more 375 ms after the last wheel, after it looked at rest at the top (seen on macOS: a
+// chart page opened at the top read 12 px down before the measure began). The open must not return before it.
+test("openTarget does not return before a late move after the last wheel", { skip: noBrowser }, async () => {
+  const file = fileURLToPath(new URL("./fixtures/pages/late-wheel.html", import.meta.url));
+  const page = await openTarget(await sharedBrowser(), file, 800);
+  try {
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    assert.equal(offTop(page), false);
+  } finally {
+    await page.context().close();
+  }
+});
+
 test("openTarget marks a page it could not bring back to the top, so the reading says so", { skip: noBrowser }, async () => {
   const file = fileURLToPath(new URL("./fixtures/pages/pinned-down.html", import.meta.url));
   const page = await openTarget(await sharedBrowser(), file, 800);

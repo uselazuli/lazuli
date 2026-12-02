@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Late wheel during an animation</title>
+<style>
+  body { margin: 0; }
+  .tall { height: 3000px; background: linear-gradient(#ffffff, #d0d0d0); }
+  #fade { position: fixed; top: 0; left: 0; width: 200px; height: 40px; background: #2050a0; }
+</style></head>
+<body><div class="tall"></div><div id="fade"></div>
+<script>
+  // A page that moves once more long after the last wheel, while an animation it started is still running:
+  // each wheel restarts a 1500 ms fade, and 900 ms after the last wheel the page scrolls 12 px down. The open
+  // waits for the fade, so the move comes after the return to the top and before the open ends.
+  let timer = 0;
+  let fade = null;
+  addEventListener("wheel", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => scrollBy(0, 12), 900);
+    fade?.cancel();
+    fade = document.getElementById("fade").animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 1500, fill: "forwards" });
+  });
+</script>
+</body></html>

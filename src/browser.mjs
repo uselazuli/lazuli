@@ -11,12 +11,14 @@ export const VIEWPORT_HEIGHT = 900;
 const REVEAL_CAP_MS = 8000;
 const REVEAL_STEP_MS = 100;
 const REVEAL_IDLE_CAP_MS = 5000;
-// Implementation tolerances, not rule thresholds: the scroll is taken as at rest when REST_READS reads of the
-// position REST_STEP_MS apart give one value (read from here, not by page timers, which do not run in a
+// Implementation tolerances, not rule thresholds: the scroll is taken as at rest when the position, read every
+// REST_STEP_MS, has not changed for REST_QUIET_MS (read from here, not by page timers, which do not run in a
 // script-free open; a move too small to change the position read passes for rest); the return to the top is
-// repeated for at most TOP_CAP_MS.
+// repeated for at most TOP_CAP_MS. REST_QUIET_MS is our claim: on a macOS runner a page the open had returned to
+// the top was read 12 px down before the measure began; that the move came after the old rest of three equal reads
+// 40 ms apart (80 ms) is inferred from the log, not observed.
 const REST_STEP_MS = 40;
-const REST_READS = 3;
+const REST_QUIET_MS = 500;
 const TOP_CAP_MS = 3000;
 
 export class BrowserNotFoundError extends Error {
@@ -101,7 +103,8 @@ export async function openBrowser({ launch } = {}) {
 // then for the element to enter the viewport (lazy-load attributes and page-builder wrappers often work this way).
 // Move the mouse, wheel down through the page, return to the top and wait for the downloads. A wheel never
 // asks for more than the room left below: past the end, macOS answers with an elastic bounce that can carry
-// the page off the top again after the return. Returns false when the page could not be brought back to the top.
+// the page off the top again after the return. Returns whether the page wheeled and whether it was brought back
+// to the top.
 async function revealLazyContent(page) {
   await page.mouse.move(1, 1);
   const half = VIEWPORT_HEIGHT / 2;
@@ -127,7 +130,7 @@ async function revealLazyContent(page) {
   // Park the pointer outside the viewport so the top-left element is not measured in :hover.
   await page.mouse.move(-1, -1);
   await page.waitForLoadState("networkidle", { timeout: REVEAL_IDLE_CAP_MS }).catch(() => {});
-  return atTop;
+  return { wheeled, atTop };
 }
 
 // The pages openTarget could not bring back to the top after the reveal pass: they are measured where they are.
@@ -137,17 +140,19 @@ export const OFF_TOP_NOTE = "The page did not come back to the top after the scr
 
 const scrollPos = (page) => page.evaluate(() => [scrollX, scrollY]);
 
-// The scroll position once it has stopped changing (or at end, a Date.now() time).
+// The scroll position once it has stopped changing for REST_QUIET_MS (quiet: true), or where it was at end, a
+// Date.now() time (quiet: false).
 async function scrollAtRest(page, end) {
-  let last = await scrollPos(page);
-  let same = 1;
-  while (same < REST_READS && Date.now() < end) {
+  let pos = await scrollPos(page);
+  let since = Date.now();
+  while (Date.now() - since < REST_QUIET_MS) {
+    if (Date.now() >= end) return { pos, quiet: false };
     await page.waitForTimeout(REST_STEP_MS);
     const now = await scrollPos(page);
-    same = now[0] === last[0] && now[1] === last[1] ? same + 1 : 1;
-    last = now;
+    if (now[0] !== pos[0] || now[1] !== pos[1]) since = Date.now();
+    pos = now;
   }
-  return last;
+  return { pos, quiet: true };
 }
 
 // Back to the top after wheel scrolling: a scroll still moving when the page is sent to the top (an animated
@@ -157,8 +162,8 @@ export async function backToTop(page) {
   const end = Date.now() + TOP_CAP_MS;
   do {
     await page.evaluate(() => scrollTo({ top: 0, left: 0, behavior: "instant" }));
-    const [x, y] = await scrollAtRest(page, end);
-    if (x === 0 && y === 0) return true;
+    const { pos, quiet } = await scrollAtRest(page, end);
+    if (quiet && pos[0] === 0 && pos[1] === 0) return true;
   } while (Date.now() < end);
   return false;
 }
@@ -193,8 +198,16 @@ export async function openTarget(browser, target, width, opts = {}) {
     // A raw open (motion) returns at load: no settle, no reveal pass, no wait for animations.
     if (opts.bare === true) return page;
     await page.waitForTimeout(SETTLE_MS);
-    if (!(await revealLazyContent(page))) offTopPages.add(page);
+    const reveal = await revealLazyContent(page);
     await waitForAnimations(page);
+    // The networkidle and animation waits come after the return to the top: a page the reveal pass wheeled is
+    // read again at the end, and sent back (or marked) if it moved in that time.
+    let atTop = reveal.atTop;
+    if (reveal.wheeled && atTop) {
+      const [x, y] = await scrollPos(page);
+      if (x !== 0 || y !== 0) atTop = await backToTop(page);
+    }
+    if (!atTop) offTopPages.add(page);
     return page;
   } catch (err) {
     await context.close();

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+### Fixed
+
+- Before measuring, the page must stay still at the top for half a second, not 80 ms, and is checked again at the end of the open. A page that moves once more a while after the scroll that loads lazy content (seen on macOS) is brought back to the top before it is read, or the reading says it was not.
+- Opening a page that scrolls, and each motion recording that takes a snapshot or reads gradients, now waits at least half a second at the top. This costs time only; readings do not change.
+
 ## 1.1.0
 
 ### Added

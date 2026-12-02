@@ -1,6 +1,6 @@
 {
   "name": "@uselazuli/cli",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "bin": { "lazuli": "bin/lazuli.mjs" },
   "files": ["bin/", "src/", "rules/", "skills/", "agents/", "templates/", "components/", "policy/", "CHANGELOG.md"],

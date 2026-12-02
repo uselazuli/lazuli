@@ -166,15 +166,19 @@ test("no file under skills/ or templates/ contains an em dash", async () => {
 test("plugin.json points at the skills", async () => {
   const p = JSON.parse(await readFile(join(root, ".claude-plugin", "plugin.json"), "utf8"));
   assert.equal(p.name, "lazuli");
-  assert.equal(p.version, "1.0.5");
+  assert.equal(p.version, "1.1.0");
   assert.ok(p.skills);
 });
 
-test("after install, every rules path an area skill mentions resolves from its folder", async () => {
-  const { mkdtemp, access } = await import("node:fs/promises");
+test("after install, every rules path an area skill mentions resolves from its folder", async (t) => {
+  const { mkdtemp, access, rm } = await import("node:fs/promises");
   const { tmpdir } = await import("node:os");
   const { install } = await import("../src/commands/install.mjs");
   const target = await mkdtemp(join(tmpdir(), "lazuli-paths-"));
+  // install writes its record under LAZULI_HOME: never the real home folder in a test.
+  process.env.LAZULI_HOME = await mkdtemp(join(tmpdir(), "lazuli-home-"));
+  const testHome = process.env.LAZULI_HOME;
+  t.after(() => rm(testHome, { recursive: true, force: true }));
   await install({ target });
   for (const a of kit.areas) {
     await access(join(target, "lazuli", "rules", a.area, "_area.yaml"));
@@ -207,7 +211,7 @@ test("skills do not carry unlabeled numeric ratios", async () => {
 
 const procDir = join(skillsDir, "lazuli", "procedures");
 const agentsDir = join(root, "agents");
-const PROCEDURES = ["create", "improve", "show-options", "review-design", "remember-this", "explain-decisions"];
+const PROCEDURES = ["create", "improve", "components", "show-options", "review-design", "remember-this", "explain-decisions"];
 
 test("each router command section points to an existing procedure file", async () => {
   for (const name of PROCEDURES) {
@@ -250,7 +254,7 @@ test("improve cites no closest rule and sends uncovered identity elements to rem
 });
 
 test("procedures only use flags the CLI has", async () => {
-  const known = new Set(["--moment", "--area", "--json", "--decision", "--piece", "--goal", "--rule", "--measure", "--effect", "--check", "--status", "--width", "--file", "--out", "--project", "--remove", "--target", "--agents-target", "--baseline", "--site", "--task", "--asset", "--size", "--height", "--screens", "--options"]);
+  const known = new Set(["--moment", "--area", "--json", "--decision", "--piece", "--goal", "--rule", "--measure", "--effect", "--check", "--status", "--width", "--file", "--out", "--project", "--remove", "--target", "--agents-target", "--baseline", "--site", "--task", "--asset", "--size", "--height", "--screens", "--options", "--list", "--variant", "--inline", "--into", "--map", "--force", "--name", "--source", "--license", "--use", "--reason", "--kind", "--take", "--avoid"]);
   for (const file of (await walk(procDir)).filter((p) => p.endsWith(".md"))) {
     for (const flag of (await readFile(file, "utf8")).match(/(?<![\w-])--[a-z][a-z-]*/g) ?? []) {
       assert.ok(known.has(flag), `${file}: unknown flag ${flag}`);
@@ -956,4 +960,104 @@ test("the set-goals step names record-decision --rule none for a changed goal", 
 test("the record-break usage lists superseded", async () => {
   const bin = await readFile(join(dirname(fileURLToPath(import.meta.url)), "..", "bin", "lazuli.mjs"), "utf8");
   assert.ok(bin.includes("--status trying|kept|reverted|superseded"));
+});
+
+test("the components procedure exists and names add --list, add, data-primary and record-break", async () => {
+  const text = (await readFile(join(procDir, "components.md"), "utf8")).replace(/\r\n/g, "\n");
+  for (const n of ["add --list", "lazuli add <piece>", "data-primary", "record-break", "lazuli-content-voice", "--status trying", "--status reverted", "measured_by", "overflow-x: clip", "## References", "procedures/create.md", "end of your answer"]) {
+    assert.ok(text.includes(n), `components.md lacks ${n}`);
+  }
+  for (const w of ["1440", "768", "390"]) assert.ok(text.includes(w), `components.md lacks ${w}`);
+  for (const piece of ["hero", "proof", "offer", "cta", "testimonial", "gallery"]) assert.ok(text.includes("`" + piece + "`"), `components.md lacks ${piece}`);
+  assert.ok(text.includes("never applied alone"), "empty measured_by rule");
+});
+
+test("create and improve point to the components procedure in step 5", async () => {
+  for (const n of ["create", "improve"]) {
+    const text = (await readFile(join(procDir, `${n}.md`), "utf8")).replace(/\r\n/g, "\n");
+    const step5 = text.split("\n").find((l) => l.startsWith("5. "));
+    assert.ok(step5 && step5.includes("procedures/components.md"), `${n} step 5`);
+  }
+});
+
+test("the router lists components and the delegate break paragraph names variants", () => {
+  assert.ok(routerText.includes("/lazuli components"), "commands table");
+  const brk = section(routerText, "break-a-rule");
+  assert.ok(/variant/i.test(brk) && brk.includes("--variant"), "break-a-rule names variants");
+  assert.ok(readmeText.includes("`/lazuli components`"), "README names the components procedure");
+});
+
+test("the Brand line description names the optional font role", () => {
+  assert.ok(routerText.includes("(display)") && routerText.includes("(text)"), "router names font roles");
+});
+
+test("components pins the full revert, the single-quote goal warning and the references step before the proposal", async () => {
+  const text = (await readFile(join(procDir, "components.md"), "utf8")).replace(/\r\n/g, "\n");
+  const revert = text.split("\n").find((l) => l.includes("When the check does not pass, revert"));
+  assert.ok(revert, "revert step");
+  assert.ok(revert.includes("lazuli add <piece>") && revert.includes("paste the default markup") && revert.includes("--status reverted"), "revert pastes the default markup back");
+  assert.ok(revert.indexOf("paste the default markup") < revert.indexOf("--status reverted"), "paste before recording reverted");
+  assert.ok(text.includes("a goal name that holds a single quote breaks the command"), "single quote warning");
+  assert.ok(!/as step \d+ says/.test(text), "no pointer to a step number that does not exist");
+  assert.ok(text.indexOf("Let the references lean the choice") < text.indexOf("Propose the piece for the goal"), "references before the proposal");
+});
+
+test("the router description names components", () => {
+  assert.ok(routerText.match(/^description:\s*(.+)$/m)[1].includes("components"));
+});
+
+test("the libraries procedure exists and names record-library, check-licenses, the modes and the MCP independence", async () => {
+  const text = (await readFile(join(procDir, "libraries.md"), "utf8")).replace(/\r\n/g, "\n");
+  for (const n of ["lazuli record-library", "lazuli check-licenses", "record-decision", "--status unblocked", "--reason", "procedures/components.md", "never depends on any MCP server being present", "never chooses a blocked or unknown license", "director", "delegate"]) {
+    assert.ok(text.includes(n), `libraries.md lacks ${n}`);
+  }
+  const commands = text.match(/`lazuli [^`]*`/g) ?? [];
+  assert.ok(commands.some((c) => c.includes("--name '")), "a printed command quotes its values");
+  for (const c of commands) assert.ok(!c.includes('"'), `printed commands use single quotes: ${c}`);
+});
+
+test("create and improve point to the libraries procedure in step 5, beside components", async () => {
+  for (const n of ["create", "improve"]) {
+    const text = (await readFile(join(procDir, `${n}.md`), "utf8")).replace(/\r\n/g, "\n");
+    const step5 = text.split("\n").find((l) => l.startsWith("5. "));
+    assert.ok(step5 && step5.includes("procedures/components.md") && step5.includes("procedures/libraries.md"), `${n} step 5`);
+    assert.ok(/form, dialog or menu/.test(step5), `${n} step 5 names form, dialog or menu`);
+  }
+});
+
+test("the router and README name check-licenses and the libraries procedure", () => {
+  assert.ok(routerText.includes("procedures/libraries.md"), "router points to the libraries procedure");
+  assert.ok(routerText.includes("`check-licenses`"), "router names check-licenses");
+  assert.ok(readmeText.includes("| `check-licenses` |"), "README command table row");
+  const d = routerText.match(/^description:s*(.+)$/m)[1];
+  assert.ok(d.includes("check-licenses"), "router description names check-licenses");
+  const create = section(routerText, "create");
+  assert.ok(create.includes("procedures/components.md") && create.includes("procedures/libraries.md"), "router create summary points to components and libraries");
+});
+
+test("the references procedure exists: three sources, the gallery policy, measure-reference, Take and Avoid, Brand wins", async () => {
+  const text = (await readFile(join(procDir, "references.md"), "utf8")).replace(/\r\n/g, "\n");
+  for (const n of ["## Moodboard", "policy/galleries.yaml", "robots.txt", "never crawls a gallery", "lazuli measure-reference", "--kind gallery", "Take", "Avoid", "director", "delegate", "assumptions", "Brand wins", "said in words", "steer", "never the gallery page", "before measuring", "read again only when"]) {
+    assert.ok(text.includes(n), `references.md lacks ${n}`);
+  }
+  for (const status of ["allowed", "listing-only", "forbidden", "unknown"]) assert.ok(text.includes(`\`${status}\``), `references.md lacks ${status}`);
+  const commands = text.match(/`lazuli [^`]*`/g) ?? [];
+  assert.ok(commands.some((c) => c.includes("--name '")), "a printed command quotes its values");
+  for (const c of commands) assert.ok(!c.includes('"'), `printed commands use single quotes: ${c}`);
+});
+
+test("show-options names references in steps 2 and 4, and components points to the references procedure", async () => {
+  const text = (await readFile(join(procDir, "show-options.md"), "utf8")).replace(/\r\n/g, "\n");
+  const step = (n) => text.split("\n").find((l) => l.startsWith(`${n}. `));
+  const s2 = step(2);
+  assert.ok(s2.includes("## References") && s2.includes("Leans on: <reference name>") && s2.includes("at least two options") && s2.includes("at least one option leans on none") && s2.includes("any HTML comment of the file counts"), "show-options step 2");
+  assert.ok(step(4).includes("name the reference in words next to it"), "show-options step 4");
+  const components = (await readFile(join(procDir, "components.md"), "utf8")).replace(/\r\n/g, "\n");
+  assert.ok(components.split("\n").find((l) => l.includes("Let the references lean the choice")).includes("procedures/references.md"), "components references step");
+});
+
+test("the router's LAZULI.md paragraph lists Libraries, References and Moodboard, and points to the references procedure", () => {
+  const para = routerText.split("\n").find((l) => l.startsWith("`## Product`"));
+  for (const s of ["## Libraries", "## References", "## Moodboard"]) assert.ok(para.includes(`\`${s}\``), `LAZULI.md paragraph lacks ${s}`);
+  assert.ok(routerText.includes("procedures/references.md"), "router points to the references procedure");
 });

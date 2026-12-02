@@ -336,9 +336,14 @@ async function readFileRecords(file) {
 }
 
 // Records of a page, oldest first, [] when there are none. Every written form of the target gives the same file.
+// Records kept under the key of the path as written (Lazuli 1.0, or a capture taken before links were resolved)
+// are read too, so a project reached through a link loses none.
 export async function readRecords(cwd, target) {
-  const found = await readFileRecords(recordFilePath(cwd, targetKey(target, path.resolve(cwd))));
-  return found ? found.records : [];
+  const root = path.resolve(cwd);
+  const keys = [...new Set([targetKey(target, root), targetKey(target, root, false)])];
+  const records = [];
+  for (const key of keys) records.push(...((await readFileRecords(recordFilePath(root, key)))?.records ?? []));
+  return keys.length === 1 ? records : records.sort((x, y) => String(x.at).localeCompare(String(y.at)));
 }
 
 export async function appendRecord({ cwd = process.cwd(), kind, data, beforeWrite }) {

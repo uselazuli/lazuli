@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer, light</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Offer</h1>
+<section data-piece="offer" class="offer" aria-labelledby="offer-title">
+<style>
+section[data-piece="offer"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="offer"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="offer"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/*
+  offer: price and plans, set like a service board. One recommended plan is written up large in the one framed
+  block of the section and carries the one filled button (data-primary); the other plans stay beside it as ruled
+  lines with a plain link each, so the step has one main action and nothing else wears the action color.
+  Type steps on a 1.333 scale from 1rem (the hero's scale): 1, 1.333, 1.777, 2.369, 3.157, 4.209, 5.61 rem.
+  The price of the recommended plan is the largest type of the section: it is what the visitor came to read.
+*/
+section[data-piece="offer"] {
+  --offer-gutter: clamp(1.25rem, 5vw, 5rem);
+  --offer-rule: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  --offer-quiet: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  /* The heading is set a shade off the ink so the button, not the heading, is the strongest mark (RV9). */
+  --offer-heading: color-mix(in oklab, var(--lz-ink) 85%, var(--lz-paper));
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem) var(--offer-gutter) clamp(2.5rem, 6vw, 5rem);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+section[data-piece="offer"] *,
+section[data-piece="offer"] *::before {
+  box-sizing: border-box;
+}
+
+.offer__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  border-bottom: 0.125rem solid var(--offer-rule);
+}
+
+.offer__head {
+  grid-column: 1 / 6;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.offer__eyebrow {
+  position: relative;
+  margin: 0 0 1.25rem;
+  padding-left: 3.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer__eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 2.5rem;
+  height: 0.1875rem;
+  background: var(--lz-action);
+}
+
+.offer__title {
+  max-width: 11ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  color: var(--offer-heading);
+  font-size: 4.209rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The recommended plan: the one framed block, a repair ticket. */
+.offer__pick {
+  grid-column: 8 / -1;
+  grid-row: 1 / -1;
+  align-self: end;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  border: 0.125rem solid var(--lz-ink);
+  border-bottom: 0;
+}
+
+.offer__why {
+  margin: 0 0 1rem;
+  color: var(--offer-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 2.369rem;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.offer__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  margin: 1.25rem 0 0;
+  line-height: 1.4;
+}
+
+.offer__now {
+  font-family: var(--lz-font-display);
+  font-size: 5.61rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.offer__deal {
+  min-width: 0;
+  font-size: 1.333rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.offer__was {
+  color: var(--offer-quiet);
+  text-decoration-thickness: 0.0625em;
+}
+
+/* The discount is set off from the struck old price by a short rule, so the two read as two facts. */
+.offer__off {
+  margin-left: 0.25rem;
+  padding-left: 0.75rem;
+  border-left: 0.125rem solid var(--offer-rule);
+}
+
+/* Read by assistive technology before the old price, which is otherwise shown only by its strike. */
+.offer__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.offer__covers {
+  margin: 2rem 0 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+  border-top: 0.125rem dashed var(--offer-rule);
+}
+
+.offer__covers li {
+  padding: 0.375rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.75rem;
+  min-height: 4.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 0.25rem;
+  background: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.offer__action:hover {
+  background: color-mix(in oklab, var(--lz-action) 82%, var(--lz-ink));
+}
+
+.offer__action:active {
+  background: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  transform: translateY(0.0625rem);
+}
+
+.offer__action:focus-visible,
+.offer__line-action:focus-visible {
+  outline: 0.1875rem solid var(--lz-ink);
+  outline-offset: 0.25rem;
+}
+
+/* The other plans: ruled lines under the heading, each with a plain link to book it. */
+.offer__others {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  align-self: end;
+  min-width: 0;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offer__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 0.125rem solid var(--offer-rule);
+  line-height: 1.4;
+}
+
+.offer__line-name {
+  margin: 0;
+  text-wrap: balance;
+  font-family: var(--lz-font-display);
+  font-size: 1.777rem;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.offer__line-price {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 1.777rem;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.offer__line-covers {
+  grid-column: 1 / -1;
+  max-width: 40ch;
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer__line-action {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-block;
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  padding: 0.125rem 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration-color: var(--offer-rule);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.offer__line-action:hover {
+  text-decoration-color: currentColor;
+}
+
+.offer__line-action:active {
+  color: var(--offer-quiet);
+  text-decoration-thickness: 0.25rem;
+}
+
+@media (max-width: 64rem) {
+  .offer__frame {
+    grid-template-rows: none;
+  }
+
+  .offer__head {
+    grid-column: 1 / -1;
+    margin-bottom: 2.5rem;
+  }
+
+  .offer__pick {
+    grid-column: 1 / 10;
+    grid-row: auto;
+    border-bottom: 0.125rem solid var(--lz-ink);
+  }
+
+  .offer__title {
+    font-size: 3.157rem;
+  }
+
+  .offer__now {
+    font-size: 4.209rem;
+  }
+
+  .offer__line-name,
+  .offer__line-price {
+    font-size: 1.333rem;
+  }
+
+  .offer__action {
+    display: inline-flex;
+    width: auto;
+    max-width: 100%;
+    padding-inline: 2.5rem;
+  }
+
+  .offer__others {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .offer__title {
+    font-size: 3.157rem;
+    line-height: 1.3;
+  }
+
+  .offer__head {
+    margin-bottom: 2rem;
+  }
+
+  .offer__pick,
+  .offer__others {
+    grid-column: 1 / -1;
+  }
+
+  /* On a phone the ticket keeps its ink rules above and below and gives its sides to the text. */
+  .offer__pick {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+
+  /* The ticket's bottom rule is the top rule of the first other plan. */
+  .offer__others {
+    margin-top: 0;
+  }
+
+  .offer__line:first-child {
+    border-top: 0;
+  }
+
+  .offer__name {
+    font-size: 1.777rem;
+  }
+
+  .offer__now {
+    font-size: 4.209rem;
+  }
+
+  .offer__others {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer__deal {
+    font-size: 1rem;
+  }
+
+  .offer__action {
+    display: flex;
+    width: 100%;
+    min-height: 3.5rem;
+  }
+
+  .offer__line-name,
+  .offer__line-price {
+    font-size: 1.333rem;
+  }
+}
+</style>
+  <div class="offer__frame">
+    <div class="offer__head">
+      <p class="offer__eyebrow">Three services, priced before we start</p>
+      <h2 class="offer__title" id="offer-title">Most bikes need the full service</h2>
+    </div>
+    <article class="offer__pick" aria-labelledby="offer-plan-2">
+      <p class="offer__why">What we recommend for a bike ridden every week</p>
+      <h3 class="offer__name" id="offer-plan-2">Full service</h3>
+      <p class="offer__price">
+        <span class="offer__now">$96</span>
+        <span class="offer__deal"><span class="offer__hidden">was </span><s class="offer__was">$120</s> <span class="offer__off">20% off until 28 February 2027</span></span>
+      </p>
+      <a class="offer__action" href="#book-full" data-primary>Book a full service</a>
+      <ul class="offer__covers">
+        <li>Both wheels trued and the spokes tensioned</li>
+        <li>Brakes bled or new cables, with new pads</li>
+        <li>Chain and cassette cleaned, chain replaced if worn</li>
+        <li>A test ride before you collect it</li>
+      </ul>
+    </article>
+    <ul class="offer__others">
+      <li class="offer__line">
+        <h3 class="offer__line-name">Safety check</h3>
+        <p class="offer__line-price">$35</p>
+        <p class="offer__line-covers">Brakes, tyres and gears checked and adjusted while you wait.</p>
+        <a class="offer__line-action" href="#book-check">Book a safety check</a>
+      </li>
+      <li class="offer__line">
+        <h3 class="offer__line-name">Overhaul</h3>
+        <p class="offer__line-price">$240</p>
+        <p class="offer__line-covers">The bike taken apart, every bearing cleaned or replaced, and rebuilt.</p>
+        <a class="offer__line-action" href="#book-overhaul">Book an overhaul</a>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Piece hypotheses to validate with people
+
+The effect each piece aims for. An effect is a hypothesis, not a measure: the rules a piece names are measured by `check-design`, but whether people feel the effect is judged only by a separate reviewer, the blind test and tests with people from the audience. No row holds a cutoff, and none will.
+
+| ID | Principle | Candidate limit | How to validate |
+|---|---|---|---|
+| CH1 | hero: one element leads the first view and the visitor knows in one look what the page is about | none: an effect is validated by people, never by a measurer | A five second test with people from the audience on a page with the hero and on the same page with a generic opening: "what is this page about?" and "where did you look first?"; the blind test compares the two pages |
+| CH2 | proof: the visitor reads the proof as evidence about real people or a real product, not as decoration | none: an effect is validated by people, never by a measurer | Ask people from the audience "are these real customers?" and "where does this number come from?" on the page with the proof, and compare the answers with a page where the same proof is set as decoration |
+| CH3 | offer: the visitor sees what they pay, what they get and which option the brand recommends, without hunting | none: an effect is validated by people, never by a measurer | A task test with people from the audience: "which plan does the brand recommend, and what does it cost?", timed, with the path each person took |
+| CH4 | cta: the next step is obvious and named by its outcome | none: an effect is validated by people, never by a measurer | Ask people from the audience "what would you do next on this page, and what do you get when you do it?" and compare with a generic call to action band |
+| CH5 | testimonial: one real person's words, read in full and believed | none: an effect is validated by people, never by a measurer | Ask people from the audience to retell the quote and say whether they believe it came from a real customer, against a centered card with stars holding the same words |
+| CH6 | gallery: the work is seen at the scale it deserves, with a beat instead of a uniform grid | none: an effect is validated by people, never by a measurer | Scroll recordings and a reviewer question, "does the gallery have a beat or does it repeat?", on the gallery and on a uniform grid of the same work, with none, one and many items |

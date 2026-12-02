@@ -2,10 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><title>Brand present</title>
 <style>
   body { margin: 0; font: 16px/1.5 sans-serif; background: #ffffff; color: #111111; }
-  .hero { background: #23399a; color: #ffffff; height: 700px; padding: 40px; }
+  /* The Brand block holds no text: glyphs are drawn by each system's own fonts and smoothing, so text on it
+     would change its share from one system to the next. 1000 by 780 px of a 1000 by 900 px view. */
+  .hero { background: #23399a; height: 780px; }
   h1 { margin: 0; font-size: 44px; }
 </style></head>
 <body>
-  <div class="hero"><h1>Baked every morning</h1><p>Bread from the corner oven.</p></div>
-  <p>More below.</p>
+  <div class="hero"></div>
+  <h1>Baked every morning</h1><p>Bread from the corner oven.</p>
 </body></html>

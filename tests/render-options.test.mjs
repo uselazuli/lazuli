@@ -9,6 +9,9 @@ import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 import { droppedLine, optionLabel, renderOptions, screensNote } from "../src/commands/render-options.mjs";
 import { openTarget } from "../src/browser.mjs";
 import { measureLayout } from "../src/measure/layout.mjs";
+import { distance, storedSignature } from "../src/measure/signature.mjs";
+import { compareOptions, signatureAt } from "../src/commands/compare-designs.mjs";
+import { measureReference } from "../src/commands/measure-reference.mjs";
 import { evaluate } from "../src/report/evaluate.mjs";
 import { MEASURERS } from "../src/measure/registry.mjs";
 
@@ -395,4 +398,111 @@ test("the sheet label names the UR3 pair", () => {
   assert.deepEqual(lines.slice(1, 4), ["declared UR3; hints UR2", `UR3 pair: ${detail}`, "crop note"]);
   // Without a UC9 reading there is no pair line.
   assert.ok(!optionLabel(layout, [{ ruleId: "UR3", level: "hint" }]).some((l) => l.startsWith("UR3 pair:")));
+});
+
+// An option can lean on a reference: the sheet reads compare-designs' structure distance (H1) from the signature
+// measure-reference stored, and the palette overlap within GR10's maxDeltaE, from rule data.
+const graphicRules = parse(await fs.readFile(new URL("../rules/graphic/review.yaml", import.meta.url), "utf8"));
+const gr10 = (Array.isArray(graphicRules) ? graphicRules : graphicRules.rules).find((r) => r.id === "GR10");
+// The template's own comment comes first, as in an option made from it; Leans on sits in a second comment.
+const templateComment = (await fs.readFile(template, "utf8")).match(/<!--[\s\S]*?-->/)[0];
+const blackOption = (comment) =>
+  `<!doctype html><html><head><meta charset="utf-8"><title>Option</title>\n${templateComment}\n<!-- ${comment} -->\n<style>html, body { margin: 0; background: #000; }</style></head>\n<body><div data-block="image" style="width: 600px; height: 400px; background: #000;"></div></body></html>\n`;
+const LEAN_PREFIXES = ["Leans on", "structure distance", "palette overlap", "no page reading", "no structure reading"];
+
+async function leaningProject() {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli leaning "));
+  made.push(cwd);
+  const folder = path.join(cwd, "options");
+  await fs.mkdir(folder);
+  const comments = [
+    "Option 1. UC1, UG1.\n     Leans on: Calm editorial",
+    "Option 2. UC2.\n     Leans on: night photo",
+    "Option 3. UC3.\n     Leans on: Loud poster",
+    "Option 4. UC4.\n     Leans on: Old reading",
+    "Option 5. UC5.",
+    "Option 6. UC6.",
+  ];
+  for (const [i, c] of comments.entries()) await fs.writeFile(path.join(folder, `option-${i + 1}.html`), blackOption(c));
+  const entry = (name, source, kind, key) => `- Reference: ${name}\n  - Source: ${source}\n  - Kind: ${kind}\n  - Measured: .lazuli/references/${key}.json\n`;
+  await fs.writeFile(
+    path.join(cwd, "LAZULI.md"),
+    `# LAZULI.md\n\n## References\n\n${entry("Calm editorial", "https://example.com", "site", "calm-editorial")}${entry("Night photo", "moodboard/night.png", "moodboard", "night-photo")}${entry("Old reading", "https://example.org", "site", "old-reading")}`,
+  );
+  // The stored signature is the first option's own, so the distance is 0.
+  const signature = await signatureAt(await sharedBrowser(), path.join(folder, "option-1.html"), 1440, cwd, 900);
+  const refs = path.join(cwd, ".lazuli", "references");
+  await fs.mkdir(refs, { recursive: true });
+  const write = (key, body) => fs.writeFile(path.join(refs, `${key}.json`), JSON.stringify(body));
+  await write("calm-editorial", { name: "Calm editorial", source: "https://example.com", kind: "site", height: 900, widths: { 1440: { palette: [{ hex: "#0a0a0a", share: 1 }], signature } }, notMeasured: [] });
+  await write("night-photo", { name: "Night photo", source: "moodboard/night.png", kind: "moodboard", palette: [{ hex: "#ff0000", share: 1 }], aspect: 1.5, notMeasured: ["type"] });
+  // A reading stored before the signature was kept.
+  await write("old-reading", { name: "Old reading", source: "https://example.org", kind: "site", widths: { 1440: { emptySpace: 0.5 } }, notMeasured: [] });
+  return { cwd, signature };
+}
+
+test("an option that leans on a reference gets the reference lines, from any comment; an unknown name is a note", { skip: noBrowser }, async () => {
+  const { cwd } = await leaningProject();
+  const r = await renderOptions({ folder: "options", cwd, browser: await sharedBrowser(), rules: [...stubs, gr10] });
+  const at = (file) => r.options.find((o) => o.file === file);
+  const lean = (file) => at(file).leansOn.lines["1440"];
+  const d = gr10.threshold.maxDeltaE;
+  assert.deepEqual(lean("option-1.html"), ["Leans on: Calm editorial", "structure distance 0 from Calm editorial (H1)", `palette overlap 100% of the first-view colors within Delta E ${d} of Calm editorial`]);
+  assert.deepEqual(lean("option-2.html"), ["Leans on: Night photo", "no page reading of Night photo at 1440 px", `palette overlap 0% of the first-view colors within Delta E ${d} of Night photo`]);
+  assert.deepEqual(lean("option-3.html"), ['Leans on "Loud poster", which is not under ## References.']);
+  assert.deepEqual(lean("option-4.html"), ["Leans on: Old reading", "no structure reading of Old reading at 1440 px"]);
+  // The lines close the sheet label.
+  const o1 = at("option-1.html");
+  assert.deepEqual(optionLabel(o1.measures["1440"], o1.findings, o1.notes["1440"], null, null, lean("option-1.html")).slice(-3), lean("option-1.html"));
+  for (const f of ["option-5.html", "option-6.html"]) assert.equal(at(f).leansOn, null, f);
+  // options.json keeps the readings, not the label text.
+  const json = JSON.parse(await fs.readFile(r.jsonPath, "utf8"));
+  assert.deepEqual(json.options[0].leansOn, { name: "Calm editorial", distance: { 1440: 0 }, paletteOverlap: { 1440: 100 } });
+  assert.deepEqual(json.options[2].leansOn, { name: "Loud poster", distance: { 1440: null }, paletteOverlap: { 1440: null } });
+  assert.equal(json.options[4].leansOn, null);
+});
+
+test("options with no Leans on line get no reference lines and no leansOn", { skip: noBrowser }, async () => {
+  const r = await renderSix();
+  for (const o of r.options) {
+    assert.equal(o.leansOn, null, o.file);
+    const label = optionLabel(o.measures["1440"], o.findings, o.notes["1440"], null, null, o.leansOn?.lines?.["1440"]);
+    assert.ok(!label.some((l) => LEAN_PREFIXES.some((p) => l.startsWith(p))), `${o.file}: ${label.join(" | ")}`);
+  }
+});
+
+test("the palette overlap reads maxDeltaE from GR10's rule data", { skip: noBrowser }, async () => {
+  const { cwd } = await leaningProject();
+  const tight = { ...gr10, threshold: { ...gr10.threshold, maxDeltaE: 2 } };
+  const r = await renderOptions({ folder: "options", cwd, browser: await sharedBrowser(), rules: [...stubs, tight] });
+  const o = r.options.find((x) => x.file === "option-1.html");
+  assert.equal(o.leansOn.lines["1440"].at(-1), "palette overlap 0% of the first-view colors within Delta E 2 of Calm editorial");
+  assert.equal(o.leansOn.paletteOverlap["1440"], 0);
+});
+
+test("a sheet at another height says the reference was read at its own height", { skip: noBrowser }, async () => {
+  const { cwd, signature } = await leaningProject();
+  const r = await renderOptions({ folder: "options", cwd, browser: await sharedBrowser(), rules: [...stubs, gr10], height: 844 });
+  const own = await signatureAt(await sharedBrowser(), path.join(cwd, "options", "option-1.html"), 1440, cwd, 844);
+  const v = distance(own, storedSignature(signature)).value;
+  assert.equal(r.options[0].leansOn.lines["1440"][1], `structure distance ${v} from Calm editorial (H1); Calm editorial was read 900 px tall, this sheet 844 px`);
+});
+
+test("the distance from a measured reference is compare-designs' distance for the same page", { skip: noBrowser }, async () => {
+  const { cwd } = await leaningProject();
+  const page = path.join(cwd, "reference.html");
+  await fs.copyFile(fileURLToPath(new URL("./fixtures/pages/rhythm-sequence.html", import.meta.url)), page);
+  const browser = await sharedBrowser();
+  await measureReference({ target: "reference.html", name: "Calm editorial", widths: [1440], cwd, browser });
+  const r = await renderOptions({ folder: "options", cwd, browser, rules: [...stubs, gr10] });
+  const c = await compareOptions({ folder: path.join(cwd, "options"), baseline: page, widths: [1440], height: 900, cwd, out: path.join(cwd, ".lazuli", "compare.json"), browser });
+  const option = r.options.find((o) => o.file === "option-1.html");
+  assert.equal(option.leansOn.distance["1440"], c.options.find((o) => o.file === "option-1.html").widths[0].value);
+});
+
+test("a stored signature with its nulls dropped reads them as null, never NaN", () => {
+  const full = { sections: [{ heightVh: 100, density: null, scale: 2 }], centered: false, uniformGrid: false, textRatio: null, areaRatio: 2, emptyShare: 0.5, emptySpread: null, focal: null };
+  const stored = { sections: [{ heightVh: 100, scale: 2 }], centered: false, uniformGrid: false, areaRatio: 2, emptyShare: 0.5 };
+  assert.deepEqual(storedSignature(stored), full);
+  assert.equal(distance(full, storedSignature(stored)).value, 0);
 });

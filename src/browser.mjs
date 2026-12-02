@@ -11,6 +11,13 @@ export const VIEWPORT_HEIGHT = 900;
 const REVEAL_CAP_MS = 8000;
 const REVEAL_STEP_MS = 100;
 const REVEAL_IDLE_CAP_MS = 5000;
+// Implementation tolerances, not rule thresholds: the scroll is taken as at rest when REST_READS reads of the
+// position REST_STEP_MS apart give one value (read from here, not by page timers, which do not run in a
+// script-free open; a move too small to change the position read passes for rest); the return to the top is
+// repeated for at most TOP_CAP_MS.
+const REST_STEP_MS = 40;
+const REST_READS = 3;
+const TOP_CAP_MS = 3000;
 
 export class BrowserNotFoundError extends Error {
   constructor(cause) {
@@ -68,12 +75,21 @@ export function resolveTarget(target, cwd = process.cwd()) {
   return url;
 }
 
+// Every channel starts with software raster and compositing, so every machine draws through one path. Seen on a
+// macOS runner: two runs on one page read a gradient's steps and a symbol's edge contrast differently, and those
+// readings matched the values Chrome gives when it rasterizes on a GPU, not in software; that the GPU caused the
+// difference is inferred, not watched. --disable-gpu and not only --disable-gpu-rasterization: compositing (where
+// screenshots come from) and a page's own canvas follow their own switches and would stay on the GPU.
+// No --enable-features or --disable-features here: Chrome keeps only the last one, which would drop
+// playwright's own list.
+export const LAUNCH_ARGS = Object.freeze(["--disable-gpu"]);
+
 export async function openBrowser({ launch } = {}) {
-  const doLaunch = launch ?? ((channel) => chromium.launch({ channel }));
+  const doLaunch = launch ?? ((channel, args) => chromium.launch({ channel, args }));
   let lastError;
   for (const channel of CHANNELS) {
     try {
-      return await doLaunch(channel);
+      return await doLaunch(channel, [...LAUNCH_ARGS]);
     } catch (err) {
       lastError = err; // try the next channel
     }
@@ -83,12 +99,15 @@ export async function openBrowser({ launch } = {}) {
 
 // Lazy content (backgrounds, images, scroll reveals) often waits for a real user input and
 // then for the element to enter the viewport (lazy-load attributes and page-builder wrappers often work this way).
-// Move the mouse, wheel down through the page, return to the top and wait for the downloads.
+// Move the mouse, wheel down through the page, return to the top and wait for the downloads. A wheel never
+// asks for more than the room left below: past the end, macOS answers with an elastic bounce that can carry
+// the page off the top again after the return. Returns false when the page could not be brought back to the top.
 async function revealLazyContent(page) {
   await page.mouse.move(1, 1);
   const half = VIEWPORT_HEIGHT / 2;
   const end = Date.now() + REVEAL_CAP_MS;
   let stalled = 0;
+  let wheeled = false;
   while (Date.now() < end && stalled < 3) {
     const { y, max } = await page.evaluate(() => ({
       y: scrollY,
@@ -96,15 +115,52 @@ async function revealLazyContent(page) {
     }));
     if (y >= max - 1) break;
     const before = y;
-    await page.mouse.wheel(0, half);
+    await page.mouse.wheel(0, Math.min(half, max - y));
+    wheeled = true;
     await page.waitForTimeout(REVEAL_STEP_MS);
     // Three steps without movement: the page does not scroll (an inner scroller, overflow hidden).
     stalled = (await page.evaluate(() => scrollY)) === before ? stalled + 1 : 0;
   }
-  await page.evaluate(() => scrollTo({ top: 0, left: 0, behavior: "instant" }));
+  let atTop = true;
+  if (wheeled) atTop = await backToTop(page);
+  else await page.evaluate(() => scrollTo({ top: 0, left: 0, behavior: "instant" }));
   // Park the pointer outside the viewport so the top-left element is not measured in :hover.
   await page.mouse.move(-1, -1);
   await page.waitForLoadState("networkidle", { timeout: REVEAL_IDLE_CAP_MS }).catch(() => {});
+  return atTop;
+}
+
+// The pages openTarget could not bring back to the top after the reveal pass: they are measured where they are.
+const offTopPages = new WeakSet();
+export const offTop = (page) => offTopPages.has(page);
+export const OFF_TOP_NOTE = "The page did not come back to the top after the scroll that loads lazy content; it was measured where it was.";
+
+const scrollPos = (page) => page.evaluate(() => [scrollX, scrollY]);
+
+// The scroll position once it has stopped changing (or at end, a Date.now() time).
+async function scrollAtRest(page, end) {
+  let last = await scrollPos(page);
+  let same = 1;
+  while (same < REST_READS && Date.now() < end) {
+    await page.waitForTimeout(REST_STEP_MS);
+    const now = await scrollPos(page);
+    same = now[0] === last[0] && now[1] === last[1] ? same + 1 : 1;
+    last = now;
+  }
+  return last;
+}
+
+// Back to the top after wheel scrolling: a scroll still moving when the page is sent to the top (an animated
+// wheel still running, a smooth scroller's easing, an elastic bounce) can carry it off the top again, so the return
+// is repeated until the position read stays at the top, for at most TOP_CAP_MS. Returns false when it did not.
+export async function backToTop(page) {
+  const end = Date.now() + TOP_CAP_MS;
+  do {
+    await page.evaluate(() => scrollTo({ top: 0, left: 0, behavior: "instant" }));
+    const [x, y] = await scrollAtRest(page, end);
+    if (x === 0 && y === 0) return true;
+  } while (Date.now() < end);
+  return false;
 }
 
 // A DevTools protocol session for the page (Chromium only). The context closing detaches it.
@@ -137,7 +193,7 @@ export async function openTarget(browser, target, width, opts = {}) {
     // A raw open (motion) returns at load: no settle, no reveal pass, no wait for animations.
     if (opts.bare === true) return page;
     await page.waitForTimeout(SETTLE_MS);
-    await revealLazyContent(page);
+    if (!(await revealLazyContent(page))) offTopPages.add(page);
     await waitForAnimations(page);
     return page;
   } catch (err) {

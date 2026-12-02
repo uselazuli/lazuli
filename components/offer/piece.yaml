@@ -1,0 +1,18 @@
+id: offer
+name: Offer
+effect: The visitor sees what they pay, what they get and which option the brand recommends, without hunting.
+hypothesis: CH3
+rules: [RV9, UR3, TC3, CR13, XF4, CR1, CR2, AO3, RV2]
+tokens: [ink, paper, action, action-ink, font-display, font-text]
+slots: [eyebrow, headline, plan-2-why, plan-2-name, plan-2-price, plan-2-old-price, was-label, plan-2-discount, plan-2-item-1, plan-2-item-2, plan-2-item-3, plan-2-item-4, plan-2-action-label, plan-2-action-href, plan-1-name, plan-1-price, plan-1-covers, plan-1-action-label, plan-1-action-href, plan-3-name, plan-3-price, plan-3-covers, plan-3-action-label, plan-3-action-href]
+defaults:
+  scale-ratio: { value: 1.333, source: "(our claim)" }
+expected:
+  fail: []
+  hint: []
+variants:
+  - id: offer-equals
+    breaks: RV9
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (RV9 at level break: no plan carries data-primary and no action leads), plus a separate reviewer: can a visitor still tell what each plan costs and covers?"
+    measured_by: [RV9]

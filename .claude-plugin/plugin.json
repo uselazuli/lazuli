@@ -1,6 +1,6 @@
 {
   "name": "lazuli",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "A design kit for AI agents. Every piece is a hypothesis about the effect it causes on people. The kit measures what it can on the rendered screen and leaves the effect itself to a separate reviewer or a test with people. Rules can be broken on purpose, with the intended effect declared before and the check for it planned when the break is logged.",
   "skills": "./skills"
 }

@@ -1,7 +1,8 @@
 import { access, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { join } from "node:path";
-import { DEFAULT_KIT, defaultTarget, listAgents, listSkills, resolveAgentsTarget } from "./install.mjs";
+import { homedir } from "node:os";
+import { join, resolve } from "node:path";
+import { DEFAULT_KIT, defaultTarget, installsFile as recordFile, listAgents, listSkills, readInstalls, resolveAgentsTarget } from "./install.mjs";
 
 // Read only: doctor reads files and starts the browser once to find its path, makes no network call and writes no
 // file. src/browser.mjs is imported only after playwright-core loads, since it imports playwright-core itself.
@@ -91,26 +92,74 @@ async function browserCheck(playwrightOk, launch) {
   }
 }
 
-async function installCheck(kitRoot, target) {
-  const agentsDir = resolveAgentsTarget({ target }).dir;
-  const skills = await listSkills(kitRoot);
-  const agents = await listAgents(kitRoot);
+// The kit's skills and agents found in one skills folder and one agents folder: what is missing, and the lines
+// that say so.
+async function folderInstall(skills, agents, target, agentsDir) {
   const missingSkills = [];
   for (const s of skills) if (!(await exists(join(target, s, "SKILL.md")))) missingSkills.push(s);
   const missingAgents = [];
   for (const a of agents) if (!(await exists(join(agentsDir, a)))) missingAgents.push(a);
-  const ok = missingSkills.length === 0 && missingAgents.length === 0;
   const parts = [];
   if (missingSkills.length > 0) parts.push(`${missingSkills.length} of ${skills.length} skills missing in ${target}`);
   if (missingAgents.length > 0) parts.push(`${missingAgents.length} of ${agents.length} agents missing in ${agentsDir}`);
-  return {
-    name: "install",
-    required: true,
-    ok,
-    detail: ok ? `Installed for Claude Code: ${skills.length} skills in ${target}, ${agents.length} agents in ${agentsDir}` : `Not installed for Claude Code: ${parts.join("; ")}`,
-    missing: [...missingSkills, ...missingAgents],
-    fix: "Run lazuli install (it copies the skills to ~/.claude/skills and the agents to ~/.claude/agents).",
-  };
+  return { ok: parts.length === 0, parts, missing: [...missingSkills, ...missingAgents] };
+}
+
+const samePath = (a, b) => {
+  const n = (p) => (process.platform === "win32" ? resolve(p).toLowerCase() : resolve(p));
+  return n(a) === n(b);
+};
+
+// Claude Code's own list of installed plugins ({ plugins: { "<name>@<marketplace>": [{ installPath, ... }] } }),
+// read only: true when one entry's installPath is the kit root, false when none is, null when it cannot be read.
+async function listedAsPlugin(pluginsFile, kitRoot) {
+  try {
+    const { plugins } = JSON.parse(await readFile(pluginsFile, "utf8"));
+    if (plugins === null || typeof plugins !== "object") return null;
+    return Object.values(plugins).some((list) => Array.isArray(list) && list.some((e) => typeof e?.installPath === "string" && samePath(e.installPath, kitRoot)));
+  } catch {
+    return null;
+  }
+}
+
+// Looks, in order, at every install recorded by lazuli install, the default folder, and the kit as a Claude Code
+// plugin. A folder is named only when it was recorded, is the default, or is listed by Claude Code.
+async function installCheck(kitRoot, target, installsFile, pluginsFile) {
+  const skills = await listSkills(kitRoot);
+  const agents = await listAgents(kitRoot);
+  const fixes = ["Run lazuli install (it copies the skills to ~/.claude/skills and the agents to ~/.claude/agents)."];
+  const arg = (p) => (/\s/.test(p) ? `"${p}"` : p);
+  const installed = (found, detail) => ({ name: "install", required: true, ok: true, detail, found, missing: [] });
+  const notFound = [];
+
+  const record = await readInstalls(installsFile);
+  if (record.error) notFound.push(`the install record ${installsFile} could not be read`);
+  else if (record.entries.length === 0) notFound.push(record.dropped > 0 ? `the install record ${installsFile} holds no readable entry` : `no install recorded in ${installsFile}`);
+  for (const e of record.entries ?? []) {
+    const r = await folderInstall(skills, agents, e.target, e.agentsDir);
+    const how = `found in ${installsFile}, recorded by lazuli install`;
+    if (r.ok) return installed({ how: "recorded", target: e.target, agentsDir: e.agentsDir }, `Installed for Claude Code: ${skills.length} skills in ${e.target}, ${agents.length} agents in ${e.agentsDir} (${how})`);
+    notFound.push(`recorded in ${installsFile}: ${r.parts.join(", ")}`);
+    // An install made with --target (or --agents-target) is repaired with the same options.
+    if (!samePath(e.target, target)) {
+      const agentsOption = samePath(e.agentsDir, resolveAgentsTarget({ target: e.target }).dir) ? "" : ` --agents-target ${arg(e.agentsDir)}`;
+      fixes.push(`For the install recorded in ${e.target}, run lazuli install --target ${arg(e.target)}${agentsOption}.`);
+    }
+  }
+
+  const agentsDir = resolveAgentsTarget({ target }).dir;
+  const atDefault = await folderInstall(skills, agents, target, agentsDir);
+  if (atDefault.ok) return installed({ how: "default", target, agentsDir }, `Installed for Claude Code: ${skills.length} skills in ${target}, ${agents.length} agents in ${agentsDir} (found in the default folder)`);
+  if (!(record.entries ?? []).some((e) => samePath(e.target, target) && samePath(e.agentsDir, agentsDir))) notFound.push(...atDefault.parts);
+
+  if (await exists(join(kitRoot, ".claude-plugin", "plugin.json"))) {
+    const listed = await listedAsPlugin(pluginsFile, kitRoot);
+    const root = resolve(kitRoot);
+    if (listed) return installed({ how: "plugin", target: root }, `Installed for Claude Code as a plugin: ${skills.length} skills and ${agents.length} agents in ${root} (listed by Claude Code in ${pluginsFile})`);
+    notFound.push(listed === null ? `Claude Code's plugin list ${pluginsFile} could not be read` : `the kit is not listed as a plugin in ${pluginsFile}`);
+  }
+
+  return { name: "install", required: true, ok: false, detail: `Not installed for Claude Code: ${notFound.join("; ")}`, missing: atDefault.missing, fix: fixes.join(" ") };
 }
 
 async function projectCheck(cwd) {
@@ -129,6 +178,8 @@ export async function doctor({
   cwd = process.cwd(),
   kitRoot = DEFAULT_KIT,
   target = defaultTarget(),
+  installsFile = recordFile(),
+  pluginsFile = join(homedir(), ".claude", "plugins", "installed_plugins.json"),
   nodeVersion = process.versions.node,
   loadPlaywright = () => import("playwright-core"),
   launch,
@@ -136,7 +187,7 @@ export async function doctor({
   const node = await nodeCheck(kitRoot, nodeVersion);
   const playwright = await playwrightCheck(loadPlaywright);
   const browser = await browserCheck(playwright.ok, launch);
-  const checks = [node, playwright, browser, await installCheck(kitRoot, target), await projectCheck(cwd)];
+  const checks = [node, playwright, browser, await installCheck(kitRoot, target, installsFile, pluginsFile), await projectCheck(cwd)];
   for (const c of checks) if (c.ok) delete c.fix;
   return { ok: checks.every((c) => c.ok || !c.required), checks };
 }

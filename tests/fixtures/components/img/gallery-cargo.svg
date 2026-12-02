@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>Drawing of a cargo bike with an orange front box and new red disc brakes</title>
+<rect width="1200" height="900" fill="#c8dcc7"/>
+<rect x="80" y="120" width="260" height="300" fill="#e8efe3"/>
+<rect x="100" y="140" width="220" height="260" fill="#a9c6b4"/>
+<rect y="700" width="1200" height="200" fill="#7a9a7c"/>
+<g stroke="#6b737c" stroke-width="1.5"><line x1="269" y1="633.3" x2="374.6" y2="630"/><line x1="266.7" y1="636.9" x2="363.3" y2="679.7"/><line x1="263" y1="639.1" x2="331.5" y2="719.6"/><line x1="258.8" y1="639.5" x2="285.5" y2="741.7"/><line x1="254.8" y1="638.1" x2="234.5" y2="741.7"/><line x1="251.8" y1="635" x2="188.5" y2="719.6"/><line x1="250.4" y1="630.9" x2="156.7" y2="679.7"/><line x1="251" y1="626.7" x2="145.4" y2="630"/><line x1="253.3" y1="623.1" x2="156.7" y2="580.3"/><line x1="257" y1="620.9" x2="188.5" y2="540.4"/><line x1="261.2" y1="620.5" x2="234.5" y2="518.3"/><line x1="265.2" y1="621.9" x2="285.5" y2="518.3"/><line x1="268.2" y1="625" x2="331.5" y2="540.4"/><line x1="269.6" y1="629.1" x2="363.3" y2="580.3"/></g>
+<circle cx="260" cy="630" r="114.6" fill="none" stroke="#22262b" stroke-width="10.8"/>
+<circle cx="260" cy="630" r="105.4" fill="none" stroke="#a9b0b7" stroke-width="3.8"/>
+<circle cx="260" cy="630" r="10.8" fill="#2d3238"/>
+<g stroke="#6b737c" stroke-width="1.9"><line x1="942" y1="604.4" x2="1082.8" y2="600"/><line x1="939.4" y1="608.7" x2="1071.2" y2="658.5"/><line x1="935.4" y1="611.6" x2="1038" y2="708"/><line x1="930.5" y1="612.8" x2="988.5" y2="741.2"/><line x1="925.6" y1="612" x2="930" y2="752.8"/><line x1="921.3" y1="609.4" x2="871.5" y2="741.2"/><line x1="918.4" y1="605.4" x2="822" y2="708"/><line x1="917.2" y1="600.5" x2="788.8" y2="658.5"/><line x1="918" y1="595.6" x2="777.2" y2="600"/><line x1="920.6" y1="591.3" x2="788.8" y2="541.5"/><line x1="924.6" y1="588.4" x2="822" y2="492"/><line x1="929.5" y1="587.2" x2="871.5" y2="458.8"/><line x1="934.4" y1="588" x2="930" y2="447.2"/><line x1="938.7" y1="590.6" x2="988.5" y2="458.8"/><line x1="941.6" y1="594.6" x2="1038" y2="492"/><line x1="942.8" y1="599.5" x2="1071.2" y2="541.5"/></g>
+<circle cx="930" cy="600" r="152.8" fill="none" stroke="#22262b" stroke-width="14.4"/>
+<circle cx="930" cy="600" r="140.6" fill="none" stroke="#a9b0b7" stroke-width="5"/>
+<circle cx="930" cy="600" r="14.4" fill="#2d3238"/>
+<path d="M150 470 L520 470 L500 620 L190 620 Z" fill="#e08a2c"/>
+<path d="M150 470 L520 470 L515 500 L156 500 Z" fill="#c06f1c"/>
+<line x1="260" y1="630" x2="560" y2="640" stroke="#2f3f63" stroke-width="22" stroke-linecap="round"/>
+<line x1="560" y1="640" x2="700" y2="380" stroke="#2f3f63" stroke-width="24" stroke-linecap="round"/>
+<line x1="560" y1="640" x2="930" y2="600" stroke="#2f3f63" stroke-width="18" stroke-linecap="round"/>
+<line x1="700" y1="380" x2="930" y2="600" stroke="#2f3f63" stroke-width="18" stroke-linecap="round"/>
+<line x1="520" y1="470" x2="560" y2="300" stroke="#2f3f63" stroke-width="18" stroke-linecap="round"/>
+<line x1="560" y1="300" x2="520" y2="300" stroke="#2d3238" stroke-width="14" stroke-linecap="round"/>
+<line x1="560" y1="300" x2="610" y2="270" stroke="#2d3238" stroke-width="14" stroke-linecap="round"/>
+<line x1="700" y1="380" x2="690" y2="320" stroke="#9aa1a8" stroke-width="12" stroke-linecap="round"/>
+<path d="M640 300 L740 300 Q748 316 730 322 L656 322 Z" fill="#3b2a1e"/>
+<circle cx="560" cy="640" r="40" fill="none" stroke="#9aa1a8" stroke-width="10"/>
+<circle cx="260" cy="630" r="34" fill="none" stroke="#c2381b" stroke-width="12"/>
+</svg>

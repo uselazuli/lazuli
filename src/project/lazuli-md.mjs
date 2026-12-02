@@ -3,6 +3,9 @@ import { join } from "node:path";
 
 const MODES = ["director", "delegate"];
 const STATUSES = ["trying", "kept", "reverted", "superseded"];
+const LIBRARY_STATUSES = ["proposed", "approved", "unblocked", "removed"];
+export const REFERENCE_KINDS = ["site", "moodboard", "gallery"];
+export const REFERENCE_ASPECTS = ["palette", "type", "rhythm", "composition", "weight"];
 const BEATS = ["breathe", "steady", "accelerate", "climax"];
 export const SECTION_NAMES = [
   "platform and constraints",
@@ -16,6 +19,9 @@ export const SECTION_NAMES = [
   "goals",
   "breaks",
   "decisions",
+  "libraries",
+  "references",
+  "moodboard",
 ];
 const IDEA_PLACEHOLDER = "One sentence that links something only this client has to a visual device. Every screen carries it.";
 // The template sentence, and the one older templates carried, both mean "not written yet".
@@ -333,10 +339,18 @@ export function emptyBrand() {
   return { colors: [], fonts: [], symbols: [] };
 }
 
+// The Brand font that serves a role ("display" or "text"): the first Font written with that role, else the
+// first Font with no role; null when the Brand has neither.
+export function brandFont(brand, role) {
+  const fonts = brand?.fonts ?? [];
+  return (fonts.find((f) => f.role === role) ?? fonts.find((f) => f.role === null))?.name ?? null;
+}
+
 // Brand tokens: bullets labelled exactly Color, Font or Symbol, anywhere in ## Brand. Prose, other
 // bullets and placeholders are ignored; a token line that cannot be read is named.
 function parseBrand(lines, problems) {
   const brand = emptyBrand();
+  let plainFonts = 0;
   for (const line of lines) {
     const bullet = BULLET.exec(line);
     const field = bullet ? FIELD.exec(bullet[2]) : null;
@@ -365,7 +379,20 @@ function parseBrand(lines, problems) {
       const digits = m[2].length === 3 ? [...m[2]].map((c) => c + c).join("") : m[2];
       brand.colors.push({ name: (m[1] ?? "").trim(), hex: `#${digits.toLowerCase()}` });
     } else if (label === "font") {
-      brand.fonts.push(value);
+      const role = /^(.*?)[ \t]+\(([^()]*)\)$/.exec(value);
+      const word = role ? role[2].trim().toLowerCase() : null;
+      if (role && (word === "display" || word === "text")) {
+        brand.fonts.push({ name: role[1].trim(), role: word });
+      } else if (role) {
+        problems.push(`Brand: "${text}" has a role that is not (display) or (text); it was read without a role`);
+        brand.fonts.push({ name: role[1].trim(), role: null });
+      } else {
+        if (plainFonts > 0) {
+          problems.push(`Brand: "${text}" has no role and another Font with no role came first; write (display) or (text)`);
+        }
+        plainFonts += 1;
+        brand.fonts.push({ name: value, role: null });
+      }
     } else {
       const range = /^(.*?)[ \t]+\(([^()]*)\)$/.exec(value);
       let file = value;
@@ -494,6 +521,112 @@ function parseDecisions(lines, problems) {
   return decisions;
 }
 
+function parseLibraries(lines, problems) {
+  const { entries: found, ignored } = entries(lines, "library", ["source", "license", "use", "status", "reason"]);
+  const libraries = [];
+  for (const entry of found) {
+    const name = entry.head.trim();
+    if (!isLive(name)) {
+      problems.push(...orphanProblems(entry, "Library", "Library"));
+      continue;
+    }
+    problems.push(...dupProblems(entry, `Library "${name}"`));
+    if (entry.flat) {
+      problems.push(`Library "${name}": fields should be indented under Library; read anyway`);
+    }
+    const f = entry.fields;
+    let status = null;
+    if (f.status && !isPlaceholder(f.status)) {
+      const value = f.status.toLowerCase();
+      if (LIBRARY_STATUSES.includes(value)) {
+        status = value;
+      } else {
+        problems.push(`Library "${name}": status must be proposed, approved, unblocked or removed`);
+      }
+    }
+    const reason = f.reason && !isPlaceholder(f.reason) ? f.reason : "";
+    if (status === "unblocked" && reason.trim() === "") {
+      problems.push(`Library "${name}": status unblocked needs a Reason`);
+    }
+    libraries.push({ name, source: f.source ?? "", license: f.license ?? "", use: f.use ?? "", status, reason });
+  }
+  problems.push(...ignoredProblems(found, ignored, "Libraries", (e) => `Library "${e.head.trim()}"`));
+  return libraries;
+}
+
+// A Take or Avoid list: known words, lower case, once each; an unknown word is named and left out.
+function parseAspects(name, key, value, problems) {
+  if (value === undefined || value.trim() === "" || isPlaceholder(value)) {
+    return [];
+  }
+  const out = [];
+  for (const word of value.split(",").map((s) => s.trim()).filter((s) => s !== "")) {
+    const lower = word.toLowerCase();
+    if (!REFERENCE_ASPECTS.includes(lower)) {
+      problems.push(`Reference "${name}": ${key} "${word}" is not one of ${REFERENCE_ASPECTS.join(", ")}; it was not read`);
+    } else if (!out.includes(lower)) {
+      out.push(lower);
+    }
+  }
+  return out;
+}
+
+const written = (value) => (value && !isPlaceholder(value) ? value : "");
+
+function parseReferences(lines, problems) {
+  const { entries: found, ignored } = entries(lines, "reference", ["source", "kind", "take", "avoid", "measured"]);
+  const references = [];
+  for (const entry of found) {
+    const name = entry.head.trim();
+    if (!isLive(name)) {
+      problems.push(...orphanProblems(entry, "Reference", "Reference"));
+      continue;
+    }
+    problems.push(...dupProblems(entry, `Reference "${name}"`));
+    if (entry.flat) {
+      problems.push(`Reference "${name}": fields should be indented under Reference; read anyway`);
+    }
+    const f = entry.fields;
+    let kind = null;
+    if (f.kind && !isPlaceholder(f.kind)) {
+      const value = f.kind.trim().toLowerCase();
+      if (REFERENCE_KINDS.includes(value)) {
+        kind = value;
+      } else {
+        problems.push(`Reference "${name}": Kind must be site, moodboard or gallery`);
+      }
+    }
+    references.push({
+      name,
+      source: written(f.source),
+      kind,
+      take: parseAspects(name, "Take", f.take, problems),
+      avoid: parseAspects(name, "Avoid", f.avoid, problems),
+      measured: written(f.measured),
+    });
+  }
+  problems.push(...ignoredProblems(found, ignored, "References", (e) => `Reference "${e.head.trim()}"`));
+  return references;
+}
+
+// The moodboard folder: the first line that is not a placeholder (a bullet marker and backticks dropped).
+// Any other line is named.
+function parseMoodboard(lines, problems) {
+  let folder = null;
+  for (const line of lines.map((l) => l.trim()).filter((l) => l !== "")) {
+    const text = line.replace(/^(?:[-*+]|\d+[.)])[ \t]+/, "").replace(/^`(.*)`$/, "$1").trim();
+    if (text === "" || isPlaceholder(text)) {
+      continue;
+    }
+    if (folder === null) {
+      folder = text;
+    } else {
+      problems.push(`Moodboard: line not read: "${line}"`);
+    }
+  }
+  return folder;
+}
+
 export function parseLazuliMd(text) {
   const problems = [];
   const found = sections(typeof text === "string" ? text : "", problems);
@@ -510,7 +643,10 @@ export function parseLazuliMd(text) {
     }
   }
   const decisions = parseDecisions(found.get("decisions") ?? [], problems);
-  return { mode, idea, audience, brand, goals, breaks, decisions, problems };
+  const libraries = parseLibraries(found.get("libraries") ?? [], problems);
+  const references = parseReferences(found.get("references") ?? [], problems);
+  const moodboard = parseMoodboard(found.get("moodboard") ?? [], problems);
+  return { mode, idea, audience, brand, goals, breaks, decisions, libraries, references, moodboard, problems };
 }
 
 export async function readLazuliMd(cwd = process.cwd()) {

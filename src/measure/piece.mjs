@@ -72,7 +72,7 @@ async function readPiece(asset, ctx, base, context) {
     if (read.images > 0) notes.push(`${read.images} ${plural(read.images, "image was", "images were")} not read for color.`);
 
     const families = type.families.map((f) => f.family);
-    const fonts = brand?.fonts ?? [];
+    const fonts = (brand?.fonts ?? []).map((f) => f.name);
     let offBrandFonts = null;
     if (fonts.length === 0) notes.push(noBrand("Font", "the fonts were", "- Font: Inter"));
     else offBrandFonts = families.filter((f) => !fonts.some((b) => nameMatches(b, [f])));

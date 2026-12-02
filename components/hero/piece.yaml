@@ -1,0 +1,25 @@
+id: hero
+name: Hero
+effect: One element leads the first view and the visitor knows in one look what the page is about.
+hypothesis: CH1
+rules: [UR1, UR3, UR2, TR5, TC3, RV2, AO3, GR10, RV9]
+tokens: [ink, paper, action, action-ink, font-display, font-text]
+slots: [eyebrow, headline, lede, action-label, action-href, media-src, media-alt]
+defaults:
+  scale-ratio: { value: 1.333, source: "(our claim)" }
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "in the hero the headline is the focal point (UR3, CH1), so the data-primary action ranks second in the blur test, after the headline and ahead of everything else; UR3 and RV9 cannot both rank first in this view" }
+    - { rule: PA11, reason: "read by the same blur ranking as RV9: the headline is the focal point (UR3, CH1), so the data-primary action ranks second; UR3 and RV9 cannot both rank first in this view" }
+variants:
+  - id: hero-bleed
+    breaks: UC1
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (the UC1 bleed read by CR7 and CR8 at level declared), plus a separate reviewer: still readable at every width. The variant sets overflow-x: clip on the page root, so sideways overflow elsewhere on the page is hidden too"
+    measured_by: [CR7, CR8]
+  - id: hero-standoff
+    breaks: UR3
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (UR3 at level break, the pair read through UC9), plus a separate reviewer"
+    measured_by: [UR3]

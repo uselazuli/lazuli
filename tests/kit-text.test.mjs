@@ -8,7 +8,7 @@ import { PROCESS_EXEMPT, PROCESS_PATTERNS, PROCESS_SKIP_PREFIXES, findProcessRef
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 // Every public kit path the text tests read. A missing path is skipped.
 const KIT_PATHS = [
-  "rules", "skills", "agents", "templates", "src", "bin", "scripts", "tests", "README.md",
+  "rules", "skills", "agents", "templates", "components", "policy", "src", "bin", "scripts", "tests", "README.md",
   "evals", ".github", ".claude-plugin", "docs", "CHANGELOG.md", ".gitignore", "package.json",
 ];
 // Author working folders and untracked run output, never public.
@@ -107,7 +107,7 @@ test("the pattern module matches none of its own patterns and the exempt list is
 });
 
 test("the kit paths cover every public top-level folder and file", () => {
-  for (const p of ["rules", "skills", "src", "scripts", "tests", "evals", "docs", ".github", ".claude-plugin", "README.md", "CHANGELOG.md", ".gitignore", "package.json"]) {
+  for (const p of ["rules", "skills", "components", "policy", "src", "scripts", "tests", "evals", "docs", ".github", ".claude-plugin", "README.md", "CHANGELOG.md", ".gitignore", "package.json"]) {
     assert.ok(KIT_PATHS.includes(p), p);
   }
 });

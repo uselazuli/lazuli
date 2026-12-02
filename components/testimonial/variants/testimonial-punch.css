@@ -1,0 +1,53 @@
+/*
+  testimonial-punch (breaks TR5): her line about the wheel is the heading of the band, at display size, and its last
+  word is set on a line of its own at every width, so it lands like the end of a sentence read aloud. Her full words
+  follow it at the default reading size, and the signature and the portrait stay as in the default. Only --lz-*
+  tokens give the color, and the same lines serve light and dark.
+*/
+.testimonial--punch .testimonial__quote::before {
+  font-size: 7.478rem;
+  margin-right: 0.08em;
+}
+
+/* The display size sits on the blockquote too, so the block that holds the heading's words reads at the size it
+   shows; the full quote keeps its own reading size. */
+.testimonial--punch .testimonial__quote {
+  font-family: var(--lz-font-display);
+  font-size: 4.209rem;
+  line-height: 1.08;
+}
+
+.testimonial__punch {
+  max-width: 14em;
+  margin: 0 0 2.5rem;
+  font: inherit;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The punchline: the last word alone on the last line, in the same voice, never in another color or style. */
+.testimonial__last {
+  display: block;
+}
+
+@media (max-width: 64rem) {
+  .testimonial--punch .testimonial__quote::before {
+    font-size: 5.61rem;
+  }
+
+  .testimonial--punch .testimonial__quote {
+    font-size: 3.157rem;
+  }
+
+  .testimonial__punch {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .testimonial--punch .testimonial__quote {
+    font-size: 2.369rem;
+    line-height: 1.12;
+  }
+}

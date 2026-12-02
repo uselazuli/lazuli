@@ -1,0 +1,18 @@
+id: gallery
+name: Gallery
+effect: The work is seen at the scale it deserves, with a beat instead of a uniform grid.
+hypothesis: CH6
+rules: [UR4, UR2, UG2, AP1, AP6, CR14, CR9, CR10, CR11]
+tokens: [ink, paper, action, font-display, font-text]
+slots: [eyebrow, headline, lede, work-1-src, work-1-alt, work-1-name, work-1-done, work-2-src, work-2-alt, work-2-name, work-2-done, work-3-src, work-3-alt, work-3-name, work-3-done, work-4-src, work-4-alt, work-4-name, work-4-done, work-5-src, work-5-alt, work-5-name, work-5-done, empty-note, foot]
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "the gallery holds no action on purpose: it shows finished work, and the main action of the page lives in the hero or the cta band; the fixture page holds the gallery alone, so no data-primary action is in its first view" }
+    - { rule: PA11, reason: "read by the same main action search as RV9: the gallery holds no action on purpose, and on the fixture page alone there is none to find" }
+variants:
+  - id: gallery-wall
+    breaks: UR2
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (UR2 at level break: the works packed edge to edge over the whole first view, the heading under the wall), plus a separate reviewer: can each piece of work and its caption still be read?"
+    measured_by: [UR2]

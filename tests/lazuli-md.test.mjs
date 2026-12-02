@@ -4,7 +4,7 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { emptyBrand, isAssetGoal, isOptionsGoal, parseLazuliMd, parseSizes, readLazuliMd } from "../src/project/lazuli-md.mjs";
+import { brandFont, emptyBrand, isAssetGoal, isOptionsGoal, parseLazuliMd, parseSizes, readLazuliMd } from "../src/project/lazuli-md.mjs";
 
 const TEMPLATE = fileURLToPath(new URL("../templates/LAZULI.md", import.meta.url));
 
@@ -15,6 +15,9 @@ test("fresh template parses clean", async () => {
   assert.deepEqual(parsed.goals, []);
   assert.deepEqual(parsed.breaks, []);
   assert.deepEqual(parsed.decisions, []);
+  assert.deepEqual(parsed.libraries, []);
+  assert.deepEqual(parsed.references, []);
+  assert.equal(parsed.moodboard, null);
   assert.deepEqual(parsed.problems, []);
 });
 
@@ -58,6 +61,9 @@ test("goals and breaks parse", () => {
     audience: null,
     brand: { colors: [], fonts: [], symbols: [] },
     decisions: [],
+    libraries: [],
+    references: [],
+    moodboard: null,
     goals: [
       { piece: "Home", target: "./index.html", understand: "what it sells", feel: "calm", do: "sign up", rhythm: null, size: null },
       { piece: "Pricing", target: null, understand: "the plans", feel: "fair", do: "pick one", rhythm: null, size: null },
@@ -398,7 +404,7 @@ test("brand tokens are read from the Brand section", () => {
     "Logos already fixed:",
     "",
     "* Font: Inter",
-    "- Font: Source Serif 4",
+    "- Font: Source Serif 4 (text)",
     "- Color: sea #0aF",
     "- Symbol: brand/symbol.svg",
     "- Symbol: brand/symbol small.svg (up to 32 px)",
@@ -415,7 +421,7 @@ test("brand tokens are read from the Brand section", () => {
       { name: "sea", hex: "#00aaff" },
       { name: "sand", hex: "#f5e6c8" },
     ],
-    fonts: ["Inter", "Source Serif 4"],
+    fonts: [{ name: "Inter", role: null }, { name: "Source Serif 4", role: "text" }],
     symbols: [
       { file: "brand/symbol.svg", upTo: null },
       { file: "brand/symbol small.svg", upTo: 32 },
@@ -622,4 +628,158 @@ test("a superseded break on a piece that still has a goal is no problem", () => 
 `);
   assert.equal(parsed.breaks[0].status, "superseded");
   assert.deepEqual(parsed.problems, []);
+});
+
+const brandOf = (...fontLines) => parseLazuliMd(["## Brand", "", ...fontLines.map((l) => `- ${l}`), ""].join("\n"));
+
+test("Font with (display) and (text) roles", () => {
+  const p = brandOf("Font: Satoshi (display)", "Font: Inter (text)");
+  assert.deepEqual(p.brand.fonts, [{ name: "Satoshi", role: "display" }, { name: "Inter", role: "text" }]);
+  assert.deepEqual(p.problems, []);
+  assert.equal(brandFont(p.brand, "display"), "Satoshi");
+  assert.equal(brandFont(p.brand, "text"), "Inter");
+});
+
+test("a Font with no role serves both roles", () => {
+  const p = brandOf("Font: Inter");
+  assert.deepEqual(p.problems, []);
+  assert.equal(brandFont(p.brand, "display"), "Inter");
+  assert.equal(brandFont(p.brand, "text"), "Inter");
+  assert.equal(brandFont(emptyBrand(), "text"), null);
+  const q = brandOf("Font: Inter", "Font: Satoshi (display)");
+  assert.equal(brandFont(q.brand, "display"), "Satoshi");
+  assert.equal(brandFont(q.brand, "text"), "Inter");
+});
+
+test("two role-less Fonts: the first serves both and the second is named", () => {
+  const p = brandOf("Font: Inter", "Font: Georgia");
+  assert.deepEqual(p.problems, ['Brand: "Font: Georgia" has no role and another Font with no role came first; write (display) or (text)']);
+  assert.equal(brandFont(p.brand, "display"), "Inter");
+  assert.equal(brandFont(p.brand, "text"), "Inter");
+});
+
+test("an unknown Font role is named and read without a role", () => {
+  const p = brandOf("Font: Inter (heading)");
+  assert.deepEqual(p.problems, ['Brand: "Font: Inter (heading)" has a role that is not (display) or (text); it was read without a role']);
+  assert.deepEqual(p.brand.fonts, [{ name: "Inter", role: null }]);
+});
+
+test("a Font value with a comma keeps the comma", () => {
+  const p = brandOf("Font: Georgia, serif (display)");
+  assert.deepEqual(p.brand.fonts, [{ name: "Georgia, serif", role: "display" }]);
+  assert.equal(brandFont(p.brand, "display"), "Georgia, serif");
+  assert.deepEqual(p.problems, []);
+});
+
+test("libraries parse with their fields, statuses and reason", () => {
+  const text = [
+    "## Libraries",
+    "",
+    "- Library: Radix Primitives",
+    "  - Source: https://github.com/radix-ui/primitives",
+    "  - License: MIT",
+    "  - Use: dialogs and menus of the account pages",
+    "  - Status: approved",
+    "- Library: Chart kit",
+    "  - Source: https://example.com/chart-kit",
+    "  - License: AGPL-3.0-only",
+    "  - Use: the usage chart",
+    "  - Status: Unblocked",
+    "  - Reason: the client said yes, 2026-12-01",
+    "- Library: Old menu",
+    "  - Status: removed",
+    "  - Reason: (why)",
+    "",
+  ].join("\n");
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.libraries, [
+    { name: "Radix Primitives", source: "https://github.com/radix-ui/primitives", license: "MIT", use: "dialogs and menus of the account pages", status: "approved", reason: "" },
+    { name: "Chart kit", source: "https://example.com/chart-kit", license: "AGPL-3.0-only", use: "the usage chart", status: "unblocked", reason: "the client said yes, 2026-12-01" },
+    { name: "Old menu", source: "", license: "", use: "", status: "removed", reason: "" },
+  ]);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("a library with an unknown status or unblocked without a Reason is named", () => {
+  const text = "## Libraries\n\n- Library: A\n  - Status: maybe\n- Library: B\n  - Status: unblocked\n- Library: C\n  - Status: unblocked\n  - Reason: (the person's words and the date)\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.libraries.map((l) => [l.name, l.status]), [["A", null], ["B", "unblocked"], ["C", "unblocked"]]);
+  assert.deepEqual(parsed.problems, [
+    'Library "A": status must be proposed, approved, unblocked or removed',
+    'Library "B": status unblocked needs a Reason',
+    'Library "C": status unblocked needs a Reason',
+  ]);
+});
+
+test("a placeholder library stays silent; unread lines and flat fields are named", () => {
+  assert.deepEqual(parseLazuliMd("## Libraries\n\n- Library: (name)\n  - Source: (link)\n  - Note: x\n").problems, []);
+  const parsed = parseLazuliMd("## Libraries\n\n- Library: A\n  - Source: s\n  - Note: x\n- Use: menus\nLicense: MIT\n- stray\n");
+  assert.deepEqual(parsed.libraries.map((l) => [l.name, l.use]), [["A", "menus"]]);
+  assert.deepEqual(parsed.problems, [
+    'Library "A": fields should be indented under Library; read anyway',
+    'Library "A": field not read: "Note: x"',
+    'Libraries: line not read: "License: MIT"',
+    'Libraries: line not read: "stray"',
+  ]);
+  assert.deepEqual(parseLazuliMd("## Libraries\n\n- Library:\n  - License: MIT\n").problems, ['Library with no Library: License "MIT" was not read']);
+});
+
+test("references parse with their kind and the Take and Avoid lists", () => {
+  const text = [
+    "## References",
+    "",
+    "- Reference: calm editorial opening",
+    "  - Source: https://example.com",
+    "  - Kind: site",
+    "  - Take: type, Rhythm, type",
+    "  - Avoid: palette",
+    "  - Measured: .lazuli/references/calm-editorial-opening.json",
+    "- Reference: Blue swatch",
+    "  - Source: moodboard/swatch.png",
+    "  - Kind: Moodboard",
+    "  - Take: (what to lean on)",
+    "- Reference: Listed site",
+    "  - Source: https://example.org",
+    "  - Kind: gallery",
+    "",
+  ].join("\n");
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.references, [
+    { name: "calm editorial opening", source: "https://example.com", kind: "site", take: ["type", "rhythm"], avoid: ["palette"], measured: ".lazuli/references/calm-editorial-opening.json" },
+    { name: "Blue swatch", source: "moodboard/swatch.png", kind: "moodboard", take: [], avoid: [], measured: "" },
+    { name: "Listed site", source: "https://example.org", kind: "gallery", take: [], avoid: [], measured: "" },
+  ]);
+  assert.deepEqual(parsed.problems, []);
+});
+
+test("a reference with an unknown kind or an unknown Take or Avoid word is named", () => {
+  const text = "## References\n\n- Reference: A\n  - Kind: blog\n  - Take: type, mood\n  - Avoid: Colour\n";
+  const parsed = parseLazuliMd(text);
+  assert.deepEqual(parsed.references, [{ name: "A", source: "", kind: null, take: ["type"], avoid: [], measured: "" }]);
+  assert.deepEqual(parsed.problems, [
+    'Reference "A": Kind must be site, moodboard or gallery',
+    'Reference "A": Take "mood" is not one of palette, type, rhythm, composition, weight; it was not read',
+    'Reference "A": Avoid "Colour" is not one of palette, type, rhythm, composition, weight; it was not read',
+  ]);
+});
+
+test("a placeholder reference stays silent; unread lines and flat fields are named", () => {
+  assert.deepEqual(parseLazuliMd("## References\n\n- Reference: (name)\n  - Kind: (site)\n  - Note: x\n").problems, []);
+  const parsed = parseLazuliMd("## References\n\n- Reference: A\n  - Source: s\n  - Note: x\n- Kind: site\nTake: type\n- stray\n");
+  assert.deepEqual(parsed.references.map((r) => [r.name, r.kind]), [["A", "site"]]);
+  assert.deepEqual(parsed.problems, [
+    'Reference "A": fields should be indented under Reference; read anyway',
+    'Reference "A": field not read: "Note: x"',
+    'References: line not read: "Take: type"',
+    'References: line not read: "stray"',
+  ]);
+  assert.deepEqual(parseLazuliMd("## References\n\n- Reference:\n  - Kind: site\n").problems, ['Reference with no Reference: Kind "site" was not read']);
+});
+
+test("the moodboard is one line: a placeholder is silent, a second line is named", () => {
+  assert.equal(parseLazuliMd("## Moodboard\n\n(the path of your moodboard folder)\n").moodboard, null);
+  assert.equal(parseLazuliMd("## Moodboard\n\n- `D:/boards/bakery`\n").moodboard, "D:/boards/bakery");
+  const parsed = parseLazuliMd("## Moodboard\n\n./moodboard\nand some notes\n");
+  assert.equal(parsed.moodboard, "./moodboard");
+  assert.deepEqual(parsed.problems, ['Moodboard: line not read: "and some notes"']);
 });

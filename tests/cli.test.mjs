@@ -53,7 +53,7 @@ test("the top usage lists agent procedures apart from commands", () => {
   assert.ok(commandNames(text).includes("check-design"), text);
 });
 
-const USAGE_NAMES = ["start-project", "check-design", "capture", "check-goals", "draft-memo", "list-rules", "render-options", "compare-designs", "map-page", "record-task", "record-break", "record-decision", "record-first-look", "record-review", "install", "install-hooks", "doctor"];
+const USAGE_NAMES = ["start-project", "check-design", "add", "capture", "check-goals", "draft-memo", "list-rules", "render-options", "compare-designs", "map-page", "record-task", "measure-reference", "record-break", "record-decision", "record-library", "record-first-look", "record-review", "install", "install-hooks", "doctor"];
 for (const name of USAGE_NAMES) {
   test(`${name} --help prints the ${name} usage and exits 0`, () => {
     for (const flag of ["--help", "-h"]) {
@@ -114,7 +114,10 @@ test("the catalog order and availability are pinned", () => {
       ["show-options", "agent", true],
       ["create", "agent", true],
       ["improve", "agent", true],
+      ["components", "agent", true],
       ["check-design", "cli", true],
+      ["add", "cli", true],
+      ["check-licenses", "cli", true],
       ["break-a-rule", "agent", true],
       ["review-design", "agent", true],
       ["remember-this", "agent", true],
@@ -465,7 +468,10 @@ async function recordCwd(t, withFile = true) {
     const template = await fs.readFile(fileURLToPath(new URL("../templates/LAZULI.md", import.meta.url)), "utf8");
     await fs.writeFile(path.join(cwd, "LAZULI.md"), template.replace("- Piece: (name)", "- Piece: Home"));
   }
-  return { cwd, file: path.join(cwd, "LAZULI.md") };
+  // shown: the file as the command names it, from its own cwd. On macOS the temp folder /var is a link to
+  // /private/var and a child process sees the real path; Windows keeps the path as given.
+  const seen = spawnSync(process.execPath, ["-p", "process.cwd()"], { encoding: "utf8", cwd }).stdout.trim();
+  return { cwd, file: path.join(cwd, "LAZULI.md"), shown: path.join(seen, "LAZULI.md") };
 }
 
 const breakArgs = ["record-break", "--rule", "PA4", "--piece", "Home", "--effect", "The blue carries the brand.", "--check", "Asked three people.", "--status", "trying"];
@@ -818,13 +824,17 @@ test("check-goals exits 1 for a target no goal has, and for a project with no Ta
   }
 });
 
-test("check-goals exits 0 and says the gate passed when every goal has a fresh approved review", async () => {
+// linked: the review is recorded through a link to the project (a junction on Windows) and check-goals runs in
+// the real folder, as on macOS, where the temp folder /var is a link to /private/var and a child process sees the real path.
+for (const linked of [false, true]) test(`check-goals exits 0 and says the gate passed when every goal has a fresh approved review${linked ? ", recorded through a linked path" : ""}`, async () => {
   const fs = await import("node:fs/promises");
   const os = await import("node:os");
   const path = await import("node:path");
   const { appendRecord } = await import("../src/project/records.mjs");
   const { targetKey } = await import("../src/project/match.mjs");
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-goals-pass-"));
+  const real = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-goals-pass-"));
+  const cwd = linked ? `${real}-link` : real;
+  if (linked) await fs.symlink(real, cwd, process.platform === "win32" ? "junction" : "dir");
   try {
     await fs.writeFile(path.join(cwd, "LAZULI.md"), "## Mode\n\ndelegate\n\n## Goals\n\n- Piece: Home\n  - Target: ./index.html\n  - Understand: a\n  - Feel: b\n  - Do: c\n");
     await fs.writeFile(path.join(cwd, "index.html"), "<p>x</p>");
@@ -837,12 +847,14 @@ test("check-goals exits 0 and says the gate passed when every goal has a fresh a
     await fs.writeFile(path.join(dir, "capture.json"), JSON.stringify({ target: "./index.html", key, captureId, capturedAt: new Date(Date.now() - 300000).toISOString(), widths: [1440], dir: path.relative(cwd, dir), targetFile: "index.html", blind: { token: "aaaaaaaaaaaa", dir: path.join(os.tmpdir(), "lz-cli-none"), prompt: "x", images: {} } }));
     await appendRecord({ cwd, kind: "first-look", data: { captureId, reader: "r", answers: [{ width: 1440, about: "a", mainAction: "b", feeling: "c" }] } });
     await appendRecord({ cwd, kind: "review", data: { captureId, reviewer: "r", verdict: "approve", idea: "none", goals: [{ piece: "Home", understand: "met", feel: "met", do: "met", evidence: "seen" }], fixes: [] } });
-    const r = spawnSync(process.execPath, [bin, "check-goals"], { encoding: "utf8", cwd });
+    const r = spawnSync(process.execPath, [bin, "check-goals"], { encoding: "utf8", cwd: real });
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.ok(r.stdout.trimEnd().endsWith("Gate passed: every goal with a Target has a fresh approved review."), r.stdout);
     assert.ok(!r.stdout.includes("Gate open"), r.stdout);
   } finally {
-    await fs.rm(cwd, { recursive: true, force: true });
+    // The link alone, never recursively: a recursive remove would follow it into the project.
+    if (linked) await fs.rm(cwd);
+    await fs.rm(real, { recursive: true, force: true });
   }
 });
 
@@ -1127,4 +1139,24 @@ test("render-options --baseline prints the structure caveat once after the optio
   } finally {
     await fs.rm(six, { recursive: true, force: true });
   }
+});
+
+test("record-library on the command line: warned prints the warning, blocked approved exits 2 and writes nothing", async (t) => {
+  const fs = await import("node:fs/promises");
+  const { cwd, file, shown } = await recordCwd(t);
+  const base = ["record-library", "--name", "Kit", "--source", "https://example.com/kit", "--use", "menus"];
+  const warned = spawnSync(process.execPath, [bin, ...base, "--license", "MIT + Commons Clause", "--status", "approved"], { encoding: "utf8", cwd });
+  assert.equal(warned.status, 0, warned.stderr);
+  assert.equal(warned.stdout.replace(/\r\n/g, "\n"), [
+    `Recorded library Kit (approved) in ${shown}`,
+    "The Commons Clause removes the right to sell the library: to charge for a product or service, hosting or support included, whose value comes entirely or substantially from the library. Read its terms before shipping.",
+    "Log the choice as a decision:",
+    "lazuli record-decision --decision 'Library Kit approved, license MIT + Commons Clause' --piece '<goal piece>' --goal '<the goal it serves>' --rule none --measure 'the license policy reads MIT + Commons Clause as warned'",
+    "",
+  ].join("\n"));
+  const before = await fs.readFile(file, "utf8");
+  const blocked = spawnSync(process.execPath, [bin, ...base, "--license", "GPL-3.0-only", "--status", "approved"], { encoding: "utf8", cwd });
+  assert.equal(blocked.status, 2);
+  assert.equal(blocked.stderr.trim(), 'GPL-3.0-only is blocked by the license policy; record it as unblocked with --reason "<your words, date>" if the person allows it.');
+  assert.equal(await fs.readFile(file, "utf8"), before);
 });

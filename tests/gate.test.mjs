@@ -542,7 +542,7 @@ test("adding Brand tokens does not make a recorded review stale", async () => {
     assert.equal((await gate(cwd)).passed, true);
     await fs.writeFile(path.join(cwd, "LAZULI.md"), `${lazuli()}\n## Brand\n\n- Color: ink #1a1a1a\n- Font: Inter\n- Symbol: brand/symbol.svg\n`);
     const md = await readLazuliMd(cwd);
-    assert.deepEqual(md.brand, { colors: [{ name: "ink", hex: "#1a1a1a" }], fonts: ["Inter"], symbols: [{ file: "brand/symbol.svg", upTo: null }] });
+    assert.deepEqual(md.brand, { colors: [{ name: "ink", hex: "#1a1a1a" }], fonts: [{ name: "Inter", role: null }], symbols: [{ file: "brand/symbol.svg", upTo: null }] });
     assert.deepEqual(md.problems, []);
     const g = await gate(cwd);
     assert.equal(g.goals[0].status, "met");
@@ -717,4 +717,29 @@ test("the gate gives an options goal status options and passes on the page goal 
     assert.equal(g.passed, false);
     assert.equal(g.goals[0].status, "options");
   });
+});
+
+// Lazuli 1.0 keyed a page by its path as written; a project opened through a link (a junction here) kept its
+// capture and records under that key. They still count: nothing recorded before is orphaned.
+test("a review recorded under the key of the path as written (Lazuli 1.0, through a link) still passes the gate", async () => {
+  const real = await project();
+  const link = `${real}-link`;
+  await fs.symlink(real, link, process.platform === "win32" ? "junction" : "dir");
+  try {
+    const old = targetKey("./index.html", link, false);
+    assert.notEqual(old, targetKey("./index.html", link));
+    const captureId = "20261126T100000000Z";
+    const dir = path.join(link, ".lazuli", "captures", old, captureId);
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(path.join(dir, "capture.json"), JSON.stringify({ target: "./index.html", key: old, captureId, capturedAt: new Date(Date.now() - 5 * MIN).toISOString(), widths: [1440], dir: path.relative(link, dir), targetFile: "index.html", blind: null }));
+    await review(link, captureId);
+    assert.ok(await fs.stat(path.join(link, ".lazuli", "records", `${old}.json`)));
+    const g = await gate(link);
+    assert.equal(g.goals[0].status, "met", JSON.stringify(g.goals));
+    assert.equal(g.passed, true);
+  } finally {
+    // The link alone, never recursively: a recursive remove would follow it into the project.
+    await fs.rm(link);
+    await fs.rm(real, { recursive: true, force: true });
+  }
 });

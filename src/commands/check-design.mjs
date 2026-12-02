@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { VIEWPORT_HEIGHT, openBrowser, openTarget, resolveTarget } from "../browser.mjs";
+import { OFF_TOP_NOTE, VIEWPORT_HEIGHT, offTop, openBrowser, openTarget, resolveTarget } from "../browser.mjs";
 import { FULL_PAGE_CAP_PX } from "./capture.mjs";
 import { MEASURERS, measurersFor } from "../measure/registry.mjs";
 import { KIT_RULES_DIR, loadKit } from "../rules/load.mjs";
@@ -358,7 +358,7 @@ export async function checkDesign({
       };
       const page = await openTarget(browser, target, width, { cwd, height });
       try {
-        const m = { width, height, errors: {} };
+        const m = { width, height, errors: {}, ...(offTop(page) ? { page: { notes: [OFF_TOP_NOTE] } } : {}) };
         for (const measurer of pageMeasurers) {
           try {
             // ctx.rules: the selected rules whose measure is one of this measurer's ids.

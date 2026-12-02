@@ -77,7 +77,7 @@
   moment: create
   skill: lazuli-graphic-identity
   rule: >-
-    Declare the identity as a small system in the `## Brand` section of LAZULI.md: one `- Color: <name> #RRGGBB` line per brand color, one `- Font: <family>` line per font, and one `- Symbol: <path or URL>` line per symbol file, the small version with its range. These lines are the only source every piece reads: a color, font or symbol that is not on them is not part of the brand.
+    Declare the identity as a small system in the `## Brand` section of LAZULI.md: one `- Color: <name> #RRGGBB` line per brand color, one `- Font: <family>` line per font (with an optional role in parentheses, `(display)` or `(text)`), and one `- Symbol: <path or URL>` line per symbol file, the small version with its range. These lines are the only source every piece reads: a color, font or symbol that is not on them is not part of the brand.
   why: >-
     When the identity lives in one short list, every piece can be checked against it and nobody has to guess the right blue from an old file; when it lives in scattered files, each piece drifts a little. (our claim)
   origin: hypothesis

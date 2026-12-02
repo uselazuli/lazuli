@@ -165,7 +165,8 @@ test("a page that is not local gets only hover, focus and scroll", { skip: noBro
   assert.equal(logs.filter((l) => l.startsWith("lazuli-fixture click")).length, 0);
   assert.equal(pass.navigationsBlocked, 0);
   assert.deepEqual(elsewhere, []);
-  assert.ok(pass.notes.includes("The page is not local: it was hovered, focused and scrolled; nothing was clicked."), pass.notes.join("\n"));
+  // clicks.html is shorter than the view and nothing in it takes a wheel: the note says it was not scrolled.
+  assert.ok(pass.notes.includes("The page is not local: it was hovered and focused; nothing was clicked."), pass.notes.join("\n"));
 });
 
 test("a page that is not local sends no data: fetch, beacon and an iframe form post are blocked and counted", { skip: noBrowser }, async () => {
@@ -327,6 +328,8 @@ test("gradient shots are taken back at the top after the scroll step", { skip: n
   // The first view's box (body padding 24 px), not the box after the scroll.
   assert.deepEqual(bands.box, { x: 24, y: 24, width: 800, height: 120 });
   assert.ok(Buffer.isBuffer(bands.png) && bands.png.subarray(1, 4).toString() === "PNG");
+  // The page rests at the top for every clip: scrollX and scrollY read before and after the clip are all 0.
+  for (const g of pass.gradientShots) assert.deepEqual(g.scroll, [0, 0, 0, 0], g.selector);
 });
 
 test("a pass past its cap rejects and closes its context", { skip: noBrowser }, async () => {
@@ -359,6 +362,65 @@ test("the shared page is never touched", { skip: noBrowser }, async () => {
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
   }
+});
+
+// The wheels a pass sends (page.mouse.wheel calls, read outside the page: a wheel listener in it would change
+// what the step sends).
+async function wheelsOf(name, height) {
+  const wheels = [];
+  const { ctx } = ctxFor(await sharedBrowser(), fixture(name), { height });
+  const open = ctx.openPage;
+  ctx.openPage = async (o = {}) => {
+    const page = await open(o);
+    const wheel = page.mouse.wheel.bind(page.mouse);
+    page.mouse.wheel = (dx, dy) => {
+      wheels.push(dy);
+      return wheel(dx, dy);
+    };
+    return page;
+  };
+  const pass = await recordPass(ctx, {});
+  const step = pass.steps.find((s) => s.kind === "scroll");
+  assert.ok(step, name);
+  assert.equal(step.wheelPx, wheels[0] ?? 0, name);
+  return { wheels, pass };
+}
+
+// A wheel past the end of the page, or on a page with nothing to scroll, moves nothing on Windows and Linux,
+// but macOS answers it with an elastic bounce: motion the page never made.
+test("the scroll step never wheels past the end: none on a page with nothing to scroll, the room left on a short one", { skip: noBrowser }, async () => {
+  const still = await wheelsOf("still.html");
+  assert.deepEqual(still.wheels, []);
+  assert.ok(still.pass.notes.includes("The page had nothing to scroll, so no wheel was sent."), still.pass.notes.join("\n"));
+  // scroll-count is 4400 px tall (200 px of padding around 4000): 400 px of room in a 4000 px view.
+  const short = await wheelsOf("scroll-count.html", 4000);
+  assert.deepEqual(short.wheels, [400]);
+  assert.ok(!short.pass.notes.includes("The page had nothing to scroll, so no wheel was sent."), short.pass.notes.join("\n"));
+});
+
+// A page that moves its content itself on the wheel (a clipped root, or only a wheel listener) still gets the full
+// wheel, so its scroll-linked motion is recorded.
+const OVERSCROLL_NOTE = "The page listens for the wheel but its root could not take it, so the full wheel went to the page: motion read after the wheel may include the system's elastic overscroll.";
+
+// A clipped root takes the wheel as the page's own (no flag). A wheel listener on a root that cannot take the wheel
+// (it does not scroll, or is at its end) still gets the full wheel, flagged rootScrolls false with the note.
+test("the scroll step still wheels a page that moves its content on the wheel: a clipped root, or a wheel listener", { skip: noBrowser }, async () => {
+  for (const [name, flagged] of [["wheel-jacked.html", false], ["wheel-listener.html", true]]) {
+    const { wheels, pass } = await wheelsOf(name);
+    assert.deepEqual(wheels, [900], name);
+    const step = pass.steps.find((x) => x.kind === "scroll");
+    assert.equal(step.rootScrolls, flagged ? false : undefined, name);
+    assert.equal(pass.notes.includes(OVERSCROLL_NOTE), flagged, `${name}: ${pass.notes.join("\n")}`);
+    const moved = pass.animations.filter((a) => a.step === step.kind + " " + step.id && a.properties.includes("transform"));
+    assert.deepEqual(moved.map((a) => pass.targets[a.target]?.selector), ["div#track"], `${name}: ${JSON.stringify(pass.animations)}`);
+  }
+});
+
+test("a wheel listener on a page already at its end gets the full wheel with the flag and the note", { skip: noBrowser }, async () => {
+  const { wheels, pass } = await wheelsOf("wheel-at-end.html");
+  assert.deepEqual(wheels, [900]);
+  assert.equal(pass.steps.find((x) => x.kind === "scroll").rootScrolls, false);
+  assert.ok(pass.notes.includes(OVERSCROLL_NOTE), pass.notes.join("\n"));
 });
 
 test("the scroll step is one wheel of the page's viewport height", { skip: noBrowser }, async () => {

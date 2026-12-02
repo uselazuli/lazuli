@@ -8,7 +8,10 @@ export const COMMANDS = [
   { name: "show-options", summary: "Shows 6 to 9 measured alternatives as thumbnails to choose from.", runs: "agent", available: true },
   { name: "create", summary: "Makes the piece you ask for, in any area.", runs: "agent", available: true },
   { name: "improve", summary: "Makes something that already exists better while keeping its identity.", runs: "agent", available: true },
+  { name: "components", summary: "Starts a page section from one of Lazuli's pieces and carries it through the same checks.", runs: "agent", available: true },
   { name: "check-design", summary: "Measures a page against the kit's measurable rules (URL or HTML file) and reports findings by rule.", runs: "cli", available: true },
+  { name: "add", summary: "Puts one of Lazuli's composition pieces into the project, with the Brand tokens resolved.", runs: "cli", available: true },
+  { name: "check-licenses", summary: "Reads the license of each library the project declares or logs and reports it as allowed, warned, blocked or unknown by the license policy.", runs: "cli", available: true },
   { name: "break-a-rule", summary: "Records a deliberate rule break with the effect you expect and the check planned for it.", runs: "agent", available: true },
   { name: "review-design", summary: "A reviewer who did not take part in the work gives a verdict: redo, fix or approve.", runs: "agent", available: true },
   { name: "remember-this", summary: "Turns a correction into a rule with a condition and a test.", runs: "agent", available: true },
@@ -25,6 +28,7 @@ export const HELPERS = [
   { name: "list-rules", summary: "Lists the rules (kit and learned) for a moment or an area, as text or JSON." },
   { name: "record-break", summary: "Writes or updates one entry of the Breaks log in LAZULI.md." },
   { name: "record-decision", summary: "Writes or updates one entry of the Decisions log in LAZULI.md." },
+  { name: "record-library", summary: "Writes or updates one entry of the Libraries log in LAZULI.md, reading its license with the license policy." },
   { name: "capture", summary: "Screenshots a page and writes a blind first-look prompt and a reviewer packet under .lazuli/captures." },
   { name: "record-first-look", summary: "Stores the blind first-look answers for a capture after checking every width is answered." },
   { name: "record-review", summary: "Stores a reviewer verdict for a capture after checking it judges every goal of the page." },
@@ -34,6 +38,7 @@ export const HELPERS = [
   { name: "compare-designs", summary: "Reports the structure distance of a page from a baseline made without the kit, per width, with no verdict (hypothesis H1); it reads layout structure only, not color, typefaces, images or texture. `--options <folder>` lists each option file of a folder by structure distance, low to high, against the baseline." },
   { name: "map-page", summary: "Maps one step of a simulated task, read only: screenshots and a numbered list of what can be used, stopping at forms and checkout off local targets." },
   { name: "record-task", summary: "Stores the tester's answer for the last mapped step of a simulated task and prints the next step, or closes the task with counts." },
+  { name: "measure-reference", summary: "Reads a visual reference once (a page, or an image of the moodboard folder) and keeps its link and measurements, never an image, with one entry under ## References." },
 ];
 
 // Setup commands, run once by the person, in usage order.

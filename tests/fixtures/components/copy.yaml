@@ -1,0 +1,230 @@
+# Synthetic copy for every slot of every piece, read by scripts/build-component-fixtures.mjs.
+# en fills the default and variant pages; pt-BR (about 30 percent longer) fills <piece>.pt.html;
+# variants.<id> overrides slots on that variant's pages only.
+
+hero:
+  en:
+    eyebrow: Bicycle repair, open Monday to Saturday
+    headline: Bring the bike in on Monday, ride it home on Friday.
+    lede: We true wheels, bleed brakes and rebuild hubs, and we call you with the price before we touch a bolt.
+    action-label: Book a repair slot
+    action-href: "#book"
+    media-src: img/hero-wheel.svg
+    media-alt: Drawing of a spoked wheel laced three-cross
+  pt-BR:
+    eyebrow: Conserto de bicicletas, aberto de segunda-feira a sábado
+    headline: Traga a bicicleta na segunda-feira e volte pedalando com ela na sexta.
+    lede: Centramos rodas, sangramos freios e remontamos cubos, e ligamos para você com o preço antes de mexer em qualquer parafuso.
+    action-label: Reservar um horário de conserto
+    action-href: "#reservar"
+    media-src: img/hero-wheel.svg
+    media-alt: Desenho de uma roda de bicicleta com os raios cruzados três vezes
+  variants:
+    hero-bleed:
+      eyebrow: In on Monday, back on the road by
+      headline: Friday
+
+proof:
+  en:
+    eyebrow: From our repair tickets and our pick-up survey
+    headline: Counted from our own records, not guessed
+    stat-1-value: "1,184"
+    stat-1-label: repairs finished and collected
+    stat-1-source: "Source: our repair tickets, January to October 2026"
+    stat-2-value: 4.1 days
+    stat-2-label: from drop-off to pick-up, on average
+    stat-2-source: "Source: the drop-off and pick-up dates on the same tickets"
+    stat-3-value: 9 in 10
+    stat-3-label: would bring their bike back to us
+    stat-3-source: "Source: our pick-up survey, October 2026, answered by 312 customers"
+    people-note: Customers at pick-up, drawn from the photos they let us take.
+    photo-1-src: img/proof-ana.svg
+    photo-1-alt: Drawing of Ana in a mustard jacket holding her commuter bike
+    photo-1-caption: Ana R., commuter bike. Both wheels trued and a new chain.
+    photo-2-src: img/proof-tomas.svg
+    photo-2-alt: Drawing of Tomas in a navy jersey and an orange helmet beside his road bike
+    photo-2-caption: Tomas B., road bike. Hydraulic brakes bled and new pads.
+    photo-3-src: img/proof-ines.svg
+    photo-3-alt: Drawing of Ines in a green raincoat leaning on the box of her cargo bike
+    photo-3-caption: Ines C., cargo bike. Rear hub rebuilt before the school run.
+  pt-BR:
+    eyebrow: Das nossas fichas de conserto e da nossa pesquisa na retirada
+    headline: Contado nos nossos próprios registros, nunca estimado
+    stat-1-value: "1.184"
+    stat-1-label: consertos terminados e retirados pelos donos
+    stat-1-source: "Fonte: nossas fichas de conserto, de janeiro a outubro de 2026"
+    stat-2-value: 4,1 dias
+    stat-2-label: entre a entrega e a retirada da bicicleta, em média
+    stat-2-source: "Fonte: as datas de entrega e de retirada anotadas nas mesmas fichas"
+    stat-3-value: 9 em 10
+    stat-3-label: voltariam a deixar a bicicleta aos nossos cuidados
+    stat-3-source: "Fonte: nossa pesquisa na retirada, outubro de 2026, respondida por 312 clientes"
+    people-note: Clientes no dia da retirada, desenhados a partir das fotos que nos deixaram tirar.
+    photo-1-src: img/proof-ana.svg
+    photo-1-alt: Desenho de Ana de jaqueta mostarda segurando a sua bicicleta de ir ao trabalho
+    photo-1-caption: Ana R., bicicleta urbana. As duas rodas centradas e uma corrente nova instalada.
+    photo-2-src: img/proof-tomas.svg
+    photo-2-alt: Desenho de Tomás de camisa azul-marinho e capacete laranja ao lado da sua bicicleta de estrada
+    photo-2-caption: Tomás B., bicicleta de estrada. Freios hidráulicos sangrados e pastilhas novas.
+    photo-3-src: img/proof-ines.svg
+    photo-3-alt: Desenho de Inês de capa de chuva verde apoiada na caixa da sua bicicleta de carga
+    photo-3-caption: Inês C., bicicleta de carga. Cubo traseiro remontado antes da volta às aulas.
+  variants:
+    proof-duotone:
+      originals-label: See the drawings in their own colors
+      originals-href: "#originals"
+
+offer:
+  en:
+    eyebrow: Three services, priced before we start
+    headline: Most bikes need the full service
+    plan-2-why: What we recommend for a bike ridden every week
+    plan-2-name: Full service
+    plan-2-price: "$96"
+    plan-2-old-price: "$120"
+    was-label: was
+    plan-2-discount: 20% off until 28 February 2027
+    plan-2-item-1: Both wheels trued and the spokes tensioned
+    plan-2-item-2: Brakes bled or new cables, with new pads
+    plan-2-item-3: Chain and cassette cleaned, chain replaced if worn
+    plan-2-item-4: A test ride before you collect it
+    plan-2-action-label: Book a full service
+    plan-2-action-href: "#book-full"
+    plan-1-name: Safety check
+    plan-1-price: "$35"
+    plan-1-covers: Brakes, tyres and gears checked and adjusted while you wait.
+    plan-1-action-label: Book a safety check
+    plan-1-action-href: "#book-check"
+    plan-3-name: Overhaul
+    plan-3-price: "$240"
+    plan-3-covers: The bike taken apart, every bearing cleaned or replaced, and rebuilt.
+    plan-3-action-label: Book an overhaul
+    plan-3-action-href: "#book-overhaul"
+  pt-BR:
+    eyebrow: Três serviços, com o preço dito antes de começarmos
+    headline: A revisão completa é a que quase toda bicicleta pede
+    plan-2-why: O que recomendamos para uma bicicleta usada toda semana
+    plan-2-name: Revisão completa
+    plan-2-price: R$ 480
+    plan-2-old-price: R$ 600
+    was-label: antes
+    plan-2-discount: 20% de desconto até 28 de fevereiro de 2027
+    plan-2-item-1: As duas rodas centradas e os raios tensionados por igual
+    plan-2-item-2: Freios sangrados ou cabos novos, com pastilhas novas
+    plan-2-item-3: Corrente e cassete limpos, e a corrente trocada se estiver gasta
+    plan-2-item-4: Um teste na rua antes de você vir buscar a bicicleta
+    plan-2-action-label: Reservar a revisão completa
+    plan-2-action-href: "#reservar-revisao"
+    plan-1-name: Inspeção de freios e pneus
+    plan-1-price: R$ 175
+    plan-1-covers: Freios, pneus e marchas conferidos e regulados enquanto você espera no balcão.
+    plan-1-action-label: Reservar uma inspeção
+    plan-1-action-href: "#reservar-inspecao"
+    plan-3-name: Reforma geral
+    plan-3-price: R$ 1.200
+    plan-3-covers: A bicicleta desmontada peça por peça, cada rolamento limpo ou trocado, e montada de novo.
+    plan-3-action-label: Reservar uma reforma geral
+    plan-3-action-href: "#reservar-reforma"
+  variants:
+    offer-equals:
+      eyebrow: Three services, priced before we start
+      headline: Pick the service your bike needs
+      plan-2-covers: Wheels trued, brakes bled or recabled with new pads, drivetrain cleaned, and a test ride.
+
+cta:
+  en:
+    eyebrow: Not sure what your bike needs?
+    headline: Describe the noise. We name the price.
+    action-label: Get a repair price
+    action-href: "#price"
+    note: Tell us which bike, what the noise sounds like and when it started.
+  pt-BR:
+    eyebrow: Não sabe do que a sua bicicleta precisa?
+    headline: Descreva o barulho que a bicicleta faz. Nós dizemos o preço.
+    action-label: Receber o preço do conserto
+    action-href: "#preco"
+    note: Conte qual é a bicicleta, como soa o barulho e desde quando ele aparece.
+  variants:
+    cta-quiet:
+      note: Send us the noise and
+      action-label: get a repair price
+
+testimonial:
+  en:
+    eyebrow: In her own words, at pick-up
+    quote: I came in on a Monday with a back wheel that wobbled like a dinner plate and a long ride booked for Sunday. They rang me before lunch with the price, told me the rim was sound and only the spokes needed work, and on Thursday I rode home on a wheel that spins without a sound. I did the ride, and I have stopped listening for the noise.
+    name: Lucia F., commuter bike
+    detail: Back wheel trued and its spokes re-tensioned, March 2026
+    typical: Lucia waited three days. Across all our repairs the average is 4.1 days, from our repair tickets, January to October 2026.
+    portrait-src: img/testimonial-lucia.svg
+    portrait-alt: Drawing of Lucia, gray haired, in a blue raincoat, holding the back wheel of her bike
+  pt-BR:
+    eyebrow: Nas palavras dela, no balcão, no dia da retirada
+    quote: Cheguei numa segunda-feira de manhã com a roda traseira balançando feito um prato de jantar e com um passeio longo que eu já tinha deixado marcado para o domingo. Me ligaram antes do almoço com o preço, disseram que o aro estava bom e que só os raios precisavam de ajuste, e na quinta-feira voltei para casa pedalando numa roda que gira sem fazer nenhum barulho. Fiz o passeio inteiro, e parei de ficar escutando à espera daquele barulho.
+    name: Lúcia F., bicicleta urbana de ir ao trabalho
+    detail: Roda traseira centrada e com todos os raios tensionados de novo, em março de 2026
+    typical: A Lúcia esperou três dias. Em todos os nossos consertos a média é de 4,1 dias, nas fichas de janeiro a outubro de 2026.
+    portrait-src: img/testimonial-lucia.svg
+    portrait-alt: Desenho de Lúcia, de cabelos grisalhos e capa de chuva azul, segurando com as duas mãos a roda traseira da sua bicicleta
+  variants:
+    testimonial-punch:
+      quote-lead: Three days later my back wheel runs
+      quote-last: true.
+gallery:
+  en:
+    eyebrow: Off the bench in 2026
+    headline: What left the bench this year
+    lede: A full restoration takes more room than a trued wheel, so each piece is shown at the size of the work.
+    work-1-src: img/gallery-roadbike.svg
+    work-1-alt: Drawing of a green steel road bike from 1984, side view, rebuilt on the workshop floor
+    work-1-name: Steel road bike, 1984
+    work-1-done: Stripped to the frame, rust treated, rebuilt on its own gears.
+    work-2-src: img/gallery-hub.svg
+    work-2-alt: Drawing of a rebuilt rear hub with its cassette and new spokes, close up
+    work-2-name: Rear hub, touring bike
+    work-2-done: New bearings and 32 new spokes.
+    work-3-src: img/gallery-wheel.svg
+    work-3-alt: Drawing of a front wheel clamped in a truing stand after its spokes were evened out
+    work-3-name: Front wheel, commuter bike
+    work-3-done: Trued in the stand after a kerb.
+    work-4-src: img/gallery-cargo.svg
+    work-4-alt: Drawing of a cargo bike with an orange front box and new red disc brakes
+    work-4-name: Cargo bike, family of four
+    work-4-done: New disc brakes, and a box hinge that no longer rattles.
+    work-5-src: img/gallery-tandem.svg
+    work-5-alt: Drawing of a red tandem bike, long and low, with two saddles
+    work-5-name: Tandem, from the nineties
+    work-5-done: New chains and both saddles, ready for a long weekend.
+    empty-note: No finished work to show this month yet. Bikes appear here once their owners collect them.
+    foot: Every picture is drawn from a photo the owner let us take at pick-up.
+  pt-BR:
+    eyebrow: Saiu da nossa bancada de conserto em 2026
+    headline: O que saiu da nossa bancada neste ano
+    lede: Uma restauração completa ocupa mais espaço do que uma roda centrada, então cada trabalho aparece do tamanho do serviço que ele pediu.
+    work-1-src: img/gallery-roadbike.svg
+    work-1-alt: Desenho de uma bicicleta de estrada verde, de aço, de 1984, vista de lado, remontada no chão da loja de conserto
+    work-1-name: Bicicleta de estrada de aço, de 1984
+    work-1-done: Desmontada até o quadro, tratada contra a ferrugem e remontada com as marchas originais.
+    work-2-src: img/gallery-hub.svg
+    work-2-alt: Desenho de um cubo traseiro refeito, com o cassete e os raios novos, visto de perto
+    work-2-name: Cubo traseiro, bicicleta de viagem
+    work-2-done: Rolamentos novos e 32 raios novos, todos tensionados.
+    work-3-src: img/gallery-wheel.svg
+    work-3-alt: Desenho de uma roda dianteira presa no centralizador depois de todos os raios serem igualados
+    work-3-name: Roda dianteira, bicicleta urbana
+    work-3-done: Centrada no suporte depois de bater numa guia de calçada.
+    work-4-src: img/gallery-cargo.svg
+    work-4-alt: Desenho de uma bicicleta de carga com o baú dianteiro laranja e freios a disco vermelhos novos
+    work-4-name: Bicicleta de carga, de uma família de quatro
+    work-4-done: Freios a disco novos, e a dobradiça do baú não faz mais barulho.
+    work-5-src: img/gallery-tandem.svg
+    work-5-alt: Desenho de uma bicicleta tandem vermelha, comprida e baixa, com dois selins
+    work-5-name: Tandem, dos anos noventa
+    work-5-done: Correntes novas e os dois selins trocados, pronta para um fim de semana longo.
+    empty-note: Ainda não há trabalho pronto para mostrar neste mês. As bicicletas aparecem aqui assim que os donos vêm buscá-las.
+    foot: Cada desenho foi feito a partir de uma foto que o dono deixou a gente tirar no dia da retirada.
+  variants:
+    gallery-wall:
+      eyebrow: This year at the bench, on one wall
+      headline: Bikes, wheels and hubs that left our bench this year
+      lede: Every job of the year side by side, with the most room for the full restoration.

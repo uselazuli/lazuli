@@ -1,6 +1,6 @@
 ---
 name: lazuli
-description: Use when working on the design of a screen, page, brand or interface with Lazuli, or when the user types /lazuli or one of its commands (start-project, set-goals, show-options, create, improve, check-design, break-a-rule, review-design, remember-this, explain-decisions), or asks to make, improve, review, check or consciously break a design rule.
+description: Use when working on the design of a screen, page, brand or interface with Lazuli, or when the user types /lazuli or one of its commands (start-project, set-goals, show-options, create, improve, components, check-design, check-licenses, break-a-rule, review-design, remember-this, explain-decisions), or asks to make, improve, review, check or consciously break a design rule.
 ---
 
 # Lazuli
@@ -20,7 +20,10 @@ Set in `## Mode` of `LAZULI.md`.
 | `show-options` | Procedure: explore 6 to 9 measured compositions as thumbnails and choose one before code. | You, the agent: `/lazuli show-options` |
 | `create` | Procedure: make the piece asked for, in any area, with each decision logged. | You, the agent: `/lazuli create` |
 | `improve` | Procedure: make something that exists better while keeping its identity. | You, the agent: `/lazuli improve` |
+| `components` | Procedure: start a page opening, proof, offer, call to action, testimonial or gallery from one of Lazuli's pieces with `add`, fill it with real copy, and carry it through the checks. | You, the agent: `/lazuli components` |
 | `check-design <target>` | Renders a URL or HTML file, measures it against the rules of every area that has a measurer and prints the report. Exit 1 when any rule fails. | CLI |
+| `add <piece>` | Puts one of Lazuli's composition pieces into the project: writes `lazuli/tokens.css` (the Brand colors in light, and in dark when `## Brand` has dark colors, and the fonts) and `lazuli/<piece>.css`, and prints the markup to paste. `--variant <id>` adds a break variant and prints its `record-break` command; `--inline` prints one self-contained section; `--list` shows the pieces. Exit 2 for an unknown piece or variant, a missing Brand color or font, an incomplete dark set, a `--map` that names an unknown role or color, no `LAZULI.md`, `--inline` with `--into` or `--force`, or a file at its path that it did not write or that was edited since (`--force` replaces it). | CLI |
+| `check-licenses` | Reads `package.json` (dependencies and devDependencies), the `license` field of each installed package under `node_modules` and the `## Libraries` log, and prints one line per package: allowed, warned with the warning, blocked or unknown, by the license policy it names. A declared package missing from `node_modules`, or a library logged as approved or unblocked that `package.json` does not declare, is judged by its `License:` line. A license in `LAZULI.md` that disagrees with the installed package is reported. Exit 1 while a package is blocked or unknown without an `unblocked` entry and a reason, 2 on bad usage. `--json` for a machine reading. | CLI |
 | `break-a-rule` | Procedure: record and check a deliberate exception under `## Breaks`. | You, the agent: `/lazuli break-a-rule` |
 | `review-design` | Procedure: a separate first look and a separate reviewer give a verdict: redo, fix or approve. | You, the agent: `/lazuli review-design` |
 | `remember-this` | Procedure: turn a correction into a project rule with a condition and a test. | You, the agent: `/lazuli remember-this` |
@@ -33,6 +36,7 @@ The procedures below call these through the CLI (see "Running the CLI"). They ar
 | `list-rules` | Lists the rules (kit and learned) for a moment or an area, as text or JSON. |
 | `record-break` | Writes or updates one entry of the Breaks log in LAZULI.md. |
 | `record-decision` | Writes or updates one entry of the Decisions log in LAZULI.md. |
+| `record-library` | Writes or updates one entry of the Libraries log in LAZULI.md, reading its license with the license policy. |
 | `capture` | Screenshots a page and writes a blind first-look prompt and a reviewer packet under .lazuli/captures. |
 | `record-first-look` | Stores the blind first-look answers for a capture after checking every width is answered. |
 | `record-review` | Stores a reviewer verdict for a capture after checking it judges every goal of the page. |
@@ -42,6 +46,7 @@ The procedures below call these through the CLI (see "Running the CLI"). They ar
 | `compare-designs` | Reports the structure distance of a page from a baseline made without the kit, per width, with no verdict (hypothesis H1); it reads layout structure only, not color, typefaces, images or texture. `--options <folder>` lists each option file of a folder by structure distance, low to high, against the baseline. |
 | `map-page` | Maps one step of a simulated task, read only: screenshots and a numbered list of what can be used, stopping at forms and checkout off local targets. |
 | `record-task` | Stores the tester's answer for the last mapped step of a simulated task and prints the next step, or closes the task with counts. |
+| `measure-reference` | Reads a visual reference once (a page, or an image of the moodboard folder) and keeps its link and measurements, never an image, with one entry under ## References. |
 
 ## Areas
 Each area is a folder of rules plus skills that carry the content. Use the area skills for the content: they point to rule ids instead of repeating them.
@@ -68,7 +73,7 @@ If no CLI can run, do `start-project` by hand: copy `templates/LAZULI.md` from t
 Setup, once: `npm i -g @uselazuli/cli`, then `lazuli install` copies these skills into `~/.claude/skills` and writes `KIT_PATH`. When the CLI fails to run (no browser, an old Node, a missing install), run `lazuli doctor` (or `node "<KIT_PATH>/bin/lazuli.mjs" doctor`) and pass on the fix it prints.
 
 ## LAZULI.md
-`## Product`, `## Audience`, `## Brand`, `## Platform and constraints`, `## Language`, `## Voice`, `## Mode`, `## Goals`, `## Breaks`, `## Learned rules`. Read it before any design work. If it does not exist, offer to run `start-project`. If `## Goals` is empty, run `set-goals` before proposing visuals, because every effect is judged against a goal. The simulated task reads `## Audience` and the goal's `Do`.
+`## Product`, `## Audience`, `## Brand`, `## Platform and constraints`, `## Language`, `## Voice`, `## Mode`, `## Goals`, `## Breaks`, `## Libraries`, `## References`, `## Moodboard`, `## Learned rules`. Read it before any design work. If it does not exist, offer to run `start-project`. If `## Goals` is empty, run `set-goals` before proposing visuals, because every effect is judged against a goal. The simulated task reads `## Audience` and the goal's `Do`.
 
 A goal is one entry per piece. The optional `Target:` line names the page it applies to; `check-design` shows the goals whose `Target:` is the page it checked, however the path or URL is written (relative path, absolute path, `file://` URL, trailing slash):
 
@@ -93,7 +98,11 @@ For the options stage, one goal can cover the folder of option files: a `*` in i
 - Symbol: brand/symbol-small.svg (up to 32 px)
 ```
 
-A color is an optional name and a hex. One Symbol line is the main symbol; a simplified version for small sizes says `(up to <n> px)`.
+A color is an optional name and a hex. A Font line takes an optional role in parentheses, `(display)` or `(text)` (`- Font: Satoshi (display)`, `- Font: Inter (text)`); a single Font line with no role serves both. One Symbol line is the main symbol; a simplified version for small sizes says `(up to <n> px)`.
+
+`## Libraries` logs the external libraries the project uses or considered, one entry each, written only with `record-library` (`Status` is `proposed`, `approved`, `unblocked` or `removed`). It reads the license with the license policy, refuses `approved` for a blocked license and prints the warning for a warned one; `unblocked` needs `--reason` with the person's words and the date. For an approved or unblocked library it prints the `record-decision --rule none` command that logs the choice; run it with the goal piece. Before writing a form, dialog or menu, choose its library with procedures/libraries.md, then run `check-licenses`.
+
+`## References` lists the sites and images the work leans on, one entry each, written only with `measure-reference`: `Source`, `Kind` (`site`, `moodboard` or `gallery`, where a gallery entry is the original site the gallery listed, never the gallery page), `Take` and `Avoid` (comma lists from `palette, type, rhythm, composition, weight`) and `Measured` (the numbers under `.lazuli/references`). `## Moodboard` is one line: the path of the person's moodboard folder, read in place, never copied. Gather and measure references with procedures/references.md. They steer the piece variant (procedures/components.md) and the options (an option names `Leans on: <reference name>` in its first comment), and never replace the Brand colors.
 
 ## set-goals
 1. Read `LAZULI.md`. List the screens or pieces in play.
@@ -124,7 +133,7 @@ Quote the report's measurements, rule ids and notes. A finding names the rule, t
 1. Read `LAZULI.md`; if `## Goals` is empty, run set-goals first. Write one sentence under `## Idea`.
 2. Propose directions with show-options before any code. Director mode waits for the choice; delegate mode chooses and explains.
 3. Read only the rules of the moment: `list-rules --moment create --area <areas in play>`, plus `--area project`.
-4. Build. Log each decision with `record-decision` and each break through break-a-rule.
+4. Build. Log each decision with `record-decision` and each break through break-a-rule. Start a page section from a piece (procedures/components.md) and a form, dialog or menu from a library (procedures/libraries.md).
 5. `check-design` at 1440, 768 and 390, then review-design and `check-goals`, then deliver with explain-decisions.
 Full procedure: procedures/create.md
 
@@ -134,6 +143,13 @@ Full procedure: procedures/create.md
 3. `render-options <folder> --width 1440`, then open the sheet (the option canvas is one first view, 1440 px wide; 390 px with `--width 390 --height 844` when `## Audience` names a phone). It measures scale, empty space and focal point and never ranks; name the tension in words.
 4. Director waits for the choice. Delegate chooses and says why. Log it with `record-decision`, one call per rule id, each with its own decision text (the same text replaces the earlier entry); a pushed move or a broken grid goes through `break-a-rule` first.
 Full procedure: procedures/show-options.md
+
+## components
+1. Read `LAZULI.md`: `## Brand` needs ink, paper and action colors and a font, and the section needs a goal with a `Target:`.
+2. `add --list`, propose the piece for the goal, then `add <piece>` (`--inline` for a single-file page) and fill every slot with real copy under `lazuli-content-voice`; mark the main action `data-primary`.
+3. Then work as in create: decisions logged, `check-design` at 1440, 768 and 390, review, deliver.
+4. A variant is a break: director waits for the person; delegate applies it only with a measured check, as `procedures/components.md` says.
+Full procedure: procedures/components.md
 
 ## improve
 1. Before changing anything: `check-design`, `capture` and a first look of the existing piece are the baseline.
@@ -165,7 +181,7 @@ Each rule has `when_to_break` and `break_effect`. To break one:
 1. Name the rule id (for example PA2) and the piece it applies to. The piece must be a goal under `## Goals`, with a `Target:`, or `check-design` cannot match the break to the page.
 2. State the intended effect: what people should feel or understand because of the break. Take it from the rule's `break_effect` and from `## Goals`.
 3. State how it will be checked: a measurement from `check-design`, or a short test with people from the audience.
-4. Director mode: ask the person before applying. Delegate mode: apply the break only if the check passes.
+4. Director mode: ask the person before applying. Delegate mode: apply the break only if the check passes. A piece variant (`add <piece> --variant <id>`) is a break of this kind: `add` prints its `record-break` command, director waits for the person, and delegate applies it only when the variant's measured check passes (`procedures/components.md`).
 5. Record it with `record-break`, then run the check after applying:
    `node "<KIT_PATH>/bin/lazuli.mjs" record-break --rule PA2 --piece "checkout page" --effect "the black block makes the payment button feel heavy and final" --check "check-design on ./checkout.html, plus a short test with people from the audience" --status trying`
 6. Entries under `## Breaks` are written and changed only with `record-break`, never by hand. `--rule` takes one id or a comma list (`--rule PA11,RV9`), one entry per id; when a rule shares its measure with others, the command names them, because the same finding is reported under each id. `--status` is `trying`, `kept`, `reverted` or `superseded`; call it again for the same rule and piece to change the status. Use `superseded` when the piece or the break no longer exists as written: it only retires an existing entry (it works even when the piece has no goal any more), claims nothing about the effect, and needs no review. `--target <file>` limits the entry to one file the piece covers (one option of a folder goal), written relative to the project folder; a file outside the piece or a glob is refused; `record-decision` takes it too. The entry it writes looks like this:

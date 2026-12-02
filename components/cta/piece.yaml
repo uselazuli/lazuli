@@ -1,0 +1,19 @@
+id: cta
+name: Call to action
+effect: The next step is obvious and named by its outcome.
+hypothesis: CH4
+rules: [RV9, XF4, CR1, CR2, AO1, AO3, RV2, UR9, UR10]
+tokens: [ink, paper, action, action-ink, font-display, font-text]
+slots: [eyebrow, headline, action-label, action-href, note]
+defaults:
+  scale-ratio: { value: 1.333, source: "(our claim)" }
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is not a cta rule; it reads the first view of a fixture page that holds only this band" }
+variants:
+  - id: cta-quiet
+    breaks: RV9
+    effect: the page feels confident and does not push; people who act do so by choice
+    check: "check-design on the page (RV9 at level break: the statement leads and the data-primary action is a plain link at text size; AO3 still passes), plus a test with people from the audience: did you find what to do next?"
+    measured_by: [RV9]

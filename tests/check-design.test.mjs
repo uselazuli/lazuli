@@ -167,6 +167,18 @@ test("a throwing measurer becomes a note", { skip: noBrowser }, async () => {
   }
 });
 
+test("a page that would not come back to the top says so in the text report", { skip: noBrowser }, async () => {
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-offtop-"));
+  try {
+    const target = fileURLToPath(new URL("./fixtures/pages/pinned-down.html", import.meta.url));
+    const result = await checkDesign({ target, widths: [1000], cwd, browser: await sharedBrowser(), measurers: [MEASURERS[0]], allMeasurers: true });
+    const text = formatReport(result);
+    assert.ok(text.includes("page: The page did not come back to the top after the scroll that loads lazy content; it was measured where it was."), text);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
 test("checkDesign on defects.html writes the report and finds no LAZULI.md", { skip: noBrowser }, async () => {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-"));
   const target = fileURLToPath(new URL("./fixtures/pages/defects.html", import.meta.url));

@@ -1,6 +1,7 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/banner-dark.svg"><img src="https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/banner-light.svg" alt="Lazuli: a lapis lazuli stone with one facet in gold, beside the line From defect to effect. Break a rule on purpose. A design kit for AI agents." width="100%"></picture></p>
 
 <p align="center"><a href="https://www.npmjs.com/package/@uselazuli/cli"><img src="https://img.shields.io/npm/v/@uselazuli/cli?style=flat&color=23399A&label=npm" alt="npm version"></a> <a href="https://github.com/uselazuli/lazuli/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/uselazuli/lazuli/test.yml?branch=main&style=flat&label=test" alt="test workflow status"></a> <a href="https://github.com/uselazuli/lazuli/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-23399A?style=flat" alt="license MIT"></a> <a href="https://www.npmjs.com/package/@uselazuli/cli"><img src="https://img.shields.io/node/v/@uselazuli/cli?style=flat&color=23399A&label=node" alt="node version"></a> <img src="https://img.shields.io/badge/runs_locally-no_account-8A6516?style=flat" alt="runs locally, no account"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/pieces-dark.png"><img src="https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/pieces-light.png" alt="A contact sheet of the six composition pieces, hero, proof, offer, cta, testimonial and gallery, each cropped from a test page at 1440 px wide, the proof cells on the band that holds the pictures, with its variants that break one rule on purpose: hero-bleed breaks UC1, hero-standoff breaks UR3, proof-duotone breaks CR14, offer-equals breaks RV9, cta-quiet breaks RV9, testimonial-punch breaks TR5 and gallery-wall breaks UR2." width="100%"></picture></p>
 
 # Lazuli
 
@@ -22,15 +23,13 @@ lazuli check-design ./index.html
 
 ## Status
 
-Version 1.0.5. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
+Version 1.1.0. Nine areas are available: color, typography, accessibility, UI, UX, graphic design, motion, content and data.
 
 Every rule that uses a number says where the number comes from: it is a norm (a standard such as WCAG) or a hypothesis, labeled with its id in that area's `HYPOTHESES.md`. A hypothesis is a claim to test with people, and the report shows it as a hint, never as a failure.
 
 Nothing here claims that the kit improves your design: that is what the blind test is for, and its results will be published, losses included. Its protocol, fixed briefs and criteria template are in [docs/blind-test](docs/blind-test/README.md).
 
-Everything in this repository runs on your machine, with no account and no usage limit. The skills run inside your own agent, and `check-design` drives the Chrome or Edge you already have.
-
-`ask-the-jury` (Jury) and Studio are planned paid features and are not part of v1.0.
+Everything in this repository runs on your machine, with no account and no usage limit. The skills run inside your own agent, and `check-design` drives the Chrome or Edge you already have. `ask-the-jury` (Jury) and Studio are planned paid features and are not part of v1.0.
 
 ## If you are a designer
 
@@ -101,13 +100,15 @@ All areas: [docs/areas](docs/areas/README.md).
 
 ## Commands
 
-Available now:
-
 | Command | What it does |
 | --- | --- |
 | `/lazuli start-project` | Creates `LAZULI.md` in the project folder (never overwrites). Your agent reads it before design work. `--mode director` or `--mode delegate` sets the mode. |
 | `/lazuli set-goals` | Your agent asks what each screen must make people understand, feel and do, and writes it under `## Goals`. |
 | `check-design` | Measures a page in a real browser and reports findings by area and rule. It also shows each goal of that page with the check recorded for it (see below). |
+| `add` | Puts one of Lazuli's composition pieces into the project with the Brand tokens resolved: `lazuli add <piece>` writes `lazuli/tokens.css` (light, and dark when `## Brand` has dark colors) and `lazuli/<piece>.css` and prints the markup to paste, `--variant <id>` adds a break variant and prints the `record-break` command for it, `--inline` prints one self-contained section, `--map action=lapis` names the Brand color for a role, and `--list` shows the pieces. A file edited by hand is never replaced without `--force`. There are six pieces: the opening (`hero`), `proof`, `offer`, the call to action (`cta`), `testimonial` and `gallery`, each plain HTML and CSS that names the effect it aims for as a hypothesis ([components](components/README.md)). `/lazuli components` tells your agent when to use one, to fill every slot with real copy and to carry the section through the same checks; a piece variant is a break like any other, applied alone in delegate mode only when its measured check passes. Form fields, dialogs, menus and tabs come from external libraries. |
+| `check-licenses` | Reads the license of each package in `package.json` from its folder under `node_modules`, and of each library logged in `## Libraries`, and prints one line per package: allowed, warned with the warning, blocked or unknown, by the license policy (`policy/licenses.yaml`, or `.lazuli/policy/licenses.yaml` in the project), which it names. It reports a license in `LAZULI.md` that disagrees with the installed package. It exits 1 while a package is blocked or unknown, unless the person unblocked it with `record-library --status unblocked` and a reason. `--json` for a machine reading. It reads files only. Your agent chooses those libraries with its libraries procedure: two or three proposed, each license read at its repository, and in delegate mode never a blocked or unknown one. |
+| References (`procedures/references.md`) | Your agent gathers the sites and images the project leans on. `measure-reference` keeps a link and numbers, never an image, under `## References`; an image in the folder named under `## Moodboard` gives its palette and aspect. An option that leans on a reference says so in a `Leans on:` line, and `policy/galleries.yaml` says how far an agent may read each design gallery. |
+| Libraries (`procedures/libraries.md`) | For a form, dialog, menu, tabs or a table, your agent proposes an outside library, reads its license and logs the choice with `record-library` under `## Libraries`. `check-licenses` reads each license with the license policy (`policy/licenses.yaml`, or your own in `.lazuli/policy/licenses.yaml`). |
 | `/lazuli break-a-rule` | Your agent records a conscious exception under `## Breaks`: the rule, the intended effect and the check planned for it when the break is logged. |
 | `/lazuli show-options` | Your agent writes 6 to 9 different compositions, renders them as thumbnails with their measures (scale, empty space, focal point) and a choice is made before any final code: you choose in director mode, your agent chooses and explains in delegate mode. Nothing is ranked, and the options are never delivered. |
 | `/lazuli create` | Your agent makes the piece: idea, 6 to 9 measured compositions to choose from, the rules of the moment, decisions logged, `check-design` at three widths, a review. |
@@ -116,7 +117,7 @@ Available now:
 | `/lazuli remember-this` | Turns a correction into a rule in `.lazuli/rules/learned.yaml`, with a condition and a test. |
 | `/lazuli explain-decisions` | Runs `draft-memo`, then writes `DECISIONS.md` for the client and updates `DESIGN.md`. |
 
-Agent helpers, which the procedures above call through the CLI (they are not slash commands): `list-rules`, `record-break`, `record-decision`, `capture`, `record-first-look`, `record-review`, `check-goals`, `draft-memo`, `render-options` (`--height` sets the viewport height, `--screens` shows the first screens of each option on the sheet, `--baseline` adds each option's structure distance from a page), `compare-designs` (`--options <folder>` lists a folder of options by structure distance, low to high; it reads layout structure only, not color, typefaces, images or texture), `map-page`, `record-task`. Run `lazuli --help` for what each one does, or `lazuli <command> --help` for one command's options (from a checkout, `node bin/lazuli.mjs <command> --help`).
+Agent helpers, which the procedures above call through the CLI (they are not slash commands): `list-rules`, `record-break`, `record-decision`, `record-library`, `capture`, `record-first-look`, `record-review`, `check-goals`, `draft-memo`, `render-options` (`--height` sets the viewport height, `--screens` shows the first screens of each option on the sheet, `--baseline` adds each option's structure distance from a page), `compare-designs` (`--options <folder>` lists a folder of options by structure distance, low to high; it reads layout structure only, not color, typefaces, images or texture), `map-page`, `record-task`, `measure-reference`. Run `lazuli --help` for what each one does, or `lazuli <command> --help` for one command's options (from a checkout, `node bin/lazuli.mjs <command> --help`).
 
 Examples:
 

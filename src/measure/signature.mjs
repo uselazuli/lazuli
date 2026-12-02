@@ -63,3 +63,19 @@ export function distance(a, b) {
   ];
   return { value: round(mean(parts.map((p) => p.diff))), components: parts.map((p) => ({ ...p, diff: round(p.diff) })) };
 }
+
+// A signature as measure-reference stored it: a null value was dropped when it was written, so every missing
+// value reads as null again (never undefined, so no part turns into NaN).
+export function storedSignature(s) {
+  const f = s.focal;
+  return {
+    sections: (Array.isArray(s.sections) ? s.sections : []).map((x) => ({ heightVh: num(x?.heightVh), density: num(x?.density), scale: num(x?.scale) })),
+    centered: s.centered === true,
+    uniformGrid: s.uniformGrid === true,
+    textRatio: num(s.textRatio),
+    areaRatio: num(s.areaRatio),
+    emptyShare: num(s.emptyShare),
+    emptySpread: num(s.emptySpread),
+    focal: f && num(f.x) !== null && num(f.y) !== null ? { x: f.x, y: f.y } : null,
+  };
+}

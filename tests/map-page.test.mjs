@@ -636,9 +636,22 @@ test("tester.md names only the step files", opts, async () => {
 // Generous bound on the /popup hold (see guardServers); the window is normally closed within a few hundred ms.
 const POPUP_BOUND_MS = 10000;
 
+// Waits for the second server of a pair. When it cannot listen (macOS has only 127.0.0.1 on loopback, so
+// 127.0.0.2 and 127.0.0.3 fail), the first server is closed before the error goes on to the test's skip:
+// a server left listening keeps the test process alive after its last test, and the run never ends.
+async function closeOnFail(first, second) {
+  try {
+    return await second;
+  } catch (err) {
+    await new Promise((r) => first.close(r));
+    throw err;
+  }
+}
+
 // Two servers on loopback addresses the walk treats as not local (only 127.0.0.1 is local): a site and a
 // foreign pay page. Each records every request it gets, so a page that never loaded never shows up.
-async function guardServers() {
+// The hosts are parameters only so a test can make a bind fail on a machine where every alias binds.
+async function guardServers(siteHost = "127.0.0.2", payHost = "127.0.0.3") {
   const hits = { site: [], pay: [] };
   const ports = {};
   // /popup holds its load on /hold until its page has closed the window it opened (it calls /closed), or
@@ -666,7 +679,7 @@ async function guardServers() {
       server.once("error", reject);
       server.listen(0, host, () => resolve(server));
     });
-  const site = await make("127.0.0.2", "site", (url) => {
+  const site = await make(siteHost, "site", (url) => {
     if (url === "/r/abc") return { location: `http://127.0.0.3:${ports.pay}/AbCdEf` };
     if (url === "/js") return { body: `<a id="home" href="/">Home</a><script>addEventListener("load", () => setTimeout(() => { location.href = "http://127.0.0.3:${ports.pay}/js"; }, 20));</script>` };
     // After the load, a same-site script navigation that redirects (to a page of the same site).
@@ -692,7 +705,7 @@ const t = setInterval(() => {
     if (url === "/closed") return { body: "" };
     return { body: '<a id="buy" href="/r/abc">Buy</a> <a id="about" href="/about">About</a>' };
   });
-  const pay = await make("127.0.0.3", "pay", () => ({ body: "<p>Pay</p><script>fetch('/ran')</script>" }));
+  const pay = await closeOnFail(site, make(payHost, "pay", () => ({ body: "<p>Pay</p><script>fetch('/ran')</script>" })));
   ports.site = site.address().port;
   ports.pay = pay.address().port;
   const close = () => Promise.all([site, pay].map((s) => new Promise((r) => s.close(r))));
@@ -817,7 +830,7 @@ test("a window the page opens on another site never loads", opts, async (t) => {
 // ---- the guard on local targets ----
 
 // A local app on 127.0.0.1 and a pay page on 127.0.0.3, which the walk treats as not local.
-async function localServers() {
+async function localServers(payHost = "127.0.0.3") {
   const hits = { app: [], pay: [] };
   const ports = {};
   const html = (body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>t</title></head><body>${body}</body></html>`;
@@ -842,12 +855,34 @@ async function localServers() {
     if (url === "/go") return { location: "/home" };
     return { body: '<a id="about" href="/about">About</a>' };
   });
-  const pay = await make("127.0.0.3", "pay", () => ({ body: "<p>Pay</p><script>fetch('/ran')</script>" }));
+  const pay = await closeOnFail(app, make(payHost, "pay", () => ({ body: "<p>Pay</p><script>fetch('/ran')</script>" })));
   ports.app = app.address().port;
   ports.pay = pay.address().port;
   const close = () => Promise.all([app, pay].map((s) => new Promise((r) => s.close(r))));
   return { hits, base: `http://127.0.0.1:${ports.app}`, payBase: `http://127.0.0.3:${ports.pay}`, close };
 }
+
+// 192.0.2.1 is a documentation address (RFC 5737) that no machine has, so binding it fails everywhere, as
+// 127.0.0.3 does on macOS.
+test("when the second address cannot be bound, no test server is left listening", async () => {
+  const open = () => process.getActiveResourcesInfo().filter((r) => r === "TCPServerWrap").length;
+  // A closed server (and the one whose bind failed) gives its handle back a few ticks later, so the count
+  // is read again for up to 2 seconds; a server still listening never gives it back.
+  const settled = async (most) => {
+    for (let i = 0; i < 100 && open() > most; i++) await new Promise((r) => setTimeout(r, 20));
+    return open();
+  };
+  const before = open();
+  await assert.rejects(localServers("192.0.2.1"), { code: "EADDRNOTAVAIL" });
+  assert.ok((await settled(before)) <= before, "the server on 127.0.0.1 is still listening");
+  let s;
+  try {
+    s = await guardServers("127.0.0.2", "192.0.2.1");
+  } catch {}
+  // On macOS 127.0.0.2 fails first and nothing listens; elsewhere 127.0.0.2 binds and must be closed again.
+  assert.equal(s, undefined, "192.0.2.1 was bound");
+  assert.ok((await settled(before)) <= before, "the server on 127.0.0.2 is still listening");
+});
 
 test("a local app that redirects to a host that is not local is aborted before that host loads", opts, async (t) => {
   let s;

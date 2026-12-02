@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- `add`: Puts one of six composition pieces into the project: hero, proof, offer, cta, testimonial or gallery, each with break variants and shown in the README. Its colors and fonts are read from `## Brand`, in light, and in dark too when `## Brand` has dark colors. Run `lazuli add` with `--list` to see them.
+- Font roles in `## Brand`: a `- Font:` line may end in (display) or (text) to say which role the typeface plays.
+- `## Libraries` in `LAZULI.md` logs the libraries a project chose, and a license policy says which licenses are allowed, warned or blocked.
+- `## References` and `## Moodboard` in `LAZULI.md` hold the visual references a project leans on, with a gallery policy that says how far an agent may read each design gallery.
+- Options can lean on a reference, and the options sheet shows each option's structure distance from it.
+- `components`: Starts a page section from one of Lazuli's pieces and carries it through the same checks, with a break variant applied only when its measured check passes.
+- `check-licenses`: Reads the license of each package the project declares in `package.json`, from `node_modules`, and of each library logged in `## Libraries`, and prints it as allowed, warned, blocked or unknown by the license policy. Exit 1 while a package is blocked or unknown without an `unblocked` entry and a reason. The libraries procedure tells your agent how to propose a library for a form, dialog or menu and log it.
+- `record-library`: Writes or updates one entry of the `## Libraries` log in `LAZULI.md`. It reads the license with the license policy (`policy/licenses.yaml`, or `.lazuli/policy/licenses.yaml` in the project), refuses `approved` for a blocked license, prints the warning for a warned one, and prints the `record-decision` command that logs the choice.
+- `measure-reference`: Reads a visual reference once and keeps a link and numbers, never an image. A page (a URL or an HTML file) is opened read-only under the same navigation guard as `map-page`, and its palette, type families and sizes, scale contrast, focal point, empty space, section pace and weight order are written to `.lazuli/references/<name>.json`. An image of the folder named under `## Moodboard` gives its palette and aspect only and is never copied; a moodboard inside the project gets a `.gitignore` holding `*`, once. It writes or updates one entry under `## References`; `--kind site|gallery` says what is measured, and `gallery` marks a site found through a design gallery, whose own pages are never measured. `policy/galleries.yaml` says how far an agent may read each design gallery, with the page and date each fact was read on.
+- Three new procedures: components, libraries and references.
+
+### Changed
+
+- A `- Font:` line that ends in a parenthesis other than (display) or (text) is now named as a problem and read without the role.
+
+### Fixed
+
+- `lazuli doctor` finds an install made with `--target` or as a plugin, and runs when playwright-core is missing.
+- A test no longer hangs on macOS when the second local address cannot be bound.
+- A CI test job stops at its time limit (40 minutes, 80 on macOS).
+- A page reached through a linked path and through its real path is one page (on macOS, `/var` and `/private/var`; a symlink or a Windows junction elsewhere), so a review recorded from one is found from the other. Records kept under the key of the path as written, as earlier versions kept them, are still read when the project is opened through the same path as when they were made.
+- Before measuring, the page is scrolled no further than its end and is read only once it rests at the top, so an elastic bounce (macOS) or a page that scrolls itself smoothly no longer leaves it a few pixels down.
+- The motion recorder's scroll no longer pushes past the end of the page, where macOS answers with a bounce the page never made.
+- Chrome or Edge now starts without the GPU, so every machine draws pages through one path, in software. On a macOS runner, two runs on one page read a gradient's steps and a symbol's edge contrast differently, and those readings matched the values a GPU-drawn page gives. On a machine that drew with its GPU, readings can change, gradient steps and symbol edge contrast among them, and a finding near a cutoff can change level. A page that draws with WebGL or WebGPU now renders in software.
+
 ## 1.0.5
 
 ### Added

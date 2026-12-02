@@ -16,10 +16,11 @@ Personality in a few words, colors or logos already fixed, references you like o
 
 <!-- Brand tokens: one bullet each, as many as the brand has. Every color, font and symbol of a derived piece is read from these lines.
 - Color: ink #1a1a1a
-- Font: Inter
+- Font: Satoshi (display)
+- Font: Inter (text)
 - Symbol: brand/symbol.svg
 - Symbol: brand/symbol-small.svg (up to 32 px)
-A color is a name and a hex. One Symbol line is the main symbol; a simplified version for small sizes says up to how many pixels it serves. -->
+A color is a name and a hex. A Font can say (display) for headings or (text) for body copy; one Font with no role serves both. One Symbol line is the main symbol; a simplified version for small sizes says up to how many pixels it serves. -->
 
 ## Platform and constraints
 
@@ -82,6 +83,32 @@ Design decisions that follow or break a rule, one entry each. Copy the format be
   - Rule: (rule id and followed, broken or accepted, for example PA4 followed; accepted is a hint left open on purpose, its reason in the decision; none when the decision is tied to no rule)
   - Measure: (what you measured)
 -->
+
+## Libraries
+
+External libraries the project uses or considered, one entry each, written with record-library.
+
+- Library: (name)
+  - Source: (link to the library's repository)
+  - License: (SPDX id or the license text, read from the repository)
+  - Use: (what it does in the project)
+  - Status: (proposed, approved, unblocked or removed)
+  - Reason: (why, for unblocked libraries: the person's words and the date)
+
+## References
+
+Sites and images the work leans on, one entry each, written with measure-reference: a link and its measurements, never an image.
+
+- Reference: (name)
+  - Source: (the site's address, or the path of an image in the moodboard folder)
+  - Kind: (site, moodboard or gallery)
+  - Take: (what to lean on: palette, type, rhythm, composition, weight)
+  - Avoid: (what to stay away from, from the same list)
+  - Measured: (the file measure-reference wrote under .lazuli/references)
+
+## Moodboard
+
+(the path of your moodboard folder, absolute or relative to this file; its images are read in place, never copied)
 
 ## Learned rules
 

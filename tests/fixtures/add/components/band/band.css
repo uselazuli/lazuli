@@ -1,0 +1,8 @@
+.band {
+  background: var(--lz-paper);
+  font-family: var(--lz-font-display);
+}
+.band__action {
+  background: var(--lz-action);
+  color: var(--lz-action-ink);
+}

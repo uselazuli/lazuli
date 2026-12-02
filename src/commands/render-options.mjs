@@ -5,7 +5,10 @@ import { VIEWPORT_HEIGHT, openBrowser, openTarget } from "../browser.mjs";
 import { FULL_PAGE_CAP_PX } from "./capture.mjs";
 import { checkHeight } from "./check-design.mjs";
 import { baselineName, signatureAt } from "./compare-designs.mjs";
-import { distance } from "../measure/signature.mjs";
+import { referenceKey } from "./measure-reference.mjs";
+import { cvd } from "../measure/cvd.mjs";
+import { measureColor } from "../measure/color.mjs";
+import { distance, storedSignature } from "../measure/signature.mjs";
 import { measureLayout } from "../measure/layout.mjs";
 import { MEASURERS } from "../measure/registry.mjs";
 import { readLazuliMd } from "../project/lazuli-md.mjs";
@@ -34,7 +37,8 @@ const show = (v, unit = "") => (v === null || v === undefined ? "n/a" : `${v}${u
 // The sheet gives no ranking and no combined score.
 // A failed rule is never hidden: fails, breaks and declared moves are named next to the hints. A UR3 finding that read
 // the UC9 pair names the pair it compared on the next line. A crop note, when given, follows.
-export function optionLabel(layout, findings, note, screensLine, distanceLine) {
+// The lines of the reference the option leans on, when it names one, close the label.
+export function optionLabel(layout, findings, note, screensLine, distanceLine, leanLines) {
   const f = layout.focal;
   const focal = f ? `focal ${f.selector} ${show(f.dominance, "x")} at (${show(f.x)}, ${show(f.y)})` : "focal none";
   const empty = layout.emptyShare === null ? "n/a" : `${Math.round(layout.emptyShare * 100)}%`;
@@ -50,7 +54,48 @@ export function optionLabel(layout, findings, note, screensLine, distanceLine) {
     ...(note ? [note] : []),
     ...(screensLine ? [screensLine] : []),
     ...(distanceLine ? [distanceLine] : []),
+    ...(leanLines ?? []),
   ];
+}
+
+// The reference an option leans on: the first `Leans on: <name>` line in any HTML comment of the file, or null.
+// Any comment, because an option made from the template keeps the template's own comment first.
+async function leaningOf(file) {
+  for (const comment of (await fs.readFile(file, "utf8")).matchAll(/<!--([\s\S]*?)-->/g)) {
+    const name = comment[1].match(/^[ \t]*Leans on:[ \t]*(.+?)[ \t]*$/m)?.[1];
+    if (name) return name;
+  }
+  return null;
+}
+
+// A reference name as LAZULI.md compares it: inner runs of spaces are one space, case does not count.
+const sameName = (a, b) => String(a ?? "").replace(/\s+/g, " ").trim().toLowerCase() === String(b ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+
+// The ## References entry a name points to and its stored measurements (null when they cannot be read).
+async function referenceOf(name, md, cwd) {
+  const entry = md?.references.find((r) => sameName(r.name, name));
+  if (!entry) return null;
+  const file = entry.measured ?? `.lazuli/references/${referenceKey(entry.name)}.json`;
+  try {
+    return { name: entry.name, file, data: JSON.parse(await fs.readFile(path.resolve(cwd, file), "utf8")) };
+  } catch {
+    return { name: entry.name, file, data: null };
+  }
+}
+
+const rgbOf = (hex) => ({ r: parseInt(hex.slice(1, 3), 16), g: parseInt(hex.slice(3, 5), 16), b: parseInt(hex.slice(5, 7), 16) });
+const isHex = (hex) => /^#[0-9a-f]{6}$/i.test(hex ?? "");
+
+// The share, in percent to one decimal, of the first view's color entries within maxDeltaE (Delta E 1976, as GR10
+// reads it) of any reference color. A reading: no cutoff, so no hint.
+function paletteOverlap(area, palette, maxDeltaE) {
+  const refs = palette.filter((p) => isHex(p.hex)).map((p) => rgbOf(p.hex));
+  let covered = 0;
+  for (const a of area.filter((x) => isHex(x.hex))) {
+    const rgb = rgbOf(a.hex);
+    if (refs.some((r) => cvd.deltaE(rgb, r) <= maxDeltaE)) covered += Number.isFinite(a.share) ? a.share : a.pct / 100;
+  }
+  return Math.round(covered * 1000) / 10;
 }
 
 // The label line of a thumbnail that shows more than the first view; null for one screen.
@@ -157,7 +202,7 @@ export async function renderOptions({ folder: given, widths = [1440], height = V
   await fs.mkdir(thumbs, { recursive: true });
   const options = files.map((file, i) => {
     const old = sameFiles ? prev.options[i] : null;
-    const option = { file, measures: {}, findings: [], notes: {} };
+    const option = { file, measures: {}, findings: [], notes: {}, leansOn: null };
     for (const w of kept) {
       if (old.measures?.[String(w)]) option.measures[String(w)] = old.measures[String(w)];
       if (old.notes?.[String(w)]) option.notes[String(w)] = old.notes[String(w)];
@@ -165,6 +210,17 @@ export async function renderOptions({ folder: given, widths = [1440], height = V
     }
     return option;
   });
+  // The reference each option leans on, read once; GR10's maxDeltaE comes from the rule data.
+  const leaning = new Map();
+  for (const option of options) {
+    const name = await leaningOf(path.join(folder, option.file));
+    if (name !== null) leaning.set(option.file, { name, reference: await referenceOf(name, md, cwd) });
+  }
+  let maxDeltaE;
+  if (leaning.size > 0) {
+    const gr10 = all.find((r) => r.id === "GR10") ?? (givenRules ? (await loadKit({ dirs: [process.env.LAZULI_RULES_DIR ?? KIT_RULES_DIR] })).rules.find((r) => r.id === "GR10") : undefined);
+    maxDeltaE = gr10?.threshold?.maxDeltaE;
+  }
   const baselineSigs = new Map();
   const pngs = new Map();
   const sheets = {};
@@ -190,11 +246,56 @@ export async function renderOptions({ folder: given, widths = [1440], height = V
           await fs.writeFile(path.join(thumbs, `${name}-${width}.png`), png);
           pngs.set(`${option.file}|${width}`, png);
           option.measures[String(width)] = layout;
+          let sig;
+          const ownSig = async () => (sig ??= await signatureAt(browser, file, width, cwd, height));
           if (baseline) {
             // The baseline is read once per width, not once per option.
             if (!baselineSigs.has(width)) baselineSigs.set(width, await signatureAt(browser, baseline, width, cwd, height));
-            const d = distance(await signatureAt(browser, file, width, cwd, height), baselineSigs.get(width));
+            const d = distance(await ownSig(), baselineSigs.get(width));
             (option.distances ??= {})[String(width)] = `structure distance ${d.value} from ${baselineName(baseline)} (H1)`;
+          }
+          const lean = leaning.get(option.file);
+          if (lean) {
+            const w = String(width);
+            if (!option.leansOn) {
+              option.leansOn = { name: lean.reference?.name ?? lean.name, distance: {}, paletteOverlap: {} };
+              // The label text per width, for the sheet and the CLI; not enumerable, so options.json keeps the readings only.
+              Object.defineProperty(option.leansOn, "lines", { value: {}, enumerable: false });
+            }
+            option.leansOn.distance[w] = null;
+            option.leansOn.paletteOverlap[w] = null;
+            const ref = lean.reference;
+            if (!ref) {
+              option.leansOn.lines[w] = [`Leans on "${lean.name}", which is not under ## References.`];
+            } else if (!ref.data) {
+              option.leansOn.lines[w] = [`Leans on: ${ref.name}`, `the measurements of ${ref.name} in ${ref.file} could not be read`];
+            } else {
+              const lines = [`Leans on: ${ref.name}`];
+              const reading = ref.data.widths?.[w];
+              if (!reading) {
+                lines.push(`no page reading of ${ref.name} at ${width} px`);
+              } else if (!reading.signature) {
+                lines.push(`no structure reading of ${ref.name} at ${width} px`);
+              } else {
+                // The compare-designs reading itself, on the signature measure-reference stored.
+                const d = distance(await ownSig(), storedSignature(reading.signature));
+                option.leansOn.distance[w] = d.value;
+                const read = Number.isFinite(ref.data.height) && ref.data.height !== height ? `; ${ref.name} was read ${ref.data.height} px tall, this sheet ${height} px` : "";
+                lines.push(`structure distance ${d.value} from ${ref.name} (H1)${read}`);
+              }
+              // A page keeps a palette per width; an image of the moodboard keeps one.
+              const palette = (ref.data.widths ? reading?.palette : ref.data.palette) ?? [];
+              if (palette.some((p) => isHex(p.hex))) {
+                if (Number.isFinite(maxDeltaE)) {
+                  const pct = paletteOverlap((await measureColor(page, {})).area ?? [], palette, maxDeltaE);
+                  option.leansOn.paletteOverlap[w] = pct;
+                  lines.push(`palette overlap ${pct}% of the first-view colors within Delta E ${maxDeltaE} of ${ref.name}`);
+                } else {
+                  lines.push(`palette overlap not read: GR10 has no maxDeltaE in the rules`);
+                }
+              }
+              option.leansOn.lines[w] = lines;
+            }
           }
           option.findings.push(...declared(evaluate(rules, [{ width, layout }], MEASURERS), file));
         } finally {
@@ -206,7 +307,7 @@ export async function renderOptions({ folder: given, widths = [1440], height = V
       const cells = options.map((o) => ({
         file: o.file,
         png: pngs.get(`${o.file}|${width}`),
-        lines: optionLabel(o.measures[String(width)], o.findings.filter((f) => f.width === width), o.notes[String(width)], screensNote(screens, height), o.distances?.[String(width)]),
+        lines: optionLabel(o.measures[String(width)], o.findings.filter((f) => f.width === width), o.notes[String(width)], screensNote(screens, height), o.distances?.[String(width)], o.leansOn?.lines?.[String(width)]),
       }));
       const context = await browser.newContext({ viewport: { width: SHEET_PX, height: 900 } });
       try {

@@ -1,12 +1,17 @@
-import { test } from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, writeFile, readdir, stat } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile, readdir, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { startProject } from "../src/commands/start-project.mjs";
 import { install } from "../src/commands/install.mjs";
+
+// install writes its record under LAZULI_HOME: never the real home folder in a test.
+process.env.LAZULI_HOME = await mkdtemp(join(tmpdir(), "lazuli-home-"));
+const testHome = process.env.LAZULI_HOME;
+after(() => rm(testHome, { recursive: true, force: true }));
 
 const bin = fileURLToPath(new URL("../bin/lazuli.mjs", import.meta.url));
 const HEADINGS = [
@@ -94,6 +99,8 @@ test("install copies skills and rules into the target", async () => {
     assert.ok((await stat(join(target, n, "SKILL.md"))).isFile(), `${n}/SKILL.md`);
   }
   assert.ok((await stat(join(target, "lazuli", "rules", "color", "create.yaml"))).isFile());
+  assert.ok((await stat(join(target, "lazuli", "components", "tokens.css"))).isFile());
+  assert.ok((await stat(join(target, "lazuli", "policy", "licenses.yaml"))).isFile());
   assert.ok(Array.isArray(done) && done.length >= 5);
 });
 
@@ -243,6 +250,8 @@ test("install from a folder with spaces writes that path to KIT_PATH", async () 
   await mkdir(join(kit, "skills", "lazuli"), { recursive: true });
   await mkdir(join(kit, "rules"), { recursive: true });
   await mkdir(join(kit, "templates"), { recursive: true });
+  await mkdir(join(kit, "components"), { recursive: true });
+  await mkdir(join(kit, "policy"), { recursive: true });
   await writeFile(join(kit, "skills", "lazuli", "SKILL.md"), "x", "utf8");
   const target = join(base, "skills");
   await install({ target, kitRoot: kit });

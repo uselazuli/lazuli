@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { sameTarget, matchGoals, applyBreaks, applyDeclarations, targetKey } from "../src/project/match.mjs";
+import { sameTarget, matchGoals, applyBreaks, applyDeclarations, targetKey, entryTargetForm } from "../src/project/match.mjs";
 
 async function tempSite() {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-match-"));
@@ -163,6 +163,66 @@ test("targetKey is one key for relative, absolute and file URL forms", async () 
     assert.match(keys[0], /^index-html-[0-9a-f]{10}$/);
   } finally {
     await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+// A project reached through a link (a junction on Windows; on macOS the temp folder /var is a link to
+// /private/var, and a child process sees the real path as its cwd).
+async function linkedSite() {
+  const real = await tempSite();
+  const link = `${real}-link`;
+  await fs.symlink(real, link, process.platform === "win32" ? "junction" : "dir");
+  // The link alone is removed, never recursively: a recursive remove would follow it into the project.
+  return { real, link, done: async () => { await fs.rm(link); await fs.rm(real, { recursive: true, force: true }); } };
+}
+
+test("targetKey and sameTarget are one page through a linked path and the real path, also for a file not written yet", async () => {
+  const { real, link, done } = await linkedSite();
+  try {
+    for (const name of ["index.html", "later/page.html"]) {
+      assert.equal(targetKey(`./${name}`, link), targetKey(`./${name}`, real), name);
+      assert.equal(targetKey(path.join(link, name), real), targetKey(`./${name}`, real), name);
+      assert.ok(sameTarget(`./${name}`, path.join(real, name), link), name);
+      assert.equal(entryTargetForm(path.join(real, name), link), name);
+    }
+    assert.notEqual(targetKey("./index.html", link), targetKey("./other.html", real));
+  } finally {
+    await done();
+  }
+});
+
+test("a project sub-folder that is a link keeps its files inside the project: the relative form and an options glob", async () => {
+  const cwd = await tempSite();
+  const outside = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli-match-out-"));
+  const dist = path.join(cwd, "dist");
+  await fs.writeFile(path.join(outside, "a.html"), "<p>a</p>");
+  await fs.symlink(outside, dist, process.platform === "win32" ? "junction" : "dir");
+  try {
+    assert.equal(entryTargetForm("./dist/a.html", cwd), "dist/a.html");
+    assert.equal(entryTargetForm(path.join(dist, "a.html"), cwd), "dist/a.html");
+    const md = { goals: [{ piece: "Options", target: "dist/*.html", understand: "a", feel: "b", do: "c" }] };
+    assert.deepEqual(matchGoals(md, "./dist/a.html", cwd).map((g) => g.piece), ["Options"]);
+  } finally {
+    // The link alone, never recursively: a recursive remove would follow it out of the project.
+    await fs.rm(dist);
+    await fs.rm(cwd, { recursive: true, force: true });
+    await fs.rm(outside, { recursive: true, force: true });
+  }
+});
+
+// macOS: the cwd is the real path (/private/tmp/proj) and the target is written through the link (/tmp/proj/...).
+test("a target written through a link to the project, with the cwd at the real path, keeps its relative form and glob", async () => {
+  const { real, link, done } = await linkedSite();
+  try {
+    await fs.mkdir(path.join(real, "dist"));
+    await fs.writeFile(path.join(real, "dist", "a.html"), "<p>a</p>");
+    for (const name of ["index.html", "dist/a.html", "dist/later.html"]) {
+      assert.equal(entryTargetForm(path.join(link, name), real), name);
+    }
+    const md = { goals: [{ piece: "Options", target: "dist/*.html", understand: "a", feel: "b", do: "c" }] };
+    assert.deepEqual(matchGoals(md, path.join(link, "dist", "a.html"), real).map((g) => g.piece), ["Options"]);
+  } finally {
+    await done();
   }
 });
 

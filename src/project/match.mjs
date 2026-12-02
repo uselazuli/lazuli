@@ -1,16 +1,42 @@
 import { createHash } from "node:crypto";
+import { realpathSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { toUrl } from "../browser.mjs";
 import { isOptionsGoal } from "./lazuli-md.mjs";
 
-// A page identity string: file URLs decoded, web URLs by origin + path (no trailing slash) + query.
-export function identity(target, cwd) {
+// The real path of a file, links (symlinks, Windows junctions, macOS /var -> /private/var) resolved. A file not
+// written yet keeps its own name under the real path of the nearest folder that exists.
+function realFile(file) {
+  try {
+    return realpathSync.native(file);
+  } catch {
+    const parent = path.dirname(file);
+    return parent === file ? file : path.join(realFile(parent), path.basename(file));
+  }
+}
+
+// A file URL through the real path of its file, so a project reached through a link and through its real path
+// gives one identity; the URL as it was when nothing changes or it does not name a local path.
+function realFileUrl(url) {
+  try {
+    const file = fileURLToPath(url);
+    const real = realFile(file);
+    return real === file ? url : pathToFileURL(real).href;
+  } catch {
+    return url;
+  }
+}
+
+// A page identity string: file URLs decoded (through the real path), web URLs by origin + path (no trailing
+// slash) + query. real false: the file URL as written (the identity of Lazuli 1.0, kept to find older records).
+export function identity(target, cwd, real = true) {
   const url = toUrl(target, cwd);
   if (/^file:/i.test(url)) {
-    let decoded = url;
+    const file = real ? realFileUrl(url) : url;
+    let decoded = file;
     try {
-      decoded = decodeURIComponent(url);
+      decoded = decodeURIComponent(file);
     } catch {
       // keep the raw URL when it holds a stray percent sign
     }
@@ -34,10 +60,11 @@ export function sameTarget(a, b, cwd) {
 const KEY_BASE_MAX = 40;
 
 // A folder-safe key for a page: its last path segment (the host for a URL root) plus a short hash of its
-// identity. Every written form that sameTarget treats as equal gives the same key.
-export function targetKey(target, cwd) {
+// identity. Every written form that sameTarget treats as equal gives the same key. real false: the key from the
+// path as written, the key Lazuli 1.0 gave (records written under it are still read, see readRecords).
+export function targetKey(target, cwd, real = true) {
   const text = String(target).trim();
-  const hash = createHash("sha1").update(identity(text, cwd)).digest("hex").slice(0, 10);
+  const hash = createHash("sha1").update(identity(text, cwd, real)).digest("hex").slice(0, 10);
   let base = "";
   try {
     const u = new URL(toUrl(text, cwd));
@@ -67,7 +94,21 @@ export function relativeFile(target, cwd) {
   } catch {
     return null;
   }
-  return path.relative(path.resolve(cwd), file).split(path.sep).join("/");
+  // The file as written, against the cwd as given or, when that leaves the project, against the cwd's real path
+  // (a project reached through a link). The file's own links are followed only in the last try, so a linked
+  // sub-folder that the earlier tries place inside stays there.
+  const inside = (rel) => rel !== "" && !rel.startsWith("..") && !path.isAbsolute(rel);
+  const given = path.resolve(cwd);
+  let rel = path.relative(given, file);
+  // Then both sides through their real paths (a target written through a link to the project, the cwd at its real
+  // path), only when that lands inside the project.
+  const realCwd = realFile(given);
+  for (const other of [() => path.relative(realCwd, file), () => path.relative(realCwd, realFile(file))]) {
+    if (inside(rel)) break;
+    const next = other();
+    if (inside(next)) rel = next;
+  }
+  return rel.split(path.sep).join("/");
 }
 
 // The Target glob of an options goal against a local file: * matches any run of characters except /.

@@ -1,4 +1,4 @@
-import { cp, lstat, mkdir, readdir, realpath, rm, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +12,51 @@ export function isEphemeralKit(kitRoot) {
 
 export function defaultTarget() {
   return join(homedir(), ".claude", "skills");
+}
+
+// Where install records each folder it installed into, so doctor can find an install made with --target.
+// LAZULI_HOME, when set, takes the place of ~/.lazuli.
+export function installsFile() {
+  return join(process.env.LAZULI_HOME || join(homedir(), ".lazuli"), "installs.json");
+}
+
+// The recorded installs: { entries, dropped } (none when the file does not exist; dropped counts entries without a
+// readable target and agents folder), or { error } when it cannot be read.
+export async function readInstalls(file = installsFile()) {
+  let text;
+  try {
+    text = await readFile(file, "utf8");
+  } catch (err) {
+    return err?.code === "ENOENT" ? { entries: [], dropped: 0 } : { error: true };
+  }
+  try {
+    const list = JSON.parse(text);
+    if (!Array.isArray(list)) return { error: true };
+    const entries = list.filter((e) => typeof e?.target === "string" && typeof e?.agentsDir === "string");
+    return { entries, dropped: list.length - entries.length };
+  } catch {
+    return { error: true };
+  }
+}
+
+// One entry per target, updated in place. A record that cannot be read is started again: it holds only
+// what install wrote, and the folders it named still hold their copies.
+async function recordInstall({ target, agentsDir, kit }) {
+  const file = installsFile();
+  const { entries = [] } = await readInstalls(file);
+  const same = (e) => norm(resolve(e.target)) === norm(target);
+  const entry = { target, agentsDir, kit, at: new Date().toISOString() };
+  const at = entries.findIndex(same);
+  const next = at === -1 ? [...entries, entry] : entries.map((e, i) => (i === at ? entry : e)).filter((e, i) => i === at || !same(e));
+  await mkdir(dirname(file), { recursive: true });
+  const tmp = `${file}.${process.pid}.tmp`;
+  await writeFile(tmp, `${JSON.stringify(next, null, 2)}\n`, "utf8");
+  try {
+    await rename(tmp, file);
+  } catch (err) {
+    await rm(tmp, { force: true }).catch(() => {});
+    throw err;
+  }
 }
 
 // Real path of the nearest existing ancestor, plus the part that does not exist yet.
@@ -102,6 +147,8 @@ export async function install({ target = defaultTarget(), kitRoot = DEFAULT_KIT,
     ...entries.map((name) => join(target, name)),
     join(target, "lazuli", "rules"),
     join(target, "lazuli", "templates"),
+    join(target, "lazuli", "components"),
+    join(target, "lazuli", "policy"),
   ]);
   if (agentFiles.length > 0) {
     await guard(agents.dir, KIT, agentFiles.map((f) => join(agents.dir, f)));
@@ -120,6 +167,12 @@ export async function install({ target = defaultTarget(), kitRoot = DEFAULT_KIT,
   const templatesDest = join(target, "lazuli", "templates");
   await replace(join(KIT, "templates"), templatesDest);
   installed.push(templatesDest);
+  const componentsDest = join(target, "lazuli", "components");
+  await replace(join(KIT, "components"), componentsDest);
+  installed.push(componentsDest);
+  const policyDest = join(target, "lazuli", "policy");
+  await replace(join(KIT, "policy"), policyDest);
+  installed.push(policyDest);
   // The router skill reads this to run `node "<KIT_PATH>/bin/lazuli.mjs" <command>`.
   const kitFile = join(target, "lazuli", "KIT_PATH");
   await writeFile(kitFile, `${KIT}\n`, "utf8");
@@ -132,6 +185,13 @@ export async function install({ target = defaultTarget(), kitRoot = DEFAULT_KIT,
       await replace(join(KIT, "agents", f), dest);
       installed.push(dest);
     }
+  }
+  // Everything is copied by now: a record that cannot be written leaves a working install, and a note.
+  try {
+    await recordInstall({ target: resolve(target), agentsDir: agents.dir, kit: KIT });
+  } catch (err) {
+    const reason = String(err?.message ?? err).split(/\r?\n/)[0];
+    installed.recordNote = `The install record ${installsFile()} could not be written (${reason}), so lazuli doctor will not see this install in ${resolve(target)} unless it is the default folder.`;
   }
   return installed;
 }

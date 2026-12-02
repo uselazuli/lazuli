@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { cdpSession, toUrl } from "../browser.mjs";
+import { backToTop, cdpSession, toUrl } from "../browser.mjs";
 import { flowStopUrl, hasStopWord, isLocalTarget } from "../project/tasks.mjs";
 import { restOff, restOn } from "./at-rest.mjs";
 import { bounded } from "./states.mjs";
@@ -110,6 +110,9 @@ export function motionProbeScript() {
 const read = (page, opts) => page.evaluate(`(${composition})(${JSON.stringify(opts)})`);
 const readActions = (page) => read(page, { read: "actions", keepPinned: true, disclosure: true });
 const readMotion = (page, from, snapshot = null) => read(page, { read: "motion", keepPinned: true, from, maxGradients: MAX_GRADIENTS, snapshot });
+
+const NOT_LOCAL = "The page is not local: it was hovered, focused and scrolled; nothing was clicked.";
+const NOT_LOCAL_UNSCROLLED = "The page is not local: it was hovered and focused; nothing was clicked.";
 
 const STEP_KINDS = new Set(["link", "button", "other"]);
 
@@ -321,6 +324,52 @@ function scrollEnd([y0, start, maxMs]) {
   });
 }
 
+// The wheel of a scroll step, in px: the viewport height, cut to the room left below when the page scrolls, so
+// the wheel never pushes past the end (macOS answers that with an elastic bounce, motion the page never made).
+// On a page that does not scroll, the full wheel when the root or the body clips its overflow (a page that moves
+// its content itself; a clipped root does not bounce, our claim, not seen on macOS) or a scroller under the pointer
+// can take it. Else 0 here: wheelFor decides for a page that listens for the wheel.
+function wheelOf([x, y, height]) {
+  const root = document.documentElement;
+  if (root.scrollHeight > innerHeight) return Math.max(0, Math.min(height, root.scrollHeight - innerHeight - scrollY));
+  const clips = (el) => el && ["hidden", "clip"].includes(getComputedStyle(el).overflowY);
+  if (clips(root) || clips(document.body)) return height;
+  for (let el = document.elementFromPoint(x, y); el && el !== root; el = el.parentElement) {
+    const overflow = getComputedStyle(el).overflowY;
+    if ((overflow === "auto" || overflow === "scroll" || overflow === "overlay") && el.scrollHeight > el.clientHeight) return height;
+  }
+  return 0;
+}
+
+const WHEEL_EVENTS = new Set(["wheel", "mousewheel", "DOMMouseScroll"]);
+
+// Whether the page listens for the wheel anywhere (on the window, or the document and any element in it): a
+// script that moves the page on the wheel. Read through DevTools, so the page is not changed.
+async function listensToWheel(page) {
+  const client = await cdpSession(page);
+  try {
+    for (const [expression, depth] of [["window", 0], ["document", -1]]) {
+      const { result } = await client.send("Runtime.evaluate", { expression });
+      const { listeners } = await client.send("DOMDebugger.getEventListeners", { objectId: result.objectId, depth, pierce: true });
+      if (listeners.some((l) => WHEEL_EVENTS.has(l.type))) return true;
+    }
+    return false;
+  } finally {
+    await client.detach().catch(() => {});
+  }
+}
+
+// The scroll step's wheel: { px, rootScrolls }. wheelOf's wheel when it finds something to take it; else, on a
+// page that listens for the wheel (its own scroll), the full wheel with rootScrolls false: the root cannot take it
+// (it does not scroll, or is at its end) and does not clip, so the system's elastic overscroll may show after it.
+async function wheelFor(page, width, height) {
+  const px = await page.evaluate(wheelOf, [width / 2, height / 2, height]);
+  if (px > 0) return { px, rootScrolls: true };
+  return (await listensToWheel(page)) ? { px: height, rootScrolls: false } : { px: 0, rootScrolls: true };
+}
+
+const OVERSCROLL_NOTE = "The page listens for the wheel but its root could not take it, so the full wheel went to the page: motion read after the wheel may include the system's elastic overscroll.";
+
 // The handle a hover vetted, kept for the focus step on the same action: a hover that moves the element
 // (a lift) leaves it off its read box, and focus needs no pointer. Clicks always vet
 // again by the box.
@@ -328,15 +377,19 @@ const heldKey = (step) => JSON.stringify([step.selector, step.name, step.box]);
 
 // Hover: the pointer over the vetted element's center. Focus: element.focus() on the same element (no key
 // event), through the handle its hover vetted when there is one. Scroll: one wheel of the page's viewport height from
-// the viewport center; step.scrollEndMs is when scrollY stopped changing. Returns the start time, or null.
+// the viewport center (wheelFor), none when nothing can take it (step.wheelPx says which); step.scrollEndMs is
+// when scrollY stopped changing. Returns the start time, or null.
 async function runStep(page, step, mark, notes, live, held) {
   if (step.kind === "click") return clickVetted(page, step, mark, notes, live);
   if (step.kind === "scroll") {
     const { width, height } = page.viewportSize();
     const y0 = await page.evaluate(() => scrollY);
+    const wheel = await wheelFor(page, width, height);
+    step.wheelPx = wheel.px;
+    step.rootScrolls = wheel.rootScrolls;
     const startMs = await mark();
     await page.mouse.move(width / 2, height / 2);
-    await page.mouse.wheel(0, height);
+    if (step.wheelPx > 0) await page.mouse.wheel(0, step.wheelPx);
     step.scrollEndMs = await page.evaluate(scrollEnd, [y0, startMs, STEP_WINDOW_MS]);
     return startMs;
   }
@@ -479,7 +532,7 @@ async function record(ctx, o) {
       notes.push("The page ended on a checkout or payment address of a site that is not local; no step was run.");
     } else {
       planned = planSteps(actions, { local });
-      if (!local) notes.push("The page is not local: it was hovered, focused and scrolled; nothing was clicked.");
+      if (!local) notes.push(NOT_LOCAL);
     }
   }
   const steps = [];
@@ -499,13 +552,20 @@ async function record(ctx, o) {
       lastEnd = endMs;
       steps.push({
         id: step.id, kind: step.kind, selector: step.selector, name: step.name, startMs: Math.round(startMs), endMs: Math.round(endMs),
-        ...(step.kind === "scroll" ? { scrollEndMs: Math.round(step.scrollEndMs) } : {}),
+        ...(step.kind === "scroll" ? { scrollEndMs: Math.round(step.scrollEndMs), wheelPx: step.wheelPx, ...(step.rootScrolls ? {} : { rootScrolls: false }) } : {}),
       });
       targets.push(...(await readMotion(page, targets.length)).targets);
     }
   } finally {
     for (const h of held.values()) await h.dispose().catch(() => {});
   }
+  // A page with nothing to scroll got no wheel: the note says so.
+  if (steps.some((st) => st.kind === "scroll" && st.wheelPx === 0)) {
+    const at = notes.indexOf(NOT_LOCAL);
+    if (at >= 0) notes[at] = NOT_LOCAL_UNSCROLLED;
+    notes.push("The page had nothing to scroll, so no wheel was sent.");
+  }
+  if (steps.some((st) => st.kind === "scroll" && st.rootScrolls === false)) notes.push(OVERSCROLL_NOTE);
   // Shift sources or late animations recorded after the last read.
   targets.push(...(await readMotion(page, targets.length)).targets);
 
@@ -519,8 +579,12 @@ async function record(ctx, o) {
   let snapshot = null;
   let gradientShots = null;
   if (o.snapshot || o.gradients) {
+    // At rest at the top: a scroll still moving would shift what the snapshot and the clips read.
+    if (!(await backToTop(page))) {
+      const read = [o.gradients ? "the gradients" : null, o.snapshot ? "the snapshot" : null].filter(Boolean);
+      notes.push(`The page did not stay at the top before ${read.join(" and ")} ${read.length > 1 ? "were" : "was"} read; ${read.length > 1 ? "they were" : "it was"} read where the page was.`);
+    }
     await page.evaluate(() => new Promise((resolve) => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       requestAnimationFrame(() => requestAnimationFrame(resolve));
       setTimeout(resolve, 100);
     }));
@@ -563,7 +627,8 @@ async function record(ctx, o) {
 }
 
 // The visible gradients at rest (restOn, restOff in finally), each one lossless PNG clip at device scale 1,
-// the box rounded inward to whole px: { selector, box, png }[].
+// the box rounded inward to whole px: { selector, box, png, scroll }[], scroll the page's [scrollX, scrollY] read
+// just before and just after the clip (a page off the top, or still moving, shows there).
 async function shootGradients(page) {
   await page.evaluate(restOn());
   try {
@@ -576,7 +641,10 @@ async function shootGradients(page) {
       const height = Math.floor(g.box.y + g.box.h) - y;
       if (width <= 0 || height <= 0) continue;
       const box = { x, y, width, height };
-      shots.push({ selector: g.selector, box, png: await page.screenshot({ clip: box, type: "png" }) });
+      const before = await page.evaluate(() => [scrollX, scrollY]);
+      const png = await page.screenshot({ clip: box, type: "png" });
+      const after = await page.evaluate(() => [scrollX, scrollY]);
+      shots.push({ selector: g.selector, box, png, scroll: [...before, ...after] });
     }
     return shots;
   } finally {

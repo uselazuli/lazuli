@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { toUrl, openBrowser, openTarget } from "../src/browser.mjs";
+import { toUrl, openBrowser, openTarget, offTop } from "../src/browser.mjs";
 import { noBrowser, sharedBrowser } from "./helpers/browser.mjs";
 
 test("toUrl keeps urls", () => {
@@ -105,6 +105,36 @@ test("openTarget still option reduces motion", { skip: noBrowser }, async () => 
   }
 });
 
+test("openBrowser launches every channel with software raster", async () => {
+  const calls = [];
+  await assert.rejects(
+    openBrowser({
+      launch: async (channel, args) => {
+        calls.push([channel, args]);
+        throw new Error("nope");
+      },
+    }),
+    (err) => err.code === "BROWSER_NOT_FOUND",
+  );
+  assert.deepEqual(calls, [
+    ["chrome", ["--disable-gpu"]],
+    ["msedge", ["--disable-gpu"]],
+  ]);
+});
+
+test("the shared browser runs without the GPU: started with the switch, rasterizing and compositing in software", { skip: noBrowser }, async () => {
+  const session = await (await sharedBrowser()).newBrowserCDPSession();
+  try {
+    const { commandLine, gpu } = await session.send("SystemInfo.getInfo");
+    assert.ok(commandLine.split(/\s+/).includes("--disable-gpu"), commandLine);
+    // Chrome's feature status: "enabled..." when the GPU does the work, "disabled_..." or "unavailable_..." otherwise.
+    const status = { rasterization: gpu.featureStatus.rasterization, gpu_compositing: gpu.featureStatus.gpu_compositing };
+    assert.ok(!/^enabled/.test(status.rasterization) && !/^enabled/.test(status.gpu_compositing), JSON.stringify(status));
+  } finally {
+    await session.detach();
+  }
+});
+
 test("openBrowser error is typed", async () => {
   await assert.rejects(
     openBrowser({ launch: async () => { throw new Error("nope"); } }),
@@ -122,6 +152,32 @@ test("the pointer is left off the page after the reveal pass, so the top-left el
   const page = await openTarget(await sharedBrowser(), file, 800);
   try {
     assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("corner")).backgroundColor), "rgb(0, 0, 255)");
+  } finally {
+    await page.context().close();
+  }
+});
+
+// A page that still moves after the reveal pass's last wheel (a smooth scroller here; on macOS the elastic bounce
+// at the end of a page) must not carry the measured page off the top.
+test("openTarget leaves a page that still moves after the wheel at rest at the top", { skip: noBrowser }, async () => {
+  const file = fileURLToPath(new URL("./fixtures/pages/smooth-wheel.html", import.meta.url));
+  const page = await openTarget(await sharedBrowser(), file, 800);
+  try {
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    assert.equal(offTop(page), false);
+  } finally {
+    await page.context().close();
+  }
+});
+
+test("openTarget marks a page it could not bring back to the top, so the reading says so", { skip: noBrowser }, async () => {
+  const file = fileURLToPath(new URL("./fixtures/pages/pinned-down.html", import.meta.url));
+  const page = await openTarget(await sharedBrowser(), file, 800);
+  try {
+    assert.equal(await page.evaluate(() => scrollY), 100);
+    assert.equal(offTop(page), true);
   } finally {
     await page.context().close();
   }

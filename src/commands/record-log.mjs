@@ -4,7 +4,8 @@ import path from "node:path";
 import { KIT_RULES_DIR, loadKit } from "../rules/load.mjs";
 import { isOptionsGoal, parseLazuliMd } from "../project/lazuli-md.mjs";
 import { entryTargetForm, matchGoals, sameEntryTarget } from "../project/match.mjs";
-import { writeBreak, writeDecision, LogInputError } from "../project/log.mjs";
+import { writeBreak, writeDecision, writeLibrary, writeReference, LogInputError } from "../project/log.mjs";
+import { classifyLicense, isUnknownLicense, loadLicensePolicy } from "../project/licenses.mjs";
 import { RecordError, findCapture, readRecords, withLock, writeFileAtomic } from "../project/records.mjs";
 
 export class RecordInputError extends Error {
@@ -86,13 +87,14 @@ async function prepare({ cwd, piece, rule, target, asWritten = target }) {
 
 // Everything the person had, except the entry being written, must read the same from the new text,
 // and the entry itself must read back with the given values and its other fields as they were.
-function safe(before, after, kind, isTarget, expected) {
-  const other = kind === "breaks" ? "decisions" : "breaks";
+export function safe(before, after, kind, isTarget, expected) {
+  const others = ["breaks", "decisions", "libraries", "references"].filter((k) => k !== kind);
   if (
     !isDeepStrictEqual(before.goals, after.goals) ||
-    !isDeepStrictEqual(before[other], after[other]) ||
+    others.some((other) => !isDeepStrictEqual(before[other], after[other])) ||
     before.mode !== after.mode ||
     before.idea !== after.idea ||
+    before.moodboard !== after.moodboard ||
     !isDeepStrictEqual(before[kind].filter((e) => !isTarget(e)), after[kind].filter((e) => !isTarget(e)))
   ) {
     return false;
@@ -355,4 +357,103 @@ export async function recordDecision({ cwd = process.cwd(), decision, piece, tar
   });
   const notes = copies > 1 ? [`Another entry for decision "${decision}" on ${goal.piece} was left as it was.`] : [];
   return { path: file, decision, piece: goal.piece, notes };
+}
+
+const LIBRARY_STATUSES = ["proposed", "approved", "unblocked", "removed"];
+const UNBLOCK = '--reason "<your words, date>"';
+
+// Writes or updates the ## Libraries entry with this name. The license (the given one, else the one the entry holds)
+// is read with the license policy: approved is refused for a blocked or unknown license (unblocked with the person's
+// reason is the way), unblocked is refused for a license that is not blocked, a warned license returns its warning.
+// An approved or unblocked library returns the record-decision command that logs the choice.
+export async function recordLibrary({ cwd = process.cwd(), name, source, license, use, status, reason }) {
+  const state = collapse(status);
+  if (!LIBRARY_STATUSES.includes(state)) {
+    throw new RecordInputError(["--status must be proposed, approved, unblocked or removed."]);
+  }
+  if (state === "unblocked" && collapse(reason) === "") {
+    throw new RecordInputError([`--status unblocked needs --reason "<the person's words, date>".`]);
+  }
+  const file = await findFile(cwd);
+  const text = await readText(file);
+  const isTarget = (l) => norm(l.name) === norm(name);
+  const stored = parseLazuliMd(text).libraries.find(isTarget);
+  const given = { name, source, license, use, status: state, ...(reason !== undefined ? { reason } : {}) };
+  for (const key of Object.keys(given)) {
+    if (given[key] === undefined) {
+      delete given[key];
+    }
+  }
+  const next = guard(() => writeLibrary(text, given));
+  const read = collapse(license ?? stored?.license);
+  const { policy } = await loadLicensePolicy(cwd);
+  const judged = classifyLicense(read, policy);
+  const unknown = isUnknownLicense(read, policy);
+  const shown = read === "" ? "An empty license" : read;
+  if (state === "approved" && judged.class === "block") {
+    throw new RecordInputError([
+      unknown
+        ? `${shown} is not a license the policy knows; write its SPDX id (for example MIT or Apache-2.0), or record it as unblocked with ${UNBLOCK} if the person allows it.`
+        : `${shown} is blocked by the license policy; record it as unblocked with ${UNBLOCK} if the person allows it.`,
+    ]);
+  }
+  if (state === "unblocked" && judged.class !== "block") {
+    throw new RecordInputError([`${shown} is not blocked by the license policy; record it as approved.`]);
+  }
+  const copies = await commit({
+    file,
+    text,
+    next,
+    kind: "libraries",
+    isTarget,
+    expected: (now, was) =>
+      ["source", "license", "use", "status", "reason"].every((k) => (given[k] !== undefined ? norm(now[k]) === norm(given[k]) : now[k] === (was === undefined ? "" : was[k]))),
+  });
+  const entry = parseLazuliMd(await readText(file)).libraries.find(isTarget);
+  const notes = copies > 1 ? [`Another entry for library "${entry.name}" was left as it was.`] : [];
+  if (state === "proposed" && judged.class === "block") {
+    notes.push(
+      unknown
+        ? `${shown} is not a license the policy knows; write its SPDX id (for example MIT or Apache-2.0).`
+        : `${shown} is blocked by the license policy; it can be approved only as unblocked with ${UNBLOCK}.`,
+    );
+  }
+  let decision = null;
+  if (state === "approved" || state === "unblocked") {
+    // Single quotes are literal in bash and PowerShell; a value holding one gets no printed command.
+    const values = [entry.name, read, ...(state === "unblocked" ? [reason] : [])].map(collapse);
+    if (values.some((v) => v.includes("'"))) {
+      notes.push("The name, license or reason holds a single quote, so no record-decision command is printed; log the choice by hand with record-decision --rule none.");
+    } else {
+      const why = state === "unblocked" ? `: ${values[2]}` : "";
+      // The same words as check-licenses: allowed, warned, blocked, unknown.
+      const word = unknown ? "unknown" : { allow: "allowed", warn: "warned", block: "blocked" }[judged.class];
+      decision = `lazuli record-decision --decision 'Library ${values[0]} ${state}, license ${values[1]}${why}' --piece '<goal piece>' --goal '<the goal it serves>' --rule none --measure 'the license policy reads ${values[1]} as ${word}'`;
+    }
+  }
+  return { path: file, name: entry.name, status: state, class: judged.class, message: judged.message, decision, notes };
+}
+
+// Writes or updates the ## References entry with this name, with the same check as every other log entry:
+// everything else in LAZULI.md reads the same after the write. beforeWrite runs once that check passed.
+export async function recordReference({ cwd = process.cwd(), name, source, kind, take, avoid, measured, beforeWrite }) {
+  const file = await findFile(cwd);
+  const text = await readText(file);
+  const isTarget = (r) => norm(r.name) === norm(name);
+  const given = { name, source, kind, measured, ...(take !== undefined ? { take } : {}), ...(avoid !== undefined ? { avoid } : {}) };
+  const next = guard(() => writeReference(text, given));
+  const copies = await commit({
+    file,
+    text,
+    next,
+    kind: "references",
+    isTarget,
+    expected: (now, was) =>
+      ["source", "kind", "measured"].every((k) => norm(now[k]) === norm(given[k])) &&
+      ["take", "avoid"].every((k) => isDeepStrictEqual(now[k], given[k] !== undefined ? given[k] : was === undefined ? [] : was[k])),
+    beforeWrite,
+  });
+  const entry = parseLazuliMd(await readText(file)).references.find(isTarget);
+  const notes = copies > 1 ? [`Another entry for reference "${entry.name}" was left as it was.`] : [];
+  return { path: file, entry, notes };
 }

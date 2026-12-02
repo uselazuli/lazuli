@@ -10,7 +10,7 @@ import { packFileList } from "./helpers/pack.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const PKG = JSON.parse(await fs.readFile(path.join(ROOT, "package.json"), "utf8"));
-const FILES = ["bin/", "src/", "rules/", "skills/", "agents/", "templates/", "CHANGELOG.md"];
+const FILES = ["bin/", "src/", "rules/", "skills/", "agents/", "templates/", "components/", "policy/", "CHANGELOG.md"];
 const NPM_ALWAYS = ["package.json", "README.md", "LICENSE"];
 
 let packed;
@@ -35,7 +35,7 @@ test("npm pack carries what install and every command read", async () => {
   const agents = (await listDir("agents")).filter((p) => /^agents\/lazuli-[^/]+\.md$/.test(p));
   const inPage = (await listDir("src/measure/in-page")).filter((p) => p.endsWith(".js"));
   assert.ok(skills.length > 0 && areas.length > 0 && agents.length > 0 && inPage.length > 0);
-  const needed = ["bin/lazuli.mjs", "templates/LAZULI.md", ...skills, ...areas, ...agents, ...inPage];
+  const needed = ["bin/lazuli.mjs", "templates/LAZULI.md", "components/README.md", "components/HYPOTHESES.md", "components/tokens.css", "policy/licenses.yaml", ...skills, ...areas, ...agents, ...inPage];
   assert.deepEqual(needed.filter((p) => !list.has(p)), []);
 });
 

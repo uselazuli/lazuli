@@ -1,10 +1,11 @@
 import { BULLET, FIELD, HEADING, SECTION_NAMES, knownSection, stripComments } from "./lazuli-md.mjs";
 
-// Writes one entry of the Breaks or Decisions log into the text of LAZULI.md and returns the new text.
+// Writes one entry of the Breaks, Decisions, Libraries or References log into the text of LAZULI.md and returns the new text.
 // Everything the entry does not own stays byte for byte: other sections, comments, hand-written lines
 // and the line ending (LF or CRLF), including a file that has no final newline.
 
 const STATUSES = ["trying", "kept", "reverted", "superseded"];
+const LIBRARY_STATUSES = ["proposed", "approved", "unblocked", "removed"];
 const norm = (s) => String(s ?? "").trim().toLowerCase();
 const label = (key) => key.charAt(0).toUpperCase() + key.slice(1);
 
@@ -19,6 +20,8 @@ export class LogInputError extends Error {
 
 const BREAKS = { section: "breaks", heading: "Breaks", open: "rule", fields: ["piece", "target", "effect", "check", "status"] };
 const DECISIONS = { section: "decisions", heading: "Decisions", open: "decision", fields: ["piece", "target", "goal", "rule", "measure"] };
+// A library entry is its name alone.
+const LIBRARIES = { section: "libraries", heading: "Libraries", open: "library", fields: ["source", "license", "use", "status", "reason"], byName: true };
 
 // Lines keep their own terminator so nothing about them changes unless we edit them.
 function splitLines(text) {
@@ -214,7 +217,9 @@ function write(text, spec, head, given, problems, sameTarget = (a, b) => norm(a)
   const ranges = sectionRanges(vis, spec.section);
   const entries = ranges.flatMap((r) => scanEntries(vis, r, spec));
   // An entry is its head, its piece and its Target: the same rule on two files of one piece is two entries.
-  const hit = entries.find((e) => norm(e.value) === norm(head) && norm(e.fields.piece?.value) === norm(given.piece) && sameTarget(e.fields.target?.value, given.target));
+  // A name compared by name alone reads inner runs of spaces as one space.
+  const same = spec.byName ? (a, b) => norm(a).replace(/\s+/g, " ") === norm(b).replace(/\s+/g, " ") : (a, b) => norm(a) === norm(b);
+  const hit = entries.find((e) => same(e.value, head) && (spec.byName || (norm(e.fields.piece?.value) === norm(given.piece) && sameTarget(e.fields.target?.value, given.target))));
   const keys = spec.fields.filter((k) => given[k] !== undefined);
 
   if (hit) {
@@ -259,6 +264,12 @@ function write(text, spec, head, given, problems, sameTarget = (a, b) => norm(a)
   }
   if (spec === DECISIONS && (absent("goal") || absent("rule") || absent("measure"))) {
     problems.push("A new decision needs a goal, a rule and a measure.");
+  }
+  if (spec === LIBRARIES && ["source", "license", "use", "status"].some(absent)) {
+    problems.push("A new library needs a source, a license, a use and a status.");
+  }
+  if (spec.section === "references" && ["source", "kind", "measured"].some(absent)) {
+    problems.push("A new reference needs a source, a kind and a measured file.");
   }
   if (problems.length > 0) {
     throw new LogInputError(problems);
@@ -332,4 +343,44 @@ export function writeDecision(text, d, { sameTarget } = {}) {
     }
   }
   return write(text, DECISIONS, decision, given, problems, sameTarget);
+}
+
+export function writeLibrary(text, lib) {
+  const problems = [];
+  const name = clean(lib.name ?? "", "Name", problems);
+  if (name === "") {
+    problems.push("A library needs a name.");
+  }
+  const given = {};
+  for (const key of ["source", "license", "use", "status", "reason"]) {
+    if (lib[key] !== undefined) {
+      given[key] = clean(lib[key], label(key), problems);
+    }
+  }
+  if (given.status !== undefined && !LIBRARY_STATUSES.includes(given.status)) {
+    problems.push("Status must be proposed, approved, unblocked or removed.");
+  }
+  return write(text, LIBRARIES, name, given, problems);
+}
+
+// A reference entry is its name alone. Take and Avoid are written as comma lists.
+const REFERENCES = { section: "references", heading: "References", open: "reference", fields: ["source", "kind", "take", "avoid", "measured"], byName: true };
+const REFERENCE_KINDS = ["site", "moodboard", "gallery"];
+
+export function writeReference(text, ref) {
+  const problems = [];
+  const name = clean(ref.name ?? "", "Name", problems);
+  if (name === "") {
+    problems.push("A reference needs a name.");
+  }
+  const given = {};
+  for (const key of ["source", "kind", "take", "avoid", "measured"]) {
+    if (ref[key] !== undefined) {
+      given[key] = clean(Array.isArray(ref[key]) ? ref[key].join(", ") : ref[key], label(key), problems);
+    }
+  }
+  if (given.kind !== undefined && !REFERENCE_KINDS.includes(given.kind)) {
+    problems.push("Kind must be site, moodboard or gallery.");
+  }
+  return write(text, REFERENCES, name, given, problems);
 }

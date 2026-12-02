@@ -1,0 +1,53 @@
+/*
+  hero-bleed (UC1 pushed past its excess_when): the headline is one short word set at 41vw, so its last letters
+  run past the right edge from 360 px up. The variant sets overflow-x: clip on the page root, so the cut stays
+  visible and the page never scrolls sideways; sideways overflow elsewhere on the page is hidden too (the measured
+  check, CR7 and CR8, reads the bleed only when the root hides that overflow). At 320 px, the width of a 1280 px screen zoomed to 400 percent, the word is set
+  to fit, so zooming in never hides part of it (AP2, a norm, is never broken).
+*/
+:root:has(section[data-piece="hero"].hero--bleed) {
+  overflow-x: clip;
+}
+
+section[data-piece="hero"].hero--bleed {
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.hero--bleed .hero__frame {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  border-bottom: 0;
+}
+
+.hero--bleed .hero__copy {
+  grid-row: 1;
+  padding-bottom: 0;
+}
+
+.hero--bleed .hero__eyebrow {
+  margin-bottom: 1rem;
+}
+
+.hero--bleed .hero__title {
+  width: max-content;
+  max-width: none;
+  margin-left: -0.05em;
+  font-size: 41vw;
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  /* The box holds the descender of a tight line, so the lede below never sits under it. */
+  padding-bottom: 0.18em;
+}
+
+.hero--bleed .hero__lede {
+  margin: 0.5rem 0 1.75rem;
+}
+
+@media (max-width: 22.5rem) {
+  .hero--bleed .hero__title {
+    font-size: 28vw;
+  }
+}

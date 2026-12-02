@@ -52,7 +52,7 @@ test("README sections come in the planned order", () => {
 test("the status section carries the no-claim sentence and the paid-features sentence", () => {
   const body = section(readme, "## Status");
   assert.ok(body, "## Status");
-  assert.ok(body.includes("1.0.5"), "version");
+  assert.ok(body.includes("1.1.0"), "version");
   assert.ok(body.includes("Nothing here claims that the kit improves your design: that is what the blind test is for, and its results will be published, losses included."));
   assert.ok(body.includes("`ask-the-jury` (Jury) and Studio are planned paid features and are not part of v1.0."));
   assert.ok(/hypothesis/.test(body) && /norm/.test(body), "hypothesis or norm");
@@ -105,10 +105,10 @@ test("every relative link in README resolves", async () => {
 
 const readJson = async (p) => JSON.parse(await readFile(join(root, p), "utf8"));
 
-test("package.json, plugin.json, the lockfile and the README status are at 1.0.5", async () => {
+test("package.json, plugin.json, the lockfile and the README status are at 1.1.0", async () => {
   const pkg = await readJson("package.json");
-  assert.equal(pkg.version, "1.0.5");
-  assert.equal((await readJson(".claude-plugin/plugin.json")).version, "1.0.5");
+  assert.equal(pkg.version, "1.1.0");
+  assert.equal((await readJson(".claude-plugin/plugin.json")).version, "1.1.0");
   const lock = await readJson("package-lock.json");
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[""].version, pkg.version);
@@ -122,7 +122,7 @@ test("the first CHANGELOG version is the package version", async () => {
   assert.equal(changelog.split("\n")[0], "# Changelog");
   const versions = [...changelog.matchAll(/^## (\S+)/gm)].map((m) => m[1]);
   assert.equal(versions[0], pkg.version);
-  assert.deepEqual(versions, ["1.0.5", "1.0.4", "1.0.3", "1.0.2", "1.0.1", "1.0.0", "0.1.0"]);
+  assert.deepEqual(versions, ["1.1.0", "1.0.5", "1.0.4", "1.0.3", "1.0.2", "1.0.1", "1.0.0", "0.1.0"]);
   assert.ok(changelog.includes("## 0.1.0 (not published)"), "0.1.0 was never published");
   assert.ok(!new RegExp(`^## ${pkg.version.replaceAll(".", "\\.")}.*\\d{4}-\\d{2}-\\d{2}`, "m").test(changelog), "no date until the owner sets one");
   for (const h of ["### Areas", "### Commands", "### Agent helpers", "### Not in this version", "### Known limits"]) assert.ok(changelog.includes(`\n${h}\n`), h);
@@ -197,4 +197,41 @@ test("CHANGELOG 1.0.5 has Added and Fixed, names doctor and the README points to
   assert.ok(body.includes("- `doctor`: "), "doctor");
   assert.ok(!body.includes(String.fromCharCode(0x2014)), "no em dash");
   assert.ok(readme.split("\n## ")[0].includes("If something fails, run `lazuli doctor`"), "quick start names doctor");
+});
+
+test("CHANGELOG 1.1.0 has Added, Changed and Fixed, in plain words", async () => {
+  const changelog = lf(await readFile(join(root, "CHANGELOG.md"), "utf8"));
+  const body = changelog.slice(changelog.indexOf("## 1.1.0"), changelog.indexOf("## 1.0.5"));
+  for (const h of ["### Added", "### Changed", "### Fixed"]) assert.ok(body.includes(`
+${h}
+`), h);
+  for (const w of ["`lazuli add`", "`record-library`", "`check-licenses`", "`measure-reference`", "`lazuli doctor`", "stops at its time limit (40 minutes, 80 on macOS)"]) assert.ok(body.includes(w), w);
+  assert.ok(!body.includes(String.fromCharCode(0x2014)), "no em dash");
+});
+
+test("the pieces image sits right after the badges, light and dark, and both files exist under 1 MB", async () => {
+  const lines = readme.split("\n");
+  const badges = lines.findIndex((l) => l.includes("img.shields.io"));
+  const at = lines.findIndex((l) => l.includes("pieces-light.png"));
+  assert.ok(badges >= 0 && at > badges && at < lines.indexOf("# Lazuli"), "after the badges, before # Lazuli");
+  assert.ok(lines.slice(badges + 1, at).every((l) => l.trim() === ""), "nothing between the badges and the pieces");
+  const block = lines[at];
+  const base = "https://raw.githubusercontent.com/uselazuli/lazuli/main/docs/assets/readme/";
+  assert.ok(block.includes(`<source media="(prefers-color-scheme: dark)" srcset="${base}pieces-dark.png">`), "dark source");
+  assert.ok(block.includes(`<img src="${base}pieces-light.png"`), "light image");
+  assert.ok(block.includes('width="100%"'), "width");
+  const alt = /alt="([^"]+)"/.exec(block)?.[1] ?? "";
+  const { loadPieces } = await import(pathToFileURL(join(root, "src/components/load.mjs")).href);
+  const { pieces } = await loadPieces();
+  assert.equal(pieces.length, 6, "six pieces");
+  for (const p of pieces) {
+    assert.ok(new RegExp(`(?:^|[ ,])${p.id}(?=[ ,.:])`).test(alt), p.id);
+    for (const v of p.variants) assert.ok(alt.includes(`${v.id} breaks ${v.breaks}`), `${v.id} breaks ${v.breaks}`);
+  }
+  assert.ok(!alt.includes("first view"), "the cells are cropped, not first views");
+  const { stat } = await import("node:fs/promises");
+  for (const f of ["pieces-light.png", "pieces-dark.png"]) {
+    const { size } = await stat(join(root, "docs/assets/readme", f));
+    assert.ok(size < 1024 * 1024, `${f}: ${size} bytes`);
+  }
 });

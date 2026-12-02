@@ -1,0 +1,137 @@
+/*
+  offer-equals (breaks RV9): the plans side by side as equals. Each plan has the same frame, the same type and the
+  same outline button, and none carries data-primary, so no option leads: the choice is the visitor's. Only --lz-*
+  tokens give the color, and the same lines serve light and dark.
+*/
+.offer--equals .offer__head {
+  grid-column: 1 / 8;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.offer--equals .offer__frame {
+  border-bottom: 0;
+}
+
+/* No primary button to protect here, so the heading takes the full ink. */
+.offer--equals .offer__title {
+  color: var(--lz-ink);
+  max-width: 14ch;
+  font-size: 5.61rem;
+  line-height: 1.1;
+}
+
+.offer--equals .offer__row {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  row-gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offer--equals .offer__plan {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  border: 0.125rem solid var(--lz-ink);
+  line-height: 1.5;
+}
+
+.offer--equals .offer__name {
+  text-wrap: balance;
+}
+
+.offer--equals .offer__price {
+  min-height: 4.5rem;
+}
+
+.offer--equals .offer__now {
+  font-size: 3.157rem;
+}
+
+.offer--equals .offer__deal {
+  font-size: 1rem;
+}
+
+.offer--equals .offer__plan-covers {
+  flex: 1;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer--equals .offer__plan-action {
+  display: inline-flex;
+  align-self: start;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 0.125rem solid var(--lz-ink);
+  border-radius: 0.25rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.offer--equals .offer__plan-action:hover {
+  background: color-mix(in oklab, var(--lz-ink) 10%, var(--lz-paper));
+}
+
+.offer--equals .offer__plan-action:active {
+  background: color-mix(in oklab, var(--lz-ink) 20%, var(--lz-paper));
+  transform: translateY(0.0625rem);
+}
+
+.offer--equals .offer__plan-action:focus-visible {
+  outline: 0.1875rem solid var(--lz-ink);
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 64rem) {
+  .offer--equals .offer__head {
+    grid-column: 1 / -1;
+  }
+
+  .offer--equals .offer__title {
+    font-size: 4.209rem;
+    line-height: 1.3;
+  }
+
+  .offer--equals .offer__row {
+    align-self: start;
+  }
+
+  .offer--equals .offer__name {
+    font-size: 1.333rem;
+  }
+
+  .offer--equals .offer__now {
+    font-size: 2.369rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .offer--equals .offer__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer--equals .offer__price {
+    min-height: 0;
+  }
+
+  .offer--equals .offer__title {
+    font-size: 3.157rem;
+    line-height: 1.45;
+  }
+}

@@ -115,7 +115,7 @@ const originOf = (url) => {
 // app) may go anywhere local and nowhere else. A step on a site that is not local: at step 1 (no home) the
 // start host, or the same host with or without one leading "www."; later, the task's home origin only; on
 // every step, never a checkout or payment address of a site that is not local.
-function hopReason(url, { start, home, local }) {
+export function hopReason(url, { start, home, local }) {
   let u;
   try {
     u = new URL(url);
@@ -140,7 +140,7 @@ function hopReason(url, { start, home, local }) {
 // ever asks for it; a hop that may not load is aborted before any of its scripts run. A redirect the guard
 // allows is opened by navigate as its own goto, so the page's address is always the one loaded. A request
 // that is not a GET (a script posting a form) is never sent, and a window the page opens never loads.
-function navigationGuard({ start, home, local }) {
+export function navigationGuard({ start, home, local }) {
   // Windows the page opened, counted once each: the browser sends an aborted window navigation again, first
   // with no frame yet, then from the window's page. A window is its page when known, else its request URL;
   // a URL seen with no frame and later from a page is that same window.
@@ -455,7 +455,7 @@ async function planContinue({ target, task, width, root }) {
   return { url, target: next, n: n + 1, width: m.width, home, homeName, manifest: m };
 }
 
-function refuseStopUrl(url) {
+export function refuseStopUrl(url) {
   if (!isLocalTarget(url) && flowStopUrl(url)) {
     throw new TaskInputError([`map-page does not open checkout or payment pages of a site that is not local: ${url}.`]);
   }

@@ -1,0 +1,13 @@
+/*
+  The token names every Lazuli piece reads. This file holds no values: it is the contract.
+  lazuli add writes the values from ## Brand of LAZULI.md into <folder>/lazuli/tokens.css,
+  and a missing value stops it with the line to write.
+
+  --lz-ink            text and lines on the paper color
+  --lz-paper          the page background
+  --lz-action         the color of the main action
+  --lz-action-ink     text on the action color (the Brand ink or paper with the higher contrast on it)
+  --lz-accent         a second brand color (optional)
+  --lz-font-display   the display font (headlines)
+  --lz-font-text      the text font (reading)
+*/

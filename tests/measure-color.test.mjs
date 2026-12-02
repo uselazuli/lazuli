@@ -356,7 +356,7 @@ test("GR10 passes when a Brand color covers the first view", { skip: noBrowser }
   const r = await measureBrand("brand-present.html", BLUE);
   const f = colorEvaluators["color.brand"](GR10, { width: 1000, color: r });
   assert.equal(f.level, "pass");
-  assert.equal(f.message, "ink #23399a covers 85.8% of the first view.");
+  assert.equal(f.message, "ink #23399a covers 86.7% of the first view.");
 });
 
 test("GR10 hints when a color within Delta E 10 holds under the minimum share", { skip: noBrowser }, async () => {

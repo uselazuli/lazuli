@@ -1,25 +1,55 @@
 #!/usr/bin/env node
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { checkDesign, checkHeight } from "../src/commands/check-design.mjs";
 import { startProject } from "../src/commands/start-project.mjs";
 import { install, defaultTarget, resolveAgentsTarget } from "../src/commands/install.mjs";
-import { listRules, formatRules } from "../src/commands/list-rules.mjs";
-import { recordBreak, recordDecision } from "../src/commands/record-log.mjs";
-import { capture } from "../src/commands/capture.mjs";
-import { recordFirstLook, recordReview } from "../src/commands/record-answers.mjs";
-import { checkGoals, formatGate } from "../src/commands/check-goals.mjs";
-import { draftMemo } from "../src/commands/draft-memo.mjs";
-import { droppedLine, optionLabel, renderOptions, screensNote } from "../src/commands/render-options.mjs";
-import { STRUCTURE_READS, compareDesigns, compareOptions, formatCompare, formatCompareOptions } from "../src/commands/compare-designs.mjs";
-import { mapPage } from "../src/commands/map-page.mjs";
-import { recordTaskStep } from "../src/commands/record-task.mjs";
-import { handlePostEdit, handleStop } from "../src/commands/hooks.mjs";
-import { installHooks } from "../src/commands/install-hooks.mjs";
 import { COMMANDS, HELPERS, SETUP, availableCommands } from "../src/commands/catalog.mjs";
 import { doctor, formatDoctor } from "../src/commands/doctor.mjs";
+import { checkLicenses, formatCheckLicenses } from "../src/commands/check-licenses.mjs";
 import { formatReport } from "../src/report/format.mjs";
 import { parseSizes } from "../src/project/lazuli-md.mjs";
+
+// These modules reach playwright-core when they load, so they are loaded only after doctor and --help have had
+// their turn: both run, and doctor says how to fix it, when playwright-core is missing.
+let checkDesign, checkHeight, listRules, formatRules, recordBreak, recordDecision, recordLibrary, capture, recordFirstLook, recordReview;
+let checkGoals, formatGate, draftMemo, droppedLine, optionLabel, renderOptions, screensNote;
+let STRUCTURE_READS, compareDesigns, compareOptions, formatCompare, formatCompareOptions;
+let mapPage, measureReference, recordTaskStep, handlePostEdit, handleStop, installHooks, add, formatAdd, listPieces;
+
+async function loadCommands() {
+  const [cd, lr, rl, cap, ra, cg, dm, ro, cmp, mp, mr, rt, hk, ih, ad] = await Promise.all([
+    import("../src/commands/check-design.mjs"),
+    import("../src/commands/list-rules.mjs"),
+    import("../src/commands/record-log.mjs"),
+    import("../src/commands/capture.mjs"),
+    import("../src/commands/record-answers.mjs"),
+    import("../src/commands/check-goals.mjs"),
+    import("../src/commands/draft-memo.mjs"),
+    import("../src/commands/render-options.mjs"),
+    import("../src/commands/compare-designs.mjs"),
+    import("../src/commands/map-page.mjs"),
+    import("../src/commands/measure-reference.mjs"),
+    import("../src/commands/record-task.mjs"),
+    import("../src/commands/hooks.mjs"),
+    import("../src/commands/install-hooks.mjs"),
+    import("../src/commands/add.mjs"),
+  ]);
+  ({ checkDesign, checkHeight } = cd);
+  ({ listRules, formatRules } = lr);
+  ({ recordBreak, recordDecision, recordLibrary } = rl);
+  ({ capture } = cap);
+  ({ recordFirstLook, recordReview } = ra);
+  ({ checkGoals, formatGate } = cg);
+  ({ draftMemo } = dm);
+  ({ droppedLine, optionLabel, renderOptions, screensNote } = ro);
+  ({ STRUCTURE_READS, compareDesigns, compareOptions, formatCompare, formatCompareOptions } = cmp);
+  ({ mapPage } = mp);
+  ({ measureReference } = mr);
+  ({ recordTaskStep } = rt);
+  ({ handlePostEdit, handleStop } = hk);
+  ({ installHooks } = ih);
+  ({ add, formatAdd, listPieces } = ad);
+}
 
 // The one place usage text lives: the lines each command prints on bad input and on --help.
 const USAGE = {
@@ -30,6 +60,8 @@ const USAGE = {
     "--out <file> writes the text report to a .txt name and the JSON otherwise.",
   ],
   capture: ["Usage: lazuli capture <url-or-path> [--width 1440,390]"],
+  add: ["Usage: lazuli add <piece> [--variant <id>] [--into <dir>] [--inline] [--map role=name,...] [--force]", "       lazuli add --list [--json]"],
+  "check-licenses": ["Usage: lazuli check-licenses [--json]"],
   "check-goals": ["Usage: lazuli check-goals [<url-or-path>]"],
   "draft-memo": ["Usage: lazuli draft-memo [<url-or-path>] [--out <file>]"],
   "list-rules": ["Usage: lazuli list-rules [--moment create] [--area color,project] [--json]"],
@@ -37,8 +69,10 @@ const USAGE = {
   "compare-designs": ["Usage: lazuli compare-designs <url-or-path> --baseline <url-or-path> [--width 1440,390] [--json]", "       lazuli compare-designs --options <folder> --baseline <url-or-path> [--width 1440] [--height <px>] [--json]"],
   "map-page": ["Usage: lazuli map-page <url-or-path> --piece <name> [--width 390]", "       lazuli map-page --task <id> [<url-or-path>]"],
   "record-task": ["Usage: lazuli record-task --file <json>"],
+  "measure-reference": ["Usage: lazuli measure-reference <url-or-file> --name <text> [--kind site|gallery] [--take <list>] [--avoid <list>] [--width 1440,390]"],
   "record-break": ["Usage: lazuli record-break --rule <id>[,<id>...] --piece <name> [--target <path>] [--effect <text>] [--check <text>] --status trying|kept|reverted|superseded"],
   "record-decision": ['Usage: lazuli record-decision --decision <text> --piece <name> [--target <path>] --goal <text> --rule "<id> followed|broken|accepted|none" --measure <text>'],
+  "record-library": ["Usage: lazuli record-library --name <text> --source <url> --license <id-or-text> --use <text> --status proposed|approved|unblocked|removed [--reason <text>]"],
   "record-first-look": ["Usage: lazuli record-first-look --file <json>"],
   "record-review": ["Usage: lazuli record-review --file <json>"],
   install: ["Usage: lazuli install [--target <dir>] [--agents-target <dir>]"],
@@ -314,18 +348,131 @@ async function runRecord(rest, names, required, usageName, act) {
   }
 }
 
+async function runAdd(rest) {
+  const opts = {};
+  let list = false;
+  let json = false;
+  let error;
+  const needs = { "--variant": "--variant needs a variant id.", "--into": "--into needs a folder.", "--map": "--map needs role=name pairs, for example --map action=lapis." };
+  for (let i = 0; i < rest.length && !error; i++) {
+    const a = rest[i];
+    if (Object.hasOwn(needs, a)) {
+      const value = rest[++i];
+      if (!value || value.startsWith("--")) error = needs[a];
+      else opts[a.slice(2)] = value;
+    } else if (a === "--inline" || a === "--force") {
+      opts[a.slice(2)] = true;
+    } else if (a === "--list") {
+      list = true;
+    } else if (a === "--json") {
+      json = true;
+    } else if (a.startsWith("--")) {
+      error = `Unknown option ${a}.`;
+    } else if (opts.piece === undefined) {
+      opts.piece = a;
+    } else {
+      error = "add takes one piece.";
+    }
+  }
+  if (!error && list && Object.keys(opts).length > 0) error = "--list takes no piece or other option, only --json.";
+  if (!error && !list && json) error = "--json goes with --list.";
+  if (!error && !list && opts.piece === undefined) error = "add needs a piece name; lazuli add --list shows them.";
+  if (error) {
+    console.error(error);
+    printUsage("add");
+    return 2;
+  }
+  try {
+    if (list) {
+      console.log(await listPieces({ json }));
+      return 0;
+    }
+    const r = await add({ ...opts, cwd: process.cwd() });
+    for (const n of r.notes) console.error(n);
+    console.log(r.markup);
+    const told = formatAdd(r);
+    if (told) console.error(told);
+    return 0;
+  } catch (err) {
+    if (err?.code === "ADD_INPUT") {
+      for (const p of err.problems) console.error(p);
+    } else {
+      const known = err?.code === "RULES_DIR_NOT_FOUND";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+    }
+    return 2;
+  }
+}
+
+async function runCheckLicenses(rest) {
+  const bad = rest.find((a) => a !== "--json");
+  if (bad !== undefined) {
+    console.error(bad.startsWith("--") ? `Unknown option ${bad}.` : `Unexpected argument ${bad}.`);
+    printUsage("check-licenses");
+    return 2;
+  }
+  try {
+    const r = await checkLicenses({ cwd: process.cwd() });
+    console.log(rest.includes("--json") ? JSON.stringify(r, null, 2) : formatCheckLicenses(r));
+    return r.exit;
+  } catch (err) {
+    console.error(err?.code === "CHECK_LICENSES_INPUT" ? err.message : `Error: ${err?.message ?? err}`);
+    return 2;
+  }
+}
+
+async function runMeasureReference(rest) {
+  const opts = {};
+  let error;
+  const needs = { "--name": "--name needs the reference's name.", "--kind": "--kind needs site or gallery.", "--take": "--take needs a comma list, for example --take type,rhythm.", "--avoid": "--avoid needs a comma list, for example --avoid palette." };
+  for (let i = 0; i < rest.length && !error; i++) {
+    const a = rest[i];
+    if (Object.hasOwn(needs, a)) {
+      const value = rest[++i];
+      if (value === undefined || value.startsWith("--")) error = needs[a];
+      else opts[a.slice(2)] = value;
+    } else if (a === "--width") {
+      const raw = rest[++i];
+      const parts = (raw ?? "").split(",");
+      if (!raw || parts.some((p) => !/^\d+$/.test(p) || Number(p) < 200 || Number(p) > 4000)) error = "--width needs a comma list of pixel widths, for example --width 1440,390.";
+      else opts.widths = [...new Set(parts.map(Number))];
+    } else if (a.startsWith("--")) {
+      error = `Unknown option ${a}.`;
+    } else if (opts.target === undefined) {
+      opts.target = a;
+    } else {
+      error = "measure-reference takes one URL or file.";
+    }
+  }
+  if (!error && opts.target === undefined) error = "measure-reference needs a URL, an HTML file or an image of the moodboard folder.";
+  if (!error && opts.name === undefined) error = "measure-reference needs --name <text>.";
+  if (error) {
+    console.error(error);
+    printUsage("measure-reference");
+    return 2;
+  }
+  try {
+    const r = await measureReference({ cwd: process.cwd(), ...opts });
+    for (const n of r.notes) console.error(n);
+    console.log([`Measured "${r.entry.name}" (${r.entry.kind}) into ${path.relative(process.cwd(), r.file)}`, `Recorded reference "${r.entry.name}" in ${r.path}`].join("\n"));
+    return 0;
+  } catch (err) {
+    if (err?.code === "REFERENCE_INPUT" || err?.code === "RECORD_INPUT") {
+      for (const p of err.problems) console.error(p);
+    } else {
+      const known = err?.code === "FILE_NOT_FOUND" || err?.code === "BROWSER_NOT_FOUND";
+      console.error(known ? err.message : `Error: ${err?.message ?? err}`);
+    }
+    return 2;
+  }
+}
+
 async function main(argv) {
   const [cmd, ...rest] = argv;
   // --help or -h anywhere in the arguments prints that command's usage, before any parsing.
   if (Object.hasOwn(USAGE, cmd) && rest.some((a) => a === "--help" || a === "-h")) {
     console.log(USAGE[cmd].join("\n"));
     return 0;
-  }
-  if (cmd === "hook") {
-    return runHook(rest[0], rest.slice(1));
-  }
-  if (cmd === "install-hooks") {
-    return runInstallHooks(rest);
   }
   if (cmd === "doctor") {
     const bad = rest.find((a) => a !== "--json");
@@ -346,6 +493,13 @@ async function main(argv) {
   if (cmd === "--help" || cmd === "-h") {
     console.log(usage());
     return 0;
+  }
+  await loadCommands();
+  if (cmd === "hook") {
+    return runHook(rest[0], rest.slice(1));
+  }
+  if (cmd === "install-hooks") {
+    return runInstallHooks(rest);
   }
   if (cmd === "check-design") {
     const parsed = parseCheckArgs(rest);
@@ -538,9 +692,9 @@ async function main(argv) {
       } else {
         const lines = r.widths.filter((w) => r.sheets[String(w)]).map((w) => `Sheet at ${w} px: ${r.sheets[String(w)]}`);
         for (const o of r.options) {
-          lines.push(`${o.file}  ${r.widths.map((w) => `${w}: ${optionLabel(o.measures[String(w)], o.findings.filter((f) => f.width === w), o.notes?.[String(w)], screensNote(r.screensAt?.[String(w)] ?? r.screens, r.height), o.distances?.[String(w)]).join("; ")}`).join(" | ")}`);
+          lines.push(`${o.file}  ${r.widths.map((w) => `${w}: ${optionLabel(o.measures[String(w)], o.findings.filter((f) => f.width === w), o.notes?.[String(w)], screensNote(r.screensAt?.[String(w)] ?? r.screens, r.height), o.distances?.[String(w)], o.leansOn?.lines?.[String(w)]).join("; ")}`).join(" | ")}`);
         }
-        if (r.options.some((o) => o.distances && Object.keys(o.distances).length > 0)) lines.push(STRUCTURE_READS);
+        if (r.options.some((o) => (o.distances && Object.keys(o.distances).length > 0) || Object.values(o.leansOn?.distance ?? {}).some((v) => v !== null))) lines.push(STRUCTURE_READS);
         if (r.kept?.length) lines.push(...r.kept.map((w) => `Kept the earlier measures at ${w} px.`));
         if (r.dropped?.length) lines.push(...r.dropped.map((w) => droppedLine(r, w)));
         if (r.missingSheets?.length) lines.push(...r.missingSheets.map((w) => `The earlier sheet at ${w} px is missing; run that width again.`));
@@ -667,6 +821,9 @@ async function main(argv) {
       return 2;
     }
   }
+  if (cmd === "measure-reference") {
+    return runMeasureReference(rest);
+  }
   if (cmd === "record-task") {
     return runRecord(rest, ["file"], ["file"], "record-task", async (v) => {
       const r = await recordTaskStep({ cwd: process.cwd(), file: v.file });
@@ -691,11 +848,29 @@ async function main(argv) {
         return `Recorded decision "${r.decision}" on ${r.piece} in ${r.path}`;
       });
   }
+  if (cmd === "record-library") {
+    return runRecord(rest, ["name", "source", "license", "use", "status", "reason"], ["name", "source", "license", "use", "status"],
+      "record-library",
+      async (v) => {
+        const r = await recordLibrary({ cwd: process.cwd(), ...v });
+        for (const n of r.notes) console.error(n);
+        const lines = [`Recorded library ${r.name} (${r.status}) in ${r.path}`];
+        if (r.message) lines.push(r.message);
+        if (r.decision) lines.push("Log the choice as a decision:", r.decision);
+        return lines.join("\n");
+      });
+  }
   if (cmd === "record-first-look") {
     return runRecord(rest, ["file"], ["file"], "record-first-look", (v) => recordFirstLook({ cwd: process.cwd(), file: v.file }));
   }
   if (cmd === "record-review") {
     return runRecord(rest, ["file"], ["file"], "record-review", (v) => recordReview({ cwd: process.cwd(), file: v.file }));
+  }
+  if (cmd === "add") {
+    return runAdd(rest);
+  }
+  if (cmd === "check-licenses") {
+    return runCheckLicenses(rest);
   }
   const known = COMMANDS.find((c) => c.name === cmd);
   if (known?.runs === "agent") {
@@ -750,6 +925,7 @@ async function main(argv) {
         lines.push(`The agents (lazuli-first-look, lazuli-design-reviewer, lazuli-task-tester) are in ${where.dir}. To use them in Claude Code, move them to your agents folder (for example ~/.claude/agents), or run install again with --agents-target <dir>.`);
       }
       console.log(lines.join("\n"));
+      if (done.recordNote) console.error(done.recordNote);
       return 0;
     } catch (err) {
       console.error(`Error: ${err?.message ?? err}`);

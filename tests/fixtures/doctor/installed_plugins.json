@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "plugins": {
+    "other-kit@example-market": [
+      {
+        "scope": "user",
+        "installPath": "/plugins/cache/example-market/other-kit/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-11-01T10:00:00.000Z",
+        "lastUpdated": "2026-11-01T10:00:00.000Z",
+        "gitCommitSha": "0000000000000000000000000000000000000000"
+      }
+    ],
+    "lazuli@example-market": [
+      {
+        "scope": "user",
+        "installPath": "{{KIT_ROOT}}",
+        "version": "1.0.5",
+        "installedAt": "2026-11-30T10:00:00.000Z",
+        "lastUpdated": "2026-11-30T10:00:00.000Z",
+        "gitCommitSha": "1111111111111111111111111111111111111111"
+      }
+    ]
+  }
+}

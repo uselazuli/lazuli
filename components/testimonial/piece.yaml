@@ -1,0 +1,25 @@
+id: testimonial
+name: Testimonial
+effect: One real person's words, read in full and believed.
+hypothesis: CH5
+rules: [CR13, CR14, TR1, TR2, TR5, RV3, AP1]
+tokens: [ink, paper, action, font-display, font-text]
+slots: [eyebrow, quote, name, detail, typical, portrait-src, portrait-alt]
+defaults:
+  quote-measure: { value: 30em, source: "TR1: about 60 characters a line at the quote size, within 45 to 90 characters" }
+  typical-measure: { value: 60ch, source: "TR1: within 45 to 90 characters a line" }
+  quote-line-height: { value: 1.45, source: "TR2: within a line height of 1.2 to 1.5" }
+  text-line-height: { value: 1.5, source: "TR2: at the top of a line height of 1.2 to 1.5" }
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "the testimonial holds no action on purpose: it gives one customer's words, and the main action of the page lives in the hero or the cta band; the fixture page holds the testimonial alone, so no data-primary action is in its first view" }
+    - { rule: PA11, reason: "read by the same main action search as RV9: the testimonial holds no action on purpose, and on the fixture page alone there is none to find" }
+    - { rule: UR2, reason: "UR2 is not a testimonial rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a testimonial rule; it reads the first view of a fixture page that holds only this band" }
+variants:
+  - id: testimonial-punch
+    breaks: TR5
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (TR5 at level break: her line set as the heading at display size, its last word alone on the last line at every width), plus a separate reviewer: does the single word land, and are her full words still read?"
+    measured_by: [TR5]

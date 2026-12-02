@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { recordBreak, recordDecision } from "../src/commands/record-log.mjs";
+import { recordBreak, recordDecision, recordLibrary, safe } from "../src/commands/record-log.mjs";
 import { parseLazuliMd } from "../src/project/lazuli-md.mjs";
 import { gateStatus } from "../src/project/gate.mjs";
 import { targetKey } from "../src/project/match.mjs";
@@ -366,4 +366,156 @@ test("record-break --status superseded with --effect or --check is refused and w
     assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
     assert.deepEqual(await statusOf(cwd), ["trying"]);
   });
+});
+
+const BLOCKED = 'AGPL-3.0-only is blocked by the license policy; record it as unblocked with --reason "<your words, date>" if the person allows it.';
+const lib = (cwd, extra = {}) => recordLibrary({ cwd, name: "Radix Primitives", source: "https://github.com/radix-ui/primitives", license: "MIT", use: "dialogs of the account pages", status: "proposed", ...extra });
+const libsOf = async (cwd) => parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).libraries;
+
+test("record-library writes a new entry under a new ## Libraries and keeps the rest", async () => {
+  await withProject({}, async (cwd) => {
+    await trying(cwd);
+    const before = parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"));
+    const r = await lib(cwd);
+    assert.equal(r.status, "proposed");
+    assert.equal(r.decision, null);
+    const after = parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"));
+    assert.deepEqual(after.libraries, [{ name: "Radix Primitives", source: "https://github.com/radix-ui/primitives", license: "MIT", use: "dialogs of the account pages", status: "proposed", reason: "" }]);
+    assert.deepEqual([after.goals, after.breaks, after.decisions, after.problems], [before.goals, before.breaks, before.decisions, []]);
+  });
+});
+
+test("record-library updates the entry by name and prints the decision command for approved", async () => {
+  await withProject({}, async (cwd) => {
+    await lib(cwd);
+    const r = await lib(cwd, { name: "radix primitives", status: "approved" });
+    assert.deepEqual((await libsOf(cwd)).map((l) => [l.name, l.status]), [["Radix Primitives", "approved"]]);
+    assert.equal(r.decision, "lazuli record-decision --decision 'Library Radix Primitives approved, license MIT' --piece '<goal piece>' --goal '<the goal it serves>' --rule none --measure 'the license policy reads MIT as allowed'");
+  });
+});
+
+test("record-library refuses approved for a blocked license and writes nothing", async () => {
+  await withProject({}, async (cwd) => {
+    const before = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    await assert.rejects(lib(cwd, { license: "AGPL-3.0-only", status: "approved" }), (err) => err.code === "RECORD_INPUT" && err.message === BLOCKED);
+    assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
+  });
+});
+
+test("record-library refuses unblocked without a reason, and writes unblocked with one", async () => {
+  await withProject({}, async (cwd) => {
+    const before = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    await assert.rejects(lib(cwd, { license: "AGPL-3.0-only", status: "unblocked" }), (err) => err.code === "RECORD_INPUT" && err.message === '--status unblocked needs --reason "<the person\'s words, date>".');
+    assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
+    const r = await lib(cwd, { license: "AGPL-3.0-only", status: "unblocked", reason: 'The client said "yes", 2026-12-01' });
+    assert.deepEqual((await libsOf(cwd)).map((l) => [l.status, l.reason]), [["unblocked", 'The client said "yes", 2026-12-01']]);
+    assert.equal(r.decision, `lazuli record-decision --decision 'Library Radix Primitives unblocked, license AGPL-3.0-only: The client said "yes", 2026-12-01' --piece '<goal piece>' --goal '<the goal it serves>' --rule none --measure 'the license policy reads AGPL-3.0-only as blocked'`);
+    assert.deepEqual(parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8")).problems, []);
+  });
+});
+
+test("record-library prints the warning for a warned license and refuses an unknown status", async () => {
+  await withProject({}, async (cwd) => {
+    const r = await lib(cwd, { license: "MIT + Commons Clause" });
+    assert.equal(r.class, "warn");
+    assert.equal(r.message, "The Commons Clause removes the right to sell the library: to charge for a product or service, hosting or support included, whose value comes entirely or substantially from the library. Read its terms before shipping.");
+    await assert.rejects(lib(cwd, { status: "kept" }), (err) => err.code === "RECORD_INPUT" && err.message === "--status must be proposed, approved, unblocked or removed.");
+  });
+});
+
+test("record-break and record-decision keep ## Libraries as it was", async () => {
+  await withProject({}, async (cwd) => {
+    await lib(cwd, { status: "approved" });
+    const libs = await libsOf(cwd);
+    await trying(cwd);
+    await recordDecision({ cwd, decision: "One blue", piece: "Home", goal: "g", rule: "none", measure: "m" });
+    assert.deepEqual(await libsOf(cwd), libs);
+    await lib(cwd, { name: "Second", status: "proposed" });
+    const md = parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"));
+    assert.deepEqual(md.libraries.map((l) => l.name), ["Radix Primitives", "Second"]);
+    assert.equal(md.breaks.length, 1);
+    assert.equal(md.decisions.length, 1);
+  });
+});
+
+test("record-library writes after the template's placeholder entry and the template stays clean", async () => {
+  const tpl = await fs.readFile(new URL("../templates/LAZULI.md", import.meta.url), "utf8");
+  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "lazuli record lib "));
+  try {
+    await fs.writeFile(path.join(cwd, "LAZULI.md"), tpl);
+    await lib(cwd);
+    const md = parseLazuliMd(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"));
+    assert.deepEqual(md.libraries.map((l) => l.name), ["Radix Primitives"]);
+    assert.deepEqual(md.problems, []);
+  } finally {
+    await fs.rm(cwd, { recursive: true, force: true });
+  }
+});
+
+test("record-library names an unknown license apart from a blocked one when approved is refused", async () => {
+  await withProject({}, async (cwd) => {
+    const before = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    await assert.rejects(
+      lib(cwd, { license: "MIT License", status: "approved" }),
+      (err) => err.code === "RECORD_INPUT" && err.message === 'MIT License is not a license the policy knows; write its SPDX id (for example MIT or Apache-2.0), or record it as unblocked with --reason "<your words, date>" if the person allows it.',
+    );
+    assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
+  });
+});
+
+test("record-library: a proposed entry with a blocked or unknown license gets one line", async () => {
+  await withProject({}, async (cwd) => {
+    const blocked = await lib(cwd, { license: "GPL-3.0-only" });
+    assert.deepEqual(blocked.notes, ['GPL-3.0-only is blocked by the license policy; it can be approved only as unblocked with --reason "<your words, date>".']);
+    const unknown = await lib(cwd, { name: "Other", license: "Apache 2.0" });
+    assert.deepEqual(unknown.notes, ["Apache 2.0 is not a license the policy knows; write its SPDX id (for example MIT or Apache-2.0)."]);
+    assert.deepEqual((await lib(cwd, { name: "Third" })).notes, []);
+  });
+});
+
+test("record-library refuses unblocked for a license that is not blocked and writes nothing", async () => {
+  await withProject({}, async (cwd) => {
+    const before = await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8");
+    await assert.rejects(lib(cwd, { status: "unblocked", reason: "asked, 2026-12-01" }), (err) => err.code === "RECORD_INPUT" && err.message === "MIT is not blocked by the license policy; record it as approved.");
+    assert.equal(await fs.readFile(path.join(cwd, "LAZULI.md"), "utf8"), before);
+  });
+});
+
+test("record-library without a license reads the license the entry holds", async () => {
+  await withProject({}, async (cwd) => {
+    await lib(cwd);
+    const r = await recordLibrary({ cwd, name: "Radix Primitives", status: "approved" });
+    assert.equal(r.class, "allow");
+    assert.deepEqual((await libsOf(cwd)).map((l) => [l.license, l.status]), [["MIT", "approved"]]);
+    await lib(cwd, { name: "Chart kit", license: "AGPL-3.0-only" });
+    await assert.rejects(recordLibrary({ cwd, name: "Chart kit", status: "approved" }), (err) => err.message.startsWith("AGPL-3.0-only is blocked by the license policy"));
+  });
+});
+
+test("record-library prints no command when a value holds a single quote", async () => {
+  await withProject({}, async (cwd) => {
+    const r = await lib(cwd, { name: "Bob's kit", status: "approved" });
+    assert.equal(r.decision, null);
+    assert.deepEqual(r.notes, ["The name, license or reason holds a single quote, so no record-decision command is printed; log the choice by hand with record-decision --rule none."]);
+  });
+});
+
+test("safe refuses a write that changes ## Libraries while writing another log", () => {
+  const before = parseLazuliMd("## Breaks\n\n## Libraries\n\n- Library: A\n  - Status: proposed\n");
+  const after = parseLazuliMd("## Breaks\n\n- Rule: PA4\n  - Piece: Home\n  - Status: trying\n\n## Libraries\n\n- Library: A\n  - Status: approved\n");
+  const isTarget = (b) => b.rule === "PA4";
+  assert.equal(safe(before, after, "breaks", isTarget, () => true), false);
+  const kept = parseLazuliMd("## Breaks\n\n- Rule: PA4\n  - Piece: Home\n  - Status: trying\n\n## Libraries\n\n- Library: A\n  - Status: proposed\n");
+  assert.equal(safe(before, kept, "breaks", isTarget, () => true), true);
+});
+
+test("safe refuses a write that changes ## References or ## Moodboard while writing another log, and a reference write that changes ## Libraries", () => {
+  const isLib = (l) => l.name === "A";
+  const base = "## Libraries\n\n- Library: A\n  - Status: proposed\n\n## References\n\n- Reference: R\n  - Kind: site\n\n## Moodboard\n\nboards\n";
+  const before = parseLazuliMd(base);
+  assert.equal(safe(before, parseLazuliMd(base.replace("Kind: site", "Kind: gallery")), "libraries", isLib, () => true), false);
+  assert.equal(safe(before, parseLazuliMd(base.replace("\nboards\n", "\nother\n")), "libraries", isLib, () => true), false);
+  const isRef = (r) => r.name === "R";
+  assert.equal(safe(before, parseLazuliMd(base.replace("Status: proposed", "Status: approved")), "references", isRef, () => true), false);
+  assert.equal(safe(before, parseLazuliMd(base.replace("Kind: site", "Kind: gallery")), "references", isRef, () => true), true);
 });

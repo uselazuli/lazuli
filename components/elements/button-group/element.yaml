@@ -1,0 +1,20 @@
+kind: element
+id: button-group
+name: Button group
+family: actions
+rules: [AO1, AO2, AO3, RV2, US3, UR9, UR10, UR11, MR1, MR10]
+tokens: [ink, paper, action, action-ink, line, font-text, weight-display, track-label, case-label, numerals, radius-s, radius-m, cut, corner, border-w, elev-1, elev-2, elev-3, inset, control-h, space, surface-1, surface-2, surface-3, dur-1, dur-2, ease-out, ease-spring]
+slots: [label, first, second, third, split-label, split-main, split-more, split-first, split-second, split-third, split-menu-id]
+forms: [group, split]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, disabled, open, closed]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (empty space is all leftover around one control)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (no block can lead when the control is the only block)" }
+    - { rule: PA11, reason: "the group form joins peer actions of equal weight on purpose (reschedule, add a note, cancel), so it holds no main action; the main action of the page is a solid button or the split form" }
+    - { rule: RV9, reason: "the group form joins peer actions of equal weight on purpose (reschedule, add a note, cancel), so it holds no main action; the main action of the page is a solid button or the split form" }

@@ -1,0 +1,14 @@
+<!-- cta, closing statement: the last words of the page, set across the whole width, then a foot that says who answers and when, the one action and the way back to the top. -->
+<section data-piece="cta" data-layout="closing-statement" class="cta cta-close" aria-labelledby="cta-close-title">
+  <div class="cta-close__frame">
+    <h2 class="cta-close__title" id="cta-close-title">{{close-headline}}</h2>
+    <div class="cta-close__foot">
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{close-term-1}}</dt><dd>{{close-detail-1}}</dd></div><div data-part="pair"><dt>{{close-term-2}}</dt><dd>{{close-detail-2}}</dd></div><div data-part="pair"><dt>{{close-term-3}}</dt><dd>{{close-detail-3}}</dd></div></dl>
+      <div class="cta-close__act">
+        <p class="cta-close__note">{{note}}</p>
+        <a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      </div>
+      <a data-element="back-to-top" data-form="link" data-size="m" href="{{top-href}}"><span data-part="mark" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 13V3.5M3.75 7.5 8 3.25l4.25 4.25"/></svg></span><span data-part="text">{{top-text}}</span></a>
+    </div>
+  </div>
+</section>

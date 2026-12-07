@@ -1,0 +1,18 @@
+<!-- ai-demo, approval: it asks before it acts. The heading spans the band. Under it, on the reading edge, the short exchange that led here, the customer's request, the assistant's reply and a link to the hire terms it read; beside it, larger, the question it puts to the person before it books: what it will do, what it costs and what cannot be taken back, with the safe choice first. The card is a form that posts with no script. -->
+<section data-piece="ai-demo" data-layout="approval" class="ai-ask" aria-labelledby="{{ask-title-id}}">
+  <div class="ai-ask__sheet">
+    <div class="ai-ask__head">
+      <h2 class="ai-ask__title" id="{{ask-title-id}}">{{ask-title}}</h2>
+      <p class="ai-ask__lede">{{ask-lede}}</p>
+    </div>
+    <div class="ai-ask__talk">
+      <article data-element="chat-bubble" data-form="sent"><p data-part="meta"><span data-part="from">{{book-person}}</span> <time data-part="time" datetime="{{book-person-datetime}}">{{book-person-time}}</time></p><div data-part="body"><p>{{book-person-text}}</p></div></article>
+      <article data-element="chat-bubble" data-form="received"><p data-part="meta"><span data-part="from">{{reply-from}}</span> <time data-part="time" datetime="{{reply-datetime}}">{{reply-time}}</time></p><div data-part="body"><p>{{reply-text}}</p></div></article>
+      <p class="ai-ask__source">{{terms-lead}}</p>
+      <a data-element="source-chip" data-form="chip" href="{{terms-href}}"><span data-part="mark" data-mark="{{terms-mark}}" aria-hidden="true"></span><span data-part="text"><span data-part="title">{{terms-title}}<span data-part="stop">,</span></span> <span data-part="host">{{terms-host}}</span></span></a>
+    </div>
+    <div class="ai-ask__decision">
+      <form data-element="approval-card" data-form="card" method="post" action="{{hold-action}}" aria-labelledby="{{hold-title-id}}" aria-describedby="{{hold-consequence-id}}"><p data-part="asker">{{hold-asker}}</p><h3 data-part="title" id="{{hold-title-id}}">{{hold-title}}</h3><p data-part="consequence" id="{{hold-consequence-id}}"><span data-element="badge" data-form="status" data-tone="warning"><svg data-part="mark" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle data-part="note-mark" cx="6" cy="6" r="3"/><path data-part="success-mark" d="M2.4 6.4l2.3 2.3 4.9-5.2"/><path data-part="warning-mark" d="M6 1.6 11 10.4H1z"/><path data-part="alert-mark" d="M6 1 11 6 6 11 1 6z"/></svg><span data-part="text">{{hold-warning}}<span data-part="stop">.</span></span></span> <span data-part="words">{{hold-consequence}}</span></p><dl data-part="summary"><div data-part="item"><dt>{{hold-term-1}}</dt><dd>{{hold-detail-1}}</dd></div><div data-part="item"><dt>{{hold-term-2}}</dt><dd>{{hold-detail-2}}</dd></div><div data-part="item"><dt>{{hold-term-3}}</dt><dd>{{hold-detail-3}}</dd></div></dl><div data-part="actions"><button type="submit" name="{{hold-name}}" value="{{hold-keep-value}}" data-element="button" data-form="outline" data-size="m"><span data-part="label">{{hold-keep}}</span><span data-part="busy" aria-hidden="true"></span></button><button type="submit" name="{{hold-name}}" value="{{hold-confirm-value}}" data-element="button" data-form="solid" data-size="m"><span data-part="label">{{hold-confirm}}</span><span data-part="busy" aria-hidden="true"></span></button></div></form>
+    </div>
+  </div>
+</section>

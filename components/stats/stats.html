@@ -1,0 +1,26 @@
+<!-- stats: one figure leads and three more stand in a list under it. The lead figure is set large beside the sentence that says what it counts and over what time; each list row gives its figure, what it counts and where the figure comes from, the figures right-aligned in one column so their digits line up. Every figure carries its source in words next to it, and a closing line says how the figures were counted, with a link to the full report. -->
+<section data-piece="stats" class="sts" aria-labelledby="stats-title">
+  <div class="sts__frame">
+    <div class="sts__open">
+    <div class="sts__head">
+      <h2 class="sts__title" id="stats-title">{{headline}}</h2>
+      <p class="sts__lede">{{lede}}</p>
+    </div>
+    <div class="sts__lead">
+      <p class="sts__lead-figure"><data value="{{lead-value}}">{{lead-figure}}</data></p>
+      <div class="sts__lead-text">
+        <p class="sts__lead-what">{{lead-what}}</p>
+        <p class="sts__source"><span class="sts__source-label">{{source-label}}</span> {{lead-source}}</p>
+      </div>
+    </div>
+    </div>
+    <div class="sts__body">
+    <dl class="sts__list">
+      <div class="sts__row"><dt class="sts__what">{{stat-1-what}}</dt><dd class="sts__figure"><data value="{{stat-1-value}}">{{stat-1-figure}}</data></dd><dd class="sts__source"><span class="sts__source-label">{{source-label}}</span> {{stat-1-source}}</dd></div>
+      <div class="sts__row"><dt class="sts__what">{{stat-2-what}}</dt><dd class="sts__figure"><data value="{{stat-2-value}}">{{stat-2-figure}}</data></dd><dd class="sts__source"><span class="sts__source-label">{{source-label}}</span> {{stat-2-source}}</dd></div>
+      <div class="sts__row"><dt class="sts__what">{{stat-3-what}}</dt><dd class="sts__figure"><data value="{{stat-3-value}}">{{stat-3-figure}}</data></dd><dd class="sts__source"><span class="sts__source-label">{{source-label}}</span> {{stat-3-source}}</dd></div>
+    </dl>
+    <p class="sts__foot"><span class="sts__method">{{method}}</span> <a data-element="link" data-form="underline" href="{{report-href}}">{{report}}</a></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+# Synthetic copy for every slot of the app-download section, shown by lazuli show-catalog: the app of a ferry
+# co-operative that runs the crossings between three small islands and the mainland. does-N is one thing the app does
+# for the person and does-N-text what it saves them. The stores are plain links: ios-store and android-store name the
+# store, ios-for and android-for the phones it serves. The code layout shows a drawn square code that stands in for
+# the project's own, always with the address it opens written under it as a link.
+phone-src: catalog/crossing-today.svg
+phone-alt: "The Crossing app on a phone: today's sailings from Skerry Holm, each with its time, its boat and a mark saying it runs."
+title: Know before you leave the house whether the 7:40 is sailing
+lede: Crossing is the app of the Skerry Ferry Co-operative, for everyone who lives on the islands or comes to visit them.
+does-1: Every sailing for today and tomorrow
+does-1-text: Each with the boat that runs it and the room left for cars, so you know whether to queue early.
+does-2: A message the moment a sailing changes
+does-2-text: Late, cancelled for weather or moved to the other pier, sent to your phone before you reach the ramp.
+does-3: Your ticket on the phone
+does-3-text: Show the code at the ramp and drive on. No printing, and a lost ticket is never lost.
+ios-href: "#app-store"
+ios-store: App Store
+ios-for: for iPhone and iPad
+android-href: "#google-play"
+android-store: Google Play
+android-for: for Android phones
+note: Free to download. The timetable works with no signal once it has loaded.
+alert-src: catalog/crossing-alert.svg
+alert-alt: "The Crossing app on a phone: a notice at the top saying the 7:40 is forty minutes late for weather, over the day's sailings."
+ticket-src: catalog/crossing-ticket.svg
+ticket-alt: "The Crossing app on a phone: a return ticket for one adult and a car, with a code to scan at the ramp."
+# The code layout, for a visitor reading on a computer.
+code-title: Put Crossing on your phone
+code-lede: Sailings for today and tomorrow, a message when one changes, and your ticket on the phone. Choose your store, or scan the code with your phone's camera.
+code-src: catalog/crossing-code.svg
+code-alt: Square code that opens crossing.example/app on a phone
+code-how: Scan with your phone's camera, or type
+code-href: "https://crossing.example/app"
+code-address: crossing.example/app
+# The one-trip layout.
+trip-title: One crossing with Crossing, from your kitchen to the ramp
+trip-lede: What the app does for you, in the order it happens on the morning you travel.

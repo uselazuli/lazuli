@@ -1,0 +1,22 @@
+# Synthetic copy for the slots of the tree, shown by lazuli show-catalog. label names the tree for assistive tech;
+# item-1 to item-4 are the top branches and items, item-1-1 the first child of item-1, and so on down. A branch
+# marked data-closed starts closed once the script runs (with no script every branch shows open, so nothing is out of
+# reach); the item marked data-chosen is the one chosen, and it is the tree's tab stop. The markup is plain nested
+# lists: the script gives them the tree's roles and keys, so with no script nothing claims to be a tree.
+label: Parts we stock
+item-1: Brakes
+item-1-1: Disc brakes
+item-1-1-1: Disc pads
+item-1-1-2: Rotors
+item-1-1-3: Hoses and fluid
+item-1-2: Rim brakes
+item-1-2-1: Rim pads
+item-1-2-2: Brake cables
+item-2: Drivetrain
+item-2-1: Chains
+item-2-2: Cassettes
+item-2-3: Chainrings
+item-3: Wheels and tyres
+item-3-1: Inner tubes
+item-3-2: Tyres
+item-4: Lights and locks

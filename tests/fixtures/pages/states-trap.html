@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>States trap</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 24px; }
+  button { font: inherit; padding: 8px 16px; }
+  .ok { color: #fff; background: #1a5; border: 1px solid #1a5; }
+  .ok:hover { background: #083; }
+  .trap { color: #000; background: #fc0; border: 1px solid #fc0; }
+</style>
+</head>
+<body>
+  <main>
+    <button class="ok">Fine</button>
+    <button class="trap">Trap</button>
+  </main>
+  <script>
+    // Reading .trap's pseudo-elements throws (a look read with parts), so the measurer fails on that
+    // control only; the components reader reads looks without parts and is not affected.
+    const plain = window.getComputedStyle;
+    window.getComputedStyle = function (el, pseudo) {
+      if (pseudo && el instanceof Element && el.classList.contains("trap")) throw new Error("trap");
+      return plain.call(window, el, pseudo);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/*
+  story: the history on one spine of time. The heading runs over the first eight of twelve columns with the lede
+  beside it at the end of the row. Under them the moments hang on the timeline item's spine, one under another so the
+  spines join into one line, and the line sits in the first ten columns. Each item is laid out in two columns of its
+  own: the year in the display face one step under the heading (t3 on a desktop, t2 below), in a margin to the left of the spine, so the dates read down
+  alone; and right of the spine what happened, a sentence on it, and on two moments a drawing of the time at a
+  reading width. The moments done carry the ink tick, the latest the action tick, the one planned the dashed spine.
+  On a phone the year sits over its moment on the spine's side and the margin goes.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="story"] {
+  --story-t1: calc(1rem * var(--lz-scale));
+  --story-t2: calc(var(--story-t1) * var(--lz-scale));
+  --story-t3: calc(var(--story-t2) * var(--lz-scale));
+  --story-t4: calc(var(--story-t3) * var(--lz-scale));
+  --story-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --story-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --story-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--story-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="story"] *,
+section[data-piece="story"] *::before,
+section[data-piece="story"] *::after {
+  box-sizing: border-box;
+}
+
+.story__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--story-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.story__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--story-t4);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.story__lede {
+  grid-column: 8 / -1;
+  align-self: end;
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--story-t1);
+  text-wrap: pretty;
+}
+
+.story__line {
+  grid-column: 1 / 11;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The year in its own margin, the spine and its tick moved to the right of it, the words right of the spine. The year
+   stays one step under the heading: t3 beside a t4 heading on a desktop, t2 from a tablet down. */
+.story__moment > [data-element="timeline-item"] {
+  --story-when: var(--story-t3);
+  --story-year: calc(3.4 * var(--story-when));
+  grid-template-columns: var(--story-year) minmax(0, 1fr);
+  column-gap: calc(var(--tl-gutter) + var(--story-gap));
+  inline-size: 100%;
+  max-inline-size: none;
+  padding-inline-start: 0;
+  padding-block-end: calc(2.25 * var(--lz-space));
+}
+
+.story__moment > [data-element="timeline-item"]::before {
+  inset-inline-start: calc(var(--story-year) + var(--story-gap) / 2 + var(--tl-tick) / 2 - var(--tl-spine) / 2);
+}
+
+.story__moment > [data-element="timeline-item"]::after {
+  inset-block-start: calc(var(--story-when) * 0.55 - var(--tl-tick-h) / 2);
+  inset-inline-start: calc(var(--story-year) + var(--story-gap) / 2);
+}
+
+.story__moment > [data-element="timeline-item"] > [data-part="when"] {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--story-when);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-align: end;
+  text-transform: none;
+}
+
+.story__moment > [data-element="timeline-item"] > :not([data-part="when"]) {
+  grid-column: 2;
+}
+
+.story__moment > [data-element="timeline-item"] > [data-part="title"] {
+  padding-block-start: calc(var(--story-when) * 0.55 - 0.65em);
+  font-size: var(--story-t1);
+}
+
+.story__picture {
+  max-inline-size: 24rem;
+  margin-block-start: var(--lz-space);
+}
+
+@media (max-width: 64rem) {
+  .story__title,
+  .story__lede,
+  .story__line {
+    grid-column: 1 / -1;
+  }
+
+  .story__title {
+    font-size: var(--story-t3);
+  }
+
+  .story__moment > [data-element="timeline-item"] {
+    --story-when: var(--story-t2);
+  }
+}
+
+@media (max-width: 40rem) {
+  .story__moment > [data-element="timeline-item"] {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    padding-inline-start: var(--tl-gutter);
+  }
+
+  .story__moment > [data-element="timeline-item"]::before {
+    inset-inline-start: calc(var(--tl-tick) / 2 - var(--tl-spine) / 2);
+  }
+
+  .story__moment > [data-element="timeline-item"]::after {
+    inset-inline-start: 0;
+    inset-block-start: calc(var(--story-t2) * 0.55 - var(--tl-tick-h) / 2);
+  }
+
+  .story__moment > [data-element="timeline-item"] > [data-part="when"],
+  .story__moment > [data-element="timeline-item"] > :not([data-part="when"]) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .story__moment > [data-element="timeline-item"] > [data-part="when"] {
+    font-size: var(--story-t2);
+    text-align: start;
+  }
+
+  .story__moment > [data-element="timeline-item"] > [data-part="title"] {
+    padding-block-start: 0;
+  }
+}

@@ -1,0 +1,15 @@
+<!-- event, countdown: the date leads, with its time zone in words, and under it one line of the time left. In the markup that line is one phrase that says the day it was counted from (on 22 April, 23 days to go), so it stays true with no script. The section script counts from the visitor's own clock to the start, in the words the line carries, writes them at most once a minute, says when the day is under way and that it has passed once it is over; nothing moves. Under it what, where, who speaks and what it costs, and the one way to register. -->
+<section data-piece="event" data-layout="countdown" class="event ev-count" aria-labelledby="ev-count-title">
+  <div class="ev-count__frame">
+    <div class="ev-count__head">
+      <h2 class="ev-count__title" id="ev-count-title">{{count-title}}</h2>
+      <p class="ev-count__lede">{{lede}}</p>
+    </div>
+    <div class="ev-count__clock">
+      <p class="ev-count__date"><time datetime="{{when-iso}}">{{when}}</time>, {{zone}}</p>
+      <p class="ev-count__left" data-countdown data-starts="{{when-iso}}" data-ends="{{ends-iso}}" data-days="{{left-days}}" data-day="{{left-day}}" data-hours="{{left-hours}}" data-hour="{{left-hour}}" data-minutes="{{left-minutes}}" data-minute="{{left-minute}}" data-now="{{left-now}}" data-passed="{{left-passed}}">{{left-asof}}</p>
+    </div>
+    <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{where-term}}</dt><dd>{{where}}</dd></div><div data-part="pair"><dt>{{who-term}}</dt><dd>{{who}}</dd></div><div data-part="pair"><dt>{{cost-term}}</dt><dd>{{cost}}</dd></div></dl>
+    <div class="ev-count__act"><p class="ev-count__button"><a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book}}</span><span data-part="busy" aria-hidden="true"></span></a></p><p class="ev-count__note">{{book-note}}</p></div>
+  </div>
+</section>

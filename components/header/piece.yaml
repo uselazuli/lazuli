@@ -1,0 +1,49 @@
+id: header
+name: Header
+effect: The visitor knows whose site this is and where they are in it, and reaches any main destination in one move on any screen.
+hypothesis: CH7
+rules: [AO1, AO2, AO3, AR1, AU2, RV2, US3, UR9, UR10]
+tokens: [paper, ink, font-text, weight-text, space, border-w, line, dur-1, ease-out, font-display, scale, weight-display, track-display, action, numerals, control-h, surface-1]
+slots: [skip-href, skip-text, home-href, brand, descriptor, hours, contact, contact-href, nav-label, link-1, href-1, link-2, href-2, link-3, href-3, link-4, href-4, action, action-href, menu-open, menu-id, menu-close]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a header rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a header rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR1, reason: "UR1 is not a header rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a header rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a header rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Letterhead
+    elements: [skip-link, link, button, mobile-menu]
+    variants: []
+  - id: bar
+    name: Bar
+    elements: [skip-link, navbar, mobile-menu]
+    variants: []
+  - id: masthead
+    name: Masthead
+    elements: [skip-link, navbar, mobile-menu]
+    variants: []
+  - id: mega-menu
+    name: Mega menu
+    elements: [skip-link, navbar, mobile-menu]
+    variants: []
+  - id: floating-pill
+    name: Floating pill
+    elements: [skip-link, navbar, mobile-menu]
+    variants: []
+  - id: search-first
+    name: Search first
+    elements: [skip-link, search-field, link, button, mobile-menu]
+    variants: []
+  - id: menu-only
+    name: Menu only
+    elements: [skip-link, button, mobile-menu]
+    variants: []
+  - id: breadcrumb
+    name: Breadcrumb trail
+    elements: [skip-link, breadcrumb, mobile-menu]
+    variants: []

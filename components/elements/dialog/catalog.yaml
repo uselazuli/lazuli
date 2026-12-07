@@ -1,0 +1,13 @@
+# Synthetic copy for the slots of the dialog, shown by lazuli show-catalog. open is the opener's label; title asks
+# the question and body says what follows from each answer, in one or two sentences. cancel keeps things as they are,
+# confirm does what the title asks (it takes focus first, so it must be the safe, expected answer). close names the
+# close mark. dialog-id, title-id and body-id are ids, one set per dialog on a page.
+open: Move drop-off
+dialog-id: move-drop-off
+title-id: move-drop-off-title
+body-id: move-drop-off-body
+title: Move your drop-off to Thursday?
+body: Thursday at 10:00 is free. Your mechanic, the quote and the parts on order stay the same.
+close: Close
+cancel: Keep Tuesday
+confirm: Move to Thursday

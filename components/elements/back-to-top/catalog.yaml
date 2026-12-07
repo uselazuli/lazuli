@@ -1,0 +1,6 @@
+# Synthetic copy for the slots of the back-to-top link, shown by lazuli show-catalog. Put it at the end of long
+# content. href points at the top of the page: the id of the page's header or first landmark (focus moves there, so a
+# keyboard user lands where a sighted user lands), or "#top", which every browser reads as the top of the document
+# (focus then goes to the first stop of the page).
+href: "#top"
+text: Back to top

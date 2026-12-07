@@ -1,0 +1,12 @@
+# Synthetic copy for the slots of the text field, shown by lazuli show-catalog. label names the field (always a real
+# label); field-id and message-id are the ids of the input and of its field message, one pair per field on a page;
+# help shows under the field until the value is checked; error replaces it when the value is not valid, and names
+# the field and the fix. type and autocomplete are the input's type and autocomplete values, for what the field
+# asks (an email here: type email, autocomplete email).
+label: Email
+field-id: booking-email
+message-id: booking-email-message
+help: We send the booking confirmation here.
+error: Enter an email address like name@example.com, so we can send the booking confirmation.
+type: email
+autocomplete: email

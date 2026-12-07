@@ -1,0 +1,163 @@
+/*
+  portfolio-index, filterable: the heading and the lede, the filter chips of the three disciplines, then the work in
+  a grid of three columns from a laptop up, two on a tablet and one on a phone. Each project shows its picture in one
+  ratio, its name as the link in the display face, client and year, and what changed. Unticking a chip hides the
+  projects of its discipline with no script: each project names its discipline by the place of its chip
+  (data-kind="1" to "3"), and this file holds one line per discipline, so a fourth chip needs one more line. Pictures
+  are shown as drawn and never zoom. When no chip is ticked a status line says how to bring the work back.
+*/
+[data-layout="filter"] .pfx-filt__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pfx-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="filter"] .pfx-filt__head,
+[data-layout="filter"] .pfx-filt__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+[data-layout="filter"] .pfx-filt__head {
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+}
+
+[data-layout="filter"] .pfx-filt__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pfx-t3), 3vw, var(--pfx-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="filter"] .pfx-filt__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="filter"] .pfx-filt__chips {
+  grid-column: 1 / -1;
+  margin-bottom: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="filter"] .pfx-filt__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(2 * var(--lz-space)) var(--pfx-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="filter"] .pfx-filt__project {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  align-content: start;
+}
+
+[data-layout="filter"] .pfx-filt__picture {
+  max-inline-size: none;
+  margin-bottom: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="filter"] .pfx-filt__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--pfx-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="filter"] .pfx-filt__changed {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="filter"]:has([data-part="chip"]:nth-child(1) input:not(:checked)) .pfx-filt__item[data-kind="1"],
+[data-layout="filter"]:has([data-part="chip"]:nth-child(2) input:not(:checked)) .pfx-filt__item[data-kind="2"],
+[data-layout="filter"]:has([data-part="chip"]:nth-child(3) input:not(:checked)) .pfx-filt__item[data-kind="3"] {
+  display: none;
+}
+
+/* The status line stays rendered, empty to the eye, so a reader is told when its words appear. */
+[data-layout="filter"] .pfx-filt__none {
+  grid-column: 1 / 9;
+  margin: 0;
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="filter"] .pfx-filt__none > span {
+  display: none;
+}
+
+[data-layout="filter"]:not(:has([data-part="chip"] input:checked)):has(.pfx-filt__item) .pfx-filt__none > span {
+  display: inline;
+}
+
+[data-layout="filter"] .pfx-filt__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="filter"] .pfx-filt__list:not(:has(> li)) {
+  display: none;
+}
+
+[data-layout="filter"] .pfx-filt__list:not(:has(> li)) ~ .pfx-filt__empty {
+  display: block;
+}
+
+/* With no project, nothing is left to narrow. */
+[data-layout="filter"] .pfx-filt__body:not(:has(.pfx-filt__item)) .pfx-filt__chips {
+  display: none;
+}
+
+[data-layout="filter"] .pfx-filt__foot {
+  grid-column: 1 / -1;
+  margin: calc(2 * var(--lz-space)) 0 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="filter"] .pfx-filt__title,
+  [data-layout="filter"] .pfx-filt__lede,
+  [data-layout="filter"] .pfx-filt__none,
+  [data-layout="filter"] .pfx-filt__empty {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="filter"] .pfx-filt__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="filter"] .pfx-filt__lede {
+    font-size: 1rem;
+  }
+
+  [data-layout="filter"] .pfx-filt__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

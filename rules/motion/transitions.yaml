@@ -1,0 +1,169 @@
+# Transitions. How things enter, leave and change between states or pages, and what motion must never do to
+# the person (jump, flash, move without end). These rules are for the moment the motion is made. The reviewer
+# judges them from the code and the filmstrip; check-design --area motion records the timeline, and the review
+# rules (review.yaml) read it.
+
+- id: MT1
+  name: A transition shows where something came from and went
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    A change between states or pages keeps continuity: what stays on screen stays in place or moves to its new place, what is new comes from where it belongs (a detail from its list item, a panel from its edge), and what leaves goes back where it came from. A cut that swaps the whole screen is used only when nothing carries over.
+  why: >-
+    When an element travels from its old place to its new one, the person does not have to find it again, and the structure of the interface reads from the movement itself. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It comes from the kit author's internal product plan (award level: motion that explains the interface).
+  when_to_break: >-
+    Two pages that share nothing (a sign-in page and the dashboard behind it) may cut, declared with break-a-rule first.
+  break_effect: >-
+    The cut says a new place starts, and no false link is drawn between the two.
+  test: >-
+    The reviewer watches the filmstrip of each state or page change and names, for each element that is on both sides, whether it kept or traveled to its place.
+  example: >-
+    A product thumbnail that grows into the product page header when chosen, and shrinks back into the grid on return.
+  counterexample: >-
+    A list whose detail view fades in over a blank screen, with the chosen item nowhere in the motion.
+
+- id: MT2
+  name: Entrances differ by role and carry the brand
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Entrances are chosen by the role of what enters (a heading, a figure, a list of items, a message) and carry the brand's motion vocabulary, not one fade for everything. The default to leave is the one the kit author's internal product plan names: "everything appears with the same fade". Write in one line, per role, how it enters and why.
+  why: >-
+    One fade for every element says nothing about what each element is, and it is the motion every template ships, so it reads as no decision at all. Entrances that differ by role show the order of the page and give the brand a way of moving. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It comes from the kit author's internal product plan (award level for motion: default "everything appears with the same fade", award "motion that explains the interface and has the brand's personality").
+  when_to_break: >-
+    A quiet brand may decide on one restrained entrance for everything, declared with break-a-rule first and logged with record-decision, as a choice rather than a default.
+  break_effect: >-
+    The page stays calm and consistent, at the cost of motion telling the roles apart.
+  test: >-
+    The reviewer lists the entrances seen in the filmstrip by role and checks whether they differ (MR11); check-design --area motion counts entrances that share the same properties and timing (MR5).
+  example: >-
+    The heading rises a short way and settles, the figure is revealed by a mask that follows the brand's cut, and the list items arrive one after another from the side they will be read from.
+  counterexample: >-
+    Heading, image, buttons and footer all fade in the same way, at the same speed, as each scrolls into view.
+
+- id: MT3
+  name: Movement eases into place and out of view
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    A finite move eases: an entering element slows into place (ease out), a leaving element speeds away (ease in), an element moving from one place on screen to another speeds up and slows down. Constant speed (linear) is kept for things that never stop moving on purpose, such as a progress spinner.
+  why: >-
+    Objects in the world start and stop gradually, so constant speed looks mechanical, and an entrance that slows into place lets the eye land on it. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Our claim, a hint only (H3). Related reading, not the source of the rule: Nielsen Norman Group, Page Laubheimer, Executing UX Animations: Duration and Motion Characteristics, https://www.nngroup.com/articles/animation-duration/ (section "Easing Makes Motion Feel More Natural", opened 2026-11-26) says an ease-out animation that starts quickly and slows down is the most frequent choice and that constant-speed movement looks unnatural; IBM Carbon Design System, Motion, https://carbondesignsystem.com/elements/motion/overview/ (section "Easing", opened 2026-11-26) gives exit easing where the element speeds up as it leaves view, and standard easing for an element that leaves but stays nearby.
+  when_to_break: >-
+    A mechanical brand (a machine, a clock) may move at constant speed on purpose, declared with break-a-rule first.
+  break_effect: >-
+    The motion reads as the brand's machine, at the cost of looking stiff wherever it is not expected.
+  test: >-
+    The reviewer reads the timing function of each finite move in the code and names any linear one; check-design --area motion reads the curve of each finite move (MR3).
+  example: >-
+    A toast that enters with the vocabulary's entering curve and leaves with its exit curve.
+  counterexample: >-
+    A modal that slides up at constant speed and stops abruptly.
+
+- id: MT4
+  name: Transitions end soon after the content is ready
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    A transition or an entrance, stagger included, ends soon after the content it shows is ready: the last item of a staggered list is in place shortly after the first, and no page holds its content behind an entrance that is still playing. Count the stagger: the delay of the last item plus its duration is the length of the entrance. The cutoff the kit uses is the hypothesis H2 in `HYPOTHESES.md` of this area.
+  why: >-
+    Content that is ready but still on its way in makes the person wait for the motion, and a long stagger hides the end of a list from someone who reads fast. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Our claim: the limit is the round starting value of H2, set before any page was measured. Related reading, not the source of the limit and never a reason to move it: Nielsen Norman Group, Page Laubheimer, Executing UX Animations: Duration and Motion Characteristics, https://www.nngroup.com/articles/animation-duration/ (section "Animation Duration", opened 2026-11-26) says animations are more often too long than too short and gives longer durations only for large movements.
+  when_to_break: >-
+    A brand opening that is the content (a short story told in motion on a launch page) may run longer, declared with break-a-rule first, with a way to skip it.
+  break_effect: >-
+    The opening is watched as intended, and anyone in a hurry skips it.
+  test: >-
+    The reviewer adds delay and duration of the last item of each entrance in the code and compares the sum with H2; check-design --area motion records the end of each entrance, delay included (MR2).
+  example: >-
+    A list of twelve items that staggers only the first view, each item a short step after the previous one.
+  counterexample: >-
+    A grid of thirty products where each item waits for the previous one, so the last appears long after the page loaded.
+
+- id: MT5
+  name: Nothing jumps; space is reserved before content arrives
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    Reserve the space of everything that arrives late before it arrives: images and videos with width and height (or `aspect-ratio`), embeds, ads and loaded panels with a minimum height or an aspect ratio. Content that appears after load is placed into space that was already there or overlays the page; it never pushes what the person is reading.
+  why: >-
+    A late element that pushes the page moves what the person was reading or about to press, which makes them lose their place or press the wrong thing.
+  origin: source
+  source: >-
+    web.dev, Optimize Cumulative Layout Shift, https://web.dev/articles/optimize-cls (sections on images without dimensions and on ads, embeds and other late-loaded content, opened 2026-11-26): always include width and height attributes on images and video, or reserve the space with CSS aspect-ratio; layout shifts of late-loaded content can be avoided by reserving the space in the initial layout, for example with a min-height rule. web.dev, Cumulative Layout Shift (CLS), https://web.dev/articles/cls (opened 2026-11-26) defines the score of unexpected layout shifts. The clause on what the person loses (place, wrong press) is our claim.
+  when_to_break: >-
+    Content whose size cannot be known (a user comment of any length) may grow below the fold, declared with break-a-rule first, as long as nothing above the person's view moves.
+  break_effect: >-
+    The content takes the space it needs, and the reader's place stays put.
+  test: >-
+    The reviewer lists every late element in the code and the space reserved for it; check-design --area motion records layout shifts (MR7).
+  example: >-
+    A hero image with width and height attributes and a reviews panel with a minimum height that its loaded content fills.
+  counterexample: >-
+    A cookie banner inserted at the top of the page after load that pushes the heading down as the person reaches for a link.
+
+- id: MT6
+  name: Reduced motion stops what moves
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    When `prefers-reduced-motion: reduce` is set, moving parts stop moving (no slide, scale, parallax, auto scroll or loop) and changes become instant or a fade. Every state still shows (MI3). Write the reduced version in the same component, inside `@media (prefers-reduced-motion: reduce)`.
+  why: >-
+    The setting tells the page the person wants motion removed, reduced or replaced; scaling or panning large objects can trigger discomfort for people with vestibular motion disorders.
+  origin: source
+  source: >-
+    MDN Web Docs, prefers-reduced-motion, https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion (introduction and sections "Syntax" and "Examples", opened 2026-11-26): the feature detects a device setting to minimize non-essential motion, and conveys that the person prefers an interface that removes, reduces or replaces motion-based animations; animations such as scaling or panning large objects can be vestibular motion triggers, and the example tones a scaling animation down inside the reduce query. W3C, Understanding SC 2.3.3 Animation from Interactions (level AAA, related reading, not a norm here), https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html (sections "Intent" and "Techniques", opened 2026-11-26) lists C39, using the CSS prefers-reduced-motion query to prevent motion. Our claim, beyond the pages: that moving parts stop moving (the list slide, scale, parallax, auto scroll and loop), that changes become instant or a fade, and that the reduced version is written in the same component; MDN's own example keeps a muted animation instead.
+  when_to_break: >-
+    Motion that is essential to the information (a chart that draws to show a trend over time) may keep a reduced version that still moves, declared with break-a-rule first.
+  break_effect: >-
+    The information that only motion carries is kept, with the least movement that still shows it.
+  test: >-
+    The reviewer reads the reduced motion query of every animated component; check-design --area motion runs the page again with reduced motion and compares what moves (MR10).
+  example: >-
+    A carousel that slides with motion allowed and, with reduced motion, swaps slides with a short fade and stops auto advancing.
+  counterexample: >-
+    A parallax hero that keeps moving its layers when reduced motion is set.
+
+- id: MT7
+  name: Nothing flashes or moves without end and without a pause
+  area: motion
+  moment: create
+  skill: lazuli-motion-micro-and-transitions
+  rule: >-
+    WCAG 2.3.1 Three Flashes or Below Threshold (level A): nothing on the page flashes more than three times in any one second period, unless the flash is below the general flash and red flash thresholds. WCAG 2.2.2 Pause, Stop, Hide (level A): moving, blinking or scrolling content that starts automatically, lasts more than five seconds and is presented in parallel with other content has a mechanism to pause, stop or hide it, unless the movement is part of an activity where it is essential; auto-updating content that starts automatically and is presented in parallel with other content has a way to pause, stop or hide it or to control the frequency of the update, unless the auto-updating is part of an activity where it is essential.
+  why: >-
+    Flashing can cause seizures in some people, and moving content that cannot be stopped is a severe distraction for some people, especially people with attention deficit disorders.
+  origin: norm
+  source: >-
+    W3C, Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation 12 December 2024, https://www.w3.org/TR/WCAG22/ (Success Criteria 2.2.2 and 2.3.1, and the definitions "flash" and "general flash and red flash thresholds", opened 2026-11-26). W3C, Understanding SC 2.2.2 Pause, Stop, Hide, https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html (section "Intent", opened 2026-11-26): five seconds is long enough to get attention but not so long that a person cannot wait out the distraction; moving content can be a severe distraction, and blinking content distracts people with attention deficit disorders. W3C, Understanding SC 2.3.1 Three Flashes or Below Threshold, https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html (opened 2026-11-26): the 341 x 256 px field is the WCAG reference block of a 10 degree visual field when content is viewed at 1024 x 768 pixels, and the page also substitutes CSS pixels for it (341 x 256 CSS pixels).
+  when_to_break: >-
+    The criteria's own exceptions are the only room: a flash below the thresholds, movement essential to an activity, an animation in a preload phase where no interaction can happen. A declared break never waives either criterion beyond them.
+  break_effect: >-
+    No effect is bought outside the exceptions; inside them, the motion is the activity itself.
+  test: >-
+    The reviewer lists every loop, ticker, carousel and auto-updating region in the code and the control that pauses each; check-design --area motion counts flashes (MR12) and content that moves without end with its pause control (MR13) from recorded frames.
+  example: >-
+    A logo ticker with a visible Pause button before it in the focus order, and an alert that blinks twice and stops.
+  counterexample: >-
+    A hero carousel that advances on its own forever with no pause control, next to the page's main text.

@@ -1,0 +1,325 @@
+/* Lightbox. A row of linked thumbnails, each with its words under it, that opens a viewer over the whole view. The
+   viewer's ground is the look's own paper, the page gone behind it (no black cinema box and no busy page), so
+   on every look the picture sits on the look's ground. A bar holds the place in the set and the close mark; the
+   previous and next buttons stand at the sides; under the picture its words and a row of ticks, one per picture,
+   the current one longer and in the ink. The picture grows out of its thumbnail and goes back into it, and moves
+   slide in from the side they come from (lightbox.js sets the start, the transitions here carry it, --lz-dur-2).
+   Reduced motion: the picture and the viewer only fade. */
+[data-element="lightbox"] {
+  --lightbox-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  --lightbox-quiet: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  display: grid;
+  inline-size: min(60rem, 100%);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* grid: the thumbnails in columns that fold to fewer on a narrow screen. */
+[data-element="lightbox"][data-form="grid"] > [data-part="grid"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--lz-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="lightbox"] [data-part="item"] {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.5);
+  margin: 0;
+}
+[data-element="lightbox"] [data-part="thumb"] {
+  display: block;
+  overflow: hidden;
+  border: var(--lz-border-w) solid var(--lightbox-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="thumb"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="thumb"]:hover {
+  border-color: var(--lz-ink);
+}
+[data-element="lightbox"] [data-part="thumb"]:hover > img {
+  scale: 1.03;
+}
+/* Pressed: the picture settles back and the frame takes the action color. */
+[data-element="lightbox"] [data-part="thumb"]:active {
+  border-color: var(--lz-action);
+}
+[data-element="lightbox"] [data-part="thumb"]:active > img {
+  scale: 1;
+}
+[data-element="lightbox"] [data-part="thumb"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="lightbox"] [data-part="caption"] {
+  color: var(--lightbox-quiet);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The viewer: the whole view. Closed it is display: none (the user agent's), and it stays drawn while it fades. */
+[data-element="lightbox"] > dialog {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: calc(var(--lz-space) * 0.75);
+  border: 0;
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="lightbox"] > dialog[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  opacity: 1;
+}
+@starting-style {
+  [data-element="lightbox"] > dialog[open] {
+    opacity: 0;
+  }
+}
+[data-element="lightbox"] > dialog::backdrop {
+  background-color: transparent;
+}
+
+[data-element="lightbox"] [data-part="bar"] {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-inline: calc(var(--lz-space) * 0.5) 0;
+}
+[data-element="lightbox"] [data-part="bar"] > form {
+  display: contents;
+}
+[data-element="lightbox"] [data-part="counter"] {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+}
+/* The picture and its words are packed at the center together, so the words sit right under the picture on any
+   shape of view; the picture keeps its own proportions inside the room (never stretched, never past its size). */
+[data-element="lightbox"] [data-part="figure"] {
+  display: grid;
+  grid-template-rows: minmax(0, auto) auto;
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--lz-space) * 0.75);
+  block-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+}
+/* A hairline inside the picture's edge keeps a light picture apart from the paper it sits on. */
+[data-element="lightbox"] [data-part="picture"] {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+  outline: var(--lz-border-w) solid var(--lz-line);
+  outline-offset: calc(var(--lz-border-w) * -1);
+  transform-origin: center;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="viewer-caption"] {
+  max-inline-size: var(--lz-measure);
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="lightbox"] [data-part="ticks"] {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0px;
+  min-block-size: calc(var(--lz-space) * 1.25);
+}
+[data-element="lightbox"] [data-part="tick"] {
+  inline-size: calc(var(--lz-space) * 2);
+  block-size: max(2px, calc(var(--lz-border-w) * 2));
+  background-color: color-mix(in oklab, var(--lz-ink) 30%, var(--lz-paper));
+  scale: 0.375 1;
+  transition:
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="tick"][data-state="current"] {
+  background-color: var(--lz-ink);
+  scale: 1 1;
+}
+
+/* The viewer's buttons: squares of the control height on the first surface, so they stand out over any picture. */
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--lz-control-h);
+  block-size: var(--lz-control-h);
+  margin: 0;
+  padding: 0;
+  border: var(--lz-border-w) solid var(--lightbox-edge);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]) > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]):hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]):active {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* The previous and next arrows mirror in right-to-left. */
+[data-element="lightbox"]:dir(rtl) :is([data-part="previous"], [data-part="next"]) > svg {
+  scale: -1 1;
+}
+[data-element="lightbox"] [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A narrow view: the arrows move under the picture, beside the ticks. */
+@media (max-width: 40rem) {
+  [data-element="lightbox"] > dialog[open] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  [data-element="lightbox"] [data-part="figure"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  [data-element="lightbox"] [data-part="previous"] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  [data-element="lightbox"] [data-part="next"] {
+    grid-column: 3;
+    grid-row: 3;
+  }
+  [data-element="lightbox"] [data-part="ticks"] {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the thumbnails are clipped to the bevel, each cut corner drawing its
+   line inside the clip (over the picture); the buttons are squared (a clip would cut their rings), and the
+   thumbnails draw their focus ring inside. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="lightbox"] [data-part="thumb"] {
+      --lightbox-line: var(--lightbox-edge);
+      position: relative;
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="lightbox"] [data-part="thumb"]:hover {
+      --lightbox-line: var(--lz-ink);
+    }
+    [data-element="lightbox"] [data-part="thumb"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: calc(var(--lz-cut) - var(--lz-border-w)) calc(var(--lz-cut) - var(--lz-border-w));
+      background-repeat: no-repeat;
+    }
+    [data-element="lightbox"] [data-part="thumb"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+    [data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the viewer and the picture only fade, in the short duration; nothing travels or grows. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="lightbox"] > dialog {
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="lightbox"] [data-part="picture"] {
+    translate: none !important;
+    scale: none !important;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="lightbox"] [data-part="thumb"]:hover > img {
+    scale: none;
+  }
+  [data-element="lightbox"] :is([data-part="thumb"], [data-part="thumb"] > img, [data-part="tick"], [data-part="close"], [data-part="previous"], [data-part="next"]) {
+    transition: none !important;
+  }
+}

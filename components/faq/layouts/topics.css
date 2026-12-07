@@ -1,0 +1,128 @@
+/*
+  faq, by topic: the heading and the lede across the top on eight of twelve columns. Under them the table of
+  contents of the topics stands on the first three columns, staying in sight while the topics scroll, and the topics
+  take the last eight. Each topic opens on a rule of the ink two lines thick with its name in the display face,
+  at the second step of the scale, then its questions, each an h4 in the display face at the first step, under the
+  topic name, its answer at the look's measure, parted by the look's line. The questions of a topic sit in two
+  columns from a laptop up, so a short topic reads as one block. On a tablet and a phone the contents stand over the
+  topics and scroll with the page.
+*/
+[data-layout="topics"] .faq-topic__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--faq-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="topics"] .faq-topic__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="topics"] .faq-topic__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--faq-t3), 3vw, var(--faq-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="topics"] .faq-topic__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--faq-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="topics"] .faq-topic__toc {
+  grid-column: 1 / 4;
+  align-self: start;
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+[data-layout="topics"] .faq-topic__groups {
+  grid-column: 5 / -1;
+  display: grid;
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+[data-layout="topics"] .faq-topic__group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--faq-gap);
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: calc(2 * var(--faq-rule)) solid var(--lz-ink);
+}
+
+[data-layout="topics"] .faq-topic__name {
+  grid-column: 1 / -1;
+  margin: 0 0 calc(0.75 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--faq-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="topics"] .faq-topic__item {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: calc(0.75 * var(--lz-space)) var(--lz-space);
+  border-top: var(--faq-rule) solid var(--lz-line);
+}
+
+[data-layout="topics"] .faq-topic__q {
+  max-width: 30ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--faq-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="topics"] .faq-topic__a {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="topics"] .faq-topic__ask {
+  max-width: 56ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="topics"] .faq-topic__ask-lead {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="topics"] .faq-topic__head,
+  [data-layout="topics"] .faq-topic__toc,
+  [data-layout="topics"] .faq-topic__groups {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="topics"] .faq-topic__toc {
+    position: static;
+  }
+}
+
+@media (max-width: 48rem) {
+  [data-layout="topics"] .faq-topic__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

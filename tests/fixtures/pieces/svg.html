@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piece drawn in inline SVG</title>
+<style>
+  html, body { margin: 0; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+  <svg width="400" height="300" viewBox="0 0 400 300">
+    <!-- Paint servers and clip paths are not drawn shapes: never read. -->
+    <defs>
+      <linearGradient id="g"><stop offset="0" stop-color="#ff0000"/></linearGradient>
+      <clipPath id="c"><rect width="10" height="10" fill="#00ff00"/></clipPath>
+    </defs>
+    <g>
+      <rect x="10" y="10" width="200" height="100" fill="#23399a" stroke="#f4efe6" stroke-width="4"/>
+    </g>
+    <circle cx="300" cy="60" r="40" fill="#e0457b" style="display: none"/>
+    <!-- A paint server is not a color: counted as unread. -->
+    <rect x="300" y="10" width="20" height="20" fill="url(#g)"/>
+    <image href="../assets/lazuli-symbol.svg" x="220" y="120" width="160" height="160"/>
+  </svg>
+</body>
+</html>

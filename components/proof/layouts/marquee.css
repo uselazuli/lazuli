@@ -1,0 +1,70 @@
+/*
+  proof, marquee: the statement on the left over most of the width, then the band, which starts on the frame's edge and runs
+  out to the end edge of the section, so it reads as a belt passing through the page and not as a strip in a box. The
+  marquee element brings the pause control at the start of the band and cuts its edges clean, never faded; under
+  reduced motion, the still axis or with no script it stands paused with its logos wrapping in rows. Under the band,
+  the note hangs from the right, where the eye ends the band. Type steps on the look's scale.
+*/
+section[data-piece="proof"][data-layout="marquee"] {
+  --run-t1: calc(1rem * var(--lz-scale));
+  --run-t2: calc(var(--run-t1) * var(--lz-scale));
+  --run-t3: calc(var(--run-t2) * var(--lz-scale));
+  --run-t4: calc(var(--run-t3) * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="marquee"] .proof-run__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="marquee"] .proof-run__title {
+  grid-column: 1 / 10;
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--run-t3), 4.5vw, var(--run-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The band starts on the frame's edge and runs out past it to the end edge of the section (its own gutter). */
+[data-layout="marquee"] .proof-run__band {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-inline-end: calc(-1 * var(--proof-gutter));
+}
+
+[data-layout="marquee"] .proof-run__note {
+  grid-column: 7 / -1;
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="marquee"] .proof-run__title {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="marquee"] .proof-run__note {
+    grid-column: 4 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="marquee"] .proof-run__note {
+    grid-column: 1 / -1;
+  }
+}

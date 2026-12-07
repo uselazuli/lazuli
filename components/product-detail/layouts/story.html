@@ -1,0 +1,29 @@
+<!-- product-detail, the story: the product told before it is sold, for a thing a buyer wants to understand first. The name, the price and the rating open the band on one line; one wide picture follows; then a narrow column reads like a page, what the pot is, how it is made, what is in the box, delivery and returns, each in plain words; the choices and the one action come last, in one bar, once the buyer has read. -->
+<section data-piece="product-detail" data-layout="story" class="pd-story" aria-labelledby="product-story-title">
+  <div class="pd-story__frame">
+    <div class="pd-story__head">
+      <h2 class="pd-story__title" id="product-story-title">{{name}}</h2>
+      <div class="pd-story__sum">
+        <p data-element="price" data-form="inline" data-size="m" class="pd-story__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{amount}}</span> <span data-part="period">{{period}}</span></p>
+        <p class="pd-story__rating"><span class="pd-story__rating-score">{{rating}}</span> <span class="pd-story__rating-source">{{rating-source}}</span> <a data-element="link" data-form="underline" href="{{reviews-href}}">{{reviews-link}}</a></p>
+      </div>
+    </div>
+    <figure data-element="image-frame" data-form="caption" data-ratio="16:9" class="pd-story__picture"><div data-part="picture"><img src="{{pour-src}}" alt="{{pour-alt}}" width="1200" height="900" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{pour-caption}}</span></figcaption></figure>
+    <div class="pd-story__text">
+      <p class="pd-story__about">{{about}}</p>
+      <p class="pd-story__p">{{story-1}}</p>
+      <p class="pd-story__p">{{story-2}}</p>
+      <p class="pd-story__included-label" id="pd-story-included">{{included-label}}</p><ul class="pd-story__included" role="list" aria-labelledby="pd-story-included"><li>{{included-1}}</li><li>{{included-2}}</li><li>{{included-3}}</li><li>{{included-4}}</li></ul>
+      <dl data-element="definition-list" data-form="leaders" data-size="m" class="pd-story__facts"><div data-part="pair"><dt>{{delivery-term}}</dt><dd>{{delivery}}</dd></div><div data-part="pair"><dt>{{returns-term}}</dt><dd>{{returns}}</dd></div><div data-part="pair"><dt>{{made-term}}</dt><dd>{{made}}</dd></div></dl>
+    </div>
+    <form class="pd-story__bar" action="{{basket-href}}" method="post">
+      <fieldset data-element="segmented" data-form="track" data-size="m" class="pd-story__glaze"><legend>{{glaze-legend}}</legend><div data-part="track"><span data-part="thumb" aria-hidden="true"></span><label><input type="radio" name="pd-story-glaze" value="{{glaze-1-value}}" checked><span>{{glaze-1}}</span></label><label><input type="radio" name="pd-story-glaze" value="{{glaze-2-value}}"><span>{{glaze-2}}</span></label><label><input type="radio" name="pd-story-glaze" value="{{glaze-3-value}}"><span>{{glaze-3}}</span></label></div></fieldset>
+      <div data-element="select" data-form="native" data-size="m" class="pd-story__size"><label data-part="label" for="pd-story-size">{{size-label}}</label><span data-part="box"><select data-part="input" id="pd-story-size" name="size" aria-describedby="pd-story-size-message"><option value="{{size-1-value}}">{{size-1}}</option><option value="{{size-2-value}}">{{size-2}}</option></select><svg data-part="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10l5 5 5-5"/></svg></span><p data-element="field-message" data-form="under" data-state="help" id="pd-story-size-message" data-error="{{size-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{size-help}}</span></p></div>
+      <div data-element="number-field" data-form="steppers" data-size="m" class="pd-story__qty"><label data-part="label" for="pd-story-qty">{{qty-label}}</label><span data-part="box"><button type="button" data-part="step" data-step="down" tabindex="-1" aria-controls="pd-story-qty" aria-label="{{qty-less}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 12h11"/></svg></button><input data-part="input" id="pd-story-qty" name="quantity" type="number" inputmode="numeric" min="1" max="{{qty-max}}" step="1" value="1" aria-describedby="pd-story-qty-message"><button type="button" data-part="step" data-step="up" tabindex="-1" aria-controls="pd-story-qty" aria-label="{{qty-more}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 12h11M12 6.5v11"/></svg></button></span><p data-element="field-message" data-form="under" data-state="help" id="pd-story-qty-message" data-error="{{qty-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{qty-help}}</span></p></div>
+      <div class="pd-story__go">
+        <p class="pd-story__stock">{{stock}}</p>
+        <button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{add}}</span><span data-part="busy" aria-hidden="true"></span></button>
+      </div>
+    </form>
+  </div>
+</section>

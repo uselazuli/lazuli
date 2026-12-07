@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Absolute and fixed boxes under a static clipping ancestor</title>
+<style>
+  html, body { margin: 0; }
+  body { font-family: sans-serif; font-size: 16px; }
+  /* A static nav that clips: its containing block is not an ancestor of the absolute box, so it does not clip it. */
+  nav { overflow: hidden; height: 40px; }
+  .drop { position: absolute; top: 60px; left: 0; font-family: monospace; }
+  /* The same box under a positioned clipping ancestor is cut: that ancestor is its containing block. */
+  .menu { position: relative; overflow: hidden; height: 40px; }
+  .menu .drop { top: 60px; font-family: cursive; }
+  /* A transformed clipping ancestor is the containing block of a fixed box too, so it clips it. */
+  .panel { transform: translateX(0); overflow: hidden; height: 20px; margin-top: 200px; }
+  .panel .pin { position: fixed; top: 300px; font-family: fantasy; }
+</style></head>
+<body>
+<nav><span>Nav item</span><div class="drop">Dropdown text shown on screen at rest</div></nav>
+<div class="menu"><span>Menu item</span><div class="drop">Clipped dropdown text</div></div>
+<p>Body copy of the page in its own face.</p>
+<div class="panel"><span>Panel</span><div class="pin">Pinned text inside a transformed clip</div></div>
+</body></html>

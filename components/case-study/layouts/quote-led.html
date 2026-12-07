@@ -1,0 +1,18 @@
+<!-- case-study, quote-led: the client's own words open the band, large, with their name, role and business, since a buyer believes the client before the studio. Under the quote, the story told in three short parts beside the three results that bear the words out, each result with its source in words. A link to the work closes the band. -->
+<section data-piece="case-study" data-layout="quote-led" class="cs-said" aria-labelledby="case-study-quote-title">
+  <div class="cs-said__frame">
+    <h2 class="cs-said__title" id="case-study-quote-title">{{quote-title}}</h2>
+    <figure data-element="quote" data-form="pull" data-size="l" class="cs-said__quote"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+    <div class="cs-said__story">
+      <p class="cs-said__part"><strong class="cs-said__part-title">{{problem-title}}</strong> {{problem-1}}</p>
+      <p class="cs-said__part"><strong class="cs-said__part-title">{{work-title}}</strong> {{work-1}}</p>
+      <p class="cs-said__part"><strong class="cs-said__part-title">{{result-title}}</strong> {{result-short}}</p>
+    </div>
+    <ul class="cs-said__results" role="list">
+      <li class="cs-said__result"><p class="cs-said__figure"><data value="{{result-1-value}}">{{result-1-figure}}</data></p><p class="cs-said__what">{{result-1-what}}</p><p class="cs-said__source"><span class="cs__source-label">{{source-label}}</span> {{result-1-source}}</p></li>
+      <li class="cs-said__result"><p class="cs-said__figure"><data value="{{result-2-value}}">{{result-2-figure}}</data></p><p class="cs-said__what">{{result-2-what}}</p><p class="cs-said__source"><span class="cs__source-label">{{source-label}}</span> {{result-2-source}}</p></li>
+      <li class="cs-said__result"><p class="cs-said__figure"><data value="{{result-3-value}}">{{result-3-figure}}</data></p><p class="cs-said__what">{{result-3-what}}</p><p class="cs-said__source"><span class="cs__source-label">{{source-label}}</span> {{result-3-source}}</p></li>
+    </ul>
+    <p class="cs-said__next"><a data-element="link" data-form="underline" href="{{work-href}}">{{work-link}}</a></p>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{
+  "name": "license-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "plain-mit": "1.0.0",
+    "@scope/name": "1.0.0",
+    "agpl-lib": "1.0.0",
+    "either-lib": "1.0.0",
+    "both-lib": "1.0.0",
+    "missing-lib": "1.0.0",
+    "missing-unlogged": "1.0.0",
+    "object-lib": "1.0.0",
+    "array-lib": "1.0.0"
+  },
+  "devDependencies": {
+    "apache-tool": "1.0.0",
+    "clause-lib": "1.0.0",
+    "no-license": "1.0.0"
+  }
+}

@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locations, pt-BR</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Locations</h1>
+<section data-piece="locations" class="loc" aria-labelledby="locations-title">
+<style>
+section[data-piece="locations"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="locations"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="locations"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/*
+  locations: practices and a map. The heading and its lede over the band; under them the drawn map of the town on
+  the first seven columns, on the first surface at the look's shape, with a lettered pin in the ink for each practice;
+  the list on the last five columns, each practice on a rule of the look's line: its letter in an ink disc in a column of its
+  own beside its name in the display face, the address, the hours as real times, what to know before coming in a quieter ink, then
+  the phone and the link that opens the address in a map. The map is drawn from the look's colors: nothing is
+  fetched. With no practice the list gives way to one line saying what to do, and the map goes, since it would point
+  at nothing; with many, the list runs on down the page beside the map. Below 60rem the map sits over the list.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="locations"] {
+  --loc-t1: calc(1rem * var(--lz-scale));
+  --loc-t2: calc(var(--loc-t1) * var(--lz-scale));
+  --loc-t3: calc(var(--loc-t2) * var(--lz-scale));
+  --loc-t4: calc(var(--loc-t3) * var(--lz-scale));
+  --loc-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --loc-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --loc-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --loc-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--loc-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="locations"] *,
+section[data-piece="locations"] *::before,
+section[data-piece="locations"] *::after {
+  box-sizing: border-box;
+}
+
+section[data-piece="locations"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+section[data-piece="locations"] :is(figure, address, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+section[data-piece="locations"] address {
+  font-style: normal;
+}
+
+/* The drawn map of every layout: ground, park, river and streets from the look's colors, pins in the ink. */
+section[data-piece="locations"] svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+section[data-piece="locations"] svg [class$="__ground"] {
+  fill: var(--lz-surface-1);
+}
+
+section[data-piece="locations"] svg [class$="__park"] {
+  fill: color-mix(in oklab, var(--lz-accent) 20%, var(--lz-surface-1));
+}
+
+section[data-piece="locations"] svg [class$="__river"] {
+  fill: none;
+  stroke: color-mix(in oklab, var(--lz-action) 30%, var(--lz-surface-1));
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+
+section[data-piece="locations"] svg [class*="__road"] {
+  fill: none;
+  stroke: var(--lz-surface-3);
+  stroke-width: 8;
+  stroke-linecap: square;
+}
+
+section[data-piece="locations"] svg [class*="__road--main"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 24%, var(--lz-surface-1));
+  stroke-width: 14;
+}
+
+section[data-piece="locations"] svg [class$="__pin"] path {
+  fill: var(--lz-ink);
+}
+
+section[data-piece="locations"] svg [class$="__pin"] :is(text, circle) {
+  fill: var(--lz-paper);
+  font-family: var(--lz-font-display);
+  font-size: 22px;
+  font-weight: var(--lz-weight-display);
+}
+
+.loc__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--loc-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.loc__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.loc__title {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--loc-t3), 3.4vw, var(--loc-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+.loc__lede {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--loc-quiet);
+  font-size: var(--loc-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.loc__map {
+  grid-column: 1 / 8;
+  align-self: start;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+.loc__map svg {
+  border-radius: var(--lz-radius-m);
+}
+
+.loc__caption {
+  max-width: 60ch;
+  color: var(--loc-quiet);
+}
+
+/* The key of the map: one line for each pin, its letter and the practice it marks. */
+.loc__key {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  list-style: none;
+}
+
+.loc__list {
+  grid-column: 8 / -1;
+  min-width: 0;
+}
+
+.loc__places {
+  list-style: none;
+  border-block-end: var(--loc-rule) solid var(--lz-line);
+}
+
+.loc__place {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  column-gap: calc(0.5 * var(--lz-space));
+  row-gap: calc(0.35 * var(--lz-space));
+  padding-block: calc(1.25 * var(--lz-space));
+  border-block-start: var(--loc-rule) solid var(--lz-line);
+}
+
+.loc__place:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.loc__name {
+  margin: 0 0 calc(0.25 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--loc-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+.loc__place > :not(.loc__mark) {
+  grid-column: 2;
+}
+
+.loc__mark {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  inline-size: calc(2 * var(--lz-space));
+  block-size: calc(2 * var(--lz-space));
+  border-radius: 50%;
+  background: var(--lz-ink);
+  color: var(--lz-paper);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.loc__note {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--loc-quiet);
+}
+
+.loc__hours,
+.loc__links {
+  margin: 0;
+}
+
+.loc__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  margin-block-start: calc(0.25 * var(--lz-space));
+}
+
+.loc__empty {
+  display: none;
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--loc-t1);
+}
+
+.loc__places:not(:has(> li)) {
+  display: none;
+}
+
+.loc__places:not(:has(> li)) + .loc__empty {
+  display: block;
+}
+
+.loc__frame:not(:has(.loc__places > li)) .loc__map {
+  display: none;
+}
+
+.loc__frame:not(:has(.loc__places > li)) .loc__list {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 60rem) {
+  .loc__head,
+  .loc__map,
+  .loc__list {
+    grid-column: 1 / -1;
+  }
+}
+
+/* On a phone the map is cropped square around the three pins, so it stands taller in the narrow column. */
+@media (max-width: 40rem) {
+  .loc__map svg {
+    aspect-ratio: 1;
+  }
+}
+</style>
+  <div class="loc__frame">
+    <div class="loc__head">
+      <h2 class="loc__title" id="locations-title">Três óticas em Bradwell, cada uma a poucos passos de um ponto de ônibus</h2>
+      <p class="loc__lede">Marque o exame de vista em qualquer uma delas; a sua ficha acompanha você, então dá para buscar os óculos na loja que estiver mais perto de casa.</p>
+    </div>
+    <figure class="loc__map">
+      <svg class="loc__map-art" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect class="loc__ground" width="640" height="440"/>
+        <path class="loc__park" d="M392 36h150l22 96-116 30-56-70z"/>
+        <path class="loc__river" d="M-10 330c90-30 150 10 240-20s170-110 260-96 120 40 160 30"/>
+        <path class="loc__road loc__road--main" d="M40 -10 130 450M-10 196h660M300 -10l40 460"/>
+        <path class="loc__road" d="M-10 92h330M190 196l-30 254M420 196l80 254M520 -10l-60 206M340 300h310M70 300h260M230 -10l-30 206"/>
+        <g class="loc__pin" transform="translate(150 186)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><text x="0" y="-36" text-anchor="middle">A</text></g>
+        <g class="loc__pin" transform="translate(470 182)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><text x="0" y="-36" text-anchor="middle">B</text></g>
+        <g class="loc__pin" transform="translate(300 292)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><text x="0" y="-36" text-anchor="middle">C</text></g>
+      </svg>
+      <figcaption class="loc__caption"><ul class="loc__key"><li>A: ótica da Praça do Mercado, junto ao mercado</li><li>B: ótica do Parque das Tílias, ao lado dos portões do parque</li><li>C: ótica da Rua da Represa, na beira do rio</li></ul></figcaption>
+    </figure>
+    <div class="loc__list">
+      <ul class="loc__places">
+        <li class="loc__place"><span class="loc__mark" aria-hidden="true">A</span><h3 class="loc__name">Praça do Mercado</h3><address class="loc__address">Praça do Mercado, 12, Centro<br>Bradwell, CEP 35160-012</address><p class="loc__hours">De segunda a sábado, das <time datetime="09:00">9h00</time> às <time datetime="17:30">17h30</time></p><p class="loc__note">No térreo, sem degraus desde a praça. Exames de vista e armações infantis com prova na hora.</p><p class="loc__links"><a data-element="link" data-form="underline" href="tel:+553138240512">(31) 3824-0512</a> <a data-element="link" data-form="underline" class="loc__out" href="https://www.openstreetmap.org/search?query=Pra%C3%A7a%20do%20Mercado%2012%2C%20Bradwell">Abrir no mapa</a></p></li>
+        <li class="loc__place"><span class="loc__mark" aria-hidden="true">B</span><h3 class="loc__name">Parque das Tílias</h3><address class="loc__address">Avenida do Parque, 3, Jardim das Tílias<br>Bradwell, CEP 35162-006</address><p class="loc__hours">De terça a sábado, das <time datetime="10:00">10h00</time> às <time datetime="18:00">18h00</time></p><p class="loc__note">Estacionamento gratuito atrás da galeria de lojas. Adaptação de lentes de contato só com horário marcado.</p><p class="loc__links"><a data-element="link" data-form="underline" href="tel:+553138240513">(31) 3824-0513</a> <a data-element="link" data-form="underline" class="loc__out" href="https://www.openstreetmap.org/search?query=Avenida%20do%20Parque%203%2C%20Bradwell">Abrir no mapa</a></p></li>
+        <li class="loc__place"><span class="loc__mark" aria-hidden="true">C</span><h3 class="loc__name">Rua da Represa</h3><address class="loc__address">Rua da Represa, 41, Beira-Rio<br>Bradwell, CEP 35163-041</address><p class="loc__hours">De segunda a sexta, das <time datetime="08:30">8h30</time> às <time datetime="16:30">16h30</time></p><p class="loc__note">No primeiro andar, com elevador. As visitas em casa, para quem não consegue vir até a loja, são marcadas por aqui.</p><p class="loc__links"><a data-element="link" data-form="underline" href="tel:+553138240514">(31) 3824-0514</a> <a data-element="link" data-form="underline" class="loc__out" href="https://www.openstreetmap.org/search?query=Rua%20da%20Represa%2041%2C%20Bradwell">Abrir no mapa</a></p></li>
+      </ul>
+      <p class="loc__empty">As nossas óticas estão fechadas por enquanto. Ligue para (31) 3824-0512 e a gente atende você em casa ou avisa quando reabrirmos.</p>
+    </div>
+  </div>
+</section>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing = false;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing, "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing: easing || "ease-out" });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by === "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines[lines.length - 1].push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by === "line" || by === "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  for (const k of Object.keys(props)) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id === "lz-spring") a.cancel();
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5 && Math.abs(d.sx - 1) < 0.01 && Math.abs(d.sy - 1) < 0.01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, 0.5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition === "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName === n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id === "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b !== el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType === "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop = null;
+  let chosen = prefersStill();
+  const held = { pointer: false, focus: false };
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+</main>
+</body>
+</html>

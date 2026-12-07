@@ -1,0 +1,94 @@
+/*
+  hero, statement: type only. Sizes step along the look's scale (--lz-scale) from 1rem, capped by the width of the
+  view so a long headline still fits a phone. The headline takes the top of the view at full width; the foot is a
+  rule across the frame with the lede and the action hung from it in the right half, so the empty space sits between
+  the two and the eye runs from the headline down to the action.
+*/
+section[data-piece="hero"].hero--statement {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s2: calc(var(--hero-s1) * var(--lz-scale));
+  --hero-s7: calc(var(--hero-s2) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  display: flex;
+}
+
+.hero--statement .hero-statement {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--statement .hero-statement__eyebrow {
+  margin-bottom: calc(2 * var(--lz-space));
+}
+
+.hero--statement .hero-statement__title {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(max(var(--hero-s7), 7.5vw), 10vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--statement .hero-statement__foot {
+  align-self: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(3 * var(--lz-space));
+  margin-top: calc(4 * var(--lz-space));
+  padding-top: calc(2 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+.hero--statement .hero-statement__lede {
+  grid-column: 2;
+  max-width: var(--lz-measure);
+  margin: 0 0 calc(2 * var(--lz-space));
+  font-size: var(--hero-s1);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hero--statement .hero-statement__foot .hero__action {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media (max-width: 48rem) {
+  .hero--statement .hero-statement__title {
+    font-size: min(var(--hero-s7), 13vw);
+  }
+
+  .hero--statement .hero-statement__foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero--statement .hero-statement__lede,
+  .hero--statement .hero-statement__foot .hero__action {
+    grid-column: 1;
+  }
+
+  .hero--statement .hero-statement__lede {
+    font-size: 1rem;
+  }
+}
+
+/* With hero-standoff the headline drops to the foot of the space above the rule, so the drawing, taller than the
+   headline, reaches up into that space instead of past the top of the band. */
+.hero--statement.hero--standoff .hero-statement {
+  grid-template-rows: auto 1fr auto;
+}
+
+.hero--statement.hero--standoff .hero__clash {
+  align-self: end;
+}
+
+.hero--statement.hero--standoff .hero-statement__title {
+  max-width: 14ch;
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tall</title>
+<!-- 25000 px tall at 390 px: ten sections, eight of 2500 px, one of 3000 px and the last of 2000 px
+     (y 23000 to 25000) on a red ground. Its text sits on a gradient image, so its contrast is read from
+     the pixels of the third 10000 px tile only. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; background: #ffffff; color: #222222; }
+  p { margin: 0; }
+  section { height: 2500px; }
+  section.nine { height: 3000px; }
+  section.last { height: 2000px; background: #e00000; }
+  .over { background-image: linear-gradient(#e00000, #e00000); padding: 40px 16px; }
+  .over p { color: #ffffff; font-size: 24px; line-height: 30px; }
+</style></head>
+<body>
+<section><p>Section one.</p></section>
+<section><p>Section two.</p></section>
+<section><p>Section three.</p></section>
+<section><p>Section four.</p></section>
+<section><p>Section five.</p></section>
+<section><p>Section six.</p></section>
+<section><p>Section seven.</p></section>
+<section><p>Section eight.</p></section>
+<section class="nine"><p>Section nine.</p></section>
+<section class="last"><div class="over"><p>Last tile text on red.</p></div></section>
+</body></html>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+<title>The booking page of the workshop: a heading, a calendar with two free days marked and a booking button</title>
+<rect width="1440" height="900" fill="#f4f6f6"/>
+<rect width="1440" height="84" fill="#24303a"/>
+<rect x="64" y="30" width="200" height="24" fill="#f4f6f6"/>
+<rect x="96" y="160" width="560" height="56" fill="#24303a"/><rect x="96" y="240" width="460" height="20" fill="#6b7a84"/><rect x="96" y="276" width="400" height="20" fill="#6b7a84"/>
+<rect x="760" y="160" width="70" height="70" fill="#dfe5e6"/>
+<rect x="842" y="160" width="70" height="70" fill="#dfe5e6"/>
+<rect x="924" y="160" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1006" y="160" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1088" y="160" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1170" y="160" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1252" y="160" width="70" height="70" fill="#dfe5e6"/>
+<rect x="760" y="242" width="70" height="70" fill="#dfe5e6"/>
+<rect x="842" y="242" width="70" height="70" fill="#dfe5e6"/>
+<rect x="924" y="242" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1006" y="242" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1088" y="242" width="70" height="70" fill="#2c6a6e"/>
+<rect x="1170" y="242" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1252" y="242" width="70" height="70" fill="#dfe5e6"/>
+<rect x="760" y="324" width="70" height="70" fill="#dfe5e6"/>
+<rect x="842" y="324" width="70" height="70" fill="#2c6a6e"/>
+<rect x="924" y="324" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1006" y="324" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1088" y="324" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1170" y="324" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1252" y="324" width="70" height="70" fill="#dfe5e6"/>
+<rect x="760" y="406" width="70" height="70" fill="#dfe5e6"/>
+<rect x="842" y="406" width="70" height="70" fill="#dfe5e6"/>
+<rect x="924" y="406" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1006" y="406" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1088" y="406" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1170" y="406" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1252" y="406" width="70" height="70" fill="#dfe5e6"/>
+<rect x="760" y="488" width="70" height="70" fill="#dfe5e6"/>
+<rect x="842" y="488" width="70" height="70" fill="#dfe5e6"/>
+<rect x="924" y="488" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1006" y="488" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1088" y="488" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1170" y="488" width="70" height="70" fill="#dfe5e6"/>
+<rect x="1252" y="488" width="70" height="70" fill="#dfe5e6"/>
+<rect x="96" y="360" width="300" height="72" fill="#2c6a6e"/><rect x="136" y="388" width="220" height="16" fill="#f4f6f6"/>
+<rect x="96" y="600" width="1248" height="2" fill="#6b7a84"/><rect x="96" y="640" width="380" height="18" fill="#6b7a84"/><rect x="96" y="680" width="320" height="18" fill="#6b7a84"/>
+</svg>

@@ -1,0 +1,92 @@
+/* Divider. A break between parts of a page; it spans the width of its container.
+   rule: a native hr, a line of the border weight in the line color.
+   ornament: the same hr, its line broken around a small cut stone, a hexagon in two facets of the action color.
+   labeled: a label read as text, after a short lead stroke, then the line runs to the end: a section break set at
+   the start of the line, as in a printed index. */
+[data-element="divider"] {
+  justify-self: stretch;
+  align-self: stretch;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin-block: calc(var(--lz-space) * 1.5);
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+}
+
+/* Rule. */
+[data-element="divider"][data-form="rule"] {
+  block-size: var(--lz-border-w);
+  background-color: var(--lz-line);
+}
+
+/* Ornament: two lines and the stone between them. */
+[data-element="divider"][data-form="ornament"] {
+  --divider-gap: 1.4em;
+  overflow: visible;
+  block-size: 1em;
+  background:
+    linear-gradient(var(--lz-line), var(--lz-line)) left center / calc(50% - var(--divider-gap)) var(--lz-border-w) no-repeat,
+    linear-gradient(var(--lz-line), var(--lz-line)) right center / calc(50% - var(--divider-gap)) var(--lz-border-w) no-repeat;
+}
+[data-element="divider"][data-form="ornament"]::after {
+  content: "";
+  display: block;
+  inline-size: 0.8em;
+  block-size: 0.92em;
+  margin: 0.04em auto 0;
+  background: linear-gradient(115deg, color-mix(in oklab, var(--lz-action) 55%, var(--lz-paper)) 50%, var(--lz-action) 50%);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* Labeled. */
+[data-element="divider"][data-form="labeled"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.75);
+  font-family: var(--lz-font-text);
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="divider"][data-form="labeled"]::before,
+[data-element="divider"][data-form="labeled"]::after {
+  content: "";
+  flex: none;
+  inline-size: calc(var(--lz-space) * 1.5);
+  block-size: var(--lz-border-w);
+  background-color: var(--lz-line);
+}
+[data-element="divider"][data-form="labeled"]::after {
+  flex: 1 1 0;
+  inline-size: auto;
+}
+[data-element="divider"][data-form="labeled"] > [data-part="label"] {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  overflow-wrap: anywhere;
+}
+
+/* Forced colors drop the grounds and gradients the strokes are drawn with: the rule and the label's strokes take the
+   system CanvasText; the ornament keeps its own colors, its lines and stone in CanvasText. */
+@media (forced-colors: active) {
+  [data-element="divider"][data-form="rule"],
+  [data-element="divider"][data-form="labeled"]::before,
+  [data-element="divider"][data-form="labeled"]::after {
+    background-color: CanvasText;
+  }
+  [data-element="divider"][data-form="ornament"] {
+    forced-color-adjust: none;
+    background:
+      linear-gradient(CanvasText, CanvasText) left center / calc(50% - var(--divider-gap)) var(--lz-border-w) no-repeat,
+      linear-gradient(CanvasText, CanvasText) right center / calc(50% - var(--divider-gap)) var(--lz-border-w) no-repeat;
+  }
+  [data-element="divider"][data-form="ornament"]::after {
+    background: CanvasText;
+  }
+}

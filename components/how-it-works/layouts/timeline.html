@@ -1,0 +1,18 @@
+<!-- how-it-works, timeline: the steps on one spine of time, from the day the person books to the day the garment is back. Each step is a timeline item: when it happens leads, then what the person does, how, and what they get. The long wait at the bench is drawn as a stretch of the spine with its own note, so the time is shown as it is. The heading, the action and the price run across the top; the whole time door to door closes the band at the foot of the spine. -->
+<section data-piece="how-it-works" data-layout="timeline" class="hiw-line" aria-labelledby="how-it-works-timeline-title">
+  <div class="hiw-line__frame">
+    <h2 class="hiw-line__title" id="how-it-works-timeline-title">{{headline}}</h2>
+    <div class="hiw-line__intro">
+      <p class="hiw-line__lede">{{lede}}</p>
+      <p class="hiw-line__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="hiw-line__price">{{price-note}}</p>
+    </div>
+    <ol class="hiw-line__steps">
+      <li class="hiw-line__step"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="current"><p data-part="when"><span data-part="status">{{start-status}}</span> <time datetime="{{step-1-iso}}">{{step-1-when}}</time></p><p data-part="title">{{step-1-do}}</p><p data-part="detail">{{step-1-detail}}</p><p class="hiw-line__get"><span class="hiw-line__get-label">{{get-label}}</span> {{step-1-get}}</p></div></li>
+      <li class="hiw-line__step"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="upcoming"><p data-part="when"><span data-part="status">{{then-status}}</span> <time datetime="{{step-2-iso}}">{{step-2-when}}</time></p><p data-part="title">{{step-2-do}}</p><p data-part="detail">{{step-2-detail}}</p><p class="hiw-line__get"><span class="hiw-line__get-label">{{get-label}}</span> {{step-2-get}}</p></div></li>
+      <li class="hiw-line__step"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="upcoming"><p data-part="when"><span data-part="status">{{then-status}}</span> <time datetime="{{step-3-iso}}">{{step-3-when}}</time></p><p data-part="title">{{step-3-do}}</p><p data-part="detail">{{step-3-detail}}</p><p class="hiw-line__get"><span class="hiw-line__get-label">{{get-label}}</span> {{step-3-get}}</p><p class="hiw-line__wait">{{wait-note}}</p></div></li>
+      <li class="hiw-line__step"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="upcoming"><p data-part="when"><span data-part="status">{{then-status}}</span> <time datetime="{{step-4-iso}}">{{step-4-when}}</time></p><p data-part="title">{{step-4-do}}</p><p data-part="detail">{{step-4-detail}}</p><p class="hiw-line__get"><span class="hiw-line__get-label">{{get-label}}</span> {{step-4-get}}</p></div></li>
+    </ol>
+    <p class="hiw-line__total">{{total}}</p>
+  </div>
+</section>

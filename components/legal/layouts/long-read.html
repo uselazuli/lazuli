@@ -1,0 +1,26 @@
+<!-- legal, long-read: for terms that people come back to and search in. The name and the dates open the page on one line of the ticket; then a table of contents on the reading edge that stays in sight while the terms scroll and marks the clause being read, beside the clauses at a readable measure, each with its own address to link to. -->
+<section data-piece="legal" data-layout="long-read" class="legal-long" aria-labelledby="{{long-title-id}}">
+  <div class="legal-long__sheet">
+    <div class="legal-long__head">
+      <h1 class="legal-long__title" id="{{long-title-id}}">{{title}}</h1>
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{effective-label}}</dt><dd><time datetime="{{effective-iso}}">{{effective}}</time></dd></div><div data-part="pair"><dt>{{changed-label}}</dt><dd><time datetime="{{changed-iso}}">{{changed}}</time></dd></div><div data-part="pair"><dt>{{what-changed-label}}</dt><dd>{{what-changed}}</dd></div></dl>
+    </div>
+    <div class="legal-long__rail">
+      <nav data-element="toc" data-form="rail" data-size="m" aria-labelledby="{{toc-id}}"><p id="{{toc-id}}" data-part="label">{{toc-label}}</p><ol data-part="rail"><li><a href="#{{target-1}}">{{clause-1}}</a></li><li><a href="#{{target-2}}">{{clause-2}}</a><ol><li><a href="#{{target-3}}">{{clause-3}}</a></li><li><a href="#{{target-4}}">{{clause-4}}</a></li></ol></li><li><a href="#{{target-5}}">{{clause-5}}</a></li></ol></nav>
+    </div>
+    <div class="legal-long__read">
+      <p class="legal-long__intro">{{intro}}</p>
+      <h2 class="legal-long__clause" id="{{target-1}}">{{clause-1}}</h2>
+      <p>{{clause-1-text}}</p>
+      <h2 class="legal-long__clause" id="{{target-2}}">{{clause-2}}</h2>
+      <p>{{clause-2-text}}</p>
+      <h3 class="legal-long__sub" id="{{target-3}}">{{clause-3}}</h3>
+      <p>{{clause-3-text}}</p>
+      <h3 class="legal-long__sub" id="{{target-4}}">{{clause-4}}</h3>
+      <p>{{clause-4-text}}</p>
+      <h2 class="legal-long__clause" id="{{target-5}}">{{clause-5}}</h2>
+      <p>{{clause-5-text}}</p>
+      <p class="legal-long__ask">{{ask}} <a data-element="link" data-form="underline" href="{{ask-href}}">{{ask-link}}</a></p>
+    </div>
+  </div>
+</section>

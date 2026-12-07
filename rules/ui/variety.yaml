@@ -1,0 +1,110 @@
+# The rules against sameness. Each one reads the variety report of the render (and, for UV1 and UV2, the history
+# of fingerprints kept on this computer) and gives a hint, never a verdict: these rules are about taste, so every
+# number here is a hypothesis with its own id in HYPOTHESES.md, and a person who wants a repeat records it as a
+# break like any other rule.
+
+- id: UV1
+  name: The page is far from your recent projects
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that the page's fingerprint (the look axes, the sequence of section layouts, the elements and forms in use, the display and text fonts rendered, the Brand hue band and the hero layout) is at a distance of at least the cutoff from each of your most recent other projects. The project's own entry is left out.
+  why: >-
+    A person who builds many projects drifts toward the same page without noticing, and clients of one designer end up with sites that look alike, so each project loses what made it its own.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: [H16, H17]
+  source: >-
+    Our claim, not verified yet. The weights of the distance (H16) and the number of projects and the cutoff (H17) were set before any real page was measured; the rows say how they will be tested.
+  measure: variety.fingerprint
+  threshold: { recentProjects: 5, minDistance: 0.35 }
+  when_to_break: >-
+    A family of sites meant to look related, such as the pages of one brand built as separate projects, declared with break-a-rule first.
+  break_effect: >-
+    The viewer recognizes the family at once, so the new site borrows the trust of the earlier ones, at the cost of a face of its own.
+  test: >-
+    check-design builds the fingerprint of the page and compares it with the newest fingerprint of each of the other projects in the history on this computer. Hint when one of the most recent is closer than the cutoff, naming that project by the date it was checked and its distance. Nothing is compared when the history holds no other project.
+  example: >-
+    A bakery site with a split hero, a serif display face and a warm hue, made just after a law firm site with a centered hero, a grotesk face and a blue hue.
+  counterexample: >-
+    Three projects in a row with the same preset, the same hero layout, the same sections in the same order and the same fonts.
+
+- id: UV2
+  name: No repeated run of layouts inside a project
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that two pages of the same project do not share the same sequence of section layouts, and that the same layout does not appear twice in a row on one page.
+  why: >-
+    When every page runs the same sections in the same order, the visitor stops reading the pages as different places, and two equal sections in a row read as one section that forgot to end.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H18
+  source: >-
+    Our claim, not verified yet. It uses no number; the H18 row says how it will be tested.
+  measure: variety.fingerprint
+  when_to_break: >-
+    A set of pages that must work as one template, such as product pages or articles, where the same order helps the visitor compare them, declared with break-a-rule first.
+  break_effect: >-
+    The visitor learns the order once and finds each part in the same place on every page, at the cost of each page having a character of its own.
+  test: >-
+    check-design reads the section layouts of the page top to bottom and the newest line of every other page in the project's .lazuli/fingerprints.jsonl. Hint when a layout appears twice in a row, naming it, or when another page has the same sequence, naming that page.
+  example: >-
+    A home page that opens with a split hero, then proof and a call to action, and an about page that opens with a full image, then a story and a team.
+  counterexample: >-
+    A home, an about and a services page that all run hero, three features, testimonial and call to action in the same layouts.
+
+- id: UV3
+  name: No cluster of cliché markers
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that the page does not stack several of the cliché markers read from the render: a violet-to-blue glow behind the first heading on a dark ground, a masked dot or grid background, a pill badge above a centered heading with two buttons, a product image under a 3D transform, a logo marquee with faded edges, three equal pricing cards with the middle one highlighted, the same entrance on every section, shimmer or gradient text on the first heading, a border beam on more than one card, and a bento grid with a different looping animation in most cards.
+  why: >-
+    Each marker alone can be a choice, but several together are the signature of a generated page, and visitors who have seen it many times read the page as a template and stop trusting what it says.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H19
+  source: >-
+    Our claim, not verified yet. The number of markers and every number of the markers themselves (rules/ui/variety-markers.yaml) were set before any real page was measured; the H19 row says how they will be tested and what the reader cannot see.
+  measure: variety.markers
+  threshold: { minMarkers: 3 }
+  when_to_break: >-
+    A page that quotes the style on purpose, such as a parody or a showcase of the trend, declared with break-a-rule first.
+  break_effect: >-
+    The viewer recognizes the trend at once and reads the page as part of it, at the cost of being taken for one more of its copies.
+  test: >-
+    The variety report lists the markers found on the page with where each one was read. Hint when the page holds at least the cutoff, naming each one.
+  example: >-
+    A launch page with a dark ground and a glow behind the heading, and nothing else from the list.
+  counterexample: >-
+    A page with a glow behind a centered heading under a pill badge, two buttons, a faded logo marquee and three pricing cards with the middle one raised.
+
+- id: UV4
+  name: The look is not frozen
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that the page does not hold all four traits of a frozen look at once: every surface shares one radius, every surface has a hairline border and none has a shadow, one font is the only font rendered, and every color of the first view is a neutral gray with no hue. Each trait alone is fine.
+  why: >-
+    Together the four traits are the look of a component library left at its defaults: nothing in it comes from the brand, so the page could belong to anyone.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H20
+  source: >-
+    Our claim, not verified yet. It uses no number of its own; the surface numbers are in rules/ui/variety-markers.yaml, the neutral line is GR10's chroma floor, and the H20 row says how it will be tested.
+  measure: variety.frozen
+  when_to_break: >-
+    A tool meant to disappear behind the content, such as an editor or a dashboard where the user's data must carry all the color, declared with break-a-rule first.
+  break_effect: >-
+    The viewer sees only the content and none of the frame, at the cost of a frame anyone would remember.
+  test: >-
+    The variety report gives the radii, borders and shadows of the surfaces, the type report the fonts actually rendered, and the color report the colors of the first view. Hint only when all four traits hold, naming each one.
+  example: >-
+    Cards with a hairline border and one radius, set in one font, on a page whose action color carries the Brand hue.
+  counterexample: >-
+    Gray cards with the same radius and a hairline border, one font everywhere, and not one color with a hue in the first view.

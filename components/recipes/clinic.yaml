@@ -1,0 +1,15 @@
+id: clinic
+name: Clinic or health practice
+matches: [clinic, doctor, dentist, dental, physiotherapy, therapy, psychologist, medical, clinica, medico, dentista, odontologia, fisioterapia, psicologo, terapia, consultorio, health, saude, hospital, nutritionist, nutricionista, aesthetics, estetica, veterinary, veterinaria]
+sections:
+  - { id: header, optional: false }
+  - { id: hero, optional: false }
+  - { id: services, optional: false }
+  - { id: team, optional: false }
+  - { id: how-it-works, optional: true }
+  - { id: testimonial, optional: true }
+  - { id: faq, optional: false }
+  - { id: booking, optional: true }
+  - { id: locations, optional: false }
+  - { id: contact, optional: false }
+  - { id: footer, optional: false }

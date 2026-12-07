@@ -1,0 +1,385 @@
+/* Button. The height is the control height of the look (s and l step from it), the corner is the small radius with
+   the corner shape of the look, the label takes the label tracking, case and numerals of the type axis.
+   A press is quick (--lz-dur-1, ease-out) and the release springs back (--lz-dur-2, ease-spring); the label travels
+   down, the box never scales. Loading is aria-busy="true": the label keeps its width and a busy mark turns. */
+[data-element="button"] {
+  --button-h: var(--lz-control-h);
+  --button-travel: var(--lz-border-w);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-areas: "stack";
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--button-h);
+  min-inline-size: calc(var(--button-h) * 2);
+  margin: 0;
+  padding-inline: calc(var(--button-h) * 0.5);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: transparent;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-decoration: none;
+  max-inline-size: 100%;
+  padding-block: calc(var(--button-h) * 0.14);
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"] > [data-part="label"] {
+  grid-area: stack;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="button"] > [data-part="busy"] {
+  grid-area: stack;
+  display: none;
+  box-sizing: border-box;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border: max(2px, var(--lz-border-w)) solid color-mix(in oklab, currentColor 28%, transparent);
+  border-block-start-color: currentColor;
+  border-inline-end-color: currentColor;
+  border-radius: var(--lz-radius-s);
+  corner-shape: var(--lz-corner);
+  /* linear on purpose: a turn that never ends must keep one constant speed, or it pulses at each lap. Every other
+     motion of the kit eases (--lz-ease-*); do not copy linear for a move that starts and stops. */
+  animation: lz-button-turn calc(var(--lz-dur-3) * 2) linear infinite;
+}
+@keyframes lz-button-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+/* Still (reduced motion, or the still motion of the look): a mark that stands still must not look like a control,
+   so it becomes three dots in a row on every shape (an outlined square would read as an empty checkbox). */
+:root[data-lz-motion="still"] [data-element="button"] > [data-part="busy"] {
+  inline-size: 1.375em;
+  block-size: 0.375em;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+  animation: none;
+}
+
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="button"][data-size="s"] {
+  --button-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="button"][data-size="l"] {
+  --button-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* Pressed: the label travels by the depth of the control. */
+[data-element="button"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: 0 var(--button-travel);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+
+/* Focus: a ring in the action color with a gap of the ground, following the corner. */
+[data-element="button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* solid: the action color. */
+[data-element="button"][data-form="solid"] {
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button"][data-form="solid"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+  box-shadow: var(--lz-elev-2);
+}
+/* Pressed is a full step past hover (the flat looks have no inset shadow to tell them apart). */
+[data-element="button"][data-form="solid"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* soft: a tint of the action, the label in the action pulled toward the ink so it reads on both grounds. */
+[data-element="button"][data-form="soft"] {
+  background-color: color-mix(in oklab, var(--lz-action) 14%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 55%, var(--lz-ink));
+}
+[data-element="button"][data-form="soft"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 22%, var(--lz-paper));
+}
+[data-element="button"][data-form="soft"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 30%, var(--lz-paper));
+  box-shadow: var(--lz-inset);
+}
+
+/* outline: the line of the look, pulled toward the ink. */
+[data-element="button"][data-form="outline"] {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="outline"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="button"][data-form="outline"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+
+/* ghost: no box until the pointer is on it. */
+[data-element="button"][data-form="ghost"] {
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="ghost"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="button"][data-form="ghost"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-3);
+}
+
+/* link: the lowest emphasis, still a 28 px target. The underline is drawn from the border width. */
+[data-element="button"][data-form="link"] {
+  --button-h: 1.75rem;
+  min-inline-size: 0;
+  padding-inline: 0;
+  border-width: 0;
+  color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="link"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: var(--lz-ink);
+  text-decoration-color: currentColor;
+}
+[data-element="button"][data-form="link"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: color-mix(in oklab, var(--lz-action) 50%, var(--lz-ink));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+
+/* glow-edge (asked for, never the default): an edge lit where the pointer is. At rest and with no script the light
+   sits at the upper middle. button.js feeds --lz-px and --lz-py through lazuliMotion.pointer. */
+[data-element="button"][data-form="glow-edge"] {
+  --button-glow-x: 50%;
+  --button-glow-y: 0%;
+  border-color: var(--lz-line);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="glow-edge"][style*="--lz-px"] {
+  --button-glow-x: calc(var(--lz-px) * 100%);
+  --button-glow-y: calc(var(--lz-py) * 100%);
+}
+[data-element="button"][data-form="glow-edge"]::before,
+[data-element="button"][data-form="glow-edge"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"][data-form="glow-edge"]::before {
+  inset: calc(var(--lz-border-w) * -1);
+  padding: calc(var(--lz-border-w) * 2);
+  background: radial-gradient(circle calc(var(--button-h) * 2.25) at var(--button-glow-x) var(--button-glow-y), var(--lz-action), color-mix(in oklab, var(--lz-action) 40%, transparent) 45%, transparent);
+  mask: linear-gradient(var(--lz-ink) 0 0) content-box exclude, linear-gradient(var(--lz-ink) 0 0);
+  opacity: 0.7;
+}
+[data-element="button"][data-form="glow-edge"]::after {
+  inset: 0;
+  background: radial-gradient(circle calc(var(--button-h) * 1.5) at var(--button-glow-x) var(--button-glow-y), color-mix(in oklab, var(--lz-action) 24%, transparent), transparent);
+  opacity: 0;
+}
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::before,
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  opacity: 1;
+}
+[data-element="button"][data-form="glow-edge"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+
+/* offset (asked for): a hard block of ink behind the face. Hover lifts the face away, a press lands it on the block. */
+[data-element="button"][data-form="offset"],
+[data-element="button"][data-form="pressable"] {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--lz-action-ink);
+}
+[data-element="button"][data-form="offset"] {
+  --button-shift: calc(var(--lz-space) * 0.25);
+  --button-lift: 0px;
+  margin-inline-end: var(--button-shift);
+  margin-block-end: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::before,
+[data-element="button"][data-form="offset"]::after,
+[data-element="button"][data-form="pressable"]::before,
+[data-element="button"][data-form="pressable"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--lz-border-w) * -1);
+  box-sizing: border-box;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+}
+[data-element="button"][data-form="offset"]::before {
+  background-color: var(--lz-ink);
+  translate: var(--button-shift) var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::after {
+  border: max(2px, var(--lz-border-w)) solid var(--lz-ink);
+  background-color: var(--lz-action);
+  translate: var(--button-lift) var(--button-lift);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"] > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: calc(var(--lz-border-w) * -1);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  background-color: color-mix(in oklab, var(--lz-action) 90%, var(--lz-ink));
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after,
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+
+/* pressable (asked for): a face on a ledge of the same color, darker. A press closes the ledge. */
+[data-element="button"][data-form="pressable"] {
+  --button-ledge: calc(var(--lz-space) * 0.3);
+  --button-travel: var(--button-ledge);
+  padding-block-end: var(--button-ledge);
+}
+[data-element="button"][data-form="pressable"]::before {
+  inset-block-start: var(--button-ledge);
+  background-color: var(--lz-action);
+  filter: brightness(0.7);
+}
+[data-element="button"][data-form="pressable"]::after {
+  inset-block-end: calc(var(--button-ledge) - var(--lz-border-w));
+  background-color: var(--lz-action);
+  box-shadow: var(--lz-inset);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    filter var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="pressable"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  filter: brightness(1.08);
+}
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  translate: 0 var(--button-ledge);
+}
+
+/* Disabled is drawn, not faded: filled forms drop to a surface, line forms get a dashed line. */
+[data-element="button"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  box-shadow: none;
+}
+[data-element="button"]:is([data-form="solid"], [data-form="soft"], [data-form="glow-edge"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  background-color: var(--lz-surface-2);
+  border-color: transparent;
+}
+[data-element="button"]:is([data-form="outline"], [data-form="ghost"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+}
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before,
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  opacity: 0;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before {
+  background-color: var(--lz-surface-3);
+  filter: none;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  border-color: transparent;
+  background-color: var(--lz-surface-2);
+  box-shadow: none;
+}
+
+/* Loading: write aria-busy="true" together with aria-disabled="true", so the busy button cannot be pressed again
+   (button.js stops the click; the CSS drops hover and press). The label stays in the accessibility tree and keeps
+   its width, at opacity 0, so the button keeps its name; the busy mark turns at a pace set by the motion axis. */
+[data-element="button"][aria-busy="true"] {
+  cursor: progress;
+}
+[data-element="button"][aria-busy="true"] > [data-part="label"] {
+  opacity: 0;
+}
+[data-element="button"][aria-busy="true"] > [data-part="busy"] {
+  display: block;
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel. The clip would hide a focus
+   ring drawn outside, so there the ring is drawn just inside the edge, as the group form draws it. offset and
+   pressable clip their face and base instead, since their base sits outside the box. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]),
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::before,
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::after {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]):focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: nothing slides or turns. Every state still shows, at once (the press, the lift and the colors
+   snap), and the busy mark stands still as three dots, as on the still motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="button"],
+  [data-element="button"]::before,
+  [data-element="button"]::after,
+  [data-element="button"] > [data-part="label"] {
+    transition: none !important;
+  }
+  [data-element="button"] > [data-part="busy"] {
+    inline-size: 1.375em;
+    block-size: 0.375em;
+    border: 0;
+    border-radius: 0;
+    background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+    animation: none !important;
+  }
+}

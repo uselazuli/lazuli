@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lazuli">
+  <!-- versão chapada para 16 a 32 px: sem degradê nem pirita -->
+  <polygon points="14.8,16.1 32,4 32,17.4 23.1,23.7" fill="#5872C8"/>
+  <polygon points="32,4 49.2,16.1 40.9,23.7 32,17.4" fill="#3A55B4"/>
+  <polygon points="49.2,16.1 49.2,47.9 40.9,40.3 40.9,23.7" fill="#D9A83A"/>
+  <polygon points="49.2,47.9 32,60 32,46.6 40.9,40.3" fill="#172A72"/>
+  <polygon points="32,60 14.8,47.9 23.1,40.3 32,46.6" fill="#22398F"/>
+  <polygon points="14.8,47.9 14.8,16.1 23.1,23.7 23.1,40.3" fill="#3049A6"/>
+  <polygon points="32,17.4 40.9,23.7 40.9,40.3 32,46.6 23.1,40.3 23.1,23.7" fill="#23399A"/>
+</svg>

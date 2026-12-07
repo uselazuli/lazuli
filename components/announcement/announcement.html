@@ -1,0 +1,11 @@
+<!-- announcement: a dated notice set in the content, where the reader meets it. The day the change starts leads at a large step, then what changes, what to do about it, and where to read the rest. It stays until the change has passed, so it has nothing to dismiss and nothing that moves. -->
+<section data-piece="announcement" class="announcement" aria-labelledby="{{title-id}}">
+  <div class="announcement__notice">
+    <p class="announcement__when"><span class="announcement__from">{{from-label}}</span> <time class="announcement__date" datetime="{{date-iso}}">{{date}}</time></p>
+    <div class="announcement__body">
+      <h2 class="announcement__title" id="{{title-id}}">{{title}}</h2>
+      <p class="announcement__text">{{text}}</p>
+      <a data-element="link" data-form="underline" href="{{href}}">{{link}}</a>
+    </div>
+  </div>
+</section>

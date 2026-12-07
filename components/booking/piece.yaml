@@ -1,0 +1,34 @@
+id: booking
+name: Booking
+effect: The person books a service, a day and a time knowing exactly what they booked and what it costs, without being hurried.
+hypothesis: CH36
+rules: [AO1, AO3, AR1, RV2, XR1, XR2, XR3, XR5, UR11, UR12, CR4, CR13, US3, UR9, UR10]
+tokens: [action, border-w, control-h, dur-1, ease-out, font-display, font-text, ink, line, numerals, paper, radius-m, radius-s, scale, space, surface-1, surface-3, track-display, weight-display, weight-text]
+slots: [headline, lede, action, service-legend, s1, s1-detail, s1-price, s1-time, s2, s2-detail, s2-price, s2-time, s3, s3-detail, s3-price, s3-time, service-error, service-help, day-legend, mon-long, mon, mon-date, tue-long, tue, tue-date, wed-long, wed, wed-date, thu-long, thu, thu-date, fri-long, fri, fri-date, sat-long, sat, sat-date, sunday, time-legend, t1, t2, t3, taken, t4, t5, who-legend, dog-label, dog-error, dog-help, name-label, name-error, name-help, phone-label, phone-error, phone-help, summary-title, summary-note, sum-service, sum-day, chosen-day, sum-time, to, chosen-end, sum-price, pay-note, cancel-note, confirm]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a booking rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a booking rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a booking rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a booking rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+script: true
+layouts:
+  - id: default
+    name: One sheet
+    elements: [choice-cards, text-field, definition-list, button]
+    variants: []
+  - id: week-table
+    name: The week as a table
+    elements: [select, text-field, button]
+    variants: []
+  - id: check
+    name: Check and confirm
+    elements: [stepper, link, definition-list, text-field, button]
+    variants: []
+    script: false
+    expected:
+      fail: []
+      hint:
+      - { rule: TC5, reason: "the booking is told as one sentence in the display face a step over the text, and it is the longest text in the band, so TC5 takes it for the body: on Atelier it reads 28.43 px; the running text around it (what it costs, the terms, the fields) stays at the look's text size" }

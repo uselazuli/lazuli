@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shift</title>
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  #content { box-sizing: border-box; min-height: 100vh; padding: 32px; background: #eef2f6; }
+  .banner { height: 200px; background: #0b5cad; color: #fff; }
+</style>
+</head>
+<body>
+<main id="content">The content of the page, which fills the first screen and is pushed down when the banner arrives.</main>
+<script>
+  // Planted: 300 ms after load a 200 px banner is inserted above the content, with no space reserved.
+  addEventListener("load", () => {
+    setTimeout(() => {
+      const banner = document.createElement("div");
+      banner.className = "banner";
+      banner.textContent = "A late banner";
+      document.body.insertBefore(banner, document.body.firstChild);
+    }, 300);
+  });
+</script>
+</body>
+</html>

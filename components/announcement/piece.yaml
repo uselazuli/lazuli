@@ -1,0 +1,31 @@
+id: announcement
+name: Announcement
+effect: The visitor reads the news that changes their plans before they act on the page, and knows what to do about it.
+hypothesis: CH9
+rules: [AO1, AO3, RV2, TR1, US3, UR9, UR10]
+tokens: [ink, font-text, weight-text, space, radius-m, corner, surface-1, border-w, action, weight-display, track-label, case-label, font-display, scale, numerals, track-display, measure]
+slots: [title-id, from-label, date, date-iso, title, text, link, href]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an announcement rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an announcement rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not an announcement rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Dated notice
+    elements: [link]
+    variants: []
+  - id: top-line
+    name: Top line
+    elements: [top-banner]
+    variants: []
+  - id: band
+    name: Band
+    elements: [top-banner]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR3, reason: "the band is one strip of the warning ground: the heading and the two sentences under it are near the same area by design, so no block leads its first view by twice the next; what leads is the band itself against the page, which a page holding this band alone does not show" }

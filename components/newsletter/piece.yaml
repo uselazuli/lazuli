@@ -1,0 +1,54 @@
+id: newsletter
+name: Newsletter
+effect: The visitor knows what will arrive, how often and how to stop it before giving an address, has seen a real letter already sent, and on a waitlist knows what they wait for and when it opens.
+hypothesis: CH37
+rules: [AO1, AO3, AR1, RV2, XR1, XR2, XR3, XR5, UR12, CR4, CR12, CR13, TR1, US3, UR9, UR10]
+tokens: [border-w, case-label, corner, font-display, font-text, ink, line, measure, numerals, paper, radius-m, scale, space, surface-1, track-display, track-label, weight-display, weight-text]
+slots: [title, lede, action, email-id, email-label, email-help, email-error, email-success, send, term-1, detail-1, term-2, detail-2, term-3, detail-3, term-4, detail-4, sample, sample-from, sample-iso, sample-date]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a newsletter rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a newsletter rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column holds 34.8 characters per line over 4 lines in the lede in Portuguese (36 over 4 in a detail of the terms), at the look's text size; at 768 and 1440 the lede and the terms keep to the reading measure; TR1's 45-character floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not a newsletter rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a newsletter rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UG2, widths: [768], reason: "UG2 at 768 only, seen in English: on a tablet the terms run under the ask in the band's one column by design, so the page's two sections (div.newsletter__ask, then div.newsletter__terms) share one centered container, 38.39 px to 728.61 px; at 1440 they sit side by side on the twelve columns; the Portuguese page passes at 768, and UG2 is not judged at 390" }
+variants: []
+layouts:
+  - id: default
+    name: The promise first
+    elements: [text-field, button, definition-list, quote]
+    variants: []
+  - id: sample-issue
+    name: The last letter
+    elements: [text-field, button, definition-list]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: TR1, widths: [390], reason: "at 390 the letter keeps its sheet and padding inside the phone column, so the walk runs 35.4 characters per line over 5 lines at the look's text size; at 768 and 1440 the letter keeps to the reading measure" }
+  - id: inline
+    name: One line
+    elements: [text-field, button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR1, widths: [768, 390], reason: "the band is one line inside a page, not a moment, so its heading steps down to the scale's second step under the laptop width: at 768 and 390 the largest text reads 1.78x the body in Atelier (1.56x in Brut at 390) and the largest block, the field's well, 1.67x and 1.18x the median block; at 1440 the heading takes its third step" }
+  - id: waitlist
+    name: Waitlist
+    elements: [text-field, button, definition-list]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: TR1, widths: [390], reason: "at 390 each step keeps its number in a column beside its words, so the text of a step runs 36.3 characters per line over 4 lines at the look's text size; at 768 and 1440 the steps keep to the reading measure" }
+  - id: archive
+    name: Letters already sent
+    elements: [text-field, button, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR1, widths: [390], reason: "on a phone under Brut the heading sits at the scale's third step, 1.95x the body, and the largest block, one letter's row, is 1.76x the median block, since the letters are a run of rows of one size by design; Atelier and the wider widths pass" }

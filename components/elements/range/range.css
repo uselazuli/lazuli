@@ -1,0 +1,292 @@
+/* Range. The track is the writing line of the inputs family: a thin rule in the line of the look pulled toward the
+   ink, the chosen part drawn heavier in the action color over it. The fill is a calc over --range-min, --range-max,
+   --range-from and --range-to on the root (the markup starts them from the value, range.js keeps them in step), so it
+   is right with no script. The thumb is a marker standing on the line, an upright bar in the ink with a paper edge,
+   like the cursor of a slide rule: hover makes it taller, pressed turns it to the action color and grows it, focus
+   rings it in the action color. The value reads at the end of the label row in the look's numerals. Forms: single,
+   dual (two native inputs on one track, the window between them filled) and ticks (five labelled marks under the
+   line). With no script the native inputs still take and post their values and the fill follows the CSS start
+   values only: the value in the label row keeps the starting value, and the two thumbs of the dual form can pass each
+   other (the form then posts a low end above the high end; a server that reads the window checks the order). */
+[data-element="range"] {
+  --field-h: var(--lz-control-h);
+  --thumb-w: max(0.625rem, calc(var(--lz-border-w) * 2 + 0.5rem));
+  --thumb-h: max(1.5rem, calc(var(--field-h) * 0.56));
+  --track-box: max(1.75rem, calc(var(--field-h) * 0.72));
+  --line: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --tick: var(--line);
+  --at-from: calc((var(--range-from, 0) - var(--range-min, 0)) / (var(--range-max, 100) - var(--range-min, 0)));
+  --at-to: calc((var(--range-to, 0) - var(--range-min, 0)) / (var(--range-max, 100) - var(--range-min, 0)));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; the input stays at least 28 px tall, the thumb 24 px. */
+[data-element="range"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="range"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* The label row: the name at the start, the value at the end in the look's numerals. */
+[data-element="range"] [data-part="head"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--lz-space);
+}
+[data-element="range"] [data-part="label"] {
+  display: block;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="range"] [data-part="value"] {
+  margin-inline-start: auto;
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.3;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* The track: the rule, the fill over it, and the native input on top holding only the thumb. */
+[data-element="range"] [data-part="track"] {
+  position: relative;
+  block-size: var(--track-box);
+  margin-block-start: calc(var(--lz-space) * 0.25);
+}
+[data-element="range"] [data-part="track"]::before,
+[data-element="range"] [data-part="track"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  pointer-events: none;
+}
+[data-element="range"] [data-part="track"]::before {
+  inset-inline: calc(var(--thumb-w) / 2);
+  block-size: calc(var(--lz-border-w) * 2);
+  translate: 0 -50%;
+  background-color: var(--line);
+}
+[data-element="range"] [data-part="track"]::after {
+  inset-inline-start: calc(var(--thumb-w) / 2 + (100% - var(--thumb-w)) * var(--at-from));
+  inset-inline-end: calc(var(--thumb-w) / 2 + (100% - var(--thumb-w)) * (1 - var(--at-to)));
+  block-size: calc(var(--lz-border-w) * 2 + 0.25rem);
+  translate: 0 -50%;
+  background-color: var(--lz-action);
+}
+[data-element="range"] [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  outline: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="range"] [data-part="input"]::-webkit-slider-runnable-track {
+  block-size: var(--track-box);
+  background: transparent;
+}
+[data-element="range"] [data-part="input"]::-moz-range-track {
+  block-size: var(--track-box);
+  background: transparent;
+}
+/* The marker. */
+[data-element="range"] [data-part="input"]::-webkit-slider-thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb-w);
+  block-size: var(--thumb-h);
+  margin-block-start: calc((var(--track-box) - var(--thumb-h)) / 2);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-ink);
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-paper), var(--lz-elev-1);
+  appearance: none;
+  transition:
+    scale var(--lz-dur-1) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="range"] [data-part="input"]::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb-w);
+  block-size: var(--thumb-h);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  background-color: var(--lz-ink);
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-paper), var(--lz-elev-1);
+  transition:
+    scale var(--lz-dur-1) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Hover: the marker stands taller. */
+[data-element="range"] [data-part="input"]:hover:not(:disabled)::-webkit-slider-thumb {
+  scale: 1 1.18;
+}
+[data-element="range"] [data-part="input"]:hover:not(:disabled)::-moz-range-thumb {
+  scale: 1 1.18;
+}
+/* Pressed: a full step past hover, the marker in the action color and wider. */
+[data-element="range"] [data-part="input"]:active:not(:disabled)::-webkit-slider-thumb {
+  scale: 1.3 1.3;
+  background-color: color-mix(in oklab, var(--lz-action) 82%, var(--lz-ink));
+}
+[data-element="range"] [data-part="input"]:active:not(:disabled)::-moz-range-thumb {
+  scale: 1.3 1.3;
+  background-color: color-mix(in oklab, var(--lz-action) 82%, var(--lz-ink));
+}
+/* Focus: a ring in the action color around the marker, off its paper edge. */
+[data-element="range"] [data-part="input"]:focus-visible::-webkit-slider-thumb {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="range"] [data-part="input"]:focus-visible::-moz-range-thumb {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* Disabled: the rule dashed, the fill and the marker at 40%, the words at 45%. */
+[data-element="range"]:has([data-part="input"]:disabled) {
+  --line: transparent;
+  --tick: color-mix(in oklab, var(--lz-ink) 40%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="range"]:has([data-part="input"]:disabled) :is([data-part="label"], [data-part="value"]) {
+  color: inherit;
+}
+[data-element="range"]:has([data-part="input"]:disabled) [data-part="track"]::before {
+  background-image: repeating-linear-gradient(to right, color-mix(in oklab, var(--lz-ink) 40%, var(--lz-paper)) 0 0.25rem, transparent 0.25rem 0.5rem);
+}
+[data-element="range"]:has([data-part="input"]:disabled) [data-part="track"]::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, var(--lz-paper));
+}
+[data-element="range"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+[data-element="range"] [data-part="input"]:disabled::-webkit-slider-thumb {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, var(--lz-paper));
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-paper);
+}
+[data-element="range"] [data-part="input"]:disabled::-moz-range-thumb {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, var(--lz-paper));
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-paper);
+}
+
+/* single and ticks: one value, so the fill runs from the start of the line to the marker. */
+[data-element="range"]:is([data-form="single"], [data-form="ticks"]) [data-part="track"]::after {
+  inset-inline-start: calc(var(--thumb-w) / 2);
+}
+
+/* dual: the two inputs on one track; only their thumbs take the pointer (range.js moves the nearer thumb on a press
+   of the bare track), the thumb moved last on top. */
+[data-element="range"][data-form="dual"] [data-part="input"] {
+  pointer-events: none;
+}
+[data-element="range"][data-form="dual"] [data-part="input"]::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+[data-element="range"][data-form="dual"] [data-part="input"]::-moz-range-thumb {
+  pointer-events: auto;
+}
+[data-element="range"][data-form="dual"] [data-part="input"][data-top] {
+  z-index: 1;
+}
+[data-element="range"][data-form="dual"] [data-part="track"] {
+  cursor: pointer;
+}
+
+/* ticks: five marks under the line, from min to max, each with its label; the end labels align with the ends. */
+[data-element="range"][data-form="ticks"] [data-part="ticks"] {
+  position: relative;
+  block-size: 1.9em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="range"] [data-part="ticks"] > li {
+  position: absolute;
+  inset-block-start: 0.5em;
+  inset-inline-start: calc(var(--thumb-w) / 2 + (100% - var(--thumb-w)) * var(--i) / 4);
+  translate: calc(var(--i) / 4 * -100%) 0;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.8125em;
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+[data-element="range"] [data-part="ticks"] > li:dir(rtl) {
+  translate: calc(var(--i) / 4 * 100%) 0;
+}
+[data-element="range"] [data-part="ticks"] > li::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: calc(var(--i) / 4 * 100%);
+  inline-size: calc(var(--lz-border-w) * 2);
+  block-size: 0.4em;
+  margin-inline-start: calc(var(--lz-border-w) * -1);
+  margin-block-end: 0.15em;
+  background-color: var(--tick);
+}
+[data-element="range"] [data-part="ticks"] > li:hover {
+  color: var(--lz-ink);
+}
+[data-element="range"]:has([data-part="input"]:disabled) [data-part="ticks"] > li {
+  color: inherit;
+  cursor: not-allowed;
+}
+
+/* The cut shape where corner-shape is missing: the marker and the line are squared (a rounded clip of the marker
+   would read as a pill, and a clip-path would cut off its focus ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="range"] [data-part="input"]::-webkit-slider-thumb {
+      border-radius: 0;
+    }
+    [data-element="range"] [data-part="input"]::-moz-range-thumb {
+      border-radius: 0;
+    }
+    [data-element="range"] [data-part="track"]::before,
+    [data-element="range"] [data-part="track"]::after {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the marker changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="range"] [data-part="input"]::-webkit-slider-thumb {
+    transition: none !important;
+  }
+  [data-element="range"] [data-part="input"]::-moz-range-thumb {
+    transition: none !important;
+  }
+}

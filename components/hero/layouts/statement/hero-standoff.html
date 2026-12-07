@@ -1,0 +1,16 @@
+<!-- hero, statement, hero-standoff: the drawing joins the headline in its box and grows to its weight, so the disc covers the end of the headline lines. -->
+<section data-piece="hero" class="hero hero--statement hero--standoff" aria-labelledby="hero-title">
+  <div class="hero-statement">
+    <p class="hero__eyebrow hero-statement__eyebrow">{{eyebrow}}</p>
+    <div class="hero__clash">
+      <h1 class="hero__title hero-statement__title" id="hero-title">{{headline}}</h1>
+      <figure class="hero__media">
+        <img src="{{media-src}}" alt="{{media-alt}}" width="640" height="640">
+      </figure>
+    </div>
+    <div class="hero-statement__foot">
+      <p class="hero-statement__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+  </div>
+</section>

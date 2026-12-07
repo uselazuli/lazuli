@@ -1,0 +1,9 @@
+# Synthetic copy for the slots of the menu, shown by lazuli show-catalog. label is the menu button's text and names
+# the menu; item-1 to item-3 are the everyday actions; item-4, set apart by a line, is the one that undoes the
+# booking. menu-id is the id of the menu, one per menu on a page.
+label: Booking
+menu-id: booking-actions
+item-1: Reschedule
+item-2: Add a note
+item-3: Copy booking link
+item-4: Cancel booking

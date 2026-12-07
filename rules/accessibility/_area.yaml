@@ -1,0 +1,7 @@
+area: accessibility
+title: Accessibility
+summary: WCAG 2.2 checks that run with every other area.
+order: 30
+prefixes: [AP, AO, AU, AR]
+skills:
+  - lazuli-accessibility-check

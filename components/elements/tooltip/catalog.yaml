@@ -1,0 +1,6 @@
+# Synthetic copy for the slots of the tooltip, shown by lazuli show-catalog. trigger is the term the tip explains (a
+# button in running text, so keyboard and touch reach it); tip is the short explanation, read as the trigger's
+# description; tip-id is its id (one per tooltip on a page).
+trigger: Tubeless ready
+tip: The tyre seals without an inner tube, so a small thorn no longer means a flat.
+tip-id: tubeless-tip

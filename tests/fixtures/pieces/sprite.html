@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piece drawn through an in-document SVG sprite</title>
+<style>
+  html, body { margin: 0; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+  <svg width="400" height="200" viewBox="0 0 400 200">
+    <defs>
+      <!-- Its own fill: the copy is drawn in #e0457b. -->
+      <symbol id="mark" viewBox="0 0 10 10"><rect width="10" height="10" fill="#e0457b"/></symbol>
+      <!-- No fill of its own: the copy takes the use's fill. -->
+      <symbol id="plain" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></symbol>
+    </defs>
+    <use class="one" href="#mark" x="10" y="10" width="160" height="160"/>
+    <use class="two" href="#plain" x="200" y="10" width="160" height="160" fill="#23399a"/>
+  </svg>
+</body>
+</html>

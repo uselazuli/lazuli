@@ -1,0 +1,10 @@
+[
+  { "prompt": "Our buttons all say Submit and OK, rewrite the labels", "expect": "lazuli-content-interface-writing", "audience": "designer" },
+  { "prompt": "The error messages on the signup form only say Invalid, fix the wording", "expect": "lazuli-content-interface-writing", "audience": "designer" },
+  { "prompt": "We call it Plans on one page and Pricing on another, make the terms consistent", "expect": "lazuli-content-interface-writing", "audience": "designer" },
+  { "prompt": "Check that the layout survives long Portuguese text and empty lists", "expect": "lazuli-content-interface-writing", "audience": "designer" },
+  { "prompt": "Define a tone of voice for our brand", "expect": "lazuli-content-voice", "audience": "designer" },
+  { "prompt": "Our homepage copy sounds like any other company, give it a voice", "expect": "lazuli-content-voice", "audience": "designer" },
+  { "prompt": "Write the empty state and success messages in our brand voice", "expect": "lazuli-content-voice", "audience": "designer" },
+  { "prompt": "I'm a developer and I always write No data and Error in the app. What should those messages say instead?", "expect": "lazuli-content-interface-writing", "audience": "developer" }
+]

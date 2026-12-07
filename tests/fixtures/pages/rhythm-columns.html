@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm columns</title>
+<!-- One band: body > section.band > div.frame > a head row across the frame, then two columns side by side, the
+     pictures (150vh) on the left and the buying column (80vh) on the right. The columns share their rows, so a reader
+     scrolling down meets them together: they are one beat, not two in a row. The band reads as two beats, the head
+     row and the columns. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  p, h1 { margin: 0; }
+  .frame { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; padding: 40px; }
+  .head { grid-column: 1 / -1; height: 40vh; }
+  .head h1 { font-size: 64px; line-height: 72px; }
+  .pictures { height: 150vh; }
+  .buy { height: 80vh; }
+</style></head>
+<body>
+<section class="band"><div class="frame">
+  <header class="head"><h1>Teapot</h1><p>One line about it.</p></header>
+  <div class="pictures"><p>Pictures.</p></div>
+  <div class="buy"><p>Price and the action.</p></div>
+</div></section>
+</body></html>

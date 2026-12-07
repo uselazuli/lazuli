@@ -1,0 +1,90 @@
+/*
+  testimonial, carousel: four riders, one slide each, in the carousel element. The heading and a line saying what each
+  slide holds stand in a narrow column at the start; the carousel takes the rest of the band, so the edge of the next
+  rider shows and says there is more. On each slide the drawing comes first, then the rider's words in the display
+  face one step up (the slide's title) and who they are under it. With no script the slides are a plain horizontal
+  scroller; with it the element adds its counter, rail and buttons under the track. Sizes step on the look's scale
+  (--lz-scale) from 1rem.
+*/
+.testimonial.testimonial--carousel {
+  --carousel-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --carousel-t1: calc(1rem * var(--lz-scale));
+  --carousel-t2: calc(var(--carousel-t1) * var(--lz-scale));
+  --carousel-t3: calc(var(--carousel-t2) * var(--lz-scale));
+  --carousel-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--carousel-gutter);
+}
+
+.testimonial-carousel {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.testimonial-carousel__head {
+  grid-column: 1 / 4;
+  display: grid;
+  align-content: start;
+  gap: var(--lz-space);
+  min-width: 0;
+}
+
+.testimonial-carousel__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--carousel-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-carousel__lede {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--carousel-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-carousel > [data-element="carousel"] {
+  grid-column: 4 / -1;
+  min-width: 0;
+  max-inline-size: none;
+}
+
+/* The rider's words are the slide's title: set as a quote, in the display face one step up. */
+.testimonial-carousel [data-element="carousel"] [data-part="title"] {
+  margin-top: calc(0.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--carousel-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.testimonial-carousel [data-element="carousel"] [data-part="text"] {
+  color: var(--carousel-quiet);
+}
+
+@media (max-width: 64rem) {
+  .testimonial-carousel__head,
+  .testimonial-carousel > [data-element="carousel"] {
+    grid-column: 1 / -1;
+  }
+
+  .testimonial-carousel__lede {
+    max-width: 44ch;
+  }
+}
+
+@media (max-width: 40rem) {
+  .testimonial-carousel [data-element="carousel"] [data-part="title"] {
+    font-size: var(--carousel-t1);
+  }
+}

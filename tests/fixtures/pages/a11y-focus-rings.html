@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Focus rings away from the element</title>
+<style>
+  body { margin: 0; padding: 20px; font: 16px sans-serif; }
+  a, button { outline: none; }
+  .card { position: relative; width: 300px; padding: 30px; margin-bottom: 30px; background: #f4f4f4; }
+  /* The ring is on the padded card, 30 px away from the link. */
+  .within:focus-within { box-shadow: 0 0 0 3px #00f; }
+  /* A stretched link: its ::after covers the card and carries the ring. */
+  .stretched a::after { content: ""; position: absolute; inset: 0; }
+  .stretched a:focus::after { outline: 3px solid #00f; }
+  .stage { position: relative; width: 300px; height: 80px; }
+  .stage canvas { position: absolute; inset: 0; }
+  .stage button { position: absolute; left: 40px; top: 25px; border: 0; background: transparent; font: inherit; }
+</style></head>
+<body>
+<div class="card within"><a id="within" href="#within">Ring on the card</a></div>
+<div class="card stretched"><a id="stretched" href="#stretched">Stretched link</a></div>
+<div class="stage"><canvas id="beam" width="300" height="80"></canvas><button id="canvas">No ring over a canvas</button></div>
+<p><button id="ticker">No ring next to a clock</button> <span id="clock">0</span></p>
+<script>
+  // A clock beside the button, updated by a timer the page started on load.
+  let n = 0;
+  setInterval(() => { n += 1; document.getElementById("clock").textContent = String(n); }, 40);
+  // A canvas that changes every frame, like an animated border beam.
+  const g = document.getElementById("beam").getContext("2d");
+  let t = 0;
+  const draw = () => { t += 1; g.fillStyle = `hsl(${(t * 7) % 360} 80% 60%)`; g.fillRect(0, 0, 300, 80); requestAnimationFrame(draw); };
+  draw();
+</script>
+</body></html>

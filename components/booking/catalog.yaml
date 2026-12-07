@@ -1,0 +1,103 @@
+# Synthetic copy for every slot of the booking section, shown by lazuli show-catalog: a dog grooming salon booking the
+# coming week. The page opens on one booking (a full groom on Thursday at 10:30), as chosen in the form; the section's
+# script writes the summary again from the person's own choices. A taken time says so in words and is never counted down.
+headline: Book a groom at Brackenfold
+lede: Choose what your dog needs, then a day and a time. You pay at the salon when you collect, and you can cancel free until the day before.
+action: "#book"
+service-legend: What does your dog need?
+s1: Bath and tidy
+s1-detail: Wash, dry, brush out and a tidy round the eyes and paws.
+s1-price: £34
+s1-time: About 1 hour
+s2: Full groom
+s2-detail: Bath and tidy, then a full clip or hand strip to the style you want.
+s2-price: £52
+s2-time: About 2 hours
+s3: Nail clip
+s3-detail: Nails clipped and filed. No need to book a bath with it.
+s3-price: £10
+s3-time: About 15 minutes
+service-help: Prices are for a medium dog. We tell you at drop-off if a large coat takes longer.
+service-error: Choose what your dog needs, so we book enough time.
+day-legend: Which day?
+mon: Mon
+mon-date: 8 Dec
+mon-long: Monday 8 December
+tue: Tue
+tue-date: 9 Dec
+tue-long: Tuesday 9 December
+wed: Wed
+wed-date: 10 Dec
+wed-long: Wednesday 10 December
+thu: Thu
+thu-date: 11 Dec
+thu-long: Thursday 11 December
+fri: Fri
+fri-date: 12 Dec
+fri-long: Friday 12 December
+sat: Sat
+sat-date: 13 Dec
+sat-long: Saturday 13 December
+sunday: We are closed on Sundays.
+time-legend: What time will you drop your dog off?
+t1: "9:00"
+t2: "10:30"
+t3: "12:00"
+t4: "13:30"
+t5: "15:00"
+taken: taken
+who-legend: Who is coming
+dog-label: What is your dog called?
+dog-help: So the groomer can greet them by name.
+dog-error: Enter your dog's name, so we know who we are expecting.
+name-label: Your name
+name-help: The name the booking is under.
+name-error: Enter your name, so the booking is under someone.
+phone-label: Mobile number
+phone-help: We text you when your dog is ready to collect.
+phone-error: Enter a mobile number with its area code, like 07700 900461, so we can text you.
+email-label: Email address
+email-help: The confirmation comes here.
+email-error: Enter your email address in the form name@example.com.
+summary-title: Your booking
+sum-service: Service
+sum-day: Day
+sum-time: Time
+sum-price: To pay at the salon
+chosen-day: Thursday 11 December
+chosen-end: about 12:30
+to: to
+pay-note: You pay when you collect, by card or cash. Nothing is taken now.
+cancel-note: Cancel or move it free until 17:00 the day before, by phone or from the link in your confirmation.
+confirm: Confirm the booking
+summary-note: This is the booking the form starts on; we book whatever you choose in the form.
+week-title: Pick a free time this week
+service-select: Service
+s1-option: Bath and tidy, about 1 hour, £34
+s2-option: Full groom, about 2 hours, £52
+s3-option: Nail clip, about 15 minutes, £10
+service-select-help: Prices are for a medium dog.
+week-caption: Days and times
+week-slide: Slide the table sideways to see every day of the week.
+steps-label: Booking steps
+step-1: Service
+step-1-href: "#service"
+step-2: Day and time
+step-2-href: "#day-and-time"
+step-3: Your details
+step-4: Confirmed
+done: done
+check-title: Your booking, ready to confirm
+check-sentence: A full groom for your dog at Brackenfold, 7 Kiln Row, Bradwell, on
+check-when: Thursday 11 December at 10:30
+check-end: ", ready to collect at about 12:30."
+change-service: Change the service
+change-time: Change the day or time
+cost-title: What it costs
+cost-deposit: Paid now
+cost-deposit-price: £0
+cost-on-day: Pay on collection
+cost-on-day-price: £52
+details-title: Your details
+check-confirm: Confirm the booking
+after: We send a confirmation by text and email straight away, and a reminder the evening before.

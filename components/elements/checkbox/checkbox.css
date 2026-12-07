@@ -1,0 +1,259 @@
+/* Checkbox. A native checkbox laid over the whole row, so the target is the row and the keys, the form value and the
+   mixed state come from the browser. The box in front of the label is always a box: its corner follows the look but
+   stops at a tenth of the control height, so it never becomes a circle (a round mark reads as a radio button).
+   Checked fills the box with the action color and draws the tick in (--lz-dur-2, ease-out); mixed (the native
+   indeterminate state) shows a dash instead, as long as the share of the group that is chosen (--cb-share, written
+   by checkbox.js on the group form; half when no script set it). Hover rings the box with a surface halo and takes
+   its edge to the ink; a press sinks it. Invalid (aria-invalid="true" on the input, written by field-message.js or by
+   the page) gives the box a heavy edge in the action color pulled toward the ink, with the field message's mark and
+   words under it.
+   Forms: single (one checkbox with its field message), group (a fieldset: a parent "all" checkbox whose state
+   follows its children, which hang from a rule dropped from its box; with no script the parent row is hidden, since
+   it could not check the others, and the children stand alone). */
+[data-element="checkbox"] {
+  --cb-h: var(--lz-control-h);
+  --cb-edge: color-mix(in oklab, var(--lz-ink) 62%, var(--lz-paper));
+  --cb-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.35;
+}
+/* Sizes: s and l step from the control height; a row never drops under 24 px (1.5rem). */
+[data-element="checkbox"][data-size="s"] {
+  --cb-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="checkbox"][data-size="l"] {
+  --cb-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="checkbox"] > legend {
+  margin-block-end: calc(var(--lz-space) * 0.35);
+  padding: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* A row: the box on the first line of the label, the input over all of it. */
+[data-element="checkbox"] [data-part="option"] {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  column-gap: 0.7em;
+  box-sizing: border-box;
+  min-block-size: max(1.5rem, calc(var(--cb-h) * 0.75));
+  padding-block: calc(var(--cb-h) * 0.1);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="checkbox"] [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-element="checkbox"] [data-part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* The box. */
+[data-element="checkbox"] [data-part="box"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: calc((1lh - 1.25em) / 2);
+  border: max(1.5px, var(--lz-border-w)) solid var(--cb-edge);
+  border-radius: max(min(calc(var(--lz-radius-s) * 0.5), calc(var(--lz-control-h) * 0.1)), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  box-shadow: var(--lz-inset);
+  color: var(--lz-action-ink);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+/* The halo of hover and press, behind the box, the corner of the box. */
+[data-element="checkbox"] [data-part="box"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.32em;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="checkbox"] [data-part="box"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="checkbox"] [data-part="tick"] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+/* The mixed mark: a faint full-width dash, and over it a solid dash as long as the share chosen. */
+[data-element="checkbox"] [data-part="dash-track"] {
+  opacity: 0;
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The dash stays hidden until mixed: at zero length its round caps would still draw a dot in an empty box. */
+[data-element="checkbox"] [data-part="dash"] {
+  opacity: 0;
+  stroke-dasharray: 0 1;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    stroke-dasharray var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="checkbox"]:dir(rtl) :is([data-part="dash"], [data-part="dash-track"]) {
+  scale: -1 1;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Hover: the halo and the ink edge, never over the alert edge of an invalid box. Pressed: a darker halo, the box
+   sinks. */
+[data-element="checkbox"] [data-part="option"]:hover:not(:has(> input:disabled, > input[aria-invalid="true"]:not(:checked))) > [data-part="box"] {
+  border-color: var(--lz-ink);
+}
+[data-element="checkbox"] [data-part="option"]:hover:not(:has(> input:disabled)) > [data-part="box"]::before {
+  background-color: var(--lz-surface-2);
+}
+[data-element="checkbox"] [data-part="option"]:active:not(:has(> input:disabled)) > [data-part="box"] {
+  scale: 0.86;
+  transition-duration: var(--lz-dur-1), var(--lz-dur-1), var(--lz-dur-1);
+}
+[data-element="checkbox"] [data-part="option"]:active:not(:has(> input:disabled)) > [data-part="box"]::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 14%);
+}
+[data-element="checkbox"] [data-part="option"]:has(> input:focus-visible) > [data-part="box"] {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* Checked and mixed: the action fill; the tick drawn, or the dash grown to the share chosen. */
+[data-element="checkbox"] input:is(:checked, :indeterminate) + [data-part="box"] {
+  border-color: var(--lz-action);
+  background-color: var(--lz-action);
+}
+[data-element="checkbox"] [data-part="option"]:hover:not(:has(> input:disabled)) > input:is(:checked, :indeterminate) + [data-part="box"] {
+  border-color: color-mix(in oklab, var(--lz-action) 80%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 80%, var(--lz-ink));
+}
+[data-element="checkbox"] input:checked:not(:indeterminate) + [data-part="box"] [data-part="tick"] {
+  stroke-dashoffset: 0;
+}
+[data-element="checkbox"] input:indeterminate + [data-part="box"] [data-part="dash-track"] {
+  opacity: 0.4;
+}
+[data-element="checkbox"] input:indeterminate + [data-part="box"] [data-part="dash"] {
+  opacity: 1;
+  stroke-dasharray: max(0.08, var(--cb-share, 0.5)) 1;
+}
+
+/* Invalid: a heavy edge in the alert color and a faint wash in the box. */
+[data-element="checkbox"] input[aria-invalid="true"]:not(:checked) + [data-part="box"] {
+  border-width: calc(max(1.5px, var(--lz-border-w)) * 1.6);
+  border-color: var(--cb-alert);
+  background-color: color-mix(in oklab, var(--lz-action) 9%, var(--lz-paper));
+}
+
+/* Disabled: the text and the box at 45%, a dashed edge; a disabled checked box keeps its tick. */
+[data-element="checkbox"] [data-part="option"]:has(> input:disabled) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="checkbox"] input:disabled + [data-part="box"] {
+  border-style: dashed;
+  border-color: currentColor;
+  background-color: var(--lz-surface-2);
+  box-shadow: none;
+  color: currentColor;
+}
+[data-element="checkbox"] input:disabled:is(:checked, :indeterminate) + [data-part="box"] {
+  border-style: solid;
+  background-color: var(--lz-surface-3);
+}
+
+/* The field message lines up with the label, not the box. */
+[data-element="checkbox"][data-form="single"] > [data-element="field-message"] {
+  margin-block-start: 0;
+  margin-inline-start: calc((1.25em + 0.7em) / 0.875);
+}
+
+/* group: the parent row, and the children hanging from a rule dropped from the centre of its box. */
+[data-element="checkbox"][data-form="group"] [data-part="option"][data-role="all"] > [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="checkbox"] > [data-part="children"] {
+  display: grid;
+  justify-items: start;
+  margin-inline-start: calc(0.625em - var(--lz-border-w) / 2);
+  padding-inline-start: calc(0.625em + 0.45em);
+  border-inline-start: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="checkbox"]:not([data-lz-ready]) > [data-part="option"][data-role="all"] {
+  display: none;
+}
+[data-element="checkbox"]:not([data-lz-ready]) > [data-part="children"] {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+/* The cut shape where corner-shape is missing: the box is small, so it is squared instead of clipped (a clip would
+   cut its edge line at the corners). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="checkbox"] [data-part="box"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the tick and the dash show whole at once, nothing scales. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="checkbox"] [data-part="box"],
+  [data-element="checkbox"] [data-part="box"]::before,
+  [data-element="checkbox"] [data-part="tick"],
+  [data-element="checkbox"] [data-part="dash"],
+  [data-element="checkbox"] [data-part="dash-track"] {
+    transition: none !important;
+  }
+}

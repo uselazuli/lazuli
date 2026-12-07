@@ -1,0 +1,56 @@
+id: bento
+name: Bento
+effect: Each tile is sized by the weight of what it holds and one tile leads, so the band reads as a still page of real facts rather than a grid of moving boxes.
+hypothesis: CH14
+rules: [UR3, CR13, CR14, AP1]
+tokens: [action, border-w, case-label, corner, elev-1, font-display, font-text, ink, line, measure, paper, radius-m, scale, space, surface-1, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, book-label, book-href, schedule-title, slot-1-term, slot-1-detail, slot-2-term, slot-2-detail, slot-3-term, slot-3-detail, slot-4-term, slot-4-detail, slot-5-term, slot-5-detail, schedule-note, members-label, members-value, members-unit, members-change, members-source, quote, quote-name, quote-role]
+variants: []
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "RV9 is not a bento rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: PA11, reason: "PA11 is not a bento rule; it reads the first view of a fixture page that holds only this band" }
+layouts:
+  - id: schedule-led
+    name: Schedule led
+    elements: [button, definition-list, stat, quote]
+    variants: []
+  - id: picture-led
+    name: Picture led
+    elements: [button, image-frame, stat, quote]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "the kiln picture is the lead tile, eight columns over two rows, so the weight order ranks it before the action by its area at every width; the action is the one filled control of the head beside it" }
+      - { rule: PA11, reason: "PA11 reads the same order: the drawing of the kiln, set to lead the band, comes first by area, while the action keeps the only fill of the action color in the band" }
+      - { rule: UR2, reason: "on a phone the head, the kiln and the member count stack at the full width, so the first view's cells read 36%, 21%, 37% empty and differ by less than half; the picture's lead shows on a tablet and a desktop" }
+      - { rule: UR3, reason: "on a phone the headline and the kiln picture stack at the same full width, so the largest block reads 1.09x the next; the picture leads by its two-row span from a tablet up" }
+  - id: figure-led
+    name: Figure led
+    elements: [button, number-ticker, quote, definition-list]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR3, reason: "on a phone the figure is set for six characters on one line inside its tile, so it leads the first view at 1.03x the next block, the headline, on Atelier at 390 rather than twice; from a tablet up it reads twice or more" }
+  - id: quote-led
+    name: Quote led
+    elements: [button, quote, stat]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the quote's own ground takes eight columns and the member count stands at four beside it to the quote's height, so the second row of the first view is filled across its width; on Atelier at 1440 its cells read 50%, 49%, 79% empty and the spread stays at 49%" }
+  - id: center-column
+    name: Center column
+    elements: [button, image-frame, stat, quote, definition-list]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "the kiln is a tall picture down the middle column from the first row of tiles to the last, so its area ranks it before the action at every width; the action is the head's one filled control above it" }
+      - { rule: PA11, reason: "the weight order PA11 shares puts the middle column's tall drawing first, by design of this layout, and the action stays the band's single fill of the action color" }
+      - { rule: UR3, reason: "the tall middle picture is flanked by two columns of tiles, so on Atelier it reads 1.83x the next block at 1440 rather than twice: the side tiles are kept whole beside it" }
+      - { rule: UR2, reason: "on a phone the three columns stack, so the head and the tall picture fill each row evenly and on Brut the first view's cells read 31%, 21%, 46% empty" }

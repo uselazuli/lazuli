@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marquee page</title>
+<style>
+  body { margin: 0; background: #ffffff; color: #1c1c1c; font-family: Arial, sans-serif; }
+  section { padding: 64px 80px; }
+  .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
+  .track { display: flex; gap: 48px; width: max-content; animation: slide 20s linear infinite; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+</head>
+<body>
+  <section>
+    <h1>Bookkeeping for workshops</h1>
+    <div class="marquee">
+      <div class="track">
+        <svg width="120" height="40" role="img" aria-label="Mark one"><circle cx="20" cy="20" r="16" fill="#777"/></svg>
+        <svg width="120" height="40" role="img" aria-label="Mark two"><rect x="4" y="4" width="32" height="32" fill="#777"/></svg>
+        <svg width="120" height="40" role="img" aria-label="Mark three"><polygon points="20,4 36,36 4,36" fill="#777"/></svg>
+        <svg width="120" height="40" role="img" aria-label="Mark four"><rect x="4" y="12" width="60" height="16" fill="#777"/></svg>
+        <svg width="120" height="40" role="img" aria-label="Mark five"><circle cx="20" cy="20" r="10" fill="#777"/></svg>
+        <svg width="120" height="40" role="img" aria-label="Mark six"><rect x="4" y="4" width="16" height="32" fill="#777"/></svg>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

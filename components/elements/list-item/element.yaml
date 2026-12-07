@@ -1,0 +1,20 @@
+kind: element
+id: list-item
+name: List item
+family: display
+rules: [AO1, AO3, RV2, US3, UR9, UR10, TR1, MR1, MR10]
+tokens: [action, border-w, control-h, corner, cut, dur-1, dur-2, ease-out, ease-spring, font-text, ink, inset, line, measure, numerals, paper, radius-s, space, surface-2, surface-3, weight-display, weight-text]
+uses: [feature-icon]
+slots: [glyph, title, detail, meta, href]
+forms: [row, link]
+sizes: []
+states: [default, hover, focus-visible, pressed]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one list item alone has no composition to measure (empty space is all leftover around one row)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one list item alone has no composition to measure (no block can lead when one row is the only block)" }
+    - { rule: PA11, reason: "a list item shows one row of a list; its link form is a row to open, never the main action of a page, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a list item shows one row of a list; its link form is a row to open, never the main action of a page, so a page holding only it shows no main action; the main action of a page is its solid button" }

@@ -1,0 +1,190 @@
+/*
+  app-download: what the app does first, where to get it second. The words come first in the reading order and take
+  the last six of twelve columns: the heading in the display face, the lede, then the three things the app does, each
+  a short line a step up the scale with what it saves the person under it, on rules of the look's line. The two
+  stores close the column as one action shown as a pair: two plain links in the filled button at one size, the store
+  alone on each, the phones it serves on a line of its own under it; the pair is the main action once, on its lead
+  link, and neither looks the better one. The drawn phone (the device frame element, upright and flat, never tilted)
+  stands on the first five columns at a size that keeps its screen readable. On a tablet the phone sits beside the
+  words at a smaller size; on a phone it goes under them. Type steps on the look's scale (t1 to t4 from 1rem).
+  Every rule of the section root and of the store links applies to all layouts; the rest of this file reads only the
+  default's own classes.
+*/
+section[data-piece="app-download"] {
+  --app-t1: calc(1rem * var(--lz-scale));
+  --app-t2: calc(var(--app-t1) * var(--lz-scale));
+  --app-t3: calc(var(--app-t2) * var(--lz-scale));
+  --app-t4: calc(var(--app-t3) * var(--lz-scale));
+  --app-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --app-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --app-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--app-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="app-download"] *,
+section[data-piece="app-download"] *::before,
+section[data-piece="app-download"] *::after {
+  box-sizing: border-box;
+}
+
+/* The two stores, equal, side by side; each link names its store, and the phones it serves stand under it. */
+/* The lead store (the one marked data-primary) is the first in source order, not the one preferred. */
+.app-download__stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lz-space) calc(1.5 * var(--lz-space));
+  margin: 0;
+}
+
+.app-download__store {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(0.5 * var(--lz-space));
+}
+
+.app-download__store > [data-element="button"] {
+  min-inline-size: 11rem;
+}
+
+.app-download__for {
+  max-width: 16rem;
+  font-size: 0.875rem;
+  color: var(--app-quiet);
+}
+
+.app-download__note {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--app-quiet);
+  text-wrap: pretty;
+}
+
+.app-download__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--app-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  align-items: center;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.app-download__phone {
+  grid-column: 1 / 6;
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.app-download__phone > [data-element="device-frame"] {
+  inline-size: min(100%, 20rem);
+}
+
+.app-download__say {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.app-download__head {
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+}
+
+.app-download__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--app-t3), 3vw, var(--app-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.app-download__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.app-download__does {
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+.app-download__thing {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block: var(--lz-space);
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+.app-download__thing-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--app-t2);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+.app-download__thing-text {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--app-quiet);
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  .app-download__phone {
+    grid-column: 1 / 5;
+  }
+
+  .app-download__say {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .app-download__phone,
+  .app-download__say {
+    grid-column: 1 / -1;
+  }
+
+  .app-download__phone {
+    grid-row: 2;
+  }
+
+  .app-download__phone > [data-element="device-frame"] {
+    inline-size: min(100%, 15rem);
+  }
+
+  .app-download__store {
+    flex: 1 1 100%;
+  }
+
+  .app-download__store > [data-element="button"] {
+    inline-size: 100%;
+  }
+}

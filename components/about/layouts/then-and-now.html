@@ -1,0 +1,16 @@
+<!-- about, then and now: the same few measures in the company's first year and today, as a table read across. Each row names the measure, then the first year's number in the quieter ink and today's number large in the display face, so the growth reads as the distance between two figures. A last line names what has not changed. -->
+<section data-piece="about" data-layout="then-and-now" class="about-tn" aria-labelledby="about-then-title">
+  <div class="about-tn__frame">
+    <h2 class="about-tn__title" id="about-then-title">{{then-title}}</h2>
+    <table class="about-tn__table">
+      <thead><tr><td></td><th scope="col" class="about-tn__then">{{then-label}} <time datetime="{{then-year}}">{{then-year}}</time></th><th scope="col" class="about-tn__now">{{now-label}} <time datetime="{{now-year}}">{{now-year}}</time></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">{{measure-1}}</th><td class="about-tn__then">{{then-1}}</td><td class="about-tn__now">{{now-1}}</td></tr>
+        <tr><th scope="row">{{measure-2}}</th><td class="about-tn__then">{{then-2}}</td><td class="about-tn__now">{{now-2}}</td></tr>
+        <tr><th scope="row">{{measure-3}}</th><td class="about-tn__then">{{then-3}}</td><td class="about-tn__now">{{now-3}}</td></tr>
+        <tr><th scope="row">{{measure-4}}</th><td class="about-tn__then">{{then-4}}</td><td class="about-tn__now">{{now-4}}</td></tr>
+      </tbody>
+    </table>
+    <p class="about-tn__note">{{then-note}}</p>
+  </div>
+</section>

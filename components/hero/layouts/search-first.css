@@ -1,0 +1,75 @@
+/*
+  hero, search first: one column of eight, left aligned, where the search field is the way in. The headline states
+  the promise at full size and the field sits right under it, the first thing to use in the band; the field runs the
+  full column at the large size, a few common searches follow it as links, and the lede and the action wait at the
+  foot of the band, across a rule. The shortcut key and the field's help line come from the field itself.
+*/
+section[data-piece="hero"].hero--search-first {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s5: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  display: flex;
+}
+
+.hero--search-first .hero-search {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--search-first .hero-search > * {
+  max-width: 52rem;
+}
+
+.hero--search-first .hero-search__title {
+  margin: 0 0 calc(4 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: min(max(var(--hero-s5), 5vw), 13vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.06;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  .hero--search-first .hero-search__title {
+    font-size: min(max(var(--hero-s5), 8.5vw), 13vw);
+  }
+}
+
+.hero--search-first .hero-search__field {
+  width: 100%;
+}
+
+.hero--search-first .hero-search__often {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lz-space) calc(2.5 * var(--lz-space));
+  margin: calc(1.5 * var(--lz-space)) 0 calc(4 * var(--lz-space));
+  padding: 0;
+  list-style: none;
+  font-size: var(--hero-s1);
+}
+
+.hero--search-first .hero-search__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(1.5 * var(--lz-space)) calc(3 * var(--lz-space));
+  max-width: none;
+  margin-top: auto;
+  padding-top: calc(2 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+.hero--search-first .hero-search__lede {
+  flex: 1 1 24rem;
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

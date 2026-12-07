@@ -1,0 +1,18 @@
+kind: element
+id: quote
+name: Quote
+family: display
+rules: [RV2, RV3, TR1]
+tokens: [action, border-w, case-label, font-display, font-text, ink, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [quote, name, role]
+forms: [pull]
+sizes: [s, m, l]
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one quote alone has no composition to measure (empty space is all leftover around one quote)" }
+    - { rule: PA11, reason: "a quote reports what a person said and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a quote reports what a person said and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

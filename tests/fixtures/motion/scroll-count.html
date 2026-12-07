@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scroll count</title>
+<style>
+  body { margin: 0; padding: 200px; min-height: 4000px; font: 18px/1.5 system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<button type="button" id="counter" onmouseover="window.hovers += 1">Hover counter</button>
+<p>A tall page that counts its scroll events and the hovers of its button.</p>
+<script>
+  window.sawProbe = typeof window.__lazuliMotion === "object" && window.__lazuliMotion !== null;
+  window.scrolls = 0;
+  window.hovers = 0;
+  addEventListener("scroll", () => { window.scrolls += 1; });
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/*
+  hero, manifesto lines: the headline is the first and largest line of a short creed. The lines that follow are set
+  one step down in the display face, each on its own row between rules and indented from the headline by a fixed
+  hang, so the list reads as one voice continuing. The lede and the action close it at the same hang.
+*/
+section[data-piece="hero"].hero--manifesto-lines {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s3: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale));
+  --hero-s5: calc(var(--hero-s3) * var(--lz-scale) * var(--lz-scale));
+  --hero-hang: clamp(0rem, 12vw, calc(14 * var(--lz-space)));
+}
+
+.hero--manifesto-lines .hero-manifesto {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--manifesto-lines .hero-manifesto__title {
+  max-width: 20ch;
+  margin: 0 0 calc(3 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: min(max(var(--hero-s5), 5.5vw), 13vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--manifesto-lines .hero-manifesto__lines {
+  margin: 0 0 0 var(--hero-hang);
+  padding: 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+.hero--manifesto-lines .hero-manifesto__lines > li {
+  padding-block: calc(1.25 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+  font-family: var(--lz-font-display);
+  font-size: min(var(--hero-s3), 6vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--manifesto-lines .hero-manifesto__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(1.5 * var(--lz-space)) calc(3 * var(--lz-space));
+  margin: calc(3 * var(--lz-space)) 0 0 var(--hero-hang);
+}
+
+.hero--manifesto-lines .hero-manifesto__lede {
+  flex: 1 1 22rem;
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* With hero-standoff the headline keeps the width of the plain manifesto headline, so the drawing covers the end of
+   its lines, and the pair moves down by the drawing's overhang, so the drawing never rises past the eyebrow. */
+.hero--manifesto-lines.hero--standoff .hero__clash {
+  margin-top: 2em;
+  margin-bottom: calc(3 * var(--lz-space));
+}
+
+.hero--manifesto-lines.hero--standoff .hero-manifesto__title {
+  max-width: 14ch;
+  margin-bottom: 0;
+}

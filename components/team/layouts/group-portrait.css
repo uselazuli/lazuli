@@ -1,0 +1,127 @@
+/*
+  team, group portrait: the heading and the lede over a wide drawing of the whole small team, the picture across the
+  first eight of twelve columns, and beside it the key: a label that says the order (from left to right), then the
+  people as a numbered list, each number set large in the display face in the quieter ink so it matches a place in
+  the picture, with the name, the role and what the person does for the visitor. On a tablet the key runs under the
+  picture in two columns; on a phone in one.
+*/
+[data-layout="group-portrait"] .team-group__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--team-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="group-portrait"] .team-group__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="group-portrait"] .team-group__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--team-t3), 3vw, var(--team-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="group-portrait"] .team-group__lede {
+  max-width: 52ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="group-portrait"] .team-group__picture {
+  grid-column: 1 / 9;
+  align-self: start;
+  min-width: 0;
+}
+
+[data-layout="group-portrait"] .team-group__key {
+  grid-column: 9 / -1;
+  min-width: 0;
+}
+
+[data-layout="group-portrait"] .team-group__from {
+  margin: 0 0 calc(0.75 * var(--lz-space));
+  padding-bottom: calc(0.5 * var(--lz-space));
+  border-bottom: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  color: var(--team-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="group-portrait"] .team-group__people {
+  display: grid;
+  row-gap: var(--lz-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: team-group;
+}
+
+[data-layout="group-portrait"] .team-group__person {
+  counter-increment: team-group;
+  display: grid;
+  grid-template-columns: calc(1.2 * var(--team-t2)) minmax(0, 1fr);
+  column-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="group-portrait"] .team-group__person::before {
+  content: counter(team-group);
+  grid-row: 1 / span 2;
+  color: var(--team-quiet);
+  font-family: var(--lz-font-display);
+  font-size: var(--team-t2);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.1;
+}
+
+[data-layout="group-portrait"] .team-group__id {
+  margin: 0;
+}
+
+[data-layout="group-portrait"] .team-group__name {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="group-portrait"] .team-group__role {
+  color: var(--team-quiet);
+}
+
+[data-layout="group-portrait"] .team-group__does {
+  max-width: 44ch;
+  margin: calc(0.25 * var(--lz-space)) 0 0;
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="group-portrait"] .team-group__head,
+  [data-layout="group-portrait"] .team-group__picture,
+  [data-layout="group-portrait"] .team-group__key {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="group-portrait"] .team-group__people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--team-gap);
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="group-portrait"] .team-group__people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,32 @@
+<!-- legal: summary first. The name of the terms, then, in the margin beside the reading column, the dates that matter (in effect from, last changed) and what changed, read as a ticket. The reading column opens with the short version in plain words, a few lines a person can act on, and then the full terms, clause by clause, at a readable measure. -->
+<section data-piece="legal" class="legal" aria-labelledby="{{title-id}}">
+  <div class="legal__sheet">
+    <h1 class="legal__title" id="{{title-id}}">{{title}}</h1>
+    <aside class="legal__margin" aria-label="{{dates-label}}">
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{effective-label}}</dt><dd><time datetime="{{effective-iso}}">{{effective}}</time></dd></div><div data-part="pair"><dt>{{changed-label}}</dt><dd><time datetime="{{changed-iso}}">{{changed}}</time></dd></div><div data-part="pair"><dt>{{what-changed-label}}</dt><dd>{{what-changed}}</dd></div></dl>
+      <p class="legal__ask">{{ask}} <a data-element="link" data-form="underline" href="{{ask-href}}">{{ask-link}}</a></p>
+    </aside>
+    <div class="legal__read">
+      <div class="legal__summary">
+        <h2 class="legal__summary-title" id="{{summary-id}}">{{summary-title}}</h2>
+        <ul role="list" aria-labelledby="{{summary-id}}">
+          <li>{{point-1}}</li>
+          <li>{{point-2}}</li>
+          <li>{{point-3}}</li>
+          <li>{{point-4}}</li>
+        </ul>
+      </div>
+      <h2 class="legal__full-title">{{full-title}}</h2>
+      <h3 class="legal__clause" id="{{clause-1-id}}">{{clause-1}}</h3>
+      <p>{{clause-1-text}}</p>
+      <h3 class="legal__clause" id="{{clause-2-id}}">{{clause-2}}</h3>
+      <p>{{clause-2-text}}</p>
+      <h4 class="legal__sub" id="{{clause-3-id}}">{{clause-3}}</h4>
+      <p>{{clause-3-text}}</p>
+      <h4 class="legal__sub" id="{{clause-4-id}}">{{clause-4}}</h4>
+      <p>{{clause-4-text}}</p>
+      <h3 class="legal__clause" id="{{clause-5-id}}">{{clause-5}}</h3>
+      <p>{{clause-5-text}}</p>
+    </div>
+  </div>
+</section>

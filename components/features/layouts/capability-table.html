@@ -1,0 +1,11 @@
+<!-- features, capability table: what the product does on each device, one row per capability and one column per device, in the table element, each device column sortable so the capabilities that work there come first; the headline and a short note on the left, the table on the right. -->
+<section data-piece="features" data-layout="capability-table" class="features features-grid" aria-labelledby="features-grid-title">
+  <div class="features-grid__frame">
+    <header class="features-grid__head">
+      <h2 class="features-grid__title" id="features-grid-title">{{table-headline}}</h2>
+      <p class="features-grid__lede">{{table-lede}}</p>
+      <p class="features-grid__act"><a data-element="button" data-form="solid" data-size="l" href="{{more-href}}" data-primary><span data-part="label">{{more-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </header>
+    <div data-element="table" data-form="sort" data-size="m" data-sort-rising="{{sort-rising}}" data-sort-falling="{{sort-falling}}" data-sort-status="{{sort-status}}"><div data-part="scroll" role="region" aria-labelledby="features-grid-caption"><table><caption data-sort-note="{{sort-note}}"><span id="features-grid-caption">{{table-caption}}</span></caption><thead><tr><th scope="col" data-sort aria-sort="none">{{table-col-1}}</th><th scope="col" data-sort aria-sort="none">{{table-col-2}}</th><th scope="col" data-sort aria-sort="none">{{table-col-3}}</th><th scope="col" data-sort aria-sort="none">{{table-col-4}}</th></tr></thead><tbody><tr><th scope="row">{{cap-1}}</th><td>{{cap-1-phone}}</td><td>{{cap-1-tablet}}</td><td>{{cap-1-office}}</td></tr><tr><th scope="row">{{cap-2}}</th><td>{{cap-2-phone}}</td><td>{{cap-2-tablet}}</td><td>{{cap-2-office}}</td></tr><tr><th scope="row">{{cap-3}}</th><td>{{cap-3-phone}}</td><td>{{cap-3-tablet}}</td><td>{{cap-3-office}}</td></tr><tr><th scope="row">{{cap-4}}</th><td>{{cap-4-phone}}</td><td>{{cap-4-tablet}}</td><td>{{cap-4-office}}</td></tr><tr><th scope="row">{{cap-5}}</th><td>{{cap-5-phone}}</td><td>{{cap-5-tablet}}</td><td>{{cap-5-office}}</td></tr><tr><th scope="row">{{cap-6}}</th><td>{{cap-6-phone}}</td><td>{{cap-6-tablet}}</td><td>{{cap-6-office}}</td></tr></tbody></table></div></div>
+  </div>
+</section>

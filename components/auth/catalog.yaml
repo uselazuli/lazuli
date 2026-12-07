@@ -1,0 +1,94 @@
+# Synthetic copy for every slot of the auth section, shown by lazuli show-catalog: the account of a loose-leaf tea
+# shop that posts a box each month. Each field names its own id (and its message id is that id with -message), one
+# set per layout, so every layout can share one page. help shows under a field until it is wrong; error replaces it
+# and names the field and the fix.
+title-id: auth-title
+title: Sign in to your Larchmoor account
+lede: Change what goes in your monthly box, move a delivery or see your orders.
+action: "#sign-in"
+email-id: auth-email
+email-label: Email address
+email-help: The address your tea box confirmations go to.
+email-error: Enter your email address in the form name@example.com.
+password-id: auth-password
+password-label: Password
+password-help: Passwords are case sensitive.
+password-error: Enter your password to sign in.
+reveal: Show password
+stay-id: auth-stay
+stay-label: Keep me signed in on this device (optional)
+stay-help: Leave this off on a shared or public computer.
+submit: Sign in
+forgot: Forgot your password?
+forgot-href: "#reset"
+new-title: New to Larchmoor?
+new-text: Make an account to choose your teas and pause the box whenever you like.
+new-link: Create an account
+new-href: "#join"
+track-title: Only following a parcel?
+track-text: You need no account for that, only the order number from your email.
+track-link: Track a delivery
+track-href: "#track"
+join-title-id: auth-join-title
+join-title: Create your Larchmoor account
+join-lede: It takes a minute. You choose your teas after this step, and nothing is charged until you do.
+join-action: "#join"
+name-id: auth-join-name
+name-label: Your name
+name-help: As it should appear on the parcel.
+name-error: Enter your name, so the courier knows who the box is for.
+name-why: We print it on the box and use it when we write to you, nowhere else.
+join-email-id: auth-join-email
+join-email-help: We send a link to confirm it.
+email-why: For the order confirmations and the dispatch note. We never pass it on.
+join-password-id: auth-join-password
+join-password-label: Choose a password
+join-password-help: Use 12 or more characters. A short sentence works well.
+join-password-error: Your password needs 12 or more characters. Try a short sentence.
+password-min: "12"
+password-why: Only you need it. We store it scrambled and cannot read it back to you.
+strength: "Strength: shows as you type"
+weak: "Strength: weak"
+fair: "Strength: fair"
+good: "Strength: good"
+strong: "Strength: strong"
+letter-id: auth-join-letter
+letter-label: Send me the tasting letter once a month (optional)
+letter-help: Notes on the new harvests. You can stop it from any letter.
+join-submit: Create account
+have-account: Already have an account?
+sign-in-link: Sign in instead
+sign-in-href: "#sign-in"
+reset-title-id: auth-reset-title
+reset-title: Reset your password
+reset-lede: Give us the email address of your account and we send you a link to choose a new password.
+reset-action: "#reset"
+reset-email-id: auth-reset-email
+reset-email-help: The address you signed up with.
+reset-submit: Send the reset link
+next-id: auth-reset-next
+next-title: What happens next
+step-1: Check your inbox.
+step-1-text: The email comes from accounts@larchmoor.example within five minutes. Look in spam if it does not.
+step-2: Open the link within an hour.
+step-2-text: After that it stops working and you can ask for a new one here.
+step-3: Choose a new password.
+step-3-text: You are signed in straight away, and any other device is signed out.
+back-link: Back to sign in
+code-title-id: auth-code-title
+code-title: Enter the code we sent you
+sent-label: Sent by text to the phone ending in
+sent-to: "0418"
+sent-when: At 10:42. The code works for 10 minutes.
+code-action: "#confirm"
+code-id: auth-code
+code-label: Confirmation code
+code-length: "6"
+code-help: 6 digits. Your phone may offer to fill it in.
+code-error: Enter all 6 digits of the code we texted you.
+code-submit: Confirm and sign in
+resend: Send a new code
+resend-action: "#resend"
+other-way: No phone to hand?
+other-link: Get the code by email instead
+other-href: "#by-email"

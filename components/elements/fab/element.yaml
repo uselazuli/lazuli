@@ -1,0 +1,17 @@
+kind: element
+id: fab
+name: Floating action button
+family: actions
+rules: [AO1, AO3, RV2, US3, UR9, UR10, UR11, MR1, MR10]
+tokens: [ink, paper, action, action-ink, line, font-text, weight-display, track-label, case-label, numerals, radius-l, cut, corner, border-w, elev-2, elev-3, inset, control-h, space, surface-2, surface-3, dur-1, dur-2, ease-out, ease-spring]
+slots: [label]
+forms: [extended]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, disabled]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "the measure never takes a pinned control (position: sticky) as the main action, since a pinned bar is usually chrome; the page decides its main action and marks it with data-primary, and the element never carries data-primary itself" }
+    - { rule: RV9, reason: "the measure never takes a pinned control (position: sticky) as the main action, since a pinned bar is usually chrome; the page decides its main action and marks it with data-primary, and the element never carries data-primary itself" }

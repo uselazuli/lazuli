@@ -1,0 +1,20 @@
+<!-- newsletter, waitlist: what the person waits for, when it opens and what it is, then what happens after they leave an address, as the three steps it is. The form is the first step. Nobody is told a place in line: the list is written to all at once when booking opens. The form posts with no script. -->
+<section data-piece="newsletter" data-layout="waitlist" class="newsletter nl-wait" aria-labelledby="nl-wait-title">
+  <div class="nl-wait__frame">
+    <div class="nl-wait__what">
+      <h2 class="nl-wait__title" id="nl-wait-title">{{wait-title}}</h2>
+      <p class="nl-wait__lede">{{wait-lede}}</p>
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{wait-term-1}}</dt><dd><time datetime="{{wait-first-iso}}">{{wait-first}}</time></dd></div><div data-part="pair"><dt>{{wait-term-2}}</dt><dd><time datetime="{{wait-opens-iso}}">{{wait-opens}}</time></dd></div><div data-part="pair"><dt>{{wait-term-3}}</dt><dd>{{wait-size}}</dd></div><div data-part="pair"><dt>{{wait-term-4}}</dt><dd>{{wait-price}}</dd></div></dl>
+    </div>
+    <ol class="nl-wait__steps">
+      <li class="nl-wait__step"><p class="nl-wait__step-title">{{wait-step-1}}</p>
+        <form class="nl-wait__form" action="{{wait-action}}" method="post">
+          <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="{{email-id}}">{{email-label}}</label><span data-part="box"><input data-part="input" id="{{email-id}}" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="{{email-id}}-message"></span><p data-element="field-message" data-form="under" data-state="help" id="{{email-id}}-message" data-error="{{email-error}}" data-success="{{email-success}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+          <button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{wait-send}}</span><span data-part="busy" aria-hidden="true"></span></button>
+        </form>
+      </li>
+      <li class="nl-wait__step"><p class="nl-wait__step-title">{{wait-step-2}}</p><p class="nl-wait__step-text">{{wait-step-2-text}}</p></li>
+      <li class="nl-wait__step"><p class="nl-wait__step-title">{{wait-step-3}}</p><p class="nl-wait__step-text">{{wait-step-3-text}}</p></li>
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,205 @@
+/*
+  episodes, by season: each season opens on an ink rule two lines thick, its name in the display face on the first
+  three of twelve columns with a sentence on what it follows; its episodes run beside it in order on the last eight,
+  each a row with its number, title and guest, length and day in the quiet ink, and a link that plays it at the end.
+  A season with no episode leaves the page. On a phone the season stands over its episodes.
+*/
+[data-layout="seasons"] .eps-sea__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--eps-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="seasons"] .eps-sea__head,
+[data-layout="seasons"] .eps-sea__body,
+[data-layout="seasons"] .eps-sea__season {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+[data-layout="seasons"] .eps-sea__head {
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+[data-layout="seasons"] .eps-sea__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--eps-t3), 3vw, var(--eps-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="seasons"] .eps-sea__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--eps-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="seasons"] .eps-sea__season {
+  align-items: start;
+  padding-block: var(--lz-space) calc(2 * var(--lz-space));
+  border-top: calc(2 * var(--eps-rule)) solid var(--lz-ink);
+}
+
+[data-layout="seasons"] .eps-sea__season:not(:has(li)) {
+  display: none;
+}
+
+[data-layout="seasons"] .eps-sea__label {
+  grid-column: 1 / 4;
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="seasons"] .eps-sea__season-name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--eps-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="seasons"] .eps-sea__season-note {
+  margin: 0;
+  color: var(--eps-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="seasons"] .eps-sea__list {
+  grid-column: 5 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="seasons"] .eps-sea__item {
+  border-bottom: var(--eps-rule) solid var(--lz-line);
+}
+
+[data-layout="seasons"] .eps-sea__item:first-child .eps-sea__episode {
+  padding-top: 0;
+}
+
+[data-layout="seasons"] .eps-sea__episode {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.25 * var(--lz-space));
+  align-items: baseline;
+  padding-block: var(--lz-space);
+}
+
+[data-layout="seasons"] .eps-sea__number {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--eps-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+}
+
+[data-layout="seasons"] .eps-sea__name {
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--eps-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+[data-layout="seasons"] .eps-sea__guest {
+  grid-column: 2;
+  margin: 0;
+}
+
+[data-layout="seasons"] .eps-sea__episode .eps-sea__when {
+  grid-column: 2;
+}
+
+[data-layout="seasons"] .eps-sea__play {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+}
+
+[data-layout="seasons"] .eps-sea__play [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+[data-layout="seasons"] .eps-sea__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--eps-rule)) solid var(--lz-ink);
+  font-size: var(--eps-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="seasons"] .eps-sea__body:not(:has(li)) .eps-sea__empty {
+  display: block;
+}
+
+[data-layout="seasons"] .eps-sea__foot {
+  grid-column: 5 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="seasons"] .eps-sea__title,
+  [data-layout="seasons"] .eps-sea__lede,
+  [data-layout="seasons"] .eps-sea__empty {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="seasons"] .eps-sea__label {
+    grid-column: 1 / 5;
+  }
+
+  [data-layout="seasons"] .eps-sea__list,
+  [data-layout="seasons"] .eps-sea__foot {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="seasons"] .eps-sea__lede {
+    font-size: 1rem;
+  }
+
+  [data-layout="seasons"] .eps-sea__label,
+  [data-layout="seasons"] .eps-sea__list,
+  [data-layout="seasons"] .eps-sea__foot {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="seasons"] .eps-sea__list {
+    margin-top: var(--lz-space);
+  }
+
+  [data-layout="seasons"] .eps-sea__episode {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+
+  [data-layout="seasons"] .eps-sea__play {
+    grid-column: 2;
+    grid-row: auto;
+  }
+}

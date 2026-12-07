@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm sticky column</title>
+<!-- One band of two columns: body > section.band > div.grid > an index column that sticks beside the answers, and
+     the answers column holding seven questions. The sticky column shares its rows with the answers, so it is a part
+     of the band, not chrome over the page: the band reads as its two columns, which share their rows and so make one beat. Were the sticky column dropped, the
+     descent would go on into the answers and read seven sections. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  p, h2, h3, ul { margin: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding: 40px; }
+  .side { position: sticky; top: 0; align-self: start; }
+  .item { height: 60vh; }
+</style></head>
+<body>
+<section class="band"><div class="grid">
+  <div class="side"><h2>Questions</h2><ul><li><a href="#q1">One</a></li><li><a href="#q2">Two</a></li></ul></div>
+  <div class="answers">
+    <div class="item" id="q1"><h3>One?</h3><p>Answer one.</p></div>
+    <div class="item" id="q2"><h3>Two?</h3><p>Answer two.</p></div>
+    <div class="item"><h3>Three?</h3><p>Answer three.</p></div>
+    <div class="item"><h3>Four?</h3><p>Answer four.</p></div>
+    <div class="item"><h3>Five?</h3><p>Answer five.</p></div>
+    <div class="item"><h3>Six?</h3><p>Answer six.</p></div>
+    <div class="item"><h3>Seven?</h3><p>Answer seven.</p></div>
+  </div>
+</div></section>
+</body></html>

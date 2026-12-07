@@ -1,0 +1,129 @@
+# The ten cliche markers and the frozen-look traits, read from the rendered page by the variety measurer
+# (src/measure/variety.mjs). This file is data for that reader, not a rule file: the rule loader skips a file
+# with kind: data. Each marker has an id, a name, what is read, and the numbers the reading uses. A number is
+# written { value, source }; every value here is our claim, fixed before any real page was measured, and never
+# tuned to how a page measures. Definitions are written the same way: a pattern the reading uses (our claim),
+# or a measuring resolution, which is not a cutoff. Colors are read in CIE Lab and LCH, the conversion GR10 uses.
+kind: data
+
+markers:
+  - id: violet-glow
+    name: A violet-to-blue glow behind the first heading on a dark ground
+    reads: >-
+      The ground behind the first heading (the first background color that is not transparent on the heading
+      or an ancestor, else white) is dark, and an element whose box
+      meets the first heading's box (the heading itself, an ancestor, or a layer drawn over or under it, with
+      its ::before and ::after) paints a radial gradient, or a blurred solid color, holding a saturated color in
+      the violet-to-blue hues.
+    numbers:
+      maxGroundLightness: { value: 20, source: "(our claim) CIE L* of the page ground at most this reads as a dark ground" }
+      minChroma: { value: 40, source: "(our claim) LCH chroma of a glow color at least this reads as saturated" }
+      hueFrom: { value: 270, source: "(our claim) LCH hue in degrees where blue starts" }
+      hueTo: { value: 320, source: "(our claim) LCH hue in degrees where violet ends, before magenta" }
+      minAlpha: { value: 0.1, source: "(our claim) a glow color more transparent than this is not counted" }
+
+  - id: masked-dots
+    name: A masked dot or grid background behind the first view
+    reads: >-
+      An element (or its ::before or ::after) that covers a large part of the first view paints a small
+      repeating tile (a gradient or an image, with a background size in px no larger than the tile limit) and
+      is masked (mask-image is set on it or on the element).
+    numbers:
+      maxTilePx: { value: 64, source: "(our claim) a background tile at most this wide and tall reads as a dot or grid pattern" }
+      minCover: { value: 0.25, source: "(our claim) the share of the first view the element covers" }
+
+  - id: pill-hero
+    name: A pill badge above a centered H1, followed by exactly two buttons
+    reads: >-
+      The first H1 is centered in the viewport; a drawn element with text and fully rounded ends (radius at
+      least half its height) sits just above it in the same section; and the section holds exactly two
+      buttons (button elements, or links drawn as buttons) after the H1 within the first view.
+    numbers:
+      maxCenterOffset: { value: 0.05, source: "(our claim) the H1 text center is at most this share of the viewport width from its center" }
+      maxBadgeHeightPx: { value: 48, source: "(our claim) the badge is at most this tall" }
+      maxBadgeGapPx: { value: 64, source: "(our claim) the badge ends at most this far above the H1" }
+    definitions:
+      edgePx: { value: 1, source: "measuring resolution, not a cutoff: box edges and radii read in px may differ by this much from rounding, so the badge's ends and its place above the H1 are compared within it" }
+
+  - id: tilted-product
+    name: A product image under a 3D transform
+    reads: >-
+      A large image (img, video, canvas, svg, or an element painting an image url) whose transform, or an
+      ancestor's, has perspective or turns it out of the screen plane (rotateX, rotateY or a 3D matrix).
+    numbers:
+      minImageAreaPx: { value: 40000, source: "(our claim) the image box is at least this many square px" }
+      minTiltDeg: { value: 2, source: "(our claim) a turn out of the screen plane of at least this many degrees" }
+
+  - id: faded-marquee
+    name: A logo marquee with faded edges
+    reads: >-
+      An endless animation moves an element that holds several images (img, svg or role img), and the moving
+      element or an ancestor up to the first one that clips sideways is masked with a gradient, or paints a
+      gradient to transparent in its ::before or ::after.
+    numbers:
+      minLogos: { value: 4, source: "(our claim) the moving element holds at least this many images" }
+
+  - id: pricing-trio
+    name: Three equal pricing cards with the middle one highlighted
+    reads: >-
+      An element holds exactly three visible children side by side (their tops close), of equal layout width,
+      each showing a price (a currency sign next to a number, or a per month or per year amount); the outer
+      two look the same and the middle one differs in background, border, shadow, outline or transform.
+    numbers:
+      maxRowOffsetPx: { value: 16, source: "(our claim) the tops of the three cards differ by at most this" }
+      maxWidthDiff: { value: 0.05, source: "(our claim) the cards' layout widths differ by at most this share of the widest" }
+    definitions:
+      price: { value: '(?:[$€£¥₹]|R\$)\s?\d|\d(?:[.,]\d+)?\s?(?:€|£|kr|zł)|\/\s?(?:mo|month|yr|year)\b|\bper\s+(?:month|year)\b', flags: i, source: "(our claim) a price is a currency sign next to a number, a number followed by a currency, or a per month or per year amount (/mo, /month, /yr, /year, per month, per year), case ignored" }
+
+  - id: same-entrance
+    name: The same entrance animation on every section
+    reads: >-
+      Every section of the page (each data-piece element, else each section element not inside another)
+      carries an entrance on itself or its first child, and all of them are the same (name or properties, and
+      duration). An entrance is a CSS animation that ends, or a scroll-driven animation, whose keyframes
+      change opacity or transform (translate, scale, rotate), with a duration above zero (a scroll-driven one
+      runs over its scroll range); or a transition of opacity, transform or all with a duration above zero.
+      A transition of any other property, or of zero duration, is not an entrance. Hidden sections are not
+      read.
+    numbers:
+      minSections: { value: 3, source: "(our claim) a page needs at least this many sections for the marker" }
+
+  - id: shimmer-heading
+    name: Shimmer or gradient text on the first heading
+    reads: >-
+      The first heading or an element inside it clips a gradient background to its text (background-clip
+      text), or carries a gradient mask that is animated.
+    numbers: {}
+
+  - id: border-beams
+    name: A border beam on more than one card
+    reads: >-
+      More than one element carries a beam: an endless animation on the element, its ::before or ::after or
+      an absolutely placed child, painting a gradient (background or border image) that is masked or travels
+      a path (mask-image or offset-path set).
+    numbers:
+      minCards: { value: 2, source: "(our claim) more than one card, so at least two" }
+
+  - id: animated-bento
+    name: A bento grid with a different looping animation in most cards
+    reads: >-
+      A grid of cards of unequal sizes where most cards run an endless animation (on the card or inside it)
+      and most of those animations are different from each other.
+    numbers:
+      minCells: { value: 4, source: "(our claim) the grid holds at least this many visible cards" }
+      minSizeRatio: { value: 1.5, source: "(our claim) the largest card is at least this many times the area of the smallest" }
+      mostShare: { value: 0.5, source: "(our claim) most means more than this share, for the looping cards and for the distinct animations among them" }
+
+# The surfaces read for the frozen look: every visible element other than html and body, narrower than a full
+# bleed, of at least the minimum area, drawn as a surface (a background of its own, a border on all four sides,
+# or a shadow).
+frozen:
+  reads: >-
+    The radius of each surface, whether each surface has a hairline border on all four sides, and whether any
+    surface has a shadow.
+  numbers:
+    minSurfaceAreaPx: { value: 10000, source: "(our claim) a box of at least this many square px can be a surface" }
+    maxSurfaceWidth: { value: 0.9, source: "(our claim) a box wider than this share of the viewport is a full bleed band, not a surface" }
+    hairlinePx: { value: 1, source: "(our claim) a border at most this wide is a hairline" }
+  definitions:
+    radiusStepPx: { value: 0.5, source: "measuring resolution, not a cutoff: radii are compared rounded to this step, so sub-pixel layout does not split one radius into two" }

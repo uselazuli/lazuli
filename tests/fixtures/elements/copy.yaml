@@ -1,0 +1,330 @@
+# Synthetic copy for every slot of every element, read by scripts/build-element-fixtures.mjs: <element>: { <slot>: text }.
+button: { label: Book a service }
+icon-button: { label: Save this bike }
+button-group: { label: Booking, first: Reschedule, second: Add a note, third: Cancel booking }
+toggle-button: { label: Text me when ready }
+segmented: { legend: Service, name: service-level, first: Tune-up, first-value: tune-up, second: Full service, second-value: full-service, third: Rebuild, third-value: rebuild }
+fab: { label: Book a repair }
+hold-button: { label: Cancel my booking, hint: Hold for a second to confirm, hint-id: cancel-booking-hint, done: Booking cancelled }
+copy-button: { value: BK-4821-QT, label: Copy code, done: Copied, copied: Booking code copied, failed: "Could not copy. The code is selected, so press Ctrl+C or Cmd+C." }
+field-message: { message-id: email-message, text: "Enter an email address like name@example.com, so we can send the booking confirmation." }
+text-field: { label: Email, field-id: booking-email, message-id: booking-email-message, help: We send the booking confirmation here., error: "Enter an email address like name@example.com, so we can send the booking confirmation.", type: email, autocomplete: email }
+textarea: { label: Notes for the mechanic, field-id: booking-notes, message-id: booking-notes-message, help: "Say what you hear or feel, and since when.", error: "Add a few more words to the notes for the mechanic, at least 12 characters.", min: "12", max: "280", counter-id: booking-notes-count, counter: Up to 280 characters, counter-of: "{count} of {max}", counter-left: "{left} characters left", counter-left-one: "1 character left" }
+search-field: { label: Search parts and repairs, field-id: parts-search, message-id: parts-search-message, help: Try a part name or a booking code., error: Type 2 or more letters to search parts and repairs., minlength: "2", key: / }
+password-field: { label: Password, field-id: account-password, message-id: account-password-message, help: Use 12 or more characters. A short sentence works well., error: Your password needs 12 or more characters. Try a short sentence., autocomplete: new-password, minlength: "12", reveal: Show password }
+number-field: { label: Riders, field-id: booking-riders, message-id: booking-riders-message, help: Up to 8 riders on one booking., error: Riders must be a whole number from 1 to 8., min: "1", max: "8", value: "2", less: Fewer riders, more: More riders }
+code-input: { label: Confirmation code, field-id: booking-code, message-id: booking-code-message, help: Enter the 6-digit code we texted to your phone., error: Enter all 6 digits of the code we texted you., length: "6" }
+select: { label: Service, field-id: booking-service, message-id: booking-service-message, help: Pick the closest one. The mechanic checks the whole bike either way., error: "Choose the service closest to the problem, so we book enough time.", option-1: Tune-up, option-2: Brake service, option-3: Wheel true, option-4: Puncture repair, option-5: Chain and gears, detail-1: About an hour, detail-2: About 45 minutes, detail-3: About 30 minutes, detail-4: About 20 minutes, detail-5: About an hour }
+combobox: { label: Part, field-id: repair-part, message-id: repair-part-message, list-id: repair-part-list, help: "Start typing to pick a part we stock, or describe your own.", error: "Name the part in 3 or more letters, like brake pads.", minlength: "3", empty: No part by that name. Describe it and we will order it in., count: "Parts that match: {n}", option-1: "Brake pads, disc", option-2: "Brake pads, rim", option-3: Brake cable, option-4: "Chain, 11-speed", option-5: "Chain, 12-speed", option-6: "Inner tube, 700c", option-7: "Inner tube, 29 inch", option-8: Tubeless sealant }
+tag-input: { label: What needs fixing, field-id: repair-problems, message-id: repair-problems-message, help: Press Enter after each one. Backspace steps back to the last., error: "Add at least one thing that needs fixing, like squeaky brakes.", name: problems, tag-1: Squeaky brakes, tag-2: Slipping chain, remove: Remove, added: Added, removed: Removed, again: "Already added:" }
+date-field: { label: Drop-off day, field-id: booking-day, message-id: booking-day-message, help: "Any day from Monday to Saturday. We open at 8.", error: Pick a day from Monday to Saturday before the end of March. We are closed on Sundays., min: "2026-12-07", max: "2027-03-31", closed: "0", choose: Choose a drop-off day, previous: Previous month, next: Next month }
+range: { label: Budget for parts, field-id: parts-budget, name: budget, min: "0", max: "400", step: "10", value: "150", value-text: "$150", format: "${n}", label-id: parts-budget-label, name-to: budget-to, from: "100", to: "250", from-label: Lowest spend, to-label: Highest spend, between: "{from} to {to}", window-text: "$100 to $250", tick-1: "$0", tick-2: "$100", tick-3: "$200", tick-4: "$300", tick-5: "$400" }
+dropzone: { title: Drop photos of the problem here, choose: or choose them from your device, title-plain: Choose photos of the problem, field-id: repair-photos, message-id: repair-photos-message, help: "JPG or PNG, up to 10 MB each. A close-up and one of the whole bike help most.", error: "That file was not added. Use JPG or PNG photos of 10 MB or less.", name: photos, accept: "image/jpeg,image/png", max-mb: "10", files-label: Photos to send, remove: Remove, added: "Added:", removed: "Removed:" }
+color-field: { label: Frame colour, field-id: respray-colour, code-id: respray-colour-code, message-id: respray-colour-message, list-id: respray-colour-list, help: Click the swatch to pick a colour for the frame., help-chart: "Pick a paint from our chart, or type the code of any colour.", error: "Type the colour as # and six letters or digits, like #1F4D3A.", name: colour, value: "#1f4d3a", hex-label: Colour code, chips-label: Paints we stock, color-1: "#1f4d3a", color-2: "#b33a2b", color-3: "#e3b23c", color-4: "#2f5d8a", color-5: "#e8e4da", color-6: "#232326", paint-1: Racing green, paint-2: Brick red, paint-3: Mustard, paint-4: Harbour blue, paint-5: Bone white, paint-6: Graphite }
+prompt-field: { label: Ask the workshop, field-id: workshop-question, message-id: workshop-question-message, help: "Ask about a repair, a part or your booking. A photo of the problem helps.", error: That file was not attached. Attach JPG or PNG photos., action: /workshop/questions, name: question, files-name: question-photos, accept: "image/jpeg,image/png", files-label: Attached photos, attach: Attach photos, keys: "Enter sends, Shift+Enter adds a line", keys-touch: "The send key sends, Enter adds a line", send: Send question, remove: Remove, added: "Attached:", removed: "Removed:" }
+checkbox: { label: I agree to the repair terms, name: repair-terms, value: agreed, message-id: repair-terms-message, help: We call you before any work that costs more than the quote., error: "Tick the box to agree to the repair terms, so we can book the work.", legend: Add to the service, all: All three extras, group-name: extras, first: Chain clean and lube, first-value: chain-clean, second: Brake bleed, second-value: brake-bleed, third: Wheel true, third-value: wheel-true }
+radio-group: { legend: Getting the bike back, name: pick-up, first: Collect it from the shop, first-detail: "Free. We are open until 6 pm on weekdays.", first-value: collect, second: Deliver it to my door, second-detail: "$12 within 5 km, the evening it is ready.", second-value: deliver, third: Keep it until the weekend, third-detail: Stored free until Monday morning., third-value: store, message-id: pick-up-message, help: We text you the moment the bike is ready., error: Choose how you want to get the bike back. }
+choice-cards: { legend: "What does the bike need?", name: service, first: Tune-up, first-detail: "Gears and brakes set up, and a safety check of the whole bike.", first-price: "$65", first-time: About an hour, first-value: tune-up, second: Brake service, second-detail: "New pads, fresh fluid and both rotors trued.", second-price: "$48", second-time: "About 45 minutes", second-value: brake-service, third: Wheel true, third-detail: Both wheels straightened and every spoke brought to tension., third-price: "$30", third-time: "About 30 minutes", third-value: wheel-true, message-id: service-message, help: "Not sure? Pick the closest one and tell the mechanic at drop-off.", error: "Choose the service closest to the problem, so we book enough time." }
+switch: { label: Send me service reminders, name: reminders, value: on }
+filter-chip: { legend: Show repairs for, name: repair-type, first: Brakes, first-count: "12", first-value: brakes, second: Gears, second-count: "8", second-value: gears, third: Wheels, third-count: "15", third-value: wheels, fourth: Electric bikes, fourth-count: "4", fourth-value: electric }
+rating: { legend: "How was the repair?", name: repair-rating, word-1: Poor, word-2: Fair, word-3: Good, word-4: Great, word-5: Excellent, none: Not rated yet, clear: No rating, message-id: repair-rating-message, help: Your rating shows on our page with your first name only., error: Choose from one to five stars to rate the repair. }
+callout: { tone-label: "Note:", title: Saturday drop-off is at the side door, body: "From 1 March the front shop closes at noon on Saturdays. Leave the bike at the side door and ring the bell." }
+toast: { region-label: Notifications, close-label: Dismiss, tone-label: "Done:", message: "Your booking moved to Thursday at 10:00.", action: Undo }
+top-banner: { label: Workshop notice, close-label: Dismiss notice, tone-label: "Note:", message: "The workshop is closed from 23 to 27 December, and January bookings are open now.", link: See January slots, href: "#january" }
+progress: { label-id: photo-upload, label: Photos of the damage uploaded, value: "3", max: "5", value-text: "3 of 5" }
+loader: { label: Loading your repair history }
+skeleton: { label: Loading the latest repairs }
+empty-state: { title-id: repairs-empty, title: No repairs booked yet, body: Book a repair and it shows here with its drop-off day and where the work is up to., action: Book a repair, href: "#book" }
+live-dot: { label: Workshop open now }
+badge: { tone: success, text: Ready for pick-up, count: "12", count-label: 12 new bookings, dot-label: New messages from the workshop }
+tag: { text: Disc brakes }
+avatar: { name: Marta Ruiz, initials: MR, src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23c8bba8'/%3E%3Cpath d='M14 96c2-19 16-29 34-29s32 10 34 29z' fill='%232f4a5c'/%3E%3Cpath d='M40 58h16v12a8 8 0 0 1-16 0z' fill='%23a8775a'/%3E%3Cellipse cx='48' cy='42' rx='15' ry='18' fill='%23b98566'/%3E%3Cpath d='M32 40c0-14 7-20 17-20 11 0 16 7 16 18-4-6-11-9-19-9-6 0-10 4-14 11z' fill='%233b2a22'/%3E%3C/svg%3E" }
+kbd: { key-1: Ctrl, key-2: Enter }
+divider: { label: Earlier this week }
+card: { title-id: spring-tune-up, title: Spring tune-up, href: "#spring-tune-up", body: "Gears indexed, brakes set, the chain cleaned and every bolt checked to torque, so the first warm ride feels like a new bike.", meta: "About an hour, $65" }
+stat: { label-id: repair-wait, label: Average wait for a repair, value: "2.5", unit: days, change: Half a day shorter than in October, trend: down }
+price: { currency: $, amount: "65", period: "per tune-up, parts extra" }
+quote: { quote: "My chain had slipped for a month. They found a bent hanger, fixed it the same day and showed me how to check it myself.", name: Marta Ruiz, role: "Rides to work every day, 14 km each way" }
+dialog: {"open":"Move drop-off", "dialog-id":"move-drop-off", "title-id":"move-drop-off-title", "body-id":"move-drop-off-body", "title":"Move your drop-off to Thursday?", "body":"Thursday at 10:00 is free. Your mechanic, the quote and the parts on order stay the same.", "close":"Close", "cancel":"Keep Tuesday", "confirm":"Move to Thursday"}
+drawer: {"open":"Booking details", "drawer-id":"booking-details", "title-id":"booking-details-title", "title":"Tune-up for your commuter", "subtitle":"Booking 2041, made on 2 December", "term-1":"Bike", "value-1":"Steel commuter, 2019", "term-2":"Service", "value-2":"Tune-up and brake bleed", "term-3":"Drop-off", "value-3":"Thursday 4 December, 10:00", "term-4":"Mechanic", "value-4":"Marta Ruiz", "term-5":"Quote", "value-5":"$113", "note":"We call you before any work that costs more than the quote.", "reschedule":"Reschedule", "href":"#reschedule", "done":"Done", "close":"Close"}
+popover: {"open":"Pick-up hours", "popover-id":"pick-up-hours", "title-id":"pick-up-hours-title", "title":"Pick-up hours", "day-1":"Monday to Friday", "hours-1":"8:00 to 18:00", "day-2":"Saturday", "hours-2":"8:00 to 12:00", "day-3":"Sunday", "hours-3":"Closed", "note":"A bike that is ready after closing waits in the locked rack until the morning.", "close":"Close"}
+menu: {"label":"Booking", "menu-id":"booking-actions", "item-1":"Reschedule", "item-2":"Add a note", "item-3":"Copy booking link", "item-4":"Cancel booking"}
+tooltip:
+  trigger: Tubeless ready
+  tip: The tyre seals without an inner tube, so a small thorn no longer means a flat.
+  tip-id: tubeless-tip
+hover-card:
+  name: Marta Ruiz
+  href: "#marta"
+  card-id: marta-card
+  initials: MR
+  src: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23c8bba8'/%3E%3Cpath d='M14 96c2-19 16-29 34-29s32 10 34 29z' fill='%232f4a5c'/%3E%3Cpath d='M40 58h16v12a8 8 0 0 1-16 0z' fill='%23a8775a'/%3E%3Cellipse cx='48' cy='42' rx='15' ry='18' fill='%23b98566'/%3E%3Cpath d='M32 40c0-14 7-20 17-20 11 0 16 7 16 18-4-6-11-9-19-9-6 0-10 4-14 11z' fill='%233b2a22'/%3E%3C/svg%3E
+  role: Wheel builder at the bench since 2017
+  term-1: Works on
+  value-1: Wheels, hubs and tubeless setups
+  term-2: Next free slot
+  value-2: Thursday at 10:00
+code-block:
+  file: book-a-repair.js
+  lang: JavaScript
+  code: |-
+    const booking = await fetch("/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ service: "tune-up", day: "2026-12-10" }),
+    });
+  copy: Copy code
+  done: Copied
+  copied: Code copied
+  failed: Could not copy. The code is selected, so press Ctrl+C or Cmd+C.
+  tabs-label: Ways to book a repair
+  tab-1: book-a-repair.js
+  lang-1: JavaScript
+  tab-1-id: book-js-tab
+  panel-1-id: book-js
+  tab-2: book-a-repair.sh
+  lang-2: Shell
+  tab-2-id: book-curl-tab
+  panel-2-id: book-curl
+  code-2: |-
+    curl -X POST https://workshop.example/api/bookings \
+      -H "Content-Type: application/json" \
+      -d '{"service": "tune-up", "day": "2026-12-10"}'
+logo-tile:
+  name: Lintel
+  src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='48' viewBox='0 0 176 48'%3E%3Cpath d='M4 8h10l14 16-14 16H4l14-16zM40 10h6v22h12v6H40zM64 10h6v28h-6zM76 10h6l10 16V10h6v28h-6L82 22v16h-6zM104 10h20v6h-7v22h-6V16h-7zM130 10h17v6h-11v5h10v6h-10v5h11v6h-17zM153 10h6v22h12v6h-18z'/%3E%3C/svg%3E"
+feature-icon:
+  glyph: clock
+list-item:
+  glyph: route
+  title: Pick-up from your door
+  detail: We collect the bike in the morning and bring it back the same evening.
+  meta: $12
+  href: "#pick-up"
+tabs: { label: About the brake service, tab-1: What we do, tab-1-id: brake-tab-work, panel-1-id: brake-panel-work, panel-1: "New pads, fresh fluid and both rotors trued. The mechanic rides the bike round the yard before calling you, so the lever feels right the first time you pull it.", tab-2: Price, tab-2-id: brake-tab-price, panel-2-id: brake-panel-price, panel-2: "$48 for both wheels, pads extra. We call you before any work that costs more than the quote.", tab-3: Before you come, tab-3-id: brake-tab-before, panel-3-id: brake-panel-before, panel-3: Bring the bike in before ten and it is usually ready the same day. Leave the lights and the bags at home. }
+breadcrumb: { label: You are here, crumb-1: Workshop, href-1: "#workshop", crumb-2: Parts, href-2: "#parts", crumb-3: Brakes, href-3: "#brakes", crumb-4: Hydraulic disc pads, href-4: "#hydraulic-disc-pads" }
+pagination: { label: Repair log pages, page: Page, previous: Previous, previous-href: "#log-page-4", next: Next, next-href: "#log-page-6", first: "1", first-href: "#log-page-1", before: "4", before-href: "#log-page-4", current: "5", current-href: "#log-page-5", after: "6", after-href: "#log-page-6", last: "12", last-href: "#log-page-12", second: "2", second-href: "#log-page-2", third: "3", third-href: "#log-page-3", second-last: "11", second-last-href: "#log-page-11", third-last: "10", third-last-href: "#log-page-10" }
+stepper: { label: Booking steps, done: done, step-1: Choose a service, step-1-href: "#booking-service", step-2: Pick a day, step-2-href: "#booking-day", step-3: Your details, step-4: Confirm the booking }
+navbar: { label: Main, brand: Northgate Bike Works, home-href: "#home", link-1: Repairs, href-1: "#repairs", link-2: Parts, href-2: "#parts", link-3: Workshop hours, href-3: "#hours", link-4: About us, href-4: "#about", action: Book a repair, action-href: "#book" }
+mobile-menu: { open-label: Menu, menu-id: site-menu, title-id: site-menu-title, title: Northgate Bike Works, close-label: Close menu, label: Site, link-1: Repairs, href-1: "#repairs", link-2: Parts, href-2: "#parts", link-3: Workshop hours, href-3: "#hours", link-4: About us, href-4: "#about", action: Book a repair, action-href: "#book" }
+skip-link: { href: "#main-content", text: Skip to main content }
+back-to-top: { href: "#top", text: Back to top }
+context-menu: {"day":"Thu 4 Dec", "time":"10:00", "title":"Tune-up and brake bleed", "title-id":"booking-2041-title", "detail":"Steel commuter, with Marta Ruiz", "hint-id":"booking-2041-hint", "hint":"Right-click the booking or press Shift+F10 for its actions.", "more":"Actions for this booking", "menu-id":"booking-2041-actions", "item-1":"Open booking", "item-2":"Message the mechanic", "item-3":"Copy booking link", "item-4":"Cancel booking"}
+command-palette: {"open":"Search the workshop", "keys":"Control+K Meta+K", "key-1":"Ctrl", "key-2":"K", "mac-key":"Cmd", "dialog-id":"workshop-palette", "label-id":"workshop-palette-label", "input-id":"workshop-palette-input", "list-id":"workshop-palette-list", "label":"Jump to a booking, page or action", "close":"Close", "group-1":"Bookings", "option-1":"Booking 2041, tune-up", "detail-1":"Thursday 10:00", "href-1":"#booking-2041", "option-2":"Booking 2038, brake service", "detail-2":"Monday 8:30", "href-2":"#booking-2038", "group-2":"Pages", "option-3":"Opening hours", "detail-3":"Closed on Sundays", "href-3":"#opening-hours", "option-4":"Price list", "detail-4":"Tune-ups from $65", "href-4":"#price-list", "group-3":"Actions", "option-5":"Book a repair", "detail-5":"Takes 2 minutes", "href-5":"#book", "option-6":"Message the workshop", "detail-6":"Replies the same day", "href-6":"#message", "empty":"Nothing matches. Try a booking number, like 2041.", "count":"Matches: {n}", "keys-help":"Arrow keys move, Enter opens, Escape closes", "enter":"Enter"}
+lightbox: {"label":"Photos from your repair", "viewer":"Repair photos", "dialog-id":"repair-photos-viewer", "src-1":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23d9d1c4'/%3E%3Crect y='690' width='1200' height='210' fill='%23b9ad9b'/%3E%3Ccircle cx='470' cy='430' r='262' fill='%23505a63'/%3E%3Ccircle cx='732.0' cy='430.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='728.0' cy='475.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='716.2' cy='519.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='696.9' cy='561.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='670.7' cy='598.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='638.4' cy='630.7' r='11' fill='%23505a63'/%3E%3Ccircle cx='601.0' cy='656.9' r='11' fill='%23505a63'/%3E%3Ccircle cx='559.6' cy='676.2' r='11' fill='%23505a63'/%3E%3Ccircle cx='515.5' cy='688.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='470.0' cy='692.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='424.5' cy='688.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='380.4' cy='676.2' r='11' fill='%23505a63'/%3E%3Ccircle cx='339.0' cy='656.9' r='11' fill='%23505a63'/%3E%3Ccircle cx='301.6' cy='630.7' r='11' fill='%23505a63'/%3E%3Ccircle cx='269.3' cy='598.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='243.1' cy='561.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='223.8' cy='519.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='212.0' cy='475.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='208.0' cy='430.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='212.0' cy='384.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='223.8' cy='340.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='243.1' cy='299.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='269.3' cy='261.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='301.6' cy='229.3' r='11' fill='%23505a63'/%3E%3Ccircle cx='339.0' cy='203.1' r='11' fill='%23505a63'/%3E%3Ccircle cx='380.4' cy='183.8' r='11' fill='%23505a63'/%3E%3Ccircle cx='424.5' cy='172.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='470.0' cy='168.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='515.5' cy='172.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='559.6' cy='183.8' r='11' fill='%23505a63'/%3E%3Ccircle cx='601.0' cy='203.1' r='11' fill='%23505a63'/%3E%3Ccircle cx='638.4' cy='229.3' r='11' fill='%23505a63'/%3E%3Ccircle cx='670.7' cy='261.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='696.9' cy='299.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='716.2' cy='340.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='728.0' cy='384.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='470' cy='430' r='215' fill='%23707b85'/%3E%3Ccircle cx='470' cy='430' r='170' fill='%23505a63'/%3E%3Ccircle cx='470' cy='430' r='125' fill='%23707b85'/%3E%3Ccircle cx='470' cy='430' r='70' fill='%232d3338'/%3E%3Ccircle cx='470' cy='430' r='26' fill='%23a7b0b8'/%3E%3Cpath d='M760 160 L860 150 L905 420 L960 610 L880 640 L815 430 Z' fill='%232d3338'/%3E%3Ccircle cx='905' cy='600' r='34' fill='%23a7b0b8'/%3E%3Cpath d='M870 120 L870 780' stroke='%23e0a33a' stroke-width='10' stroke-dasharray='34 22'/%3E%3Cpath d='M760 160 L870 150' stroke='%23e0a33a' stroke-width='6'/%3E%3C/svg%3E", "alt-1":"The rear derailleur hanger bent inward, next to a straight edge that shows how far it is out of line", "caption-1":"The bent hanger that made the chain slip", "src-2":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23cfc6b6'/%3E%3Crect y='700' width='1200' height='200' fill='%239c8f7c'/%3E%3Crect x='120' y='690' width='960' height='26' fill='%237d715f'/%3E%3Crect x='250' y='250' width='280' height='420' rx='40' fill='%23686e73'/%3E%3Crect x='280' y='280' width='220' height='300' rx='22' fill='%23332b26'/%3E%3Crect x='378' y='290' width='24' height='280' fill='%23686e73'/%3E%3Ccircle cx='390' cy='610' r='26' fill='%23c9cdd1'/%3E%3Crect x='670' y='250' width='280' height='420' rx='40' fill='%23686e73'/%3E%3Crect x='700' y='280' width='220' height='60' rx='22' fill='%23332b26'/%3E%3Ccircle cx='810' cy='610' r='26' fill='%23c9cdd1'/%3E%3Cpath d='M650 320 L650 600' stroke='%23e0a33a' stroke-width='8' stroke-dasharray='24 18'/%3E%3C/svg%3E", "alt-2":"A brake pad worn almost down to its metal plate, next to a new pad with its full groove", "caption-2":"Old pad and new pad, side by side", "src-3":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23dde3e6'/%3E%3Crect x='150' y='90' width='40' height='760' fill='%232f5d8a'/%3E%3Crect x='1010' y='90' width='40' height='760' fill='%232f5d8a'/%3E%3Crect x='150' y='810' width='900' height='40' fill='%232f5d8a'/%3E%3Ccircle cx='600' cy='450' r='330' fill='none' stroke='%232d3338' stroke-width='46'/%3E%3Ccircle cx='600' cy='450' r='300' fill='none' stroke='%23a7b0b8' stroke-width='14'/%3E%3Cpath d='M637.6 436.3 L900.0 450.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M634.2 470.8 L894.2 508.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M640.0 451.7 L877.2 564.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M623.6 482.3 L849.4 616.7' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M636.3 466.9 L812.1 662.1' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M609.5 488.9 L766.7 699.4' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M627.1 479.5 L714.8 727.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M593.9 489.5 L658.5 744.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M613.7 487.6 L600.0 750.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M579.2 484.2 L541.5 744.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M598.3 490.0 L485.2 727.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M567.7 473.6 L433.3 699.4' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M583.1 486.3 L387.9 662.1' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M561.1 459.5 L350.6 616.7' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M570.5 477.1 L322.8 564.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M560.5 443.9 L305.8 508.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M562.4 463.7 L300.0 450.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M565.8 429.2 L305.8 391.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M560.0 448.3 L322.8 335.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M576.4 417.7 L350.6 283.3' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M563.7 433.1 L387.9 237.9' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M590.5 411.1 L433.3 200.6' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M572.9 420.5 L485.2 172.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M606.1 410.5 L541.5 155.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M586.3 412.4 L600.0 150.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M620.8 415.8 L658.5 155.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M601.7 410.0 L714.8 172.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M632.3 426.4 L766.7 200.6' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M616.9 413.7 L812.1 237.9' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M638.9 440.5 L849.4 283.3' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M629.5 422.9 L877.2 335.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M639.5 456.1 L894.2 391.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Ccircle cx='600' cy='450' r='48' fill='%232d3338'/%3E%3Crect x='190' y='432' width='362' height='36' fill='%232f5d8a'/%3E%3Crect x='648' y='432' width='362' height='36' fill='%232f5d8a'/%3E%3Crect x='560' y='70' width='18' height='70' fill='%23e0a33a'/%3E%3Crect x='622' y='70' width='18' height='70' fill='%23e0a33a'/%3E%3C/svg%3E", "alt-3":"The rear wheel in the truing stand, its rim running straight between the two gauge arms", "caption-3":"The rear wheel, trued to within half a millimetre", "counter":"{n} of {total}", "previous":"Previous photo", "next":"Next photo", "close":"Close"}
+side-nav:
+  label: Service guide
+  overview: How the guide works
+  overview-href: "#guide"
+  group-1: Repairs
+  link-1: Brakes
+  href-1: "#brakes"
+  link-2: Wheels and tubes
+  href-2: "#wheels"
+  link-3: Gears and chain
+  href-3: "#gears"
+  group-2: Booking
+  link-4: Book a repair
+  href-4: "#book"
+  link-5: Pick-up from your door
+  href-5: "#pick-up"
+  group-3: Your account
+  link-6: Invoices
+  href-6: "#invoices"
+  link-7: Saved bikes
+  href-7: "#bikes"
+toc:
+  label: On this page
+  label-id: toc-label
+  item-1: What you need
+  target-1: what-you-need
+  item-2: Truing the wheel
+  target-2: truing
+  item-3: Lateral true
+  target-3: lateral-true
+  item-4: Radial true
+  target-4: radial-true
+  item-5: Checking the tension
+  target-5: tension
+link:
+  text: how we true a wheel
+  href: "#truing"
+image-frame: { picture-src: img/frame-doorway.svg, picture-alt: "The side door of the workshop at dusk, open onto the bench, with two bikes hanging on hooks inside", ratio: "3:2", width: "1200", height: "800", caption: "The side door on Mill Lane stays open until seven on weekdays, so you can leave a bike on the way home.", credit: Drawing by the workshop }
+video-frame: { poster-src: img/tour-poster.svg, video-url: img/workshop-tour.webm, video-type: video/webm, captions-url: img/workshop-tour.en.vtt, captions-lang: en, captions-label: English, play: Play the tour, length: "1:42", caption-id: workshop-tour, caption: "A walk round the workshop: where you leave the bike, how a tune-up runs, and where you pick it up.", fallback: "Download the workshop tour (WebM, 1 minute 42 seconds)" }
+device-frame: { address: northgate-bikes.example/book, screen-src: img/booking-screen.svg, screen-alt: "The booking page of the workshop: a heading, a calendar with two free slots marked and a Book a repair button", phone-src: img/booking-phone.svg, phone-alt: "The booking page of the workshop on a phone: a heading, two free days marked in a calendar and a Book a repair button" }
+table:
+  caption: Repairs booked this month
+  caption-id: repairs-booked
+  sort-note: "Column heads are buttons: choose one to sort by it, again to reverse."
+  sort-rising: ascending
+  sort-falling: descending
+  sort-status: "Sorted by {column}, {order}"
+  col-1: Bike
+  col-1-sort: none
+  col-2: Service
+  col-2-sort: none
+  col-3: Booked
+  col-3-sort: descending
+  col-4: Price
+  col-4-sort: none
+  row-1-col-1: Cargo bike
+  row-1-col-2: Full service
+  row-1-col-3: 10 Dec
+  row-1-col-3-value: 2026-12-10
+  row-1-col-4: $140
+  row-1-col-4-value: "140"
+  row-2-col-1: Gravel bike
+  row-2-col-2: Tune-up
+  row-2-col-3: 9 Dec
+  row-2-col-3-value: 2026-12-09
+  row-2-col-4: $65
+  row-2-col-4-value: "65"
+  row-3-col-1: Steel tourer
+  row-3-col-2: Brake service
+  row-3-col-3: 8 Dec
+  row-3-col-3-value: 2026-12-08
+  row-3-col-4: $48
+  row-3-col-4-value: "48"
+  row-4-col-1: Road bike
+  row-4-col-2: Wheel true
+  row-4-col-3: 4 Dec
+  row-4-col-3-value: 2026-12-04
+  row-4-col-4: $30
+  row-4-col-4-value: "30"
+  row-5-col-1: Kids' bike
+  row-5-col-2: Chain and gears
+  row-5-col-3: 3 Dec
+  row-5-col-3-value: 2026-12-03
+  row-5-col-4: $35
+  row-5-col-4-value: "35"
+  row-6-col-1: Folding bike
+  row-6-col-2: Puncture repair
+  row-6-col-3: 2 Dec
+  row-6-col-3-value: 2026-12-02
+  row-6-col-4: $15
+  row-6-col-4-value: "15"
+definition-list:
+  term-1: Bike
+  detail-1: Steel tourer, 2019, 56 cm frame
+  term-2: Service
+  detail-2: Brake service with new disc pads
+  term-3: Drop-off
+  detail-3: Tuesday 8 December, before 10 am
+  term-4: Ready
+  detail-4: The same day, after 4 pm. We text you when it is.
+  term-5: Quote
+  detail-5: $48, pads extra
+timeline-item:
+  time: 8 Dec, 9:40
+  datetime: 2026-12-08T09:40
+  state: done
+  status: "Done:"
+  title: Brakes bled and new pads fitted
+  detail: Front and rear. The lever now bites at half its travel, and we rode the bike round the yard twice to bed the pads in.
+tree:
+  label: Parts we stock
+  item-1: Brakes
+  item-1-1: Disc brakes
+  item-1-1-1: Disc pads
+  item-1-1-2: Rotors
+  item-1-1-3: Hoses and fluid
+  item-1-2: Rim brakes
+  item-1-2-1: Rim pads
+  item-1-2-2: Brake cables
+  item-2: Drivetrain
+  item-2-1: Chains
+  item-2-2: Cassettes
+  item-2-3: Chainrings
+  item-3: Wheels and tyres
+  item-3-1: Inner tubes
+  item-3-2: Tyres
+  item-4: Lights and locks
+sparkline:
+  label-id: bookings-week
+  label: Bookings this week
+  value: "38"
+  unit: bookings
+  points: 0,22 16.7,24 33.3,17 50,19 66.7,12 83.3,4 100,9
+  end-x: "100"
+  end-y: "9"
+  summary: Up from 29 last week. Saturday was the busiest day, with 9.
+ring-stat:
+  label-id: on-time-repairs
+  label: Repairs ready on the promised day
+  value: "46"
+  max: "50"
+  figure: "92"
+  unit: "%"
+  detail: 46 of 50 bikes this month, three more than in November.
+compare-slider: {"label":"The frame before and after the respray", "field-id":"respray-compare", "before":"Before", "after":"After", "before-src":"img/respray-before.svg", "before-alt":"The steel frame before the respray, its grey paint scratched and spotted with rust", "after-src":"img/respray-after.svg", "after-alt":"The same frame after the respray, in a deep racing green with a clear gloss", "width":"1200", "height":"900", "value":"50", "value-text":"50% before, 50% after", "format":"{before}% before, {after}% after"}
+carousel: {"label":"Bikes we built this season", "track-id":"season-builds", "counter":"{n} of {total}", "slide-1":"1 of 4", "slide-1-src":"img/build-commuter.svg", "slide-1-alt":"A blue steel commuter bike against a workshop wall, a pannier on its rear rack", "slide-1-title":"The commuter, rebuilt", "slide-1-text":"A 1990s steel frame with new wheels, hub gears and a rack that takes two panniers.", "slide-2":"2 of 4", "slide-2-src":"img/build-touring.svg", "slide-2-alt":"An ochre touring bike on a sandy path by the sea, with bags at the front and back", "slide-2-title":"Ready for the coast road", "slide-2-text":"Wide tyres and low gears for a two-week tour with everything carried on the bike.", "slide-3":"3 of 4", "slide-3-src":"img/build-kids.svg", "slide-3-alt":"Two small bikes for children, one red and one yellow, leaning under a shelf", "slide-3-title":"Two bikes for the school run", "slide-3-text":"Brakes sized for small hands and gears set low enough for the hill by the school.", "slide-4":"4 of 4", "slide-4-src":"img/build-cargo.svg", "slide-4-alt":"A green cargo bike with a long wooden box in front of the rider", "slide-4-title":"A cargo bike for the bakery", "slide-4-text":"Hydraulic brakes and a stand that holds 80 kg of bread steady at the kerb.", "width":"1200", "height":"800", "previous":"Previous bike", "next":"Next bike", "pause":"Pause the slides", "play":"Play the slides"}
+marquee: {"title":"Parts we fit every week", "title-id":"parts-makers", "pause":"Pause", "play":"Play", "name-1":"Talve", "logo-1":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='48' viewBox='0 0 165 48'%3E%3Ccircle cx='14' cy='24' r='11' fill='none' stroke='black' stroke-width='6'/%3E%3Cpolygon points='40,10 60,10 60,16 40,16'/%3E%3Cpolygon points='47,16 53,16 53,38 47,38'/%3E%3Cpolygon points='65,38 74,10 80,10 89,38 83,38 77,19 71,38'/%3E%3Cpolygon points='72,27 82,27 82,32 72,32'/%3E%3Cpolygon points='94,10 100,10 100,38 94,38'/%3E%3Cpolygon points='100,32 112,32 112,38 100,38'/%3E%3Cpolygon points='117,10 123,10 129,30 135,10 141,10 132,38 126,38'/%3E%3Cpolygon points='146,10 152,10 152,38 146,38'/%3E%3Cpolygon points='152,10 163,10 163,16 152,16'/%3E%3Cpolygon points='152,21 161,21 161,27 152,27'/%3E%3Cpolygon points='152,32 163,32 163,38 152,38'/%3E%3C/svg%3E", "name-2":"Zenta", "logo-2":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='48' viewBox='0 0 165 48'%3E%3Cpath d='M14 8 L28 24 L14 40 L0 24 Z'/%3E%3Cpolygon points='40,10 60,10 60,16 40,16'/%3E%3Cpolygon points='40,32 60,32 60,38 40,38'/%3E%3Cpolygon points='54,16 60,16 46,32 40,32'/%3E%3Cpolygon points='65,10 71,10 71,38 65,38'/%3E%3Cpolygon points='71,10 82,10 82,16 71,16'/%3E%3Cpolygon points='71,21 80,21 80,27 71,27'/%3E%3Cpolygon points='71,32 82,32 82,38 71,38'/%3E%3Cpolygon points='87,10 93,10 93,38 87,38'/%3E%3Cpolygon points='103,10 109,10 109,38 103,38'/%3E%3Cpolygon points='87,10 93,10 109,38 103,38'/%3E%3Cpolygon points='114,10 134,10 134,16 114,16'/%3E%3Cpolygon points='121,16 127,16 127,38 121,38'/%3E%3Cpolygon points='139,38 148,10 154,10 163,38 157,38 151,19 145,38'/%3E%3Cpolygon points='146,27 156,27 156,32 146,32'/%3E%3C/svg%3E", "name-3":"Kiln", "logo-3":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='48' viewBox='0 0 126 48'%3E%3Cpath d='M14 8 L28 38 L0 38 Z'/%3E%3Cpolygon points='40,10 46,10 46,38 40,38'/%3E%3Cpolygon points='46,21 56,10 63,10 50,25'/%3E%3Cpolygon points='49,22 63,38 56,38 46,27'/%3E%3Cpolygon points='68,10 74,10 74,38 68,38'/%3E%3Cpolygon points='79,10 85,10 85,38 79,38'/%3E%3Cpolygon points='85,32 97,32 97,38 85,38'/%3E%3Cpolygon points='102,10 108,10 108,38 102,38'/%3E%3Cpolygon points='118,10 124,10 124,38 118,38'/%3E%3Cpolygon points='102,10 108,10 124,38 118,38'/%3E%3C/svg%3E", "name-4":"Hewn", "logo-4":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='48' viewBox='0 0 150 48'%3E%3Cpath d='M0 12h28v7H0zM0 25h28v7H0z'/%3E%3Cpolygon points='40,10 46,10 46,38 40,38'/%3E%3Cpolygon points='56,10 62,10 62,38 56,38'/%3E%3Cpolygon points='46,21 56,21 56,27 46,27'/%3E%3Cpolygon points='67,10 73,10 73,38 67,38'/%3E%3Cpolygon points='73,10 84,10 84,16 73,16'/%3E%3Cpolygon points='73,21 82,21 82,27 73,27'/%3E%3Cpolygon points='73,32 84,32 84,38 73,38'/%3E%3Cpolygon points='89,10 95,10 99,28 103,14 107,14 111,28 115,10 121,10 114,38 108,38 105,25 102,38 96,38'/%3E%3Cpolygon points='126,10 132,10 132,38 126,38'/%3E%3Cpolygon points='142,10 148,10 148,38 142,38'/%3E%3Cpolygon points='126,10 132,10 148,38 142,38'/%3E%3C/svg%3E", "name-5":"Vaxt", "logo-5":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='147' height='48' viewBox='0 0 147 48'%3E%3Cpath d='M14 6 L26 20 L14 42 L2 20 Z M14 14 L19 20 L14 30 L9 20 Z' fill-rule='evenodd'/%3E%3Cpolygon points='40,10 46,10 52,30 58,10 64,10 55,38 49,38'/%3E%3Cpolygon points='69,38 78,10 84,10 93,38 87,38 81,19 75,38'/%3E%3Cpolygon points='76,27 86,27 86,32 76,32'/%3E%3Cpolygon points='98,10 104,10 120,38 114,38'/%3E%3Cpolygon points='114,10 120,10 104,38 98,38'/%3E%3Cpolygon points='125,10 145,10 145,16 125,16'/%3E%3Cpolygon points='132,16 138,16 138,38 132,38'/%3E%3C/svg%3E", "news":"This month at the workshop", "news-id":"workshop-news", "line-1":"Brakes bled while you wait", "line-2":"Wheels trued by hand", "line-3":"Free safety check with every service", "line-4":"Open Saturdays until noon", "line-5":"Loan bikes for longer repairs"}
+split-reveal:
+  text: Every bike leaves the stand quieter, cleaner and safer than it came in.
+number-ticker:
+  value: "1,284"
+  label: bikes back on the road this year
+word-swap:
+  lead: Same-week repairs for
+  word-1: road bikes
+  word-2: cargo bikes
+  word-3: the bike you ride every day
+scramble:
+  text: Your bike is ready to collect
+marker:
+  text: a free safety check with every service
+grain:
+  filter-id: "grain-film"
+  tile-id: "grain-film-tile"
+  title: "Built by hand, one wheel at a time"
+  text: "Every wheel is trued on the stand and spun again after a test ride. Bring it in on Monday and ride it home on Wednesday."
+halftone:
+  dot-id: "halftone-dot"
+  screen-id: "halftone-screen"
+  ramp-id: "halftone-ramp"
+  filter-id: "halftone-ink"
+  title: "Spring tune-ups"
+  text: "Brakes, gears and chain checked in one visit, with a written note of what we changed and what can wait until autumn."
+paper-grid:
+  title: "Fitted on paper first"
+  text: "We set your saddle height and reach to the millimetre on paper, then on the bike, and keep the numbers on file for your next fitting."
+mesh:
+  title: "Winter storage"
+  text: "Leave your bike with us from November to March. It comes back cleaned, oiled and with fresh air in both tyres."
+aurora:
+  title: "Night rides start here"
+  text: "Lights fitted while you wait, and a free check of the wiring before the clocks go back."
+beam-lines:
+  title: "Same-day repairs"
+  text: "Flat tyres and snapped cables fixed before closing time when the bike is in by noon."
+chat-bubble: { from: "Workshop assistant", time: "10:42", datetime: "2026-03-14T10:42", text: "Your bike is booked in for a brake service on Saturday at 9. The mechanic will check the rear rotor too, since you said it rubs when you pedal hard.", person: "You", person-time: "10:41", person-datetime: "2026-03-14T10:41", person-text: "Can you fit my bike in this weekend? The rear brake rubs when I pedal hard." }
+thinking: { label: "Thinking", detail: "Checking the parts list for your bike" }
+tool-call: { action: "Checked stock for your brake pads", tool: "parts.lookup", tone: "success", status: "Done", input-label: "Asked for", input: "Disc brake pads for a 2021 gravel bike with 160 mm rotors", output-label: "Found", output: "4 sets in stock at the workshop, $34 a set, fitted the same day" }
+source-chip: { href: "https://parts.example/guides/brake-pad-wear", title: "Brake pad wear guide", host: "parts.example", mark: "P", number: "1" }
+model-picker: { label: "Model", field-id: "assistant-model", name: "model", model-1: "Brisk", value-1: "brisk", note-1: "Short answers in about a second", model-2: "Balanced", value-2: "balanced", note-2: "Most questions, a few seconds", model-3: "Thorough", value-3: "thorough", note-3: "Full repair plans, up to a minute" }
+approval-card: { action: "/bookings/decision", name: "decision", asker: "The workshop assistant asks", title-id: "cancel-booking-title", title: "Cancel Dana's Saturday booking?", consequence-id: "cancel-booking-consequence", warning: "Cannot be undone", consequence: "The 9:00 slot goes back on sale and Dana gets a text saying the booking is off.", term-1: "Booking", detail-1: "Brake service, BK-4821", term-2: "Customer", detail-2: "Dana Reyes", term-3: "When", detail-3: "Saturday, 9:00 to 10:00", keep: "Keep booking", keep-value: "keep", confirm: "Cancel booking", confirm-value: "cancel" }
+sheen:
+  text: every wheel still comes back within the week
+typewriter:
+  text: Tell us what the bike does, and we will tell you what it needs.
+scroll-reveal:
+  title-1: Drop it off
+  text-1: Leave the bike at the bench any weekday from 8. A first check needs no booking.
+  title-2: Hear the quote
+  text-2: We call within two hours with the price and the time it takes, before any work starts.
+  title-3: Ride it home
+  text-3: Collect it the same week, cleaned and tested, with a note of everything we changed.
+parallax-layer:
+  image-src: img/workshop.svg
+  image-alt: Drawing of a bicycle wheel on the back bench of the workshop, with tool boards on the wall behind it
+  caption: The back bench, where every wheel is trued by hand.
+spotlight-surface:
+  title: Bench nights
+  text: Every Thursday from 6 to 9 the back bench is yours. Bring your bike, use our stands and tools, and ask a mechanic when you get stuck.
+accordion:
+  item-1: Do I need to book a service?
+  answer-1: Not for a first look. Bring the bike to the bench any weekday from 8 and a mechanic checks it while you wait, then books the work in if it needs more than ten minutes.
+  item-2: How long will I be without my bike?
+  answer-2: Most services are done the same day if the bike is in before ten. A wheel build or a full strip-down takes two to three days, and we tell you which before you leave.
+  item-3: What if the parts cost more than the quote?
+  answer-3: We call you first. Nothing that costs more than the quote is fitted until you say yes, and you can always take the bike back as it was.

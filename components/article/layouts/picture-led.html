@@ -1,0 +1,35 @@
+<!-- article, the picture first: a wide figure opens the piece across the band with its caption, then the heading on the start side with the opening paragraph and the byline beside it. The text runs at the reading measure in the middle of the band; the table of contents stands on the end side and stays in sight while the text scrolls, marking the part being read with the script. Notes and sources close the piece. On a tablet and a phone the table of contents stands over the text. -->
+<section data-piece="article" data-layout="picture-led" class="art-pl" aria-labelledby="art-pl-title">
+  <article class="art-pl__frame">
+    <figure data-element="image-frame" data-form="caption" data-ratio="16:9" class="art-pl__opening"><div data-part="picture"><img src="{{open-src}}" alt="{{open-alt}}" width="1600" height="900" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{open-caption}}</span> <span data-part="credit">{{fig-credit}}</span></figcaption></figure>
+    <header class="art-pl__head">
+      <h2 class="art-pl__title" id="art-pl-title">{{headline}}</h2>
+      <p class="art-pl__standfirst">{{standfirst}}</p>
+      <p class="art-pl__byline"><span class="art-pl__author">{{author}}</span> <span class="art-pl__role">{{author-role}}</span> <time datetime="{{date}}">{{day}}</time> <span class="art-pl__time">{{minutes}}</span></p>
+    </header>
+    <div class="art-pl__body">
+      <div class="art-pl__story">
+        <h3 class="art-pl__part" id="art-pl-part-1">{{part-1}}</h3>
+        <p class="art-pl__text">{{text-1}}</p>
+        <p class="art-pl__text">{{text-2}}</p>
+        <h3 class="art-pl__part" id="art-pl-part-2">{{part-2}}</h3>
+        <p class="art-pl__text">{{text-3}}<sup class="art-pl__ref"><a href="#art-pl-note-1" id="art-pl-ref-1" aria-describedby="art-pl-notes-title">1</a></sup></p>
+        <p class="art-pl__text">{{text-4}}</p>
+        <figure data-element="image-frame" data-form="caption" data-ratio="3:2" class="art-pl__figure"><div data-part="picture"><img src="{{fig-src}}" alt="{{fig-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{fig-caption}}</span> <span data-part="credit">{{fig-credit}}</span></figcaption></figure>
+        <h3 class="art-pl__part" id="art-pl-part-3">{{part-3}}</h3>
+        <p class="art-pl__text">{{text-5}}<sup class="art-pl__ref"><a href="#art-pl-note-2" id="art-pl-ref-2" aria-describedby="art-pl-notes-title">2</a></sup></p>
+        <figure data-element="quote" data-form="pull" data-size="m" class="art-pl__quote"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+        <p class="art-pl__text">{{text-6}}</p>
+        <h3 class="art-pl__part" id="art-pl-part-4">{{part-4}}</h3>
+        <p class="art-pl__text">{{text-7}}</p>
+        <h3 class="art-pl__part" id="art-pl-part-5">{{part-5}}</h3>
+        <p class="art-pl__text">{{text-8}}<sup class="art-pl__ref"><a href="#art-pl-note-3" id="art-pl-ref-3" aria-describedby="art-pl-notes-title">3</a></sup></p>
+        <p class="art-pl__text">{{text-9}}</p>
+        <p class="art-pl__write">{{write-lead}} <a data-element="link" data-form="underline" href="{{write-href}}">{{write}}</a>.</p>
+        <section class="art-pl__notes" aria-labelledby="art-pl-notes-title"><h3 class="art-pl__end-title" id="art-pl-notes-title">{{notes-title}}</h3><ol class="art-pl__note-list"><li id="art-pl-note-1">{{note-1}} <a href="#art-pl-ref-1">{{back}}</a></li><li id="art-pl-note-2">{{note-2}} <a href="#art-pl-ref-2">{{back}}</a></li><li id="art-pl-note-3">{{note-3}} <a href="#art-pl-ref-3">{{back}}</a></li></ol></section>
+        <section class="art-pl__sources" aria-labelledby="art-pl-sources-title"><h3 class="art-pl__end-title" id="art-pl-sources-title">{{sources-title}}</h3><ul class="art-pl__source-list"><li>{{source-1}}</li><li>{{source-2}}</li><li>{{source-3}}</li></ul></section>
+      </div>
+      <nav data-element="toc" data-form="rail" data-size="m" class="art-pl__toc" aria-labelledby="art-pl-toc-label"><p id="art-pl-toc-label" data-part="label">{{toc-label}}</p><ol data-part="rail"><li><a href="#art-pl-part-1">{{part-1}}</a></li><li><a href="#art-pl-part-2">{{part-2}}</a></li><li><a href="#art-pl-part-3">{{part-3}}</a></li><li><a href="#art-pl-part-4">{{part-4}}</a></li><li><a href="#art-pl-part-5">{{part-5}}</a></li></ol></nav>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,100 @@
+- id: AO1
+  name: Keyboard focus is visible
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Give every element that can take keyboard focus a visible focus indicator. Do not remove the outline without putting a clearly visible one in its place.
+  why: >-
+    A keyboard user finds their place by the focus indicator. When it disappears, the person cannot tell what Enter or Space will act on.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 2.4.7 Focus Visible (level AA). Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.focus-visible
+  when_to_break: >-
+    The norm has no exemption for a missing indicator, and a declared break never waives it. What a designer can vary is how the indicator looks: an outline, a ring, an underline, a color or background change, as long as the change is visible when the element is focused with the keyboard.
+  break_effect: >-
+    No effect is bought by hiding focus. Varying the style changes the brand voice of the page: a thick offset ring reads as bold and technical, a quiet underline as editorial.
+  test: >-
+    The measurer presses Tab through the page, for the first stops only (the report says how many were reached), and compares a picture of each focused element with one taken without focus. Fail for each element where nothing changed. Keyboard operability beyond those first stops is not measured.
+  example: >-
+    A 2 px outline offset by 2 px on links and buttons.
+  counterexample: >-
+    A reset style with outline: none on every link and no replacement.
+
+- id: AO2
+  name: Focus is not hidden by other content
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Make sure a focused element is not entirely covered by content the page itself placed on top, such as a sticky header, a cookie banner or a chat widget. Leave scroll padding so focused elements land clear of fixed bars.
+  why: >-
+    If the focused element sits under a fixed bar, the keyboard user is working blind: the indicator is there, but nobody can see it.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 2.4.11 Focus Not Obscured (Minimum) (level AA): the focused component is not entirely hidden by author-created content. Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.focus-obscured
+  when_to_break: >-
+    The minimum level only fails when the element is entirely hidden, so partly covered is allowed by the norm itself. A declared break never waives it. What a designer can vary is how it is met: scroll-padding-top equal to the sticky bar height, a bar that hides on scroll down, or a non-modal banner the user can dismiss.
+  break_effect: >-
+    No effect is bought by letting a bar cover focus. Varying the bar changes how much screen the page keeps: a bar that retracts frees space at the cost of motion.
+  test: >-
+    For each element reached with Tab, the measurer asks which element is on top at the points of the focused element's box. Fail if all of them are covered by another element that is not part of it. Partly covered passes. Only the first stops are measured.
+  example: >-
+    A sticky header with scroll-padding-top set to its height.
+  counterexample: >-
+    A fixed cookie bar that sits over the last form field when it takes focus.
+
+- id: AO3
+  name: Targets are at least 24 px
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Make clickable and tappable targets at least 24 by 24 CSS px, or, for a smaller target, leave enough space that a 24 px circle centered on it does not intersect another target or the 24 px circle of another undersized target.
+  why: >-
+    Small targets packed together cause mistaken taps for people with tremor, large fingers or a mouse they cannot steady.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 2.5.8 Target Size (Minimum) (level AA): 24 by 24 CSS pixels, with exceptions Spacing, Equivalent, Inline, User agent control and Essential. Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.target-size
+  threshold: { minPx: 24 }
+  when_to_break: >-
+    The norm itself exempts a target with enough spacing around it, a target whose function exists in another conforming control on the page, a link inside a sentence or limited by the line height of its text, a control whose size the browser sets and the page does not change, and a presentation that is essential or legally required. A declared break never waives it. What a designer can vary is how it is met: a larger hit area through padding, more space between small icons, or an equivalent larger control.
+  break_effect: >-
+    No effect is bought by shrinking a target under the norm. Varying the spacing changes density: small icons with generous gaps look light and airy, bigger targets look sturdy.
+  test: >-
+    The measurer lists visible interactive elements smaller than the minimum whose 24 px circle meets another target's box, leaving out links in a sentence, targets that have the spacing around them and controls whose size the browser sets and the author did not change. Fail if any. The Equivalent and Essential exemptions need a person's judgment and are not measured.
+  example: >-
+    Two 16 px icon buttons set 12 px apart, whose 24 px circles do not touch.
+  counterexample: >-
+    Two adjacent 16 px close and open icons with no gap.
+
+- id: AO4
+  name: The page has a title
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Give every page a title element that names the page and tells it apart from the other pages of the site.
+  why: >-
+    The title is the first thing a screen reader announces and the label of the browser tab and of the history. An empty title leaves the person unsure where they landed.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 2.4.2 Page Titled (level A). Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.title
+  when_to_break: >-
+    The norm has no exemption for a missing title, and a declared break never waives it. What a designer can vary is the wording: the order of page name and site name, its length and its tone.
+  break_effect: >-
+    No effect is bought by an empty title. Putting the page name first helps people who scan many tabs, putting the brand first favors recognition.
+  test: >-
+    The measurer reads document.title. Fail if it is empty. It checks that a title exists, not that it describes the page: a person or the agent judges the wording.
+  example: >-
+    "Pricing | Acme".
+  counterexample: >-
+    A page with an empty title element, shown in the tab as its URL.

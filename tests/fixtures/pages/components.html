@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; }
+  header { position: sticky; top: 0; background: #fff; padding: 12px; }
+  .cta { background: #0a6; color: #fff; padding: 8px 16px; border-radius: 6px; }
+  .icon { width: 32px; height: 32px; }
+  .menu { display: none; }
+  .collapsed { height: 0; overflow: hidden; }
+  .skip { position: absolute; left: -9999px; top: 0; }
+  .fixed-wrap { height: 40px; overflow: hidden; }
+  .fixed-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 40px; background: #eee; }
+  /* The sticky bar sits below a spacer, past the wrapper's 20 px clip: only the inherited clip hides it. */
+  .sticky-wrap { height: 20px; overflow: hidden; }
+  .spacer { height: 40px; }
+  .sticky-bar { position: sticky; top: 0; height: 40px; }
+  main { padding: 24px; min-height: 1600px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* A closed off-canvas drawer: moved past the right edge, not hidden. */
+  .drawer { position: fixed; top: 0; right: 0; width: 280px; height: 100vh; transform: translateX(100%); background: #fff; }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav>
+      <a href="/" aria-current="page">Home</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+  <div class="drawer"><a href="/drawer">Drawer link</a></div>
+  <main id="main">
+    <button class="icon"><svg width="16" height="16" aria-hidden="true"><rect width="16" height="16"></rect></svg></button>
+    <a class="cta" href="/start">Start</a>
+    <button>Send</button>
+    <div data-component="card"><h3>Plan</h3><p>Monthly.</p></div>
+    <input type="text" name="email" placeholder="Email">
+    <button disabled>Locked</button>
+    <a href="/later" aria-disabled="true">Later</a>
+    <input type="text" name="phone" aria-invalid="true">
+    <div aria-busy="true">Loading items</div>
+    <div role="alert">Something failed</div>
+    <div role="status">Saved</div>
+    <progress value="40" max="100"></progress>
+    <div class="menu"><button>Hidden</button></div>
+    <div class="collapsed"><button>Clipped</button></div>
+    <div class="fixed-wrap"><div class="fixed-bar"><button>Fixed</button></div></div>
+    <div class="sticky-wrap"><div class="spacer"></div><div class="sticky-bar"><button>Sticky</button></div></div>
+    <button data-component="buy">Get started</button>
+    <input type="submit" value="Send">
+    <input type="submit">
+    <button><img alt="Search" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="16" height="16"></button>
+    <span id="close-label">Close dialog</span><button aria-labelledby="close-label">X</button>
+    <button>Cart<span style="display: none">3</span></button>
+    <button>Menu<span class="sr">open</span></button>
+    <button aria-label="Close menu">Dismiss</button>
+    <span id="save-label">Save draft</span><button aria-labelledby="save-label" aria-label="Store">S</button>
+    <a href="/help" title="Help center"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="8"></circle></svg></a>
+    <button title="Zoom in"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="16" height="16"></button>
+    <button class="many"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>Many</button>
+  </main>
+</body>
+</html>

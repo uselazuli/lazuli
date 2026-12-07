@@ -1,0 +1,40 @@
+<!-- proof, logo wall: a proof sheet of the makers and customers who rely on the business, each logo with what they send and since when, and the rest one link away. The wall says what each name has to do with the business, so it reads as evidence and not as decoration. -->
+<section data-piece="proof" data-layout="logo-wall" class="proof proof-wall" aria-labelledby="proof-wall-title">
+  <div class="proof-wall__frame">
+    <div class="proof-wall__head">
+      <h2 class="proof-wall__title" id="proof-wall-title">{{wall-headline}}</h2>
+      <p class="proof-wall__note">{{wall-note}}</p>
+    </div>
+    <ul class="proof-wall__sheet" role="list">
+      <li class="proof-wall__cell">
+        <span data-element="logo-tile" data-form="mark" data-size="m" role="img" aria-label="{{name-1}}" style="--logo: url(&quot;{{logo-1}}&quot;)"><span data-part="logo"></span><span data-part="name">{{name-1}}</span></span>
+        <p class="proof-wall__since">{{wall-1-since}}</p>
+        <p class="proof-wall__what">{{wall-1-what}}</p>
+      </li>
+      <li class="proof-wall__cell">
+        <span data-element="logo-tile" data-form="mark" data-size="m" role="img" aria-label="{{name-2}}" style="--logo: url(&quot;{{logo-2}}&quot;)"><span data-part="logo"></span><span data-part="name">{{name-2}}</span></span>
+        <p class="proof-wall__since">{{wall-2-since}}</p>
+        <p class="proof-wall__what">{{wall-2-what}}</p>
+      </li>
+      <li class="proof-wall__cell">
+        <span data-element="logo-tile" data-form="mark" data-size="m" role="img" aria-label="{{name-3}}" style="--logo: url(&quot;{{logo-3}}&quot;)"><span data-part="logo"></span><span data-part="name">{{name-3}}</span></span>
+        <p class="proof-wall__since">{{wall-3-since}}</p>
+        <p class="proof-wall__what">{{wall-3-what}}</p>
+      </li>
+      <li class="proof-wall__cell">
+        <span data-element="logo-tile" data-form="mark" data-size="m" role="img" aria-label="{{name-4}}" style="--logo: url(&quot;{{logo-4}}&quot;)"><span data-part="logo"></span><span data-part="name">{{name-4}}</span></span>
+        <p class="proof-wall__since">{{wall-4-since}}</p>
+        <p class="proof-wall__what">{{wall-4-what}}</p>
+      </li>
+      <li class="proof-wall__cell">
+        <span data-element="logo-tile" data-form="mark" data-size="m" role="img" aria-label="{{name-5}}" style="--logo: url(&quot;{{logo-5}}&quot;)"><span data-part="logo"></span><span data-part="name">{{name-5}}</span></span>
+        <p class="proof-wall__since">{{wall-5-since}}</p>
+        <p class="proof-wall__what">{{wall-5-what}}</p>
+      </li>
+      <li class="proof-wall__cell proof-wall__cell--more">
+        <p class="proof-wall__count">{{wall-more-count}}</p>
+        <a data-element="link" data-form="underline" class="proof-wall__more" href="{{wall-more-href}}">{{wall-more-label}}</a>
+      </li>
+    </ul>
+  </div>
+</section>

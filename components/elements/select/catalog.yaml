@@ -1,0 +1,21 @@
+# Synthetic copy for the slots of the select, shown by lazuli show-catalog. label names the field; field-id and
+# message-id are the ids of the select and of its field message, one pair per field on a page; help shows under it;
+# error replaces help when the page marks the choice invalid, and names the field and the fix. option-1 to option-5
+# are the choices (the text is the value); detail-1 to detail-5 are the quiet second line of each choice in the
+# styled form's list, drawn from an attribute (the native form, and the styled form where base-select is missing,
+# show the name alone).
+label: Service
+field-id: booking-service
+message-id: booking-service-message
+help: Pick the closest one. The mechanic checks the whole bike either way.
+error: Choose the service closest to the problem, so we book enough time.
+option-1: Tune-up
+option-2: Brake service
+option-3: Wheel true
+option-4: Puncture repair
+option-5: Chain and gears
+detail-1: About an hour
+detail-2: About 45 minutes
+detail-3: About 30 minutes
+detail-4: About 20 minutes
+detail-5: About an hour

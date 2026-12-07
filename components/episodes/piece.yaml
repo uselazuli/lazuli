@@ -1,0 +1,30 @@
+id: episodes
+name: Episodes
+effect: The visitor sees which episode is newest, who is on it and how long it runs, and plays it when they choose, never before.
+hypothesis: CH30
+rules: [AO1, AO3, AP4, RV2, TR1, US3, UR9, UR10, CR9, CR10, CR11]
+tokens: [action, border-w, case-label, font-display, font-text, ink, line, numerals, paper, scale, space, surface-1, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, latest-label, e-1-number, e-1-title, e-1-guest, e-1-about, e-1-href, e-1-play, e-1-duration, e-1-length, e-1-date, e-1-day, earlier-title, e-2-number, e-2-title, e-2-guest, e-2-href, e-2-play, e-2-duration, e-2-length, e-2-date, e-2-day, e-3-number, e-3-title, e-3-guest, e-3-href, e-3-play, e-3-duration, e-3-length, e-3-date, e-3-day, e-4-number, e-4-title, e-4-guest, e-4-href, e-4-play, e-4-duration, e-4-length, e-4-date, e-4-day, e-5-number, e-5-title, e-5-guest, e-5-href, e-5-play, e-5-duration, e-5-length, e-5-date, e-5-day, e-6-number, e-6-title, e-6-guest, e-6-href, e-6-play, e-6-duration, e-6-length, e-6-date, e-6-day, empty, feed-href, feed]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an episodes rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an episodes rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "TR1 at 390 only, in the full phone column: in its 350px box the lines on what the newest episode covers read 39.2 characters per line over 5 lines (38.2 over 6 lines in Portuguese), under the 45-character floor; at 768 and 1440 they keep to 45 to 90, and the floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not an episodes rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an episodes rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR6, reason: "UR6 is not an episodes rule; the fixture page holds only this band, its map gives the climax to the heading at 25% of the page, and the largest type is the number of the newest episode, which leads the list at 55 to 57%: the band peaks on the newest episode by design" }
+variants: []
+layouts:
+  - id: default
+    name: Newest first, then the list
+    elements: [button, link]
+    variants: []
+  - id: seasons
+    name: Grouped by season
+    elements: [link]
+    variants: []
+  - id: video
+    name: A filmed series
+    elements: [video-frame, link]
+    variants: []

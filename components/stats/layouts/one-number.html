@@ -1,0 +1,15 @@
+<!-- stats, one number: the band says one figure and says it large, with the sentence of what it counts under it and its source beside that; the other figures follow in one plain sentence each, under a rule, every one with its source in brackets, so one figure leads and the rest are read as its context, never as a row of equal numbers. -->
+<section data-piece="stats" data-layout="one-number" class="sts-one" aria-labelledby="stats-one-title">
+  <div class="sts-one__frame">
+    <h2 class="sts-one__title" id="stats-one-title">{{one-title}}</h2>
+    <p class="sts-one__figure"><data value="{{lead-value}}">{{lead-figure}}</data></p>
+    <p class="sts-one__what">{{lead-what}}</p>
+    <p class="sts-one__source"><span class="sts__source-label">{{source-label}}</span> {{lead-source}}</p>
+    <ul class="sts-one__more" role="list">
+      <li><strong class="sts-one__also"><data value="{{stat-1-value}}">{{stat-1-figure}}</data></strong> {{stat-1-what}} <span class="sts-one__cite">({{stat-1-source}})</span></li>
+      <li><strong class="sts-one__also"><data value="{{stat-2-value}}">{{stat-2-figure}}</data></strong> {{stat-2-what}} <span class="sts-one__cite">({{stat-2-source}})</span></li>
+      <li><strong class="sts-one__also"><data value="{{stat-3-value}}">{{stat-3-figure}}</data></strong> {{stat-3-what}} <span class="sts-one__cite">({{stat-3-source}})</span></li>
+    </ul>
+    <p class="sts-one__foot">{{method}} <a data-element="link" data-form="underline" href="{{report-href}}">{{report}}</a></p>
+  </div>
+</section>

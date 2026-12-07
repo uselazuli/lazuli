@@ -1,0 +1,20 @@
+<!-- how-it-works, staircase: the four steps go down the band like stairs, each one a column lower and further along than the one before, so the order reads from the top left to the bottom right before a word is read. Each step has a drawing of what happens, when, what the person does and how, and what they get. The heading stands at the top of the stairs, with the whole time, the action and the price beside it over the last step; on a phone they stand under the stairs, where the reading ends. -->
+<section data-piece="how-it-works" data-layout="staircase" class="hiw-stair" aria-labelledby="how-it-works-staircase-title">
+  <div class="hiw-stair__frame">
+    <div class="hiw-stair__head">
+      <h2 class="hiw-stair__title" id="how-it-works-staircase-title">{{headline}}</h2>
+      <p class="hiw-stair__lede">{{lede}}</p>
+    </div>
+    <ol class="hiw-stair__steps">
+      <li class="hiw-stair__step"><figure data-element="image-frame" data-form="ratios" data-ratio="4:3"><div data-part="picture"><img src="{{step-1-src}}" alt="{{step-1-alt}}" width="800" height="600" loading="lazy" decoding="async"></div></figure><p class="hiw-stair__when"><time datetime="{{step-1-iso}}">{{step-1-when}}</time></p><h3 class="hiw-stair__do">{{step-1-do}}</h3><p class="hiw-stair__how">{{step-1-detail}}</p><p class="hiw-stair__get"><span class="hiw-stair__get-label">{{get-label}}</span> {{step-1-get}}</p></li>
+      <li class="hiw-stair__step"><figure data-element="image-frame" data-form="ratios" data-ratio="4:3"><div data-part="picture"><img src="{{step-2-src}}" alt="{{step-2-alt}}" width="800" height="600" loading="lazy" decoding="async"></div></figure><p class="hiw-stair__when"><time datetime="{{step-2-iso}}">{{step-2-when}}</time></p><h3 class="hiw-stair__do">{{step-2-do}}</h3><p class="hiw-stair__how">{{step-2-detail}}</p><p class="hiw-stair__get"><span class="hiw-stair__get-label">{{get-label}}</span> {{step-2-get}}</p></li>
+      <li class="hiw-stair__step"><figure data-element="image-frame" data-form="ratios" data-ratio="4:3"><div data-part="picture"><img src="{{step-3-src}}" alt="{{step-3-alt}}" width="800" height="600" loading="lazy" decoding="async"></div></figure><p class="hiw-stair__when"><time datetime="{{step-3-iso}}">{{step-3-when}}</time></p><h3 class="hiw-stair__do">{{step-3-do}}</h3><p class="hiw-stair__how">{{step-3-detail}}</p><p class="hiw-stair__get"><span class="hiw-stair__get-label">{{get-label}}</span> {{step-3-get}}</p></li>
+      <li class="hiw-stair__step"><figure data-element="image-frame" data-form="ratios" data-ratio="4:3"><div data-part="picture"><img src="{{step-4-src}}" alt="{{step-4-alt}}" width="800" height="600" loading="lazy" decoding="async"></div></figure><p class="hiw-stair__when"><time datetime="{{step-4-iso}}">{{step-4-when}}</time></p><h3 class="hiw-stair__do">{{step-4-do}}</h3><p class="hiw-stair__how">{{step-4-detail}}</p><p class="hiw-stair__get"><span class="hiw-stair__get-label">{{get-label}}</span> {{step-4-get}}</p></li>
+    </ol>
+    <div class="hiw-stair__foot">
+      <p class="hiw-stair__total">{{total}}</p>
+      <p class="hiw-stair__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="hiw-stair__price">{{price-note}}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hover lift</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  /* A hover lift (the box leaves its read place while it runs) and a focus ring that fades in. */
+  .lift { padding: 16px 32px; font: inherit; color: #fff; background: #0b5cad; border: 0; outline: none; box-shadow: 0 0 0 0 transparent; transition: transform 300ms ease-out, box-shadow 250ms ease-out; }
+  .lift:hover { transform: translateY(-2px); }
+  .lift:focus { box-shadow: 0 0 0 4px #f0b400; }
+</style>
+</head>
+<body>
+<button class="lift" type="button">Lift</button>
+</body>
+</html>

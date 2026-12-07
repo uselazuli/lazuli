@@ -1,0 +1,21 @@
+<!-- articles, in a line: each piece is offered by one sentence taken from it, set in the display face as a quotation, with its title as the link and its date and reading time under it. A reader chooses by how a piece sounds as well as what it says. The pieces run in two columns that read down from a laptop up and in one on a phone. When nothing is published a line says so in place of the list. -->
+<section data-piece="articles" data-layout="lines" class="arts-line" aria-labelledby="articles-lines-title">
+  <div class="arts-line__frame">
+    <div class="arts-line__head">
+      <h2 class="arts-line__title" id="articles-lines-title">{{lines-title}}</h2>
+      <p class="arts-line__lede">{{lines-lede}}</p>
+    </div>
+    <div class="arts-line__body">
+      <ol class="arts-line__list" role="list">
+        <li class="arts-line__item"><figure data-element="quote" data-form="pull" data-size="s" class="arts-line__quote"><blockquote data-part="text"><p>{{a1-line}}</p></blockquote><figcaption data-part="source"><span data-part="name"><a data-element="link" data-form="underline" href="{{a1-href}}">{{a1-title}}</a></span> <span data-part="role"><time datetime="{{a1-date}}">{{a1-day}}</time> <span class="arts-line__time">{{a1-minutes}}</span></span></figcaption></figure></li>
+        <li class="arts-line__item"><figure data-element="quote" data-form="pull" data-size="s" class="arts-line__quote"><blockquote data-part="text"><p>{{a2-line}}</p></blockquote><figcaption data-part="source"><span data-part="name"><a data-element="link" data-form="underline" href="{{a2-href}}">{{a2-title}}</a></span> <span data-part="role"><time datetime="{{a2-date}}">{{a2-day}}</time> <span class="arts-line__time">{{a2-minutes}}</span></span></figcaption></figure></li>
+        <li class="arts-line__item"><figure data-element="quote" data-form="pull" data-size="s" class="arts-line__quote"><blockquote data-part="text"><p>{{a3-line}}</p></blockquote><figcaption data-part="source"><span data-part="name"><a data-element="link" data-form="underline" href="{{a3-href}}">{{a3-title}}</a></span> <span data-part="role"><time datetime="{{a3-date}}">{{a3-day}}</time> <span class="arts-line__time">{{a3-minutes}}</span></span></figcaption></figure></li>
+        <li class="arts-line__item"><figure data-element="quote" data-form="pull" data-size="s" class="arts-line__quote"><blockquote data-part="text"><p>{{a4-line}}</p></blockquote><figcaption data-part="source"><span data-part="name"><a data-element="link" data-form="underline" href="{{a4-href}}">{{a4-title}}</a></span> <span data-part="role"><time datetime="{{a4-date}}">{{a4-day}}</time> <span class="arts-line__time">{{a4-minutes}}</span></span></figcaption></figure></li>
+        <li class="arts-line__item"><figure data-element="quote" data-form="pull" data-size="s" class="arts-line__quote"><blockquote data-part="text"><p>{{a5-line}}</p></blockquote><figcaption data-part="source"><span data-part="name"><a data-element="link" data-form="underline" href="{{a5-href}}">{{a5-title}}</a></span> <span data-part="role"><time datetime="{{a5-date}}">{{a5-day}}</time> <span class="arts-line__time">{{a5-minutes}}</span></span></figcaption></figure></li>
+        <li class="arts-line__item"><figure data-element="quote" data-form="pull" data-size="s" class="arts-line__quote"><blockquote data-part="text"><p>{{a6-line}}</p></blockquote><figcaption data-part="source"><span data-part="name"><a data-element="link" data-form="underline" href="{{a6-href}}">{{a6-title}}</a></span> <span data-part="role"><time datetime="{{a6-date}}">{{a6-day}}</time> <span class="arts-line__time">{{a6-minutes}}</span></span></figcaption></figure></li>
+      </ol>
+      <p class="arts-line__empty">{{empty}}</p>
+      <p class="arts-line__foot"><a data-element="link" data-form="underline" href="{{archive-href}}">{{archive}}</a></p>
+    </div>
+  </div>
+</section>

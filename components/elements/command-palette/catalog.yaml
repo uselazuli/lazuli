@@ -1,0 +1,44 @@
+# Synthetic copy for the slots of the command palette, shown by lazuli show-catalog. open is the trigger's text;
+# keys is its aria-keyshortcuts (remove it and the shortcut is off, WCAG 2.1.4), key-1 and key-2 the keycaps shown on
+# the trigger (mac-key takes the place of key-1 on Apple systems); the keycaps and keys-help show only with the
+# script, since only the script makes them true. label names the search field; close names the close button;
+# dialog-id, label-id, input-id and list-id are ids, one set per palette on a page. group-1 to group-3 name the
+# groups of options; option-1 to option-6 are the options, each with a detail and the address it opens (href-1 to
+# href-6). empty is shown and said when nothing matches; count is said a moment after typing ({n} is the number of
+# matches); enter is the keycap at the end of the active option.
+open: Search the workshop
+keys: Control+K Meta+K
+key-1: Ctrl
+key-2: K
+mac-key: Cmd
+dialog-id: workshop-palette
+label-id: workshop-palette-label
+input-id: workshop-palette-input
+list-id: workshop-palette-list
+label: Jump to a booking, page or action
+close: Close
+group-1: Bookings
+option-1: Booking 2041, tune-up
+detail-1: Thursday 10:00
+href-1: "#booking-2041"
+option-2: Booking 2038, brake service
+detail-2: Monday 8:30
+href-2: "#booking-2038"
+group-2: Pages
+option-3: Opening hours
+detail-3: Closed on Sundays
+href-3: "#opening-hours"
+option-4: Price list
+detail-4: Tune-ups from $65
+href-4: "#price-list"
+group-3: Actions
+option-5: Book a repair
+detail-5: Takes 2 minutes
+href-5: "#book"
+option-6: Message the workshop
+detail-6: Replies the same day
+href-6: "#message"
+empty: Nothing matches. Try a booking number, like 2041.
+count: "Matches: {n}"
+keys-help: Arrow keys move, Enter opens, Escape closes
+enter: Enter

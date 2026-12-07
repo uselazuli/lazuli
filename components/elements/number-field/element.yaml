@@ -1,0 +1,21 @@
+kind: element
+id: number-field
+name: Number field
+family: inputs
+rules: [AO1, AO3, AR1, RV2, XR1, XR3, XR5, UR9, UR10, UR11, UR12, CR4, MR1, MR10]
+tokens: [ink, paper, action, line, font-text, weight-text, weight-display, track-label, case-label, numerals, radius-s, cut, corner, border-w, inset, control-h, space, surface-1, surface-2, surface-3, dur-1, dur-2, ease-out]
+uses: [field-message]
+slots: [label, field-id, message-id, help, error, min, max, value, less, more]
+forms: [steppers]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, disabled, read-only, invalid]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one field alone has no composition to measure (empty space is all leftover around one field)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one field alone has no composition to measure (no block can lead when the field is the only block)" }
+    - { rule: PA11, reason: "a field takes input and is not an action, so a page holding only it shows no main action; the main action of a form is its solid submit button" }
+    - { rule: RV9, reason: "a field takes input and is not an action, so a page holding only it shows no main action; the main action of a form is its solid submit button" }
+    - { rule: TC5, reason: "the longest text on a page holding one field is its field message, supporting text set a step under body text on purpose so it ranks under the label and the value; the field's own text stays at body size" }

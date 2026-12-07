@@ -1,0 +1,44 @@
+# Synthetic copy for every slot of the faq section, shown by lazuli show-catalog: an outdoor heated pool answering the
+# questions swimmers ask before they come. qN is a question and aN its answer in full; the topics layout sorts them
+# under topic-1 to topic-3, and the top-three layout answers q1 to q3 in full and lists q4 to q6 under more-title.
+# ask-lead and ask-text say what to do when the question is not here; phone and ask-action are the two ways to ask.
+# ask-or and ask-write carry the written way inside the accordion's sentence, so it starts in lower case.
+headline: Before you swim at Brindle Lido
+lede: The questions the front desk hears most, each answered in full. If yours is not here, ring us; we answer the phone from 6:30.
+index-label: Questions on this page
+q1: Do I need to book a swim?
+a1: "On weekends and in school holidays, yes: sessions sell out by Friday. On weekdays the early swim from 6:30 to 9:00 is walk-in, and you pay at the gate."
+q2: How warm is the water?
+a2: "We heat the pool to 24°C from April to October. The board at the gate shows the reading taken at opening, and the same reading is on the home page by 7."
+q3: Can children swim on their own?
+a3: "From 11, after a short swim test with a lifeguard on their first visit. Children under 11 swim with an adult who stays in the water with them."
+q4: What should I bring?
+a4: "A towel, a padlock or a £1 coin for the lockers, and flip-flops for the poolside. Goggles and swim caps are on sale at the desk."
+q5: Can I get in without steps?
+a5: "Yes. A ramp runs from the gate to the poolside, there is a hoist at the shallow end, and the accessible changing room has a bench and a shower seat."
+q6: What happens if it rains?
+a6: "We stay open in rain. We close the pool only for thunder or lightning, and if we close during your session we refund it or move it to another day, as you prefer."
+ask-lead: Not answered here?
+ask-text: The front desk answers the phone every day from 6:30 to 20:00 on
+phone-href: "tel:+441632960418"
+phone: 01632 960418
+ask-href: "#ask-the-desk"
+ask-action: Write to the front desk
+ask-or: or you can
+ask-write: write to the front desk
+topics-label: Topics
+topic-1: Booking and the weather
+topic-2: In the water
+topic-3: Getting in and what to bring
+search-title: Ask the lido a question
+search-action: "/search"
+search-label: Search every answer
+search-min: "2"
+search-key: /
+search-error: Type at least two letters to search.
+search-help: Searches the answers on this page and the pool rules.
+search-submit: Search
+most-label: Asked most this season
+top-title: Three answers that cover most visits
+top-lede: Most people who ring us ask one of these. The rest of the questions are under them.
+more-title: Other questions

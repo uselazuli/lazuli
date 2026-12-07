@@ -1,0 +1,20 @@
+# With no script the two pictures stand side by side, each whole with its tag, and the slider is not shown.
+kind: element
+id: compare-slider
+name: Compare slider
+family: media
+rules: [AO1, AO3, AR1, RV2, XR1, MR1, MR10]
+tokens: [action, action-ink, border-w, case-label, control-h, corner, cut, dur-1, ease-out, ease-spring, elev-1, font-text, ink, paper, radius-l, radius-s, space, surface-2, track-label, weight-display, weight-text]
+slots: [label, field-id, before, after, before-src, before-alt, after-src, after-alt, width, height, value, value-text, format]
+forms: [before-after]
+sizes: []
+states: [default, hover, focus-visible, pressed]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "one compare slider shows two pictures and takes a value; it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "one compare slider shows two pictures and takes a value; it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one compare slider alone has no composition to measure (scale contrast)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one compare slider alone has no composition to measure (no block can lead when its own parts are the only blocks)" }

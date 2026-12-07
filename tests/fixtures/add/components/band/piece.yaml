@@ -1,0 +1,17 @@
+id: band
+name: Band
+effect: One closing line asks for the action.
+hypothesis: CH4
+rules: [UR1, UR3]
+tokens: [paper, action, action-ink, font-display]
+slots: [title, action-label, action-href]
+defaults: {}
+expected:
+  fail: []
+  hint: []
+variants:
+  - id: band-loud
+    breaks: UR3
+    effect: The "one" price of $49 reads first.
+    check: "check-design on the page (UR3 at level break)"
+    measured_by: [UR3]

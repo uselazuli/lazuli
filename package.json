@@ -1,0 +1,13 @@
+{
+  "name": "@uselazuli/cli",
+  "version": "1.2.0",
+  "type": "module",
+  "bin": { "lazuli": "bin/lazuli.mjs" },
+  "files": ["bin/", "src/", "rules/", "skills/", "agents/", "templates/", "components/", "policy/", "CHANGELOG.md"],
+  "engines": { "node": ">=22.1" },
+  "scripts": { "test": "node --test \"tests/**/*.test.mjs\"", "smoke": "node scripts/smoke-real-sites.mjs" },
+  "dependencies": { "playwright-core": "^1.65.1", "yaml": "^2.9.1" },
+  "repository": { "type": "git", "url": "git+https://github.com/uselazuli/lazuli.git" },
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}

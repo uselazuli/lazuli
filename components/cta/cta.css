@@ -1,0 +1,165 @@
+/*
+  cta: the one place the page asks for something, a band set between other sections. The statement asks, one step
+  below the hero headline; under its end on wide screens (under it on narrow ones) one line says what to send and
+  the one filled button names what the visitor gets. The band keeps its own block padding and stands on a grey ground
+  rule, the family's floor, so it never takes a whole view.
+  Type steps on a 1.333 scale from 1rem (the hero's scale): 1, 2.369, 3.157, 4.209 rem.
+*/
+section[data-piece="cta"] {
+  --cta-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --cta-rule: var(--lz-line);
+  --cta-quiet: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  /* The heading is set a shade off the ink so the button, not the heading, is the strongest mark (RV9). A heavier
+     display weight adds ink to the heading, so the shade lightens by 10 points per 100 of weight above 400, at most
+     20 (85% of the ink at 400, 65% from 600). */
+  --cta-heading: color-mix(in oklab, var(--lz-ink) calc(85% - clamp(0%, (var(--lz-weight-display) - 400) * 0.1%, 20%)), var(--lz-paper));
+  box-sizing: border-box;
+  padding: clamp(calc(4 * var(--lz-space)), 9vw, calc(8 * var(--lz-space))) var(--cta-gutter) clamp(calc(3 * var(--lz-space)), 6vw, calc(5 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+section[data-piece="cta"] *,
+section[data-piece="cta"] *::before {
+  box-sizing: border-box;
+}
+
+.cta__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  border-bottom: var(--lz-border-w) solid var(--cta-rule);
+}
+
+.cta__eyebrow {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  position: relative;
+  margin: 0 0 calc(1.5 * var(--lz-space));
+  padding-left: calc(2.5rem + 0.75 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cta__eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 2.5rem;
+  height: 0.1875rem;
+  background: var(--lz-action);
+}
+
+.cta__title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  color: var(--cta-heading);
+  font-size: 4.209rem;
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  /* The look's display tracking, never tighter than -0.02em, the tracking the lines were drawn at (so they
+     break as drawn). */
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* What to send and the action that sends it, seated together under the end of the statement. */
+.cta__next {
+  grid-column: 9 / -1;
+  grid-row: 3;
+  min-width: 0;
+  margin-top: calc(1.5 * var(--lz-space));
+}
+
+.cta__note {
+  max-width: 40ch;
+  margin: 0 0 calc(1.25 * var(--lz-space));
+  color: var(--cta-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.cta__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 5rem;
+  padding: var(--lz-space) calc(2.5 * var(--lz-space));
+  text-align: center;
+  border-radius: var(--lz-radius-s);
+  background: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Hover and pressed shift the fill toward the ink, one step and then two. */
+.cta__action:hover {
+  background: color-mix(in oklab, var(--lz-action) 82%, var(--lz-ink));
+}
+
+.cta__action:active {
+  background: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  transform: translateY(0.0625rem);
+}
+
+.cta__action:focus-visible,
+.cta__link:focus-visible {
+  outline: 0.1875rem solid var(--lz-ink);
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 64rem) {
+  .cta__eyebrow,
+  .cta__title,
+  .cta__next {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .cta__title {
+    font-size: 3.157rem;
+  }
+
+  .cta__next {
+    margin-top: calc(2 * var(--lz-space));
+  }
+
+  .cta__action {
+    display: inline-flex;
+    width: auto;
+    min-height: 4.5rem;
+    min-width: 20rem;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 40rem) {
+  .cta__title {
+    font-size: 2.369rem;
+    line-height: 1.2;
+  }
+
+  .cta__action {
+    min-width: 0;
+    min-height: 3.75rem;
+  }
+}

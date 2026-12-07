@@ -1,0 +1,37 @@
+id: catalog
+name: Catalog
+effect: The visitor finds what they want on a menu or a shelf and knows its price, what is in it and whether they can have it, whether the list holds three things or three hundred.
+hypothesis: CH32
+rules: [AP1, AP5, RV2, TR1, CR9, CR10, CR11, CR12, CR13, CW8]
+tokens: [border-w, font-display, font-text, ink, line, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, key-label, mark-1, mark-1-says, mark-2, mark-2-says, mark-3, mark-3-says, part-1, part-1-when, dish-1-name, currency, dish-1-price, dish-1-desc, dish-1-marks, dish-2-name, dish-2-price, dish-2-desc, dish-2-marks, dish-3-name, dish-3-price, dish-3-desc, dish-3-marks, dish-4-name, dish-4-price, dish-4-desc, dish-4-marks, empty-part, part-2, part-2-when, dish-5-name, dish-5-price, dish-5-desc, dish-5-marks, dish-6-name, dish-6-price, dish-6-desc, dish-6-marks, dish-7-name, dish-7-price, dish-7-desc, dish-7-marks, dish-8-name, dish-8-price, dish-8-desc, dish-8-marks, part-3, part-3-when, dish-9-name, dish-9-price, dish-9-desc, dish-9-marks, dish-10-name, dish-10-price, dish-10-desc, dish-10-marks, dish-11-name, dish-11-price, dish-11-desc, dish-11-marks, allergens, allergens-href, allergens-link]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a catalog rule, and it reads the same main action search as RV9: a menu or a list is read, not acted on, and a page opening on it takes its action from its header or another band; on the fixture page that holds only this band it reads No main action was detected in the first view, at 1440, 768 and 390" }
+    - { rule: RV9, reason: "RV9 is not a catalog rule, and the catalog holds no action on purpose: a menu or a list is read, not acted on, and a page opening on it takes its action from its header or another band; on the fixture page that holds only this band it reads No main action was detected in the first view, at 1440, 768 and 390" }
+    - { rule: TR1, widths: [390], reason: "TR1 at 390 only, in the full phone column: in its 350px box the lede reads 34.5 and the allergen note 40.8 characters per line over 4 lines in the default (36.4 over 5 lines each in Portuguese), and the card's allergen note 40.8 over 4 lines, under the 45-character floor (by size, shelf and list keep to the range); at 768 and 1440 they keep to 45 to 90, and the floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not a catalog rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a catalog rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Menu in sections
+    elements: [price, link]
+    variants: []
+  - id: card
+    name: The card
+    elements: [price, link]
+    variants: []
+  - id: by-size
+    name: Drinks by size
+    elements: [table]
+    variants: []
+  - id: shelf
+    name: The shelf
+    elements: [image-frame, price, pagination]
+    variants: []
+  - id: list
+    name: The list
+    elements: [table, pagination]
+    variants: []

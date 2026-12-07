@@ -1,0 +1,154 @@
+/*
+  faq, search first: the heading and the search open the band on a first ground that runs the width of the frame,
+  the heading at the third step of the scale over the search box, the box as wide as a typed question needs and the
+  search button beside it on the label's line. Under that ground the label of the list in the label voice, then the
+  questions asked most in three columns from a laptop up (one on a tablet and a phone), each question an h3 in
+  the display face over its answer in full, standing on the look's line, so the list reads as a page of answers and
+  not as a row of cards. What to do when neither has the answer closes the band.
+*/
+[data-layout="search-first"] .faq-find__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--faq-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="search-first"] .faq-find__head {
+  grid-column: 1 / -1;
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  padding: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+  margin-bottom: var(--lz-space);
+}
+
+[data-layout="search-first"] .faq-find__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--faq-t2), 2.6vw, var(--faq-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+/* The form is a grid of the field's three rows (label, box, message) and two columns: the field shares its rows
+   with the form, so the button stands in the box's row, beside the box and centered on it, whatever the label's
+   size. On a phone the button falls under the field. */
+[data-layout="search-first"] .faq-find__search {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) auto;
+  grid-template-rows: auto auto auto;
+  justify-content: start;
+  column-gap: calc(0.75 * var(--lz-space));
+  row-gap: 0;
+  margin: 0;
+}
+
+[data-layout="search-first"] .faq-find__search [data-element="search-field"] {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  max-inline-size: none;
+}
+
+[data-layout="search-first"] .faq-find__search > [data-element="button"] {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+}
+
+@media (max-width: 40rem) {
+  [data-layout="search-first"] .faq-find__search {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+  }
+
+  [data-layout="search-first"] .faq-find__search > [data-element="button"] {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
+    margin-block-start: calc(0.5 * var(--lz-space));
+  }
+}
+
+[data-layout="search-first"] .faq-find__most {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="search-first"] .faq-find__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--faq-gap);
+  row-gap: calc(1.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="search-first"] .faq-find__item {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: var(--faq-rule) solid var(--lz-line);
+}
+
+[data-layout="search-first"] .faq-find__q {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--faq-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="search-first"] .faq-find__a {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="search-first"] .faq-find__ask {
+  grid-column: 1 / 9;
+  max-width: 56ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="search-first"] .faq-find__ask-lead {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+/* The cut shape where corner-shape is missing: the ground is squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-layout="search-first"] .faq-find__head {
+      border-radius: 0;
+    }
+  }
+}
+
+@media (max-width: 64rem) {
+  [data-layout="search-first"] .faq-find__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="search-first"] .faq-find__ask {
+    grid-column: 1 / -1;
+  }
+}
+

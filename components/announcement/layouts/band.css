@@ -1,0 +1,62 @@
+/*
+  announcement, band: the top banner element grown into a band. The mark of its tone at the reading edge, the
+  heading at a step of the display face, the two sentences and the link under it at the reading measure, and the
+  dismiss button (added by the element's script) at the far end of the heading's line. The band keeps the action
+  ground of the element and its fade when dismissed, and nothing in it loops.
+  Below 40rem the sentences run under the mark as well, so a phone line keeps a reading measure.
+*/
+[data-layout="band"].announcement-band {
+  padding: 0;
+}
+
+[data-layout="band"] [data-element="top-banner"] {
+  grid-template-columns: calc(1.125 * var(--lz-scale) * 1em) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "mark title close"
+    ". message .";
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: clamp(var(--lz-space), 3vw, calc(2 * var(--lz-space)));
+  padding-inline: clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space))) clamp(calc(0.5 * var(--lz-space)), 2vw, calc(1.5 * var(--lz-space)));
+}
+
+[data-layout="band"] [data-element="top-banner"] > [data-part="mark"] {
+  grid-area: mark;
+  inline-size: calc(1.125 * var(--lz-scale) * 1em);
+  block-size: calc(1.125 * var(--lz-scale) * 1em);
+  margin-block-start: 0.1em;
+}
+
+[data-layout="band"] .announcement-band__title {
+  grid-area: title;
+  max-width: 36ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="band"] [data-element="top-banner"] > [data-part="message"] {
+  grid-area: message;
+  margin-block-start: 0;
+}
+
+[data-layout="band"] [data-element="top-banner"] > [data-part="close"] {
+  grid-area: close;
+}
+
+@media (max-width: 40rem) {
+  [data-layout="band"] [data-element="top-banner"] {
+    grid-template-areas:
+      "mark title close"
+      "message message message";
+    padding-inline: var(--lz-space) calc(0.5 * var(--lz-space));
+  }
+
+  [data-layout="band"] [data-element="top-banner"] > [data-part="message"] {
+    font-size: 0.9375rem;
+  }
+}

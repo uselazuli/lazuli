@@ -1,0 +1,346 @@
+/* Mobile menu. A "Menu" button (two strokes of unequal length and the word, so it never relies on the icon alone)
+   that opens the site's navigation as a modal dialog: the page behind is inert, focus stays inside (Tab and
+   Shift+Tab wrap), Escape, the close button or a click on the backdrop close it, and focus goes back to the button.
+   It opens with no script through the invoker commands (commandfor, command="show-modal"); mobile-menu.js falls back
+   to showModal() where those are missing, keeps aria-expanded and data-state in step, and closes the menu when one of
+   its links is taken. The current page is marked by the family's thick rule on the reading edge of its row.
+   Forms: sheet (the default: a sheet from the bottom edge, on the thumb's side of a phone, large rows and the main
+   action at its foot) and fullscreen (the menu takes the whole screen, the links in the display face at a large step,
+   entering one after another by the look's stagger). */
+[data-element="mobile-menu"] {
+  display: inline-block;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+
+/* The button that opens it. */
+[data-element="mobile-menu"] > [data-part="open"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75) var(--lz-space);
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] > [data-part="open"] > svg,
+[data-element="mobile-menu"] [data-part="close"] > svg {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="mobile-menu"] > [data-part="open"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="mobile-menu"] > [data-part="open"]:active,
+[data-element="mobile-menu"] > [data-part="open"][aria-expanded="true"] {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="mobile-menu"] :is(a, button):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The panel: a modal dialog. sheet rises from the bottom edge, as wide as a phone at most, its top corners as round
+   as the look's large radius, a token edge on top and the look's top elevation. */
+[data-element="mobile-menu"] > [data-part="panel"] {
+  position: fixed;
+  inset: auto 0 0 0;
+  box-sizing: border-box;
+  inline-size: min(100%, 34rem);
+  max-inline-size: 100%;
+  max-block-size: 88dvh;
+  margin: 0 auto;
+  /* Clear of a phone's rounded corners and home bar: the safe-area insets (0 where there are none). */
+  padding-block: calc(var(--lz-space) * 0.5) calc(var(--lz-space) * 1.5 + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--lz-space) * 1.25 + env(safe-area-inset-left, 0px)) calc(var(--lz-space) * 1.25 + env(safe-area-inset-right, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  border-block-end: 0;
+  border-start-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  border-start-end-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  box-shadow: var(--lz-elev-3);
+  color: var(--lz-ink);
+  opacity: 0;
+  translate: 0 100%;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="mobile-menu"] > [data-part="panel"][open] {
+  display: grid;
+  gap: var(--lz-space);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="mobile-menu"] > [data-part="panel"][open] {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+[data-element="mobile-menu"] > [data-part="panel"]::backdrop {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="mobile-menu"] > [data-part="panel"][open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="mobile-menu"] > [data-part="panel"][open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The head: a grip that says the sheet came up from the edge, the site's name, the close button. */
+[data-element="mobile-menu"] [data-part="head"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-block-start: calc(var(--lz-space) * 0.75);
+}
+[data-element="mobile-menu"][data-form="sheet"] [data-part="head"] {
+  position: relative;
+}
+[data-element="mobile-menu"][data-form="sheet"] [data-part="head"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: calc(var(--lz-space) * 2.5);
+  block-size: calc(max(1px, var(--lz-border-w)) * 3);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: var(--lz-line);
+  translate: -50% 0;
+}
+[data-element="mobile-menu"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="mobile-menu"] [data-part="close"] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--lz-control-h);
+  block-size: var(--lz-control-h);
+  margin: 0;
+  margin-inline-end: calc(var(--lz-space) * -0.5);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="mobile-menu"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The rows: as tall as a control, divided by the look's line; the current page in full ink with the thick rule on
+   its reading edge. */
+[data-element="mobile-menu"] nav > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="mobile-menu"] nav > ul > li + li {
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="mobile-menu"] nav a {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) + var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] nav a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a:active {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  box-shadow: inset calc(var(--lz-border-w) * 3) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a[aria-current="page"]:dir(rtl) {
+  box-shadow: inset calc(var(--lz-border-w) * -3) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a:focus-visible {
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The main action at the foot: a full-width solid button. */
+[data-element="mobile-menu"] [data-part="action"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline: var(--lz-space);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration: none;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] [data-part="action"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="mobile-menu"] [data-part="action"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* fullscreen: the whole screen, the links large in the display face, entering one after another. */
+[data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"] {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.75 + env(safe-area-inset-top, 0px)) calc(var(--lz-space) * 2 + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--lz-space) * 1.5 + env(safe-area-inset-left, 0px)) calc(var(--lz-space) * 1.5 + env(safe-area-inset-right, 0px));
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"][open] {
+    translate: 0 0;
+  }
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav {
+  align-self: center;
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav > ul > li + li {
+  border-block-start: 0;
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a {
+  min-block-size: calc(var(--lz-control-h) * 1.5);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.15;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a[aria-current="page"] {
+  box-shadow: inset calc(var(--lz-border-w) * 4) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a[aria-current="page"]:dir(rtl) {
+  box-shadow: inset calc(var(--lz-border-w) * -4) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(2) > a {
+  transition-delay: 0s, 0s, var(--lz-stagger), var(--lz-stagger);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(3) > a {
+  transition-delay: 0s, 0s, calc(var(--lz-stagger) * 2), calc(var(--lz-stagger) * 2);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(n + 4) > a {
+  transition-delay: 0s, 0s, calc(var(--lz-stagger) * 3), calc(var(--lz-stagger) * 3);
+}
+@starting-style {
+  [data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"][open] nav a {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+[data-element="mobile-menu"][data-form="fullscreen"] [data-part="action"] {
+  justify-self: start;
+  min-inline-size: min(100%, 16rem);
+}
+
+/* The cut look where corner-shape is missing: the small parts are squared, the sheet's top corners too. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="mobile-menu"] :is([data-part="open"], [data-part="close"], [data-part="action"], [data-part="panel"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the menu fades in and out over the shortest duration, nothing slides, the rows come together. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="mobile-menu"] > [data-part="panel"],
+  [data-element="mobile-menu"] > [data-part="panel"][open] {
+    translate: none !important;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete !important;
+  }
+  [data-element="mobile-menu"] > [data-part="panel"] nav a {
+    translate: none !important;
+    transition: none !important;
+  }
+  [data-element="mobile-menu"] > [data-part="open"],
+  [data-element="mobile-menu"] [data-part="close"],
+  [data-element="mobile-menu"] [data-part="action"] {
+    transition: none !important;
+  }
+}

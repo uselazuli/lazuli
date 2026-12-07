@@ -1,0 +1,159 @@
+/*
+  proof, logo wall: the head on the left, the sheet on the right. The sheet is a proof sheet of logo tiles with
+  the look's line between the cells (the gaps show the line color under them, so every cell is ruled on all sides
+  without a box of its own). Under each logo, since when and what the name has to do with the business; the last
+  cell counts the rest and links to the full list. Three columns wide, two on a tablet, one row per name on a phone
+  with the logo beside its two lines. Type steps on the look's scale.
+*/
+section[data-piece="proof"][data-layout="logo-wall"] {
+  --wall-t1: calc(1rem * var(--lz-scale));
+  --wall-t2: calc(var(--wall-t1) * var(--lz-scale));
+  --wall-t3: calc(var(--wall-t2) * var(--lz-scale));
+  --wall-t4: calc(var(--wall-t3) * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="logo-wall"] .proof-wall__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="logo-wall"] .proof-wall__head {
+  align-self: start;
+  min-width: 0;
+}
+
+[data-layout="logo-wall"] .proof-wall__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--wall-t3), 4vw, var(--wall-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="logo-wall"] .proof-wall__note {
+  max-width: 48ch;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The sheet: the line color shows through the gaps, so each cell is ruled all round. */
+[data-layout="logo-wall"] .proof-wall__sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: max(1px, var(--lz-border-w));
+  min-width: 0;
+  margin: 0;
+  padding: max(1px, var(--lz-border-w));
+  list-style: none;
+  background: var(--lz-line);
+}
+
+[data-layout="logo-wall"] .proof-wall__cell {
+  line-height: 1.5;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  padding: calc(1.25 * var(--lz-space)) calc(1.25 * var(--lz-space)) calc(1.75 * var(--lz-space));
+  background: var(--lz-paper);
+}
+
+[data-layout="logo-wall"] .proof-wall__cell [data-element="logo-tile"] {
+  margin-bottom: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="logo-wall"] .proof-wall__since {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="logo-wall"] .proof-wall__what {
+  max-width: 30ch;
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The last cell: the rest, counted in the display face, and the link to all of them. */
+[data-layout="logo-wall"] .proof-wall__cell--more {
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+  background: var(--lz-surface-1);
+}
+
+[data-layout="logo-wall"] .proof-wall__count {
+  align-self: end;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--wall-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="logo-wall"] .proof-wall__more {
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="logo-wall"] .proof-wall__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="logo-wall"] .proof-wall__title {
+    max-width: 20ch;
+  }
+
+  [data-layout="logo-wall"] .proof-wall__sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A phone: one row per name, the logo beside its two lines. */
+@media (max-width: 40rem) {
+  [data-layout="logo-wall"] .proof-wall__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="logo-wall"] .proof-wall__cell {
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--lz-space);
+    padding: var(--lz-space);
+  }
+
+  [data-layout="logo-wall"] .proof-wall__cell [data-element="logo-tile"] {
+    grid-row: 1 / span 2;
+    width: 100%;
+    margin: 0;
+  }
+
+  [data-layout="logo-wall"] .proof-wall__cell--more {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+}

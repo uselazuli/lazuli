@@ -1,0 +1,11 @@
+<!-- testimonial, quote with result: the result leads, as one figure with its source, and the rider's words under it say what that figure meant to her. -->
+<section data-piece="testimonial" class="testimonial testimonial--result" aria-labelledby="testimonial-result-title">
+  <div class="testimonial-result">
+    <h2 class="testimonial-result__label" id="testimonial-result-title">{{result-label}}</h2>
+    <div class="testimonial-result__figure">
+      <div data-element="stat" data-form="figure" data-size="l" data-trend="{{result-trend}}" role="group" aria-labelledby="{{result-stat-id}}"><p data-part="label" id="{{result-stat-id}}">{{result-stat-label}}</p><p data-part="value"><span data-part="number">{{result-value}}</span> <span data-part="unit">{{result-unit}}</span></p><p data-part="change"><svg data-part="trend" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="up" d="M2 12l4.5-4.5 3 3L14 6M10.5 6H14v3.5"/><path data-part="down" d="M2 4l4.5 4.5 3-3L14 10M10.5 10H14V6.5"/><path data-part="flat" d="M2 8h11M10 5l3 3-3 3"/></svg><span data-part="change-text">{{result-change}}</span></p></div>
+      <p class="testimonial-result__source">{{result-source}}</p>
+    </div>
+    <figure data-element="quote" data-form="pull" data-size="m"><blockquote data-part="text"><p>{{result-quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{result-name}}</span> <span data-part="role">{{result-role}}</span></figcaption></figure>
+  </div>
+</section>

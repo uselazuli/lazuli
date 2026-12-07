@@ -1,0 +1,20 @@
+<!-- how-it-works: the steps of the service as one ordered list of ruled rows, in the order the person meets them. Each row reads across: the step's number, when it happens, what the person does and a sentence on how, then, set apart under its own label, what they get from it. The heading, the one action and the price stand beside the list, and the list ends on the whole time door to door. -->
+<section data-piece="how-it-works" class="hiw" aria-labelledby="how-it-works-title">
+  <div class="hiw__frame">
+    <div class="hiw__head">
+      <h2 class="hiw__title" id="how-it-works-title">{{headline}}</h2>
+      <p class="hiw__lede">{{lede}}</p>
+      <p class="hiw__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="hiw__price">{{price-note}}</p>
+    </div>
+    <div class="hiw__path">
+      <ol class="hiw__steps">
+        <li class="hiw__step"><p class="hiw__when"><time datetime="{{step-1-iso}}">{{step-1-when}}</time></p><h3 class="hiw__do">{{step-1-do}}</h3><p class="hiw__how">{{step-1-detail}}</p><p class="hiw__get"><span class="hiw__get-label">{{get-label}}</span> {{step-1-get}}</p></li>
+        <li class="hiw__step"><p class="hiw__when"><time datetime="{{step-2-iso}}">{{step-2-when}}</time></p><h3 class="hiw__do">{{step-2-do}}</h3><p class="hiw__how">{{step-2-detail}}</p><p class="hiw__get"><span class="hiw__get-label">{{get-label}}</span> {{step-2-get}}</p></li>
+        <li class="hiw__step"><p class="hiw__when"><time datetime="{{step-3-iso}}">{{step-3-when}}</time></p><h3 class="hiw__do">{{step-3-do}}</h3><p class="hiw__how">{{step-3-detail}}</p><p class="hiw__get"><span class="hiw__get-label">{{get-label}}</span> {{step-3-get}}</p></li>
+        <li class="hiw__step"><p class="hiw__when"><time datetime="{{step-4-iso}}">{{step-4-when}}</time></p><h3 class="hiw__do">{{step-4-do}}</h3><p class="hiw__how">{{step-4-detail}}</p><p class="hiw__get"><span class="hiw__get-label">{{get-label}}</span> {{step-4-get}}</p></li>
+      </ol>
+      <p class="hiw__total">{{total}}</p>
+    </div>
+  </div>
+</section>

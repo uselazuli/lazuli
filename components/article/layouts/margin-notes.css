@@ -1,0 +1,218 @@
+/*
+  article, notes in the margin: the heading and the opening paragraph take the first eight of twelve columns, and the
+  table of contents stands on the last four beside them. Under them the text runs on the first seven columns at the
+  reading measure and the margin holds the last four: each note sits beside the paragraph that calls it, at the top of
+  that paragraph, in the quiet ink and a smaller size under a short rule, its number in the display face matching the
+  raised number in the line. The figure runs across the text and the margin. The sources close the piece. On a phone
+  each note falls under its paragraph, set in from the start edge on a rule, and the table of contents stands over
+  the text.
+*/
+[data-layout="margin-notes"] .art-mn__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--art-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="margin-notes"] .art-mn__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+  align-items: start;
+  margin-bottom: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space)));
+}
+
+[data-layout="margin-notes"] .art-mn__title,
+[data-layout="margin-notes"] .art-mn__standfirst,
+[data-layout="margin-notes"] .art-mn__byline {
+  grid-column: 1 / 9;
+}
+
+[data-layout="margin-notes"] .art-mn__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--art-t3), 4vw, var(--art-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="margin-notes"] .art-mn__standfirst {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--art-t1);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+[data-layout="margin-notes"] .art-mn__byline {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  margin: 0;
+  color: var(--art-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="margin-notes"] .art-mn__author {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="margin-notes"] .art-mn__toc {
+  grid-column: 9 / -1;
+  grid-row: 1 / span 3;
+  align-self: end;
+}
+
+[data-layout="margin-notes"] .art-mn__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  font-size: var(--art-read);
+}
+
+[data-layout="margin-notes"] .art-mn__body > * {
+  grid-column: 1 / 8;
+}
+
+[data-layout="margin-notes"] .art-mn__pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+[data-layout="margin-notes"] .art-mn__part {
+  margin: calc(2 * var(--lz-space)) 0 calc(0.75 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--art-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="margin-notes"] .art-mn__part:first-child {
+  margin-top: 0;
+}
+
+[data-layout="margin-notes"] .art-mn__text {
+  grid-column: 1 / 8;
+  max-width: var(--art-line);
+  margin: 0 0 var(--lz-space);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+[data-layout="margin-notes"] .art-mn__note {
+  grid-column: 9 / -1;
+  display: block;
+  margin: 0;
+  padding-top: calc(0.5 * var(--lz-space));
+  border-top: var(--art-rule) solid var(--lz-line);
+  color: var(--art-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="margin-notes"] .art-mn__note-n {
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+}
+
+[data-layout="margin-notes"] .art-mn__note:target {
+  color: var(--lz-ink);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="margin-notes"] .art-mn__figure {
+  grid-column: 1 / -1;
+  max-inline-size: none;
+  margin-block: calc(1.5 * var(--lz-space)) calc(2 * var(--lz-space));
+  font-size: 1rem;
+}
+
+[data-layout="margin-notes"] .art-mn__quote {
+  margin-block: calc(1.5 * var(--lz-space)) calc(2 * var(--lz-space));
+  font-size: 1rem;
+}
+
+[data-layout="margin-notes"] .art-mn__write {
+  margin: var(--lz-space) 0 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="margin-notes"] .art-mn__sources {
+  margin-top: calc(2.5 * var(--lz-space));
+  padding-top: var(--lz-space);
+  border-top: calc(2 * var(--art-rule)) solid var(--lz-ink);
+  font-size: 0.9375rem;
+}
+
+[data-layout="margin-notes"] .art-mn__end-title {
+  margin: 0 0 calc(0.5 * var(--lz-space));
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="margin-notes"] .art-mn__source-list {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding-inline-start: calc(1.5 * var(--lz-space));
+  color: var(--art-quiet);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="margin-notes"] .art-mn__title,
+  [data-layout="margin-notes"] .art-mn__standfirst,
+  [data-layout="margin-notes"] .art-mn__byline {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="margin-notes"] .art-mn__toc {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: var(--lz-space);
+  }
+
+  [data-layout="margin-notes"] .art-mn__body > *,
+  [data-layout="margin-notes"] .art-mn__text {
+    grid-column: 1 / 9;
+  }
+
+  [data-layout="margin-notes"] .art-mn__pair {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="margin-notes"] .art-mn__figure {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="margin-notes"] .art-mn__standfirst {
+    font-size: var(--art-read);
+  }
+
+  [data-layout="margin-notes"] .art-mn__body > *,
+  [data-layout="margin-notes"] .art-mn__text,
+  [data-layout="margin-notes"] .art-mn__pair {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="margin-notes"] .art-mn__note {
+    grid-column: 2 / -1;
+    margin-bottom: calc(1.25 * var(--lz-space));
+  }
+}

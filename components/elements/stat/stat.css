@@ -1,0 +1,95 @@
+/* Stat. One figure with what it counts and how it moved. It stands on the edge of a ruler: a baseline of the line
+   color and border weight with graduations above it every half em and a longer one every 2.5 em, the vernacular of a measure rather than a
+   decoration. The label reads first (the tracking and case of the look), then the figure in the display face with the
+   look's numerals, the unit beside it in the text face on the same baseline, then the change in words. The mark
+   before the change (a line rising, falling or level, data-trend up, down or flat, set by the trend slot) only repeats
+   the words: a fall can be good news, so the mark is in a quiet ink and never takes a color of praise or alarm. Sizes s, m, l step the figure along the
+   type scale of the look. */
+[data-element="stat"] {
+  --stat-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.35);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 24rem;
+  margin: 0;
+  padding-block-start: calc(var(--lz-space) * 0.75 + 0.75em);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+/* The figure form: the ruler edge above it. */
+[data-element="stat"][data-form="figure"] {
+  background:
+    repeating-linear-gradient(to right, var(--lz-line) 0 max(1px, var(--lz-border-w)), transparent max(1px, var(--lz-border-w)) 2.5em) top left / 100% 0.75em no-repeat,
+    repeating-linear-gradient(to right, var(--lz-line) 0 max(1px, var(--lz-border-w)), transparent max(1px, var(--lz-border-w)) 0.5em) top left / 100% 0.45em no-repeat,
+    linear-gradient(var(--lz-line), var(--lz-line)) top left / 100% max(1px, var(--lz-border-w)) no-repeat;
+}
+[data-element="stat"][data-size="s"] {
+  --stat-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 0.875rem;
+}
+[data-element="stat"][data-size="l"] {
+  --stat-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 1.125rem;
+}
+[data-element="stat"] > p {
+  margin: 0;
+}
+[data-element="stat"] > [data-part="label"] {
+  max-inline-size: 22em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-wrap: balance;
+}
+[data-element="stat"] > [data-part="value"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.3em;
+  line-height: 1.2;
+}
+[data-element="stat"] [data-part="number"] {
+  min-inline-size: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--stat-figure);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+[data-element="stat"] [data-part="unit"] {
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 1.125em;
+}
+[data-element="stat"] > [data-part="change"] {
+  display: flex;
+  align-items: baseline;
+  column-gap: 0.45em;
+  max-inline-size: 22em;
+  color: color-mix(in oklab, var(--lz-ink) 84%, var(--lz-paper));
+  text-wrap: pretty;
+}
+[data-element="stat"] [data-part="trend"] {
+  flex: none;
+  align-self: center;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  fill: none;
+  stroke: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="stat"] [data-part="trend"] > path {
+  display: none;
+}
+[data-element="stat"][data-trend="up"] [data-part="up"],
+[data-element="stat"]:is([data-trend="down"], :not([data-trend])) [data-part="down"],
+[data-element="stat"][data-trend="flat"] [data-part="flat"] {
+  display: inline;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>The first Penhallow crabber on the beach, an open wooden boat under a brown lugsail</title>
+<rect width="1200" height="800" fill="#e6e1d3"/>
+<rect y="560" width="1200" height="240" fill="#8fb0b8"/>
+<path d="M180 520 L1020 520 Q960 650 820 660 L360 660 Q230 650 180 520 Z" fill="#a8743f"/>
+<path d="M200 560 L1000 560 M240 600 L960 600" stroke="#00000033" stroke-width="6"/>
+<rect x="590" y="140" width="16" height="380" fill="#3b2a1e"/><path d="M606 160 L606 500 L920 500 Z" fill="#9a5a32"/><path d="M590 200 L590 500 L340 500 Z" fill="#9a5a32" opacity="0.85"/>
+
+</svg>

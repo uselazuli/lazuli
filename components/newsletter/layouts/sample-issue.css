@@ -1,0 +1,139 @@
+/*
+  newsletter, sample issue: the last letter leads on the start side, eight of twelve columns, set as a sheet on the
+  first surface of the look with its line and medium radius: the letter's name in the display face a step up the
+  scale, its number and date in the quiet ink, the opening, then the low tides as the definition list (each beach
+  carried across to its time) and the walk, each part under a small heading in the text face. The lines inside keep
+  to the look's measure. The ask takes the last four columns: the heading, the lede, the field over the button, and
+  the date of the next letter. On a tablet and a phone the ask comes first and the letter follows under it.
+*/
+[data-layout="sample-issue"] .nl-issue__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--newsletter-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="sample-issue"] .nl-issue__ask {
+  grid-column: 9 / -1;
+  grid-row: 1;
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="sample-issue"] .nl-issue__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--newsletter-t3), 3vw, var(--newsletter-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="sample-issue"] .nl-issue__lede,
+[data-layout="sample-issue"] .nl-issue__next {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="sample-issue"] .nl-issue__next {
+  color: var(--newsletter-quiet);
+}
+
+[data-layout="sample-issue"] .nl-issue__form {
+  display: grid;
+  row-gap: var(--lz-space);
+  justify-items: start;
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+[data-layout="sample-issue"] .nl-issue__form > [data-element="text-field"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+[data-layout="sample-issue"] .nl-issue__letter {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+  padding: clamp(calc(1.25 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="sample-issue"] .nl-issue__letter > * {
+  max-width: var(--lz-measure);
+}
+
+[data-layout="sample-issue"] .nl-issue__mast {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block-end: var(--lz-space);
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+  inline-size: 100%;
+}
+
+[data-layout="sample-issue"] .nl-issue__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--newsletter-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="sample-issue"] .nl-issue__dateline,
+[data-layout="sample-issue"] .nl-issue__foot {
+  margin: 0;
+  color: var(--newsletter-quiet);
+}
+
+[data-layout="sample-issue"] .nl-issue__opening,
+[data-layout="sample-issue"] .nl-issue__walk {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="sample-issue"] .nl-issue__part {
+  margin: calc(0.75 * var(--lz-space)) 0 0;
+  font-family: var(--lz-font-text);
+  font-size: var(--newsletter-t1);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+}
+
+[data-layout="sample-issue"] .nl-issue__letter > [data-element="definition-list"] {
+  inline-size: 100%;
+}
+
+[data-layout="sample-issue"] .nl-issue__foot {
+  padding-block-start: var(--lz-space);
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  inline-size: 100%;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="sample-issue"] .nl-issue__ask,
+  [data-layout="sample-issue"] .nl-issue__letter {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="sample-issue"] .nl-issue__form > [data-element="button"] {
+    inline-size: 100%;
+  }
+}

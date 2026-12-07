@@ -1,0 +1,12 @@
+# Synthetic copy for the slots of the top banner, shown by lazuli show-catalog. label names the banner (a landmark);
+# close-label names the dismiss button the script adds; message is one sentence of news for every page; link and
+# href point to where to act on it. tone-label is the tone in a word, hidden from sight and read first ("Note:",
+# "Done:", "Warning:", "Error:"); change it with data-tone. A dismissal is not remembered: the banner shows again on
+# the next page and the next visit, since Lazuli stores nothing about the visitor (a project that wants it gone for
+# good keeps that choice itself and leaves the banner out of the page).
+label: Workshop notice
+close-label: Dismiss notice
+tone-label: "Note:"
+message: The workshop is closed from 23 to 27 December, and January bookings are open now.
+link: See January slots
+href: "#january"

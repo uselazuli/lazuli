@@ -1,0 +1,141 @@
+# Identity. The symbol and the small system around it (colors with names, fonts, symbol files) that every
+# derived piece reads. These rules are for the moment the identity is made. The reviewer and a blind look
+# judge the idea and the distance from the sector; check-design reads the files once they exist.
+
+- id: GI1
+  name: The symbol starts from the project's idea
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Before any drawing, read `## Idea` in LAZULI.md and write in one sentence what only this brand has (a place, a craft, a way of working, a story) and the visual device that carries it (a cut, a fold, a letter turned into a shape, a rhythm of lines). Every symbol direction is drawn from that sentence. A symbol that could belong to any business of the sector is not started.
+  why: >-
+    A mark drawn from what the brand alone has gives people something to recognize and to retell, while a mark drawn from the sector's habits blends into its neighbors. Writing the idea first keeps the drawing from deciding it by accident. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It comes from the kit author's internal product plan (award level for graphic design: a symbol with its own idea that only that brand could have and that works from billboard to favicon) and the kit's practice of writing the idea under `## Idea` before any piece.
+  when_to_break: >-
+    A brand that keeps an existing, recognized symbol and only needs it redrawn for small sizes may skip writing a new idea, declared with break-a-rule first, and write instead what in the old symbol must be kept.
+  break_effect: >-
+    The recognition the old symbol already has is kept, and the work goes into making it read at every size.
+  test: >-
+    The reviewer checks that `## Idea` holds the sentence and the visual device before the first sketch, and that each direction shown can be traced to it.
+  example: >-
+    A bakery that opens at four in the morning: idea "the first light over the oven", device "a loaf whose score line is a horizon". Every direction starts from the score line.
+  counterexample: >-
+    A bakery symbol of a wheat ear and a chef's hat, drawn first and explained afterwards.
+
+- id: GI2
+  name: Several directions side by side at 16 px and large
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Draw several symbol directions and show them side by side, each at 16 px and at a large size (a billboard or a full screen), before choosing one. Choose by what reads at both sizes and carries the idea, and log the choice with record-decision, naming the directions that were dropped and why.
+  why: >-
+    A direction judged only large hides the detail that will vanish in a browser tab, and a choice made among several directions at both sizes is a choice, not the first drawing kept. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule; drawing several directions side by side, the 16 px size and logging the choice come from the kit author's internal product plan. Related reading, not the source of the rule: Smashing Magazine, Jon Tarr, How To Prepare Your Logo For Responsive Design Systems, https://www.smashingmagazine.com/2016/04/logo-design-responsive-websites/ (sections "A Simple Fact", "Spotify" and "Moving Forward", opened 2026-11-26) says a complex logo becomes hard to read when it is scaled down while a simple one scales cleanly, that Spotify's team tested its system on tiny mobile ads, and that how a brand appears scaled down is expected to become a standard test for logo projects.
+  when_to_break: >-
+    A redraw of an existing symbol with one obvious direction may show only that direction at both sizes, declared with break-a-rule first.
+  break_effect: >-
+    The time goes into refining one shape, at the cost of never seeing an alternative next to it.
+  test: >-
+    The reviewer checks that the sheet shows every direction at 16 px and large side by side and that the choice is logged with record-decision before the symbol is refined.
+  example: >-
+    Four directions on one sheet, each at 16 px and at 512 px, with a decision entry: chose the score-line loaf, dropped the sun (a disc at 16 px) and the hand-drawn loaf (its texture was gone at 16 px).
+  counterexample: >-
+    One symbol drawn at 800 px, approved on a large monitor, and first seen at 16 px after launch.
+
+- id: GI3
+  name: Leave the sector's generic sign
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Before choosing a direction, list the marks of three competitors of the sector and the signs the sector repeats (the tooth for dentists, the house for real estate, the leaf for anything natural). The chosen symbol must not be built on any of those devices. If the sector sign is wanted, it is reached through the brand's own idea, not drawn as the sector draws it.
+  why: >-
+    A symbol built on the sector's common sign is read as the sector, not as the brand, so it is remembered as one of many. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 measures distance from a sector's marks. It comes from the kit author's internal product plan (graphic design is measured by distance from the default and consistency with the brand) and is checked by the reviewer until the A/B tests it.
+  when_to_break: >-
+    A sector where the common sign is a safety or legal signal (a pharmacy cross where the law expects it) may keep it, declared with break-a-rule first, and carries the brand in the rest of the mark.
+  break_effect: >-
+    People find the service by its expected sign, and the brand is told apart by what surrounds it.
+  test: >-
+    The reviewer lists the marks of three competitors and the repeated signs of the sector, and checks that the chosen symbol uses none of their devices.
+  example: >-
+    A dental clinic lists three competitors (two teeth, one smile line) and draws its symbol from its idea, a window over the river the clinic faces.
+  counterexample: >-
+    A dental clinic symbol of a tooth with a sparkle, like the three clinics on the same street.
+
+- id: GI4
+  name: The identity is declared as Brand tokens
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Declare the identity as a small system in the `## Brand` section of LAZULI.md: one `- Color: <name> #RRGGBB` line per brand color, one `- Font: <family>` line per font (with an optional role in parentheses, `(display)`, `(text)` or `(code)`), and one `- Symbol: <path or URL>` line per symbol file, the small version with its range. These lines are the only source every piece reads: a color, font or symbol that is not on them is not part of the brand.
+  why: >-
+    When the identity lives in one short list, every piece can be checked against it and nobody has to guess the right blue from an old file; when it lives in scattered files, each piece drifts a little. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. It follows the kit's practice of keeping project facts in LAZULI.md, where check-design reads them.
+  when_to_break: >-
+    A campaign with its own temporary colors may add them to `## Brand` for its time, declared with break-a-rule first, and remove them when it ends.
+  break_effect: >-
+    The campaign stands out from the everyday brand while it lasts, and every campaign piece is still checked against a declared list.
+  test: >-
+    The reviewer checks that `## Brand` holds the Color, Font and Symbol lines before the first derived piece; check-design reads them when it checks a piece or a symbol.
+  example: >-
+    - Color: ink #1a1a1a, - Color: dawn #f2b05e, - Font: Inter, - Symbol: brand/symbol.svg, - Symbol: brand/symbol-small.svg (up to 32 px).
+  counterexample: >-
+    The brand colors live in a slide from the first meeting, the font in a designer's head, and the symbol in four files with different names.
+
+- id: GI5
+  name: Palette and type come from their own areas
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Choose the identity's palette with the color skill lazuli-color-palette-by-intent and its fonts with the typography skill lazuli-typography-choose-and-pair, then write the result as Brand tokens. The identity work does not repeat those choices; it decides how the symbol uses them.
+  why: >-
+    Palette and type have their own rules and checks in the kit; choosing them again inside the identity work would give two answers to the same question. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: this is how the kit divides its areas. No page opened on 2026-11-26 is needed for it.
+  when_to_break: >-
+    A symbol in one color the brand already owns (an inherited color with recognition) may skip the palette skill, declared with break-a-rule first.
+  break_effect: >-
+    The inherited color keeps its recognition, and the palette work is limited to the colors around it.
+  test: >-
+    The reviewer checks that the colors and fonts in `## Brand` were chosen with the color and typography skills and logged with record-decision there.
+  example: >-
+    The palette is chosen with lazuli-color-palette-by-intent for "warm and early", the fonts with lazuli-typography-choose-and-pair, and both are written as Brand tokens before the symbol is colored.
+  counterexample: >-
+    The symbol is drawn in a blue picked from the drawing tool's swatches, and the site later uses another blue.
+
+- id: GI6
+  name: Test the identity where it will live
+  area: graphic
+  moment: create
+  skill: lazuli-graphic-identity
+  rule: >-
+    Before the identity is approved, place it where it will live: a favicon in a browser tab, a social avatar in a circle, a large print or billboard, and a dark tab or dark mode. Look at each placement at its real size and fix what fails there before approval.
+  why: >-
+    The sizes an icon is shown at depend on the system and change over time; that the places a symbol lives also crop it and change its background, each showing a failure the drawing board does not, is our claim.
+  origin: source
+  source: >-
+    MDN Web Docs, Define your app icons, https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Define_app_icons (sections "Design your icon" and "Create the necessary icon sizes", opened 2026-11-26): the sizes at which an icon is shown depend on the operating system and may change, so test it on every device and system to be supported. Evil Martians, How to Favicon (fetched title "How to Favicon in 2026: Three files that fit most needs"), https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs (section on the SVG icon with a light and dark version, opened 2026-11-26): an SVG favicon can switch between light and dark system themes with a media query. That the same test covers an avatar, a billboard and the whole identity is our claim.
+  when_to_break: >-
+    An identity for a single printed object (a one-off event poster) may skip the screen placements, declared with break-a-rule first.
+  break_effect: >-
+    The work stays on the one place the identity will be seen.
+  test: >-
+    The reviewer checks one screenshot per placement (favicon in a tab, avatar in a circle, a large print, a dark tab) and a blind look names the mark from the small placements without being told what it is.
+  example: >-
+    A sheet with the symbol in a light and a dark browser tab, as a round avatar, and on a billboard mockup, each at its real size.
+  counterexample: >-
+    The identity is approved from a presentation slide and first seen in a dark browser tab after launch, where it disappears.

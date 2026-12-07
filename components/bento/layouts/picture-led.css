@@ -1,0 +1,102 @@
+/*
+  bento, picture led: the picture of the kiln leads, eight columns over two rows beside the head; the member count
+  takes the four columns under the head; the quote, the week's firings and the drying shelves share the last row at
+  six, three and three. The picture tile carries no ground of its own, the frame is its edge. Two columns on a
+  tablet, one on a phone, the picture first after the head.
+*/
+[data-layout="picture-led"] .bento-pic__picture {
+  grid-column: 1 / -1;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+[data-layout="picture-led"] .bento-pic__picture [data-element="image-frame"],
+[data-layout="picture-led"] .bento-pic__figure [data-element="stat"] {
+  max-inline-size: none;
+}
+
+[data-layout="picture-led"] .bento-pic__quote {
+  grid-column: 1 / -1;
+  align-content: center;
+}
+
+[data-layout="picture-led"] .bento-pic__shelf {
+  grid-column: 1 / -1;
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+}
+
+[data-layout="picture-led"] .bento-pic__shelf-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  [data-layout="picture-led"] .bento-pic__figure {
+    grid-column: 1;
+    align-self: stretch;
+  }
+
+  [data-layout="picture-led"] .bento-pic__list {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 64.0625rem) {
+  [data-layout="picture-led"] .bento-pic__head {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+
+  [data-layout="picture-led"] .bento-pic__picture {
+    grid-column: 5 / -1;
+    grid-row: 1 / span 2;
+  }
+
+  [data-layout="picture-led"] .bento-pic__figure {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  [data-layout="picture-led"] .bento-pic__quote {
+    grid-column: 1 / 7;
+  }
+
+  [data-layout="picture-led"] .bento-pic__list {
+    grid-column: 7 / 10;
+  }
+
+  /* On the desktop the shelf fills the height of its row, whatever the quote beside it needs. */
+  [data-layout="picture-led"] .bento-pic__shelf {
+    grid-column: 10 / -1;
+    aspect-ratio: auto;
+    min-height: 12rem;
+  }
+}
+
+/* From a desktop up the tile spans two rows of tiles, so the picture fills it to the foot, cropped by the frame. */
+@media (min-width: 64.0625rem) {
+  [data-layout="picture-led"] .bento-pic__picture {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  [data-layout="picture-led"] .bento-pic__picture [data-element="image-frame"] {
+    block-size: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  [data-layout="picture-led"] .bento-pic__picture [data-element="image-frame"] > [data-part="picture"] {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

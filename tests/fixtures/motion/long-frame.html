@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Long frame</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  @keyframes pulse { from { opacity: 0.3; } to { opacity: 1; } }
+  .pulse { width: 120px; height: 120px; background: #0b5cad; animation: pulse 400ms ease-in-out 6 alternate; }
+</style>
+</head>
+<body>
+<div class="pulse" id="pulse"></div>
+<script>
+  // Planted: 200 ms after load, while the pulse runs, one animation frame callback busy-waits 300 ms.
+  addEventListener("load", () => {
+    setTimeout(() => {
+      requestAnimationFrame(() => {
+        const start = performance.now();
+        while (performance.now() - start < 300) {
+          // busy
+        }
+      });
+    }, 200);
+  });
+</script>
+</body>
+</html>

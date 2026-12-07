@@ -1,0 +1,24 @@
+<!-- comparison: the brand's option against the usual way, question by question. Each row asks one thing a buyer weighs, answers it for both, and says in words which one comes out ahead; a heavy rule marks that answer too, so nothing rests on the rule alone. The rows where the usual way wins stay in, and a closing line names what the brand's option costs the buyer. The sources of the figures and the one action close the band. -->
+<section data-piece="comparison" class="cmp" aria-labelledby="comparison-title">
+  <div class="cmp__frame">
+    <div class="cmp__head">
+      <h2 class="cmp__title" id="comparison-title">{{headline}}</h2>
+      <p class="cmp__lede">{{lede}}</p>
+    </div>
+    <div class="cmp__body">
+      <p class="cmp__sides" aria-hidden="true"><span class="cmp__side cmp__side--ours">{{ours}}</span><span class="cmp__side cmp__side--usual">{{usual}}</span></p>
+      <ul class="cmp__rows" role="list">
+        <li class="cmp__row" data-ahead="{{q1-ahead}}"><h3 class="cmp__q">{{q1}}</h3><p class="cmp__answer cmp__answer--ours"><span class="cmp__who">{{ours}}:</span> {{q1-ours}}</p><p class="cmp__answer cmp__answer--usual"><span class="cmp__who">{{usual}}:</span> {{q1-usual}}</p><p class="cmp__verdict">{{q1-verdict}}</p></li>
+        <li class="cmp__row" data-ahead="{{q2-ahead}}"><h3 class="cmp__q">{{q2}}</h3><p class="cmp__answer cmp__answer--ours"><span class="cmp__who">{{ours}}:</span> {{q2-ours}}</p><p class="cmp__answer cmp__answer--usual"><span class="cmp__who">{{usual}}:</span> {{q2-usual}}</p><p class="cmp__verdict">{{q2-verdict}}</p></li>
+        <li class="cmp__row" data-ahead="{{q3-ahead}}"><h3 class="cmp__q">{{q3}}</h3><p class="cmp__answer cmp__answer--ours"><span class="cmp__who">{{ours}}:</span> {{q3-ours}}</p><p class="cmp__answer cmp__answer--usual"><span class="cmp__who">{{usual}}:</span> {{q3-usual}}</p><p class="cmp__verdict">{{q3-verdict}}</p></li>
+        <li class="cmp__row" data-ahead="{{q4-ahead}}"><h3 class="cmp__q">{{q4}}</h3><p class="cmp__answer cmp__answer--ours"><span class="cmp__who">{{ours}}:</span> {{q4-ours}}</p><p class="cmp__answer cmp__answer--usual"><span class="cmp__who">{{usual}}:</span> {{q4-usual}}</p><p class="cmp__verdict">{{q4-verdict}}</p></li>
+        <li class="cmp__row" data-ahead="{{q5-ahead}}"><h3 class="cmp__q">{{q5}}</h3><p class="cmp__answer cmp__answer--ours"><span class="cmp__who">{{ours}}:</span> {{q5-ours}}</p><p class="cmp__answer cmp__answer--usual"><span class="cmp__who">{{usual}}:</span> {{q5-usual}}</p><p class="cmp__verdict">{{q5-verdict}}</p></li>
+      </ul>
+      <div class="cmp__foot">
+        <p class="cmp__cost"><strong class="cmp__cost-label">{{own-cost-label}}</strong> {{own-cost}}</p>
+        <p class="cmp__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+        <p class="cmp__source">{{source}}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm absolute decoration</title>
+<!-- A decoration set absolute with inset 0 over the whole page, then two bands in the flow. The decoration leaves
+     the flow, so it shares no rows with the bands: the two bands stay two beats. -->
+<style>
+  html, body { margin: 0; }
+  body { position: relative; font-family: monospace; font-size: 16px; line-height: 20px; }
+  p { margin: 0; }
+  .deco { position: absolute; inset: 0; border: 4px solid #888; }
+  .one { height: 100vh; }
+  .two { height: 100vh; }
+</style></head>
+<body>
+<div class="deco"><p>Mark</p></div>
+<section class="one"><p>First band.</p></section>
+<section class="two"><p>Second band.</p></section>
+</body></html>

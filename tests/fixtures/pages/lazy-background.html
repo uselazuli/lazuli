@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lazy background</title>
+<style>
+body{margin:0;background:#fff;font-family:system-ui,sans-serif}
+.intro{height:1400px;padding:48px;color:#222}
+.band{padding:64px 48px;color:#fff}
+.band.loaded{background-color:#1d3557}
+</style></head><body>
+<!-- Reproduces a WordPress lazy background (a lazy-load plugin on a real WordPress site): the section
+     background is set only after a real user input, then only once the section scrolls into view.
+     Until then the white text sits on the white page. -->
+<div class="intro"><h1>Above the fold</h1></div>
+<section class="band" id="band"><h2>White text on a background that loads late.</h2><p>Second line of white text on the late background.</p></section>
+<script>
+  const start = () => {
+    for (const t of ["wheel", "mousemove", "keydown", "touchstart"]) removeEventListener(t, start);
+    new IntersectionObserver((entries, io) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("loaded"); io.disconnect(); }
+    }).observe(document.getElementById("band"));
+  };
+  for (const t of ["wheel", "mousemove", "keydown", "touchstart"]) addEventListener(t, start, { passive: true });
+</script>
+</body></html>

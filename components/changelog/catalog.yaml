@@ -1,0 +1,137 @@
+# Synthetic copy for every slot of the changelog section, shown by lazuli show-catalog: Cartwheel, a route planner
+# for delivery drivers. Each change says what the driver can now do or no longer runs into, never how it was built.
+# Every date is a time element: the -iso slots hold the machine date, the others the date in words.
+# kind-new, kind-better and kind-fixed are the words of the tags that mark each change.
+title-id: changelog-title
+title: What changed in Cartwheel
+lede: New releases reach the app on your phone within a day. Here is what each one changes for your rounds.
+feed-text: Follow new releases by RSS
+feed-href: "#releases-feed"
+kind-new: New
+kind-better: Better
+kind-fixed: Fixed
+r1-id: changelog-4-12
+r1-version: "4.12"
+r1-title: Reorder your stops by dragging them
+r1-date: 18 March 2027
+r1-iso: "2027-03-18"
+r1-change-1: Drag a stop up or down the list, and the arrival times of every stop after it update as you drop it.
+r1-change-2: Routes for vans taller than 3 metres now go around low bridges instead of only warning you.
+r1-change-3: The map stays where you moved it while you look ahead, instead of jumping back to your van.
+r2-id: changelog-4-11
+r2-version: "4.11"
+r2-title: Say where you left a parcel
+r2-date: 25 February 2027
+r2-iso: "2027-02-25"
+r2-change-1: Mark a parcel as left with a neighbour and add their house number; the customer gets it in their text.
+r2-change-2: The end of day summary shows the miles you drove next to the miles planned.
+r3-id: changelog-4-10
+r3-version: "4.10"
+r3-title: Fewer taps at the door
+r3-date: 4 February 2027
+r3-iso: "2027-02-04"
+r3-change-1: Taking a photo of a delivered parcel is now one tap from the stop, without opening it first.
+r3-change-2: A stop you skipped no longer comes back at the top of the list after you lock your phone.
+line-title-id: changelog-line-title
+line-title: Cartwheel, release by release
+line-lede: The newest release is at the top, and the next one we are working on sits above it.
+line-list-label: Releases of Cartwheel, the planned one first
+line-1-state: upcoming
+line-1-status: "Planned:"
+line-1-time: April 2027
+line-1-datetime: "2027-04"
+line-1-title: Maps that work with no signal
+line-1-detail: Download your area before a shift, and the route still draws in tunnels, basements and car parks.
+line-2-state: current
+line-2-status: "Latest:"
+line-2-time: 18 March 2027
+line-2-datetime: "2027-03-18"
+line-2-title: "4.12: reorder your stops by dragging them"
+line-2-detail: Arrival times update as you drop a stop, and taller vans are routed around low bridges.
+line-3-state: done
+line-3-status: "Released:"
+line-3-time: 25 February 2027
+line-3-datetime: "2027-02-25"
+line-3-title: "4.11: say where you left a parcel"
+line-3-detail: The customer's text names the neighbour who has their parcel, with the house number.
+line-4-state: done
+line-4-status: "Released:"
+line-4-time: 4 February 2027
+line-4-datetime: "2027-02-04"
+line-4-title: "4.10: fewer taps at the door"
+line-4-detail: The delivery photo is one tap from the stop, and skipped stops stay where you left them.
+one-title-id: changelog-one-title
+one-version: "4.12"
+one-released: Released
+one-title: Reorder your stops by dragging them
+one-lede: A customer asks you to come after lunch, or a road is closed. Hold a stop, drag it to its new place, and every arrival time after it updates before you let go.
+one-figure-id: changelog-one-figure
+one-caption: A route of four stops, with the third being dragged into a new place.
+one-new-id: changelog-one-new
+one-new-title: New
+one-new-1: Drag a stop up or down the list to change the order of your route.
+one-new-2: Undo a move for ten seconds after you make it, from the bar at the foot of the list.
+one-better-id: changelog-one-better
+one-better-title: Better
+one-better-1: Vans taller than 3 metres are routed around low bridges instead of only warned.
+one-better-2: Arrival times allow for school runs between 8 and 9 in the morning.
+one-fixed-id: changelog-one-fixed
+one-fixed-title: Fixed
+one-fixed-1: The map stays where you moved it while you look ahead.
+one-fixed-2: The list no longer scrolls to the top when a new stop is added by the office.
+earlier-text: Read every earlier release
+earlier-href: "#releases"
+log-title-id: changelog-log-title
+log-title: Every change since February
+log-lede: One row for each change. Sort by date or version to check whether the fix you are waiting for has reached your phone.
+log-caption: Changes to Cartwheel, newest first
+log-caption-id: changelog-log-caption
+log-sort-note: "Column heads are buttons: choose one to sort by it, again to reverse."
+log-sort-rising: ascending
+log-sort-falling: descending
+log-sort-status: "Sorted by {column}, {order}"
+log-col-1: What changed
+log-col-1-sort: none
+log-col-2: Kind
+log-col-2-sort: none
+log-col-3: Released
+log-col-3-sort: descending
+# A version sorts by its major number times 1000 plus its minor one, so 4.9 (4009) comes before 4.10 (4010).
+log-col-4: Version
+log-col-4-sort: none
+log-row-1-col-1: Drag a stop to reorder your route
+log-row-1-col-2: New
+log-row-1-col-3: 18 Mar 2027
+log-row-1-col-3-value: "2027-03-18"
+log-row-1-col-4: "4.12"
+log-row-1-col-4-value: "4012"
+log-row-2-col-1: Taller vans go around low bridges
+log-row-2-col-2: Better
+log-row-2-col-3: 18 Mar 2027
+log-row-2-col-3-value: "2027-03-18"
+log-row-2-col-4: "4.12"
+log-row-2-col-4-value: "4012"
+log-row-3-col-1: The map stays where you moved it
+log-row-3-col-2: Fixed
+log-row-3-col-3: 18 Mar 2027
+log-row-3-col-3-value: "2027-03-18"
+log-row-3-col-4: "4.12"
+log-row-3-col-4-value: "4012"
+log-row-4-col-1: Name the neighbour who has the parcel
+log-row-4-col-2: New
+log-row-4-col-3: 25 Feb 2027
+log-row-4-col-3-value: "2027-02-25"
+log-row-4-col-4: "4.11"
+log-row-4-col-4-value: "4011"
+log-row-5-col-1: Miles driven beside miles planned
+log-row-5-col-2: Better
+log-row-5-col-3: 25 Feb 2027
+log-row-5-col-3-value: "2027-02-25"
+log-row-5-col-4: "4.11"
+log-row-5-col-4-value: "4011"
+log-row-6-col-1: Skipped stops stay where you left them
+log-row-6-col-2: Fixed
+log-row-6-col-3: 4 Feb 2027
+log-row-6-col-3-value: "2027-02-04"
+log-row-6-col-4: "4.10"
+log-row-6-col-4-value: "4010"

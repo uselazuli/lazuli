@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hidden and scrolling content</title>
+<style>
+  body { margin: 0; padding: 24px; font-family: Arial, sans-serif; font-size: 16px; line-height: 20px; }
+  .menu { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .collapsed { height: 0; overflow: hidden; }
+  .drawer { position: fixed; top: 0; left: 100%; width: 280px; height: 100%; }
+  .tags { width: 300px; overflow-x: auto; white-space: nowrap; }
+  .tag { display: inline-block; padding: 4px 12px; margin-right: 8px; border: 1px solid #ccc; }
+  .feed { width: 600px; height: 120px; overflow-y: auto; }
+  .row { margin: 0 0 8px; }
+  .frame { width: 200px; height: 40px; overflow: hidden; }
+  .pop { position: absolute; top: 600px; left: 700px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Catalog</h1>
+  <ul class="menu"><li>A very long hidden menu item that nobody can see</li><li>Another very long hidden menu item</li><li>A third hidden menu item</li></ul>
+  <span class="sr-only">Skip to the product list</span>
+  <div class="collapsed"><ul><li>Collapsed one</li><li>Collapsed two</li><li>Collapsed three</li></ul></div>
+  <aside class="drawer"><ul><li>Drawer one</li><li>Drawer two</li><li>Drawer three</li></ul></aside>
+  <div class="tags"><span class="tag">Linen</span><span class="tag">Cotton</span><span class="tag">Wool</span><span class="tag">Silk</span><span class="tag">Hemp</span><span class="tag">Denim</span><span class="tag">Velvet</span></div>
+  <div class="feed"><p class="row">Row one</p><p class="row">Row two</p><p class="row">Row three</p><p class="row">Row four</p><p class="row">Row five</p><p class="row">Row six</p><p class="row">Row seven</p></div>
+  <div class="frame"><div class="pop">Absolute note outside its static frame</div></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the segmented control, shown by lazuli show-catalog. legend names the group and
+# shows above it; name is the name the three radios share, one per segmented control on a page; each option has
+# the text it shows and the value a form sends.
+legend: Service
+name: service-level
+first: Tune-up
+first-value: tune-up
+second: Full service
+second-value: full-service
+third: Rebuild
+third-value: rebuild

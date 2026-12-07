@@ -1,0 +1,22 @@
+kind: element
+id: rating
+name: Rating
+family: selection
+rules: [AO1, AO3, AR1, RV2, XR1, XR5, US3, UR9, UR10, UR11, UR12, CR4, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, ease-spring, font-text, ink, paper, radius-s, space, track-label, weight-display, weight-text]
+uses: [field-message]
+slots: [legend, name, word-1, word-2, word-3, word-4, word-5, none, clear, message-id, help, error]
+forms: [stars]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, selected, empty, disabled, invalid]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one rating alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one rating alone has no composition to measure (empty space is all leftover around one rating)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one rating alone has no composition to measure (no block can lead when it is the only block)" }
+    - { rule: PA11, reason: "a rating is a choice of a value, not an action, so a page holding only it shows no main action; the main action of a form is its solid submit button" }
+    - { rule: RV9, reason: "a rating is a choice of a value, not an action, so a page holding only it shows no main action; the main action of a form is its solid submit button" }
+    - { rule: TC5, reason: "the only paragraph on a page holding this element alone is its field message, which check-design reads as body text; it is supporting text set a step under body text on purpose so it ranks under the choices it explains, and the choices themselves are at body size or larger" }

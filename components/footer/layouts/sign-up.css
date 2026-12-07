@@ -1,0 +1,189 @@
+/*
+  footer, sign-up: the footer opens with a short letter by email, on the second surface step: what it holds at the
+  reading edge, the labelled field and the button that sends it at the other. The form posts with no script. Under
+  it the name with the destinations in three short columns, and the legal line. Below 48rem the letter stacks.
+*/
+[data-layout="sign-up"] .footer-letter__sheet {
+  display: grid;
+  row-gap: calc(2.5 * var(--lz-space));
+  margin: 0;
+  padding: 0 clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space))) calc(1.5 * var(--lz-space));
+}
+
+[data-layout="sign-up"] .footer-letter__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "title field"
+    "note field"
+    "note send";
+  align-items: start;
+  column-gap: calc(4 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+  margin-inline: calc(-1 * clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space))));
+  padding: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-surface-2);
+}
+
+[data-layout="sign-up"] .footer-letter__title {
+  grid-area: title;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sign-up"] .footer-letter__note {
+  grid-area: note;
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sign-up"] .footer-letter__form > [data-element="text-field"] {
+  grid-area: field;
+  max-inline-size: 28rem;
+}
+
+[data-layout="sign-up"] .footer-letter__form > [data-element="button"] {
+  grid-area: send;
+  justify-self: start;
+}
+
+[data-layout="sign-up"] .footer-letter__rest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="sign-up"] .footer-letter__name {
+  justify-self: start;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="sign-up"] .footer-letter__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+[data-layout="sign-up"] .footer-letter__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+[data-layout="sign-up"] .footer-letter__name:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="sign-up"] .footer-letter__nav ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="sign-up"] .footer-letter__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(1.5rem, calc(0.75 * var(--lz-control-h)));
+  color: var(--lz-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="sign-up"] .footer-letter__nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+
+[data-layout="sign-up"] .footer-letter__nav a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+[data-layout="sign-up"] .footer-letter__nav a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="sign-up"] .footer-letter__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  min-width: 0;
+  font-style: normal;
+}
+
+[data-layout="sign-up"] .footer-letter__contact > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sign-up"] .footer-letter__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  font-size: 0.875rem;
+}
+
+[data-layout="sign-up"] .footer-letter__company {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sign-up"] .footer-letter__policies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="sign-up"] .footer-letter__legal {
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+@media (max-width: 48rem) {
+  [data-layout="sign-up"] .footer-letter__form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "note"
+      "field"
+      "send";
+  }
+}

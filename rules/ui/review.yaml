@@ -1,0 +1,400 @@
+# Measured composition checks. Each one reads the layout or rhythm report of the render and
+# gives a hint, never a verdict: every number here is a hypothesis with its own id in
+# HYPOTHESES.md until the A/B shows it helps.
+
+- id: UR1
+  name: The first view has scale contrast
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that the first view holds one element set far above the rest: the largest text well above the body size, or the largest block well above the typical block.
+  why: >-
+    When every element in the first view has nearly the same size, nothing says where to start, so the view reads as a list and the page gives the eye no entrance.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Our claim, not verified yet. The cutoffs are starting values set before any real page was measured; the H2 row says how and lists what was observed afterwards, which is not evidence.
+  measure: layout.scale-contrast
+  threshold: { minTextRatio: 2, minAreaRatio: 2 }
+  when_to_break: >-
+    An even first view on purpose, such as a grid of equal items where no element may lead, declared with break-a-rule first.
+  break_effect: >-
+    The viewer feels equality and calm, so the page reads as an index to browse and not as a statement to receive.
+  test: >-
+    The layout report gives the largest text as a multiple of the body size and the largest block as a multiple of the median block. Hint when both stay below the cutoffs.
+  example: >-
+    A first view with a headline at several times the body size next to a large photo.
+  counterexample: >-
+    A first view of four paragraphs and two small images at nearly the same size.
+
+- id: UR2
+  name: Empty space has a shape, not leftovers
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that the empty area of the first view gathers in part of the view (a margin, a side, a clearing around one element) instead of being spread evenly between and around every element.
+  why: >-
+    Empty space that gathers has an outline the eye can read as a decision, while space spread as even padding is the leftover of elements that were simply placed one after another.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Our claim, not verified yet. The cutoff is a starting value set before any real page was measured (a midpoint between two fixtures); the H3 row says how and lists what was observed afterwards, which is not evidence. The measurer reads nothing when the first view has no measured block.
+  measure: layout.empty-space
+  threshold: { minSpread: 0.5 }
+  when_to_break: >-
+    A dense view that is meant to fill the screen, such as a dashboard or a catalog, where there is no empty space to shape, declared with break-a-rule first.
+  break_effect: >-
+    The viewer feels richness and abundance, so the view reads as full of things to find, at the cost of a place to rest.
+  test: >-
+    The layout report gives the share of empty area in each of 9 areas of the first view and the difference between the emptiest and the fullest. Hint when the difference is below the cutoff. The reviewer then looks at the view.
+  example: >-
+    A first view with one small element low on the right and the rest of the view clear.
+  counterexample: >-
+    A first view where a thin band of space sits evenly around six equal elements.
+
+- id: UR3
+  name: One focal point leads the first view
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that one block in the first view clearly outweighs the next one, so the eye has a place to land first.
+  why: >-
+    Two or three blocks of almost the same weight compete for the first look, so the visitor hesitates before reading anything.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    Our claim, not verified yet. Weight here is the visible area of a block; the cutoff is a starting value set before any real page was measured; the H4 row says how and lists what was observed afterwards, which is not evidence.
+  measure: layout.focal-point
+  threshold: { minDominance: 2 }
+  declared_by: [UC9]
+  when_to_break: >-
+    A deliberate standoff between two equal halves (a split view, a before and after), declared with break-a-rule first.
+  break_effect: >-
+    The viewer feels tension between two claims and has to choose, so the view reads as a comparison.
+  test: >-
+    The layout report names the largest block of the first view and gives its area as a multiple of the next largest. Hint when the multiple is below the cutoff. When the hint comes from two blocks in deliberate tension, declared as move UC9 (record-decision --rule "UC9 followed" or a live break on UC9), the hint becomes declared only where the pair leads the rest at the same cutoff; elsewhere it stays a hint and says the move reads as its excess.
+  example: >-
+    A full-height photo that is twice the area of any other block in the view.
+  counterexample: >-
+    Three blocks of the same size across the first view, with nothing above them.
+
+- id: UR4
+  name: The page changes pace
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that the sections of the page differ from one another in height or in density, so the scroll has a beat and does not repeat one block.
+  why: >-
+    A page of sections with the same height and the same amount of content tells one thing at one speed, and attention settles into the pattern.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H5
+  source: >-
+    Our claim, not verified yet. Support for varying the pace within one piece comes from Designer Daily, "The Architecture of Reading", section "The Feature Well", part "Pacing Through the Spread" (https://www.designer-daily.com/the-architecture-of-reading-designing-magazine-layouts-for-different-paces-211795, opened 2026-11-25); the cutoffs and the way of measuring are our claim, round starting values set before any real page was measured; the H5 row says how and lists what was observed afterwards, which is not evidence.
+  measure: rhythm.pace
+  threshold: { minSections: 3, minHeightRatio: 1.5, minDensityRatio: 1.5 }
+  when_to_break: >-
+    A page that repeats one unit on purpose, such as a long list of equal entries or an archive, declared with break-a-rule first.
+  break_effect: >-
+    The viewer feels a steady, almost mechanical tempo, so the page reads as a catalog or an inventory and not as a story.
+  test: >-
+    The rhythm report gives the height and density of each section. Sections are the children of the page below its single wrappers (or the elements marked data-section): a fixed child is no section, and an absolute child is no section unless every child is (then they are read as they are), a sticky child beside no sibling in the flow is no section, in-flow children that sit side by side and share rows are read as one section, a child set to display: contents is read through to its own children, and a main, also one held in div wrappers, is read through the div wrappers inside it to its own sections. Hint when both the height ratio and the density ratio between the extreme sections stay below the cutoffs. Silent below the minimum section count.
+  example: >-
+    A page that alternates a tall open section with a short dense one.
+  counterexample: >-
+    Six sections of the same height with the same title size and the same three paragraphs.
+
+- id: UR5
+  name: The sequence follows the declared map
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check the sections of the render against the Rhythm line of the goal in LAZULI.md: the beats the map declares (breathe, accelerate, climax) must match the sections the page has.
+  why: >-
+    A rhythm written before the build is a promise; without a check it drifts as sections are added or merged, and nobody notices that the page no longer has the shape that was chosen.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H7
+  source: >-
+    Our claim, not verified yet. The map is the one set with set-goals; the comparison is by density against the median and by beat count, and no number is used as a cutoff.
+  measure: rhythm.map
+  when_to_break: >-
+    Leave a page without a map when it does not scroll or is a single piece (a logo, a post). A map that no longer fits the page is changed in LAZULI.md, not ignored.
+  break_effect: >-
+    The page keeps its freedom to find its own sequence while it is built, at the cost of a check that the sequence was meant.
+  test: >-
+    The rhythm report compares each section with its beat. Sections are the children of the page below its single wrappers (or the elements marked data-section): a fixed child is no section, and an absolute child is no section unless every child is (then they are read as they are), a sticky child beside no sibling in the flow is no section, in-flow children that sit side by side and share rows are read as one section, a child set to display: contents is read through to its own children, and a main, also one held in div wrappers, is read through the div wrappers inside it to its own sections. Hint when the counts differ, when a section marked breathe is denser than the median, or when one marked accelerate is sparser. A goal with no map gets a hint asking for one. On a file covered only by an options goal with no Rhythm line there is no finding, and a note says so.
+  example: >-
+    A map of five beats that the page follows with five sections, the third the densest.
+  counterexample: >-
+    A map of four beats on a page that grew to seven sections.
+
+- id: UR6
+  name: The climax is where it was declared
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Check that the moment of the page set in the largest type sits in the beat the map names as the climax, or near its position as a share of the page height when the sections do not line up with the beats.
+  why: >-
+    A climax that lands far from where it was planned usually means the story was reordered by the build, so the page peaks at the wrong moment.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H6
+  source: >-
+    Our claim, not verified yet. The largest type stands in for the climax, which is a simplification; the cutoff is a round starting value set before any real page was measured; the H6 row says how.
+  measure: rhythm.climax
+  threshold: { maxShift: 0.2 }
+  when_to_break: >-
+    A climax carried by an image, a color or a silence and not by type, declared with break-a-rule first.
+  break_effect: >-
+    The peak is felt in something the measurer cannot see, so the reviewer judges it by eye.
+  test: >-
+    The rhythm report gives the position of the largest type itself (the middle of its first block, not of the section that holds it) and the map gives the position of the climax beat. When the page has as many sections as the map has beats, each section is a beat, counted by its place down the page: hint when the largest type is not in the climax beat. Otherwise hint when the two positions differ by more than the cutoff. Silent without a declared climax or on a page that does not scroll.
+  example: >-
+    A map that puts the climax at the middle beat and a page whose largest headline sits halfway down.
+  counterexample: >-
+    A map that puts the climax last and a page whose largest headline is in the opening section.
+
+- id: UR7
+  name: Distance from the default is checked against a baseline
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Compare the page with a baseline built for the same brief without the kit, using compare-designs, and read the distance together with the reviewer's own look: the page should not sit where the default sits.
+  why: >-
+    A page can pass every check and still look like what any tool would produce for the same brief; the structure distance from that default shows how far the layout structure moved. Color, type, images and texture are not in that distance; the reviewer judges them.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim, not verified yet. The distance is the structural signature distance defined in the H1 row; whether it ranks pairs the way people see them is what the A/B will test.
+  when_to_break: >-
+    A page that must match an existing product or a fixed template, where being close to the default is the brief, declared with break-a-rule first.
+  break_effect: >-
+    The page reads as familiar and safe, which is what the brief asked for.
+  test: >-
+    Run compare-designs on the page and a no-kit baseline for the same brief and report the distance as a hint with its parts. A small distance asks the reviewer to say what is the decision here.
+  example: >-
+    A distance of the same order as between two unrelated sites, with the reviewer able to name what the page chose.
+  counterexample: >-
+    A page whose structure matches the baseline almost point for point.
+
+- id: UR8
+  name: The award criteria are the reviewer's checklist
+  area: ui
+  moment: review
+  skill: lazuli-ui-layout-review
+  rule: >-
+    Before judging a piece meant for an award, read the criteria the jury of that award publishes, and use them as the reviewer's checklist next to the measured hints. Quote none of them; paraphrase each in the review.
+  why: >-
+    Juries judge by their own published criteria, and a review that uses other ones answers a question the jury is not asking.
+  origin: hypothesis
+  source: >-
+    Our claim, not verified yet. Context only: the CSS Design Awards page https://www.cssdesignawards.com/about (opened 2026-11-25) says winning depends on the originality of the design and the code. The Awwwards evaluation page https://www.awwwards.com/about-evaluation/ (opened 2026-11-25) names four criteria with weights (design, usability, creativity, content) and does not describe them, and https://thefwa.com/about, which gives no criteria. None of the opened pages gives composition criteria, so none is stated here.
+  when_to_break: >-
+    A piece with no award in view is reviewed on the measured hints and the reviewer's own judgment, with no jury checklist.
+  break_effect: >-
+    The review stays about the brief and the audience, not about a jury, so it fits the work and loses nothing it did not need.
+  test: >-
+    The review names the jury and lists each criterion that jury publishes with the reviewer's reading of the piece against it. The reviewer asks for the list when the piece targets an award and the review has none.
+  example: >-
+    A review for a site entered in an awards program, with one line per published criterion.
+  counterexample: >-
+    A review that says the piece "looks award worthy" and names no criteria.
+
+# Measured state and coherence checks (lazuli-ui-states-and-system). The states report forces :hover and
+# :active on the rendered controls and compares disabled and aria-invalid controls with their peers; the
+# coherence report compares components across several screens. Each comparison is our claim and gives a
+# hint, never a verdict; only UR14 uses a number, set before any page was measured (H14).
+
+- id: UR9
+  name: Hover changes the look of every control
+  area: ui
+  moment: review
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Check that each distinct look of a button or link changes when :hover is forced on it. Only what the measurer sees is checked: the computed color, background, border, radius, outline, shadow, text decoration, weight, letter spacing, opacity, transform, filter, fill and stroke of the element, its ::before, ::after and its children. A hover made by a script (a class added on mouseenter) or styled on a parent (a card that changes when the pointer is anywhere on it) is not seen, so the reviewer checks those by pointing at them. Looks are read at rest (running animations finished or stopped), so a hover or press shown only by an animation is not seen, and motion driven by requestAnimationFrame (GSAP and similar) cannot be stopped and may be read mid-frame.
+  why: >-
+    A control that does not answer the pointer leaves the person unsure whether it can be pressed before they commit (US2).
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H9
+  source: >-
+    Our claim, not verified yet. Context from opened pages: W3C, Understanding SC 1.4.11 Non-text Contrast, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (section on hover, opened 2026-11-25), treats hover styles as supplemental; Carbon Design System, Button style, https://carbondesignsystem.com/components/button/style/ (sections "interactive state color", opened 2026-11-25), gives every button variant a hover token. Forcing :hover and comparing computed looks is our claim; no number is used as a cutoff (H9).
+  measure: states.hover
+  when_to_break: >-
+    A dense list that hovers the row and not each control in it, declared with break-a-rule first (US2).
+  break_effect: >-
+    The screen stays calm under a moving pointer and the row is the unit the person acts on.
+  test: >-
+    check-design forces :hover on one control per distinct look and lists the looks whose computed look did not change. Hint when any is listed; the message says only what was checked. The reviewer points at every listed control, since a script or a parent may give it a hover the measurer does not see.
+  example: >-
+    A button whose background darkens one step under the pointer and a link that gains an underline.
+  counterexample: >-
+    A button that looks exactly the same with the pointer on it.
+
+- id: UR10
+  name: Pressed changes the look of every control
+  area: ui
+  moment: review
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Check that each distinct look of a button or link changes when :active is forced on it, on the same properties UR9 reads. :active is forced alone, without :hover, so a pressed look written only for hover and active together (:hover:active) is not seen; the reviewer presses those controls by hand. Looks are read at rest (running animations finished or stopped), so a hover or press shown only by an animation is not seen, and motion driven by requestAnimationFrame (GSAP and similar) cannot be stopped and may be read mid-frame.
+  why: >-
+    The press is the moment the person commits; a look that answers at that instant tells them the control took it (US4).
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H10
+  source: >-
+    Our claim, not verified yet. Context from opened pages: Carbon Design System, Button style, https://carbondesignsystem.com/components/button/style/ (sections "interactive state color", opened 2026-11-25), gives primary, secondary and danger buttons an active token distinct from hover; Nielsen Norman Group, "Progress Indicators Make a Slow System Less Insufferable", https://www.nngroup.com/articles/progress-indicators/ (opening section, opened 2026-11-25), asks for a visual response as soon as the person acts. Forcing :active and comparing computed looks is our claim; no number is used as a cutoff (H10).
+  measure: states.active
+  when_to_break: >-
+    A control whose result appears at once in place (a checkbox ticking, a switch flipping), declared with break-a-rule first (US4).
+  break_effect: >-
+    The interface feels lighter, with one change per action instead of two.
+  test: >-
+    check-design forces :active alone on one control per distinct look and lists the looks whose computed look did not change. Hint when any is listed. The report notes that :active is forced alone, and the reviewer presses the listed controls.
+  example: >-
+    A button whose fill goes one step darker than its hover fill while pressed.
+  counterexample: >-
+    A button with a hover color and nothing that changes while it is pressed.
+
+- id: UR11
+  name: Disabled does not look enabled
+  area: ui
+  moment: review
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Check that every disabled button or field (the disabled attribute or aria-disabled) looks different from an enabled control of the same kind on the same page. The reviewer then checks the label stays readable and that the page says why it is disabled (US5).
+  why: >-
+    A disabled control that looks enabled invites a press that does nothing, and the person blames the page or themselves.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H11
+  source: >-
+    Our claim, not verified yet. Context from opened pages: GOV.UK Design System, Button, https://design-system.service.gov.uk/components/button/ (section "Disabled buttons", opened 2026-11-25), on the confusion disabled buttons cause; WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/ (section "aria-disabled state", opened 2026-11-25), a disabled element is perceivable but not operable. Comparing the computed look with an enabled peer of the same kind is our claim; no number is used as a cutoff (H11).
+  measure: states.disabled
+  when_to_break: >-
+    None for the look: a control that cannot be used should never pass for one that can. Keeping the control enabled and explaining what is missing is the better path (US5).
+  break_effect: >-
+    Not applicable; the rule is kept.
+  test: >-
+    check-design compares each disabled control with an enabled control of the same kind and lists those whose computed look is identical. Hint when any is listed. Silent when the page has no disabled control or no enabled peer; the report notes what was missing.
+  example: >-
+    A disabled Pay button in a muted fill next to an enabled Back button in the full brand fill.
+  counterexample: >-
+    A disabled button with the same fill, border and text color as the enabled one.
+
+- id: UR12
+  name: An invalid field does not look valid
+  area: ui
+  moment: review
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Check that every field marked aria-invalid looks different from a valid field on the same page. A different look alone is not enough: the error also needs words and a second channel next to the field, never color alone (ES2), which the reviewer checks (US8).
+  why: >-
+    A field in error that looks like the others hides where the problem is, so the person reads the whole form to find it.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H12
+  source: >-
+    Our claim, not verified yet. Context from opened pages: WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/ (section "aria-invalid state", opened 2026-11-25), on when a value is marked invalid; GOV.UK Design System, Error message, https://design-system.service.gov.uk/components/error-message/ (section "How it works", opened 2026-11-25), on showing the message with the field. Comparing the computed look with a valid field is our claim; no number is used as a cutoff (H12).
+  measure: states.invalid
+  when_to_break: >-
+    A form of one or two fields that shows one message for the form, declared with break-a-rule first (US8); the field still differs from a valid one.
+  break_effect: >-
+    The screen stays compact, at the cost of the person working out which field the message means.
+  test: >-
+    check-design compares each aria-invalid field with valid, enabled fields and lists those whose computed look is identical. Hint when any is listed. Silent when the rendered page holds no invalid field; the error state is staged as US8 says. The reviewer checks the message and its second channel (ES2).
+  example: >-
+    An email field in error with a red border and an icon, next to valid fields with a gray border.
+  counterexample: >-
+    An aria-invalid field with the same border as every other field and a message at the top of the form.
+
+- id: UR13
+  name: The same component looks the same on every screen
+  area: ui
+  moment: review
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Run check-design on several screens of one product and check that each component found on two or more of them has the same color, type, radius, border, padding and shadow on each. Identity is the kind plus the text: the "Get started" button is one component whatever its class names. Components the kit cannot match by text are named with data-component. Limits: buttons and links with no text or label (icon buttons) are not matched; headings are matched by level (every h1 with every h1), whatever their text, so a hero h1 set apart on purpose on the home page reads as a difference, a hint to keep through break-a-rule and not a defect; two different components with the same kind and text (the same link text in the header and the footer) are one until marked with data-component; fields with no name, id or placeholder are matched with every other such field of the same type; a current-page marker made with a class alone, without aria-current, reads as a difference.
+  why: >-
+    The person learns a component once and recognizes it everywhere; the same button with another radius on the next screen reads as another action or as a careless product (US10).
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H13
+  source: >-
+    Our claim, not verified yet. Context from an opened page: Nielsen Norman Group, consistency and standards article, https://www.nngroup.com/articles/consistency-and-standards/ (section "Internal Consistency", opened 2026-11-25), asks a product to use the same patterns throughout. Identity by kind and text, headings by level, and the comparison of computed looks are our claim; no number is used as a cutoff (H13).
+  measure: coherence.same-component
+  when_to_break: >-
+    A campaign screen that restyles a component on purpose, or a home page hero heading set apart from the inner pages, declared with break-a-rule first (US10).
+  break_effect: >-
+    The screen stands out from the rest of the product as an event, so the person notices it is special.
+  test: >-
+    check-design with two or more screens (more targets, or --site for the Target lines in LAZULI.md) lists each component whose look differs between screens, with the property and its value on each screen. Hint when any differs. Silent with one screen; the report says when the screens given were the same page.
+  example: >-
+    The "Get started" button with the same fill, radius and type on the home page and the pricing page, written with different class lists.
+  counterexample: >-
+    The "Get started" button rounded 8 px on the home page and 4 px on the pricing page.
+
+- id: UR14
+  name: Few looks per kind across the screens
+  area: ui
+  moment: review
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Run check-design on several screens and check that buttons and fields keep to a small set of looks across them. Every visible, enabled button and field counts, named or not; disabled, invalid and current ones are states, not looks. More looks than the cutoff asks whether each was chosen and logged (US11).
+  why: >-
+    A few variants with a clear job keep the hierarchy readable; a new look for every screen dilutes it until no action leads.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H14
+  source: >-
+    Our claim, not verified yet. Context from an opened page: Carbon Design System, Button usage, https://carbondesignsystem.com/components/button/usage/ (sections on variants and emphasis, opened 2026-11-25), on a clear hierarchy among button variants. The cutoff is a round starting value set before any page was measured; the H14 row says how and lists what was observed afterwards, which is not evidence.
+  measure: coherence.variants
+  threshold: { maxLooks: 3 }
+  when_to_break: >-
+    A product with many kinds of action (an editor, a dashboard) that logged more variants, each with its job, declared with break-a-rule first (US11).
+  break_effect: >-
+    The interface can say more kinds of action, at the cost of the person learning more looks.
+  test: >-
+    check-design with two or more screens counts the distinct computed looks of buttons and of fields across them. Hint when a kind has more looks than the cutoff, listing each look by the text of its first named element, its count and the properties that differ. The reviewer compares the looks with the variants logged in LAZULI.md.
+  example: >-
+    Buttons in three looks (filled, outlined, text only) across five screens, each logged with its job.
+  counterexample: >-
+    Seven button looks across five screens, none logged.
+
+- id: UR15
+  name: Loading, empty, error and success are staged and reviewed
+  area: ui
+  moment: review
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Review the loading, empty, error and success states of every component that has them (US6 to US9) on staged renders: the agent stages each through the app's own means (a query string, mocked data, a story, a dev flag), runs check-design and capture on each staged render, and the reviewer judges the captures. A state that could not be staged is reported as not checked, never as passed.
+  why: >-
+    These states appear only with app data, so a review of the default render alone never sees them, and they are where a person is most often lost.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H15
+  source: >-
+    Our claim, not verified yet. That staging each state through the app's own means and reviewing the captures catches what the default render hides is our claim; no number is used as a cutoff (H15).
+  when_to_break: >-
+    A static page with no data (a portfolio, a landing page) has no such states to stage.
+  break_effect: >-
+    Not applicable; the review covers what the page has.
+  test: >-
+    Staged: the CLI cannot produce this state. The review lists each of the four states for each component that has them, with the capture of its staged render or the words "not checked" and the reason. The reviewer judges each capture against US6 to US9.
+  example: >-
+    A review of an order list with captures of its loading, empty, error and success renders, each staged with a query string.
+  counterexample: >-
+    A review that approves the order list from its default render, with no word on the other states.

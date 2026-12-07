@@ -1,0 +1,15 @@
+id: course
+name: Course
+matches: [course, online course, class, bootcamp, training, mentoring, lessons, school, tutoring, curso, curso online, aula, aulas, treinamento, mentoria, escola, ensino]
+sections:
+  - { id: header, optional: false }
+  - { id: hero, optional: false }
+  - { id: features, optional: false }
+  - { id: how-it-works, optional: false }
+  - { id: episodes, optional: true }
+  - { id: team, optional: false }
+  - { id: testimonial, optional: false }
+  - { id: offer, optional: false }
+  - { id: faq, optional: false }
+  - { id: cta, optional: false }
+  - { id: footer, optional: false }

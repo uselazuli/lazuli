@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Layout options</title>
+<!-- An option-style page: [data-block] elements on a canvas the size of the view. The title is 96 px and
+     the text block 16 px, so the text ratio is 96 / 16 = 6; the image block has no size; the space block
+     is not figure. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  [data-block] { position: absolute; margin: 0; }
+  #title { left: 64px; top: 64px; font-size: 96px; line-height: 1; }
+  #text { left: 64px; top: 240px; width: 400px; font-size: 16px; }
+  #image { left: 700px; top: 64px; width: 600px; height: 700px; background: #888; }
+  #space { left: 64px; top: 400px; width: 400px; height: 300px; }
+</style></head>
+<body>
+<h1 id="title" data-block="title">Title</h1>
+<p id="text" data-block="text">Text block copy that carries the most characters of the text blocks on this canvas.</p>
+<div id="image" data-block="image"></div>
+<div id="space" data-block="space"></div>
+</body></html>

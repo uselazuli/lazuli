@@ -1,0 +1,4 @@
+# Synthetic copy for the slot of the scramble, shown by lazuli show-catalog. text is a short display line that reads
+# whole at rest; the first time it comes into view from below, its letters are shuffled among themselves for a moment
+# and settle, from the start of the line to its end.
+text: Your bike is ready to collect

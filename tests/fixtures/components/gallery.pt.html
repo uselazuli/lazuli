@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery, pt-BR</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Gallery</h1>
+<section data-piece="gallery" class="gallery" aria-labelledby="gallery-title">
+<style>
+section[data-piece="gallery"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0.25rem;
+  --lz-radius-m: 0.25rem;
+  --lz-radius-l: 0.25rem;
+  --lz-radius-pill: 999rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 0.125rem;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.333;
+  --lz-weight-display: 400;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.02em;
+  --lz-track-label: 0em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 3.75rem;
+  --lz-measure: 58ch;
+  --lz-dur-1: 0ms;
+  --lz-dur-2: 0ms;
+  --lz-dur-3: 0ms;
+  --lz-stagger: 0ms;
+  --lz-ease-out: linear;
+  --lz-ease-in-out: linear;
+  --lz-ease-spring: linear(0, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="gallery"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="gallery"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/*
+  gallery: finished work, each piece at the size of what was done, never a grid of equal thumbnails. The heading
+  holds the left half of the opening row and leaves the right half clear. The works follow a five-step beat set by
+  position: a wide lead, a small upright piece on the same floor line at the far edge, two pieces one row down at
+  different heights, and a long low piece across the middle. The beat repeats with the list, so one entry keeps
+  its place and three hundred keep the pace; an empty list shows the empty line. Pictures are shown as drawn: no
+  filter and no blend mode touches them (CR14).
+  Type steps on a 1.333 scale from 1rem (the hero's scale): 1, 1.333, 2.369 and 3.157 rem.
+*/
+section[data-piece="gallery"] {
+  --gallery-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --gallery-rule: var(--lz-line);
+  --gallery-quiet: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  box-sizing: border-box;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(6 * var(--lz-space))) var(--gallery-gutter) clamp(calc(3 * var(--lz-space)), 6vw, calc(5 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+section[data-piece="gallery"] *,
+section[data-piece="gallery"] *::before {
+  box-sizing: border-box;
+}
+
+.gallery__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.gallery__head {
+  grid-column: 1 / 7;
+  min-width: 0;
+  margin-bottom: clamp(calc(2.5 * var(--lz-space)), 6vw, calc(5 * var(--lz-space)));
+}
+
+.gallery__eyebrow {
+  position: relative;
+  margin: 0 0 calc(1.75 * var(--lz-space));
+  padding-left: calc(2.5rem + 0.75 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gallery__eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 2.5rem;
+  height: 0.1875rem;
+  background: var(--lz-action);
+}
+
+.gallery__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 3.157rem;
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.gallery__lede {
+  max-width: 34rem;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+  font-size: 1.333rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The works: each entry takes its columns by position in the beat; the rows follow on their own. */
+.gallery__works {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: clamp(calc(3 * var(--lz-space)), 7vw, calc(6 * var(--lz-space)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__work {
+  grid-column: 1 / 9;
+  min-width: 0;
+}
+
+.gallery__work:nth-child(5n + 2) {
+  grid-column: 10 / 13;
+  align-self: end;
+}
+
+.gallery__work:nth-child(5n + 3) {
+  grid-column: 2 / 6;
+  align-self: start;
+}
+
+.gallery__work:nth-child(5n + 4) {
+  grid-column: 7 / 13;
+  margin-top: clamp(calc(4 * var(--lz-space)), 10vw, calc(9 * var(--lz-space)));
+}
+
+.gallery__work:nth-child(5n) {
+  grid-column: 3 / 11;
+}
+
+.gallery__work figure {
+  margin: 0;
+}
+
+.gallery__work img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery__work figcaption {
+  padding-top: calc(0.875 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--gallery-rule);
+  margin-top: calc(0.875 * var(--lz-space));
+}
+
+.gallery__name,
+.gallery__done {
+  display: block;
+  max-width: 34rem;
+  overflow-wrap: anywhere;
+}
+
+.gallery__name {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gallery__done {
+  color: var(--gallery-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Shown only when the list holds no entry, so the band says so instead of leaving a hole. */
+.gallery__empty {
+  display: none;
+  grid-column: 1 / 7;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 1.333rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gallery__works:not(:has(> li)) {
+  display: none;
+}
+
+.gallery__works:not(:has(> li)) ~ .gallery__empty {
+  display: block;
+}
+
+/* With no entry, the note on where the pictures come from has nothing to speak of. */
+.gallery__frame:not(:has(.gallery__work)) .gallery__foot {
+  display: none;
+}
+
+.gallery__foot {
+  grid-column: 1 / 7;
+  margin: clamp(calc(3 * var(--lz-space)), 7vw, calc(6 * var(--lz-space))) 0 0;
+  color: var(--gallery-quiet);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Narrower: six columns; the lead takes the whole measure, the next two share a row at different heights. */
+@media (max-width: 64rem) {
+  .gallery__frame {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .gallery__head {
+    grid-column: 1 / 6;
+  }
+
+  .gallery__title {
+    font-size: 2.369rem;
+  }
+
+  .gallery__work {
+    grid-column: 1 / -1;
+  }
+
+  .gallery__work:nth-child(5n + 2) {
+    grid-column: 1 / 3;
+    align-self: start;
+  }
+
+  .gallery__work:nth-child(5n + 3) {
+    grid-column: 4 / 7;
+    align-self: end;
+  }
+
+  .gallery__work:nth-child(5n + 4) {
+    grid-column: 2 / 7;
+    margin-top: 0;
+  }
+
+  .gallery__work:nth-child(5n) {
+    grid-column: 1 / 6;
+  }
+
+  .gallery__empty,
+  .gallery__foot {
+    grid-column: 1 / 6;
+  }
+}
+
+/* A phone: one column, the entries change width and side so the scroll keeps a beat. */
+@media (max-width: 40rem) {
+  .gallery__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery__head,
+  .gallery__work,
+  .gallery__work:nth-child(n),
+  .gallery__empty,
+  .gallery__foot {
+    grid-column: 1;
+  }
+
+  .gallery__head {
+    padding-right: calc(3 * var(--lz-space));
+  }
+
+  .gallery__lede {
+    font-size: 1rem;
+  }
+
+  /* The lead runs to both edges of the screen, so it outweighs the heading. */
+  .gallery__work:nth-child(5n + 1) img {
+    width: calc(100% + 2 * var(--gallery-gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gallery-gutter));
+  }
+
+  .gallery__work:nth-child(5n + 2) {
+    width: 62%;
+    justify-self: end;
+  }
+
+  .gallery__work:nth-child(5n + 3) {
+    width: 80%;
+  }
+
+  .gallery__work:nth-child(5n) {
+    width: 88%;
+    justify-self: end;
+  }
+}
+</style>
+  <div class="gallery__frame">
+    <div class="gallery__head">
+      <p class="gallery__eyebrow">Saiu da nossa bancada de conserto em 2026</p>
+      <h2 class="gallery__title" id="gallery-title">O que saiu da nossa bancada neste ano</h2>
+      <p class="gallery__lede">Uma restauração completa ocupa mais espaço do que uma roda centrada, então cada trabalho aparece do tamanho do serviço que ele pediu.</p>
+    </div>
+    <ul class="gallery__works">
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-roadbike.svg" alt="Desenho de uma bicicleta de estrada verde, de aço, de 1984, vista de lado, remontada no chão da loja de conserto" width="1200" height="800">
+          <figcaption><span class="gallery__name">Bicicleta de estrada de aço, de 1984</span> <span class="gallery__done">Desmontada até o quadro, tratada contra a ferrugem e remontada com as marchas originais.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-hub.svg" alt="Desenho de um cubo traseiro refeito, com o cassete e os raios novos, visto de perto" width="480" height="600">
+          <figcaption><span class="gallery__name">Cubo traseiro, bicicleta de viagem</span> <span class="gallery__done">Rolamentos novos e 32 raios novos, todos tensionados.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-wheel.svg" alt="Desenho de uma roda dianteira presa no centralizador depois de todos os raios serem igualados" width="600" height="600">
+          <figcaption><span class="gallery__name">Roda dianteira, bicicleta urbana</span> <span class="gallery__done">Centrada no suporte depois de bater numa guia de calçada.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-cargo.svg" alt="Desenho de uma bicicleta de carga com o baú dianteiro laranja e freios a disco vermelhos novos" width="1200" height="900">
+          <figcaption><span class="gallery__name">Bicicleta de carga, de uma família de quatro</span> <span class="gallery__done">Freios a disco novos, e a dobradiça do baú não faz mais barulho.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-tandem.svg" alt="Desenho de uma bicicleta tandem vermelha, comprida e baixa, com dois selins" width="1200" height="500">
+          <figcaption><span class="gallery__name">Tandem, dos anos noventa</span> <span class="gallery__done">Correntes novas e os dois selins trocados, pronta para um fim de semana longo.</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+    <p class="gallery__empty">Ainda não há trabalho pronto para mostrar neste mês. As bicicletas aparecem aqui assim que os donos vêm buscá-las.</p>
+    <p class="gallery__foot">Cada desenho foi feito a partir de uma foto que o dono deixou a gente tirar no dia da retirada.</p>
+  </div>
+</section>
+</main>
+</body>
+</html>

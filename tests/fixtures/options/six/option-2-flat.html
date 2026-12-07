@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Option 2, flat</title>
+<!-- The same structure as tests/fixtures/pages/layout-flat.html: four text blocks with the same one-line
+     string in a monospace font at one size, centered in the four cells of a 2 by 2 grid that fills the
+     view, so it gets the hints the flat page gets. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 40px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 100vw; height: 100vh; }
+  .grid p { margin: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+</style></head>
+<body><div class="grid">
+<p>Same line of text</p>
+<p>Same line of text</p>
+<p>Same line of text</p>
+<p>Same line of text</p>
+</div></body></html>

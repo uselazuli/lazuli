@@ -1,0 +1,17 @@
+<!-- testimonial, chat: the repair as the messages went, from her first question to her thanks after the ride, so the praise arrives with the work that earned it. Each message names its sender in words; the last one is hers. -->
+<section data-piece="testimonial" class="testimonial testimonial--chat" aria-labelledby="testimonial-chat-title">
+  <div class="testimonial-chat">
+    <div class="testimonial-chat__head">
+      <p class="testimonial-chat__label">{{chat-label}}</p>
+      <h2 class="testimonial-chat__title" id="testimonial-chat-title">{{chat-headline}}</h2>
+      <p class="testimonial-chat__consent">{{chat-consent}}</p>
+    </div>
+    <ol class="testimonial-chat__thread">
+      <li class="testimonial-chat__turn testimonial-chat__turn--rider"><article data-element="chat-bubble" data-form="sent"><p data-part="meta"><span data-part="from">{{chat-rider}}</span> <time data-part="time" datetime="{{chat-1-datetime}}">{{chat-1-time}}</time></p><div data-part="body"><p>{{chat-1-text}}</p></div></article></li>
+      <li class="testimonial-chat__turn"><article data-element="chat-bubble" data-form="received"><p data-part="meta"><span data-part="from">{{chat-shop}}</span> <time data-part="time" datetime="{{chat-2-datetime}}">{{chat-2-time}}</time></p><div data-part="body"><p>{{chat-2-text}}</p></div></article></li>
+      <li class="testimonial-chat__turn testimonial-chat__turn--rider"><article data-element="chat-bubble" data-form="sent"><p data-part="meta"><span data-part="from">{{chat-rider}}</span> <time data-part="time" datetime="{{chat-3-datetime}}">{{chat-3-time}}</time></p><div data-part="body"><p>{{chat-3-text}}</p></div></article></li>
+      <li class="testimonial-chat__turn"><article data-element="chat-bubble" data-form="received"><p data-part="meta"><span data-part="from">{{chat-shop}}</span> <time data-part="time" datetime="{{chat-4-datetime}}">{{chat-4-time}}</time></p><div data-part="body"><p>{{chat-4-text}}</p></div></article></li>
+      <li class="testimonial-chat__turn testimonial-chat__turn--rider testimonial-chat__turn--last"><article data-element="chat-bubble" data-form="sent"><p data-part="meta"><span data-part="from">{{chat-rider}}</span> <time data-part="time" datetime="{{chat-5-datetime}}">{{chat-5-time}}</time></p><div data-part="body"><p>{{chat-5-text}}</p></div></article></li>
+    </ol>
+  </div>
+</section>

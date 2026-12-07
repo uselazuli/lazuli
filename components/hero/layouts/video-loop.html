@@ -1,0 +1,14 @@
+<!-- hero, video loop: one line of copy across the top, then the film across the full width. The poster is the first frame; the film plays, with sound, only when a person presses play, and loops from then on. -->
+<section data-piece="hero" class="hero hero--video-loop" aria-labelledby="hero-title">
+  <div class="hero-film">
+    <div class="hero-film__head">
+      <p class="hero__eyebrow hero-film__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero-film__title" id="hero-title">{{headline}}</h1>
+      <div class="hero-film__aside">
+        <p class="hero-film__lede">{{lede}}</p>
+        <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+      </div>
+    </div>
+    <figure data-element="video-frame" data-form="poster" class="hero-film__frame"><div data-part="stage"><video data-part="video" controls loop preload="none" playsinline poster="{{film-poster-src}}" width="1280" height="720" aria-labelledby="{{film-caption-id}}"><source src="{{film-url}}" type="{{film-type}}"><track kind="captions" src="{{film-captions-url}}" srclang="{{film-captions-lang}}" label="{{film-captions-label}}"><a href="{{film-url}}">{{film-fallback}}</a></video></div><button type="button" data-part="play" hidden><span data-part="plate"><span data-part="disc" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 3.2v9.6L12.8 8z"/></svg></span><span data-part="label">{{film-play}}</span> <span data-part="length">{{film-length}}</span></span></button><figcaption data-part="caption" id="{{film-caption-id}}">{{film-caption}}</figcaption></figure>
+  </div>
+</section>

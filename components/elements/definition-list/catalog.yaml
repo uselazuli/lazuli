@@ -1,0 +1,12 @@
+# Synthetic copy for the slots of the definition list, shown by lazuli show-catalog: five pairs of a term and what it
+# stands for (the details of one booking here). A project adds or drops whole pairs.
+term-1: Bike
+detail-1: "Steel tourer, 2019, 56 cm frame"
+term-2: Service
+detail-2: Brake service with new disc pads
+term-3: Drop-off
+detail-3: "Tuesday 8 December, before 10 am"
+term-4: Ready
+detail-4: "The same day, after 4 pm. We text you when it is."
+term-5: Quote
+detail-5: "$48, pads extra"

@@ -1,0 +1,74 @@
+/*
+  team, directory: the heading on the left and the lede on the right of one row, the table of the whole staff under
+  them across the band, and under the table the way to reach anyone not listed. The table is the table element in
+  its sort form: the heads of name, role and days sort the rows, and the column on what each person does is kept
+  wide enough to read as a sentence. On a phone the table keeps its columns and scrolls inside its own region.
+*/
+[data-layout="directory"] .team-dir__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--team-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="directory"] .team-dir__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+  align-items: end;
+}
+
+[data-layout="directory"] .team-dir__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--team-t3), 3vw, var(--team-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="directory"] .team-dir__lede {
+  grid-column: 8 / -1;
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="directory"] .team-dir__table {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  min-width: 0;
+}
+
+[data-layout="directory"] .team-dir__table table {
+  inline-size: 100%;
+}
+
+[data-layout="directory"] .team-dir__table td:nth-child(3) {
+  min-inline-size: 22rem;
+}
+
+[data-layout="directory"] .team-dir__missing {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="directory"] .team-dir__title,
+  [data-layout="directory"] .team-dir__lede {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="directory"] .team-dir__table td:nth-child(3) {
+    min-inline-size: 16rem;
+  }
+}

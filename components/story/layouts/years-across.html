@@ -1,0 +1,18 @@
+<!-- story, years across: the history as one line of years read from left to right on a wide screen, the spine laid flat across the top of the row and a tick standing at each year, with what happened and a few words under it, ending on the boat planned next. On a tablet and a phone the line stands up again and runs down the page. -->
+<section data-piece="story" data-layout="years-across" class="story-x" aria-labelledby="story-across-title">
+  <div class="story-x__frame">
+    <div class="story-x__head">
+      <h2 class="story-x__title" id="story-across-title">{{title}}</h2>
+      <p class="story-x__lede">{{lede}}</p>
+    </div>
+    <ol class="story-x__line">
+      <li class="story-x__moment"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e1-iso}}">{{e1-year}}</time></p><p data-part="title">{{e1-title}}</p><p data-part="detail">{{e1-short}}</p></div></li>
+      <li class="story-x__moment"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e2-iso}}">{{e2-year}}</time></p><p data-part="title">{{e2-title}}</p><p data-part="detail">{{e2-short}}</p></div></li>
+      <li class="story-x__moment"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e3-iso}}">{{e3-year}}</time></p><p data-part="title">{{e3-title}}</p><p data-part="detail">{{e3-short}}</p></div></li>
+      <li class="story-x__moment"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e4-iso}}">{{e4-year}}</time></p><p data-part="title">{{e4-title}}</p><p data-part="detail">{{e4-short}}</p></div></li>
+      <li class="story-x__moment"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e5-iso}}">{{e5-year}}</time></p><p data-part="title">{{e5-title}}</p><p data-part="detail">{{e5-short}}</p></div></li>
+      <li class="story-x__moment"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="current"><p data-part="when"><span data-part="status">{{now}}</span> <time datetime="{{e6-iso}}">{{e6-year}}</time></p><p data-part="title">{{e6-title}}</p><p data-part="detail">{{e6-short}}</p></div></li>
+      <li class="story-x__moment"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="upcoming"><p data-part="when"><span data-part="status">{{next}}</span> <time datetime="{{e7-iso}}">{{e7-year}}</time></p><p data-part="title">{{e7-title}}</p><p data-part="detail">{{e7-short}}</p></div></li>
+    </ol>
+  </div>
+</section>

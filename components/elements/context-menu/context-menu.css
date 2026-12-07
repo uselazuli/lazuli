@@ -1,0 +1,312 @@
+/* Context menu. One booking row that holds its own actions: the day and the hour on the start side, set apart by a
+   rule, the service and the bike after it, and a quiet more button at the end. A right-click, Shift+F10 or the
+   ContextMenu key opens the menu element's sheet and rows; the more button opens the same menu for touch, for the
+   pointer and with no script. While the menu is open the row it acts on stays marked (the first surface and an ink
+   edge), so it is clear what each action acts on. The menu grows from the point that opened it (a short scale from
+   that corner and a fade, --lz-dur-2); reduced motion keeps only the fade. context-menu.js places it inside the
+   view; with no script it hangs under the more button by CSS anchor positioning. */
+[data-element="context-menu"] {
+  --context-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  display: grid;
+  gap: calc(var(--lz-space) * 0.5);
+  inline-size: min(34rem, 100%);
+  container-type: inline-size;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* item: the row of one booking. */
+[data-element="context-menu"][data-form="item"] > [data-part="target"] {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--lz-space);
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 1.6);
+  padding-block: calc(var(--lz-space) * 0.75);
+  padding-inline: var(--lz-space) calc(var(--lz-space) * 0.5);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  cursor: context-menu;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="context-menu"] > [data-part="target"]:hover {
+  border-color: var(--context-edge);
+  background-color: color-mix(in oklab, var(--lz-surface-1) 50%, var(--lz-paper));
+}
+[data-element="context-menu"] > [data-part="target"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* Open: the row the menu acts on stays marked. */
+[data-element="context-menu"][data-state="open"] > [data-part="target"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="context-menu"] [data-part="when"] {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline-end: var(--lz-space);
+  border-inline-end: var(--lz-border-w) solid var(--lz-line);
+  line-height: 1.3;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="context-menu"] [data-part="day"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="context-menu"] [data-part="time"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="context-menu"] [data-part="text"] {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+}
+[data-element="context-menu"] :is([data-part="title"], [data-part="detail"]) {
+  margin: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[data-element="context-menu"] [data-part="title"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="context-menu"] [data-part="detail"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+}
+
+/* A narrow row: the day and the hour on one line over the text, the more button beside them. */
+@container (max-width: 26rem) {
+  [data-element="context-menu"][data-form="item"] > [data-part="target"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: calc(var(--lz-space) * 0.5);
+  }
+  [data-element="context-menu"] [data-part="when"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: calc(var(--lz-space) * 0.5);
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+  [data-element="context-menu"] [data-part="text"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  [data-element="context-menu"] [data-part="more"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* The more button: a square of the control height, quiet until the pointer is on it or its menu is open. */
+[data-element="context-menu"] [data-part="more"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--lz-control-h) * 0.85);
+  block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="context-menu"] [data-part="more"] > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: currentColor;
+}
+[data-element="context-menu"] [data-part="more"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="context-menu"] [data-part="more"]:active,
+[data-element="context-menu"] [data-part="more"][aria-expanded="true"] {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="context-menu"] [data-part="more"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* The hint line, shown by the script: how to open the menu without the more button. */
+[data-element="context-menu"] > [data-part="hint"] {
+  margin: 0;
+  padding-inline: calc(var(--lz-space) * 0.25);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+[data-element="context-menu"] > [data-part="hint"][hidden] {
+  display: none;
+}
+
+/* The menu: the menu element's sheet, placed by the script at the point that opened it. */
+[data-element="context-menu"] > [data-part="menu"] {
+  box-sizing: border-box;
+  min-inline-size: 13rem;
+  inset: auto;
+  margin: 0;
+  padding: calc(var(--lz-space) * 0.375);
+  border: var(--lz-border-w) solid var(--context-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  transform-origin: var(--context-origin, left top);
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="context-menu"] > [data-part="menu"]:popover-open {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  [data-element="context-menu"] > [data-part="menu"]:popover-open {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+/* With no script: under the more button, its end edge, flipped where there is no room. */
+@supports (anchor-name: --a) {
+  [data-element="context-menu"] {
+    anchor-scope: --context-more;
+  }
+  [data-element="context-menu"] [data-part="more"] {
+    anchor-name: --context-more;
+  }
+  [data-element="context-menu"] > [data-part="menu"]:not([data-placed]) {
+    position-anchor: --context-more;
+    margin: calc(var(--lz-space) * 0.375) 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    transform-origin: right top;
+  }
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+[data-element="context-menu"] > [data-part="menu"] > [data-part="separator"] {
+  block-size: 0;
+  margin-block: calc(var(--lz-space) * 0.25);
+  margin-inline: calc(var(--lz-space) * 0.375);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+}
+
+/* The cut shape where corner-shape is missing: the row and the menu are clipped to the bevel, each cut corner
+   drawing its line inside the clip, so the frames stay closed; the button and the rows are squared (their rings
+   would be clipped). The row's focus ring is drawn inside it there. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="context-menu"] > :is([data-part="target"], [data-part="menu"]) {
+      --context-line: color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="context-menu"] > [data-part="menu"],
+    [data-element="context-menu"] > [data-part="target"]:hover {
+      --context-line: var(--context-edge);
+    }
+    [data-element="context-menu"][data-state="open"] > [data-part="target"] {
+      --context-line: var(--lz-ink);
+    }
+    [data-element="context-menu"] > [data-part="target"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+    [data-element="context-menu"] [data-part="more"],
+    [data-element="context-menu"] > [data-part="menu"] > [role="menuitem"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the menu only fades, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="context-menu"] > [data-part="menu"],
+  [data-element="context-menu"] > [data-part="menu"]:popover-open {
+    scale: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="context-menu"] > [data-part="target"],
+  [data-element="context-menu"] [data-part="more"],
+  [data-element="context-menu"] > [data-part="menu"] > [role="menuitem"] {
+    transition: none !important;
+  }
+}

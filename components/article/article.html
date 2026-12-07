@@ -1,0 +1,34 @@
+<!-- article: a long read. The heading, the paragraph that opens the piece and the byline stand over the text column; beside the text, on the start side, the table of contents of its five parts stays in sight while the text scrolls and, with the script, marks the part being read. The text runs at the reading line, 64 to 73 characters, in real headings, with a figure and its caption set wider than the text, the pull quote through the quote element, numbered references to notes, and the notes and sources at the end. On a tablet and a phone the table of contents stands above the text. -->
+<section data-piece="article" class="art" aria-labelledby="art-title">
+  <article class="art__frame">
+    <header class="art__head">
+      <h2 class="art__title" id="art-title">{{headline}}</h2>
+      <p class="art__standfirst">{{standfirst}}</p>
+      <p class="art__byline"><span class="art__author">{{author}}</span> <span class="art__role">{{author-role}}</span> <time datetime="{{date}}">{{day}}</time> <span class="art__time">{{minutes}}</span></p>
+    </header>
+    <div class="art__body">
+      <nav data-element="toc" data-form="rail" data-size="m" class="art__toc" aria-labelledby="art-toc-label"><p id="art-toc-label" data-part="label">{{toc-label}}</p><ol data-part="rail"><li><a href="#art-part-1">{{part-1}}</a></li><li><a href="#art-part-2">{{part-2}}</a></li><li><a href="#art-part-3">{{part-3}}</a></li><li><a href="#art-part-4">{{part-4}}</a></li><li><a href="#art-part-5">{{part-5}}</a></li></ol></nav>
+      <div class="art__story">
+        <h3 class="art__part" id="art-part-1">{{part-1}}</h3>
+        <p class="art__text">{{text-1}}</p>
+        <p class="art__text">{{text-2}}</p>
+        <h3 class="art__part" id="art-part-2">{{part-2}}</h3>
+        <p class="art__text">{{text-3}}<sup class="art__ref"><a href="#art-note-1" id="art-ref-1" aria-describedby="art-notes-title">1</a></sup></p>
+        <p class="art__text">{{text-4}}</p>
+        <figure data-element="image-frame" data-form="caption" data-ratio="3:2" class="art__figure"><div data-part="picture"><img src="{{fig-src}}" alt="{{fig-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{fig-caption}}</span> <span data-part="credit">{{fig-credit}}</span></figcaption></figure>
+        <h3 class="art__part" id="art-part-3">{{part-3}}</h3>
+        <p class="art__text">{{text-5}}<sup class="art__ref"><a href="#art-note-2" id="art-ref-2" aria-describedby="art-notes-title">2</a></sup></p>
+        <figure data-element="quote" data-form="pull" data-size="m" class="art__quote"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+        <p class="art__text">{{text-6}}</p>
+        <h3 class="art__part" id="art-part-4">{{part-4}}</h3>
+        <p class="art__text">{{text-7}}</p>
+        <h3 class="art__part" id="art-part-5">{{part-5}}</h3>
+        <p class="art__text">{{text-8}}<sup class="art__ref"><a href="#art-note-3" id="art-ref-3" aria-describedby="art-notes-title">3</a></sup></p>
+        <p class="art__text">{{text-9}}</p>
+        <p class="art__write">{{write-lead}} <a data-element="link" data-form="underline" href="{{write-href}}">{{write}}</a>.</p>
+        <section class="art__notes" aria-labelledby="art-notes-title"><h3 class="art__end-title" id="art-notes-title">{{notes-title}}</h3><ol class="art__note-list"><li id="art-note-1">{{note-1}} <a href="#art-ref-1">{{back}}</a></li><li id="art-note-2">{{note-2}} <a href="#art-ref-2">{{back}}</a></li><li id="art-note-3">{{note-3}} <a href="#art-ref-3">{{back}}</a></li></ol></section>
+        <section class="art__sources" aria-labelledby="art-sources-title"><h3 class="art__end-title" id="art-sources-title">{{sources-title}}</h3><ul class="art__source-list"><li>{{source-1}}</li><li>{{source-2}}</li><li>{{source-3}}</li></ul></section>
+      </div>
+    </div>
+  </article>
+</section>

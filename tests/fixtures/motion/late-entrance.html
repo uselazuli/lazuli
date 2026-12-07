@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Late entrance</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  /* Planted: a panel that enters 2 s after load. */
+  @keyframes enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  #panel { width: 480px; height: 240px; background: #0b5cad; opacity: 0; }
+  #panel.in { animation: enter 600ms ease-out both; }
+</style>
+</head>
+<body>
+<h1>A late entrance</h1>
+<div id="panel"></div>
+<script>
+  addEventListener("load", () => setTimeout(() => document.getElementById("panel").classList.add("in"), 2000));
+</script>
+</body>
+</html>

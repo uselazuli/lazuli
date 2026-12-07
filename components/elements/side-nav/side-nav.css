@@ -1,0 +1,209 @@
+/* Side navigation. A nav named by its label holding a list: a page of its own on top, then groups. Each group is a
+   native disclosure (details and summary: the browser gives its expanded state, Enter and Space, with no script).
+   The group's links hang off a guide, a thin rule in the look's line set in under the group's label, the way a
+   manual's sub-entries hang off a margin rule. The page itself (aria-current="page") carries the family's thick ink
+   rule on that guide, in full ink at the label weight; hover draws a thin line on the guide at its row over a first
+   ground, pressed takes the line near the ink on a deeper ground. The group labels speak in the label voice with a
+   chevron that turns as the group opens; a group grows open from no height where ::details-content can be sized. */
+[data-element="side-nav"][data-form="groups"] {
+  --sn-h: max(1.5rem, calc(var(--lz-control-h) * 0.8));
+  --sn-rule: max(1px, var(--lz-border-w));
+  --sn-pad: calc(var(--lz-space) * 0.75);
+  --sn-quiet: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-surface-1));
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(100%, 17rem);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+[data-element="side-nav"][data-size="s"] {
+  --sn-h: max(1.5rem, calc(var(--lz-control-h) * 0.68));
+  --sn-pad: calc(var(--lz-space) * 0.6);
+  font-size: 0.8125rem;
+}
+[data-element="side-nav"][data-size="l"] {
+  --sn-h: max(1.5rem, calc(var(--lz-control-h) * 0.95));
+  --sn-pad: calc(var(--lz-space) * 0.9);
+  font-size: 1.0625rem;
+}
+[data-element="side-nav"] ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="side-nav"] > [data-part="list"] {
+  gap: calc(var(--lz-space) * 0.5);
+}
+
+/* Rows: the page on top, the group labels and the links share one height, one inset and one corner. */
+[data-element="side-nav"] :is(a, summary) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--sn-h);
+  padding-block: calc(var(--lz-space) * 0.2);
+  padding-inline: var(--sn-pad);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--sn-quiet);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="side-nav"] :is(a, summary):hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="side-nav"] :is(a, summary):active {
+  background-color: var(--lz-surface-3);
+  color: var(--lz-ink);
+}
+[data-element="side-nav"] :is(a, summary):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The group label: the label voice, a chevron at the end that points down when open. */
+[data-element="side-nav"] summary {
+  justify-content: space-between;
+  gap: var(--sn-pad);
+  font-size: max(0.75rem, 0.8125em);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  list-style: none;
+  cursor: pointer;
+}
+[data-element="side-nav"] summary::-webkit-details-marker {
+  display: none;
+}
+[data-element="side-nav"] [data-part="group"]:has([aria-current="page"]) > summary {
+  color: var(--lz-ink);
+}
+/* A closed group that holds the page carries the thick ink rule on its label, so the page is not lost from view. */
+[data-element="side-nav"] [data-part="group"]:not([open]):has([aria-current="page"]) > summary {
+  background-image: linear-gradient(to right, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+[data-element="side-nav"]:dir(rtl) [data-part="group"]:not([open]):has([aria-current="page"]) > summary {
+  background-image: linear-gradient(to left, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+[data-element="side-nav"] summary > svg {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="side-nav"]:dir(rtl) summary > svg {
+  scale: -1 1;
+}
+[data-element="side-nav"] [data-part="group"][open] > summary > svg {
+  rotate: 0.25turn;
+}
+[data-element="side-nav"]:dir(rtl) [data-part="group"][open] > summary > svg {
+  rotate: -0.25turn;
+}
+
+/* The group grows open from no height, where the content of a details can be sized. Its links are hidden the
+   moment it closes (an empty box folds), so Tab never lands on a link that is leaving; they show the moment it
+   opens. */
+[data-element="side-nav"] [data-part="group"] {
+  interpolate-size: allow-keywords;
+}
+[data-element="side-nav"] [data-part="group"]::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="side-nav"] [data-part="group"][open]::details-content {
+  block-size: auto;
+}
+
+/* The guide: a thin rule in the look's line, set in under the label; the links hang off it. */
+[data-element="side-nav"] [data-part="group"] > ul {
+  margin-block: calc(var(--lz-space) * 0.15) calc(var(--lz-space) * 0.25);
+  margin-inline-start: var(--sn-pad);
+  border-inline-start: var(--sn-rule) solid var(--lz-line);
+}
+/* The mark on the guide at a link's row: drawn in thin on hover, near the ink when pressed, thick ink on the page
+   itself. It straddles the guide, so it scales about its middle. */
+[data-element="side-nav"] [data-part="group"] a::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--lz-space) * 0.2);
+  inset-inline-start: calc((var(--sn-rule) * 3 + var(--sn-rule)) / -2);
+  inline-size: calc(var(--sn-rule) * 3);
+  border-radius: var(--lz-radius-s);
+  background-color: var(--lz-ink);
+  scale: 0.34 0;
+  transition:
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="side-nav"] [data-part="group"] a:hover::before {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+  scale: 0.34 1;
+}
+[data-element="side-nav"] [data-part="group"] a:active::before {
+  background-color: color-mix(in oklab, var(--lz-ink) 80%, transparent);
+  scale: 0.34 1;
+}
+[data-element="side-nav"] a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+}
+[data-element="side-nav"] [data-part="group"] a[aria-current="page"]::before {
+  background-color: var(--lz-ink);
+  scale: 1 1;
+}
+/* The page itself, when it is the page on top: the thick rule on its own start edge. */
+[data-element="side-nav"] > ul > li > a[aria-current="page"] {
+  background-image: linear-gradient(to right, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+[data-element="side-nav"]:dir(rtl) > ul > li > a[aria-current="page"] {
+  background-image: linear-gradient(to left, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+
+/* The cut shape where corner-shape is missing: the rows are squared (their focus rings would be clipped). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="side-nav"] :is(a, summary) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Forced colors drop the marks' grounds and the thick rule's gradient: the mark on the guide takes the system
+   Highlight, and the page on top (or the closed group that holds it) carries the rule as a start border. */
+@media (forced-colors: active) {
+  [data-element="side-nav"] [data-part="group"] a[aria-current="page"]::before {
+    background-color: Highlight;
+  }
+  [data-element="side-nav"] > ul > li > a[aria-current="page"],
+  [data-element="side-nav"] [data-part="group"]:not([open]):has([aria-current="page"]) > summary {
+    border-inline-start: calc(var(--sn-rule) * 3) solid Highlight;
+    padding-inline-start: calc(var(--sn-pad) - var(--sn-rule) * 3);
+  }
+}
+
+/* Reduced motion: a group opens at once, the chevron snaps, the marks and grounds change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="side-nav"] :is(a, summary),
+  [data-element="side-nav"] summary > svg,
+  [data-element="side-nav"] [data-part="group"] a::before,
+  [data-element="side-nav"] [data-part="group"]::details-content {
+    transition: none !important;
+  }
+}

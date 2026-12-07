@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lists in a clipped box and a grid</title>
+<style>
+  body { margin: 0; padding: 24px; font-family: Arial, sans-serif; font-size: 16px; line-height: 20px; }
+  .box { width: 320px; height: 300px; overflow: hidden; }
+  .cards { list-style: none; margin: 0; padding: 0; }
+  .card { box-sizing: border-box; height: 80px; padding: 8px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; line-height: 24px; }
+  .card p { margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(4, 200px); gap: 16px; margin: 0; }
+  .tile { box-sizing: border-box; height: 100px; padding: 8px; border: 1px solid #ccc; }
+  .later { margin: 0; font-size: 32px; line-height: 40px; }
+  .pull { margin: -40px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="box">
+    <ul class="cards">
+      <li class="card"><h3>Linen shirt</h3><p>Light and cool.</p></li>
+      <li class="card"><h3>Cotton scarf</h3><p>Soft on the skin.</p></li>
+      <li class="card"><h3>Wool socks</h3><p>Warm all winter.</p></li>
+    </ul>
+  </div>
+  <h2 class="later">Journal</h2>
+  <div class="grid">
+    <div class="tile">Field notes</div>
+    <div class="tile">Dye recipes</div>
+    <div class="tile">Mill visits</div>
+    <div class="tile">Care guide</div>
+  </div>
+  <p class="pull">Stories from the studio, every month.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- hero, big number: one figure carries the view, set inside the frame at the left; the headline, the lede and the action stand at its foot on the right, so the figure reads first and the sentence explains it. -->
+<section data-piece="hero" class="hero hero--big-number" aria-labelledby="hero-title">
+  <div class="hero-number">
+    <p data-element="number-ticker" data-form="figure" data-size="l" class="hero-number__figure"><span data-part="value">{{figure-value}}</span> <span data-part="label">{{figure-label}}</span></p>
+    <div class="hero-number__copy">
+      <p class="hero__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero-number__title" id="hero-title">{{headline}}</h1>
+      <p class="hero-number__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+  </div>
+</section>

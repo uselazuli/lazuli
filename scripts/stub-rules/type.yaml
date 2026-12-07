@@ -1,0 +1,59 @@
+# STUB RULES for scripts/run-measurer.mjs. Not kit data: the thresholds below are fixture-level
+# values so the type evaluators have something to compare against when a measurer is exercised
+# on its own. Each one only has to separate the two fixtures tests/fixtures/pages/type-good.html
+# (one family, 56.8 characters per line, h1 32 px / h2 24 px / body 16 px) and type-defects.html
+# (four families, 139 characters per line, h2 above a smaller h1). They say nothing about good
+# typography. The kit's real thresholds live in rules/typography/ and carry their hypothesis ids.
+- id: STUB-T1
+  name: Stub families
+  area: typography
+  measure: type.families
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxFamilies: 2 }
+- id: STUB-T2
+  name: Stub fallback
+  area: typography
+  measure: type.fallback
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-T3
+  name: Stub line length
+  area: typography
+  measure: type.line-length
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minChars: 40, maxChars: 80, minLines: 2 }
+- id: STUB-T4
+  name: Stub body size
+  area: typography
+  measure: type.body-size
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minPx: 14, maxPx: 24 }
+- id: STUB-T5
+  name: Stub line height
+  area: typography
+  measure: type.line-height
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minRatio: 1.2, maxRatio: 1.8 }
+- id: STUB-T6
+  name: Stub scale
+  area: typography
+  measure: type.scale
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minStepRatio: 1.1 }
+- id: STUB-T7
+  name: Stub hierarchy
+  area: typography
+  measure: type.hierarchy
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-T8
+  name: Stub heading rag
+  area: typography
+  measure: type.heading-rag
+  origin: hypothesis
+  status: hypothesis

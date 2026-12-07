@@ -1,0 +1,187 @@
+/* Top banner. One sentence of news across the top of every page, on the action color with the action ink: a mark
+   (its shape tells the tone, as in the field message; data-tone: note, success, warning, alert), the message held
+   to the reading measure and left on the content edge, one underlined link, and at the far end the dismiss button
+   that top-banner.js adds (with no script there is none, and the banner simply stays). Put it first in the page.
+   Dismissed, it rises a little and fades (data-state="closing"), then is hidden (data-state="closed"), and focus
+   goes to the next control after it, so the Tab order goes on from where the banner was. The dismissal is not
+   remembered across pages: Lazuli stores nothing about the visitor, so the banner shows again on the next page; a
+   project that wants it gone for good keeps that choice itself and leaves the banner out. It is a labelled section
+   (a region landmark), not an aside: the news belongs to the page, it is not a side note. */
+[data-element="top-banner"] {
+  display: grid;
+  grid-template-columns: 1.125em minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.45);
+  padding-inline: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 0.5);
+  border-block-end: var(--lz-border-w) solid color-mix(in oklab, var(--lz-action-ink) 30%, var(--lz-action));
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+  font-variant-numeric: var(--lz-numerals);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="top-banner"][data-form="strip"] {
+  min-block-size: calc(var(--lz-control-h) * 0.75 + var(--lz-space) * 0.9);
+}
+[data-element="top-banner"][data-state="closing"] {
+  opacity: 0;
+  translate: 0 -0.5em;
+  pointer-events: none;
+}
+[data-element="top-banner"][hidden] {
+  display: none;
+}
+
+/* The mark and the message sit on the line of the dismiss button, centered on its height. */
+[data-element="top-banner"] > [data-part="mark"],
+[data-element="top-banner"] > [data-part="message"] {
+  margin-block-start: calc((var(--lz-control-h) * 0.75 - 1.45em) / 2);
+}
+[data-element="top-banner"] > [data-part="mark"] {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  translate: 0 0.16em;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="top-banner"] [data-part$="-mark"],
+[data-element="top-banner"] [data-part$="-stroke"] {
+  display: none;
+}
+[data-element="top-banner"]:is(:not([data-tone]), [data-tone="note"]) :is([data-part="note-mark"], [data-part="note-stroke"]),
+[data-element="top-banner"][data-tone="success"] [data-part="success-mark"],
+[data-element="top-banner"][data-tone="warning"] :is([data-part="warning-mark"], [data-part="warning-stroke"]),
+[data-element="top-banner"][data-tone="alert"] :is([data-part="alert-mark"], [data-part="alert-stroke"]) {
+  display: inline;
+}
+[data-element="top-banner"] :is([data-part="note-mark"], [data-part="warning-mark"], [data-part="alert-mark"]) {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+[data-element="top-banner"] :is([data-part="note-stroke"], [data-part="warning-stroke"], [data-part="alert-stroke"]) {
+  stroke: var(--lz-action);
+  stroke-width: 1.9;
+}
+[data-element="top-banner"] [data-part="success-mark"] {
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+[data-element="top-banner"] > [data-part="message"] {
+  grid-column: 2;
+  max-inline-size: var(--lz-measure);
+  margin-block-end: 0;
+  margin-inline: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+/* The tone in a word (the tone-label slot), read first and hidden from sight (the visually hidden pattern, so it stays in the
+   accessibility tree): the mark shows the tone, this word says it. */
+[data-element="top-banner"] [data-part="tone-label"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The link keeps its words together on one line where they fit (an inline block), and wraps only when longer. */
+[data-element="top-banner"] a {
+  display: inline-block;
+  max-inline-size: 100%;
+  margin-inline: -0.2em;
+  padding-inline: 0.2em;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  color: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.22em;
+}
+/* Hover: the underline doubles and lifts off a tint of the action ink; pressed: the words step toward the action as
+   the link is taken. */
+[data-element="top-banner"] a:hover {
+  background-color: color-mix(in oklab, var(--lz-action-ink) 12%, transparent);
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="top-banner"] a:active {
+  background-color: color-mix(in oklab, var(--lz-action-ink) 20%, transparent);
+  color: color-mix(in oklab, var(--lz-action-ink) 82%, var(--lz-action));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="top-banner"] :is(a, [data-part="close"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action-ink);
+  outline-offset: 2px;
+}
+
+/* The dismiss button: a cross in the action ink; hover a tint of it, pressed a full step more. */
+[data-element="top-banner"] > [data-part="close"] {
+  grid-column: 3;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--lz-control-h) * 0.75);
+  block-size: calc(var(--lz-control-h) * 0.75);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="top-banner"] > [data-part="close"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="top-banner"] > [data-part="close"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action-ink) 16%, transparent);
+}
+[data-element="top-banner"] > [data-part="close"]:active {
+  background-color: color-mix(in oklab, var(--lz-action-ink) 30%, transparent);
+}
+
+/* The cut look where corner-shape is missing: the dismiss button is squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="top-banner"] > [data-part="close"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the banner fades out over the shortest duration, and does not move. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="top-banner"] {
+    translate: none !important;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out) !important;
+  }
+  [data-element="top-banner"] > [data-part="close"] {
+    transition: none !important;
+  }
+}

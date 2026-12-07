@@ -1,0 +1,41 @@
+# STUB RULES for scripts/run-measurer.mjs and tests/measure-forms.test.mjs. Not kit data: they point at
+# the six forms measure ids without the kit (the kit's XR1 to XR6 carry the hypothesis
+# ids H1 to H6). maxFields 6 equals the value fixed before any form
+# was measured (a round starting value, our claim); the other evaluators take no threshold.
+- id: STUB-F1
+  name: Stub visible labels
+  area: ux
+  measure: forms.labels
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-F2
+  name: Stub autocomplete
+  area: ux
+  measure: forms.autocomplete
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-F3
+  name: Stub keyboards
+  area: ux
+  measure: forms.input-mode
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-F4
+  name: Stub required marks
+  area: ux
+  measure: forms.required
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-F5
+  name: Stub error links
+  area: ux
+  measure: forms.errors
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-F6
+  name: Stub field count
+  area: ux
+  measure: forms.field-count
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxFields: 6 }

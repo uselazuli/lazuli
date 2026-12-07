@@ -1,0 +1,51 @@
+[data-element="sample"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--lz-control-h);
+  padding: 0 calc(var(--lz-space) * 2);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: var(--lz-radius-m);
+  font: inherit;
+  font-family: var(--lz-font-text);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out), transform var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="sample"][data-form="solid"] {
+  background: var(--lz-action);
+  color: var(--lz-action-ink);
+}
+[data-element="sample"][data-form="quiet"] {
+  background: transparent;
+  color: var(--lz-ink);
+  border-color: currentColor;
+}
+[data-element="sample"][data-size="s"] {
+  min-height: calc(var(--lz-control-h) * 0.8);
+  padding-inline: calc(var(--lz-space) * 1.5);
+}
+[data-element="sample"][data-size="l"] {
+  min-height: calc(var(--lz-control-h) * 1.25);
+  padding-inline: calc(var(--lz-space) * 3);
+}
+[data-element="sample"][data-form="solid"]:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--lz-action) 85%, var(--lz-ink));
+}
+[data-element="sample"][data-form="quiet"]:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--lz-ink) 8%, transparent);
+}
+[data-element="sample"]:active:not(:disabled) {
+  transform: translateY(var(--lz-border-w));
+}
+[data-element="sample"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+[data-element="sample"]:focus-visible {
+  outline: calc(var(--lz-border-w) * 2) solid var(--lz-ink);
+  outline-offset: calc(var(--lz-border-w) * 2);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="sample"] {
+    transition: none;
+  }
+}

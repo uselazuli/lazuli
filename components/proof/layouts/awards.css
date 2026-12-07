@@ -1,0 +1,133 @@
+/*
+  proof, awards: the head on the left; on the right the citations, one per row between rules of the line. Each row
+  hangs its result (the badge element: won or shortlisted, in words and by the shape of its mark) in a margin column
+  of its own, so the names start on one edge and the results read down theirs. The award's name leads one step up
+  the scale in the display face; who gave it and the year follow in the quieter ink. On a phone the result sits over
+  the name. Type steps on the look's scale.
+*/
+section[data-piece="proof"][data-layout="awards"] {
+  --award-t1: calc(1rem * var(--lz-scale));
+  --award-t2: calc(var(--award-t1) * var(--lz-scale));
+  --award-t3: calc(var(--award-t2) * var(--lz-scale));
+  --award-t4: calc(var(--award-t3) * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="awards"] .proof-awards__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="awards"] .proof-awards__head {
+  min-width: 0;
+}
+
+[data-layout="awards"] .proof-awards__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--award-t3), 4vw, var(--award-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="awards"] .proof-awards__note {
+  max-width: 36ch;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="awards"] .proof-awards__list {
+  display: grid;
+  grid-template-columns: fit-content(12rem) minmax(0, 1fr);
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="awards"] .proof-awards__row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto auto;
+  row-gap: calc(0.375 * var(--lz-space));
+  padding: calc(1.25 * var(--lz-space)) 0 calc(1.5 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="awards"] .proof-awards__result {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding-top: calc(0.35 * var(--award-t2));
+}
+
+[data-layout="awards"] .proof-awards__name {
+  grid-column: 2;
+  max-width: 26ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--award-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="awards"] .proof-awards__meta {
+  grid-column: 2;
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="awards"] .proof-awards__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="awards"] .proof-awards__title {
+    max-width: 20ch;
+  }
+}
+
+/* A phone: the result over the name, all on one edge. */
+@media (max-width: 40rem) {
+  [data-layout="awards"] .proof-awards__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="awards"] .proof-awards__row {
+    grid-template-rows: auto auto auto;
+  }
+
+  [data-layout="awards"] .proof-awards__result,
+  [data-layout="awards"] .proof-awards__name,
+  [data-layout="awards"] .proof-awards__meta {
+    grid-column: 1;
+    grid-row: auto;
+    padding-top: 0;
+  }
+
+  [data-layout="awards"] .proof-awards__result {
+    margin-bottom: calc(0.25 * var(--lz-space));
+  }
+}

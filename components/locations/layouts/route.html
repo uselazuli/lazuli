@@ -1,0 +1,34 @@
+<!-- locations, the way there: the map carries the walk from the station to the door as a drawn line, and beside it the walk in numbered steps with how long each takes, ending at the door you look for. Under the steps, the address, the hours as real times, the phone and the link that opens the address in the person's own map. -->
+<section data-piece="locations" data-layout="route" class="loc-way" aria-labelledby="locations-way-title">
+  <div class="loc-way__frame">
+    <h2 class="loc-way__title" id="locations-way-title">{{way-title}}</h2>
+    <figure class="loc-way__map">
+      <svg class="loc-way__map-art" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect class="loc-way__ground" width="640" height="440"/>
+        <path class="loc-way__park" d="M392 36h150l22 96-116 30-56-70z"/>
+        <path class="loc-way__river" d="M-10 330c90-30 150 10 240-20s170-110 260-96 120 40 160 30"/>
+        <path class="loc-way__road loc-way__road--main" d="M40 -10 130 450M-10 196h660M300 -10l40 460"/>
+        <path class="loc-way__road" d="M-10 92h330M190 196l-30 254M420 196l80 254M520 -10l-60 206M340 300h310M70 300h260M230 -10l-30 206"/>
+        <rect class="loc-way__station" x="424" y="268" width="96" height="40"/>
+        <path class="loc-way__walk" d="M452 268 445 196H232l-8-70h-74l0 60"/>
+        <circle class="loc-way__start" cx="452" cy="268" r="9"/>
+        <g class="loc-way__pin" transform="translate(150 186)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><circle cx="0" cy="-42" r="8"/></g>
+      </svg>
+      <figcaption class="loc-way__caption">{{way-caption}}</figcaption>
+    </figure>
+    <div class="loc-way__steps">
+      <p class="loc-way__from">{{way-from}}</p>
+      <ol class="loc-way__walk-list">
+        <li class="loc-way__step"><span class="loc-way__do">{{walk-1}}</span> <span class="loc-way__time">{{walk-1-time}}</span></li>
+        <li class="loc-way__step"><span class="loc-way__do">{{walk-2}}</span> <span class="loc-way__time">{{walk-2-time}}</span></li>
+        <li class="loc-way__step"><span class="loc-way__do">{{walk-3}}</span> <span class="loc-way__time">{{walk-3-time}}</span></li>
+        <li class="loc-way__step"><span class="loc-way__do">{{walk-4}}</span> <span class="loc-way__time">{{walk-4-time}}</span></li>
+      </ol>
+      <div class="loc-way__arrive">
+        <address class="loc-way__address">{{place-1-name}}<br>{{place-1-street}}<br>{{place-1-town}}</address>
+        <p class="loc-way__hours">{{place-1-days}} <time datetime="{{place-1-opens-iso}}">{{place-1-opens}}</time> {{to}} <time datetime="{{place-1-closes-iso}}">{{place-1-closes}}</time></p>
+        <p class="loc-way__links"><a data-element="link" data-form="underline" href="{{place-1-phone-href}}">{{place-1-phone}}</a> <a data-element="link" data-form="underline" href="{{place-1-map-href}}">{{open-map}}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

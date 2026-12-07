@@ -1,0 +1,22 @@
+# Synthetic copy for the slots of the mobile menu, shown by lazuli show-catalog. open-label is the word on the button
+# that opens the menu (it stays beside the icon, so the button never relies on the icon alone); menu-id names the
+# dialog and title-id its title (title, usually the name of the site); close-label names the close button; label names
+# the navigation landmark inside; link-1 to link-4 with href-1 to href-4 are the destinations, the first marked as the
+# current page; action is the main action of the site at the foot of the menu. Every id is a slot, so a page can hold
+# more than one menu.
+open-label: Menu
+menu-id: site-menu
+title-id: site-menu-title
+title: Northgate Bike Works
+close-label: Close menu
+label: Main
+link-1: Repairs
+href-1: "#repairs"
+link-2: Parts
+href-2: "#parts"
+link-3: Workshop hours
+href-3: "#hours"
+link-4: About us
+href-4: "#about"
+action: Book a repair
+action-href: "#book"

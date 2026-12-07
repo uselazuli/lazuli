@@ -1,0 +1,20 @@
+# Synthetic copy for the slots of the rating, shown by lazuli show-catalog. legend names what is rated; name is the
+# name the five stars share, one per rating on a page; word-1 to word-5 name each value, from one star to five (each
+# is the star's accessible name and shows beside the stars when chosen or pointed at); none shows while no star is
+# chosen; clear names the last radio of the group, which sends no value: it shows beside the caption once a star is
+# chosen (or while it has keyboard focus) so a person can take the rating back; message-id is the id of its field
+# message; help shows under the stars; error replaces it when the page makes the rating required and it is sent with
+# none, and says how to fix it (a page that requires a rating removes the clear option, since choosing it would count
+# as an answer).
+legend: How was the repair?
+name: repair-rating
+word-1: Poor
+word-2: Fair
+word-3: Good
+word-4: Great
+word-5: Excellent
+none: Not rated yet
+clear: No rating
+message-id: repair-rating-message
+help: Your rating shows on our page with your first name only.
+error: Choose from one to five stars to rate the repair.

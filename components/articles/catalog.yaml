@@ -1,0 +1,121 @@
+# Synthetic copy for every slot of the articles section, shown by lazuli show-catalog: the writing of an invented
+# reader-funded journal about a river estuary. Each piece aN has its title, its link (aN-href), the day it came out as
+# an ISO date for machines (aN-date, written to the time element) and in words (aN-day, aN-short in the index), what it
+# argues in one line (aN-argues), its reading time in words (aN-minutes) and as a plain number of minutes for the
+# table (aN-mins), its subject (aN-topic) and one sentence taken from it (aN-line). Pieces 7 to 12 came out the year
+# before and show only in the index. a1 also has a picture, its caption and the paragraph that opens it.
+headline: What we wrote about the estuary this autumn
+lede: Long reads on the Merrow and the town that lives off it, reported by our own writers and paid for by our readers.
+a1-title: The sea wall was never meant to last this long
+a1-href: "#sea-wall"
+a1-argues: The 1953 wall still stands because the saltmarsh in front of it breaks the waves first, and letting the marsh grow costs less than raising the wall.
+a1-date: "2026-11-14"
+a1-day: 14 November 2026
+a1-short: 14 Nov
+a1-minutes: 14-minute read
+a1-mins: "14"
+a1-topic: Coast
+a1-line: The marsh does the work we keep paying concrete to do.
+a1-standfirst: Every winter the council prices a higher wall, and every winter the wall holds. We walked its length at three low tides with the engineer who inspects it, and found the reason a few metres out from the stones.
+a1-author: Ines Calloway
+a1-src: catalog/arts-marsh.svg
+a1-alt: Drawing of the sea wall in cross-section, with the saltmarsh rising in front of it and the tide line meeting the grass before it reaches the stones
+a1-caption: The wall and the marsh at a spring high tide, drawn from the engineer's survey.
+a1-credit: Drawing by the Almanac
+a2-title: Why the oyster beds came back on their own
+a2-href: "#oyster-beds"
+a2-argues: Nobody reseeded them. Cleaner water after the sewage works upgrade did, and the beds will hold only while that money keeps flowing.
+a2-date: "2026-10-30"
+a2-day: 30 October 2026
+a2-short: 30 Oct
+a2-minutes: 9-minute read
+a2-mins: "9"
+a2-topic: Water
+a2-line: The oysters did not need us; they needed us to stop.
+a3-title: Counting curlews from a kayak
+a3-href: "#curlews"
+a3-argues: A winter of dawn counts shows the birds have moved upriver, away from the new footpath, rather than left the estuary.
+a3-date: "2026-10-12"
+a3-day: 12 October 2026
+a3-short: 12 Oct
+a3-minutes: 6-minute read
+a3-mins: "6"
+a3-topic: Wildlife
+a3-line: At first light the mud talks, and the curlews answer from further up than they used to.
+a4-title: What a harbour dredge costs the town, line by line
+a4-href: "#dredge"
+a4-argues: Most of the £1.2 million bill pays for moving mud twice; putting it on the marsh instead would halve the cost and feed the marsh.
+a4-date: "2026-09-28"
+a4-day: 28 September 2026
+a4-short: 28 Sep
+a4-minutes: 11-minute read
+a4-mins: "11"
+a4-topic: Money
+a4-line: We pay to lift the mud out, then pay again to take it away.
+a5-title: The ferry timetable is a tide table in disguise
+a5-href: "#ferry"
+a5-argues: The ferry cannot cross at low water, so its odd times follow the moon, and printing the tide beside them would end most complaints.
+a5-date: "2026-09-03"
+a5-day: 3 September 2026
+a5-short: 3 Sep
+a5-minutes: 5-minute read
+a5-mins: "5"
+a5-topic: Town
+a5-line: The 7:40 is late because the moon is, not the skipper.
+a6-title: Who owns the mud?
+a6-href: "#mud"
+a6-argues: Three bodies claim the foreshore and none maintains it; a single register of who answers for what is the cheapest fix on the river.
+a6-date: "2026-08-19"
+a6-day: 19 August 2026
+a6-short: 19 Aug
+a6-minutes: 8-minute read
+a6-mins: "8"
+a6-topic: Town
+a6-line: Everyone owns the foreshore until something on it needs mending.
+a7-title: The night the harbour lights went out
+a7-href: "#harbour-lights"
+a7-date: "2025-12-02"
+a7-short: 2 Dec
+a8-title: A short history of the Merrow eel trap
+a8-href: "#eel-trap"
+a8-date: "2025-10-21"
+a8-short: 21 Oct
+a9-title: Mapping every slipway between Hale and the bar
+a9-href: "#slipways"
+a9-date: "2025-09-09"
+a9-short: 9 Sep
+a10-title: Why the fishing boats left the town quay
+a10-href: "#town-quay"
+a10-date: "2025-07-15"
+a10-short: 15 Jul
+a11-title: Reading the river by its colour
+a11-href: "#river-colour"
+a11-date: "2025-05-27"
+a11-short: 27 May
+a12-title: The first spring of the new saltmarsh
+a12-href: "#new-saltmarsh"
+a12-date: "2025-03-18"
+a12-short: 18 Mar
+empty: Nothing is published yet. The first piece comes out on 1 December.
+archive-href: "#archive"
+archive: Every piece since 2019
+index-title: Everything we have published
+index-lede: Titles only, newest first under each year. Use your browser's find to look for a word you remember.
+year-1: "2026"
+year-2: "2025"
+featured-title: Read this one first
+also-title: Also this autumn
+also-empty: No other piece this season yet.
+archive-title: The whole archive, in one table
+archive-lede: Sort the pieces by the day they came out or by how long they take to read, and scroll the table sideways on a phone.
+archive-caption: Pieces in the Tidewater Almanac, newest first
+sort-note: "Column heads are buttons: choose one to sort by it, again to reverse."
+sort-rising: ascending
+sort-falling: descending
+sort-status: "Sorted by {column}, {order}"
+col-piece: Piece
+col-argues: What it argues
+col-date: Published
+col-minutes: Minutes to read
+lines-title: Six pieces, one sentence from each
+lines-lede: A line taken from each piece as it was printed, so you can hear the writer before you choose.

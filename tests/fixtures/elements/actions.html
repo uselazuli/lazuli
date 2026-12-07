@@ -1,0 +1,2576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actions, Swiss</title>
+<style>
+@font-face { font-family: "Lora"; src: url("../components/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+:root {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+html { background: var(--lz-paper); }
+body { margin: 0; font-family: var(--lz-font-text); color: var(--lz-ink); }
+.fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.fixture-family { display: grid; gap: calc(var(--lz-space) * 3); justify-items: start; padding: calc(var(--lz-space) * 4); }
+</style>
+<style>
+/* Button. The height is the control height of the look (s and l step from it), the corner is the small radius with
+   the corner shape of the look, the label takes the label tracking, case and numerals of the type axis.
+   A press is quick (--lz-dur-1, ease-out) and the release springs back (--lz-dur-2, ease-spring); the label travels
+   down, the box never scales. Loading is aria-busy="true": the label keeps its width and a busy mark turns. */
+[data-element="button"] {
+  --button-h: var(--lz-control-h);
+  --button-travel: var(--lz-border-w);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-areas: "stack";
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--button-h);
+  min-inline-size: calc(var(--button-h) * 2);
+  margin: 0;
+  padding-inline: calc(var(--button-h) * 0.5);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: transparent;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-decoration: none;
+  max-inline-size: 100%;
+  padding-block: calc(var(--button-h) * 0.14);
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"] > [data-part="label"] {
+  grid-area: stack;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="button"] > [data-part="busy"] {
+  grid-area: stack;
+  display: none;
+  box-sizing: border-box;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border: max(2px, var(--lz-border-w)) solid color-mix(in oklab, currentColor 28%, transparent);
+  border-block-start-color: currentColor;
+  border-inline-end-color: currentColor;
+  border-radius: var(--lz-radius-s);
+  corner-shape: var(--lz-corner);
+  /* linear on purpose: a turn that never ends must keep one constant speed, or it pulses at each lap. Every other
+     motion of the kit eases (--lz-ease-*); do not copy linear for a move that starts and stops. */
+  animation: lz-button-turn calc(var(--lz-dur-3) * 2) linear infinite;
+}
+@keyframes lz-button-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+/* Still (reduced motion, or the still motion of the look): a mark that stands still must not look like a control,
+   so it becomes three dots in a row on every shape (an outlined square would read as an empty checkbox). */
+:root[data-lz-motion="still"] [data-element="button"] > [data-part="busy"] {
+  inline-size: 1.375em;
+  block-size: 0.375em;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+  animation: none;
+}
+
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="button"][data-size="s"] {
+  --button-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="button"][data-size="l"] {
+  --button-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* Pressed: the label travels by the depth of the control. */
+[data-element="button"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: 0 var(--button-travel);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+
+/* Focus: a ring in the action color with a gap of the ground, following the corner. */
+[data-element="button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* solid: the action color. */
+[data-element="button"][data-form="solid"] {
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button"][data-form="solid"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+  box-shadow: var(--lz-elev-2);
+}
+/* Pressed is a full step past hover (the flat looks have no inset shadow to tell them apart). */
+[data-element="button"][data-form="solid"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* soft: a tint of the action, the label in the action pulled toward the ink so it reads on both grounds. */
+[data-element="button"][data-form="soft"] {
+  background-color: color-mix(in oklab, var(--lz-action) 14%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 55%, var(--lz-ink));
+}
+[data-element="button"][data-form="soft"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 22%, var(--lz-paper));
+}
+[data-element="button"][data-form="soft"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 30%, var(--lz-paper));
+  box-shadow: var(--lz-inset);
+}
+
+/* outline: the line of the look, pulled toward the ink. */
+[data-element="button"][data-form="outline"] {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="outline"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="button"][data-form="outline"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+
+/* ghost: no box until the pointer is on it. */
+[data-element="button"][data-form="ghost"] {
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="ghost"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="button"][data-form="ghost"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-3);
+}
+
+/* link: the lowest emphasis, still a 28 px target. The underline is drawn from the border width. */
+[data-element="button"][data-form="link"] {
+  --button-h: 1.75rem;
+  min-inline-size: 0;
+  padding-inline: 0;
+  border-width: 0;
+  color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="link"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: var(--lz-ink);
+  text-decoration-color: currentColor;
+}
+[data-element="button"][data-form="link"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: color-mix(in oklab, var(--lz-action) 50%, var(--lz-ink));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+
+/* glow-edge (asked for, never the default): an edge lit where the pointer is. At rest and with no script the light
+   sits at the upper middle. button.js feeds --lz-px and --lz-py through lazuliMotion.pointer. */
+[data-element="button"][data-form="glow-edge"] {
+  --button-glow-x: 50%;
+  --button-glow-y: 0%;
+  border-color: var(--lz-line);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="glow-edge"][style*="--lz-px"] {
+  --button-glow-x: calc(var(--lz-px) * 100%);
+  --button-glow-y: calc(var(--lz-py) * 100%);
+}
+[data-element="button"][data-form="glow-edge"]::before,
+[data-element="button"][data-form="glow-edge"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"][data-form="glow-edge"]::before {
+  inset: calc(var(--lz-border-w) * -1);
+  padding: calc(var(--lz-border-w) * 2);
+  background: radial-gradient(circle calc(var(--button-h) * 2.25) at var(--button-glow-x) var(--button-glow-y), var(--lz-action), color-mix(in oklab, var(--lz-action) 40%, transparent) 45%, transparent);
+  mask: linear-gradient(var(--lz-ink) 0 0) content-box exclude, linear-gradient(var(--lz-ink) 0 0);
+  opacity: 0.7;
+}
+[data-element="button"][data-form="glow-edge"]::after {
+  inset: 0;
+  background: radial-gradient(circle calc(var(--button-h) * 1.5) at var(--button-glow-x) var(--button-glow-y), color-mix(in oklab, var(--lz-action) 24%, transparent), transparent);
+  opacity: 0;
+}
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::before,
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  opacity: 1;
+}
+[data-element="button"][data-form="glow-edge"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+
+/* offset (asked for): a hard block of ink behind the face. Hover lifts the face away, a press lands it on the block. */
+[data-element="button"][data-form="offset"],
+[data-element="button"][data-form="pressable"] {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--lz-action-ink);
+}
+[data-element="button"][data-form="offset"] {
+  --button-shift: calc(var(--lz-space) * 0.25);
+  --button-lift: 0px;
+  margin-inline-end: var(--button-shift);
+  margin-block-end: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::before,
+[data-element="button"][data-form="offset"]::after,
+[data-element="button"][data-form="pressable"]::before,
+[data-element="button"][data-form="pressable"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--lz-border-w) * -1);
+  box-sizing: border-box;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+}
+[data-element="button"][data-form="offset"]::before {
+  background-color: var(--lz-ink);
+  translate: var(--button-shift) var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::after {
+  border: max(2px, var(--lz-border-w)) solid var(--lz-ink);
+  background-color: var(--lz-action);
+  translate: var(--button-lift) var(--button-lift);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"] > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: calc(var(--lz-border-w) * -1);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  background-color: color-mix(in oklab, var(--lz-action) 90%, var(--lz-ink));
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after,
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+
+/* pressable (asked for): a face on a ledge of the same color, darker. A press closes the ledge. */
+[data-element="button"][data-form="pressable"] {
+  --button-ledge: calc(var(--lz-space) * 0.3);
+  --button-travel: var(--button-ledge);
+  padding-block-end: var(--button-ledge);
+}
+[data-element="button"][data-form="pressable"]::before {
+  inset-block-start: var(--button-ledge);
+  background-color: var(--lz-action);
+  filter: brightness(0.7);
+}
+[data-element="button"][data-form="pressable"]::after {
+  inset-block-end: calc(var(--button-ledge) - var(--lz-border-w));
+  background-color: var(--lz-action);
+  box-shadow: var(--lz-inset);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    filter var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="pressable"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  filter: brightness(1.08);
+}
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  translate: 0 var(--button-ledge);
+}
+
+/* Disabled is drawn, not faded: filled forms drop to a surface, line forms get a dashed line. */
+[data-element="button"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  box-shadow: none;
+}
+[data-element="button"]:is([data-form="solid"], [data-form="soft"], [data-form="glow-edge"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  background-color: var(--lz-surface-2);
+  border-color: transparent;
+}
+[data-element="button"]:is([data-form="outline"], [data-form="ghost"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+}
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before,
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  opacity: 0;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before {
+  background-color: var(--lz-surface-3);
+  filter: none;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  border-color: transparent;
+  background-color: var(--lz-surface-2);
+  box-shadow: none;
+}
+
+/* Loading: write aria-busy="true" together with aria-disabled="true", so the busy button cannot be pressed again
+   (button.js stops the click; the CSS drops hover and press). The label stays in the accessibility tree and keeps
+   its width, at opacity 0, so the button keeps its name; the busy mark turns at a pace set by the motion axis. */
+[data-element="button"][aria-busy="true"] {
+  cursor: progress;
+}
+[data-element="button"][aria-busy="true"] > [data-part="label"] {
+  opacity: 0;
+}
+[data-element="button"][aria-busy="true"] > [data-part="busy"] {
+  display: block;
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel. The clip would hide a focus
+   ring drawn outside, so there the ring is drawn just inside the edge, as the group form draws it. offset and
+   pressable clip their face and base instead, since their base sits outside the box. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]),
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::before,
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::after {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]):focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: nothing slides or turns. Every state still shows, at once (the press, the lift and the colors
+   snap), and the busy mark stands still as three dots, as on the still motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="button"],
+  [data-element="button"]::before,
+  [data-element="button"]::after,
+  [data-element="button"] > [data-part="label"] {
+    transition: none !important;
+  }
+  [data-element="button"] > [data-part="busy"] {
+    inline-size: 1.375em;
+    block-size: 0.375em;
+    border: 0;
+    border-radius: 0;
+    background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+    animation: none !important;
+  }
+}
+
+/* Button group. group: related actions joined into one bar, one line around it, inner dividers, only the outer
+   corners rounded. split: the main action and a menu button that opens a native popover menu (button-group.js
+   adds the WAI-ARIA menu button keys). The buttons move like the button element: a quick press, a spring back. */
+[data-element="button-group"] {
+  --group-h: var(--lz-control-h);
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="button-group"][data-size="s"] {
+  --group-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="button-group"][data-size="l"] {
+  --group-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="button-group"] > button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--group-h);
+  margin: 0;
+  padding-block: calc(var(--group-h) * 0.14);
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  padding-inline: calc(var(--group-h) * 0.42);
+  border: 0;
+  border-radius: 0;
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button-group"] > button:first-child {
+  border-start-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"] > button:nth-last-child(1 of button) {
+  border-start-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"] > button:focus-visible {
+  z-index: 1;
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="button-group"] > button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* group: one line around the bar and between the buttons. The lines are the bar showing through a gap the width
+   of a border, so when a narrow screen wraps the bar, the rows stay ruled inside one frame. Focus is drawn inside
+   each button, since the frame clips. */
+[data-element="button-group"][data-form="group"] {
+  flex-wrap: wrap;
+  gap: var(--lz-border-w);
+  overflow: clip;
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  background-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button-group"][data-form="group"] > button {
+  flex: 1 1 auto;
+  border-radius: 0;
+  background-color: var(--lz-paper);
+}
+[data-element="button-group"][data-form="group"] > button:focus-visible {
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+/* The first and the last button take the outer corner while focused, so the ring inside them follows the frame
+   (on a pill frame a square ring would be cut at its ends). */
+[data-element="button-group"][data-form="group"] > button:first-child:focus-visible {
+  border-start-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"][data-form="group"] > button:nth-last-child(1 of button):focus-visible {
+  border-start-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"][data-form="group"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-1);
+}
+/* Pressed is two surface steps past hover, so it differs from hover on the flat looks too (no inset there). */
+[data-element="button-group"][data-form="group"] > button:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+/* Disabled speaks the kit's disabled language: a dashed line (here inside the cell) and the text at 45%. */
+[data-element="button-group"][data-form="group"] > button:is(:disabled, [aria-disabled="true"]):not(:focus-visible) {
+  outline: var(--lz-border-w) dashed color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+
+/* split: two solid buttons in the action color, divided by a line of the action ink. */
+[data-element="button-group"][data-form="split"] {
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button-group"][data-form="split"] > button {
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+}
+[data-element="button-group"][data-form="split"] > [data-part="toggle"] {
+  padding-inline: calc(var(--group-h) * 0.28);
+  border-inline-start: var(--lz-border-w) solid color-mix(in oklab, var(--lz-action-ink) 40%, transparent);
+}
+[data-element="button-group"][data-form="split"] > [data-part="toggle"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="button-group"][data-form="split"] > [data-part="toggle"][aria-expanded="true"] > svg {
+  rotate: 0.5turn;
+}
+[data-element="button-group"][data-form="split"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+}
+[data-element="button-group"][data-form="split"] > button:active:not(:disabled, [aria-disabled="true"]),
+[data-element="button-group"][data-form="split"] > [data-part="toggle"][aria-expanded="true"] {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="button-group"][data-form="split"] > button:is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-2);
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The menu: a floating layer of the look. It opens under the group, aligned to its end edge. */
+[data-element="button-group"] > [data-part="menu"] {
+  box-sizing: border-box;
+  min-inline-size: 12rem;
+  padding: calc(var(--lz-space) * 0.375);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="button-group"] > [data-part="menu"]:popover-open {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="button-group"] > [data-part="menu"]:popover-open {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+@supports (anchor-name: --a) {
+  [data-element="button-group"][data-form="split"] {
+    anchor-scope: --button-group-toggle;
+  }
+  [data-element="button-group"] > [data-part="toggle"] {
+    anchor-name: --button-group-toggle;
+  }
+  [data-element="button-group"] > [data-part="menu"] {
+    position-anchor: --button-group-toggle;
+    inset: auto;
+    margin: calc(var(--lz-space) * 0.375) 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+  }
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The cut shape where corner-shape is missing: the bar and the menu are clipped to the bevel. The rings of the
+   split buttons are drawn just inside their edge there, where the clip keeps them (the group form draws them
+   inside already). The open menu sits in the top layer, so the clip of the bar never cuts it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="button-group"],
+    [data-element="button-group"] > [data-part="menu"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="button-group"][data-form="split"] > button:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the menu appears at once, the chevron snaps. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="button-group"] > button,
+  [data-element="button-group"] > [data-part="toggle"] > svg,
+  [data-element="button-group"] > [data-part="menu"],
+  [data-element="button-group"] > [data-part="menu"] > [role="menuitem"] {
+    transition: none !important;
+  }
+}
+
+/* Copy button. A value shown in a quiet well (a booking code, a coupon, a command) joined in one frame to the
+   button that copies it, in the bar voice of the button group. A copy swaps the button's icon for a check and its
+   label for the done text for a moment (copy-button.js sets data-state="copied" on the root); the first label stays
+   in the accessibility tree at opacity 0, so the button keeps its name, and a hidden polite live region says what
+   happened. When the browser refuses, the value is selected and the live region says how to copy it by hand
+   (data-state="failed"). Both labels share one cell, so the button never changes width. */
+[data-element="copy-button"] {
+  --copy-h: var(--lz-control-h);
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--copy-h);
+  overflow: clip;
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="copy-button"][data-size="s"] {
+  --copy-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="copy-button"][data-size="l"] {
+  --copy-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* The value: the numerals of the type axis, slightly tracked so a code reads character by character. It keeps its
+   line: when the value and the button (wrapped word by word) do not fit side by side, the button moves under the
+   value, and the value wraps (anywhere) only when it alone is wider than the frame. */
+[data-element="copy-button"][data-form="value"] > [data-part="value"] {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  padding-block: calc(var(--copy-h) * 0.12);
+  padding-inline: calc(var(--copy-h) * 0.36);
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+[data-element="copy-button"] > [data-part="value"]::selection {
+  background-color: color-mix(in oklab, var(--lz-action) 30%, var(--lz-paper));
+  color: var(--lz-ink);
+}
+
+/* The button: the end of the frame, a surface step darker, divided by the frame's line. Its basis is its full label,
+   so where the label does not fit beside the value it moves under it (a two-word label never breaks beside the value),
+   grows to the frame's width, and wraps only where the frame is narrower than the label. It
+   draws a line at its start and at its top, each pulled under the frame's own border: beside the value the start
+   line divides them and the top one hides under the frame; under the value the top line divides them. The frame
+   clips its corners. */
+[data-element="copy-button"] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--copy-h) * 0.18);
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-block-size: calc(var(--copy-h) - var(--lz-border-w) * 2);
+  margin: calc(var(--lz-border-w) * -1) 0 0 calc(var(--lz-border-w) * -1);
+  padding-block: calc(var(--copy-h) * 0.12);
+  text-align: start;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  padding-inline: calc(var(--copy-h) * 0.3) calc(var(--copy-h) * 0.38);
+  border: 0;
+  border-inline-start: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  border-block-start: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="copy-button"] [data-part="icon"] {
+  flex: none;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="copy-button"] [data-part="copy-mark"] {
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="copy-button"] [data-part="done-mark"] {
+  stroke: var(--lz-action);
+  stroke-width: 2.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="copy-button"] [data-part="labels"] {
+  display: inline-grid;
+}
+[data-element="copy-button"] [data-part="labels"] > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+/* The done text waits in place, unseen, and rises only as it comes in (a keyframe, not a resting offset): an
+   offset at rest would reach past the frame's clip and read as cut text once a reader's spacing makes the line
+   taller. */
+[data-element="copy-button"] [data-part="done"] {
+  opacity: 0;
+}
+
+/* Hover: a surface step with a touch of ink and the divider in the ink, so it shows on a dark ground too; pressed:
+   a full step past it, the icon down. On a dark ground the ink is light, so pressed reads lighter than hover: a full
+   step apart all the same, as in the button (left as designed). */
+[data-element="copy-button"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 6%);
+  border-inline-start-color: var(--lz-ink);
+  border-block-start-color: var(--lz-ink);
+}
+[data-element="copy-button"] > button:active:not(:disabled, [aria-disabled="true"]) {
+  border-inline-start-color: var(--lz-ink);
+  border-block-start-color: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 20%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="copy-button"] > button:active:not(:disabled, [aria-disabled="true"]) [data-part="icon"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+/* Focus: the ring inside the button (the frame would cut one outside it on its outer corners). */
+[data-element="copy-button"] > button:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+
+/* Copied: the check draws in, the done text rises into place, the label leaves (still read as the name). */
+[data-element="copy-button"][data-state="copied"] [data-part="copy-mark"] {
+  opacity: 0;
+}
+[data-element="copy-button"][data-state="copied"] [data-part="done-mark"] {
+  stroke-dashoffset: 0;
+}
+[data-element="copy-button"][data-state="copied"] [data-part="label"] {
+  opacity: 0;
+  translate: 0 -0.5em;
+}
+[data-element="copy-button"][data-state="copied"] [data-part="done"] {
+  opacity: 1;
+  animation: copy-button-rise var(--lz-dur-2) var(--lz-ease-spring);
+}
+@keyframes copy-button-rise {
+  from {
+    translate: 0 0.5em;
+  }
+}
+[data-element="copy-button"][data-state="copied"] {
+  border-color: color-mix(in oklab, var(--lz-action) 60%, var(--lz-ink));
+}
+/* Failed: the frame takes the action line and the selected value shows what to copy. */
+[data-element="copy-button"][data-state="failed"] {
+  border-color: color-mix(in oklab, var(--lz-action) 60%, var(--lz-ink));
+  border-style: dashed;
+}
+
+/* The live region: read, not shown (the button shows the same news). */
+[data-element="copy-button"] > [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Disabled: a dashed frame, the text at 45%. */
+[data-element="copy-button"]:has(> button:is(:disabled, [aria-disabled="true"])) {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+}
+[data-element="copy-button"] > button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the frame and the button's end are clipped to the bevel; the focus
+   ring is already inside. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="copy-button"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Reduced motion: the labels and marks swap at once; nothing rises or draws. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="copy-button"] > button,
+  [data-element="copy-button"] [data-part="icon"],
+  [data-element="copy-button"] [data-part="icon"] > path,
+  [data-element="copy-button"] [data-part="labels"] > span {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Floating action button. The one action a long page keeps in reach: an icon and a visible label (nobody has to
+   guess the icon), the action color, the large radius of the look. It floats by position: sticky at the bottom end
+   of the area it closes: put it last in that area. At rest it sits in the flow at the end, so it covers nothing on
+   a short page; on a long one it stays in view at the bottom while the area scrolls. A halo of the paper (its own
+   border) keeps it apart from what passes under it, and a line of the look just outside the halo draws its edge
+   over text and over the paper, so it reads as floating on the flat looks too.
+   Hover lifts it by the border width, a press lands it a full step darker; the release springs back. */
+[data-element="fab"] {
+  --fab-h: calc(var(--lz-control-h) * 1.25);
+  position: sticky;
+  z-index: 2;
+  inset-block-end: var(--lz-space);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fab-h) * 0.2);
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--fab-h);
+  margin-block: 0;
+  margin-inline: auto 0;
+  padding-block: calc(var(--fab-h) * 0.12);
+  padding-inline: calc(var(--fab-h) * 0.12) calc(var(--fab-h) * 0.46);
+  border: calc(var(--lz-border-w) * 3) solid var(--lz-paper);
+  background-clip: padding-box;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-2);
+  outline: var(--lz-border-w) solid var(--lz-line);
+  outline-offset: 0;
+  font-family: var(--lz-font-text);
+  font-size: 1.0625rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="fab"][data-size="s"] {
+  --fab-h: var(--lz-control-h);
+  font-size: 0.9375rem;
+}
+[data-element="fab"][data-size="l"] {
+  --fab-h: calc(var(--lz-control-h) * 1.5);
+  font-size: 1.1875rem;
+}
+/* extended: the icon on a tile of the action ink, its corner the large radius scaled down, so the icon and the
+   label read as two parts of one control. */
+[data-element="fab"][data-form="extended"] > [data-part="icon"] {
+  flex: none;
+  box-sizing: content-box;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  padding: 0.4em;
+  border-radius: max(calc(var(--lz-radius-l) * 0.6), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  background-color: color-mix(in oklab, var(--lz-action-ink) 16%, transparent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover: it rises by the border width and its shadow grows; pressed: it lands, a full step darker, with the inset.
+   On a dark ground the press mixes toward the ink, which is light there, so pressed reads lighter than hover: a
+   full step apart all the same, as in the button (left as designed). */
+[data-element="fab"]:hover:not(:disabled, [aria-disabled="true"]) {
+  translate: 0 calc(var(--lz-border-w) * -2);
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+  box-shadow: var(--lz-elev-3);
+}
+[data-element="fab"]:active:not(:disabled, [aria-disabled="true"]) {
+  translate: 0 0;
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="fab"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 0;
+}
+
+/* Disabled is drawn, not faded: the face drops to a surface with a dashed line inside the halo. */
+[data-element="fab"]:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  background-color: var(--lz-surface-2);
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  box-shadow: none;
+  outline: var(--lz-border-w) dashed color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  outline-offset: calc(var(--lz-border-w) * -4);
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel. The edge line moves inside the
+   clip, onto the outer edge of the halo (it leaves the bevels bare), and the focus ring is drawn on the halo, inside
+   the clip, in the ink. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="fab"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      outline-offset: calc(var(--lz-border-w) * -1);
+    }
+    [data-element="fab"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: var(--lz-ink);
+    }
+  }
+}
+
+/* Reduced motion: no rise and no landing; the colors and the shadow change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="fab"] {
+    transition: none !important;
+  }
+  [data-element="fab"]:hover:not(:disabled, [aria-disabled="true"]) {
+    translate: 0 0;
+  }
+}
+
+/* Hold button: hold to confirm a weighty action. The root holds the button and a visible hint under it that says
+   to hold (the button points at it with aria-describedby). A ring at the start of the button fills clockwise while
+   the pointer, Space or Enter is held (hold-button.js writes the progress, 0 to 1, into --hold-p on the root);
+   a release before the end cancels and the ring springs back empty (--lz-dur-2). At the end the ring becomes a disc
+   of the action with a check, the hint reads the done text and the button is done (aria-disabled).
+   data-state on the root: idle, holding, done. */
+[data-element="hold-button"] {
+  --hold-h: var(--lz-control-h);
+  --hold-p: 0;
+  display: inline-grid;
+  justify-items: start;
+  gap: calc(var(--lz-space) * 0.375);
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="hold-button"][data-size="s"] {
+  --hold-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="hold-button"][data-size="l"] {
+  --hold-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="hold-button"] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--hold-h) * 0.22);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--hold-h);
+  margin: 0;
+  padding-block: calc(var(--hold-h) * 0.14);
+  padding-inline: calc(var(--hold-h) * 0.3) calc(var(--hold-h) * 0.5);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="hold-button"] > button > [data-part="label"] {
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+
+/* The ring: a small clock face, a circle with one hand at twelve (a bare circle beside a label would read as a
+   radio button, a dashed one as a spinner). While held, an arc of the action color fills it from the top and the
+   hand sweeps with it, clockwise. */
+[data-element="hold-button"][data-form="ring"] [data-part="ring"] {
+  display: grid;
+  flex: none;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+}
+[data-element="hold-button"] [data-part="ring"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  rotate: -0.25turn;
+}
+[data-element="hold-button"] [data-part="ring"] circle {
+  fill: none;
+  stroke-width: 3;
+}
+[data-element="hold-button"] [data-part="ring-track"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  transition: fill var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="hold-button"] [data-part="ring-fill"] {
+  stroke: var(--lz-action);
+  stroke-linecap: butt;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--hold-p));
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="hold-button"] [data-part="ring-hand"] {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  transform-origin: 12px 12px;
+  rotate: calc(var(--hold-p) * 1turn);
+  transition:
+    rotate var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="hold-button"][data-state="holding"] [data-part="ring-hand"] {
+  transition: none;
+}
+[data-element="hold-button"] [data-part="ring-check"] {
+  fill: none;
+  stroke: var(--lz-action-ink);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  rotate: 0.25turn;
+  transform-origin: 12px 12px;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+
+/* Hover: one surface step. Holding (pressed): the action tint, the label down; the ring follows the hold with no
+   lag of its own. */
+[data-element="hold-button"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+  border-color: var(--lz-ink);
+}
+[data-element="hold-button"] > button:active:not(:disabled, [aria-disabled="true"]),
+[data-element="hold-button"][data-state="holding"] > button {
+  border-color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 18%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 40%, var(--lz-ink));
+}
+[data-element="hold-button"] > button:active:not(:disabled, [aria-disabled="true"]) > [data-part="label"],
+[data-element="hold-button"][data-state="holding"] > button > [data-part="label"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="hold-button"][data-state="holding"] [data-part="ring-fill"] {
+  transition: none;
+}
+[data-element="hold-button"] > button:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The hint: quiet, under the button, aligned with its text. */
+[data-element="hold-button"] > [data-part="hint"] {
+  padding-inline-start: calc(var(--hold-h) * 0.3 + var(--lz-border-w));
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.8125em;
+  line-height: 1.35;
+}
+
+/* Done: the ring is a disc of the action with its check drawn, the face keeps the action tint and stops acting. */
+[data-element="hold-button"][data-state="done"] > button {
+  cursor: default;
+  border-color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 12%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 40%, var(--lz-ink));
+}
+[data-element="hold-button"][data-state="done"] [data-part="ring-track"] {
+  fill: var(--lz-action);
+  stroke: var(--lz-action);
+  stroke-dasharray: none;
+}
+[data-element="hold-button"][data-state="done"] [data-part="ring-check"] {
+  stroke-dashoffset: 0;
+}
+[data-element="hold-button"][data-state="done"] [data-part="ring-hand"] {
+  opacity: 0;
+}
+[data-element="hold-button"][data-state="done"] > [data-part="hint"] {
+  color: var(--lz-ink);
+}
+
+/* Disabled (not done): a dashed line, the text and the ring at 45%. */
+[data-element="hold-button"]:not([data-state="done"]) > button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="hold-button"]:not([data-state="done"]) > button:is(:disabled, [aria-disabled="true"]) [data-part="ring-track"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 24%, transparent);
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel, and the focus ring is drawn
+   just inside the edge, where the clip keeps it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="hold-button"] > button {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="hold-button"] > button:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the ring fills in quarter steps (hold-button.js), empties and shows its check at once, and the
+   label does not travel. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="hold-button"] > button,
+  [data-element="hold-button"] > button > [data-part="label"],
+  [data-element="hold-button"] [data-part="ring"] :is(circle, path) {
+    transition: none !important;
+  }
+}
+
+/* Icon button. A square from the control height, the corner of the look, an icon drawn for the kit. Its name is
+   aria-label, and the same name shows as a small tip under it on hover and on keyboard focus, so nobody has to
+   guess the icon. Press and release move like the button: quick down, a spring back. */
+[data-element="icon-button"] {
+  --icon-button-h: var(--lz-control-h);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--icon-button-h);
+  block-size: var(--icon-button-h);
+  margin: 0;
+  padding: 0;
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="icon-button"] > [data-part="icon"] {
+  inline-size: calc(var(--icon-button-h) * 0.5);
+  block-size: calc(var(--icon-button-h) * 0.5);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="icon-button"][data-size="s"] {
+  --icon-button-h: calc(var(--lz-control-h) * 0.8);
+}
+[data-element="icon-button"][data-size="l"] {
+  --icon-button-h: calc(var(--lz-control-h) * 1.2);
+}
+
+/* The tip: the accessible name, shown after a short wait on hover, at once on keyboard focus (WCAG 1.4.13). It is
+   hoverable: its clear top border bridges the gap to the button, so the pointer can move onto it and it stays.
+   It is dismissible: Escape hides it (icon-button.js sets data-tip="hidden" until the pointer leaves or focus
+   moves). It is persistent: it stays while hover or focus does. */
+[data-element="icon-button"]::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.5);
+  border-block-start: calc(var(--lz-space) * 0.375) solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--lz-radius-s);
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  /* Hidden, not only clear, so the unseen tip never takes the pointer while a hover waits to show it. */
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    visibility var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="icon-button"]:hover:not(:disabled, [aria-disabled="true"])::after {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: var(--lz-dur-2);
+}
+[data-element="icon-button"]:focus-visible::after {
+  visibility: visible;
+  opacity: 1;
+}
+[data-element="icon-button"][data-tip="hidden"]:is(:hover, :focus-visible)::after {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* soft: a surface step from the ground. */
+[data-element="icon-button"][data-form="soft"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+}
+[data-element="icon-button"][data-form="soft"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 8%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="icon-button"]:active:not(:disabled, [aria-disabled="true"]) > [data-part="icon"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="icon-button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* Disabled: no surface, a dashed line, the icon at 45%. */
+[data-element="icon-button"]:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel, and the clip runs on below the
+   button so the tip still shows; the focus ring is drawn just inside the edge, where the clip keeps it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="icon-button"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, calc(100% + 100vw) 100%, calc(100% + 100vw) calc(100% + 100vh), -100vw calc(100% + 100vh), -100vw 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="icon-button"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the icon and the tip snap; nothing slides. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="icon-button"],
+  [data-element="icon-button"]::after,
+  [data-element="icon-button"] > [data-part="icon"] {
+    transition: none !important;
+  }
+}
+
+/* Segmented control. A native radio group: a fieldset named by its legend, one radio per option, so the arrow
+   keys, Tab to the chosen option and the form value come from the browser. The track is a channel of the look; the
+   chosen option sits on a plate of ink with a notch of the action color, so chosen differs by shape, color and
+   weight. The plate is one element: segmented.js slides it through lazuliMotion.flip (--lz-dur-2, ease-in-out).
+   With no script the CSS places it under the checked option. Hover shows a ghost of the plate, a press a darker one.
+   With the script any number of options; with no script the plate places itself under the first six only, and a
+   seventh or later chosen option shows the pressed ghost instead (its label stays ink). */
+[data-element="segmented"] {
+  --seg-h: var(--lz-control-h);
+  --seg-inset: calc(var(--lz-border-w) * 2);
+  display: inline-block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="segmented"][data-size="s"] {
+  --seg-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="segmented"][data-size="l"] {
+  --seg-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="segmented"] > legend {
+  margin-block-end: calc(var(--lz-space) * 0.5);
+  padding: 0;
+  color: color-mix(in oklab, var(--lz-ink) 75%, var(--lz-paper));
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The track: equal columns, one per option, the plate in the column of the chosen one (--seg-at). A column never
+   gets narrower than its longest word: when the options do not fit, the track scrolls on its own and the page
+   does not. */
+[data-element="segmented"][data-form="track"] > [data-part="track"] {
+  --seg-at: 1;
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(min-content, 1fr);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  grid-template-rows: minmax(calc(var(--seg-h) - var(--lz-border-w) * 2), auto);
+  box-sizing: border-box;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(2) > input:checked) { --seg-at: 2; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(3) > input:checked) { --seg-at: 3; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(4) > input:checked) { --seg-at: 4; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(5) > input:checked) { --seg-at: 5; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(6) > input:checked) { --seg-at: 6; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(1) { grid-column: 1; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(2) { grid-column: 2; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(3) { grid-column: 3; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(4) { grid-column: 4; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(5) { grid-column: 5; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(6) { grid-column: 6; }
+
+/* The plate: inset in its cell, the corner of the track less the inset, a notch of the action under the label. */
+[data-element="segmented"] [data-part="thumb"] {
+  position: relative;
+  grid-row: 1;
+  grid-column: var(--seg-at);
+  margin: var(--seg-inset);
+  border-radius: max(calc(var(--lz-radius-s) - var(--lz-border-w) * 2), calc(var(--lz-cut) * 0.75));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="segmented"] [data-part="thumb"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(var(--seg-inset) + var(--lz-border-w));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: 1.25em;
+  block-size: max(2px, calc(var(--lz-border-w) * 2));
+  border-radius: var(--lz-radius-pill);
+  background-color: var(--lz-action);
+}
+[data-element="segmented"] > [data-part="track"]:not(:has(input:checked)) > [data-part="thumb"] {
+  display: none;
+}
+
+/* An option: the whole cell is the target, the radio covers it, unseen. The paper copy of the script lays its cells
+   out the same way, so its text sits exactly on the label's. */
+[data-element="segmented"] > [data-part="track"] > label,
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"] > span {
+  position: relative;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: calc(var(--seg-h) * 0.12) calc(var(--seg-h) * 0.4);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: center;
+  text-wrap: balance;
+}
+[data-element="segmented"] > [data-part="track"] > label {
+  z-index: 1;
+  border-radius: max(calc(var(--lz-radius-s) - var(--lz-border-w) * 2), calc(var(--lz-cut) * 0.75));
+  corner-shape: var(--lz-corner);
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="segmented"] > [data-part="track"] > label > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-element="segmented"] > [data-part="track"] > label > span {
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+/* The ghost plate of hover and press, inset like the plate. */
+[data-element="segmented"] > [data-part="track"] > label::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--seg-inset);
+  border-radius: inherit;
+  corner-shape: inherit;
+  background-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="segmented"] > [data-part="track"] > label:hover:not(:has(input:checked, input:disabled))::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 6%);
+}
+[data-element="segmented"] > [data-part="track"] > label:hover:not(:has(input:checked, input:disabled)) {
+  color: var(--lz-ink);
+}
+/* Pressed is a full step past hover: a darker ghost and the label travels down. */
+[data-element="segmented"] > [data-part="track"] > label:active:not(:has(input:checked, input:disabled))::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 22%);
+}
+[data-element="segmented"] > [data-part="track"] > label:active:not(:has(input:checked, input:disabled)) {
+  color: var(--lz-ink);
+}
+[data-element="segmented"] > [data-part="track"] > label:active:not(:has(input:disabled)) > span {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+
+/* Chosen with no script: the label on the plate, in the paper color, only where the CSS can place the plate (the
+   first six). Past six the plate hides and the chosen option shows the pressed ghost, its label in ink. */
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"] > label:nth-of-type(-n + 6):has(input:checked) {
+  color: var(--lz-paper);
+}
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"]:has(> label:nth-of-type(n + 7) > input:checked) > [data-part="thumb"] {
+  display: none;
+}
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"] > label:nth-of-type(n + 7):has(input:checked) {
+  color: var(--lz-ink);
+}
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"] > label:nth-of-type(n + 7):has(input:checked)::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 22%);
+}
+
+/* With the script: the labels stay in their ink, and the paper copy draws the text on the plate. At rest it shows
+   the chosen cell only; while the plate slides it shows every cell, clipped to the plate's box by the script on the
+   plate's own clock. It sits above a focused label, so the ink of the label never covers the paper. In a view
+   transition the copy is live: its old picture is dropped and its new one shown with no cross-fade. */
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"] {
+  position: relative;
+  z-index: 3;
+  grid-row: 1;
+  grid-column: 1 / span var(--seg-n);
+  display: grid;
+  grid-template-columns: subgrid;
+  color: var(--lz-paper);
+  pointer-events: none;
+  view-transition-class: lz-seg-paper;
+}
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"] > span:not([data-on]) {
+  visibility: hidden;
+}
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"][data-moving] > span {
+  visibility: visible;
+}
+::view-transition-old(*.lz-seg-paper) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(*.lz-seg-paper) {
+  animation: none;
+  opacity: 1;
+}
+
+/* Focus: a ring in the action color in the gap around the focused option, inside the track (which clips). */
+[data-element="segmented"] > [data-part="track"] > label:has(input:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+  z-index: 2;
+}
+
+/* Disabled (the fieldset or one option): a dashed track, the text at 45%, the plate drops to a surface. */
+[data-element="segmented"]:disabled > [data-part="track"] {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  box-shadow: none;
+}
+[data-element="segmented"] > [data-part="track"] > label:has(input:disabled),
+[data-element="segmented"]:disabled > [data-part="track"] > [data-part="paper"],
+[data-element="segmented"] > [data-part="track"]:has(> label > input:checked:disabled) > [data-part="paper"] {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="segmented"]:disabled [data-part="thumb"],
+[data-element="segmented"] > [data-part="track"]:has(> label > input:checked:disabled) > [data-part="thumb"] {
+  background-color: var(--lz-surface-3);
+  box-shadow: none;
+}
+[data-element="segmented"]:disabled [data-part="thumb"]::after,
+[data-element="segmented"] > [data-part="track"]:has(> label > input:checked:disabled) > [data-part="thumb"]::after {
+  background-color: currentColor;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the track and the plate are clipped to the bevel; the focus ring
+   is already inside the track. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="segmented"] > [data-part="track"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="segmented"] [data-part="thumb"],
+    [data-element="segmented"] > [data-part="track"] > label::before {
+      --seg-cut: calc(var(--lz-cut) * 0.75);
+      clip-path: polygon(var(--seg-cut) 0, calc(100% - var(--seg-cut)) 0, 100% var(--seg-cut), 100% calc(100% - var(--seg-cut)), calc(100% - var(--seg-cut)) 100%, var(--seg-cut) 100%, 0 calc(100% - var(--seg-cut)), 0 var(--seg-cut));
+    }
+  }
+}
+
+/* Reduced motion: the plate jumps (the runtime turns the slide into a short fade) and nothing else moves. */
+/* Forced colors drop the plate's ink ground: the plate takes the system Highlight, the chosen label its text color. */
+@media (forced-colors: active) {
+  [data-element="segmented"] [data-part="thumb"] {
+    background-color: Highlight;
+  }
+  [data-element="segmented"] > [data-part="track"] > label:has(> input:checked) {
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="segmented"] > [data-part="track"] > label,
+  [data-element="segmented"] > [data-part="track"] > label::before,
+  [data-element="segmented"] > [data-part="track"] > label > span {
+    transition: none !important;
+  }
+}
+
+/* Toggle button. aria-pressed holds the state; the label stays the same. A mark box in front of the label fills
+   with the action color and its check draws in when pressed (--lz-dur-2), so on and off differ in shape and color,
+   not in color alone. Hover only steps the surface, so it never reads as pressed. */
+[data-element="toggle-button"] {
+  --toggle-h: var(--lz-control-h);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--toggle-h) * 0.22);
+  box-sizing: border-box;
+  min-block-size: var(--toggle-h);
+  margin: 0;
+  padding-inline: calc(var(--toggle-h) * 0.32) calc(var(--toggle-h) * 0.45);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  max-inline-size: 100%;
+  padding-block: calc(var(--toggle-h) * 0.14);
+  text-align: start;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="toggle-button"][data-size="s"] {
+  --toggle-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="toggle-button"][data-size="l"] {
+  --toggle-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="toggle-button"] > [data-part="label"] {
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+
+/* check: the mark is a box with the corner of the look, half as round as the control, and never round enough to
+   become a circle (a round mark reads as a radio button): its radius stops at a tenth of the control height. */
+[data-element="toggle-button"][data-form="check"] > [data-part="mark"] {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border: max(1.5px, var(--lz-border-w)) solid currentColor;
+  border-radius: max(min(calc(var(--lz-radius-s) * 0.5), calc(var(--lz-control-h) * 0.1)), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  color: color-mix(in oklab, var(--lz-ink) 70%, transparent);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="toggle-button"] > [data-part="mark"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--lz-action-ink);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+
+/* Hover: one surface step. Pressed (pressing it): the label travels, the mark sinks a little. */
+[data-element="toggle-button"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-1);
+  border-color: var(--lz-ink);
+}
+[data-element="toggle-button"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="toggle-button"]:active:not(:disabled, [aria-disabled="true"]) > [data-part="label"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="toggle-button"]:active:not(:disabled, [aria-disabled="true"]) > [data-part="mark"] {
+  scale: 0.88;
+  transition-duration: var(--lz-dur-1);
+}
+[data-element="toggle-button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* On (aria-pressed="true"): the action tint, an action border, a filled mark with its check drawn. */
+[data-element="toggle-button"][aria-pressed="true"] {
+  border-color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 14%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 45%, var(--lz-ink));
+}
+[data-element="toggle-button"][aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 22%, var(--lz-paper));
+}
+[data-element="toggle-button"][aria-pressed="true"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 28%, var(--lz-paper));
+}
+[data-element="toggle-button"][aria-pressed="true"] > [data-part="mark"] {
+  border-color: var(--lz-action);
+  background-color: var(--lz-action);
+}
+[data-element="toggle-button"][aria-pressed="true"] > [data-part="mark"] > svg {
+  stroke-dashoffset: 0;
+}
+
+/* Disabled: a dashed line, the text and the mark at 45%; a disabled "on" keeps its check. */
+[data-element="toggle-button"]:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="toggle-button"]:is(:disabled, [aria-disabled="true"]) > [data-part="mark"] {
+  border-color: currentColor;
+  background-color: var(--lz-surface-2);
+}
+[data-element="toggle-button"]:is(:disabled, [aria-disabled="true"]) > [data-part="mark"] > svg {
+  stroke: currentColor;
+}
+
+/* The cut shape where corner-shape is missing: the button and its mark are clipped to the bevel (the mark to half
+   of it), and the focus ring is drawn just inside the edge, where the clip keeps it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="toggle-button"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="toggle-button"] > [data-part="mark"] {
+      --toggle-cut: calc(var(--lz-cut) * 0.5);
+      clip-path: polygon(var(--toggle-cut) 0, calc(100% - var(--toggle-cut)) 0, 100% var(--toggle-cut), 100% calc(100% - var(--toggle-cut)), calc(100% - var(--toggle-cut)) 100%, var(--toggle-cut) 100%, 0 calc(100% - var(--toggle-cut)), 0 var(--toggle-cut));
+    }
+    [data-element="toggle-button"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the check appears whole and nothing slides or scales on the way. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="toggle-button"],
+  [data-element="toggle-button"] > [data-part="label"],
+  [data-element="toggle-button"] > [data-part="mark"],
+  [data-element="toggle-button"] > [data-part="mark"] > svg {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="fixture-family">
+<h1 class="fixture-title">Actions</h1>
+<button type="button" data-element="button" data-form="solid" data-size="m"><span data-part="label">Book a service</span><span data-part="busy" aria-hidden="true"></span></button>
+<div role="group" data-element="button-group" data-form="group" data-size="m" aria-label="Booking"><button type="button">Reschedule</button><button type="button">Add a note</button><button type="button">Cancel booking</button></div>
+<div data-element="copy-button" data-form="value" data-size="m" data-state="idle"><span data-part="value">BK-4821-QT</span><button type="button"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path data-part="copy-mark" d="M9.25 8.75V5.5a1 1 0 0 1 1-1h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1h-3.25M5.5 9.25h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-8.25a1 1 0 0 1 1-1z"/><path data-part="done-mark" pathLength="1" d="M5.25 12.75l4.25 4.25 9.25-10"/></svg><span data-part="labels"><span data-part="label">Copy code</span><span data-part="done" aria-hidden="true">Copied</span></span></button><span role="status" data-part="status" data-copied="Booking code copied" data-failed="Could not copy. The code is selected, so press Ctrl+C or Cmd+C."></span></div>
+<button type="button" data-element="fab" data-form="extended" data-size="m"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.75 5.75h12.5a1 1 0 0 1 1 1v11.5a1 1 0 0 1-1 1H5.75a1 1 0 0 1-1-1V6.75a1 1 0 0 1 1-1z"/><path d="M4.75 9.75h14.5M8.75 3.75v4M15.25 3.75v4M12 12.5v4.5M9.75 14.75h4.5"/></svg><span data-part="label">Book a repair</span></button>
+<div data-element="hold-button" data-form="ring" data-size="m" data-state="idle" data-done="Booking cancelled"><button type="button" aria-describedby="cancel-booking-hint"><span data-part="ring" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle data-part="ring-track" cx="12" cy="12" r="9.25" pathLength="1"/><circle data-part="ring-fill" cx="12" cy="12" r="9.25" pathLength="1"/><path data-part="ring-hand" d="M12 12h4.25"/><path data-part="ring-check" pathLength="1" d="M8.25 12.25l2.5 2.5 5-5.75"/></svg></span><span data-part="label">Cancel my booking</span></button><span data-part="hint" id="cancel-booking-hint" aria-live="polite">Hold for a second to confirm</span></div>
+<button type="button" data-element="icon-button" data-form="soft" data-size="m" aria-label="Save this bike"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.25 3.75h9.5a1 1 0 0 1 1 1v15.5l-5.75-4-5.75 4V4.75a1 1 0 0 1 1-1z"/><path d="M9.5 8.25h5"/></svg></button>
+<fieldset data-element="segmented" data-form="track" data-size="m"><legend>Service</legend><div data-part="track"><span data-part="thumb" aria-hidden="true"></span><label><input type="radio" name="service-level" value="tune-up" checked><span>Tune-up</span></label><label><input type="radio" name="service-level" value="full-service"><span>Full service</span></label><label><input type="radio" name="service-level" value="rebuild"><span>Rebuild</span></label></div></fieldset>
+<button type="button" data-element="toggle-button" data-form="check" data-size="m" aria-pressed="false"><span data-part="mark" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path pathLength="1" d="M3.75 8.5l2.75 2.75 5.75-6.5"/></svg></span><span data-part="label">Text me when ready</span></button>
+</main>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing = false;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing, "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing: easing || "ease-out" });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by === "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines[lines.length - 1].push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by === "line" || by === "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  for (const k of Object.keys(props)) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id === "lz-spring") a.cancel();
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5 && Math.abs(d.sx - 1) < 0.01 && Math.abs(d.sy - 1) < 0.01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, 0.5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition === "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName === n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id === "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b !== el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType === "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop = null;
+  let chosen = prefersStill();
+  const held = { pointer: false, focus: false };
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// The glow-edge form lights its edge where the pointer is: lazuliMotion.pointer writes --lz-px and --lz-py, which
+// the CSS reads. On touch, on coarse pointers and under reduced motion the light stays where the CSS puts it.
+// A button with aria-disabled="true" (a busy one carries it with aria-busy) stays in the tab order but does not act:
+// its click is stopped before any other listener on it, and a form is not sent.
+for (const el of document.querySelectorAll('[data-element="button"]')) {
+  if (el.hasAttribute("data-lz-ready")) continue;
+  el.setAttribute("data-lz-ready", "");
+  el.addEventListener(
+    "click",
+    (e) => {
+      if (el.getAttribute("aria-disabled") !== "true") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    { capture: true },
+  );
+  // With no runtime the light simply stays where the CSS puts it.
+  if (el.getAttribute("data-form") === "glow-edge") window.lazuliMotion?.pointer(el);
+}
+</script>
+<script>
+// The split form is a WAI-ARIA menu button over a native popover. The popover opens, closes on Escape and on a
+// click outside with no script; this adds the keys of the pattern: Enter, Space or Arrow Down opens the menu on its
+// first item, Arrow Up on its last; in the menu Arrow Down and Arrow Up move (and wrap), Home and End jump, Escape
+// closes it and gives focus back to the menu button, and leaving it with Tab closes it and goes on from the menu
+// button. aria-expanded follows the menu. Each menu gets its own id, so a page can hold several. Where CSS anchor
+// positioning is missing, the menu is placed under the group, aligned to its end edge. The items are out of the Tab
+// order (the arrows move between them); the markup leaves them in it, so with no script they stay reachable.
+const anchored = typeof CSS !== "undefined" && CSS.supports("anchor-name: --a");
+let count = 0;
+
+for (const root of document.querySelectorAll('[data-element="button-group"][data-form="split"]')) {
+  const toggle = root.querySelector(':scope > [data-part="toggle"]');
+  const menu = root.querySelector(':scope > [data-part="menu"]');
+  if (root.hasAttribute("data-lz-ready") || !toggle || !menu || typeof menu.showPopover !== "function") continue;
+  root.setAttribute("data-lz-ready", "");
+  menu.id = `${menu.id || "lz-split-menu"}-${++count}`;
+  toggle.setAttribute("popovertarget", menu.id);
+  toggle.setAttribute("aria-controls", menu.id);
+  for (const item of menu.querySelectorAll('[role="menuitem"]')) item.tabIndex = -1;
+
+  const items = () => [...menu.querySelectorAll('[role="menuitem"]:not(:disabled)')];
+  const isOpen = () => menu.matches(":popover-open");
+
+  // aria-expanded follows the menu however it opens or closes (light dismiss included), before it shows.
+  menu.addEventListener("beforetoggle", (e) => {
+    toggle.setAttribute("aria-expanded", String(e.newState === "open"));
+    if (e.newState !== "open" || anchored) return;
+    const box = root.getBoundingClientRect();
+    menu.style.margin = "0";
+    menu.style.inset = "auto";
+    menu.style.top = `${box.bottom + 6}px`;
+    menu.style.right = `${Math.max(0, document.documentElement.clientWidth - box.right)}px`;
+  });
+  const open = (at) => {
+    if (!isOpen()) menu.showPopover();
+    items().at(at)?.focus();
+  };
+  const close = (back) => {
+    if (isOpen()) menu.hidePopover();
+    if (back) toggle.focus();
+  };
+
+  // The script opens and closes the menu itself (Enter and Space click the button), so the first item takes focus
+  // at once; with no script popovertarget still opens it.
+  toggle.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (isOpen()) close(true);
+    else open(0);
+  });
+  toggle.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      open(e.key === "ArrowDown" ? 0 : -1);
+    }
+  });
+  menu.addEventListener("keydown", (e) => {
+    const list = items();
+    const at = list.indexOf(document.activeElement);
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: list.length - 1 }[e.key];
+    if (to !== undefined && list.length > 0) {
+      e.preventDefault();
+      list[(to + list.length) % list.length].focus();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      close(true);
+    } else if (e.key === "Tab") {
+      // Tab leaves the menu: it closes, and the move goes on from the menu button (Shift: to the stop before it).
+      close(true);
+    }
+  });
+  menu.addEventListener("focusout", (e) => {
+    if (isOpen() && !menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) close(false);
+  });
+  menu.addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest('[role="menuitem"]')) close(true);
+  });
+}
+</script>
+<script>
+// The copy button copies the text of its value. It writes to the clipboard, or where the browser refuses selects the
+// value and asks it to copy; if that fails too, the value stays selected for the person. The root's data-state says
+// what happened (copied or failed, back to idle after SHOWN ms), and the polite live region reads the text of
+// data-copied or data-failed. A second copy with the same news changes the region by one invisible space so it is
+// read again.
+{
+  // How long the done text stays on the button, in ms: a design choice (our claim), long enough to read one word.
+  const SHOWN = 2000;
+  for (const root of document.querySelectorAll('[data-element="copy-button"]')) {
+    const button = root.querySelector(":scope > button");
+    const value = root.querySelector(':scope > [data-part="value"]');
+    const status = root.querySelector(':scope > [data-part="status"]');
+    if (root.hasAttribute("data-lz-ready") || !button || !value) continue;
+    root.setAttribute("data-lz-ready", "");
+    let timer = 0;
+    const select = () => {
+      const range = document.createRange();
+      range.selectNodeContents(value);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+    };
+    const write = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {}
+      select();
+      try {
+        if (document.execCommand("copy")) {
+          getSelection().removeAllRanges();
+          return true;
+        }
+      } catch {}
+      return false;
+    };
+    const say = (text) => {
+      if (!status || !text) return;
+      status.textContent = status.textContent === text ? `${text} ` : text;
+    };
+    button.addEventListener("click", async () => {
+      if (button.disabled || button.getAttribute("aria-disabled") === "true") return;
+      const ok = await write(value.textContent.trim());
+      clearTimeout(timer);
+      root.setAttribute("data-state", ok ? "copied" : "failed");
+      say(ok ? status?.dataset.copied : status?.dataset.failed);
+      if (ok) timer = setTimeout(() => root.setAttribute("data-state", "idle"), SHOWN);
+    });
+  }
+}
+</script>
+<script>
+// A hold button confirms only after a full hold: the pointer, Space or Enter held down for HOLD ms. While held, the
+// root carries data-state="holding" and --hold-p (0 to 1) fills the ring; a release, a pointer that leaves, or focus
+// that moves before the end cancels (data-state="idle", the ring empties). At the end the root gets
+// data-state="done", the button aria-disabled="true", the hint (a polite live region the button points at) takes
+// the text of data-done, and the root fires a bubbling "hold-confirm" event: act on that event, never on click.
+// Under reduced motion and on the still look the ring fills in quarter steps instead of a sweep.
+{
+  // How long a hold lasts, in ms: a design choice (our claim), long enough not to happen by accident and short
+  // enough not to tire. It is not an animation duration, so the still look keeps it.
+  const HOLD = 1000;
+  // The runtime's answer when it is there; with no runtime the same two signals, read here.
+  const still = () =>
+    window.lazuliMotion
+      ? window.lazuliMotion.prefersStill()
+      : document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const root of document.querySelectorAll('[data-element="hold-button"]')) {
+    const button = root.querySelector(":scope > button");
+    if (root.hasAttribute("data-lz-ready") || !button) continue;
+    root.setAttribute("data-lz-ready", "");
+    const hint = root.querySelector(':scope > [data-part="hint"]');
+    let start = 0;
+    let frame = 0;
+    const progress = (p) => root.style.setProperty("--hold-p", String(p));
+    const inactive = () => button.disabled || button.getAttribute("aria-disabled") === "true";
+    const tick = (now) => {
+      const p = Math.min(1, Math.max(0, (now - start) / HOLD));
+      progress(still() ? Math.floor(p * 4) / 4 : p);
+      if (p < 1) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      frame = 0;
+      root.setAttribute("data-state", "done");
+      button.setAttribute("aria-disabled", "true");
+      if (hint && root.dataset.done) hint.textContent = root.dataset.done;
+      root.dispatchEvent(new CustomEvent("hold-confirm", { bubbles: true }));
+    };
+    const begin = () => {
+      if (frame || inactive()) return;
+      root.setAttribute("data-state", "holding");
+      start = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+    const cancel = () => {
+      if (!frame) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      root.setAttribute("data-state", "idle");
+      progress(0);
+    };
+    const isKey = (e) => e.key === " " || e.key === "Enter";
+    button.addEventListener("pointerdown", (e) => {
+      if (e.button === 0) begin();
+    });
+    for (const type of ["pointerup", "pointerleave", "pointercancel", "blur"]) button.addEventListener(type, cancel);
+    button.addEventListener("keydown", (e) => {
+      if (!isKey(e)) return;
+      e.preventDefault();
+      if (!e.repeat) begin();
+    });
+    button.addEventListener("keyup", (e) => {
+      if (!isKey(e)) return;
+      e.preventDefault();
+      cancel();
+    });
+    // A long press on touch opens no menu while it holds.
+    button.addEventListener("contextmenu", (e) => {
+      if (frame) e.preventDefault();
+    });
+  }
+}
+</script>
+<script>
+// The tip of the icon button shows its name on hover and keyboard focus (WCAG 1.4.13). Escape hides a shown tip
+// without moving the pointer or the focus: the button gets data-tip="hidden", which the CSS reads, until the pointer
+// leaves it or the focus moves away, so the next hover or focus shows the tip again.
+const shown = '[data-element="icon-button"]:is(:hover, :focus-visible):not([data-tip="hidden"])';
+for (const el of document.querySelectorAll('[data-element="icon-button"]')) {
+  if (el.hasAttribute("data-lz-ready")) continue;
+  el.setAttribute("data-lz-ready", "");
+  const reset = () => el.removeAttribute("data-tip");
+  el.addEventListener("pointerleave", reset);
+  el.addEventListener("blur", reset);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  for (const el of document.querySelectorAll(shown)) el.setAttribute("data-tip", "hidden");
+});
+</script>
+<script>
+// The segmented control is a native radio group, so the browser gives it the keys of the WAI-ARIA radio group
+// pattern: Tab reaches the chosen option, the arrow keys move and choose (and wrap). This only slides the plate:
+// it holds the plate's column in --seg-at on the track (an inline value, so the CSS that places it with no script
+// no longer moves it at once), and on each change moves it through lazuliMotion.flip, which takes the look's
+// duration and curve and turns the slide into a short fade under reduced motion and on the still look.
+// The text on the plate is a paper copy of the labels (aria-hidden, inert) laid over them: at rest it shows only the
+// chosen one; during a slide it shows all of them, clipped to the plate's box on the plate's own animation, so text
+// on the plate is always paper and text off it always ink. With no runtime the plate and the copy move at once.
+{
+  const still = () =>
+    window.lazuliMotion
+      ? window.lazuliMotion.prefersStill()
+      : document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const root of document.querySelectorAll('[data-element="segmented"]')) {
+    const track = root.querySelector(':scope > [data-part="track"]');
+    const thumb = track?.querySelector(':scope > [data-part="thumb"]');
+    if (root.hasAttribute("data-lz-ready") || !track || !thumb) continue;
+    root.setAttribute("data-lz-ready", "");
+    const labels = [...track.querySelectorAll(":scope > label")];
+    const paper = document.createElement("span");
+    paper.setAttribute("data-part", "paper");
+    paper.setAttribute("aria-hidden", "true");
+    paper.inert = true;
+    paper.style.setProperty("--seg-n", String(labels.length));
+    const copies = labels.map((label, i) => {
+      // A cell holding a span, as the label does, so the text lays out the same.
+      const copy = document.createElement("span");
+      copy.append(document.createElement("span"));
+      copy.firstChild.textContent = label.querySelector(":scope > span")?.textContent ?? "";
+      copy.style.gridColumn = String(i + 1);
+      return copy;
+    });
+    paper.append(...copies);
+    track.append(paper);
+
+    const chosen = () => labels.findIndex((l) => l.querySelector(':scope > input[type="radio"]')?.checked) + 1;
+    const on = (k) => copies.forEach((c, i) => c.toggleAttribute("data-on", i + 1 === k));
+    let shown = chosen();
+    if (shown > 0) track.style.setProperty("--seg-at", String(shown));
+    on(shown);
+
+    // The plate's box as an inset of the copy layer.
+    const clip = () => {
+      const p = paper.getBoundingClientRect();
+      const t = thumb.getBoundingClientRect();
+      return `inset(${t.top - p.top}px ${p.right - t.right}px ${p.bottom - t.bottom}px ${t.left - p.left}px)`;
+    };
+    let turn = 0;
+    let wipe = null;
+    const rest = () => {
+      wipe?.cancel();
+      wipe = null;
+      paper.removeAttribute("data-moving");
+      paper.style.clipPath = "";
+    };
+
+    track.addEventListener("change", () => {
+      const next = chosen();
+      if (next === 0 || next === shown) return;
+      shown = next;
+      const mine = ++turn;
+      const motion = window.lazuliMotion;
+      if (!motion || still()) {
+        rest();
+        const place = () => {
+          track.style.setProperty("--seg-at", String(next));
+          on(next);
+        };
+        if (motion) motion.flip(track, place);
+        else place();
+        return;
+      }
+      rest();
+      const from = clip();
+      let to = from;
+      const name = () => thumb.style.viewTransitionName;
+      motion.flip(track, () => {
+        track.style.setProperty("--seg-at", String(next));
+        on(next);
+        paper.setAttribute("data-moving", "");
+        paper.style.clipPath = from;
+        to = clip();
+      });
+      // The plate's animation: a view-transition group where the browser has them, else the FLIP on the plate.
+      const vt = name();
+      let tries = 0;
+      const find = () => {
+        if (mine !== turn) return;
+        const plate = vt
+          ? document.getAnimations().find((a) => a.effect?.pseudoElement === `::view-transition-group(${vt})`)
+          : thumb.getAnimations().find((a) => a.id === "lz-flip");
+        if (!plate) {
+          if (++tries < 12) requestAnimationFrame(find);
+          else rest();
+          return;
+        }
+        // Its timing and its keyframe curve (a view-transition group keeps the browser's own curve on its frames).
+        const { duration, easing } = plate.effect.getTiming();
+        const step = plate.effect.getKeyframes()[0]?.easing ?? "linear";
+        wipe = paper.animate([{ clipPath: from, easing: step }, { clipPath: to }], { duration, easing, fill: "both" });
+        if (plate.startTime !== null) wipe.startTime = plate.startTime;
+        const own = wipe;
+        own.finished.then(() => wipe === own && rest(), () => {});
+      };
+      requestAnimationFrame(find);
+    });
+  }
+}
+</script>
+<script>
+// A toggle button (WAI-ARIA button pattern, toggle): a click, Enter or Space flips aria-pressed. The label never
+// changes, so the state is read from aria-pressed alone. A disabled one stays as it is.
+for (const el of document.querySelectorAll('[data-element="toggle-button"]')) {
+  if (el.hasAttribute("data-lz-ready")) continue;
+  el.setAttribute("data-lz-ready", "");
+  el.addEventListener("click", () => {
+    if (el.disabled || el.getAttribute("aria-disabled") === "true") return;
+    el.setAttribute("aria-pressed", el.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  });
+}
+</script>
+</body>
+</html>

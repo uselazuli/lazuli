@@ -1,0 +1,94 @@
+/*
+  testimonial, wall: six short notes left at the counter, read down columns like slips pinned to a board. The notes
+  keep their own lengths (columns, never a grid of equal boxes), each a small quote with the rider and the work done,
+  set on the look's line at its top edge. The heading sits across the top with the line that says which notes these
+  are and how many there were. Two columns on a wide screen, each wide enough for a comfortable line, and one on a
+  tablet and a phone. Sizes step on the look's scale (--lz-scale) from 1rem.
+*/
+.testimonial.testimonial--wall {
+  --wall-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --wall-t1: calc(1rem * var(--lz-scale));
+  --wall-t2: calc(var(--wall-t1) * var(--lz-scale));
+  --wall-t3: calc(var(--wall-t2) * var(--lz-scale));
+  --wall-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--wall-gutter);
+}
+
+.testimonial-wall {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.testimonial-wall__head {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "label label" "title source";
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4.5 * var(--lz-space)));
+}
+
+.testimonial-wall__label {
+  grid-area: label;
+  margin: 0;
+  color: var(--wall-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-wall__title {
+  grid-area: title;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--wall-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-wall__source {
+  grid-area: source;
+  max-width: 38ch;
+  margin: 0;
+  color: var(--wall-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The board: columns the notes flow down, each note kept whole. */
+.testimonial-wall__notes {
+  columns: 2 22rem;
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.testimonial-wall__note {
+  break-inside: avoid;
+  margin: 0 0 clamp(calc(2 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  padding-top: calc(1.25 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+.testimonial-wall__note > [data-element="quote"] {
+  --quote-size: var(--wall-t1);
+}
+
+/* Every third note is set a step larger, so the board has a rhythm and is never a row of equals. */
+.testimonial-wall__note:nth-child(3n + 2) > [data-element="quote"] {
+  --quote-size: min(var(--wall-t2), 1.5rem);
+}
+
+@media (max-width: 64rem) {
+  .testimonial-wall__head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "title" "source";
+  }
+}

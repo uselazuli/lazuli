@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hidden fields</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; padding: 24px; }
+  .honeypot { position: absolute; left: -9999px; top: 0; }
+  .gone { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .collapsed { height: 0; overflow: hidden; }
+  iframe { width: 400px; height: 120px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+  <form id="contact" action="/contact">
+    <input type="hidden" name="token" value="abc">
+    <div class="honeypot"><label for="trap">Leave empty</label><input id="trap" name="website" type="text"></div>
+    <div class="gone"><label for="gone-field">Gone</label><input id="gone-field" name="gone" type="text"></div>
+    <input id="sr-field" class="sr-only" name="sr" type="text" aria-label="Screen reader only">
+    <div class="collapsed"><label for="folded">Folded</label><input id="folded" name="folded" type="text"></div>
+    <label for="off">Disabled</label><input id="off" name="off" type="text" disabled>
+    <input id="nameless" type="text">
+  </form>
+  <iframe srcdoc="<form><label for='inner'>Inner</label><input id='inner' name='inner'></form>"></iframe>
+</body>
+</html>

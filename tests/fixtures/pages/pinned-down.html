@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pinned down</title>
+<style>
+  body { margin: 0; }
+  .tall { height: 3000px; background: linear-gradient(#ffffff, #d0d0d0); }
+</style></head>
+<body><div class="tall"></div>
+<script>
+  // A page that keeps itself 100 px down: whatever scrolls it to the top, the next tick takes it back.
+  setInterval(() => { if (scrollY !== 100) scrollTo(0, 100); }, 10);
+</script>
+</body></html>

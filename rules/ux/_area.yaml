@@ -1,0 +1,8 @@
+area: ux
+title: UX
+summary: "Flows that cut the steps nobody needs and keep one moment worth remembering, forms that ask little and recover from errors, checked by a simulated task with the audience profile."
+order: 50
+prefixes: [XF, XM, XR]
+skills:
+  - lazuli-ux-flows-and-forms
+  - lazuli-ux-task-test

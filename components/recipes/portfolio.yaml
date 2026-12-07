@@ -1,0 +1,14 @@
+id: portfolio
+name: Personal portfolio
+matches: [portfolio, freelancer, freelance, photographer, illustrator, designer, my work, fotografo, ilustrador, designer autonomo, meu trabalho, autonomo]
+sections:
+  - { id: header, optional: false }
+  - { id: hero, optional: false }
+  - { id: portfolio-index, optional: false }
+  - { id: gallery, optional: true }
+  - { id: case-study, optional: true }
+  - { id: about, optional: false }
+  - { id: services, optional: true }
+  - { id: testimonial, optional: true }
+  - { id: contact, optional: false }
+  - { id: footer, optional: false }

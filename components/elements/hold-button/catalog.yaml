@@ -1,0 +1,7 @@
+# Synthetic copy for the slots of the hold button, shown by lazuli show-catalog. label is the action; hint shows
+# under it and tells to hold (the button points at it with aria-describedby); hint-id is the id of that hint, one
+# per hold button on a page; done replaces the hint once the hold is complete, and is read out.
+label: Cancel my booking
+hint: Hold for a second to confirm
+hint-id: cancel-booking-hint
+done: Booking cancelled

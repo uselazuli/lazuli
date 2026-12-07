@@ -1,0 +1,21 @@
+<!-- contact, the person who answers: the band opens on the one person who reads every message, with her face, her name, what she does and when she answers, and her direct line. The form is a letter to her: the message first, then who it is from, and the button names her. -->
+<section data-piece="contact" data-layout="person" class="ct-who" aria-labelledby="contact-who-title">
+  <div class="ct-who__frame">
+    <div class="ct-who__person">
+      <span data-element="avatar" data-form="single" data-size="l" class="ct-who__face" role="img" aria-label="{{person}}"><span data-part="initials" aria-hidden="true">{{person-initials}}</span><img data-part="photo" src="{{person-src}}" alt="" data-initials="{{person-initials}}" decoding="async"></span>
+      <h2 class="ct-who__title" id="contact-who-title">{{who-title}}</h2>
+      <p class="ct-who__about">{{who-about}}</p>
+      <dl class="ct-who__facts">
+        <div class="ct-who__fact"><dt>{{who-answers-label}}</dt><dd>{{who-answers}}</dd></div>
+        <div class="ct-who__fact"><dt>{{who-line-label}}</dt><dd><a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a></dd></div>
+        <div class="ct-who__fact"><dt>{{who-mail-label}}</dt><dd><a data-element="link" data-form="underline" href="{{email-href}}">{{email-address}}</a></dd></div>
+      </dl>
+    </div>
+    <form class="ct-who__form" action="{{action}}" method="post">
+      <div data-element="textarea" data-form="grows" data-size="m"><label data-part="label" for="contact-who-message">{{who-message-label}}</label><span data-part="box"><textarea data-part="input" id="contact-who-message" name="who-message" rows="4" minlength="10" required aria-describedby="contact-who-message-message"></textarea></span><p data-element="field-message" data-form="under" data-state="help" id="contact-who-message-message" data-error="{{who-message-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{who-message-help}}</span></p></div>
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="contact-who-name">{{name-label}}</label><span data-part="box"><input data-part="input" id="contact-who-name" name="name" type="text" autocomplete="name" required spellcheck="false" placeholder=" " aria-describedby="contact-who-name-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-who-name-message" data-error="{{name-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{name-help}}</span></p></div>
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="contact-who-email">{{email-label}}</label><span data-part="box"><input data-part="input" id="contact-who-email" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="contact-who-email-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-who-email-message" data-error="{{email-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+      <div class="ct-who__send"><button type="submit" data-element="button" data-form="solid" data-size="l" data-primary aria-describedby="contact-who-promise"><span data-part="label">{{who-submit}}</span><span data-part="busy" aria-hidden="true"></span></button><p class="ct-who__promise" id="contact-who-promise">{{who-promise}}</p></div>
+    </form>
+  </div>
+</section>

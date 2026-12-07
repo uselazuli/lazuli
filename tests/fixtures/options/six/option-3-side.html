@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Option 3, text to the side</title>
+<!-- A text column on the right, a large image block on the left. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  [data-block] { position: absolute; margin: 0; }
+  #image { left: 0; top: 0; width: 60vw; height: 100vh; background: #888; }
+  #title { left: 66vw; top: 120px; font-size: 64px; line-height: 1; }
+  #text { left: 66vw; top: 260px; width: 28vw; font-size: 16px; }
+</style></head>
+<body>
+<div id="image" data-block="image"></div>
+<h1 id="title" data-block="title">Side</h1>
+<p id="text" data-block="text">A text column moved to the side opposite the image, carrying the most characters of the text blocks.</p>
+</body></html>

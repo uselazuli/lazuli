@@ -1,0 +1,13 @@
+<!-- newsletter, inline: one line between two rules for the middle or the foot of a page. The heading and what the letter brings and how often on the start side, the email field and the button on the end side on the field's row. The form posts with no script. -->
+<section data-piece="newsletter" data-layout="inline" class="newsletter nl-line" aria-labelledby="nl-line-title">
+  <div class="nl-line__frame">
+    <div class="nl-line__say">
+      <h2 class="nl-line__title" id="nl-line-title">{{line-title}}</h2>
+      <p class="nl-line__what">{{line-what}}</p>
+    </div>
+    <form class="nl-line__form" action="{{action}}" method="post">
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="{{email-id}}">{{email-label}}</label><span data-part="box"><input data-part="input" id="{{email-id}}" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="{{email-id}}-message"></span><p data-element="field-message" data-form="under" data-state="help" id="{{email-id}}-message" data-error="{{email-error}}" data-success="{{email-success}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+      <button type="submit" data-element="button" data-form="solid" data-size="m" data-primary><span data-part="label">{{line-send}}</span><span data-part="busy" aria-hidden="true"></span></button>
+    </form>
+  </div>
+</section>

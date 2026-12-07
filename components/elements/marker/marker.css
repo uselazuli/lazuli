@@ -1,0 +1,78 @@
+/* Marker. The few words of a paragraph that matter most, marked as a pen would: a native <mark>, so assistive
+   technology that announces highlights says so, and the words are always there to read. The mark is a wash of the
+   Brand action color thinned into the paper: 38% of the action keeps the wash clearly apart from the paper on dark
+   grounds too (1.6:1 or more against it) while the ink keeps 4.5:1 or more on it, light and dark, on every look. It is
+   drawn with the words and breaks with them over lines (each line its own stroke), its ends follow the look's small
+   radius and corner shape. The underline form lays the same soft wash as a low band behind the lower half of the
+   words, from about the baseline up, so it reads as a highlighter stroke and never as a link or a spelling mark
+   (it is not the link color, and it stays above the descenders). The marker draws itself from the start of the words
+   to their end (--lz-dur-3 along --lz-ease-out) the first time it comes into view from below (data-state="waiting",
+   then "drawn"); at rest, with no script, under reduced motion and in print it is drawn. It takes the size of the
+   text around it, so it has no sizes. */
+[data-element="marker"] {
+  --marker-wash: color-mix(in oklab, var(--lz-action) 38%, var(--lz-paper));
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  color: var(--lz-ink);
+  overflow-wrap: anywhere;
+  background-color: transparent;
+  background-image: linear-gradient(var(--marker-wash), var(--marker-wash));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size var(--lz-dur-3) var(--lz-ease-out);
+}
+[data-element="marker"][data-form="highlight"] {
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+}
+[data-element="marker"]:dir(rtl) {
+  background-position: right bottom;
+}
+/* The band: 0.3em tall, its foot 0.3em above the foot of the text box, about where the baseline sits in common text
+   faces, so it covers the lower half of the lowercase letters and none of the descenders. */
+[data-element="marker"][data-form="underline"] {
+  background-size: 100% 0.3em;
+  background-position-y: calc(100% - 0.3em);
+}
+[data-element="marker"][data-state="waiting"] {
+  background-size: 0% 100%;
+}
+[data-element="marker"][data-form="underline"][data-state="waiting"] {
+  background-size: 0% 0.3em;
+}
+/* The cut look where corner-shape is missing: a mark is a strip of text, so its ends are squared instead of
+   clipped (a clip would cut the letters at the ends). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="marker"][data-form="highlight"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="marker"] {
+    transition: none;
+  }
+}
+@media print {
+  [data-element="marker"] {
+    transition: none;
+  }
+  [data-element="marker"][data-state="waiting"] {
+    background-size: 100% 100%;
+  }
+  [data-element="marker"][data-form="underline"][data-state="waiting"] {
+    background-size: 100% 0.3em;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="marker"] {
+    background-image: none;
+    background-color: Mark;
+    color: MarkText;
+    forced-color-adjust: none;
+  }
+}

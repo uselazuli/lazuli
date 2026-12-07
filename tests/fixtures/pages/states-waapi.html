@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>States script pulse</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 24px; }
+  /* No :hover and no :active rule; the pulse comes from the Web Animations API, not from CSS. */
+  .pulse { font: inherit; padding: 8px 16px; color: #fff; background: #0a7; border: 0; box-shadow: 0 0 0 0 rgba(0, 170, 119, 0.7); }
+</style>
+</head>
+<body>
+  <main>
+    <button class="pulse">Get started</button>
+  </main>
+  <script>
+    document.querySelector(".pulse").animate(
+      [{ boxShadow: "0 0 0 0 rgba(0, 170, 119, 0.7)" }, { boxShadow: "0 0 0 18px rgba(0, 170, 119, 0)" }],
+      { duration: 1200, iterations: Infinity },
+    );
+  </script>
+</body>
+</html>

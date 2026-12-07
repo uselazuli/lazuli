@@ -1,0 +1,31 @@
+<!-- bento, picture led: a still page of the studio's month in tiles sized by what each one holds. The picture of the kiln leads; a member count with its source, a member's words, the week's firings and the drying shelves follow at the size their content needs. Nothing moves on its own. -->
+<section data-piece="bento" data-layout="picture-led" class="bento bento-pic" aria-labelledby="bento-pic-title">
+  <div class="bento__frame">
+    <header class="bento__head bento-pic__head">
+      <h2 class="bento__title" id="bento-pic-title">{{headline}}</h2>
+      <p class="bento__lede">{{lede}}</p>
+      <p class="bento__act"><a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </header>
+    <div class="bento__tile bento-pic__picture" data-lead>
+      <figure data-element="image-frame" data-form="caption" data-ratio="4:3"><div data-part="picture"><img src="{{kiln-src}}" alt="{{kiln-alt}}" width="1200" height="900" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{kiln-caption}}</span> <span data-part="credit">{{kiln-credit}}</span></figcaption></figure>
+    </div>
+    <div class="bento__tile bento-pic__figure">
+      <div data-element="stat" data-form="figure" data-size="m" data-trend="up" role="group" aria-labelledby="bento-pic-members-label"><p data-part="label" id="bento-pic-members-label">{{members-label}}</p><p data-part="value"><span data-part="number">{{members-value}}</span> <span data-part="unit">{{members-unit}}</span></p><p data-part="change"><svg data-part="trend" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="up" d="M2 12l4.5-4.5 3 3L14 6M10.5 6H14v3.5"/><path data-part="down" d="M2 4l4.5 4.5 3-3L14 10M10.5 10H14V6.5"/><path data-part="flat" d="M2 8h11M10 5l3 3-3 3"/></svg><span data-part="change-text">{{members-change}}</span></p></div>
+      <p class="bento__source">{{members-source}}</p>
+    </div>
+    <div class="bento__tile bento-pic__quote">
+      <figure data-element="quote" data-form="pull" data-size="m"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+    </div>
+    <div class="bento__tile bento-pic__list">
+      <h3 class="bento__tile-title">{{week-title}}</h3>
+      <ul class="bento__week" role="list">
+        <li><span class="bento__day">{{week-1-day}}</span> {{week-1-what}}</li>
+        <li><span class="bento__day">{{week-2-day}}</span> {{week-2-what}}</li>
+        <li><span class="bento__day">{{week-3-day}}</span> {{week-3-what}}</li>
+      </ul>
+    </div>
+    <div class="bento__tile bento-pic__shelf">
+      <img class="bento-pic__shelf-img" src="{{shelf-src}}" alt="{{shelf-alt}}" width="1200" height="900" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>

@@ -1,0 +1,121 @@
+/*
+  auth, reset: the heading and the line under it on the reading edge; the email field and the button that sends the
+  link share one line, the button set on the field's own baseline, since that is the only thing to do here. Under them
+  what happens next runs across the band as three numbered steps between rules, the number of each large in the
+  display face, because the order matters: inbox, link, new password. The way back to sign in closes the band.
+  Below 48rem the button goes under the field and the steps stack.
+*/
+[data-layout="reset"] .auth-reset__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--lz-space);
+  max-width: 64rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="reset"] .auth-reset__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 3vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="reset"] .auth-reset__lede {
+  max-width: 32em;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="reset"] .auth-reset__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.75 * var(--lz-space));
+  margin-block: var(--lz-space) calc(1.5 * var(--lz-space));
+}
+
+[data-layout="reset"] .auth-reset__form > [data-element="text-field"] {
+  flex: 0 1 26rem;
+  min-width: 0;
+}
+
+/* The button lines up with the field's box, under the label. */
+[data-layout="reset"] .auth-reset__form > [data-element="button"] {
+  margin-block-start: calc(1.5em + 0.375rem);
+}
+
+[data-layout="reset"] .auth-reset__next {
+  padding-block: calc(1.25 * var(--lz-space));
+  border-block: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="reset"] .auth-reset__next-title {
+  margin: 0;
+  margin-block-end: var(--lz-space);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="reset"] .auth-reset__next ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(1.25 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: auth-step;
+}
+
+[data-layout="reset"] .auth-reset__next li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(0.25 * var(--lz-space));
+  min-width: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  counter-increment: auth-step;
+}
+
+[data-layout="reset"] .auth-reset__next li::before {
+  content: counter(auth-step);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+}
+
+[data-layout="reset"] .auth-reset__next strong {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="reset"] .auth-reset__back {
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  [data-layout="reset"] .auth-reset__form > [data-element="button"] {
+    margin-block-start: 0;
+  }
+
+  [data-layout="reset"] .auth-reset__next ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

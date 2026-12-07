@@ -1,0 +1,136 @@
+/*
+  app-download, one trip: the heading and the lede over the start of the frame, then the trip as three steps across,
+  in the order they happen. Each step hangs its number in the display face over a small drawn phone (the device frame
+  element, upright and flat) showing the screen of that moment, then what happens in a line a step up the scale and
+  what it saves the person under it. The stores close the trip on a rule of the look's line. On a tablet and a phone
+  the steps stack, the phone beside its words, its number over them.
+*/
+[data-layout="one-trip"] .ad-trip__frame {
+  display: grid;
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="one-trip"] .ad-trip__head {
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="one-trip"] .ad-trip__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--app-t3), 3vw, var(--app-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="one-trip"] .ad-trip__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="one-trip"] .ad-trip__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--app-gap);
+  row-gap: calc(2 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ad-trip;
+}
+
+[data-layout="one-trip"] .ad-trip__step {
+  counter-increment: ad-trip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="one-trip"] .ad-trip__step::before {
+  content: counter(ad-trip);
+  color: var(--app-quiet);
+  font-family: var(--lz-font-display);
+  font-size: var(--app-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="one-trip"] .ad-trip__step > [data-element="device-frame"] {
+  inline-size: min(100%, 14rem);
+  margin-block-end: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="one-trip"] .ad-trip__step-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--app-t2);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+[data-layout="one-trip"] .ad-trip__step-text {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--app-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="one-trip"] .ad-trip__get {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  padding-block-start: calc(1.5 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="one-trip"] .ad-trip__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="one-trip"] .ad-trip__step {
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--app-gap);
+  }
+
+  [data-layout="one-trip"] .ad-trip__step::before {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  [data-layout="one-trip"] .ad-trip__step > [data-element="device-frame"] {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-block-end: 0px;
+  }
+
+  [data-layout="one-trip"] .ad-trip__step-title,
+  [data-layout="one-trip"] .ad-trip__step-text {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="one-trip"] .ad-trip__step {
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  }
+
+  [data-layout="one-trip"] .app-download__store {
+    flex: 1 1 100%;
+  }
+}

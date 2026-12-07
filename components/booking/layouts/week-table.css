@@ -1,0 +1,184 @@
+/*
+  booking, the week as a table: the heading and its lede, then the service as one select at a reading width. The
+  week fills the band as a table: the days as column heads in the display face with the date under each weekday,
+  the times as row heads, and every free time a tile holding its hour, the chosen one in the ink; a taken time is the
+  word in a quieter ink, with no tile. On a narrow screen the table keeps its columns and scrolls sideways inside its
+  own frame, which takes focus, with a line under it saying so. Under it, who is coming beside the sentence that
+  sums up the booking, the cancelling terms and the button.
+*/
+[data-layout="week-table"] .bk-week__frame {
+  display: grid;
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+[data-layout="week-table"] .bk-week__head {
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="week-table"] .bk-week__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--bk-t3), 3.4vw, var(--bk-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="week-table"] .bk-week__lede {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--bk-quiet);
+  font-size: var(--bk-t1);
+  line-height: 1.45;
+}
+
+[data-layout="week-table"] .bk-week__form {
+  display: grid;
+  row-gap: calc(2 * var(--lz-space));
+}
+
+[data-layout="week-table"] .bk-week__service {
+  max-inline-size: 28rem;
+}
+
+[data-layout="week-table"] .bk-week__slots > legend {
+  margin-block-end: var(--lz-space);
+  padding: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bk-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="week-table"] .bk-week__scroll {
+  overflow-x: auto;
+  border-block: var(--bk-rule) solid var(--lz-line);
+}
+
+[data-layout="week-table"] .bk-week__scroll:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+[data-layout="week-table"] .bk-week__table {
+  inline-size: 100%;
+  min-inline-size: 40rem;
+  border-collapse: separate;
+  border-spacing: calc(0.4 * var(--lz-space));
+}
+
+[data-layout="week-table"] .bk-week__table th {
+  padding: calc(0.4 * var(--lz-space));
+  font-weight: inherit;
+  text-align: center;
+}
+
+[data-layout="week-table"] .bk-week__table thead th {
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+}
+
+[data-layout="week-table"] .bk-week__date {
+  display: block;
+  color: var(--bk-quiet);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="week-table"] .bk-week__table tbody th {
+  text-align: start;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="week-table"] .bk-week__table td {
+  padding: 0;
+  text-align: center;
+}
+
+[data-layout="week-table"] .bk-week__taken {
+  color: var(--bk-quiet);
+}
+
+[data-layout="week-table"] .bk-week__clock {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+/* The table keeps its columns, at least 40rem wide; when its frame is narrower it slides, and a line says so. */
+[data-layout="week-table"] .bk-week__slots {
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+
+[data-layout="week-table"] .bk-week__slide {
+  display: none;
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+  color: var(--bk-quiet);
+}
+
+@container (max-width: 40rem) {
+  [data-layout="week-table"] .bk-week__slide {
+    display: block;
+  }
+}
+
+[data-layout="week-table"] .bk-week__closed {
+  margin: calc(0.75 * var(--lz-space)) 0 0;
+  color: var(--bk-quiet);
+}
+
+[data-layout="week-table"] .bk-week__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  align-items: start;
+}
+
+[data-layout="week-table"] .bk-week__who {
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+}
+
+[data-layout="week-table"] .bk-week__sum {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  padding-inline-start: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  border-inline-start: calc(2 * var(--bk-rule)) solid var(--lz-ink);
+}
+
+[data-layout="week-table"] .bk-week__line {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bk-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="week-table"] .bk-week__terms,
+[data-layout="week-table"] .bk-week__note {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--bk-quiet);
+}
+
+@media (max-width: 52rem) {
+  [data-layout="week-table"] .bk-week__foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="week-table"] .bk-week__sum {
+    padding-inline-start: 0;
+    padding-block-start: var(--lz-space);
+    border-inline-start: 0;
+    border-block-start: calc(2 * var(--bk-rule)) solid var(--lz-ink);
+  }
+}

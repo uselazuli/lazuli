@@ -1,0 +1,165 @@
+/* Toggle button. aria-pressed holds the state; the label stays the same. A mark box in front of the label fills
+   with the action color and its check draws in when pressed (--lz-dur-2), so on and off differ in shape and color,
+   not in color alone. Hover only steps the surface, so it never reads as pressed. */
+[data-element="toggle-button"] {
+  --toggle-h: var(--lz-control-h);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--toggle-h) * 0.22);
+  box-sizing: border-box;
+  min-block-size: var(--toggle-h);
+  margin: 0;
+  padding-inline: calc(var(--toggle-h) * 0.32) calc(var(--toggle-h) * 0.45);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  max-inline-size: 100%;
+  padding-block: calc(var(--toggle-h) * 0.14);
+  text-align: start;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="toggle-button"][data-size="s"] {
+  --toggle-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="toggle-button"][data-size="l"] {
+  --toggle-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="toggle-button"] > [data-part="label"] {
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+
+/* check: the mark is a box with the corner of the look, half as round as the control, and never round enough to
+   become a circle (a round mark reads as a radio button): its radius stops at a tenth of the control height. */
+[data-element="toggle-button"][data-form="check"] > [data-part="mark"] {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border: max(1.5px, var(--lz-border-w)) solid currentColor;
+  border-radius: max(min(calc(var(--lz-radius-s) * 0.5), calc(var(--lz-control-h) * 0.1)), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  color: color-mix(in oklab, var(--lz-ink) 70%, transparent);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="toggle-button"] > [data-part="mark"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--lz-action-ink);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+
+/* Hover: one surface step. Pressed (pressing it): the label travels, the mark sinks a little. */
+[data-element="toggle-button"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-1);
+  border-color: var(--lz-ink);
+}
+[data-element="toggle-button"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="toggle-button"]:active:not(:disabled, [aria-disabled="true"]) > [data-part="label"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="toggle-button"]:active:not(:disabled, [aria-disabled="true"]) > [data-part="mark"] {
+  scale: 0.88;
+  transition-duration: var(--lz-dur-1);
+}
+[data-element="toggle-button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* On (aria-pressed="true"): the action tint, an action border, a filled mark with its check drawn. */
+[data-element="toggle-button"][aria-pressed="true"] {
+  border-color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 14%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 45%, var(--lz-ink));
+}
+[data-element="toggle-button"][aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 22%, var(--lz-paper));
+}
+[data-element="toggle-button"][aria-pressed="true"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 28%, var(--lz-paper));
+}
+[data-element="toggle-button"][aria-pressed="true"] > [data-part="mark"] {
+  border-color: var(--lz-action);
+  background-color: var(--lz-action);
+}
+[data-element="toggle-button"][aria-pressed="true"] > [data-part="mark"] > svg {
+  stroke-dashoffset: 0;
+}
+
+/* Disabled: a dashed line, the text and the mark at 45%; a disabled "on" keeps its check. */
+[data-element="toggle-button"]:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="toggle-button"]:is(:disabled, [aria-disabled="true"]) > [data-part="mark"] {
+  border-color: currentColor;
+  background-color: var(--lz-surface-2);
+}
+[data-element="toggle-button"]:is(:disabled, [aria-disabled="true"]) > [data-part="mark"] > svg {
+  stroke: currentColor;
+}
+
+/* The cut shape where corner-shape is missing: the button and its mark are clipped to the bevel (the mark to half
+   of it), and the focus ring is drawn just inside the edge, where the clip keeps it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="toggle-button"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="toggle-button"] > [data-part="mark"] {
+      --toggle-cut: calc(var(--lz-cut) * 0.5);
+      clip-path: polygon(var(--toggle-cut) 0, calc(100% - var(--toggle-cut)) 0, 100% var(--toggle-cut), 100% calc(100% - var(--toggle-cut)), calc(100% - var(--toggle-cut)) 100%, var(--toggle-cut) 100%, 0 calc(100% - var(--toggle-cut)), 0 var(--toggle-cut));
+    }
+    [data-element="toggle-button"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the check appears whole and nothing slides or scales on the way. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="toggle-button"],
+  [data-element="toggle-button"] > [data-part="label"],
+  [data-element="toggle-button"] > [data-part="mark"],
+  [data-element="toggle-button"] > [data-part="mark"] > svg {
+    transition: none !important;
+  }
+}

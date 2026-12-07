@@ -1,0 +1,71 @@
+# Synthetic copy for every slot of the case-study section, shown by lazuli show-catalog: a small design studio's
+# account of an order-ahead site it made for an invented bakery with three shops. Each result has the text shown
+# (result-N-figure), the plain value for machines (result-N-value), what it measures and its source in words. The
+# before-after layout names three things that changed (change-N) with how each was before and after and the source
+# of both readings; the pictures are drawings beside this file (catalog/cs-*.svg), all 1200 by 800.
+client-line: Marlow Street Bakery, three shops in Whitford
+headline: Bread ordered the night before, and a shorter queue at eight
+lede: The bakery sold out of the loaves people came for while the queue ran out of the door. We built a way to order the evening before and collect from a shelf by the till.
+fact-1-term: Client
+fact-1: Marlow Street Bakery
+fact-2-term: What we did
+fact-2: Order-ahead site, shelf labels, staff guide
+fact-3-term: How long
+fact-3: Nine weeks, October to December 2025
+fact-4-term: Who did it
+fact-4: Two designers and one developer
+problem-title: The problem
+problem-1: "Between 7:30 and 9:00 the Whitford shops took a third of the day's sales, with one till each. The queue reached eleven minutes, and people at the back left before they were served."
+problem-2: "Staff baked to guesses, so the sourdough sold out by 8:15 while trays of white rolls went to the food bank at close."
+work-title: What we did
+work-1: "We spent two mornings behind the counter, then made an order page that takes the next day's bread until 20:00 and prints a pick list for the bakers at 4:00."
+work-src: catalog/cs-work.svg
+work-alt: Drawing of the order page on a laptop and a phone, listing loaves by the tray with a collect button
+work-caption: "The order page: tomorrow's bread by the tray, with what is left of each."
+work-credit: Drawing by the studio
+work-2: "Orders wait on a labelled shelf beside the till, so a customer who ordered walks past the queue and is out in under a minute."
+result-title: What changed
+result-1-value: "0.38"
+result-1-figure: "38%"
+result-1-what: of weekday morning sales now ordered the evening before
+result-1-source: the bakery's till reports, February to April 2026.
+result-2-value: "4"
+result-2-figure: 4 min
+result-2-what: longest wait at 8:00, down from 11 minutes
+result-2-source: staff timing on 20 weekday mornings before and after launch.
+result-3-value: "0.27"
+result-3-figure: "27%"
+result-3-what: less bread given away at close each week
+result-3-source: the bakery's waste log, 12 weeks before and 12 weeks after.
+source-label: "Source:"
+quote: "We bake to the list now, not to a guess. The sourdough lasts till ten, and nobody walks out of the queue any more."
+quote-name: Ruth Okafor
+quote-role: owner, Marlow Street Bakery
+work-href: "#marlow-street-order-page"
+work-link: See the order page
+quote-title: What the bakery says, four months on
+result-short: "More than a third of morning sales now come in the night before, the queue at eight is under five minutes and less bread is left at close."
+pair-title: The same eight o'clock, before the order page and after it
+pair-lede: The Whitford shop at the morning rush in November 2025 and in March 2026, drawn from photographs the staff took at 8:00.
+before: Before
+after: After
+before-src: catalog/cs-before.svg
+before-alt: The shop at 8:00 before the order page, six people queueing at the till and the clock past eight
+after-src: catalog/cs-after.svg
+after-alt: The same shop at 8:00 after it, one person at the till and a labelled shelf of bagged orders beside it
+pair-label: The Whitford shop at 8:00, before and after the order page
+pair-value: "50"
+pair-value-text: "50% before, 50% after"
+pair-format: "{before}% before, {after}% after"
+change-1: The queue at eight
+change-1-before: up to 11 minutes, and people left before they were served
+change-1-after: 4 minutes at most, with orders collected from the shelf
+change-1-source: staff timing on 20 weekday mornings before and after launch.
+change-2: The sourdough
+change-2-before: sold out by 8:15 most weekdays
+change-2-after: lasts until about 10:00, baked to the list
+change-2-source: the bakery's sell-out log, November 2025 and March 2026.
+change-3: Bread left at close
+change-3-before: about 60 loaves a week to the food bank
+change-3-after: about 44 loaves a week, 27% fewer
+change-3-source: the bakery's waste log, 12 weeks before and 12 weeks after.

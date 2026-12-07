@@ -1,0 +1,277 @@
+/* Segmented control. A native radio group: a fieldset named by its legend, one radio per option, so the arrow
+   keys, Tab to the chosen option and the form value come from the browser. The track is a channel of the look; the
+   chosen option sits on a plate of ink with a notch of the action color, so chosen differs by shape, color and
+   weight. The plate is one element: segmented.js slides it through lazuliMotion.flip (--lz-dur-2, ease-in-out).
+   With no script the CSS places it under the checked option. Hover shows a ghost of the plate, a press a darker one.
+   With the script any number of options; with no script the plate places itself under the first six only, and a
+   seventh or later chosen option shows the pressed ghost instead (its label stays ink). */
+[data-element="segmented"] {
+  --seg-h: var(--lz-control-h);
+  --seg-inset: calc(var(--lz-border-w) * 2);
+  display: inline-block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="segmented"][data-size="s"] {
+  --seg-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="segmented"][data-size="l"] {
+  --seg-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="segmented"] > legend {
+  margin-block-end: calc(var(--lz-space) * 0.5);
+  padding: 0;
+  color: color-mix(in oklab, var(--lz-ink) 75%, var(--lz-paper));
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The track: equal columns, one per option, the plate in the column of the chosen one (--seg-at). A column never
+   gets narrower than its longest word: when the options do not fit, the track scrolls on its own and the page
+   does not. */
+[data-element="segmented"][data-form="track"] > [data-part="track"] {
+  --seg-at: 1;
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(min-content, 1fr);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  grid-template-rows: minmax(calc(var(--seg-h) - var(--lz-border-w) * 2), auto);
+  box-sizing: border-box;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(2) > input:checked) { --seg-at: 2; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(3) > input:checked) { --seg-at: 3; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(4) > input:checked) { --seg-at: 4; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(5) > input:checked) { --seg-at: 5; }
+[data-element="segmented"] > [data-part="track"]:has(> label:nth-of-type(6) > input:checked) { --seg-at: 6; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(1) { grid-column: 1; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(2) { grid-column: 2; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(3) { grid-column: 3; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(4) { grid-column: 4; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(5) { grid-column: 5; }
+[data-element="segmented"] > [data-part="track"] > label:nth-of-type(6) { grid-column: 6; }
+
+/* The plate: inset in its cell, the corner of the track less the inset, a notch of the action under the label. */
+[data-element="segmented"] [data-part="thumb"] {
+  position: relative;
+  grid-row: 1;
+  grid-column: var(--seg-at);
+  margin: var(--seg-inset);
+  border-radius: max(calc(var(--lz-radius-s) - var(--lz-border-w) * 2), calc(var(--lz-cut) * 0.75));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="segmented"] [data-part="thumb"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(var(--seg-inset) + var(--lz-border-w));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: 1.25em;
+  block-size: max(2px, calc(var(--lz-border-w) * 2));
+  border-radius: var(--lz-radius-pill);
+  background-color: var(--lz-action);
+}
+[data-element="segmented"] > [data-part="track"]:not(:has(input:checked)) > [data-part="thumb"] {
+  display: none;
+}
+
+/* An option: the whole cell is the target, the radio covers it, unseen. The paper copy of the script lays its cells
+   out the same way, so its text sits exactly on the label's. */
+[data-element="segmented"] > [data-part="track"] > label,
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"] > span {
+  position: relative;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: calc(var(--seg-h) * 0.12) calc(var(--seg-h) * 0.4);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: center;
+  text-wrap: balance;
+}
+[data-element="segmented"] > [data-part="track"] > label {
+  z-index: 1;
+  border-radius: max(calc(var(--lz-radius-s) - var(--lz-border-w) * 2), calc(var(--lz-cut) * 0.75));
+  corner-shape: var(--lz-corner);
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="segmented"] > [data-part="track"] > label > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-element="segmented"] > [data-part="track"] > label > span {
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+/* The ghost plate of hover and press, inset like the plate. */
+[data-element="segmented"] > [data-part="track"] > label::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--seg-inset);
+  border-radius: inherit;
+  corner-shape: inherit;
+  background-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="segmented"] > [data-part="track"] > label:hover:not(:has(input:checked, input:disabled))::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 6%);
+}
+[data-element="segmented"] > [data-part="track"] > label:hover:not(:has(input:checked, input:disabled)) {
+  color: var(--lz-ink);
+}
+/* Pressed is a full step past hover: a darker ghost and the label travels down. */
+[data-element="segmented"] > [data-part="track"] > label:active:not(:has(input:checked, input:disabled))::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 22%);
+}
+[data-element="segmented"] > [data-part="track"] > label:active:not(:has(input:checked, input:disabled)) {
+  color: var(--lz-ink);
+}
+[data-element="segmented"] > [data-part="track"] > label:active:not(:has(input:disabled)) > span {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+
+/* Chosen with no script: the label on the plate, in the paper color, only where the CSS can place the plate (the
+   first six). Past six the plate hides and the chosen option shows the pressed ghost, its label in ink. */
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"] > label:nth-of-type(-n + 6):has(input:checked) {
+  color: var(--lz-paper);
+}
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"]:has(> label:nth-of-type(n + 7) > input:checked) > [data-part="thumb"] {
+  display: none;
+}
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"] > label:nth-of-type(n + 7):has(input:checked) {
+  color: var(--lz-ink);
+}
+[data-element="segmented"]:not([data-lz-ready]) > [data-part="track"] > label:nth-of-type(n + 7):has(input:checked)::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 22%);
+}
+
+/* With the script: the labels stay in their ink, and the paper copy draws the text on the plate. At rest it shows
+   the chosen cell only; while the plate slides it shows every cell, clipped to the plate's box by the script on the
+   plate's own clock. It sits above a focused label, so the ink of the label never covers the paper. In a view
+   transition the copy is live: its old picture is dropped and its new one shown with no cross-fade. */
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"] {
+  position: relative;
+  z-index: 3;
+  grid-row: 1;
+  grid-column: 1 / span var(--seg-n);
+  display: grid;
+  grid-template-columns: subgrid;
+  color: var(--lz-paper);
+  pointer-events: none;
+  view-transition-class: lz-seg-paper;
+}
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"] > span:not([data-on]) {
+  visibility: hidden;
+}
+[data-element="segmented"] > [data-part="track"] > [data-part="paper"][data-moving] > span {
+  visibility: visible;
+}
+::view-transition-old(*.lz-seg-paper) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(*.lz-seg-paper) {
+  animation: none;
+  opacity: 1;
+}
+
+/* Focus: a ring in the action color in the gap around the focused option, inside the track (which clips). */
+[data-element="segmented"] > [data-part="track"] > label:has(input:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+  z-index: 2;
+}
+
+/* Disabled (the fieldset or one option): a dashed track, the text at 45%, the plate drops to a surface. */
+[data-element="segmented"]:disabled > [data-part="track"] {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  box-shadow: none;
+}
+[data-element="segmented"] > [data-part="track"] > label:has(input:disabled),
+[data-element="segmented"]:disabled > [data-part="track"] > [data-part="paper"],
+[data-element="segmented"] > [data-part="track"]:has(> label > input:checked:disabled) > [data-part="paper"] {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="segmented"]:disabled [data-part="thumb"],
+[data-element="segmented"] > [data-part="track"]:has(> label > input:checked:disabled) > [data-part="thumb"] {
+  background-color: var(--lz-surface-3);
+  box-shadow: none;
+}
+[data-element="segmented"]:disabled [data-part="thumb"]::after,
+[data-element="segmented"] > [data-part="track"]:has(> label > input:checked:disabled) > [data-part="thumb"]::after {
+  background-color: currentColor;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the track and the plate are clipped to the bevel; the focus ring
+   is already inside the track. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="segmented"] > [data-part="track"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="segmented"] [data-part="thumb"],
+    [data-element="segmented"] > [data-part="track"] > label::before {
+      --seg-cut: calc(var(--lz-cut) * 0.75);
+      clip-path: polygon(var(--seg-cut) 0, calc(100% - var(--seg-cut)) 0, 100% var(--seg-cut), 100% calc(100% - var(--seg-cut)), calc(100% - var(--seg-cut)) 100%, var(--seg-cut) 100%, 0 calc(100% - var(--seg-cut)), 0 var(--seg-cut));
+    }
+  }
+}
+
+/* Reduced motion: the plate jumps (the runtime turns the slide into a short fade) and nothing else moves. */
+/* Forced colors drop the plate's ink ground: the plate takes the system Highlight, the chosen label its text color. */
+@media (forced-colors: active) {
+  [data-element="segmented"] [data-part="thumb"] {
+    background-color: Highlight;
+  }
+  [data-element="segmented"] > [data-part="track"] > label:has(> input:checked) {
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="segmented"] > [data-part="track"] > label,
+  [data-element="segmented"] > [data-part="track"] > label::before,
+  [data-element="segmented"] > [data-part="track"] > label > span {
+    transition: none !important;
+  }
+}

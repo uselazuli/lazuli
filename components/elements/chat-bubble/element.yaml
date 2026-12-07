@@ -1,0 +1,19 @@
+kind: element
+id: chat-bubble
+name: Chat bubble
+family: ai
+rules: [RV2, RV3, TR1, CR4]
+tokens: [action, border-w, case-label, corner, cut, font-text, ink, line, measure, numerals, paper, radius-m, space, surface-2, track-label, weight-display, weight-text]
+slots: [from, datetime, time, text, person, person-datetime, person-time, person-text]
+forms: [received, sent]
+sizes: []
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a chat message shows what was said and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a chat message shows what was said and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: TR1, reason: "at 390 px the page's own padding leaves the message about 260 px, so it holds about 35 characters a line; the message takes the width it is given and caps the line at the look's measure on wider screens, so the short line belongs to the phone width; smaller type to reach 45 characters would hurt reading more" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one chat message alone has no composition to measure (empty space is all leftover around one block)" }

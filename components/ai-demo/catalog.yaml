@@ -1,0 +1,108 @@
+# Synthetic copy for every slot of the ai-demo section, shown by lazuli show-catalog: the assistant of Hirewell, a
+# tool hire shop, answering a customer who is about to sand a floor. Every exchange is shown finished: no line types
+# itself out. Sources are links to the pages the answer was read from; tone is the badge tone of a tool call (success
+# when done). The approval card posts its choice to hold-action, with no script.
+title-id: ai-demo-title
+title: Ask the hire counter before you drive over
+lede: The Hirewell assistant answers from our own guides and from the stock at your branch today, and shows where each answer came from.
+try-text: Ask your own question
+try-href: "#assistant"
+talk-caption: A customer's question, answered on a Thursday evening
+ask-person: You
+ask-person-time: "19:12"
+ask-person-datetime: "2027-03-18T19:12"
+ask-person-text: I'm sanding about 30 square metres of old oak boards this weekend. Which sander do I need, and can I collect on Saturday morning?
+check-action: Checked Saturday stock at the Kingsway branch
+check-tool: stock.lookup
+check-tone: success
+check-status: Done
+check-input-label: Asked for
+check-input: Drum floor sander and edging sander, Kingsway, Saturday 20 March
+check-output-label: Found
+check-output: 2 drum sanders and 3 edging sanders free from 8:00
+answer-from: Hirewell assistant
+answer-time: "19:12"
+answer-datetime: "2027-03-18T19:12"
+answer-text: For 30 square metres of old oak, hire the drum sander for the open floor and the edging sander for the strip along the walls.
+answer-stock: Both are free at Kingsway from 8:00 on Saturday.
+answer-price: "The pair costs £86 for the weekend; sanding sheets are extra, and most oak floors take about twelve."
+sources-id: ai-demo-sources
+sources-title: Read from
+source-1-number: "1"
+source-1-mark: G
+source-1-title: Sanding a wooden floor
+source-1-label: Sanding guide
+source-1-host: hirewell.example
+source-1-href: https://hirewell.example/guides/sanding-a-floor
+source-2-number: "2"
+source-2-mark: K
+source-2-title: Kingsway branch stock
+source-2-label: Kingsway stock
+source-2-host: hirewell.example
+source-2-href: https://hirewell.example/branches/kingsway
+source-3-number: "3"
+source-3-mark: P
+source-3-title: Tool hire prices by the day and the weekend
+source-3-label: Hire prices
+source-3-host: hirewell.example
+source-3-href: https://hirewell.example/prices
+trace-title-id: ai-demo-trace-title
+trace-title: See how the answer was worked out
+trace-lede: Every step the assistant takes is shown, so you can see what it checked before it answered.
+model-label: Answer with
+model-field-id: ai-demo-model
+model-name: model
+model-model-1: Careful
+model-value-1: careful
+model-note-1: Checks stock and prices, a few seconds
+model-model-2: Quick
+model-value-2: quick
+model-note-2: Answers from the guides only
+model-model-3: Whole job
+model-value-3: job
+model-note-3: A full list of tools and steps, up to a minute
+steps-label: What the assistant did, in order
+think-label: Thinking
+think-detail: Matching the floor to the guide on oak boards
+price-action: Priced a weekend hire of both sanders
+price-tool: price.quote
+price-tone: success
+price-status: Done
+price-input-label: Asked for
+price-input: Drum sander and edging sander, Saturday to Monday
+price-output-label: Found
+price-output: £86 for both, sheets £3 each
+ask-title-id: ai-demo-ask-title
+ask-title: It asks before it books anything
+ask-lede: The assistant can hold tools for you, but it never takes a deposit or books a slot until you say yes.
+book-person: You
+book-person-time: "19:14"
+book-person-datetime: "2027-03-18T19:14"
+book-person-text: Great, please hold both for Saturday morning.
+reply-from: Hirewell assistant
+reply-time: "19:14"
+reply-datetime: "2027-03-18T19:14"
+reply-text: I can hold both at Kingsway from 8:00. Holding them takes a deposit on the card you saved, so I need your yes first.
+terms-href: https://hirewell.example/terms/deposits
+terms-lead: Read from
+terms-mark: D
+terms-title: Deposits and holds
+terms-host: hirewell.example
+hold-action: "#hold"
+hold-name: decision
+hold-asker: The hire assistant asks
+hold-title-id: ai-demo-hold-title
+hold-title: Hold both sanders for Saturday?
+hold-consequence-id: ai-demo-hold-consequence
+hold-warning: Deposit taken now
+hold-consequence: "We take a £50 deposit from your saved card today; it comes back to the card when the sanders are returned."
+hold-term-1: Tools
+hold-detail-1: Drum sander and edging sander
+hold-term-2: Collect
+hold-detail-2: Saturday 20 March from 8:00, Kingsway
+hold-term-3: Price
+hold-detail-3: £86 for the weekend
+hold-keep: Not yet
+hold-keep-value: keep
+hold-confirm: Hold both
+hold-confirm-value: hold

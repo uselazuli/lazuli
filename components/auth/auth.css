@@ -1,0 +1,146 @@
+/*
+  auth: sign in. The heading in the display face says where you are signing in, with one line on what the account is
+  for; the form under it is one column of fields at their own width (email, password with its show button, the
+  choice to stay signed in), then the button that sends it with the way back in on the same line. Beside the form,
+  past a rule, two short notes for the other reasons people land here: making an account, and following a parcel,
+  which needs no account. Nothing in it is a wall of buttons from other companies; the form is the page.
+  Below 52rem the two notes go under the form, past a rule along the top.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="auth"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="auth"] *,
+section[data-piece="auth"] *::before,
+section[data-piece="auth"] *::after {
+  box-sizing: border-box;
+}
+
+/* No heading of any layout ends on one word alone. */
+section[data-piece="auth"] :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+section[data-piece="auth"] form {
+  margin: 0;
+}
+
+.auth__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 38rem) minmax(0, 18rem);
+  justify-content: center;
+  column-gap: clamp(calc(2 * var(--lz-space)), 7vw, calc(7 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  overflow-wrap: anywhere;
+}
+
+.auth__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+.auth__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 3vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.auth__lede {
+  max-width: 30em;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.auth__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(1.25 * var(--lz-space));
+  margin-block-start: var(--lz-space);
+}
+
+.auth__form > [data-element="text-field"],
+.auth__form > [data-element="password-field"] {
+  max-inline-size: 26rem;
+}
+
+.auth__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+.auth__other {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(1.75 * var(--lz-space));
+  min-width: 0;
+  padding-inline-start: clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space)));
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.auth__way {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+}
+
+.auth__way-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+.auth__way p {
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 52rem) {
+  .auth__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth__other {
+    padding-inline-start: 0;
+    padding-block-start: calc(1.5 * var(--lz-space));
+    border-inline-start: 0;
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  }
+}
+
+/* On a phone the main button of every layout takes the full width of the form, under the thumb. */
+@media (max-width: 40rem) {
+  section[data-piece="auth"] [data-element="button"][data-primary] {
+    inline-size: 100%;
+  }
+}

@@ -1,0 +1,9 @@
+# Synthetic copy for the slots of the word swap, shown by lazuli show-catalog. lead opens the sentence; word-3 ends it
+# and is the word the sentence rests on, so lead followed by word-3 must read as a whole, true sentence (it is all a
+# page with no script shows, and all assistive technology reads). word-1 and word-2 are the words shown on the way,
+# once each, before the swap settles on word-3. The swapping words end the sentence and word-3 is the longest of the
+# three, so the sentence keeps one shape through the swap.
+lead: Same-week repairs for
+word-1: road bikes
+word-2: cargo bikes
+word-3: the bike you ride every day

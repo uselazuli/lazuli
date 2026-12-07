@@ -1,0 +1,112 @@
+/* Scroll reveal. A short ordered group (steps of a process, here a repair from drop-off to pick-up) whose items enter
+   one after another as they first come into view from below: over each item a rule of the line color draws from the
+   start edge while the words rise a short way and come in (--lz-dur-3 along --lz-ease-out, a --lz-stagger apart). The
+   numbers are the list's own order, set in the display face with the look's numerals and hung at the start of each
+   step, because the content is a sequence. Items sit side by side where there is room and stack where there is not;
+   the group takes the width it is given (inline-size containment), so a long list never widens the page. Nothing is
+   ever hidden at rest:
+   only an item below the first view is set waiting (data-waiting, transparent), and only once the script watches for
+   it; an item in the first view when the page opens never moves, and with no script, under reduced motion, on the
+   still look and in print every item is there. */
+[data-element="scroll-reveal"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  contain: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: scroll-reveal-step;
+  line-height: 1.5;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+[data-element="scroll-reveal"][data-form="rise"] {
+  align-items: start;
+}
+[data-element="scroll-reveal"] > [data-part="item"] {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  column-gap: calc(var(--lz-space) * 0.75);
+  row-gap: calc(var(--lz-space) * 0.375);
+  min-inline-size: 0;
+  padding-block-start: var(--lz-space);
+  counter-increment: scroll-reveal-step;
+}
+/* The rule over each item, drawn from the start edge when the item enters. */
+[data-element="scroll-reveal"] > [data-part="item"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: max(1px, var(--lz-border-w));
+  background: var(--lz-line);
+  transform-origin: left center;
+}
+[data-element="scroll-reveal"] > [data-part="item"]:dir(rtl)::before {
+  transform-origin: right center;
+}
+/* The number hangs at the start of the step, beside the title and the text. */
+[data-element="scroll-reveal"] > [data-part="item"]::after {
+  content: counter(scroll-reveal-step);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-inline-size: 1ch;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.2;
+}
+[data-element="scroll-reveal"] [data-part="title"] {
+  grid-column: 2;
+  min-inline-size: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+[data-element="scroll-reveal"] [data-part="text"] {
+  grid-column: 2;
+  min-inline-size: 0;
+  max-inline-size: var(--lz-measure);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* Waiting below the view, once the script watches for it. */
+[data-element="scroll-reveal"] > [data-part="item"][data-waiting] {
+  opacity: 0;
+}
+[data-element="scroll-reveal"] > [data-part="item"][data-waiting]::before {
+  transform: scaleX(0);
+}
+@media print {
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting] {
+    opacity: 1;
+  }
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting]::before {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting] {
+    opacity: 1;
+  }
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting]::before {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="scroll-reveal"] > [data-part="item"]::before {
+    background: CanvasText;
+  }
+}

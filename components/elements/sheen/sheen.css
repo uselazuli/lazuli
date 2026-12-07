@@ -1,0 +1,42 @@
+/* Sheen. A short fact in running text, worth a second look: the words keep the sentence's own face, and a hairline
+   rule of the line color runs under them. The first time the words are in view a single glint of light runs along
+   that rule, the way light runs along a freshly polished tube: a short bright stroke of the Brand action on the rule
+   with a faint wash of it over the words, both moved once from the start edge past the end edge (--lz-dur-3 along
+   --lz-ease-in-out) and then gone. It is no badge and no pill: it never sits on its own above a heading, and the root is
+   an inline span, so it wraps with the sentence (the light runs on along each line). The wash is the action thinned
+   to a fifth over whatever ground the sentence sits on, so the ink keeps its contrast in every frame. At rest, with
+   no script, under reduced motion, on the still look and in print only the rule stands. Sizes s, m and l step the type
+   from the sentence's size along the look's scale. */
+[data-element="sheen"] {
+  --sheen-size: 1em;
+  --sheen-glint: color-mix(in oklab, var(--lz-action) 20%, transparent);
+  --sheen-rule: max(1px, var(--lz-border-w));
+  display: inline;
+  padding-block-end: 0.12em;
+  overflow-wrap: anywhere;
+  color: var(--lz-ink);
+  font-size: var(--sheen-size);
+  background-image:
+    linear-gradient(90deg, transparent, var(--sheen-glint) 50%, transparent),
+    linear-gradient(90deg, transparent, var(--lz-action) 50%, transparent),
+    linear-gradient(var(--lz-line), var(--lz-line));
+  background-repeat: no-repeat;
+  background-size: 40% 100%, 40% calc(var(--sheen-rule) * 2), 100% var(--sheen-rule);
+  /* The two glint layers rest beyond the start edge: a layer two fifths wide placed at -70% lies wholly outside. */
+  background-position: -70% 0, -70% 100%, 0 100%;
+}
+[data-element="sheen"][data-form="rule"] {
+  --sheen-rule: max(1px, var(--lz-border-w));
+}
+[data-element="sheen"][data-size="s"] {
+  --sheen-size: calc(1em / var(--lz-scale));
+}
+[data-element="sheen"][data-size="l"] {
+  --sheen-size: calc(1em * var(--lz-scale));
+}
+@media (forced-colors: active) {
+  [data-element="sheen"] {
+    background-image: none;
+    text-decoration: underline;
+  }
+}

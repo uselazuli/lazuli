@@ -1,0 +1,234 @@
+/* Compare slider. Two pictures of one subject laid over each other, the after picture cut at a seam, and a native
+   range input over the whole stage that moves the seam: a click anywhere puts it there, the arrow keys step it,
+   Page Up and Page Down jump, Home and End go to the ends. The seam is a line of the paper with an ink keyline, so it
+   holds over light and dark pictures, and its grip is an upright plate with two notches, the marker of the range
+   element at picture size. Before and after are small tags in the label voice in the outer corners, cut by the seam
+   with their picture. The seam's place is --compare on the root (0 to 100, the share of the before picture shown):
+   the markup starts it, compare-slider.js keeps it in step. With no script (no data-lz-ready) the two pictures stand
+   side by side, each whole, and the seam and the slider are not shown. */
+[data-element="compare-slider"] {
+  --grip-w: max(1.5rem, calc(var(--lz-control-h) * 0.62));
+  --grip-h: max(2.75rem, calc(var(--lz-control-h) * 1.25));
+  --at: calc(var(--grip-w) / 2 + (100% - var(--grip-w)) * var(--compare, 50) / 100);
+  display: grid;
+  gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+
+/* The stage holds both pictures in one cell, cropped to their own ratio, on a surface step while they load. */
+[data-element="compare-slider"] [data-part="stage"] {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  isolation: isolate;
+}
+/* A pane holds its picture and its tag in one cell, so a long tag makes the pane taller instead of being cut. */
+[data-element="compare-slider"] [data-part="pane"] {
+  display: grid;
+  grid-area: 1 / 1;
+  align-items: start;
+  min-inline-size: 0;
+}
+[data-element="compare-slider"] [data-part="picture"] {
+  display: block;
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* The after picture shows from the seam to the end. */
+[data-element="compare-slider"][data-form="before-after"] [data-side="after"] {
+  clip-path: inset(0 0 0 var(--at));
+}
+[data-element="compare-slider"]:dir(rtl) [data-side="after"] {
+  clip-path: inset(0 var(--at) 0 0);
+}
+
+/* The tags: the word of each picture in its outer corner, on the paper. */
+[data-element="compare-slider"] [data-part="tag"] {
+  grid-area: 1 / 1;
+  justify-self: start;
+  max-inline-size: calc(50% - var(--lz-space) * 2);
+  margin: var(--lz-space);
+  padding: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.625);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-size: 0.75rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+[data-element="compare-slider"] [data-side="after"] [data-part="tag"] {
+  justify-self: end;
+}
+
+/* The seam: a paper line with an ink keyline on both sides, at the place of the slider. */
+[data-element="compare-slider"] [data-part="seam"] {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: var(--at);
+  inline-size: max(2px, calc(var(--lz-border-w) * 2));
+  translate: -50% 0;
+  background-color: var(--lz-paper);
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-ink);
+  pointer-events: none;
+}
+[data-element="compare-slider"]:dir(rtl) [data-part="seam"] {
+  translate: 50% 0;
+}
+/* The grip: an upright plate with two notches, standing on the middle of the seam. */
+[data-element="compare-slider"] [data-part="grip"] {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  box-sizing: border-box;
+  inline-size: var(--grip-w);
+  block-size: var(--grip-h);
+  translate: -50% -50%;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  background-image: linear-gradient(var(--lz-ink), var(--lz-ink)), linear-gradient(var(--lz-ink), var(--lz-ink));
+  background-repeat: no-repeat;
+  background-size: max(2px, var(--lz-border-w)) 38%;
+  background-position: calc(50% - 0.25rem) 50%, calc(50% + 0.25rem) 50%;
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-ink), var(--lz-elev-1);
+  transition:
+    scale var(--lz-dur-1) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="compare-slider"]:dir(rtl) [data-part="grip"] {
+  translate: 50% -50%;
+}
+
+/* The slider: a native range over the whole stage that paints nothing; its thumb is as wide as the grip, so a
+   press anywhere puts the seam under the pointer. */
+[data-element="compare-slider"] [data-part="input"] {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: ew-resize;
+  appearance: none;
+  outline: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="compare-slider"] [data-part="input"]::-webkit-slider-runnable-track {
+  block-size: 100%;
+  background: transparent;
+}
+[data-element="compare-slider"] [data-part="input"]::-moz-range-track {
+  block-size: 100%;
+  background: transparent;
+}
+[data-element="compare-slider"] [data-part="input"]::-webkit-slider-thumb {
+  inline-size: var(--grip-w);
+  block-size: 100%;
+  border: 0;
+  background: transparent;
+  appearance: none;
+}
+[data-element="compare-slider"] [data-part="input"]::-moz-range-thumb {
+  inline-size: var(--grip-w);
+  block-size: 100%;
+  border: 0;
+  background: transparent;
+}
+
+/* Hover: the plate stands taller. Pressed: a full step past it, the plate in the action color and wider. Focus: a
+   ring in the action color around the plate. */
+[data-element="compare-slider"]:has([data-part="input"]:hover) [data-part="grip"] {
+  scale: 1 1.12;
+}
+[data-element="compare-slider"]:has([data-part="input"]:active) [data-part="grip"] {
+  scale: 1.2 1.2;
+  background-color: var(--lz-action);
+  background-image: linear-gradient(var(--lz-action-ink), var(--lz-action-ink)), linear-gradient(var(--lz-action-ink), var(--lz-action-ink));
+}
+[data-element="compare-slider"]:has([data-part="input"]:focus-visible) [data-part="grip"] {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) + var(--lz-border-w));
+}
+
+/* The caption: the slider's name under the stage. */
+[data-element="compare-slider"] [data-part="caption"] {
+  margin: 0;
+}
+[data-element="compare-slider"] [data-part="label"] {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+/* With no script: the two pictures side by side, each whole, and no seam or slider. */
+[data-element="compare-slider"]:not([data-lz-ready]) [data-part="stage"] {
+  grid-template-columns: 1fr 1fr;
+  gap: max(2px, calc(var(--lz-border-w) * 2));
+  background-color: var(--lz-paper);
+}
+[data-element="compare-slider"]:not([data-lz-ready]) [data-part="pane"] {
+  grid-area: auto;
+}
+[data-element="compare-slider"]:not([data-lz-ready]) [data-side="after"] {
+  clip-path: none;
+}
+/* Each tag has its whole pane, so its words break only between words. */
+[data-element="compare-slider"]:not([data-lz-ready]) [data-part="tag"] {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - var(--lz-space) * 2);
+  overflow-wrap: break-word;
+}
+[data-element="compare-slider"]:not([data-lz-ready]) :is([data-part="seam"], [data-part="input"]) {
+  display: none;
+}
+
+/* High contrast: the seam and the plate in the system colors. */
+@media (forced-colors: active) {
+  [data-element="compare-slider"] :is([data-part="seam"], [data-part="grip"]) {
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the stage is clipped to the bevel; the plate and the tags are squared
+   (a clip would cut the plate's keyline and focus ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="compare-slider"] [data-part="stage"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="compare-slider"] :is([data-part="grip"], [data-part="tag"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the plate changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="compare-slider"] [data-part="grip"] {
+    transition: none !important;
+  }
+}

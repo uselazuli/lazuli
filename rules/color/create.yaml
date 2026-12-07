@@ -1,0 +1,259 @@
+- id: PA1
+  name: Choose the companion colors first
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    Never approve a main color alone. Define the colors that sit beside it first, because the chord decides the message.
+  why: >-
+    A color is read through its company. Red with orange and violet reads as passion, with pink as tenderness, with black as aggression. The same hue changes meaning when its neighbors change.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, introduction (color chords); ch. Red s.2; ch. Green s.1
+  when_to_break: >-
+    A monochrome brand (one color plus neutrals). Even then, check that the neutrals do not form a negative chord with the color (see PA2).
+  break_effect: >-
+    The viewer reads a single, undiluted idea with no companion shaping it, so the color feels calm and unmistakable rather than layered.
+  test: >-
+    In the render, list the chromatic colors that take the most area after the background. Pass if they belong to the chord of the chosen intent. Fail if any appears in the "avoid together" column or in the list of accidental combinations.
+  example: >-
+    A wellness app with leaf green, light blue and white.
+  counterexample: >-
+    The same green with black and violet, which reads as toxic or sinister.
+
+- id: PA2
+  name: No pure black on a warm or playful brand
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    On a cheerful, warm or childlike brand, keep pure black out of the visible companions of the main color. Use a graphite that carries the palette undertone, or a dark shade of the main color itself.
+  why: >-
+    Adding black to a chromatic color pulls its meaning toward the negative side. Red with black reads as hatred or danger, yellow with black as a warning, green with black as sinister, orange with black as an alarm.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Red s.2; ch. Black s.5 to s.7; ch. Orange s.7
+  when_to_break: >-
+    When the intent is power, danger, mystery or nocturnal elegance. Confirm the product can carry that reading.
+  break_effect: >-
+    The viewer feels weight, tension or ceremony instead of warmth, so the brand reads as serious, dark or exclusive.
+  test: >-
+    In the render, is there a black or near-black block touching the brand color that is larger than a typographic detail? If yes and the intent is not power, danger, mystery or night elegance, fail.
+  example: >-
+    A delivery brand with orange, cream and toasted brown.
+  counterexample: >-
+    A children's school in yellow and black, which reads as a construction stripe.
+
+- id: PA3
+  name: Opposite colors only by choice
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    Cross every pair of palette colors against the list of psychological opposites, and let an opposite pair appear only by choice. Opposites are red and blue, white and brown, black and pink, yellow or orange and gray, green and violet, gold and gray or brown, silver and yellow, blue and brown. Light, broken tones such as sand, beige and cream do not count as brown.
+  why: >-
+    These pairs have contrary psychological effects (passion and reason, clean and dirty, hard and delicate, radiant and dull, natural and artificial, expensive and cheap, cold and bold, ideal and earthly). Placed together by accident they send a contradiction.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Blue s.14; ch. White s.5; ch. Gray s.2; ch. Pink s.4 and s.10
+  when_to_break: >-
+    When the pair is already accepted for that intent (red with blue for courage and dynamism, body and spirit), or when the contrast is the concept (pink with black, or with gray or silver, as a refinement path for pink). In both cases one of the two colors must clearly dominate by area.
+  break_effect: >-
+    The viewer feels deliberate tension between two ideas, a designed contrast, rather than a palette that contradicts itself.
+  test: >-
+    List the opposite pairs present. Pass if there is none, or each pair is accepted for the intent or justified in writing and one color visibly dominates. Fail for an unjustified pair, or for two colors in similar areas.
+  example: >-
+    A fintech with blue, white and gray.
+  counterexample: >-
+    A "natural" brand with green and violet in equal areas.
+
+- id: PA4
+  name: One pure color per screen
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    Let only one color appear pure and bring the others broken, mixed with white, black or gray, in larger areas. The pure color is the chromatic color with the smallest area, usually the action or brand color.
+  why: >-
+    A combination feels harmonious when a hierarchy of purity exists: one pure color supported by broken ones that take more space.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Gray s.17 (harmony by hierarchy, attributed to Goethe and read there as a taste of its era)
+  measure: color.area
+  threshold: { minSaturation: 60, minLightness: 25, maxLightness: 75, maxPct: 25 }
+  status: hypothesis
+  hypothesis: [H1, H2]
+  when_to_break: >-
+    Short, high-impact pieces (poster, banner, opening screen), where the pure color may dominate as long as the text passes WCAG.
+  break_effect: >-
+    The viewer is hit by the color at once and feels energy and impact, at the cost of calm and of room for the interface to breathe.
+  test: >-
+    Measure the chromatic colors in the render. Pass if the most saturated one is also the one with the smallest area. Fail if the most saturated color is the background or the largest area on a screen meant for use.
+  example: >-
+    Light sand background, dark brown text, a pure terracotta button.
+  counterexample: >-
+    A pure blue background, pure green cards and a pure red button.
+
+- id: PA5
+  name: One undertone, warm or cool
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    Choose warm or cool before choosing hex values, and keep one undertone across the palette. Warm neutrals (cream, beige, reddish gray) go with warm accents; cool neutrals (bluish gray) with cool accents. Brown and gray have a temperature too and are not universal neutrals.
+  why: >-
+    Colors that share a temperature combine with each other. A warm brown beside a pure cool blue, or a cool brown beside orange, clashes.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Pink s.12 (undertone typology of skin; extending it to palettes is our own step); ch. Brown s.6; ch. Gray s.0
+  when_to_break: >-
+    A single accent of the opposite temperature to draw the eye (an orange button in a cool interface). One element, not a system.
+  break_effect: >-
+    The viewer's eye is pulled straight to the one warm point, which feels like a signal instead of a mismatch.
+  test: >-
+    Compare the background and surface neutrals side by side: do all lean yellowish or reddish, or all lean bluish? Pass if so. Fail if two neighboring surfaces lean opposite ways. Text may lean toward the brand hue without counting.
+  example: >-
+    Bluish grays with a grayish brand blue.
+  counterexample: >-
+    A beige card sitting against a blue-gray panel.
+
+- id: PA6
+  name: Keep the brand color clean
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    Keep the brand or action color clean. Avoid pale greenish yellow (read as envy, sickness, sulfur), brownish yellow (aged) and dull dark green on a brand that wants to feel noble. Muted tones belong only as supporting broken colors (see PA4).
+  why: >-
+    Clean, luminous colors long signaled value and novelty, while turbid ones signaled poverty, age or illness.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Red s.9 and s.10; ch. Yellow s.6, s.12 and s.15; ch. Green s.1 and s.15
+  when_to_break: >-
+    A brand that wants to feel handmade, old or earthy, where the turbid tone is the message. Confirm with the audience that it reads as artisanal and not as dirty.
+  break_effect: >-
+    The viewer feels age, craft and earthiness, a worn authenticity, rather than polish and newness.
+  test: >-
+    For brand and action colors only: beside a pure version of the same hue, does the color look dirty, grayish or greenish (for yellow)? If yes and no artisanal intent is declared, fail.
+  example: >-
+    A clean golden yellow with dark text.
+  counterexample: >-
+    A greenish straw yellow as the main color of a food brand.
+
+- id: PA7
+  name: Gold as a detail only
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    Treat gold as a detail: a seal, hairline, icon or border. On screen, fake the shine with a gradient whose base leans slightly red, or accept that it becomes yellow. Do not mix gold and silver in one emblem, and do not put gold beside flat yellow.
+  why: >-
+    Gold convinces in small amounts. Spread over many points or large areas it becomes ostentation, and next to flat yellow it looks like fake gold. Silver is the discreet, modern version; gold is the version of pomp.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Gold s.1, s.10, s.12 to s.15 (when coloring squares of several sizes, gold is kept for the smallest); ch. Silver s.11 and s.12
+  when_to_break: >-
+    Ceremony, awards or commemorative editions, where power and solemnity are the message.
+  break_effect: >-
+    The viewer feels grandeur and ceremony, so the piece reads as an occasion rather than as understated quality.
+  test: >-
+    Does gold appear only on small elements? Is flat yellow on the same screen? Fail if gold fills a background or a large block without a pomp intent, or if it sits with flat yellow.
+  example: >-
+    A dark premium card with the logotype in a thin gold line.
+  counterexample: >-
+    A gold background, gold headings, gold icons and a yellow button.
+
+- id: PA8
+  name: Test a color that goes against the subject
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    If the brand must be remembered, test a variant whose color goes against the subject. Never apply this to food or drink that is shown.
+  why: >-
+    The obvious color of a subject adds nothing, while an unexpected color on a familiar shape draws attention. On food, an unexpected color causes disgust.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Pink s.10; ch. Orange s.5; ch. Blue (caption on oddly colored food); ch. Yellow s.17; ch. Green s.6
+  when_to_break: >-
+    When instant recognition matters more than memorability (signage, health, public utility): use the expected color.
+  break_effect: >-
+    The viewer recognizes the subject at once and feels safe and informed, with no surprise to remember.
+  test: >-
+    Show the render for a few seconds to people from the audience and ask "what is this for?" (obvious variant), then a day later "which brand do you remember?" (unexpected variant). On food, fail if anyone says "spoiled" or "artificial" and that was not the goal.
+  example: >-
+    A construction brand in strong pink and gray.
+  counterexample: >-
+    A photo of pasta dyed blue to look innovative.
+
+- id: PA9
+  name: Premium means less color
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    For premium, renounce color. Traditional premium uses black, silver (or gold as a detail) and white. Unconventional premium uses violet, silver and gold as a detail. Keep saturated orange and pink from dominating luxury, bank or legal brands.
+  why: >-
+    The elegant effect comes from giving up color (black, silver, white, finished gray), while flat orange and pink sound cheap or unserious.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Black s.16 and s.24; ch. Silver s.12; ch. Orange s.6; ch. Pink s.9; ch. Violet s.7
+  when_to_break: >-
+    A luxury brand that wants irony or youth: small orange or pink touches over a very sober base.
+  break_effect: >-
+    The viewer feels a wink of playfulness inside an otherwise serious brand, so it reads as confident and young rather than stiff.
+  test: >-
+    On a premium brand screen, does saturated orange or pink cover more than a detail? If yes, fail.
+  example: >-
+    A jeweler with a near-black background, white type and a silver hairline.
+  counterexample: >-
+    A law firm with a vivid orange header.
+
+- id: PA10
+  name: Keep violet and orange out of a lasting brand color
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    For a long-lived brand, keep violet and orange out of the main brand color. Use them as swappable accents in a separate token.
+  why: >-
+    Violet and orange go in and out of fashion and date a piece, while black, white and blue are more stable.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Violet s.12; ch. Orange s.6; ch. Black s.17; ch. White s.14
+  when_to_break: >-
+    Campaigns, seasonal products, brands that want to look avant-garde right now.
+  break_effect: >-
+    The viewer feels the moment and the trend, so the brand reads as current and short-lived instead of timeless.
+  test: >-
+    Are violet or orange in the main brand token? If yes, fail for a long-term brand with no recorded decision.
+  example: >-
+    An institutional blue brand with violet campaigns.
+  counterexample: >-
+    A whole bank identity in 1970s orange and brown.
+
+- id: PA11
+  name: Cool and quiet behind, warm and strong in front
+  area: color
+  moment: create
+  skill: lazuli-color-palette-by-intent
+  rule: >-
+    Put distant layers and backgrounds in cool or desaturated tones, and bring forward what should come first (action, highlight) in a warm or more saturated tone. Do not use red as the background of large areas, because it does not recede. Light colors work on top and heavy ones below.
+  why: >-
+    Warm, saturated colors seem nearer and cool, muted ones seem farther away, so color can build depth and weight.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Blue s.3; ch. Red s.8; ch. White s.15 (the blur test is a common design technique)
+  measure: weight.order
+  status: hypothesis
+  hypothesis: H9
+  when_to_break: >-
+    A dark header is an accepted product pattern. The real problem is a whole screen that feels heavy on top and empty below.
+  break_effect: >-
+    The viewer feels a grounded, anchored page, with weight placed deliberately at the top rather than a loss of balance.
+  test: >-
+    Blur the render until the text cannot be read and see what stands out. Pass if it is the main action. Fail if it is the background or a decorative element.
+  example: >-
+    A light grayish-blue background with a coral button.
+  counterexample: >-
+    A red background with a light-blue button.

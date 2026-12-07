@@ -1,0 +1,55 @@
+# Synthetic copy for every slot of the how-it-works section, shown by lazuli show-catalog: a mending service that works
+# by post. Each step has when it happens in words (step-N-when) and the same as a time from the start of the service
+# (step-N-iso, an ISO duration), what the person does (step-N-do), a sentence on how (step-N-detail) and what they get
+# from it (step-N-get). get-label sets what they get apart; total is the whole time door to door.
+headline: Mended by hand and back on your doorstep in about two weeks
+lede: You post the garment, we send photos and a fixed price, and nothing is mended until you say yes.
+action: Book a repair
+action-href: "#book"
+price-note: Repairs start at £14, with postage both ways included.
+get-label: "You get:"
+step-1-when: Day 1
+step-1-iso: P1D
+step-1-do: Book the repair online
+step-1-detail: Say what is torn and where, and add a photo if you have one.
+step-1-get: a prepaid postage label by email, within minutes.
+step-2-when: Day 1 or 2
+step-2-iso: P2D
+step-2-do: Post it in any bag
+step-2-detail: Stick the label on and leave it at a post office or a parcel locker.
+step-2-get: tracking from the counter to our workroom.
+step-3-when: By day 4
+step-3-iso: P4D
+step-3-do: Say yes to the price
+step-3-detail: We look at the damage in daylight and send close-up photos with one fixed price.
+step-3-get: no surprise on the bill. Say no and we post it back for free.
+step-4-when: By day 14
+step-4-iso: P14D
+step-4-do: Wear it again
+step-4-detail: We darn, patch or reweave it by hand, then wash and fold it.
+step-4-get: the garment back with a card that says what we did and how to care for it.
+total: About two weeks, door to door
+# The timeline: the first step is where the person starts (start-status, read by assistive tech with the time) and
+# the others come after it (then-status); wait-note names the long stretch at the bench before the last step.
+start-status: "Starts here:"
+then-status: "Then:"
+wait-note: About ten days at the bench, mended by one person from start to finish.
+# The staircase: a drawing of each step (synthetic, drawn for the kit) and what it shows.
+step-1-alt: A phone showing the booking form, a needle and red thread beside it
+step-2-alt: A blue post bag with a postage label stuck on its side
+step-3-alt: A photo of a green jumper with a hole near the middle, and a red price tag
+step-4-alt: The green jumper washed and folded, darned where the hole was, with a card on top
+# The sentence: the heading says the whole service in a few words; the steps run after it.
+sentence-title: How a mend by post works
+# What the person does at each step, as a sentence of its own with its full stop; what they get follows it.
+sentence-step-1: Book the repair online.
+sentence-step-2: Post it in any bag.
+sentence-step-3: Say yes to the price.
+sentence-step-4: Wear it again.
+# The route map: one drawing of the journey with the four stops numbered, and its alternative text.
+route-alt: A map of the garment's journey. Stop 1 is your home, where you book; stop 2 is the post office; stop 3 is our workroom by the river, where it is mended; stop 4 is your home again, where it comes back.
+step-1-src: catalog/hiw-book.svg
+step-2-src: catalog/hiw-post.svg
+step-3-src: catalog/hiw-quote.svg
+step-4-src: catalog/hiw-back.svg
+route-src: catalog/hiw-route.svg

@@ -1,0 +1,223 @@
+/*
+  ai-demo: answer with sources. The heading stands on the reading edge across the top, with what the assistant reads
+  from and the way to try it beside it. Under them the exchange, whole and still, at the full width: the question on the far side as the person's own bubble,
+  the check the assistant ran as one closed row, then the answer, each sentence that rests on a source ending with its
+  number, and the sources in the margin beside it under the same numbers, each a link with its site, the way a printed
+  answer carries its footnotes. A rule separates the answer from its margin. Below 64rem the margin goes under the answer, and below 52rem the heading's sentence goes under it.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="ai-demo"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="ai-demo"] *,
+section[data-piece="ai-demo"] *::before,
+section[data-piece="ai-demo"] *::after {
+  box-sizing: border-box;
+}
+
+section[data-piece="ai-demo"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+.ai-demo__sheet {
+  --ai-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.ai-demo__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "title lede"
+    "title try";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  align-items: end;
+  min-width: 0;
+}
+
+.ai-demo__title {
+  grid-area: title;
+  max-width: 11em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+}
+
+.ai-demo__lede {
+  grid-area: lede;
+  max-width: min(var(--lz-measure), 30em);
+  margin: 0;
+  color: var(--ai-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.ai-demo__try {
+  grid-area: try;
+  margin: 0;
+}
+
+.ai-demo__talk {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-areas:
+    "caption caption"
+    "question question"
+    "tool tool"
+    "answer sources";
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: var(--lz-space);
+  align-items: start;
+  min-width: 0;
+  margin: 0;
+}
+
+.ai-demo__caption {
+  grid-area: caption;
+  padding-block-end: calc(0.5 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  color: var(--ai-quiet);
+  font-size: 1rem;
+}
+
+.ai-demo__question {
+  grid-area: question;
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+}
+
+.ai-demo__tool {
+  grid-area: tool;
+  min-width: 0;
+}
+
+.ai-demo__tool [data-element="tool-call"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.ai-demo__answer {
+  grid-area: answer;
+  min-width: 0;
+}
+
+.ai-demo__answer [data-element="chat-bubble"] {
+  max-inline-size: none;
+}
+
+/* The margin of sources: a rule on its reading edge, the way a footnote column stands beside a page. */
+.ai-demo__sources {
+  grid-area: sources;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  padding-inline-start: var(--lz-space);
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.ai-demo__sources-title {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+}
+
+.ai-demo__sources ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each source under the number its sentence ends with. */
+.ai-demo__sources ol {
+  counter-reset: ai-source;
+}
+
+.ai-demo__sources li {
+  counter-increment: ai-source;
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr);
+  align-items: center;
+  max-inline-size: 100%;
+}
+
+.ai-demo__sources li::before {
+  content: counter(ai-source);
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+.ai-demo__sources li [data-element="source-chip"] {
+  justify-self: start;
+}
+
+/* Under the chip's short label, the full title of the page it links to. */
+.ai-demo__page {
+  grid-column: 2;
+  padding-block-start: calc(0.25 * var(--lz-space));
+  color: var(--ai-quiet);
+  font-size: calc(1rem / var(--lz-scale));
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  .ai-demo__talk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "caption"
+      "question"
+      "tool"
+      "answer"
+      "sources";
+  }
+
+  .ai-demo__sources {
+    padding-inline-start: 0;
+    padding-block-start: calc(0.75 * var(--lz-space));
+    border-inline-start: 0;
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  }
+}
+
+@media (max-width: 52rem) {
+  .ai-demo__head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "lede"
+      "try";
+    align-items: start;
+  }
+}
+
+/* A phone gives its width to the text: narrower gutters. */
+@media (max-width: 40rem) {
+  section[data-piece="ai-demo"] {
+    padding-inline: calc(0.75 * var(--lz-space));
+  }
+}

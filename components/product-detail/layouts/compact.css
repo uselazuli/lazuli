@@ -1,0 +1,114 @@
+/*
+  product-detail, compact: one short band. The picture on the first five columns; on the last seven the name, what it
+  is, the price beside the rating, then the choices and the one action in two even columns (glaze beside size, quantity beside the action)
+  and the stock line. Under both, on a rule of the line, three short columns: what is in the box, delivery and
+  returns, each under its label. On a tablet the row of fields wraps under the picture; on a phone every part stands
+  in one column, the action at full width.
+*/
+[data-layout="compact"] .pd-short__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pd-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="compact"] .pd-short__picture {
+  grid-column: 1 / 6;
+  align-self: start;
+  margin: 0;
+}
+
+[data-layout="compact"] .pd-short__main {
+  grid-column: 6 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="compact"] .pd-short__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pd-t2), 3vw, var(--pd-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="compact"] .pd-short__about {
+  max-width: 54ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="compact"] .pd-short__sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="compact"] .pd-short__rating {
+  flex: 1 1 20rem;
+}
+
+[data-layout="compact"] .pd-short__form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--lz-space);
+  align-items: start;
+  padding-block: var(--lz-space);
+  border-block: var(--pd-rule) solid var(--lz-line);
+}
+
+[data-layout="compact"] .pd-short__notes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--pd-gap);
+  row-gap: calc(1.5 * var(--lz-space));
+  padding-top: calc(1.25 * var(--lz-space));
+  border-top: calc(2 * var(--pd-rule)) solid var(--lz-ink);
+}
+
+[data-layout="compact"] .pd-short__note {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.25 * var(--lz-space));
+}
+
+[data-layout="compact"] .pd-short__sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="compact"] .pd-short__text {
+  max-width: 44ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="compact"] .pd-short__picture,
+  [data-layout="compact"] .pd-short__main {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="compact"] .pd-short__form,
+  [data-layout="compact"] .pd-short__notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+[data-layout="compact"] .pd-short__form > [data-element="button"] {
+  align-self: center;
+}

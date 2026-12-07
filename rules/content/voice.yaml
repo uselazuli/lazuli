@@ -1,0 +1,144 @@
+# Voice. How the product speaks: its declared voice, the words it uses and avoids, the tone by moment, plain
+# words for the audience, and copy only this product could have. These rules are for the moment the copy is
+# written. Whether the copy has a voice, and whether it could belong to any company, is judged by the
+# reviewer in words; the CLI never says copy has a voice.
+
+- id: CV1
+  name: The voice is declared as three traits
+  area: content
+  moment: create
+  skill: lazuli-content-voice
+  rule: >-
+    Declare the voice in `## Voice` of LAZULI.md before writing copy: three traits, each written as "this, not that", each with a sample sentence in that voice. Every piece of copy is written and reviewed against those lines.
+  why: >-
+    A voice that is not written down drifts with each writer and each screen; a trait with its opposite and a sample can be checked, a single adjective cannot. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: the three-trait form comes from the kit author's internal product plan. Related reading, not the source of the rule: Mailchimp Content Style Guide, Voice and Tone, https://styleguide.mailchimp.com/voice-and-tone/ (section "Voice", opened 2026-11-26) describes its voice in pairs such as smart but not snobbish.
+  when_to_break: >-
+    A product with no copy of its own (a tool whose every word is fixed by a platform), declared with break-a-rule first.
+  break_effect: >-
+    No voice to declare, since nothing is written in it.
+  test: >-
+    The reviewer reads `## Voice` and checks for three traits, each with its opposite and a sample sentence; a missing part is a finding.
+  example: >-
+    "Direct, not curt: 'Your order ships tomorrow.'"
+  counterexample: >-
+    "Friendly, innovative and professional." with no opposite and no sample.
+
+- id: CV2
+  name: Text only this product could have
+  area: content
+  moment: create
+  skill: lazuli-content-voice
+  rule: >-
+    Write text only this product could have. Run the swap test on every headline and lead sentence: replace the product name with a competitor's; a sentence that still holds is rewritten around a fact only this product has (a place, a number it owns, a way of working, a person). How the test is run is the hypothesis H10 in `HYPOTHESES.md` of this area.
+  why: >-
+    Generic sentences that would serve any company are the default level of copy; text that only this product could say is what makes it recognizable. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H10
+  source: >-
+    Our claim: the test comes from the kit author's internal product plan (content row, award level: text only that product could have, with a recognizable voice; default level: generic sentences that would serve any company). No page opened on 2026-11-26 states it.
+  when_to_break: >-
+    A legal or regulatory sentence whose wording is fixed, declared with break-a-rule first.
+  break_effect: >-
+    The fixed wording stays exact, at the cost of a generic sentence where it sits.
+  test: >-
+    The reviewer runs the swap test: a fresh agent that did not write the copy replaces the product name with a competitor's in each headline and lead sentence and lists the ones that still hold (CR12). It is judged in words; the CLI never says copy has a voice.
+  example: >-
+    "We fit your glasses in the shop on Rua Diamantina while you wait, with the lab behind the counter."
+  counterexample: >-
+    "We offer innovative solutions with quality and commitment."
+
+- id: CV3
+  name: Words to use and words to avoid
+  area: content
+  moment: create
+  skill: lazuli-content-voice
+  rule: >-
+    List the words the product always uses and the ones it avoids in `## Voice` of LAZULI.md, with the word to use in place of each avoided one, and take every screen's words from there. The names of things chosen for CW2 go on the same list.
+  why: >-
+    A shared list keeps the same idea in the same word across writers and screens, and keeps out the words the audience reads as cold, vague or foreign. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 sets this as a rule for a product. Related reading, not the source of the rule: GOV.UK, A to Z style guide, https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/ (entry "Words to avoid", opened 2026-11-26) keeps such a list, each avoided word with the word to use instead.
+  when_to_break: >-
+    Never needed: a product that has no word to avoid writes an empty list and says so.
+  break_effect: >-
+    None to buy: the list costs nothing to keep.
+  test: >-
+    The reviewer reads the list in `## Voice` and searches the copy of every screen for the avoided words; each one found is a finding.
+  example: >-
+    "Use: appointment. Avoid: slot. Use: plan. Avoid: package."
+  counterexample: >-
+    The same booking called "appointment", "slot" and "session" on three screens, with no list behind it.
+
+- id: CV4
+  name: The tone moves with the moment, the voice stays
+  area: content
+  moment: create
+  skill: lazuli-content-voice
+  rule: >-
+    The voice stays the same everywhere; the tone moves with the moment. Plainer and calmer for errors, money and loss; warmer for success and empty states (our claim). Write in `## Voice` how the tone changes in errors, empty states and success.
+  why: >-
+    The same voice keeps the product recognizable, and a tone that fits the moment keeps it from joking at someone who just lost their work. The pairing of moments with tones is our claim.
+  origin: source
+  source: >-
+    Mailchimp Content Style Guide, Voice and Tone, https://styleguide.mailchimp.com/voice-and-tone/ (sections "Voice" and "Tone", opened 2026-11-26): you have the same voice all the time, but your tone changes; it is always more important to be clear than entertaining. Which tone goes with errors, money, loss, success and empty states is our claim.
+  when_to_break: >-
+    A product whose every moment is serious (a medical result, a legal notice) keeps one calm tone, declared with break-a-rule first.
+  break_effect: >-
+    One steady tone, at the cost of warmth in the few good moments.
+  test: >-
+    The reviewer reads the error, empty and success messages side by side against `## Voice` and says whether each tone fits its moment and the voice is the same in all three.
+  example: >-
+    Error: "We could not charge your card. Nothing was taken; try another card." Success: "Done. Your first plan starts today."
+  counterexample: >-
+    Error: "Oops! Something went wrong" with a joke, for a failed payment.
+
+- id: CV5
+  name: Plain words of the declared audience
+  area: content
+  moment: create
+  skill: lazuli-content-voice
+  rule: >-
+    Write in the plain words of the audience declared in `## Audience` of LAZULI.md (reading that section is our claim): no internal jargon, no term only the team uses. In delegate mode, when the kit explains its choices to the owner, no design jargon either (our claim).
+  why: >-
+    Plain words let the audience act without stopping to translate. The two audiences of the kit (the people who use the product, and the owner in delegate mode) are our claim from the kit author's internal product plan.
+  origin: source
+  source: >-
+    GOV.UK, A to Z style guide, https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/ (entries "plain English" and "Words to avoid", opened 2026-11-26): content should be written in plain English, with a list of words to avoid and the plain word to use instead. Reading the declared audience and the delegate mode is our claim.
+  when_to_break: >-
+    An audience that uses a technical term every day (clinicians, accountants) may read it plainly, named under `## Audience` and declared with break-a-rule first.
+  break_effect: >-
+    The audience's own term is exact for them, at the cost of anyone outside it.
+  test: >-
+    The reviewer reads the copy as the person in `## Audience` and marks every word that person would not use; in delegate mode the reviewer also marks design terms in the explanations.
+  example: >-
+    "Your order ships tomorrow" for shoppers, and "The button is larger so it is easier to tap" for the owner.
+  counterexample: >-
+    "Fulfilment SLA pending" for shoppers, and "Increased the hit area to meet the target size heuristic" for the owner.
+
+- id: CV6
+  name: Specific over superlative
+  area: content
+  moment: create
+  skill: lazuli-content-voice
+  rule: >-
+    Say something specific instead of a superlative: a number, a name, a place or a fact the product owns in place of "best", "innovative", "leading" or "solutions".
+  why: >-
+    A superlative is claimed by everyone and checked by no one; a specific fact can be believed and only fits this product. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this as a rule. Related reading: Mailchimp Content Style Guide, Voice and Tone, https://styleguide.mailchimp.com/voice-and-tone/ (section "Voice", opened 2026-11-26) prefers the subtle over the noisy.
+  when_to_break: >-
+    A superlative that is a checked fact with its source next to it (an award, a ranking), declared with break-a-rule first.
+  break_effect: >-
+    A claim that can be believed, since its proof is next to it.
+  test: >-
+    The reviewer marks every superlative and vague word in the copy and asks for the fact behind it; one with no fact is a finding.
+  example: >-
+    "Open since 1998 on the same corner, with the same baker."
+  counterexample: >-
+    "The best bakery in town, with innovative solutions for you."

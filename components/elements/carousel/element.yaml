@@ -1,0 +1,21 @@
+# With no script the slides sit on a track a person scrolls (a scroll bar, touch, or the arrow keys once the track
+# has focus), and the controls under it are not shown.
+kind: element
+id: carousel
+name: Carousel
+family: media
+rules: [AO1, AO2, AO3, AR1, RV2, US3, UR9, UR10, MR1, MR2, MR10, MR13]
+tokens: [action, border-w, corner, cut, dur-2, dur-3, ease-in-out, ease-out, font-display, font-text, ink, measure, numerals, paper, radius-l, radius-pill, scale, space, surface-2, track-display, track-label, weight-display, weight-text]
+slots: [label, track-id, counter, slide-1, slide-1-src, slide-1-alt, slide-1-title, slide-1-text, slide-2, slide-2-src, slide-2-alt, slide-2-title, slide-2-text, slide-3, slide-3-src, slide-3-alt, slide-3-title, slide-3-text, slide-4, slide-4-src, slide-4-alt, slide-4-title, slide-4-text, width, height, previous, next, pause, play]
+forms: [slides, rotating]
+sizes: []
+states: [default, hover, focus-visible, pressed, disabled, current, paused, playing]
+script: true
+motion: true
+uses: [icon-button]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "one carousel shows a set of pictures; it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "one carousel shows a set of pictures; it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one carousel alone has no composition to measure (no block can lead when its own parts are the only blocks)" }

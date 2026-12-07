@@ -1,0 +1,17 @@
+kind: element
+id: command-palette
+name: Command palette
+family: overlays
+rules: [AO1, AO2, AO3, RV2, US3, UR9, UR10, MR1, MR10]
+tokens: [action, blur, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, elev-3, font-display, font-text, ink, inset, line, numerals, paper, radius-l, radius-s, scale, space, surface-1, surface-2, surface-3, track-display, track-label, weight-display, weight-text]
+uses: [kbd]
+slots: [open, keys, key-1, key-2, mac-key, dialog-id, label-id, input-id, list-id, label, close, group-1, option-1, detail-1, href-1, option-2, detail-2, href-2, group-2, option-3, detail-3, href-3, option-4, detail-4, href-4, group-3, option-5, detail-5, href-5, option-6, detail-6, href-6, empty, count, keys-help, enter]
+forms: [list]
+sizes: []
+states: [default, hover, focus-visible, pressed, open, closed, active, empty]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one palette trigger alone has no composition to measure (empty space is all leftover around it)" }

@@ -1,0 +1,3550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation, Swiss</title>
+<style>
+@font-face { font-family: "Lora"; src: url("../components/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+:root {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+html { background: var(--lz-paper); }
+body { margin: 0; font-family: var(--lz-font-text); color: var(--lz-ink); }
+.fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.fixture-family { display: grid; gap: calc(var(--lz-space) * 3); justify-items: start; padding: calc(var(--lz-space) * 4); }
+</style>
+<style>
+/* Accordion. A group of native disclosures (details and summary): each question is a full-width row holding a real
+   heading in the display face and, at its end, a plus drawn in the ink. Opening an item turns the plus's upright stroke a
+   quarter turn onto the level one, so a minus is left: the mark says "more here" closed and "this is open" open, and the
+   words of the question never move. The open answer hangs off a guide, the family's thick ink rule at its start edge
+   (as the side navigation marks the page it is on), at the look's measure, so an open answer is found by its edge
+   while scrolling. The answer grows open from no height where ::details-content can be sized; elsewhere it opens at
+   once. Hover lays a first ground on the row and draws the title's underline, pressed steps the ground again, and
+   keyboard focus rings the row in the action color.
+   Forms: ruled (the group stands on a heavy rule of the ink and a thin rule of the look's line parts the items);
+   plain (no rules: the plus stands before the question and the items are parted by space alone, for a group set
+   inside a card or a column of text); single (the ruled look, with every details named by one group name, so opening
+   one item closes the others with no script; a browser that does not know the name attribute opens them one by one).
+   Sizes s, m, l step the question along the type scale of the look. */
+[data-element="accordion"] {
+  --acc-title: calc(1rem * var(--lz-scale));
+  --acc-pad: calc(var(--lz-space) * 0.75);
+  --acc-rule: max(1px, var(--lz-border-w));
+  --acc-mark: 1.125em;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 48rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+[data-element="accordion"][data-size="s"] {
+  --acc-title: 1rem;
+  --acc-pad: calc(var(--lz-space) * 0.55);
+  font-size: 0.9375rem;
+}
+[data-element="accordion"][data-size="l"] {
+  --acc-title: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  --acc-pad: calc(var(--lz-space) * 0.95);
+  font-size: 1.0625rem;
+}
+[data-element="accordion"] :is(h2, h3, h4, h5, h6, p) {
+  margin: 0;
+}
+
+/* The row: the whole summary is the target, at least the look's control height. */
+[data-element="accordion"] [data-part="toggle"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--lz-space);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-block: var(--acc-pad);
+  padding-inline: calc(var(--acc-pad) * 0.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="accordion"] [data-part="toggle"]::-webkit-details-marker {
+  display: none;
+}
+[data-element="accordion"] [data-part="title"] {
+  min-inline-size: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--acc-title);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--acc-rule);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="accordion"] [data-part="toggle"]:hover {
+  background-color: var(--lz-surface-1);
+}
+[data-element="accordion"] [data-part="toggle"]:hover [data-part="title"] {
+  text-decoration-color: currentColor;
+}
+[data-element="accordion"] [data-part="toggle"]:active {
+  background-color: var(--lz-surface-3);
+}
+[data-element="accordion"] [data-part="toggle"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The mark: a plus whose upright stroke turns a quarter turn onto the level one as the item opens, so a minus is left. */
+[data-element="accordion"] [data-part="mark"] {
+  flex: none;
+  inline-size: var(--acc-mark);
+  block-size: var(--acc-mark);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="accordion"] [data-part="upright"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="accordion"] [data-part="item"][open] > [data-part="toggle"] [data-part="upright"] {
+  rotate: 0.25turn;
+}
+
+/* The answer hangs off the thick ink guide, at the look's measure. */
+[data-element="accordion"] [data-part="answer"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.5);
+  max-inline-size: var(--lz-measure);
+  margin-block: calc(var(--lz-space) * 0.15) var(--acc-pad);
+  margin-inline-start: calc(var(--acc-pad) * 0.5);
+  padding-inline-start: var(--acc-pad);
+  border-inline-start: calc(var(--acc-rule) * 3) solid var(--lz-ink);
+  text-wrap: pretty;
+}
+
+/* The answer grows open from no height, where the content of a details can be sized. */
+[data-element="accordion"] [data-part="item"] {
+  interpolate-size: allow-keywords;
+}
+[data-element="accordion"] [data-part="item"]::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--lz-dur-2) var(--lz-ease-out),
+    content-visibility var(--lz-dur-2) allow-discrete;
+}
+[data-element="accordion"] [data-part="item"][open]::details-content {
+  block-size: auto;
+}
+
+/* ruled and single: the group stands on a heavy rule of the ink, and a thin rule of the look's line parts the items. */
+[data-element="accordion"]:is([data-form="ruled"], [data-form="single"]) {
+  border-block-start: calc(var(--acc-rule) * 2) solid var(--lz-ink);
+}
+[data-element="accordion"]:is([data-form="ruled"], [data-form="single"]) > [data-part="item"] {
+  border-block-end: var(--acc-rule) solid var(--lz-line);
+}
+
+/* plain: no rules; the plus stands before the question, the items are parted by space, the answer under the words. */
+[data-element="accordion"][data-form="plain"] {
+  row-gap: calc(var(--lz-space) * 0.25);
+}
+[data-element="accordion"][data-form="plain"] [data-part="toggle"] {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  column-gap: calc(var(--acc-pad) * 0.9);
+}
+[data-element="accordion"][data-form="plain"] [data-part="answer"] {
+  margin-inline-start: calc(var(--acc-pad) * 0.5 + var(--acc-mark) * 0.5 - var(--acc-rule) * 1.5);
+  padding-inline-start: calc(var(--acc-mark) * 0.5 + var(--acc-pad) * 0.9 - var(--acc-rule) * 1.5);
+}
+
+/* The cut shape where corner-shape is missing: the rows are squared (their focus rings would be clipped). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="accordion"] [data-part="toggle"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: an item opens at once, the mark snaps to its minus, the grounds change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="accordion"] [data-part="toggle"],
+  [data-element="accordion"] [data-part="title"],
+  [data-element="accordion"] [data-part="mark"],
+  [data-element="accordion"] [data-part="upright"],
+  [data-element="accordion"] [data-part="item"]::details-content {
+    transition: none !important;
+  }
+}
+
+/* Back to top. An in-flow link at the end of long content, complete and visible at rest (never a floating circle that
+   appears on scroll): a small ruled square holding an upward stroke, then the words. Hover fills the square in ink and
+   lifts the stroke a step; pressed sets it down a shade lighter. back-to-top.js scrolls to the target smoothly
+   (instantly under reduced motion or the still axis) and moves focus there; with no script the browser jumps there.
+   Sizes s, m (the default) and l, each at least 24 px tall. */
+[data-element="back-to-top"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.625);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline-end: calc(var(--lz-space) * 0.25);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: var(--lz-case-label);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="back-to-top"][data-size="s"] {
+  min-block-size: calc(var(--lz-control-h) * 0.75);
+  font-size: 0.875rem;
+}
+[data-element="back-to-top"][data-size="l"] {
+  min-block-size: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="back-to-top"] > [data-part="mark"] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 2em;
+  block-size: 2em;
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="back-to-top"] > [data-part="mark"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="back-to-top"][data-form="link"] > [data-part="text"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+[data-element="back-to-top"]:hover > [data-part="mark"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+}
+[data-element="back-to-top"]:hover > [data-part="mark"] > svg {
+  translate: 0 -0.125em;
+}
+[data-element="back-to-top"]:hover > [data-part="text"] {
+  text-decoration-color: currentColor;
+}
+[data-element="back-to-top"]:active > [data-part="mark"] {
+  border-color: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  color: var(--lz-paper);
+}
+[data-element="back-to-top"]:active > [data-part="mark"] > svg {
+  translate: 0 0;
+}
+[data-element="back-to-top"]:active > [data-part="text"] {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="back-to-top"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="back-to-top"] > [data-part="mark"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the square still fills, the stroke does not move. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="back-to-top"] > [data-part="mark"] > svg {
+    translate: none !important;
+    transition: none !important;
+  }
+}
+
+/* Breadcrumb. A nav named by its label holding an ordered list of links, the last one the page itself
+   (aria-current="page"). The separators are short slanted strokes in the look's line color, drawn by the CSS so
+   assistive tech never reads them; each one ends the crumb before it, so a wrapped line never starts with one. The
+   trail is a quieter ink; hover draws a thin line under a crumb on a light ground, pressed thickens it toward the
+   ink on a darker one; the current page is the full ink with the family's thick rule
+   under it. The trail wraps at narrow widths, and every crumb is at least 24 px tall and wide. */
+[data-element="breadcrumb"][data-form="trail"] {
+  --bc-h: max(1.5rem, calc(var(--lz-control-h) * 0.66));
+  --bc-rule: var(--lz-border-w);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+[data-element="breadcrumb"][data-size="s"] {
+  --bc-h: max(1.5rem, calc(var(--lz-control-h) * 0.6));
+  font-size: 0.8125rem;
+}
+[data-element="breadcrumb"][data-size="l"] {
+  --bc-h: max(1.5rem, calc(var(--lz-control-h) * 0.8));
+  font-size: 1.0625rem;
+}
+[data-element="breadcrumb"] > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: calc(var(--lz-space) * 0.25);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A crumb is a line of text, not a box, so when a long one wraps its separator follows its last word. */
+[data-element="breadcrumb"] > ol > li {
+  display: block;
+  min-inline-size: 0;
+}
+/* The separator: a slanted stroke, leaning forward in the reading direction, after every crumb but the page itself. */
+[data-element="breadcrumb"] > ol > li:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: max(1px, var(--bc-rule));
+  block-size: 0.95em;
+  margin-inline: calc(var(--lz-space) * 0.45);
+  background-color: var(--lz-line);
+  transform: skewX(-22deg);
+}
+[data-element="breadcrumb"]:dir(rtl) > ol > li:not(:last-child)::after {
+  transform: skewX(22deg);
+}
+/* The target reaches the crumb height through its padding above and below the line. */
+[data-element="breadcrumb"] a {
+  display: inline;
+  padding-block: max(0px, calc((var(--bc-h) - 1lh) / 2));
+  padding-inline: calc(var(--lz-space) * 0.2);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: max(1px, var(--bc-rule));
+  text-underline-offset: 0.35em;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="breadcrumb"] li:first-child > a {
+  padding-inline-start: 0;
+}
+[data-element="breadcrumb"] a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+}
+/* Pressed is a full step past hover: the line thickens toward the ink and a ground shows. */
+[data-element="breadcrumb"] a:active {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(max(1px, var(--bc-rule)) * 2);
+}
+/* The page itself: full ink, the label weight and the family's thick rule. */
+[data-element="breadcrumb"] a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(max(1px, var(--bc-rule)) * 3);
+  cursor: default;
+}
+/* The page itself keeps its thick rule when pressed. */
+[data-element="breadcrumb"] a[aria-current="page"]:active {
+  background-color: var(--lz-surface-2);
+  text-decoration-thickness: calc(max(1px, var(--bc-rule)) * 3);
+}
+[data-element="breadcrumb"] a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: colors and lines change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="breadcrumb"] a {
+    transition: none !important;
+  }
+}
+
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/* Mobile menu. A "Menu" button (two strokes of unequal length and the word, so it never relies on the icon alone)
+   that opens the site's navigation as a modal dialog: the page behind is inert, focus stays inside (Tab and
+   Shift+Tab wrap), Escape, the close button or a click on the backdrop close it, and focus goes back to the button.
+   It opens with no script through the invoker commands (commandfor, command="show-modal"); mobile-menu.js falls back
+   to showModal() where those are missing, keeps aria-expanded and data-state in step, and closes the menu when one of
+   its links is taken. The current page is marked by the family's thick rule on the reading edge of its row.
+   Forms: sheet (the default: a sheet from the bottom edge, on the thumb's side of a phone, large rows and the main
+   action at its foot) and fullscreen (the menu takes the whole screen, the links in the display face at a large step,
+   entering one after another by the look's stagger). */
+[data-element="mobile-menu"] {
+  display: inline-block;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+
+/* The button that opens it. */
+[data-element="mobile-menu"] > [data-part="open"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75) var(--lz-space);
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] > [data-part="open"] > svg,
+[data-element="mobile-menu"] [data-part="close"] > svg {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="mobile-menu"] > [data-part="open"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="mobile-menu"] > [data-part="open"]:active,
+[data-element="mobile-menu"] > [data-part="open"][aria-expanded="true"] {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="mobile-menu"] :is(a, button):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The panel: a modal dialog. sheet rises from the bottom edge, as wide as a phone at most, its top corners as round
+   as the look's large radius, a token edge on top and the look's top elevation. */
+[data-element="mobile-menu"] > [data-part="panel"] {
+  position: fixed;
+  inset: auto 0 0 0;
+  box-sizing: border-box;
+  inline-size: min(100%, 34rem);
+  max-inline-size: 100%;
+  max-block-size: 88dvh;
+  margin: 0 auto;
+  /* Clear of a phone's rounded corners and home bar: the safe-area insets (0 where there are none). */
+  padding-block: calc(var(--lz-space) * 0.5) calc(var(--lz-space) * 1.5 + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--lz-space) * 1.25 + env(safe-area-inset-left, 0px)) calc(var(--lz-space) * 1.25 + env(safe-area-inset-right, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  border-block-end: 0;
+  border-start-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  border-start-end-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  box-shadow: var(--lz-elev-3);
+  color: var(--lz-ink);
+  opacity: 0;
+  translate: 0 100%;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="mobile-menu"] > [data-part="panel"][open] {
+  display: grid;
+  gap: var(--lz-space);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="mobile-menu"] > [data-part="panel"][open] {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+[data-element="mobile-menu"] > [data-part="panel"]::backdrop {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="mobile-menu"] > [data-part="panel"][open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="mobile-menu"] > [data-part="panel"][open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The head: a grip that says the sheet came up from the edge, the site's name, the close button. */
+[data-element="mobile-menu"] [data-part="head"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-block-start: calc(var(--lz-space) * 0.75);
+}
+[data-element="mobile-menu"][data-form="sheet"] [data-part="head"] {
+  position: relative;
+}
+[data-element="mobile-menu"][data-form="sheet"] [data-part="head"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: calc(var(--lz-space) * 2.5);
+  block-size: calc(max(1px, var(--lz-border-w)) * 3);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: var(--lz-line);
+  translate: -50% 0;
+}
+[data-element="mobile-menu"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="mobile-menu"] [data-part="close"] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--lz-control-h);
+  block-size: var(--lz-control-h);
+  margin: 0;
+  margin-inline-end: calc(var(--lz-space) * -0.5);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="mobile-menu"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The rows: as tall as a control, divided by the look's line; the current page in full ink with the thick rule on
+   its reading edge. */
+[data-element="mobile-menu"] nav > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="mobile-menu"] nav > ul > li + li {
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="mobile-menu"] nav a {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) + var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] nav a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a:active {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  box-shadow: inset calc(var(--lz-border-w) * 3) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a[aria-current="page"]:dir(rtl) {
+  box-shadow: inset calc(var(--lz-border-w) * -3) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a:focus-visible {
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The main action at the foot: a full-width solid button. */
+[data-element="mobile-menu"] [data-part="action"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline: var(--lz-space);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration: none;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] [data-part="action"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="mobile-menu"] [data-part="action"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* fullscreen: the whole screen, the links large in the display face, entering one after another. */
+[data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"] {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.75 + env(safe-area-inset-top, 0px)) calc(var(--lz-space) * 2 + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--lz-space) * 1.5 + env(safe-area-inset-left, 0px)) calc(var(--lz-space) * 1.5 + env(safe-area-inset-right, 0px));
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"][open] {
+    translate: 0 0;
+  }
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav {
+  align-self: center;
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav > ul > li + li {
+  border-block-start: 0;
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a {
+  min-block-size: calc(var(--lz-control-h) * 1.5);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.15;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a[aria-current="page"] {
+  box-shadow: inset calc(var(--lz-border-w) * 4) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a[aria-current="page"]:dir(rtl) {
+  box-shadow: inset calc(var(--lz-border-w) * -4) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(2) > a {
+  transition-delay: 0s, 0s, var(--lz-stagger), var(--lz-stagger);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(3) > a {
+  transition-delay: 0s, 0s, calc(var(--lz-stagger) * 2), calc(var(--lz-stagger) * 2);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(n + 4) > a {
+  transition-delay: 0s, 0s, calc(var(--lz-stagger) * 3), calc(var(--lz-stagger) * 3);
+}
+@starting-style {
+  [data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"][open] nav a {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+[data-element="mobile-menu"][data-form="fullscreen"] [data-part="action"] {
+  justify-self: start;
+  min-inline-size: min(100%, 16rem);
+}
+
+/* The cut look where corner-shape is missing: the small parts are squared, the sheet's top corners too. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="mobile-menu"] :is([data-part="open"], [data-part="close"], [data-part="action"], [data-part="panel"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the menu fades in and out over the shortest duration, nothing slides, the rows come together. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="mobile-menu"] > [data-part="panel"],
+  [data-element="mobile-menu"] > [data-part="panel"][open] {
+    translate: none !important;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete !important;
+  }
+  [data-element="mobile-menu"] > [data-part="panel"] nav a {
+    translate: none !important;
+    transition: none !important;
+  }
+  [data-element="mobile-menu"] > [data-part="open"],
+  [data-element="mobile-menu"] [data-part="close"],
+  [data-element="mobile-menu"] [data-part="action"] {
+    transition: none !important;
+  }
+}
+
+/* Navbar. The wordmark (the display face, a link home), the top destinations, and the one main action of the site at
+   the end. The bar stands on one rule, the look's line; the current page is that same rule drawn thick in ink under
+   its link (aria-current="page"), so "you are here" is part of the bar. Hover draws a thin line in from the reading
+   edge, pressed fills it toward the ink. Below 40rem of bar width the links drop to their own row under the wordmark
+   and wrap, so nothing scrolls sideways and the bar needs no script.
+   Forms: simple (the default), centered (a masthead: the wordmark centered over a row of links), floating-pill (asked
+   for, never the default: the bar lifts off the page as one object, as round as the look's shape), transparent (no
+   ground and no rule, to sit on a hero; data-on="media" on the bar adds a scrim when the hero is a picture) and
+   mega-menu (the first link opens a wide panel of grouped links under the bar: a native popover, so it opens with no
+   script; navbar.js adds the disclosure keys and aria-expanded). */
+[data-element="navbar"] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  column-gap: calc(var(--lz-space) * 1.5);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-control-h) + var(--lz-space) * 1.25);
+  margin: 0;
+  padding-inline: calc(var(--lz-space) * 1.25);
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  container: navbar / inline-size;
+  anchor-name: --navbar-bar;
+  anchor-scope: --navbar-bar;
+}
+
+/* The wordmark: the display face at one step of the look's scale. */
+[data-element="navbar"] > [data-part="brand"] {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  min-block-size: var(--lz-control-h);
+  color: inherit;
+  font-family: var(--lz-font-display);
+  overflow-wrap: anywhere;
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.25;
+  text-decoration: none;
+}
+[data-element="navbar"] > [data-part="brand"]:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+[data-element="navbar"] > [data-part="brand"]:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+  text-underline-offset: 0.2em;
+}
+
+/* simple: the links start a little after the wordmark. */
+[data-element="navbar"][data-form="simple"] > [data-part="brand"] {
+  margin-inline-end: calc(var(--lz-space) * 0.5);
+}
+
+/* The links: one row on the reading edge, each as tall as the bar so its mark lands on the rule. */
+[data-element="navbar"] > [data-part="links"] {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+[data-element="navbar"] > [data-part="links"] > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="navbar"] > [data-part="links"] > ul > li {
+  display: flex;
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.3);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The mark: a bar on the bar's rule, as wide as the words, drawn in from the reading edge. */
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--lz-space) * 0.75);
+  inset-block-end: calc(max(1px, var(--lz-border-w)) * -1);
+  block-size: calc(max(1px, var(--lz-border-w)) * 3);
+  background-color: var(--lz-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="navbar"]:dir(rtl) > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+  transform-origin: right center;
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  transform: scaleX(1);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 70%, transparent);
+  transform: scaleX(1);
+}
+/* The current page, and in the mega menu the section that holds it: full ink, the thick rule. */
+[data-element="navbar"] > [data-part="links"] > ul > li > a[aria-current="page"],
+[data-element="navbar"] > [data-part="links"] > ul > li:has([aria-current="page"]) > [data-part="trigger"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > a[aria-current="page"]::after,
+[data-element="navbar"] > [data-part="links"] > ul > li:has([aria-current="page"]) > [data-part="trigger"]::after {
+  background-color: var(--lz-ink);
+  transform: scaleX(1);
+}
+[data-element="navbar"] :is(a, button):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):focus-visible {
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The main action: a compact solid button at the end of the bar. */
+[data-element="navbar"] > [data-part="action"] {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: calc(var(--lz-control-h) * 0.8);
+  margin-inline-start: auto;
+  padding-inline: var(--lz-space);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="navbar"] > [data-part="action"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="navbar"] > [data-part="action"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* Narrow bars: the wordmark and the action share the first row while they fit (the wordmark takes the room, so the
+   action ends the row); when they do not, the action drops under the wordmark on the reading edge. The links take
+   their own row and may wrap onto more, so the current mark leaves the bar's rule and becomes the short line under
+   the words (as on the transparent bar), which stays with its link on any row. */
+@container navbar (inline-size < 40rem) {
+  [data-element="navbar"] > [data-part="brand"] {
+    flex: 1 1 auto;
+  }
+  [data-element="navbar"] > [data-part="action"] {
+    margin-inline-start: 0;
+    margin-block-end: calc(var(--lz-space) * 0.25);
+  }
+  [data-element="navbar"] > [data-part="links"] {
+    order: 3;
+    flex-basis: 100%;
+  }
+  [data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]) {
+    padding-inline: calc(var(--lz-space) * 0.5);
+  }
+  [data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+    inset-inline: calc(var(--lz-space) * 0.5);
+    inset-block-end: calc(50% - 1.05em);
+    block-size: calc(max(1px, var(--lz-border-w)) * 2);
+  }
+  [data-element="navbar"] > [data-part="links"] > ul {
+    margin-inline: calc(var(--lz-space) * -0.5);
+  }
+}
+
+/* centered: a masthead. The wordmark in the middle of the first row with the action at its end, the links centered
+   on a second row under a thin line. */
+[data-element="navbar"][data-form="centered"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+  align-items: center;
+  padding-block-start: calc(var(--lz-space) * 0.5);
+}
+[data-element="navbar"][data-form="centered"] > [data-part="brand"] {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: center;
+  text-align: center;
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+}
+[data-element="navbar"][data-form="centered"] > [data-part="action"] {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+[data-element="navbar"][data-form="centered"] > [data-part="links"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-content: center;
+  align-self: stretch;
+  margin-block-start: calc(var(--lz-space) * 0.5);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="navbar"][data-form="centered"] > [data-part="links"] > ul {
+  justify-content: center;
+}
+@container navbar (inline-size < 40rem) {
+  [data-element="navbar"][data-form="centered"] > [data-part="brand"] {
+    grid-column: 1 / -1;
+    font-size: calc(1rem * var(--lz-scale));
+  }
+  [data-element="navbar"][data-form="centered"] > [data-part="action"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  [data-element="navbar"][data-form="centered"] > [data-part="links"] {
+    grid-row: 3;
+  }
+  [data-element="navbar"][data-form="centered"] > [data-part="links"] > ul {
+    margin-inline: 0;
+  }
+}
+
+/* floating-pill (asked for, never the default): the bar lifts off the page, a token edge and the look's second
+   elevation, the ends as round as the shape axis allows (square on a straight look). The current link sits in a
+   filled capsule instead of on a rule. The ground, edge and shadow are drawn by ::before, so the narrow query below
+   (which can reach the bar's own pseudo-element, not the bar) can trade the capsule for a panel corner. */
+[data-element="navbar"][data-form="floating-pill"] {
+  isolation: isolate;
+  inline-size: min(100%, 64rem);
+  min-block-size: calc(var(--lz-control-h) + var(--lz-space) * 0.75 + max(1px, var(--lz-border-w)) * 2);
+  margin-inline: auto;
+  margin-block-start: var(--lz-space);
+  padding-inline: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 0.375);
+  padding-block: max(1px, var(--lz-border-w));
+  border: 0;
+  background-color: transparent;
+}
+[data-element="navbar"][data-form="floating-pill"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  border-radius: max(min(var(--lz-radius-pill), calc((var(--lz-control-h) + var(--lz-space) * 0.75) / 2)), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul {
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.125);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a {
+  min-block-size: calc(var(--lz-control-h) * 0.8);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a::after {
+  display: none;
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a:hover {
+  background-color: var(--lz-surface-3);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a:active {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 12%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a[aria-current="page"] {
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="action"] {
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+}
+/* Wrapped onto rows, the bar is a panel and no longer a capsule: the look's large corner. */
+@container navbar (inline-size < 40rem) {
+  [data-element="navbar"][data-form="floating-pill"]::before {
+    border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  }
+  [data-element="navbar"][data-form="floating-pill"] > [data-part="action"] {
+    border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  }
+  [data-element="navbar"][data-form="floating-pill"] > [data-part="brand"] {
+    margin-inline-end: calc(var(--lz-space) * 0.875);
+  }
+  [data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul {
+    margin-inline: calc(var(--lz-space) * -0.5) 0;
+    padding-block-end: calc(var(--lz-space) * 0.375);
+  }
+}
+
+/* transparent: no ground and no rule, to sit on a hero; the current mark is a short line under the words. */
+[data-element="navbar"][data-form="transparent"] {
+  border-block-end: 0;
+  background-color: transparent;
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a {
+  color: var(--lz-ink);
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a::after {
+  inset-block-end: calc(50% - 1.05em);
+  block-size: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a:hover {
+  background-color: color-mix(in oklab, var(--lz-ink) 6%, transparent);
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a:active {
+  background-color: color-mix(in oklab, var(--lz-ink) 12%, transparent);
+}
+/* transparent over a photo or a video (data-on="media" on the bar): the words turn to the paper color and stand on
+   a scrim of the ink laid from the top edge, even under the words and fading out below the bar, so they keep their
+   contrast whatever the picture shows under them (even a patch of the paper color itself). The scrim is the ink
+   and the words the paper, so on a dark theme (light ink, dark paper) it is a pale band with dark words: no token
+   holds a dark color in both themes, and a color function would be a literal. */
+[data-element="navbar"][data-form="transparent"][data-on="media"] {
+  isolation: isolate;
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: -1;
+  block-size: calc(100% + var(--lz-space) * 2.5);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--lz-ink) 74%, transparent),
+    color-mix(in oklab, var(--lz-ink) 74%, transparent) calc(100% - var(--lz-space) * 2.5),
+    color-mix(in oklab, var(--lz-ink) 46%, transparent) calc(100% - var(--lz-space) * 1.75),
+    color-mix(in oklab, var(--lz-ink) 16%, transparent) calc(100% - var(--lz-space) * 0.875),
+    transparent
+  );
+  pointer-events: none;
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]) {
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+  background-color: var(--lz-paper);
+}
+/* Hover and pressed lighten the scrim a little: past 14% of the paper the words would fall under 4.5:1 on a patch of
+   their own color, so pressed stops there and also draws the mark in full. */
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover {
+  background-color: color-mix(in oklab, var(--lz-paper) 9%, transparent);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover::after {
+  background-color: color-mix(in oklab, var(--lz-paper) 55%, transparent);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active {
+  background-color: color-mix(in oklab, var(--lz-paper) 14%, transparent);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active::after {
+  background-color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > a[aria-current="page"]::after {
+  background-color: var(--lz-paper);
+}
+/* The wordmark pressed keeps the paper color (a mix toward the ink falls under 4.5:1 on the scrim); its thicker
+   underline is the pressed step. */
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="brand"]:active {
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] :is(a, button):focus-visible {
+  outline-color: var(--lz-paper);
+}
+
+/* mega-menu: the first link is a disclosure button; its chevron turns when the panel is open. */
+[data-element="navbar"] [data-part="trigger"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="navbar"] [data-part="trigger"][aria-expanded="true"] {
+  color: var(--lz-ink);
+}
+[data-element="navbar"] [data-part="trigger"][aria-expanded="true"] > svg {
+  rotate: 180deg;
+}
+[data-element="navbar"] [data-part="trigger"][aria-expanded="true"]::after {
+  background-color: var(--lz-ink);
+  transform: scaleX(1);
+}
+
+/* The panel: as wide as the bar, right under it, on the first surface with the look's edge and top elevation (a
+   flat look keeps the edge, so it reads over content). Groups of links in columns, and a quiet note at the end.
+   It stays on screen: it ends a space short of the bottom edge and scrolls inside when the room under the bar is
+   short, and turns to open above the bar only when it does not fit under it and fits above (a bar low in the
+   view); a panel that fits under the bar stays there, wherever the bar sits. */
+[data-element="navbar"] [data-part="panel"] {
+  position-anchor: --navbar-bar;
+  position-try-fallbacks: flip-block;
+  inset: auto;
+  top: anchor(bottom);
+  bottom: var(--lz-space);
+  left: anchor(left);
+  right: anchor(right);
+  align-self: start;
+  box-sizing: border-box;
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: 70dvh;
+  margin: 0;
+  padding: calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 1.25);
+  overflow: auto;
+  border: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  border-block-start: 0;
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-3);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="navbar"] [data-part="panel"]:popover-open {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 2.5);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="navbar"] [data-part="panel"]:popover-open {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+[data-element="navbar"] [data-part="group-title"] {
+  margin: 0 0 calc(var(--lz-space) * 0.5);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-surface-1));
+  font-size: 0.8125rem;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="navbar"] [data-part="group"] > ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="navbar"] [data-part="group"] a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.8);
+  margin-inline: calc(var(--lz-space) * -0.5);
+  padding-inline: calc(var(--lz-space) * 0.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="navbar"] [data-part="group"] a:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="navbar"] [data-part="group"] a:active {
+  background-color: var(--lz-surface-3);
+}
+/* The current page in the panel: full weight, the thick rule standing on its reading edge. */
+[data-element="navbar"] [data-part="group"] a[aria-current="page"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="navbar"] [data-part="group"] a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 22%;
+  inset-inline-start: 0;
+  inline-size: calc(max(1px, var(--lz-border-w)) * 3);
+  background-color: var(--lz-ink);
+}
+[data-element="navbar"] [data-part="note"] {
+  align-self: start;
+  display: grid;
+  align-content: start;
+  gap: calc(var(--lz-space) * 0.375);
+  padding: var(--lz-space);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+[data-element="navbar"] [data-part="note"] > p {
+  margin: 0;
+  max-inline-size: 34ch;
+}
+[data-element="navbar"] [data-part="note-title"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="navbar"] [data-part="note"] > a {
+  justify-self: start;
+  margin-block-start: calc(var(--lz-space) * 0.25);
+  padding-block: calc(var(--lz-space) * 0.25);
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.22em;
+}
+[data-element="navbar"] [data-part="note"] > a:hover {
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="navbar"] [data-part="note"] > a:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-surface-2));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+
+/* The cut look where corner-shape is missing: the small parts are squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="navbar"] :is([data-part="action"], [data-part="note"], [data-part="group"] a),
+    [data-element="navbar"][data-form="floating-pill"]::before,
+    [data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the marks and the panel change at once or by a short fade, and nothing slides or turns. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after,
+  [data-element="navbar"] [data-part="trigger"] > svg {
+    transition: none !important;
+  }
+  [data-element="navbar"] [data-part="panel"] {
+    translate: none !important;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete !important;
+  }
+}
+
+/* Pagination. A nav of plain links, so it works with no script: Previous, the page numbers, Next. The numbers stand
+   on the look's rule in the look's numerals, and the current page (aria-current="page") is that rule drawn thick in
+   ink, the family's mark. Hover draws a thin line on the rule under a number, pressed darkens it with a ground. Each
+   number carries a hidden word, so it reads as "Page 5"; a gap is a quiet ellipsis hidden from assistive tech. On the
+   first or the last page (the forms first-page and last-page) that end has no href and carries role="link" with
+   aria-disabled="true", so it is still read as a link, a disabled one; its word drops to the quieter ink
+   of the page numbers (still readable), its arrow fades and it draws no line under it, so it never reads as a live link.
+   Under 30rem of width the numbers take the first row and Previous and Next share the row under them, at its two
+   ends; any label wraps rather than overlap its neighbor. */
+[data-element="pagination"]:is([data-form="numbers"], [data-form="first-page"], [data-form="last-page"]) {
+  --pg-h: var(--lz-control-h);
+  --pg-rule: max(1px, var(--lz-border-w));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5) calc(var(--lz-space) * 0.75);
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.2;
+  container: pagination / inline-size;
+}
+[data-element="pagination"][data-size="s"] {
+  --pg-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="pagination"][data-size="l"] {
+  --pg-h: calc(var(--lz-control-h) * 1.15);
+  font-size: 1.125rem;
+}
+[data-element="pagination"] > [data-part="pages"] {
+  display: flex;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="pagination"] > [data-part="pages"] > li {
+  display: flex;
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-line);
+}
+[data-element="pagination"] > [data-part="pages"] > [data-part="gap"] {
+  align-items: center;
+  justify-content: center;
+  min-inline-size: calc(var(--pg-h) * 0.6);
+  color: color-mix(in oklab, var(--lz-ink) 60%, var(--lz-paper));
+}
+[data-element="pagination"] [data-part="word"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A number: a square target as tall as a control. */
+[data-element="pagination"] > [data-part="pages"] a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--pg-h);
+  min-block-size: var(--pg-h);
+  padding-inline: calc(var(--lz-space) * 0.35);
+  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > [data-part="pages"] a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--lz-space) * 0.3);
+  inset-block-end: 0;
+  block-size: calc(var(--pg-rule) * 3);
+  background-color: var(--lz-ink);
+  transform: scaleX(0);
+  transition:
+    transform var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > [data-part="pages"] a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="pagination"] > [data-part="pages"] a:hover::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  transform: none;
+}
+[data-element="pagination"] > [data-part="pages"] a:active:not([aria-current="page"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="pagination"] > [data-part="pages"] a:active:not([aria-current="page"])::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 70%, transparent);
+  transform: none;
+}
+[data-element="pagination"] > [data-part="pages"] a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(600, var(--lz-weight-display), 750);
+  cursor: default;
+}
+[data-element="pagination"] > [data-part="pages"] a[aria-current="page"]:active {
+  background-color: var(--lz-surface-2);
+}
+[data-element="pagination"] > [data-part="pages"] a[aria-current="page"]::after {
+  background-color: var(--lz-ink);
+  transform: none;
+}
+
+/* Previous and Next: the words and a small stroke arrow, the arrow leading out. */
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.35);
+  box-sizing: border-box;
+  min-block-size: var(--pg-h);
+  padding-inline: calc(var(--lz-space) * 0.5);
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--pg-rule);
+  text-underline-offset: 0.35em;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+[data-element="pagination"] [data-part="arrow"] {
+  flex: 0 0 auto;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > [data-part="next"] [data-part="arrow"] {
+  scale: -1 1;
+}
+[data-element="pagination"]:dir(rtl) > [data-part="previous"] [data-part="arrow"] {
+  scale: -1 1;
+}
+[data-element="pagination"]:dir(rtl) > [data-part="next"] [data-part="arrow"] {
+  scale: 1 1;
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"])[href]:hover {
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+}
+[data-element="pagination"] > [data-part="previous"][href]:hover [data-part="arrow"] {
+  translate: calc(var(--lz-space) * -0.15) 0;
+}
+[data-element="pagination"] > [data-part="next"][href]:hover [data-part="arrow"] {
+  translate: calc(var(--lz-space) * 0.15) 0;
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"])[href]:active {
+  background-color: var(--lz-surface-2);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(var(--pg-rule) * 2);
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]):not([href]),
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"])[aria-disabled="true"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  text-decoration-line: none;
+  cursor: not-allowed;
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]):is(:not([href]), [aria-disabled="true"]) [data-part="arrow"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 35%, var(--lz-paper));
+}
+[data-element="pagination"] a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+  z-index: 1;
+}
+
+@container pagination (inline-size < 30rem) {
+  [data-element="pagination"] > [data-part="pages"] > [data-part="gap"] {
+    min-inline-size: 1.25rem;
+  }
+  [data-element="pagination"] > [data-part="pages"] {
+    order: -1;
+    flex-basis: 100%;
+  }
+  [data-element="pagination"] > [data-part="pages"] a {
+    min-inline-size: max(1.5rem, calc(var(--pg-h) * 0.62));
+    padding-inline: calc(var(--lz-space) * 0.2);
+  }
+  [data-element="pagination"] > [data-part="previous"] {
+    padding-inline-start: 0;
+  }
+  [data-element="pagination"] > [data-part="next"] {
+    margin-inline-start: auto;
+    padding-inline-end: 0;
+  }
+}
+
+/* Reduced motion: the line and the arrow change at once, nothing travels. */
+/* Forced colors drop the ground the current page's rule is drawn with: it takes the system Highlight, as does the
+   number. */
+@media (forced-colors: active) {
+  [data-element="pagination"] > [data-part="pages"] a[aria-current="page"] {
+    color: Highlight;
+  }
+  [data-element="pagination"] > [data-part="pages"] a[aria-current="page"]::after {
+    background-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="pagination"] a,
+  [data-element="pagination"] a::after,
+  [data-element="pagination"] [data-part="arrow"] {
+    transition: none !important;
+  }
+  [data-element="pagination"] [data-part="arrow"] {
+    translate: none !important;
+  }
+}
+
+/* Side navigation. A nav named by its label holding a list: a page of its own on top, then groups. Each group is a
+   native disclosure (details and summary: the browser gives its expanded state, Enter and Space, with no script).
+   The group's links hang off a guide, a thin rule in the look's line set in under the group's label, the way a
+   manual's sub-entries hang off a margin rule. The page itself (aria-current="page") carries the family's thick ink
+   rule on that guide, in full ink at the label weight; hover draws a thin line on the guide at its row over a first
+   ground, pressed takes the line near the ink on a deeper ground. The group labels speak in the label voice with a
+   chevron that turns as the group opens; a group grows open from no height where ::details-content can be sized. */
+[data-element="side-nav"][data-form="groups"] {
+  --sn-h: max(1.5rem, calc(var(--lz-control-h) * 0.8));
+  --sn-rule: max(1px, var(--lz-border-w));
+  --sn-pad: calc(var(--lz-space) * 0.75);
+  --sn-quiet: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-surface-1));
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(100%, 17rem);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+[data-element="side-nav"][data-size="s"] {
+  --sn-h: max(1.5rem, calc(var(--lz-control-h) * 0.68));
+  --sn-pad: calc(var(--lz-space) * 0.6);
+  font-size: 0.8125rem;
+}
+[data-element="side-nav"][data-size="l"] {
+  --sn-h: max(1.5rem, calc(var(--lz-control-h) * 0.95));
+  --sn-pad: calc(var(--lz-space) * 0.9);
+  font-size: 1.0625rem;
+}
+[data-element="side-nav"] ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="side-nav"] > [data-part="list"] {
+  gap: calc(var(--lz-space) * 0.5);
+}
+
+/* Rows: the page on top, the group labels and the links share one height, one inset and one corner. */
+[data-element="side-nav"] :is(a, summary) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--sn-h);
+  padding-block: calc(var(--lz-space) * 0.2);
+  padding-inline: var(--sn-pad);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--sn-quiet);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="side-nav"] :is(a, summary):hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="side-nav"] :is(a, summary):active {
+  background-color: var(--lz-surface-3);
+  color: var(--lz-ink);
+}
+[data-element="side-nav"] :is(a, summary):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The group label: the label voice, a chevron at the end that points down when open. */
+[data-element="side-nav"] summary {
+  justify-content: space-between;
+  gap: var(--sn-pad);
+  font-size: max(0.75rem, 0.8125em);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  list-style: none;
+  cursor: pointer;
+}
+[data-element="side-nav"] summary::-webkit-details-marker {
+  display: none;
+}
+[data-element="side-nav"] [data-part="group"]:has([aria-current="page"]) > summary {
+  color: var(--lz-ink);
+}
+/* A closed group that holds the page carries the thick ink rule on its label, so the page is not lost from view. */
+[data-element="side-nav"] [data-part="group"]:not([open]):has([aria-current="page"]) > summary {
+  background-image: linear-gradient(to right, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+[data-element="side-nav"]:dir(rtl) [data-part="group"]:not([open]):has([aria-current="page"]) > summary {
+  background-image: linear-gradient(to left, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+[data-element="side-nav"] summary > svg {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="side-nav"]:dir(rtl) summary > svg {
+  scale: -1 1;
+}
+[data-element="side-nav"] [data-part="group"][open] > summary > svg {
+  rotate: 0.25turn;
+}
+[data-element="side-nav"]:dir(rtl) [data-part="group"][open] > summary > svg {
+  rotate: -0.25turn;
+}
+
+/* The group grows open from no height, where the content of a details can be sized. Its links are hidden the
+   moment it closes (an empty box folds), so Tab never lands on a link that is leaving; they show the moment it
+   opens. */
+[data-element="side-nav"] [data-part="group"] {
+  interpolate-size: allow-keywords;
+}
+[data-element="side-nav"] [data-part="group"]::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="side-nav"] [data-part="group"][open]::details-content {
+  block-size: auto;
+}
+
+/* The guide: a thin rule in the look's line, set in under the label; the links hang off it. */
+[data-element="side-nav"] [data-part="group"] > ul {
+  margin-block: calc(var(--lz-space) * 0.15) calc(var(--lz-space) * 0.25);
+  margin-inline-start: var(--sn-pad);
+  border-inline-start: var(--sn-rule) solid var(--lz-line);
+}
+/* The mark on the guide at a link's row: drawn in thin on hover, near the ink when pressed, thick ink on the page
+   itself. It straddles the guide, so it scales about its middle. */
+[data-element="side-nav"] [data-part="group"] a::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--lz-space) * 0.2);
+  inset-inline-start: calc((var(--sn-rule) * 3 + var(--sn-rule)) / -2);
+  inline-size: calc(var(--sn-rule) * 3);
+  border-radius: var(--lz-radius-s);
+  background-color: var(--lz-ink);
+  scale: 0.34 0;
+  transition:
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="side-nav"] [data-part="group"] a:hover::before {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+  scale: 0.34 1;
+}
+[data-element="side-nav"] [data-part="group"] a:active::before {
+  background-color: color-mix(in oklab, var(--lz-ink) 80%, transparent);
+  scale: 0.34 1;
+}
+[data-element="side-nav"] a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+}
+[data-element="side-nav"] [data-part="group"] a[aria-current="page"]::before {
+  background-color: var(--lz-ink);
+  scale: 1 1;
+}
+/* The page itself, when it is the page on top: the thick rule on its own start edge. */
+[data-element="side-nav"] > ul > li > a[aria-current="page"] {
+  background-image: linear-gradient(to right, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+[data-element="side-nav"]:dir(rtl) > ul > li > a[aria-current="page"] {
+  background-image: linear-gradient(to left, var(--lz-ink) calc(var(--sn-rule) * 3), transparent 0);
+}
+
+/* The cut shape where corner-shape is missing: the rows are squared (their focus rings would be clipped). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="side-nav"] :is(a, summary) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Forced colors drop the marks' grounds and the thick rule's gradient: the mark on the guide takes the system
+   Highlight, and the page on top (or the closed group that holds it) carries the rule as a start border. */
+@media (forced-colors: active) {
+  [data-element="side-nav"] [data-part="group"] a[aria-current="page"]::before {
+    background-color: Highlight;
+  }
+  [data-element="side-nav"] > ul > li > a[aria-current="page"],
+  [data-element="side-nav"] [data-part="group"]:not([open]):has([aria-current="page"]) > summary {
+    border-inline-start: calc(var(--sn-rule) * 3) solid Highlight;
+    padding-inline-start: calc(var(--sn-pad) - var(--sn-rule) * 3);
+  }
+}
+
+/* Reduced motion: a group opens at once, the chevron snaps, the marks and grounds change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="side-nav"] :is(a, summary),
+  [data-element="side-nav"] summary > svg,
+  [data-element="side-nav"] [data-part="group"] a::before,
+  [data-element="side-nav"] [data-part="group"]::details-content {
+    transition: none !important;
+  }
+}
+
+/* Skip link. The first stop on the page, out of sight above the top edge until it takes focus; then it drops in at
+   the top corner of the screen as a solid tab in the action color with a downward stroke, so it never reads as a
+   stray link, and it stays there while it has focus (WCAG 1.4.13: it leaves only when focus does). Taken, the browser
+   moves to the main content and the next Tab goes on from there; no script is needed. Under reduced motion it does
+   not travel: it fades in where it stands. */
+[data-element="skip-link"] {
+  position: fixed;
+  inset-block-start: var(--lz-space);
+  inset-inline-start: var(--lz-space);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline: calc(var(--lz-space) * 0.875) calc(var(--lz-space) * 1.125);
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-action), var(--lz-ink) 35%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  box-shadow: var(--lz-elev-2);
+  color: var(--lz-action-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  translate: 0 calc(-100% - var(--lz-space) * 2);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="skip-link"][data-form="on-focus"]:focus {
+  translate: none;
+}
+[data-element="skip-link"] > svg {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="skip-link"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="skip-link"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="skip-link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-ink);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="skip-link"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: no travel. Out of sight at rest, it fades in over the shortest duration where it stands. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="skip-link"] {
+    opacity: 0;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out) !important;
+  }
+  [data-element="skip-link"]:focus {
+    opacity: 1;
+  }
+}
+
+/* Stepper. The steps of one task in order, on one rule: each step is a column whose top edge is a length of the rule.
+   Steps done carry that length in ink and a check in place of their number (with the word for done, hidden, for
+   assistive tech) and stay links back; the current step (aria-current="step") carries the family's thick ink rule,
+   its number and label in full ink at the heavier weight; steps to come keep the look's thin line and a quieter
+   label. The numbers are a CSS counter (the content is a sequence). Under 36rem the steps stack and the rule turns to
+   the reading edge. data-state on each step is done, current or upcoming. */
+[data-element="stepper"] {
+  --st-rule: max(1px, var(--lz-border-w));
+  --st-gap: calc(var(--lz-space) * 0.5);
+  inline-size: 100%;
+  max-inline-size: 52rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  container: stepper / inline-size;
+}
+[data-element="stepper"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="stepper"][data-size="l"] {
+  font-size: 1.125rem;
+  --st-gap: calc(var(--lz-space) * 0.75);
+}
+[data-element="stepper"][data-form="rule"] > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--st-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lz-step;
+}
+[data-element="stepper"] > ol > li {
+  --st-w: var(--st-rule);
+  --st-c: var(--lz-line);
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  counter-increment: lz-step;
+}
+/* The step's length of the rule. */
+[data-element="stepper"] > ol > li::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: var(--st-w);
+  background-color: var(--st-c);
+}
+[data-element="stepper"] > ol > li[data-state="done"] {
+  --st-w: calc(var(--st-rule) * 2);
+  --st-c: var(--lz-ink);
+}
+[data-element="stepper"] > ol > li[aria-current="step"] {
+  --st-w: calc(var(--st-rule) * 4);
+  --st-c: var(--lz-ink);
+}
+
+/* The body of a step: its number over its label; for a step done, the whole body is the link back. */
+[data-element="stepper"] > ol > li > a {
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.3);
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: max(1.5rem, var(--lz-control-h));
+  padding-block: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.4);
+  padding-inline-end: calc(var(--lz-space) * 0.25);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="stepper"] > ol > li:not([data-state="done"]) {
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.3);
+  padding-block: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.4);
+}
+[data-element="stepper"] [data-part="number"] {
+  display: flex;
+  align-items: center;
+  block-size: 1.25em;
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+[data-element="stepper"] li:not([data-state="done"]) > [data-part="number"]::before {
+  content: counter(lz-step, decimal-leading-zero) / "";
+}
+[data-element="stepper"] [data-part="check"] {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  fill: none;
+  stroke: var(--lz-ink);
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+[data-element="stepper"] [data-part="label"] {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+[data-element="stepper"] li[data-state="done"] [data-part="label"] {
+  color: color-mix(in oklab, var(--lz-ink) 85%, var(--lz-paper));
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--st-rule);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="stepper"] li[aria-current="step"] :is([data-part="number"], [data-part="label"]) {
+  color: var(--lz-ink);
+}
+[data-element="stepper"] li[aria-current="step"] [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="stepper"] [data-part="state"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Back to a step done: hover underlines its label, pressed thickens the line and shows a ground. */
+[data-element="stepper"] li[data-state="done"] > a:hover [data-part="label"] {
+  color: var(--lz-ink);
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+}
+[data-element="stepper"] li[data-state="done"] > a:active {
+  background-color: var(--lz-surface-1);
+}
+[data-element="stepper"] li[data-state="done"] > a:active [data-part="label"] {
+  color: var(--lz-ink);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(var(--st-rule) * 2);
+}
+[data-element="stepper"] li > a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Narrow: the steps stack, the rule runs down the reading edge. Every row has the same block padding and least height
+   (the link of a step done and the item of any other step are both border boxes), and the number or check sits in a
+   box one label line tall at the row's start, so it lines up with the label's first line. */
+@container stepper (inline-size < 36rem) {
+  [data-element="stepper"][data-form="rule"] > ol {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    row-gap: 0;
+  }
+  [data-element="stepper"] > ol > li::before {
+    inset-block: 0;
+    inset-inline: 0 auto;
+    block-size: auto;
+    inline-size: var(--st-w);
+  }
+  [data-element="stepper"] > ol > li > a,
+  [data-element="stepper"] > ol > li:not([data-state="done"]) {
+    display: flex;
+    align-items: flex-start;
+    column-gap: calc(var(--lz-space) * 0.75);
+    min-block-size: max(1.5rem, var(--lz-control-h));
+    padding-block: calc(var(--lz-space) * 0.6);
+    padding-inline: calc(var(--lz-space) * 1) calc(var(--lz-space) * 0.25);
+  }
+  [data-element="stepper"] [data-part="number"] {
+    flex: 0 0 auto;
+    min-inline-size: 1.6em;
+    /* One label line (line-height 1.3 at the label's size), in the number's own smaller em. */
+    block-size: calc(1.3em / 0.8125);
+  }
+}
+
+/* Reduced motion: the line under a label changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="stepper"] [data-part="label"] {
+    transition: none !important;
+  }
+}
+
+/* Tabs. A row of role=tab buttons over their panels (the WAI-ARIA tabs pattern, automatic activation, in tabs.js).
+   The family's voice: the tabs stand on the look's rule, and the selected tab is that rule drawn thick in ink. Hover
+   draws a thin line in from the reading edge, pressed darkens it, and the mark of a newly chosen tab draws in from
+   the reading edge. With no script the row is not drawn (a tab that cannot switch would mislead) and every panel
+   shows under its own caption.
+   Forms: underline (the default), pill (separate capsules, the selected one filled with ink, as round as the look's
+   shape), sliding-indicator (an index tab: the panel is a sheet and the selected tab is a plate of that sheet that
+   opens into it; the plate slides through lazuliMotion.flip) and vertical (a list on the reading edge, its rule
+   facing the panel; under 34rem it sits above the panel). */
+[data-element="tabs"] {
+  --tab-h: var(--lz-control-h);
+  --tab-rule: max(1px, var(--lz-border-w));
+  --tab-pad: calc(var(--lz-space) * 0.9);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--lz-measure) + var(--lz-space) * 4);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  container: tabs / inline-size;
+}
+[data-element="tabs"][data-size="s"] {
+  --tab-h: calc(var(--lz-control-h) * 0.8);
+  --tab-pad: calc(var(--lz-space) * 0.7);
+  font-size: 0.875rem;
+}
+[data-element="tabs"][data-size="l"] {
+  --tab-h: calc(var(--lz-control-h) * 1.15);
+  --tab-pad: calc(var(--lz-space) * 1.1);
+  font-size: 1.125rem;
+}
+
+/* The row. A long row scrolls on its own, the page does not. */
+[data-element="tabs"] > [role="tablist"] {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+[data-element="tabs"]:not([data-lz-ready]) > [role="tablist"] {
+  display: none;
+}
+/* A row wider than its box fades out at the end that has more tabs (data-more, set by the script), so a cut label
+   reads as "scroll for more". The mask only needs an opaque color; the ink is one. */
+[data-element="tabs"] > [role="tablist"][data-more] {
+  --tab-fade: calc(var(--lz-space) * 2.5);
+}
+[data-element="tabs"] > [role="tablist"][data-more="end"] {
+  mask-image: linear-gradient(to right, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"] > [role="tablist"][data-more="start"] {
+  mask-image: linear-gradient(to left, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"] > [role="tablist"][data-more="start end"] {
+  mask-image: linear-gradient(to right, transparent, var(--lz-ink) var(--tab-fade) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"]:dir(rtl) > [role="tablist"][data-more="end"] {
+  mask-image: linear-gradient(to left, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"]:dir(rtl) > [role="tablist"][data-more="start"] {
+  mask-image: linear-gradient(to right, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+
+/* A tab: the label at the label weight in a quieter ink, the full ink once selected. The weight stays the same in
+   every state, so choosing a tab never moves its neighbors. */
+[data-element="tabs"] [role="tab"] {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-block-size: var(--tab-h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--tab-pad);
+  border: 0;
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tabs"] [role="tab"]:hover {
+  color: var(--lz-ink);
+}
+[data-element="tabs"] [role="tab"][aria-selected="true"] {
+  color: var(--lz-ink);
+  cursor: default;
+}
+[data-element="tabs"] [role="tab"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+  z-index: 2;
+}
+/* A tab that cannot be chosen now: dashed mark, the label at 45%, and the arrows pass over it. */
+[data-element="tabs"] [role="tab"][aria-disabled="true"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  text-decoration-line: line-through;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  cursor: not-allowed;
+}
+
+/* The panel: reading text at the look's measure. Its caption shows only with no script; with the tabs drawn, the tab
+   names the panel. */
+[data-element="tabs"] > [role="tabpanel"] {
+  min-inline-size: 0;
+  padding-block: calc(var(--lz-space) * 1.25) 0;
+}
+[data-element="tabs"] > [role="tabpanel"][hidden] {
+  display: none;
+}
+[data-element="tabs"] > [role="tabpanel"] > p {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  font-weight: var(--lz-weight-text);
+  overflow-wrap: anywhere;
+}
+[data-element="tabs"] > [role="tabpanel"] > p + p {
+  margin-block-start: calc(var(--lz-space) * 0.5);
+}
+[data-element="tabs"] > [role="tabpanel"] > [data-part="caption"] {
+  padding-block-end: calc(var(--lz-space) * 0.4);
+  border-block-end: var(--tab-rule) solid var(--lz-line);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="tabs"][data-lz-ready] > [role="tabpanel"] > [data-part="caption"] {
+  display: none;
+}
+[data-element="tabs"] > [role="tabpanel"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* underline: the row stands on the rule; the mark is a bar on that rule as wide as the label. */
+[data-element="tabs"][data-form="underline"] > [role="tablist"] {
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="underline"] [role="tab"]::after,
+[data-element="tabs"][data-form="vertical"] [role="tab"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--tab-pad);
+  inset-block-end: 0;
+  block-size: calc(var(--tab-rule) * 3);
+  background-color: var(--lz-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tabs"]:dir(rtl) [role="tab"]::after {
+  transform-origin: right center;
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:hover {
+  background-color: var(--lz-surface-1);
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:hover::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  transform: none;
+}
+/* Pressed is a full step past hover, on light and dark grounds alike: the third surface and the line near the ink. */
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"])::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 80%, transparent);
+  transform: none;
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-selected="true"]::after {
+  background-color: var(--lz-ink);
+  transform: none;
+}
+/* The selected tab answers the pointer too: a ground on hover, the third surface when pressed. */
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-selected="true"]:active {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-disabled="true"]:hover {
+  background-color: transparent;
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-disabled="true"]::after {
+  transform: scaleX(0);
+}
+
+/* pill: separate capsules with a gap, no channel; the selected one is filled with ink. */
+[data-element="tabs"][data-form="pill"] > [role="tablist"] {
+  gap: calc(var(--lz-space) * 0.4);
+  padding: calc(var(--lz-space) * 0.15);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"] {
+  --pill-edge: var(--lz-line);
+  min-block-size: calc(var(--tab-h) * 0.85);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"]) {
+  --pill-edge: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 14%);
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-ink);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"] {
+  --pill-edge: var(--lz-ink);
+  background-color: var(--lz-ink);
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-ink);
+  color: var(--lz-paper);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"]:hover {
+  background-color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+}
+/* Pressed on the filled capsule is a full step lighter; on a dark ground the ink is light, so it reads darker. */
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"]:active {
+  background-color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+}
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-disabled="true"] {
+  --pill-edge: var(--lz-line);
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"]:focus-visible {
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* sliding-indicator: the panel is a sheet; the row sits in from its corners, the plate rises from the sheet under
+   the selected tab and opens into it, covering the sheet's top edge. */
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] {
+  padding-inline: max(var(--lz-radius-m), var(--lz-cut), calc(var(--lz-space) * 0.5));
+  padding-block-start: calc(var(--lz-space) * 0.25);
+  margin-block-end: calc(var(--tab-rule) * -1);
+}
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+  padding: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 1.5);
+  border: var(--tab-rule) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+}
+[data-element="tabs"][data-form="sliding-indicator"][data-lz-ready] [role="tab"]:hover:not([aria-selected="true"], [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-surface-1) 60%, transparent);
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"]:hover:not([aria-selected="true"], [aria-disabled="true"]) {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--tab-rule);
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+}
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"]) {
+  background-color: var(--lz-surface-2);
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(var(--tab-rule) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--lz-ink);
+}
+/* The selected tab on its plate: a thin line under the label on hover, a thicker one when pressed. */
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"][aria-selected="true"]:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--tab-rule);
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+}
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"][aria-selected="true"]:active {
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(var(--tab-rule) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--lz-ink);
+}
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"] {
+  position: absolute;
+  z-index: 0;
+  inset-block: calc(var(--lz-space) * 0.25) 0;
+  /* The script measures the tab from the left edge in either direction. */
+  left: 0;
+  inline-size: var(--tab-w);
+  translate: var(--tab-x) 0;
+  box-sizing: border-box;
+  border: var(--tab-rule) solid var(--lz-line);
+  border-block-end: 0;
+  border-start-start-radius: max(var(--lz-radius-m), var(--lz-cut));
+  border-start-end-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  pointer-events: none;
+}
+/* The family's mark: the thick ink rule, here on the plate's top edge, inside its corners. */
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--tab-rule) * -1);
+  inset-inline: max(var(--lz-radius-m), var(--lz-cut), calc(var(--lz-space) * 0.5));
+  block-size: calc(var(--tab-rule) * 3);
+  background-color: var(--lz-ink);
+}
+
+/* vertical: the list on the reading edge, its rule facing the panel; the mark sits on that rule. */
+[data-element="tabs"][data-form="vertical"][data-lz-ready] {
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  column-gap: calc(var(--lz-space) * 2);
+  max-inline-size: calc(var(--lz-measure) + var(--lz-space) * 16);
+}
+[data-element="tabs"][data-form="vertical"] > [role="tablist"] {
+  grid-row: 1 / span 3;
+  flex-direction: column;
+  align-self: start;
+  overflow: visible;
+  box-shadow: inset calc(var(--lz-border-w) * -1) 0 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="vertical"]:dir(rtl) > [role="tablist"] {
+  box-shadow: inset var(--lz-border-w) 0 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="vertical"] [role="tab"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+  padding-inline: var(--tab-pad) calc(var(--tab-pad) * 1.5);
+  text-align: start;
+}
+[data-element="tabs"][data-form="vertical"] [role="tab"]::after {
+  inset-inline: auto 0;
+  inset-block: calc(var(--tab-h) * 0.18);
+  block-size: auto;
+  inline-size: calc(var(--tab-rule) * 3);
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+[data-element="tabs"][data-form="vertical"]:dir(rtl) [role="tab"]::after {
+  inset-inline: 0 auto;
+}
+[data-element="tabs"][data-form="vertical"] [role="tab"][aria-disabled="true"]::after {
+  transform: scaleY(0);
+}
+[data-element="tabs"][data-form="vertical"] > [role="tabpanel"] {
+  grid-column: 2;
+  grid-row: 1;
+  padding-block-start: calc((var(--tab-h) - 1.5em) / 2);
+}
+[data-element="tabs"][data-form="vertical"]:not([data-lz-ready]) > [role="tabpanel"] {
+  grid-column: 1;
+  grid-row: auto;
+}
+/* Narrow: the root is its own container, so its children change place: the list and the panel each span both
+   columns, the list on top, its rule and marks moved to the reading edge where the panel text starts. */
+@container tabs (inline-size < 34rem) {
+  [data-element="tabs"][data-form="vertical"] > [role="tablist"] {
+    box-shadow: inset var(--lz-border-w) 0 0 var(--lz-line);
+  }
+  [data-element="tabs"][data-form="vertical"]:dir(rtl) > [role="tablist"] {
+    box-shadow: inset calc(var(--lz-border-w) * -1) 0 0 var(--lz-line);
+  }
+  [data-element="tabs"][data-form="vertical"] [role="tab"]::after {
+    inset-inline: 0 auto;
+  }
+  [data-element="tabs"][data-form="vertical"]:dir(rtl) [role="tab"]::after {
+    inset-inline: auto 0;
+  }
+  [data-element="tabs"][data-form="vertical"] > [role="tablist"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: stretch;
+  }
+  [data-element="tabs"][data-form="vertical"] > [role="tabpanel"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-block-start: calc(var(--lz-space) * 1.25);
+  }
+}
+
+/* Narrow: the tabs sit closer and the sheet's sides are thinner, so more of the row and of the line of text fits. */
+@container tabs (inline-size < 30rem) {
+  [data-element="tabs"] > [role="tablist"] {
+    --tab-pad: calc(var(--lz-space) * 0.6);
+  }
+  [data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+    padding-inline: calc(var(--lz-space) * 0.9);
+  }
+}
+
+/* The cut shape where corner-shape is missing: the capsules, the sheet and the plate are clipped to the bevel, and
+   each cut corner draws its edge inside the clip (a diagonal stroke in the edge color of the state), so the frame
+   stays closed; the focus ring of a capsule sits inside it on the tab. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tabs"][data-form="pill"] [role="tab"],
+    [data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="tabs"][data-form="pill"] [role="tab"] {
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+    }
+    [data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule)));
+    }
+    [data-element="tabs"][data-form="pill"] [role="tab"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+    }
+    [data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% 100%, 0 100%, 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule)));
+      background-position: left top, right top;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+/* Reduced motion: the mark appears at once and the colors change at once; the plate's move is a short fade, made
+   by the runtime. */
+/* Forced colors drop the grounds the marks are drawn with: the selected tab, its bar and the plate's rule take the
+   system Highlight; the selected capsule is filled with it. */
+@media (forced-colors: active) {
+  [data-element="tabs"] [role="tab"][aria-selected="true"] {
+    color: Highlight;
+  }
+  [data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-selected="true"]::after,
+  [data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"]::before {
+    background-color: Highlight;
+  }
+  [data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="tabs"] [role="tab"],
+  [data-element="tabs"] [role="tab"]::after {
+    transition: none !important;
+  }
+}
+
+/* Table of contents. A nav named by its visible label, an ordered list of links to the page's sections, sub-sections
+   one step in and a step quieter. Every link stands on one thin rail in the look's line, on the reading edge. The
+   script follows the reading: the link of the section being read takes aria-current="location" and full ink, and
+   the family's thick ink rule rides the rail to it (it slides, so the eye follows one mark instead of seeing two
+   blink). Hover draws a thin line on the rail at its row over a first ground; pressed takes the line near the ink on
+   a deeper ground. With no script it is a plain list of links on the rail, with no mark and no current claim. */
+[data-element="toc"][data-form="rail"] {
+  --toc-h: max(1.5rem, calc(var(--lz-control-h) * 0.66));
+  --toc-rule: max(1px, var(--lz-border-w));
+  --toc-pad: calc(var(--lz-space) * 0.75);
+  --toc-quiet: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-surface-1));
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(100%, 16rem);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[data-element="toc"][data-size="s"] {
+  --toc-h: max(1.5rem, calc(var(--lz-control-h) * 0.6));
+  --toc-pad: calc(var(--lz-space) * 0.6);
+  font-size: 0.8125rem;
+}
+[data-element="toc"][data-size="l"] {
+  --toc-h: max(1.5rem, calc(var(--lz-control-h) * 0.8));
+  --toc-pad: calc(var(--lz-space) * 0.9);
+  font-size: 1.0625rem;
+}
+[data-element="toc"] > [data-part="label"] {
+  margin: 0;
+  padding-block-end: calc(var(--lz-space) * 0.5);
+  padding-inline-start: var(--toc-pad);
+  color: var(--lz-ink);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="toc"] ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The rail: one thin rule on the reading edge that every link stands on. */
+[data-element="toc"] > [data-part="rail"] {
+  border-inline-start: var(--toc-rule) solid var(--lz-line);
+}
+[data-element="toc"] a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--toc-h);
+  padding-block: calc(var(--lz-space) * 0.15);
+  padding-inline: var(--toc-pad);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--toc-quiet);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* A sub-section: one step in from the rail, a step smaller. */
+[data-element="toc"] ol ol a {
+  padding-inline-start: calc(var(--toc-pad) * 2);
+  font-size: 0.9em;
+}
+[data-element="toc"] a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="toc"] a:active {
+  background-color: var(--lz-surface-3);
+  color: var(--lz-ink);
+}
+[data-element="toc"] a[aria-current="location"] {
+  color: var(--lz-ink);
+}
+[data-element="toc"] a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+/* The thin line on the rail at a row: drawn in on hover, near the ink when pressed. It straddles the rail. */
+[data-element="toc"] a::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--lz-space) * 0.2);
+  inset-inline-start: calc(var(--toc-rule) * -2);
+  inline-size: calc(var(--toc-rule) * 3);
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+  scale: 0.34 0;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="toc"] a:hover::before {
+  scale: 0.34 1;
+}
+[data-element="toc"] a:active::before {
+  background-color: color-mix(in oklab, var(--lz-ink) 80%, transparent);
+  scale: 0.34 1;
+}
+
+/* The mark: the thick ink rule on the rail at the current link, placed by the script (--toc-mark-y, --toc-mark-h); it slides
+   from link to link. It shows once a link is current. */
+[data-element="toc"] > [data-part="mark"] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--toc-rule) * -1);
+  inline-size: calc(var(--toc-rule) * 3);
+  block-size: var(--toc-mark-h, 0px);
+  border-radius: var(--lz-radius-s);
+  background-color: var(--lz-ink);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 var(--toc-mark-y, 0px);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="toc"] > [data-part="mark"][data-on] {
+  opacity: 1;
+}
+
+/* The cut shape where corner-shape is missing: the rows are squared (their focus rings would be clipped). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="toc"] a {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Forced colors drop the mark's ink ground: it takes the system Highlight, as does the current link. */
+@media (forced-colors: active) {
+  [data-element="toc"] a[aria-current="location"] {
+    color: Highlight;
+  }
+  [data-element="toc"] > [data-part="mark"] {
+    background-color: Highlight;
+  }
+}
+
+/* Reduced motion: the mark jumps to the current link; lines and grounds change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="toc"] a,
+  [data-element="toc"] a::before,
+  [data-element="toc"] > [data-part="mark"] {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="fixture-family">
+<h1 class="fixture-title">Navigation</h1>
+<div data-element="accordion" data-form="ruled" data-size="m"><details data-part="item" open><summary data-part="toggle"><h3 data-part="title">Do I need to book a service?</h3><svg data-part="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="across" d="M3 8h10"/><path data-part="upright" d="M8 3v10"/></svg></summary><div data-part="answer"><p>Not for a first look. Bring the bike to the bench any weekday from 8 and a mechanic checks it while you wait, then books the work in if it needs more than ten minutes.</p></div></details><details data-part="item"><summary data-part="toggle"><h3 data-part="title">How long will I be without my bike?</h3><svg data-part="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="across" d="M3 8h10"/><path data-part="upright" d="M8 3v10"/></svg></summary><div data-part="answer"><p>Most services are done the same day if the bike is in before ten. A wheel build or a full strip-down takes two to three days, and we tell you which before you leave.</p></div></details><details data-part="item"><summary data-part="toggle"><h3 data-part="title">What if the parts cost more than the quote?</h3><svg data-part="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="across" d="M3 8h10"/><path data-part="upright" d="M8 3v10"/></svg></summary><div data-part="answer"><p>We call you first. Nothing that costs more than the quote is fitted until you say yes, and you can always take the bike back as it was.</p></div></details></div>
+<a data-element="back-to-top" data-form="link" data-size="m" href="#top"><span data-part="mark" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 13V3.5M3.75 7.5 8 3.25l4.25 4.25"/></svg></span><span data-part="text">Back to top</span></a>
+<nav data-element="breadcrumb" data-form="trail" data-size="m" aria-label="You are here"><ol><li><a href="#workshop">Workshop</a></li><li><a href="#parts">Parts</a></li><li><a href="#brakes">Brakes</a></li><li><a href="#hydraulic-disc-pads" aria-current="page">Hydraulic disc pads</a></li></ol></nav>
+<a data-element="link" data-form="underline" href="#truing">how we true a wheel</a>
+<div data-element="mobile-menu" data-form="sheet"><button type="button" data-part="open" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu" commandfor="site-menu" command="show-modal"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5.5h11M2.5 10.5h7"/></svg>Menu</button><dialog id="site-menu" data-part="panel" aria-labelledby="site-menu-title" closedby="any"><div data-part="head"><p id="site-menu-title" data-part="title">Northgate Bike Works</p><button type="button" data-part="close" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><nav aria-label="Site"><ul><li><a href="#repairs" aria-current="page">Repairs</a></li><li><a href="#parts">Parts</a></li><li><a href="#hours">Workshop hours</a></li><li><a href="#about">About us</a></li></ul></nav><a data-part="action" href="#book">Book a repair</a></dialog></div>
+<header data-element="navbar" data-form="simple"><a data-part="brand" href="#home">Northgate Bike Works</a><nav data-part="links" aria-label="Main"><ul><li><a href="#repairs" aria-current="page">Repairs</a></li><li><a href="#parts">Parts</a></li><li><a href="#hours">Workshop hours</a></li><li><a href="#about">About us</a></li></ul></nav><a data-part="action" href="#book">Book a repair</a></header>
+<nav data-element="pagination" data-form="numbers" data-size="m" aria-label="Repair log pages"><a data-part="previous" href="#log-page-4" rel="prev"><svg data-part="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.75 3.75 5.5 8l4.25 4.25"/></svg><span>Previous</span></a><ol data-part="pages"><li><a href="#log-page-1"><span data-part="word">Page </span>1</a></li><li data-part="gap" aria-hidden="true">&hellip;</li><li><a href="#log-page-4"><span data-part="word">Page </span>4</a></li><li><a href="#log-page-5" aria-current="page"><span data-part="word">Page </span>5</a></li><li><a href="#log-page-6"><span data-part="word">Page </span>6</a></li><li data-part="gap" aria-hidden="true">&hellip;</li><li><a href="#log-page-12"><span data-part="word">Page </span>12</a></li></ol><a data-part="next" href="#log-page-6" rel="next"><span>Next</span><svg data-part="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.75 3.75 5.5 8l4.25 4.25"/></svg></a></nav>
+<nav data-element="side-nav" data-form="groups" data-size="m" aria-label="Service guide"><ul data-part="list"><li><a href="#guide">How the guide works</a></li><li><details data-part="group" open><summary><span>Repairs</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></summary><ul><li><a href="#brakes">Brakes</a></li><li><a href="#wheels" aria-current="page">Wheels and tubes</a></li><li><a href="#gears">Gears and chain</a></li></ul></details></li><li><details data-part="group" open><summary><span>Booking</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></summary><ul><li><a href="#book">Book a repair</a></li><li><a href="#pick-up">Pick-up from your door</a></li></ul></details></li><li><details data-part="group"><summary><span>Your account</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></summary><ul><li><a href="#invoices">Invoices</a></li><li><a href="#bikes">Saved bikes</a></li></ul></details></li></ul></nav>
+<a data-element="skip-link" data-form="on-focus" href="#main-content"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.75 8.5 8 12.75l4.25-4.25"/></svg>Skip to main content</a>
+<nav data-element="stepper" data-form="rule" data-size="m" aria-label="Booking steps"><ol><li data-state="done"><a href="#booking-service"><span data-part="number"><svg data-part="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span><span data-part="label">Choose a service</span><span data-part="state"> (done)</span></a></li><li data-state="done"><a href="#booking-day"><span data-part="number"><svg data-part="check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span><span data-part="label">Pick a day</span><span data-part="state"> (done)</span></a></li><li data-state="current" aria-current="step"><span data-part="number"></span><span data-part="label">Your details</span></li><li data-state="upcoming"><span data-part="number"></span><span data-part="label">Confirm the booking</span></li></ol></nav>
+<div data-element="tabs" data-form="underline" data-size="m"><div data-part="list" role="tablist" aria-label="About the brake service"><button type="button" role="tab" id="brake-tab-work" aria-controls="brake-panel-work" aria-selected="true" tabindex="0">What we do</button><button type="button" role="tab" id="brake-tab-price" aria-controls="brake-panel-price" aria-selected="false" tabindex="-1">Price</button><button type="button" role="tab" id="brake-tab-before" aria-controls="brake-panel-before" aria-selected="false" tabindex="-1">Before you come</button></div><div data-part="panel" role="tabpanel" id="brake-panel-work" aria-labelledby="brake-tab-work" tabindex="0"><p data-part="caption">What we do</p><p>New pads, fresh fluid and both rotors trued. The mechanic rides the bike round the yard before calling you, so the lever feels right the first time you pull it.</p></div><div data-part="panel" role="tabpanel" id="brake-panel-price" aria-labelledby="brake-tab-price" tabindex="0"><p data-part="caption">Price</p><p>$48 for both wheels, pads extra. We call you before any work that costs more than the quote.</p></div><div data-part="panel" role="tabpanel" id="brake-panel-before" aria-labelledby="brake-tab-before" tabindex="0"><p data-part="caption">Before you come</p><p>Bring the bike in before ten and it is usually ready the same day. Leave the lights and the bags at home.</p></div></div>
+<nav data-element="toc" data-form="rail" data-size="m" aria-labelledby="toc-label"><p id="toc-label" data-part="label">On this page</p><ol data-part="rail"><li><a href="#what-you-need">What you need</a></li><li><a href="#truing">Truing the wheel</a><ol><li><a href="#lateral-true">Lateral true</a></li><li><a href="#radial-true">Radial true</a></li></ol></li><li><a href="#tension">Checking the tension</a></li></ol></nav>
+</main>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing = false;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing, "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing: easing || "ease-out" });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by === "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines[lines.length - 1].push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by === "line" || by === "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  for (const k of Object.keys(props)) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id === "lz-spring") a.cancel();
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5 && Math.abs(d.sx - 1) < 0.01 && Math.abs(d.sy - 1) < 0.01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, 0.5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition === "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName === n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id === "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b !== el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType === "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop = null;
+  let chosen = prefersStill();
+  const held = { pointer: false, focus: false };
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// Back to top: taken, the page scrolls to the target of the link smoothly (instantly under reduced motion or the
+// still axis), the address takes its fragment as a jump would, and focus moves to the target (which gets
+// tabindex="-1" when it cannot take focus), so a keyboard user lands where a sighted user lands. "#top" with no
+// element of that id is the top of the document: focus then goes to the first stop of the page. A link to anything
+// else is left to the browser.
+{
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled], [type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const still = () =>
+    typeof window.lazuliMotion?.prefersStill === "function"
+      ? window.lazuliMotion.prefersStill()
+      : document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const root of document.querySelectorAll('[data-element="back-to-top"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    root.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (root.origin !== location.origin || root.pathname !== location.pathname || root.search !== location.search) return;
+      const id = decodeURIComponent(root.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (!target && id.toLowerCase() !== "top") return;
+      e.preventDefault();
+      const behavior = still() ? "instant" : "smooth";
+      if (target) target.scrollIntoView({ behavior, block: "start" });
+      else scrollTo({ top: 0, behavior });
+      if (location.hash !== root.hash) history.pushState(null, "", root.hash);
+      const to = target ?? [...document.querySelectorAll(FOCUSABLE)].find((el) => el.checkVisibility());
+      if (!to) return;
+      if (to === target && !to.matches(FOCUSABLE)) to.setAttribute("tabindex", "-1");
+      to.focus({ preventScroll: true });
+    });
+  }
+}
+</script>
+<script>
+// The mobile menu: a modal dialog opened by its button. With no script the invoker commands (commandfor and command)
+// open and close it, and closedby="any" closes it on Escape and on a click on the backdrop. This keeps aria-expanded
+// on the button and data-state ("open" or "closed") on the root in step with the dialog however it opens or closes,
+// wraps Tab and Shift+Tab inside the open menu, closes it when one of its links is taken, gives focus back to the
+// button when it closes, and stands in for the invoker commands and closedby where a browser lacks them.
+{
+  const commands = typeof HTMLButtonElement !== "undefined" && "command" in HTMLButtonElement.prototype;
+  const closedBy = typeof HTMLDialogElement !== "undefined" && "closedBy" in HTMLDialogElement.prototype;
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled], [type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  for (const root of document.querySelectorAll('[data-element="mobile-menu"]')) {
+    const button = root.querySelector('[data-part="open"]');
+    const panel = root.querySelector('[data-part="panel"]');
+    const close = root.querySelector('[data-part="close"]');
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (!button || !panel || typeof panel.showModal !== "function") continue;
+    root.setAttribute("data-state", panel.open ? "open" : "closed");
+
+    if (!commands) {
+      button.addEventListener("click", () => {
+        if (!panel.open) panel.showModal();
+      });
+      close?.addEventListener("click", () => panel.close());
+    }
+    if (!closedBy) {
+      // A click that lands on the dialog box itself, outside its content, is a click on the backdrop.
+      panel.addEventListener("click", (e) => {
+        if (e.target !== panel) return;
+        const r = panel.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) panel.close();
+      });
+    }
+
+    const sync = () => {
+      button.setAttribute("aria-expanded", String(panel.open));
+      root.setAttribute("data-state", panel.open ? "open" : "closed");
+    };
+    new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ["open"] });
+    panel.addEventListener("close", () => {
+      sync();
+      if (!document.activeElement || document.activeElement === document.body || panel.contains(document.activeElement)) button.focus();
+    });
+
+    panel.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a[href]")) panel.close();
+    });
+    panel.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const stops = [...panel.querySelectorAll(FOCUSABLE)].filter((el) => el.checkVisibility());
+      if (stops.length === 0) return;
+      const at = stops.indexOf(document.activeElement);
+      if (e.shiftKey && at <= 0) {
+        e.preventDefault();
+        stops.at(-1).focus();
+      } else if (!e.shiftKey && at === stops.length - 1) {
+        e.preventDefault();
+        stops[0].focus();
+      }
+    });
+  }
+}
+</script>
+<script>
+// The mega-menu form of the navbar: the disclosure navigation pattern over a native popover. With no script the
+// button still opens and closes the panel (popovertarget), Escape and a click outside close it. This keeps
+// aria-expanded and data-state ("open" or "closed" on the bar) in step with the panel however it opens or closes,
+// closes it when focus leaves the button and the panel (Tab past the last link), and gives focus back to the button
+// on Escape. A panel that repeats an earlier id gets a new one, so a page can hold several bars. Where CSS anchor
+// positioning is missing, the panel is placed under the bar from the script (above it when the room is there, and
+// never past the bottom edge) and follows it on scroll and resize.
+{
+  const anchored = typeof CSS !== "undefined" && CSS.supports("anchor-name: --a");
+  let count = 0;
+  for (const root of document.querySelectorAll('[data-element="navbar"]')) {
+    const trigger = root.querySelector('[data-part="trigger"]');
+    const panel = root.querySelector('[data-part="panel"]');
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (!trigger || !panel || typeof panel.showPopover !== "function") continue;
+    root.setAttribute("data-state", "closed");
+    trigger.setAttribute("aria-expanded", String(panel.matches(":popover-open")));
+    // A panel keeps its id; only one with no id, or one that repeats the id of an earlier panel, gets a new one.
+    if (!panel.id || document.getElementById(panel.id) !== panel) {
+      const base = panel.id || "lz-navbar-panel";
+      let id;
+      do id = `${base}-${++count}`;
+      while (document.getElementById(id));
+      panel.id = id;
+    }
+    trigger.setAttribute("popovertarget", panel.id);
+    trigger.setAttribute("aria-controls", panel.id);
+
+    // Under the bar, clamped to the room left above the bottom edge; above the bar when there is more room there.
+    const place = () => {
+      if (anchored || !panel.matches(":popover-open")) return;
+      const box = root.getBoundingClientRect();
+      const space = getComputedStyle(root).getPropertyValue("--lz-space").trim();
+      const gap = space.endsWith("px") ? parseFloat(space) : (parseFloat(space) || 1) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const below = innerHeight - box.bottom - gap;
+      const above = box.top - gap;
+      Object.assign(panel.style, { inset: "auto", margin: "0", left: `${box.left}px`, width: `${box.width}px`, maxHeight: "" });
+      const up = panel.scrollHeight > below && above > below;
+      const room = Math.max(0, up ? above : below);
+      panel.style.maxHeight = `${Math.min(room, innerHeight * 0.7)}px`;
+      panel.style.top = up ? `${box.top - Math.min(panel.offsetHeight, room)}px` : `${box.bottom}px`;
+    };
+    addEventListener("scroll", place, { passive: true });
+    addEventListener("resize", place);
+
+    panel.addEventListener("beforetoggle", (e) => {
+      const open = e.newState === "open";
+      trigger.setAttribute("aria-expanded", String(open));
+      root.setAttribute("data-state", open ? "open" : "closed");
+    });
+    panel.addEventListener("toggle", place);
+
+    const inside = (node) => node instanceof Node && (panel.contains(node) || trigger.contains(node));
+    // Leaving the button and the panel closes it; moving between them does not.
+    for (const part of [trigger, panel]) {
+      part.addEventListener("focusout", (e) => {
+        if (panel.matches(":popover-open") && e.relatedTarget && !inside(e.relatedTarget)) panel.hidePopover();
+      });
+    }
+    panel.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        panel.hidePopover();
+        trigger.focus();
+      }
+    });
+  }
+}
+</script>
+<script>
+// Tabs: the WAI-ARIA tabs pattern with automatic activation. Left and Right move to the previous and next tab (Up and
+// Down when the list is vertical); they wrap, swap in a right-to-left page and skip a tab with aria-disabled="true".
+// Home and End go to the first and last. The tab under focus is selected and its panel shown, the others hidden; only
+// the selected tab is in the tab order, and Tab goes on into the panel: a panel keeps its tabindex="0" only while it
+// holds nothing focusable, otherwise Tab goes on to the panel's first control. A click selects a tab too. The root
+// gets data-lz-ready, which the CSS reads to draw the row of tabs: with no script every panel shows under its caption.
+// A row wider than its box scrolls; data-more on the list names the end (start, end or both) with tabs out of view,
+// and the CSS fades that end.
+// sliding-indicator: one plate (aria-hidden) sits under the selected tab. On a change it moves through
+// lazuliMotion.flip, which takes the look's duration and curve and turns the move into a short fade under reduced
+// motion and on the still look. The plate is the panel's own sheet, and a label only goes from the quieter ink to the
+// full ink, never to the paper color, so the text reads on every frame of the move. With no runtime the plate moves
+// at once.
+{
+  for (const root of document.querySelectorAll('[data-element="tabs"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    const list = root.querySelector(':scope > [role="tablist"]');
+    const tabs = list ? [...list.querySelectorAll(':scope > [role="tab"]')] : [];
+    const panels = tabs.map((t) => root.querySelector(`#${CSS.escape(t.getAttribute("aria-controls") ?? "")}`));
+    if (tabs.length === 0 || panels.some((p) => !p)) continue;
+    const vertical = list.getAttribute("aria-orientation") === "vertical";
+    const off = (t) => t.getAttribute("aria-disabled") === "true";
+
+    const focusable = 'a[href], button, input, select, textarea, iframe, summary, [contenteditable], [tabindex]:not([tabindex="-1"])';
+    for (const p of panels) if (p.querySelector(focusable)) p.removeAttribute("tabindex");
+
+    // An end has more when its outermost tab reaches past the list's box.
+    const more = () => {
+      const box = list.getBoundingClientRect();
+      const a = tabs[0].getBoundingClientRect();
+      const b = tabs[tabs.length - 1].getBoundingClientRect();
+      const rtl = getComputedStyle(root).direction === "rtl";
+      const ends = [];
+      if (rtl ? a.right > box.right + 1 : a.left < box.left - 1) ends.push("start");
+      if (rtl ? b.left < box.left - 1 : b.right > box.right + 1) ends.push("end");
+      list.setAttribute("data-more", ends.join(" "));
+    };
+    list.addEventListener("scroll", more, { passive: true });
+    new ResizeObserver(more).observe(list);
+
+    let plate = null;
+    const place = () => {
+      const on = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+      if (!plate || !on) return;
+      plate.style.setProperty("--tab-x", `${on.offsetLeft}px`);
+      plate.style.setProperty("--tab-w", `${on.offsetWidth}px`);
+    };
+    if (root.getAttribute("data-form") === "sliding-indicator") {
+      plate = document.createElement("span");
+      plate.setAttribute("data-part", "plate");
+      plate.setAttribute("aria-hidden", "true");
+      list.prepend(plate);
+      // A tab changes width when the fonts arrive or the page reflows: the plate follows at once.
+      new ResizeObserver(place).observe(list);
+      for (const t of tabs) new ResizeObserver(place).observe(t);
+    }
+
+    const select = (i, focus) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+        panels[j].hidden = i !== j;
+      });
+      if (!focus) return;
+      tabs[i].focus();
+      // focus() leaves a tab half out of a scrolled row; the chosen tab comes fully into view.
+      tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+    const choose = (i) => {
+      if (tabs[i].getAttribute("aria-selected") === "true") {
+        tabs[i].focus();
+        return;
+      }
+      select(i, true);
+      if (!plate) return;
+      if (window.lazuliMotion) window.lazuliMotion.flip(list, place);
+      else place();
+    };
+
+    const first = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true" && !off(t));
+    select(first >= 0 ? first : Math.max(0, tabs.findIndex((t) => !off(t))), false);
+    place();
+    more();
+
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => {
+        if (!off(t)) choose(i);
+      });
+      t.addEventListener("keydown", (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const n = tabs.length;
+        const step = (by) => {
+          let k = i;
+          for (let s = 0; s < n; s++) {
+            k = (k + by + n) % n;
+            if (!off(tabs[k])) return k;
+          }
+          return i;
+        };
+        const edge = (from, by) => {
+          for (let k = from; k >= 0 && k < n; k += by) if (!off(tabs[k])) return k;
+          return i;
+        };
+        const rtl = getComputedStyle(root).direction === "rtl";
+        const keys = vertical
+          ? { ArrowDown: 1, ArrowUp: -1 }
+          : { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 };
+        let to;
+        if (e.key in keys) to = step(keys[e.key]);
+        else if (e.key === "Home") to = edge(0, 1);
+        else if (e.key === "End") to = edge(n - 1, -1);
+        else return;
+        e.preventDefault();
+        choose(to);
+      });
+    });
+    root.setAttribute("data-lz-ready", "");
+  }
+}
+</script>
+<script>
+// The table of contents follows the reading. An IntersectionObserver watches the headings its links point to, and
+// a scroll listener (once a frame) reads again, so the end of the page is seen however short the last section is.
+// The section whose heading last crossed the reading line (the upper third of the view) is the one being read;
+// before any has, the first, once its heading is in view (a long introduction claims nothing); at the end of the
+// page, the last whose heading is in view (a short last section never reaches the line). Its link takes
+// aria-current="location" and the mark (the thick rule on the rail) moves to it. The mark slides by a CSS transition
+// on the look's duration; under reduced motion and on the still look it jumps. A link that is followed becomes
+// current at once. With no heading on the page to follow, nothing is claimed and no mark is drawn.
+{
+  const target = (a) => {
+    try {
+      return document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    } catch {
+      return null;
+    }
+  };
+  for (const root of document.querySelectorAll('[data-element="toc"]')) {
+    if (root.hasAttribute("data-lz-ready") || typeof IntersectionObserver !== "function") continue;
+    const pairs = [...root.querySelectorAll('a[href^="#"]')].map((a) => [a, target(a)]).filter(([, t]) => t);
+    if (pairs.length === 0) continue;
+    root.setAttribute("data-lz-ready", "");
+    const mark = document.createElement("span");
+    mark.setAttribute("data-part", "mark");
+    mark.setAttribute("aria-hidden", "true");
+    root.append(mark);
+
+    let current = null;
+    const place = () => {
+      if (!current) return;
+      const box = root.getBoundingClientRect();
+      const at = current.getBoundingClientRect();
+      const first = !mark.hasAttribute("data-on");
+      // The first time it shows where it is, with no slide from the top.
+      if (first) mark.style.transition = "none";
+      mark.style.setProperty("--toc-mark-y", `${at.top - box.top}px`);
+      mark.style.setProperty("--toc-mark-h", `${at.height}px`);
+      if (first) {
+        mark.getBoundingClientRect();
+        mark.style.transition = "";
+        mark.setAttribute("data-on", "");
+      }
+    };
+    const choose = (link) => {
+      if (link === current) return;
+      current?.removeAttribute("aria-current");
+      current = link;
+      if (link) {
+        link.setAttribute("aria-current", "location");
+        place();
+      } else mark.removeAttribute("data-on");
+    };
+    const read = () => {
+      const line = innerHeight / 3;
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      let pick = null;
+      for (const [link, t] of pairs) {
+        const top = t.getBoundingClientRect().top;
+        if (top <= line || (end && top < innerHeight)) pick = link;
+      }
+      if (!pick && pairs[0][1].getBoundingClientRect().top < innerHeight) pick = pairs[0][0];
+      choose(pick);
+    };
+
+    // One observer reports headings crossing the reading line, one reports them entering or leaving the view; the
+    // scroll listener catches the end of the page and the way back from it. All only ask for a new reading.
+    const crossing = new IntersectionObserver(read, { rootMargin: "0px 0px -66% 0px" });
+    const seen = new IntersectionObserver(read, { threshold: [0, 1] });
+    for (const [, t] of pairs) {
+      crossing.observe(t);
+      seen.observe(t);
+    }
+    // A toc taken off the page lets go of the scroll listener and the observers at the next scroll.
+    let asked = false;
+    const onScroll = () => {
+      if (!root.isConnected) {
+        removeEventListener("scroll", onScroll);
+        crossing.disconnect();
+        seen.disconnect();
+        return;
+      }
+      if (asked) return;
+      asked = true;
+      requestAnimationFrame(() => {
+        asked = false;
+        read();
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    root.addEventListener("click", (e) => {
+      const link = e.target instanceof Element ? e.target.closest("a") : null;
+      if (link && pairs.some(([a]) => a === link)) choose(link);
+    });
+    if (typeof ResizeObserver === "function") new ResizeObserver(place).observe(root);
+  }
+}
+</script>
+</body>
+</html>

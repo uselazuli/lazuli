@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>States data-component</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 24px; }
+  button { font: inherit; padding: 8px 16px; }
+  .plain { color: #fff; background: #345; border: 1px solid #345; }
+  .go { color: #fff; background: #0a7; border: 1px solid #0a7; }
+  .go:hover { background: #086; }
+</style>
+</head>
+<body>
+  <main>
+    <button class="plain">Back</button>
+    <!-- data-component names the control for matching across screens; it stays a button for the states checks. -->
+    <button data-component="cta" class="go">Go</button>
+    <!-- Disabled with the same look as the enabled "Back" button. -->
+    <button data-component="cta2" class="plain" disabled>Pay</button>
+  </main>
+</body>
+</html>

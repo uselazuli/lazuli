@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flash probe</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  /* Black and white every 100 ms for 2 s: 10 iterations of 200 ms, two steps each (20 toggles).
+     The 300 ms delay lets a capture started right after load see every toggle. */
+  @keyframes flip { from { background: #000; } to { background: #fff; } }
+  #field { position: fixed; inset: 0; background: #000; animation: flip 200ms steps(2, jump-none) 300ms 10; }
+</style>
+</head>
+<body>
+<div id="field"></div>
+</body>
+</html>

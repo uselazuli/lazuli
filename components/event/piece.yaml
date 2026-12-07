@@ -1,0 +1,37 @@
+id: event
+name: Event
+effect: The visitor knows what the event is, when it starts in their own time, where it is, who speaks and what it costs, and has one clear way to register, with any time left told as words that never reset.
+hypothesis: CH38
+rules: [AO1, AO3, AP4, RV2, TR1, TR4, CR12, CR13, US3, UR9, UR10]
+tokens: [border-w, corner, font-display, font-text, ink, line, measure, numerals, paper, radius-m, scale, space, surface-1, track-display, weight-display, weight-text]
+slots: [title, lede, when-term, when-iso, when, zone, where-term, where, cost-term, cost, book-href, book, book-note, order-title, talk-1-iso, talk-1-at, talk-1-title, talk-1-speaker, talk-1-role, talk-2-iso, talk-2-at, talk-2-title, talk-2-speaker, talk-2-role, talk-3-iso, talk-3-at, talk-3-title, talk-3-speaker, talk-3-role, talk-4-iso, talk-4-at, talk-4-title, talk-4-speaker, talk-4-role, talk-5-iso, talk-5-at, talk-5-title, talk-5-speaker, talk-5-role]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an event rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an event rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column holds 41.3 characters per line over 4 lines in the lede (41.6 over 5 in Portuguese), at the look's text size; at 768 and 1440 the lede keeps to the reading measure; TR1's 45-character floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not an event rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an event rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR5, widths: [1440], reason: "UR5 at 1440 only, seen in Portuguese: the map is one per page and the band's beat count changes with width: at 1440 the facts and the running order sit side by side and share their rows, one beat (div.event__frame, 0.8 viewports; the English page does not scroll there), and below 1440 they stack as the map's two (div.event__facts, then div.event__day)" }
+variants: []
+script: true
+layouts:
+  - id: default
+    name: Running order
+    elements: [definition-list, button]
+    variants: []
+    script: false
+  - id: countdown
+    name: Time left
+    elements: [definition-list, button]
+    variants: []
+  - id: ticket
+    name: Ticket
+    elements: [definition-list, button]
+    variants: []
+    script: false
+    expected:
+      fail: []
+      hint:
+      - { rule: TR1, widths: [390], reason: "at 390 the ticket keeps its sheet and padding inside the phone column, so the lede runs 33 characters per line over 5 lines at the look's text size; at 768 and 1440 the lede keeps to the reading measure" }

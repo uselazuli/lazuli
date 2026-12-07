@@ -1,0 +1,22 @@
+# Classes, read by check-licenses and record-library. A license id is an SPDX id where one exists.
+# This policy is a starting point for design work, not legal advice. A project that wants another policy
+# writes .lazuli/policy/licenses.yaml, which is read instead of this file.
+allow:
+  ids: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Unlicense, CC0-1.0, Zlib]
+warn:
+  - match: "Commons Clause"        # any license text naming the Commons Clause, such as "MIT + Commons Clause"
+    message: "The Commons Clause removes the right to sell the library: to charge for a product or service, hosting or support included, whose value comes entirely or substantially from the library. Read its terms before shipping."
+  - ids: [MPL-2.0]                 # file-level copyleft
+    message: "Changes to the library's own files stay under the MPL, with their source for whoever gets your build; files of your own do not."
+  - ids: [LGPL-2.1-only, LGPL-2.1-or-later, LGPL-2.1, LGPL-3.0-only, LGPL-3.0-or-later, LGPL-3.0]   # library-level copyleft
+    message: "Your project may keep its own terms, but people must be able to swap in a changed copy of the library, and changes to the library stay under the LGPL."
+block:
+  ids: [AGPL-3.0-only, AGPL-3.0-or-later, AGPL-3.0, GPL-2.0-only, GPL-2.0-or-later, GPL-2.0, GPL-3.0-only, GPL-3.0-or-later, GPL-3.0, SSPL-1.0]   # the bare ids are deprecated SPDX forms, still found in package.json
+  match: ["NonCommercial", "CC-BY-NC", "non-commercial"]
+  unknown: true                    # a missing, custom or unreadable license is blocked
+sources:
+  spdx: "https://spdx.org/licenses/ (opened 2026-12-01)"
+  commons_clause: "https://commonsclause.com/ (opened 2026-12-01)"
+  mpl: "https://www.mozilla.org/en-US/MPL/2.0/FAQ/ (opened 2026-12-01, questions 9 and 11)"
+  lgpl_3: "https://raw.githubusercontent.com/spdx/license-list-data/main/text/LGPL-3.0-only.txt (SPDX copy of the license text, opened 2026-12-01, sections 2 and 4)"
+  lgpl_2_1: "(our summary, to verify against the LGPL 2.1 text)"

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open Graph piece, on brand</title>
+<style>
+  html, body { margin: 0; }
+  .canvas { width: 100vw; height: 100vh; background: #23399a; display: flex; align-items: center; justify-content: center; gap: 48px; overflow: hidden; }
+  .mark { width: 240px; height: 240px; display: block; }
+  .title { margin: 0; color: #f4efe6; font: 700 72px/1.1 sans-serif; }
+  /* Off-brand colors nobody sees: never read. */
+  .gone { display: none; background: #ff0000; color: #ff0000; }
+  .fold { height: 0; overflow: hidden; }
+  .fold p { margin: 0; background: #00ff00; color: #00ff00; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <img class="mark" alt="" src="../assets/lazuli-symbol.svg">
+    <h1 class="title">Lazuli</h1>
+    <p class="gone">Hidden</p>
+    <div class="fold"><p>Folded away</p></div>
+  </div>
+</body>
+</html>

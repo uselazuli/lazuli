@@ -1,0 +1,18 @@
+<!-- cta, card: the ask on one card cut like a repair ticket. The statement and what to send on the ticket, and on its tear-off stub what the visitor gets back and the one action that asks for it. -->
+<section data-piece="cta" data-layout="card" class="cta cta-ticket" aria-labelledby="cta-ticket-title">
+  <div class="cta-ticket__card">
+    <div class="cta-ticket__main">
+      <h2 class="cta-ticket__title" id="cta-ticket-title">{{headline}}</h2>
+      <p class="cta-ticket__note">{{note}}</p>
+    </div>
+    <div class="cta-ticket__stub">
+      <p class="cta-ticket__label">{{ticket-label}}</p>
+      <ul class="cta-ticket__list" role="list">
+        <li>{{ticket-1}}</li>
+        <li>{{ticket-2}}</li>
+        <li>{{ticket-3}}</li>
+      </ul>
+      <a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</section>

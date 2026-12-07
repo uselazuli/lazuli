@@ -1,0 +1,33 @@
+id: changelog
+name: Changelog
+effect: The visitor finds when something changed and what it means for them, without reading the whole history.
+hypothesis: CH19
+rules: [AO1, AO3, RV2, RV3, TR1, US3, UR9, UR10]
+tokens: [action, action-ink, border-w, corner, font-display, font-text, ink, line, measure, numerals, paper, radius-m, scale, space, surface-1, track-display, track-label, weight-display, weight-text]
+slots: [title-id, title, lede, feed-href, feed-text, r1-id, r1-iso, r1-date, r1-version, r1-title, kind-new, r1-change-1, kind-better, r1-change-2, kind-fixed, r1-change-3, r2-id, r2-iso, r2-date, r2-version, r2-title, r2-change-1, r2-change-2, r3-id, r3-iso, r3-date, r3-version, r3-title, r3-change-1, r3-change-2]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a changelog rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a changelog rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a changelog rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a changelog rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, reason: "at 390 the phone column (366 px) holds 35.5 characters per line over 4 lines in the Portuguese change text, and 39.8 over 4 lines in the release lede, at the look's text size; TR1's 45-character floor is a candidate range for wider columns", widths: [390] }
+variants: []
+layouts:
+  - id: default
+    name: Dated releases
+    elements: [tag, link]
+    variants: []
+  - id: timeline
+    name: Timeline
+    elements: [timeline-item, link]
+    variants: []
+  - id: release
+    name: One release in depth
+    elements: [link]
+    variants: []
+  - id: compact
+    name: Compact table
+    elements: [table, tag]
+    variants: []

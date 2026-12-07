@@ -1,0 +1,19 @@
+kind: element
+id: number-ticker
+name: Number ticker
+family: kinetic-text
+rules: [RV2, RV3, MR2, MR3, MR4, MR7, MR10, MR13]
+tokens: [border-w, dur-3, ease-out, font-display, font-text, ink, line, numerals, paper, scale, space, track-display, weight-display, weight-text]
+slots: [value, label]
+forms: [figure]
+sizes: [s, m, l]
+states: [default, counting]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one figure alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one figure alone has no composition to measure (the figure and its label are the only blocks)" }
+    - { rule: PA11, reason: "a number ticker shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a number ticker shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

@@ -1,0 +1,115 @@
+/*
+  newsletter: the promise before the field. The ask takes the first five of twelve columns: the heading in the display
+  face, the lede, then the form, the email field (the text field element, label above, at the large size) across the
+  column and the filled button under it. The terms take the last six columns: the definition list of what arrives, how
+  often, what it costs and how to stop, read down one edge, and under it a line from a letter already sent, the quote
+  element at its small size with the letter's name and date as its source. Nothing counts subscribers. On a tablet
+  the terms run under the ask; on a phone the button goes under the field at the full width. Type steps on the look's
+  scale (t1 to t4 from 1rem).
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="newsletter"] {
+  --newsletter-t1: calc(1rem * var(--lz-scale));
+  --newsletter-t2: calc(var(--newsletter-t1) * var(--lz-scale));
+  --newsletter-t3: calc(var(--newsletter-t2) * var(--lz-scale));
+  --newsletter-t4: calc(var(--newsletter-t3) * var(--lz-scale));
+  --newsletter-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --newsletter-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --newsletter-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--newsletter-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="newsletter"] *,
+section[data-piece="newsletter"] *::before,
+section[data-piece="newsletter"] *::after {
+  box-sizing: border-box;
+}
+
+.newsletter__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--newsletter-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.newsletter__ask {
+  grid-column: 1 / 6;
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.newsletter__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--newsletter-t3), 3vw, var(--newsletter-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.newsletter__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* The field takes the column's whole width, since the address is what a person types; the button that sends it
+   stands under the field's help at its own width. */
+.newsletter__form {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  margin: calc(0.75 * var(--lz-space)) 0 0;
+}
+
+.newsletter__form > [data-element="text-field"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.newsletter__terms {
+  grid-column: 7 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: calc(2 * var(--lz-space));
+  min-width: 0;
+}
+
+.newsletter__terms > [data-element="definition-list"] {
+  inline-size: 100%;
+}
+
+@media (max-width: 64rem) {
+  .newsletter__ask,
+  .newsletter__terms {
+    grid-column: 1 / -1;
+  }
+
+  .newsletter__title {
+    max-width: 22ch;
+  }
+}
+
+/* A phone: the button as wide as the field. */
+@media (max-width: 40rem) {
+  .newsletter__form > [data-element="button"] {
+    inline-size: 100%;
+  }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Late wheel</title>
+<style>
+  body { margin: 0; }
+  .tall { height: 3000px; background: linear-gradient(#ffffff, #d0d0d0); }
+</style></head>
+<body><div class="tall"></div>
+<script>
+  // A page that moves once more a while after the last wheel, as a scroll can on macOS after the page looked at
+  // rest: 375 ms after the last wheel it scrolls 12 px down. Wherever it is then, it stays.
+  let timer = 0;
+  addEventListener("wheel", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => scrollBy(0, 12), 375);
+  });
+</script>
+</body></html>

@@ -1,0 +1,27 @@
+# STUB RULES for scripts/run-measurer.mjs and tests/measure-states.test.mjs. Not kit data: the states
+# evaluators take no threshold, so these rules only point at the four measure ids while the ui area has
+# no rules for them. The kit's real rules arrive with rules/ui/ and carry their hypothesis ids.
+- id: STUB-S1
+  name: Stub hover
+  area: ui
+  measure: states.hover
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-S2
+  name: Stub pressed
+  area: ui
+  measure: states.active
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-S3
+  name: Stub disabled
+  area: ui
+  measure: states.disabled
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-S4
+  name: Stub invalid
+  area: ui
+  measure: states.invalid
+  origin: hypothesis
+  status: hypothesis

@@ -1,0 +1,38 @@
+id: story
+name: Story
+effect: The visitor can tell how the company came to be what it is, in order and by date, and where it is going next.
+hypothesis: CH26
+rules: [AP1, AP4, RV2, TR1, TR4, CR12]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [title, lede, done, e1-iso, e1-year, e1-title, e1-detail, first-src, first-alt, e2-iso, e2-year, e2-title, e2-detail, shed-src, shed-alt, e3-iso, e3-year, e3-title, e3-detail, e4-iso, e4-year, e4-title, e4-detail, e5-iso, e5-year, e5-title, e5-detail, now, e6-iso, e6-year, e6-title, e6-detail, next, e7-iso, e7-year, e7-title, e7-detail]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the Portuguese sentences of the moments hold 32.4 characters per line over 5 lines, 34.3 over 4 and 33.8 over 4, in the phone column right of the spine's gutter, at the look's text size; at 768 and 1440 they keep to 45 to 90; TR1's 45-character floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR5, widths: [1440], reason: "UR5 at 1440 only: the map is one per page and the band's beat count changes with width: at 1440 the title and the lede sit side by side and share their rows, one beat (h2#story-title + p.story__lede, 0.14 viewports), so the page has 2 sections; below 1440 they stack and the page has the map's 3" }
+variants: []
+layouts:
+  - id: default
+    name: Spine
+    elements: [timeline-item, image-frame]
+    variants: []
+  - id: years-across
+    name: Years across
+    elements: [timeline-item]
+    variants: []
+  - id: chapters
+    name: Chapters
+    elements: [timeline-item, image-frame]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: TR1, widths: [390], reason: "at 390 each part's paragraph holds 34.6 characters per line over 5 lines, 33.8 over 5 and 37.8 over 4, at its size a step over the text; at 768 and 1440 it keeps to the reading measure; TR1's 45-character floor is a candidate range for wider columns" }
+  - id: keyed-drawing
+    name: Keyed drawing
+    elements: [image-frame]
+    variants: []

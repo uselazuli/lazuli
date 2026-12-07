@@ -1,0 +1,38 @@
+id: faq
+name: FAQ
+effect: The visitor finds the answer to their own question without asking anyone, reads it in full, and knows where to ask when it is not there.
+hypothesis: CH22
+rules: [AO1, AO3, AP4, RV2, TR1, US3, UR9, UR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, font-display, font-text, ink, line, measure, numerals, paper, radius-l, scale, space, surface-1, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, index-label, q1, a1, q2, a2, q3, a3, q4, a4, q5, a5, q6, a6, ask-lead, ask-text, phone-href, phone, ask-href, ask-action]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a faq rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a faq rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "TR1 at 390 only, in the full phone column: in its 350px box each answer reads 35.5 to 40.3 characters per line over 4 lines (36.4 to 42 over 4 to 5 lines in Portuguese), under the 45-character floor; at 768 and 1440 they keep to 45 to 90, and the floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not a faq rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a faq rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR5, widths: [1440], reason: "UR5 at 1440 only: the map is one per page and the band's beat count changes with width: at 1440 the index column and the answers sit side by side and share their rows, one beat (div.faq__frame, 0.94 viewports), and below 1440 they stack as two, the count the map declares" }
+variants: []
+layouts:
+  - id: default
+    name: Index and answers
+    elements: [link, button]
+    variants: []
+  - id: accordion
+    name: Accordion
+    elements: [accordion, link]
+    variants: []
+  - id: topics
+    name: By topic
+    elements: [toc, link]
+    variants: []
+  - id: search-first
+    name: Search first
+    elements: [search-field, button, link]
+    variants: []
+  - id: top-three
+    name: Top three answered
+    elements: [accordion, link]
+    variants: []

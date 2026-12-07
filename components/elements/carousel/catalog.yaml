@@ -1,0 +1,37 @@
+# Synthetic copy for the slots of the carousel, shown by lazuli show-catalog. label names the carousel; track-id is
+# the id of its slides, one per carousel on a page. slide-1 to slide-4 name each slide by its place ("n of m", as the
+# WAI-ARIA carousel pattern asks), slide-1-src to slide-4-src are the pictures (drawings of bikes the workshop built,
+# beside this file, all width by height), slide-1-alt to slide-4-alt say what each shows, and each slide has a title
+# and a line of text. counter is the place shown under the slides ({n} and {total}); previous and next name the
+# buttons. In the rotating form pause and play name the button that stops and starts the rotation.
+# The root is a size container, so its width comes from where it sits, never from what it holds: in a parent that
+# shrinks to fit its content (a float, an inline-block, a flex item with no basis), give the root a width.
+label: Bikes we built this season
+track-id: season-builds
+counter: "{n} of {total}"
+slide-1: 1 of 4
+slide-1-src: catalog/build-commuter.svg
+slide-1-alt: A blue steel commuter bike against a workshop wall, a pannier on its rear rack
+slide-1-title: The commuter, rebuilt
+slide-1-text: "A 1990s steel frame with new wheels, hub gears and a rack that takes two panniers."
+slide-2: 2 of 4
+slide-2-src: catalog/build-touring.svg
+slide-2-alt: An ochre touring bike on a sandy path by the sea, with bags at the front and back
+slide-2-title: Ready for the coast road
+slide-2-text: Wide tyres and low gears for a two-week tour with everything carried on the bike.
+slide-3: 3 of 4
+slide-3-src: catalog/build-kids.svg
+slide-3-alt: Two small bikes for children, one red and one yellow, leaning under a shelf
+slide-3-title: Two bikes for the school run
+slide-3-text: Brakes sized for small hands and gears set low enough for the hill by the school.
+slide-4: 4 of 4
+slide-4-src: catalog/build-cargo.svg
+slide-4-alt: A green cargo bike with a long wooden box in front of the rider
+slide-4-title: A cargo bike for the bakery
+slide-4-text: Hydraulic brakes and a stand that holds 80 kg of bread steady at the kerb.
+width: "1200"
+height: "800"
+previous: Previous bike
+next: Next bike
+pause: Pause the slides
+play: Play the slides

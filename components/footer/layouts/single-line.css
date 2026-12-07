@@ -1,0 +1,118 @@
+/*
+  footer, single-line: for a small site or an app, one ruled line. The name in the display face, four
+  destinations, the phone and the email, the legal line and the way back to the top, wrapping onto a second line where the band is narrow.
+*/
+[data-layout="single-line"] .footer-line__sheet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+  margin: 0;
+  padding: calc(1.5 * var(--lz-space)) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-size: 0.9375rem;
+}
+
+[data-layout="single-line"] .footer-line__name {
+  justify-self: start;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="single-line"] .footer-line__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+[data-layout="single-line"] .footer-line__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+[data-layout="single-line"] .footer-line__name:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="single-line"] .footer-line__nav ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="single-line"] .footer-line__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(1.5rem, calc(0.75 * var(--lz-control-h)));
+  color: var(--lz-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="single-line"] .footer-line__nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+
+[data-layout="single-line"] .footer-line__nav a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+[data-layout="single-line"] .footer-line__nav a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="single-line"] .footer-line__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  min-width: 0;
+  font-style: normal;
+}
+
+[data-layout="single-line"] .footer-line__contact > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="single-line"] .footer-line__company {
+  flex: 1 1 14rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 1rem;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="single-line"] .footer-line__policies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="single-line"] .footer-line__policies {
+  font-size: 1rem;
+}

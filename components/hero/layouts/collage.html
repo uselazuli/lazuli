@@ -1,0 +1,17 @@
+<!-- hero, collage: four pictures of different sizes laid over one another on a loose grid, and the headline set into the middle of them on its own patch of paper. -->
+<section data-piece="hero" class="hero hero--collage" aria-labelledby="hero-title">
+  <div class="hero-collage">
+    <figure data-element="image-frame" data-form="ratios" data-ratio="3:2" class="hero-collage__piece hero-collage__piece--main"><div data-part="picture"><img src="{{picture-src}}" alt="{{picture-alt}}" width="{{picture-width}}" height="{{picture-height}}" decoding="async"></div></figure>
+    <figure data-element="image-frame" data-form="ratios" data-ratio="4:5" class="hero-collage__piece hero-collage__piece--tall"><div data-part="picture"><img src="{{detail-1-src}}" alt="{{detail-1-alt}}" width="800" height="1000" decoding="async"></div></figure>
+    <figure data-element="image-frame" data-form="ratios" data-ratio="1:1" class="hero-collage__piece hero-collage__piece--square"><div data-part="picture"><img src="{{detail-2-src}}" alt="{{detail-2-alt}}" width="800" height="800" decoding="async"></div></figure>
+    <img class="hero-collage__wheel" src="{{media-src}}" alt="{{media-alt}}" width="640" height="640">
+    <div class="hero-collage__copy">
+      <p class="hero__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero-collage__title" id="hero-title">{{headline}}</h1>
+    </div>
+    <div class="hero-collage__foot">
+      <p class="hero-collage__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+  </div>
+</section>

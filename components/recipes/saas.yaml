@@ -1,0 +1,17 @@
+id: saas
+name: Software as a service
+matches: [software, saas, platform, app, subscription, dashboard, startup, workspace, plataforma, aplicativo, assinatura, sistema, software de gestao]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: false }
+  - { id: proof, optional: false }
+  - { id: features, optional: false }
+  - { id: how-it-works, optional: false }
+  - { id: integrations, optional: true }
+  - { id: testimonial, optional: true }
+  - { id: offer, optional: false }
+  - { id: comparison, optional: true }
+  - { id: faq, optional: false }
+  - { id: cta, optional: false }
+  - { id: footer, optional: false }

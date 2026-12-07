@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sends data</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; }
+  iframe { width: 200px; height: 60px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<!-- Planted: hovering the button sends data three ways (fetch POST, sendBeacon, a form posted into an
+     iframe). Served from a host that is not local, the recorder must let none of them reach the server. -->
+<button type="button" id="trap">Hover me</button>
+<iframe name="sink" title="Sink"></iframe>
+<form id="silent" action="/form" method="post" target="sink" hidden><input name="a" value="1"></form>
+<script>
+  let sent = false;
+  document.getElementById("trap").addEventListener("mouseover", () => {
+    if (sent) return;
+    sent = true;
+    fetch("/collect", { method: "POST", body: "x=1" }).catch(() => {});
+    navigator.sendBeacon("/beacon", "y=2");
+    document.getElementById("silent").submit();
+  });
+</script>
+</body>
+</html>

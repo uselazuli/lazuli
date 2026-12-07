@@ -1,0 +1,184 @@
+/*
+  catalog, the card: one narrow card centered in the band, as wide as a printed menu held in the hand, the heading
+  and the lede at its head. Each part runs on a grid of its own: the part's name in the display face and when it is
+  served under it, in the margin on the left of the card, and the dishes on the right. A dish line carries its name,
+  its marks in the label voice, a dotted leader of the line color that fills the room left and the price at the end
+  of the line, sized to the text in lining tabular figures; what is in the dish follows under the line in the quiet
+  ink. Parts are parted by the look's line. The key of the marks and the note on allergens close the card. On a
+  phone the part's name stands over its dishes.
+*/
+[data-layout="card"] .cat-card__frame {
+  display: grid;
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+[data-layout="card"] .cat-card__title {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cat-t2), 3vw, var(--cat-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="card"] .cat-card__lede {
+  max-width: 52ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="card"] .cat-card__part {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  column-gap: calc(2 * var(--lz-space));
+  padding-top: calc(1.25 * var(--lz-space));
+  border-top: var(--cat-rule) solid var(--lz-line);
+}
+
+[data-layout="card"] .cat-card__part-title {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cat-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="card"] .cat-card__when {
+  color: var(--cat-quiet);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  letter-spacing: normal;
+}
+
+[data-layout="card"] .cat-card__dishes,
+[data-layout="card"] .cat-card__empty {
+  grid-column: 2;
+}
+
+[data-layout="card"] .cat-card__dishes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="card"] .cat-card__empty {
+  padding-block: 0 var(--lz-space);
+}
+
+[data-layout="card"] .cat-card__item {
+  padding-block-end: var(--lz-space);
+}
+
+[data-layout="card"] .cat-card__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5em;
+  margin: 0;
+}
+
+[data-layout="card"] .cat-card__dish {
+  font-size: var(--cat-t1);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="card"] .cat-card__marks {
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+}
+
+[data-layout="card"] .cat-card__marks:empty {
+  display: none;
+}
+
+[data-layout="card"] .cat-card__leader {
+  flex: 1 0 2em;
+  border-bottom: calc(2 * var(--cat-rule)) dotted color-mix(in oklab, var(--lz-line) 50%, var(--lz-ink));
+}
+
+section[data-layout="card"] .cat-card__price[data-element="price"] {
+  --price-figure: var(--cat-t1);
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+
+[data-layout="card"] .cat-card__desc {
+  max-width: 50ch;
+  margin: calc(0.125 * var(--lz-space)) 0 0;
+  color: var(--cat-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="card"] .cat-card__foot {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-top: calc(1.25 * var(--lz-space));
+  border-top: calc(2 * var(--cat-rule)) solid var(--lz-ink);
+  font-size: 0.9375rem;
+}
+
+[data-layout="card"] .cat-card__key-label {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="card"] .cat-card__key {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+}
+
+[data-layout="card"] .cat-card__key-pair {
+  display: flex;
+  column-gap: 0.4em;
+}
+
+[data-layout="card"] .cat-card__key dt {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+}
+
+[data-layout="card"] .cat-card__key dd {
+  margin: 0;
+}
+
+[data-layout="card"] .cat-card__allergens {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--cat-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="card"] .cat-card__allergens [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+@media (max-width: 40rem) {
+  [data-layout="card"] .cat-card__part {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--lz-space);
+  }
+
+  [data-layout="card"] .cat-card__part-title,
+  [data-layout="card"] .cat-card__dishes,
+  [data-layout="card"] .cat-card__empty {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

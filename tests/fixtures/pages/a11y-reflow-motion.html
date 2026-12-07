@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Reflow with motion</title>
+<style>
+  body { margin: 0; padding: 8px; font: 16px sans-serif; overflow-x: hidden; }
+  /* An entrance slide longer than the load wait, and it ignores reduced motion. */
+  @keyframes slide-in { from { transform: translateX(300px); } to { transform: none; } }
+  .slide { width: 280px; background: #eee; animation: slide-in 8s linear both; }
+  /* An endless spin: turned, its box reaches past 320 px; at its first frame it fits. */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { width: 280px; height: 280px; background: #cde; animation: spin 4s linear infinite; }
+  .wide { width: 600px; background: #ddd; }
+  .drawer { position: fixed; top: 0; right: 0; width: 280px; height: 100%; background: #222; color: #fff; transform: translateX(100%); visibility: hidden; }
+  .panel { position: fixed; top: 0; right: 0; width: 280px; height: 100%; background: #333; color: #fff; transform: translateX(100%); }
+</style></head>
+<body>
+<h1>Reflow with motion</h1>
+<div class="slide">A box that slides in from the side when the page loads.</div>
+<div class="spin" aria-label="Spinning badge" role="img"></div>
+<div class="wide">A block of text with a fixed width of six hundred pixels.</div>
+<nav class="drawer"><a href="#a">Closed menu link</a></nav>
+<aside class="panel" aria-hidden="true" inert><a href="#b">Closed panel link</a></aside>
+</body></html>

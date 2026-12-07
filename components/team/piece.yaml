@@ -1,0 +1,38 @@
+id: team
+name: Team
+effect: The visitor knows who they will deal with and what each person does for them, and can find the right person by name, by role or by day, however large the team.
+hypothesis: CH24
+rules: [AP1, AP4, RV2, TR1, TR4, CR9, CR10, CR11, CR12]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [title, lede, all-href, all-text, person-1-does, person-1-name, person-1-initials, person-1-src, person-1-role, person-1-days, person-2-does, person-2-name, person-2-initials, person-2-src, person-2-role, person-2-days, person-3-does, person-3-name, person-3-initials, person-3-src, person-3-role, person-3-days, person-4-does, person-4-name, person-4-initials, person-4-src, person-4-role, person-4-days, person-5-does, person-5-name, person-5-initials, person-5-src, person-5-role, person-5-days, person-6-does, person-6-name, person-6-initials, person-6-src, person-6-role, person-6-days]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a team rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a team rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column holds 34 characters per line over 4 lines in the lede (36.3 over 4 in Portuguese), at the look's text size; at 768 and 1440 the lede keeps to the reading measure; TR1's 45-character floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not a team rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a team rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR5, widths: [1440], reason: "UR5 at 1440 only: the map is one per page and the band's beat count changes with width: at 1440 the head and the people sit side by side and share their rows, one beat (div.team__frame, 0.9 viewports), so the page has 1 section; below 1440 they stack as two, the count the map declares" }
+variants: []
+layouts:
+  - id: default
+    name: Who does what
+    elements: [avatar, link]
+    variants: []
+  - id: group-portrait
+    name: Group portrait
+    elements: [image-frame]
+    variants: []
+  - id: directory
+    name: Directory
+    elements: [table, link]
+    variants: []
+  - id: on-duty
+    name: On duty today
+    elements: [avatar]
+    variants: []
+  - id: lead
+    name: Lead and team
+    elements: [image-frame, avatar, quote]
+    variants: []

@@ -1,0 +1,218 @@
+/*
+  case-study: a long read. The client's name and place in the text voice, the heading that says the outcome and the
+  lede across the first nine of twelve columns. Under them, the facts of the job stand on the first three columns as
+  a definition list, staying in sight beside the start of the story from a laptop up; the story takes columns five to
+  eleven at the look's measure: the problem, the work with its picture and caption, and what changed, each part an
+  h3 in the display face on a rule of the ink. What changed is a list of three results, each its figure in the
+  display face with lining tabular figures, what it measures beside it and its source in words in the quiet ink
+  under that. The client's words close the story as a pull quote with their name and role, then a link to the work.
+  On a tablet and a phone the facts stand over the story and scroll with the page.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="case-study"] {
+  --cs-t1: calc(1rem * var(--lz-scale));
+  --cs-t2: calc(var(--cs-t1) * var(--lz-scale));
+  --cs-t3: calc(var(--cs-t2) * var(--lz-scale));
+  --cs-t4: calc(var(--cs-t3) * var(--lz-scale));
+  --cs-t5: calc(var(--cs-t4) * var(--lz-scale));
+  --cs-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --cs-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --cs-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --cs-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--cs-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="case-study"] *,
+section[data-piece="case-study"] *::before,
+section[data-piece="case-study"] *::after {
+  box-sizing: border-box;
+}
+
+/* The source of a result is always named in words; its label is set in the label voice. */
+section[data-piece="case-study"] .cs__source-label {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.cs__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cs-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.cs__head {
+  grid-column: 1 / 10;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.cs__client {
+  margin: 0;
+  color: var(--cs-quiet);
+  font-size: 1.0625rem;
+}
+
+.cs__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cs-t3), 3.2vw, var(--cs-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.cs__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--cs-t1);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* The facts and the story are one part of the page under the head, on the same twelve columns. */
+.cs__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: inherit;
+}
+
+.cs__facts {
+  grid-column: 1 / 4;
+  align-self: start;
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+.cs__story {
+  grid-column: 5 / 12;
+  display: grid;
+  row-gap: var(--lz-space);
+  max-width: calc(var(--lz-measure) + 4rem);
+}
+
+.cs__part {
+  margin: var(--lz-space) 0 0;
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: calc(2 * var(--cs-rule)) solid var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.cs__part:first-child {
+  margin-top: 0;
+}
+
+.cs__text {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.cs__picture {
+  max-inline-size: none;
+  margin-block: calc(0.5 * var(--lz-space));
+}
+
+.cs__results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs__result {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  column-gap: var(--cs-gap);
+  row-gap: calc(0.25 * var(--lz-space));
+  align-items: baseline;
+  padding-block: calc(0.75 * var(--lz-space));
+  border-bottom: var(--cs-rule) solid var(--lz-line);
+}
+
+.cs__figure {
+  grid-row: 1 / 3;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t3);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+.cs__what {
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.cs__source {
+  margin: 0;
+  color: var(--cs-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.cs__quote {
+  margin-block: var(--lz-space);
+}
+
+.cs__next {
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  .cs__head,
+  .cs__facts,
+  .cs__story {
+    grid-column: 1 / -1;
+  }
+
+  .cs__facts {
+    position: static;
+  }
+
+  /* Once the story runs under the head, the head stays the largest type of the band. */
+  .cs__figure {
+    font-size: var(--cs-t2);
+  }
+}
+
+@media (max-width: 40rem) {
+  .cs__lede {
+    font-size: 1.0625rem;
+  }
+
+  .cs__result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs__figure {
+    grid-row: auto;
+  }
+}

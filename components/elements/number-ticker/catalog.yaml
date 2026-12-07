@@ -1,0 +1,6 @@
+# Synthetic copy for the slots of the number ticker, shown by lazuli show-catalog. value is the figure as it should
+# read at rest (digits with their separators); label says what it counts. The figure counts up to value from 0 (or
+# from data-from on the root) the first time it comes into view from below, and from where it stands to a new
+# data-value set on the root later; at rest it always reads value.
+value: "1,284"
+label: bikes back on the road this year

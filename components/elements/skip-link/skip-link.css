@@ -1,0 +1,79 @@
+/* Skip link. The first stop on the page, out of sight above the top edge until it takes focus; then it drops in at
+   the top corner of the screen as a solid tab in the action color with a downward stroke, so it never reads as a
+   stray link, and it stays there while it has focus (WCAG 1.4.13: it leaves only when focus does). Taken, the browser
+   moves to the main content and the next Tab goes on from there; no script is needed. Under reduced motion it does
+   not travel: it fades in where it stands. */
+[data-element="skip-link"] {
+  position: fixed;
+  inset-block-start: var(--lz-space);
+  inset-inline-start: var(--lz-space);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline: calc(var(--lz-space) * 0.875) calc(var(--lz-space) * 1.125);
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-action), var(--lz-ink) 35%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  box-shadow: var(--lz-elev-2);
+  color: var(--lz-action-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  translate: 0 calc(-100% - var(--lz-space) * 2);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="skip-link"][data-form="on-focus"]:focus {
+  translate: none;
+}
+[data-element="skip-link"] > svg {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="skip-link"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="skip-link"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="skip-link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-ink);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="skip-link"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: no travel. Out of sight at rest, it fades in over the shortest duration where it stands. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="skip-link"] {
+    opacity: 0;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out) !important;
+  }
+  [data-element="skip-link"]:focus {
+    opacity: 1;
+  }
+}

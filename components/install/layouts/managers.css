@@ -1,0 +1,152 @@
+/*
+  install, managers: the heading and a sentence on which manager to pick across the top. Under them, on the reading
+  edge, the tabs element in its vertical form: one tab per package manager, each panel holding when to pick it and
+  its command. Beside it, on the first surface step, the check that the install worked and what it prints. Along the
+  foot, under a rule, the next things to read as one line of links. Each command wraps at a word
+  rather than scrolling. Below 56rem the check goes under the tabs, ruled above instead of on the surface.
+*/
+[data-layout="managers"] .install-pick__sheet {
+  --pick-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "head head"
+    "tabs check"
+    "more more";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2.25 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="managers"] .install-pick__head {
+  grid-area: head;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  align-items: end;
+  min-width: 0;
+}
+
+[data-layout="managers"] .install-pick__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="managers"] .install-pick__lede {
+  max-width: min(var(--lz-measure), 32em);
+  margin: 0;
+  color: var(--pick-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="managers"] .install-pick__tabs {
+  grid-area: tabs;
+  min-width: 0;
+}
+
+[data-layout="managers"] .install-pick__tabs [data-element="tabs"] {
+  max-inline-size: none;
+}
+
+[data-layout="managers"] .install-pick__tabs [role="tabpanel"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="managers"] .install-pick__tabs [role="tabpanel"][hidden] {
+  display: none;
+}
+
+/* A command this short wraps at a word rather than hiding part of itself behind a scroll. */
+[data-layout="managers"] [data-element="code-block"] [data-part="sheet"] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="managers"] .install-pick__check {
+  grid-area: check;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding: calc(1.25 * var(--lz-space));
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="managers"] .install-pick__check-title {
+  margin: 0;
+  font-family: var(--lz-font-text);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1.25;
+}
+
+[data-layout="managers"] .install-pick__check-text {
+  margin: 0;
+  color: var(--pick-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="managers"] .install-pick__more {
+  grid-area: more;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="managers"] .install-pick__more-title {
+  margin: 0;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+}
+
+[data-layout="managers"] .install-pick__more ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 56rem) {
+  [data-layout="managers"] .install-pick__sheet,
+  [data-layout="managers"] .install-pick__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="managers"] .install-pick__check {
+    padding: 0;
+    padding-block-start: var(--lz-space);
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+    border-radius: 0;
+    background: none;
+  }
+
+  [data-layout="managers"] .install-pick__sheet {
+    grid-template-areas:
+      "head"
+      "tabs"
+      "check"
+      "more";
+  }
+}

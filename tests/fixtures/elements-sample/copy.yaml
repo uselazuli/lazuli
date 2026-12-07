@@ -1,0 +1,3 @@
+# Synthetic copy for the slots of the sample element, read by scripts/build-element-fixtures.mjs.
+sample:
+  label: Book a repair slot

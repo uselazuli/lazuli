@@ -1,0 +1,29 @@
+# Synthetic copy for the slots of the range, shown by lazuli show-catalog. label names the control (the group in the
+# dual form, whose label-id is the id of that name); field-id is the id of the input (the dual form's second input
+# takes it with -to); name and name-to are the form names of the values; min, max and step bound the values; format
+# says how one value reads ({n} is the number), aloud and in the value shown at the end of the label row; value and
+# value-text are the single and ticks value and how it reads at rest; from and to are the dual values, from-label and
+# to-label name its two thumbs, between joins them ({from} and {to} each read with format), window-text is how they
+# read at rest; tick-1 to tick-5 label five marks spread evenly from min to max in the ticks form.
+label: Budget for parts
+field-id: parts-budget
+name: budget
+min: "0"
+max: "400"
+step: "10"
+value: "150"
+value-text: "$150"
+format: "${n}"
+label-id: parts-budget-label
+name-to: budget-to
+from: "100"
+to: "250"
+from-label: Lowest spend
+to-label: Highest spend
+between: "{from} to {to}"
+window-text: "$100 to $250"
+tick-1: "$0"
+tick-2: "$100"
+tick-3: "$200"
+tick-4: "$300"
+tick-5: "$400"

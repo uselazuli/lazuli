@@ -1,0 +1,241 @@
+/*
+  gallery, filter grid: the heading, then the filter chips, one per kind of work, all ticked at first; under them the
+  work in a packed grid: the first piece leads on a tile two columns wide and two rows tall, a long drawing takes two
+  columns at the row's height and the rest one, so the grid keeps a beat of long and short tiles however the kinds are
+  ticked. Unticking a kind hides its pieces with no script: a piece names its kind by the place of its chip
+  (data-kind="1" to "8", a line below for each of up to eight kinds; a ninth kind needs one more line), and the grid
+  closes up over the gap. With no kind ticked the status line, always there, shows its words; with no piece at all the
+  chips leave with the work and the empty line shows. Pictures are shown as drawn, cropped to their tiles.
+*/
+section[data-piece="gallery"][data-layout="filter-grid"] {
+  --sort-t1: calc(1rem * var(--lz-scale));
+  --sort-t2: calc(var(--sort-t1) * var(--lz-scale));
+  --sort-t3: calc(var(--sort-t2) * var(--lz-scale));
+  --sort-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="filter-grid"] .gallery-sort__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="filter-grid"] .gallery-sort__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+  min-width: 0;
+  margin-bottom: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+}
+
+[data-layout="filter-grid"] .gallery-sort__eyebrow,
+[data-layout="filter-grid"] .gallery-sort__lede {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="filter-grid"] .gallery-sort__eyebrow {
+  color: var(--sort-quiet);
+  font-size: 0.9375rem;
+  letter-spacing: var(--lz-track-label);
+}
+
+[data-layout="filter-grid"] .gallery-sort__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--sort-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="filter-grid"] .gallery-sort__lede {
+  max-width: 44ch;
+  font-size: var(--sort-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* The chips sit on a rule across the band, over the grid they narrow. */
+[data-layout="filter-grid"] .gallery-sort__filter {
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  padding-top: var(--lz-space);
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="filter-grid"] .gallery-sort__works {
+  --sort-columns: 4;
+  --sort-gap: clamp(var(--lz-space), 2vw, calc(1.5 * var(--lz-space)));
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--sort-columns), minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  column-gap: var(--sort-gap);
+  row-gap: calc(2 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="filter-grid"] .gallery-sort__work {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.375 * var(--lz-space));
+  min-width: 0;
+}
+
+/* Every tile is three quarters of a column tall, so a row keeps one floor line; a long drawing takes two columns at
+   that same height, and the leading tile two rows, its picture taking the height its caption leaves. */
+[data-layout="filter-grid"] .gallery-sort__work [data-element="image-frame"] {
+  max-inline-size: none;
+  margin-bottom: calc(0.375 * var(--lz-space));
+}
+
+[data-layout="filter-grid"] .gallery-sort__work [data-element="image-frame"] > [data-part="picture"] {
+  aspect-ratio: auto;
+  block-size: calc((100cqi - (var(--sort-columns) - 1) * var(--sort-gap)) / var(--sort-columns) * 0.75);
+}
+
+[data-layout="filter-grid"] .gallery-sort__work[data-shape="wide"] {
+  grid-column: span 2;
+}
+
+[data-layout="filter-grid"] .gallery-sort__work[data-shape="wide"] [data-element="image-frame"] {
+  --image-frame-focus: 50% 62%;
+}
+
+[data-layout="filter-grid"] .gallery-sort__work[data-shape="lead"] {
+  grid-column: span 2;
+  grid-row: span 2;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+}
+
+[data-layout="filter-grid"] .gallery-sort__work[data-shape="lead"] [data-element="image-frame"] > [data-part="picture"] {
+  block-size: auto;
+  min-block-size: calc((100cqi - (var(--sort-columns) - 1) * var(--sort-gap)) / var(--sort-columns) * 1.5);
+}
+
+[data-layout="filter-grid"] .gallery-sort__name,
+[data-layout="filter-grid"] .gallery-sort__done {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="filter-grid"] .gallery-sort__name {
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+  line-height: 1.35;
+}
+
+[data-layout="filter-grid"] .gallery-sort__done {
+  max-width: 40ch;
+  color: var(--sort-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* An unticked kind leaves the grid. */
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(1) input:not(:checked)) .gallery-sort__work[data-kind="1"],
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(2) input:not(:checked)) .gallery-sort__work[data-kind="2"],
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(3) input:not(:checked)) .gallery-sort__work[data-kind="3"],
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(4) input:not(:checked)) .gallery-sort__work[data-kind="4"],
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(5) input:not(:checked)) .gallery-sort__work[data-kind="5"],
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(6) input:not(:checked)) .gallery-sort__work[data-kind="6"],
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(7) input:not(:checked)) .gallery-sort__work[data-kind="7"],
+[data-layout="filter-grid"]:has([data-part="chip"]:nth-child(8) input:not(:checked)) .gallery-sort__work[data-kind="8"] {
+  display: none;
+}
+
+[data-layout="filter-grid"] .gallery-sort__empty {
+  display: none;
+}
+
+/* The status line stays rendered, empty to the eye, so a reader is told when its words appear. */
+[data-layout="filter-grid"] .gallery-sort__none > span {
+  display: none;
+}
+
+[data-layout="filter-grid"] .gallery-sort__none,
+[data-layout="filter-grid"] .gallery-sort__empty {
+  grid-column: 1 / 9;
+  max-width: 40rem;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--sort-t1);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="filter-grid"]:not(:has([data-part="chip"] input:checked)):has(.gallery-sort__work) .gallery-sort__none > span {
+  display: inline;
+}
+
+[data-layout="filter-grid"] .gallery-sort__works:not(:has(> li)) {
+  display: none;
+}
+
+[data-layout="filter-grid"] .gallery-sort__works:not(:has(> li)) ~ .gallery-sort__empty {
+  display: block;
+}
+
+/* With no piece, nothing is left to narrow. */
+[data-layout="filter-grid"] .gallery-sort__frame:not(:has(.gallery-sort__work)) :is(.gallery-sort__filter, .gallery-sort__foot) {
+  display: none;
+}
+
+[data-layout="filter-grid"] .gallery-sort__foot {
+  grid-column: 1 / 8;
+  margin: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space))) 0 0;
+  color: var(--sort-quiet);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="filter-grid"] .gallery-sort__works {
+    --sort-columns: 3;
+  }
+
+  [data-layout="filter-grid"] .gallery-sort__head,
+  [data-layout="filter-grid"] .gallery-sort__none,
+  [data-layout="filter-grid"] .gallery-sort__empty,
+  [data-layout="filter-grid"] .gallery-sort__foot {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="filter-grid"] .gallery-sort__title {
+    font-size: var(--sort-t2);
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="filter-grid"] .gallery-sort__head {
+    padding-right: 18%;
+  }
+
+  [data-layout="filter-grid"] .gallery-sort__work[data-shape="wide"] [data-element="image-frame"] > [data-part="picture"] {
+    block-size: calc(100cqi * 0.56);
+  }
+
+  [data-layout="filter-grid"] .gallery-sort__work[data-shape="lead"] {
+    grid-row: auto;
+  }
+
+  [data-layout="filter-grid"] .gallery-sort__works {
+    --sort-columns: 2;
+    --sort-gap: var(--lz-space);
+    row-gap: calc(1.5 * var(--lz-space));
+  }
+
+  [data-layout="filter-grid"] .gallery-sort__done {
+    font-size: 0.875rem;
+  }
+}

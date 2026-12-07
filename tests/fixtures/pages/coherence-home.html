@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coherence home</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; font-size: 16px; color: #111; background: #fff; }
+  button, input { font-family: inherit; font-size: 16px; }
+  header { position: sticky; top: 0; display: flex; gap: 16px; align-items: center; padding: 8px 16px; background: #fff; }
+  nav { display: flex; gap: 12px; }
+  nav a { color: #111; text-decoration: none; font-weight: 400; }
+  nav a[aria-current="page"] { font-weight: 700; }
+  .menu { background-color: #eeeeee; color: #111; border: 1px solid #999999; border-radius: 2px; padding: 6px 10px; font-weight: 400; text-transform: uppercase; box-shadow: none; }
+  .search { border: 1px solid #999999; border-radius: 4px; padding: 6px; color: #111; background-color: #fff; }
+  main { padding: 16px; }
+  h2 { font-size: 24px; font-weight: 700; color: #111; }
+  .btn { background-color: #0d9488; color: #fff; border: 0 solid #fff; border-radius: 8px; padding: 12px 20px; font-weight: 600; text-transform: none; box-shadow: none; }
+  .card-a { padding: 24px; }
+</style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="coherence-home.html" aria-current="page">Home</a>
+      <a href="coherence-about.html">About</a>
+      <a href="coherence-pricing.html">Pricing</a>
+    </nav>
+    <button class="menu">Menu</button>
+    <button class="menu"><svg width="16" height="16" aria-hidden="true"><rect width="16" height="16"></rect></svg></button>
+    <input type="search" name="q" class="search">
+  </header>
+  <main>
+    <h2>Why it works</h2>
+    <button class="btn">Get started</button>
+    <button>Send</button>
+    <div data-component="card" class="card-a"><p>Plans start small.</p></div>
+  </main>
+</body>
+</html>

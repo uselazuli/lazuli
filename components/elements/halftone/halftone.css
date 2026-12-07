@@ -1,0 +1,101 @@
+/* Halftone. A surface printed through a screen. The screen is the kit's own halftone texture (src/look/texture.mjs):
+   the same tile and dot places (two dots a tile, each row offset by half a step, so a screen at 45 degrees), repeated
+   at its own size and never scaled. What the element adds is tone: a ramp is summed with soft dots and an alpha
+   threshold cuts each dot clean, so the dots grow from nothing in the light corner to touching in the dense one, as
+   a press lays tone, then the ink floods them. The cut is a per-pixel step, no noise is drawn over the area. The
+   layer sits at a low strength over the first surface step, so even a solid run of dots keeps the text's contrast;
+   the words sit at the light start top corner and the tone gathers at the end bottom, toward the foot. On a narrow
+   surface, where the words fill the width, the tone is lighter. The layer is decoration (aria-hidden, no pointer, no
+   selection) and mirrors in right-to-left pages.
+   ramp: the tone runs from the start top to the end bottom. The surface is a size container: the title and the
+   inset follow its width. Print and forced colors drop the layer. Nothing moves. */
+[data-element="halftone"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+[data-element="halftone"][data-form="ramp"] {
+  min-block-size: calc(var(--lz-space) * 16);
+}
+
+[data-element="halftone"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.3;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="halftone"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+[data-element="halftone"] [data-part="ink"] {
+  flood-color: var(--lz-ink);
+}
+[data-element="halftone"] [data-part="dense"] {
+  stop-opacity: 0.5;
+}
+@container (inline-size < 36rem) {
+  [data-element="halftone"] [data-part="dense"] {
+    stop-opacity: 0.3;
+  }
+}
+
+[data-element="halftone"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 5);
+}
+[data-element="halftone"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="halftone"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the screen's edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="halftone"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="halftone"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="halftone"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="halftone"] > [data-part="layer"] {
+    display: none;
+  }
+}

@@ -1,0 +1,81 @@
+/*
+  hero, full-bleed poster: the picture is the ground of the band, edge to edge, cropped by the image frame. The band
+  stops a fifth short of the foot of the view, so the next section shows under the poster and the picture reads as
+  one shape, not as wallpaper. The copy sits on a panel of the paper color set into the lower left corner, so no
+  letter ever stands on the picture and the contrast is the paper's own in every look. Under 40rem the picture becomes
+  a tall band at the top and the panel rises over its foot.
+*/
+section[data-piece="hero"].hero--full-bleed-poster {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s4: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 80svh;
+  padding: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+}
+
+.hero--full-bleed-poster .hero-poster__picture {
+  position: absolute;
+  inset: 0;
+  max-inline-size: none;
+  margin: 0;
+}
+
+.hero--full-bleed-poster .hero-poster__picture > [data-part="picture"] {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.hero--full-bleed-poster .hero-poster__panel {
+  position: relative;
+  justify-self: start;
+  max-width: 38rem;
+  padding: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  border-radius: var(--lz-radius-m);
+  background: var(--lz-paper);
+  box-shadow: var(--lz-elev-2);
+}
+
+.hero--full-bleed-poster .hero-poster__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(var(--hero-s4), 7vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--full-bleed-poster .hero-poster__lede {
+  margin: calc(1.5 * var(--lz-space)) 0 calc(2 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  section[data-piece="hero"].hero--full-bleed-poster {
+    display: block;
+    padding: 0 0 calc(2 * var(--lz-space));
+  }
+
+  .hero--full-bleed-poster .hero-poster__picture {
+    position: relative;
+    inset: auto;
+  }
+
+  .hero--full-bleed-poster .hero-poster__picture > [data-part="picture"] {
+    height: 55svh;
+  }
+
+  .hero--full-bleed-poster .hero-poster__panel {
+    margin: calc(-6 * var(--lz-space)) var(--lz-space) 0;
+  }
+
+  .hero--full-bleed-poster .hero-poster__title {
+    font-size: min(var(--hero-s4), 9vw);
+  }
+}

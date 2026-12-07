@@ -1,0 +1,160 @@
+/*
+  gallery, horizontal scroll: every piece on one floor line at one height, each as wide as its drawing is long, so the
+  tandem runs long and the hub stands narrow, in a strip that starts at the band's start edge and runs out past the
+  end edge of the screen, so the cut piece says there is more. The strip is the carousel element: it scrolls natively
+  sideways (touch, trackpad, scroll bar, the arrow keys once the track has focus), and its script adds the place in
+  the set and previous and next under it. The heading stands over the strip's start in one narrow column, the line on
+  what it holds under it. The words under each picture never widen its piece. Pictures are shown as drawn, at their
+  own shape.
+*/
+section[data-piece="gallery"][data-layout="horizontal-scroll"] {
+  --strip-t1: calc(1rem * var(--lz-scale));
+  --strip-t2: calc(var(--strip-t1) * var(--lz-scale));
+  --strip-t3: calc(var(--strip-t2) * var(--lz-scale));
+  --strip-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --strip-height: clamp(14rem, 32vw, 28rem);
+  font-weight: var(--lz-weight-text);
+}
+
+/* The frame keeps the whole width, so the strip can reach the screen's end edge; the heading keeps a measure. */
+[data-layout="horizontal-scroll"] .gallery-strip__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+[data-layout="horizontal-scroll"] .gallery-strip__head {
+  display: grid;
+  row-gap: var(--lz-space);
+  width: 100%;
+  max-width: 46rem;
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+[data-layout="horizontal-scroll"] .gallery-strip__eyebrow {
+  margin: 0;
+  color: var(--strip-quiet);
+  font-size: 0.9375rem;
+  letter-spacing: var(--lz-track-label);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="horizontal-scroll"] .gallery-strip__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--strip-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="horizontal-scroll"] .gallery-strip__lede {
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--strip-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The strip runs past the band's end padding to the screen edge, and leaves that much room after the last piece. */
+[data-layout="horizontal-scroll"] [data-element="carousel"] {
+  --gap: clamp(var(--lz-space), 2vw, calc(2 * var(--lz-space)));
+  max-inline-size: none;
+  inline-size: auto;
+  margin-inline-end: calc(-1 * var(--gallery-gutter));
+}
+
+[data-layout="horizontal-scroll"] [data-element="carousel"] [data-part="track"] {
+  grid-auto-columns: max-content;
+  align-items: start;
+  padding-inline-end: var(--gallery-gutter);
+  scroll-padding-inline-end: var(--gallery-gutter);
+}
+
+/* Each piece as wide as its picture at the strip's height; its words wrap inside that width. */
+[data-layout="horizontal-scroll"] [data-element="carousel"] [data-part="picture"] {
+  inline-size: auto;
+  block-size: var(--strip-height);
+  max-inline-size: none;
+  margin-block-end: calc(0.25 * var(--lz-space));
+  border: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="horizontal-scroll"] [data-element="carousel"] :is([data-part="title"], [data-part="text"]) {
+  contain: inline-size;
+  min-inline-size: 100%;
+}
+
+[data-layout="horizontal-scroll"] [data-element="carousel"] [data-part="title"] {
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+  letter-spacing: 0em;
+  line-height: 1.35;
+}
+
+[data-layout="horizontal-scroll"] [data-element="carousel"] [data-part="text"] {
+  color: var(--strip-quiet);
+}
+
+/* The controls keep to the heading's measure, at the start side. */
+[data-layout="horizontal-scroll"] [data-element="carousel"] [data-part="controls"] {
+  max-inline-size: 90rem;
+  padding-inline-end: var(--gallery-gutter);
+}
+
+/* A long set: the rail shrinks inside its own room instead of pushing the band sideways; the place in the set stays
+   in words beside it. */
+[data-layout="horizontal-scroll"] [data-element="carousel"] [data-part="rail"] {
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+[data-layout="horizontal-scroll"] [data-element="carousel"] [data-part="tick"] {
+  min-inline-size: 0;
+}
+
+[data-layout="horizontal-scroll"] .gallery-strip__empty {
+  display: none;
+  max-width: 34rem;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--strip-t1);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="horizontal-scroll"] [data-element="carousel"]:not(:has([data-part="slide"])) {
+  display: none;
+}
+
+[data-layout="horizontal-scroll"] [data-element="carousel"]:not(:has([data-part="slide"])) ~ .gallery-strip__empty {
+  display: block;
+}
+
+[data-layout="horizontal-scroll"] .gallery-strip__foot {
+  max-width: 40rem;
+  margin: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space))) 0 0;
+  color: var(--strip-quiet);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-layout="horizontal-scroll"] .gallery-strip__frame:not(:has([data-part="slide"])) .gallery-strip__foot {
+  display: none;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="horizontal-scroll"] .gallery-strip__title {
+    font-size: var(--strip-t2);
+  }
+}
+
+@media (max-width: 40rem) {
+  section[data-piece="gallery"][data-layout="horizontal-scroll"] {
+    --strip-height: 15rem;
+  }
+}

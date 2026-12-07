@@ -1,0 +1,168 @@
+/*
+  comparison, two options side by side: the heading and the lede over two equal columns, one option each, with a
+  rule of the look's line between them and nothing to make one look chosen: the same type, the same weight. Each
+  column: the option's name in the display face, its price a step above it, what it does, then what it costs the
+  buyer beyond the price and who it suits as two labelled facts. One action under both, for the survey where the
+  choice is made, and a note on how. On a phone the options stack, the rule running across between them.
+*/
+[data-layout="two-options"] .cmp-opts__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cmp-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="two-options"] .cmp-opts__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="two-options"] .cmp-opts__title {
+  max-width: 20ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cmp-t3), 3vw, var(--cmp-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="two-options"] .cmp-opts__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="two-options"] .cmp-opts__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="two-options"] .cmp-opts__option {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding: calc(1.5 * var(--lz-space)) calc(2 * var(--cmp-gap)) calc(1.5 * var(--lz-space)) 0;
+}
+
+[data-layout="two-options"] .cmp-opts__option + .cmp-opts__option {
+  padding-inline: calc(2 * var(--cmp-gap)) 0;
+  border-inline-start: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="two-options"] .cmp-opts__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cmp-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="two-options"] .cmp-opts__price {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cmp-t3);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="two-options"] .cmp-opts__does {
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="two-options"] .cmp-opts__facts {
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+[data-layout="two-options"] .cmp-opts__fact {
+  display: grid;
+  row-gap: calc(0.125 * var(--lz-space));
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="two-options"] .cmp-opts__fact dt {
+  color: var(--cmp-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="two-options"] .cmp-opts__fact dd {
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="two-options"] .cmp-opts__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: var(--lz-space);
+}
+
+[data-layout="two-options"] .cmp-opts__act {
+  max-width: 100%;
+  margin: 0;
+}
+
+[data-layout="two-options"] .cmp-opts__note {
+  flex: 1 1 20rem;
+  max-width: 52ch;
+  margin: 0;
+  color: var(--cmp-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="two-options"] .cmp-opts__head {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="two-options"] .cmp-opts__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="two-options"] .cmp-opts__option,
+  [data-layout="two-options"] .cmp-opts__option + .cmp-opts__option {
+    padding-inline: 0;
+  }
+
+  [data-layout="two-options"] .cmp-opts__option + .cmp-opts__option {
+    border-inline-start: 0;
+    border-top: var(--lz-border-w) solid var(--lz-line);
+  }
+}

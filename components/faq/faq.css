@@ -1,0 +1,228 @@
+/*
+  faq: every answer printed in full. The start side, five of twelve columns, holds the heading, the lede and the
+  index of the questions, each a link that brings its answer into view and marks it; from a laptop up the side
+  sticks under the top edge, so the index stays in sight while the answers scroll. The index is a
+  list of rows on the look's line, each row a link to its answer at least 24 px high, in the quiet ink that firms
+  to the ink with a first ground under the pointer. The answers take the last six columns: each question is an h3
+  in the display face one step up the scale, its answer under it at the look's measure, the first standing on a rule
+  of the ink two lines thick and the rest on the look's line. The answer a link has jumped to takes a first ground,
+  so the eye lands on it. Under the last answer, what to do when the question is not here, with the front desk's
+  number in the sentence and an outline button to ask in writing. On a tablet and a phone the index stands over the
+  answers.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="faq"] {
+  --faq-t1: calc(1rem * var(--lz-scale));
+  --faq-t2: calc(var(--faq-t1) * var(--lz-scale));
+  --faq-t3: calc(var(--faq-t2) * var(--lz-scale));
+  --faq-t4: calc(var(--faq-t3) * var(--lz-scale));
+  --faq-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --faq-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --faq-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --faq-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--faq-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="faq"] *,
+section[data-piece="faq"] *::before,
+section[data-piece="faq"] *::after {
+  box-sizing: border-box;
+}
+
+/* An answer a link jumps to stops under the top edge, not on it. */
+section[data-piece="faq"] [id] {
+  scroll-margin-top: calc(2 * var(--lz-space));
+}
+
+.faq__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--faq-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+/* From a laptop up the side sticks under the top edge while the answers scroll beside it, so the index stays in
+   sight; on a tablet and a phone it stands over the answers and scrolls away with them. */
+.faq__side {
+  grid-column: 1 / 6;
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+.faq__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--faq-t2), 2.6vw, var(--faq-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.faq__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.faq__index {
+  margin-top: calc(0.5 * var(--lz-space));
+}
+
+.faq__index-label {
+  margin: 0 0 calc(0.5 * var(--lz-space));
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.faq__index-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--faq-rule) solid var(--lz-line);
+}
+
+/* The rule between two questions sits on the list item, so the link itself stays an unpainted link. */
+.faq__index-list > li {
+  border-top: var(--faq-rule) solid var(--lz-line);
+}
+
+.faq__index-link {
+  display: flex;
+  align-items: center;
+  min-block-size: max(1.5rem, calc(var(--lz-control-h) * 0.8));
+  padding: calc(0.35 * var(--lz-space)) calc(0.5 * var(--lz-space));
+  color: var(--faq-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+.faq__index-link:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+
+.faq__index-link:active {
+  background-color: var(--lz-surface-3);
+  color: var(--lz-ink);
+}
+
+.faq__index-link:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+.faq__answers {
+  grid-column: 7 / -1;
+  display: grid;
+  align-content: start;
+}
+
+.faq__item {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: var(--lz-space) calc(1.5 * var(--lz-space));
+  border-top: var(--faq-rule) solid var(--lz-line);
+  transition: background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+
+.faq__item:first-child {
+  border-top: calc(2 * var(--faq-rule)) solid var(--lz-ink);
+}
+
+.faq__item:has(:target) {
+  background-color: var(--lz-surface-1);
+}
+
+.faq__q {
+  max-width: 32ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--faq-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.faq__a {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.faq__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-top: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--faq-rule)) solid var(--lz-ink);
+}
+
+.faq__ask-text {
+  flex: 1 1 24rem;
+  max-width: 52ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.faq__ask-lead {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.faq__ask-act {
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  .faq__side,
+  .faq__answers {
+    grid-column: 1 / -1;
+  }
+
+  .faq__side {
+    position: static;
+  }
+}
+
+@media (max-width: 40rem) {
+  .faq__lede,
+  .faq__a {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__index-link,
+  .faq__item {
+    transition: none;
+  }
+}

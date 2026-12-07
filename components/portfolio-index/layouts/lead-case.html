@@ -1,0 +1,30 @@
+<!-- portfolio-index, the large case first: the newest project is shown as a case, its picture across the band, then its name, client and year on the start side and, beside them, the brief and what changed, the change set large with its source. Under it the rest of the work stands as a short index of rows, year, name, client and discipline, so the case is read first and the range is still in sight. When the index is empty a line says so in its place. -->
+<section data-piece="portfolio-index" data-layout="lead-case" class="pfx-lead" aria-labelledby="portfolio-lead-title">
+  <div class="pfx-lead__frame">
+    <div class="pfx-lead__head">
+      <h2 class="pfx-lead__title" id="portfolio-lead-title">{{lead-title}}</h2>
+      <p class="pfx-lead__lede">{{lead-lede}}</p>
+    </div>
+    <div class="pfx-lead__body">
+      <article class="pfx-lead__case" aria-labelledby="pfx-lead-case-name">
+        <figure data-element="image-frame" data-form="ratios" data-ratio="16:9" class="pfx-lead__picture"><div data-part="picture"><img src="{{p-1-src}}" alt="{{p-1-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+        <div class="pfx-lead__about"><h3 class="pfx-lead__case-name" id="pfx-lead-case-name"><a data-element="link" data-form="underline" href="{{p-1-href}}">{{p-1-name}}</a></h3><p class="pfx-lead__for"><span class="pfx-lead__client">{{p-1-client}}</span> <span class="pfx-lead__year">{{p-1-year}}</span> <span class="pfx-lead__kind">{{p-1-discipline}}</span></p></div>
+        <div class="pfx-lead__story"><p class="pfx-lead__brief">{{p-1-brief}}</p><p class="pfx-lead__changed">{{p-1-changed}}</p><p class="pfx-lead__source">{{p-1-source}}</p></div>
+      </article>
+      <div class="pfx-lead__more">
+        <h3 class="pfx-lead__more-title">{{more-title}}</h3>
+        <ol class="pfx-lead__list" role="list">
+          <li class="pfx-lead__item"><span class="pfx-lead__year">{{p-2-year}}</span> <span class="pfx-lead__name"><a data-element="link" data-form="underline" href="{{p-2-href}}">{{p-2-name}}</a></span> <span class="pfx-lead__client">{{p-2-client}}</span> <span class="pfx-lead__kind">{{p-2-discipline}}</span></li>
+          <li class="pfx-lead__item"><span class="pfx-lead__year">{{p-3-year}}</span> <span class="pfx-lead__name"><a data-element="link" data-form="underline" href="{{p-3-href}}">{{p-3-name}}</a></span> <span class="pfx-lead__client">{{p-3-client}}</span> <span class="pfx-lead__kind">{{p-3-discipline}}</span></li>
+          <li class="pfx-lead__item"><span class="pfx-lead__year">{{p-4-year}}</span> <span class="pfx-lead__name"><a data-element="link" data-form="underline" href="{{p-4-href}}">{{p-4-name}}</a></span> <span class="pfx-lead__client">{{p-4-client}}</span> <span class="pfx-lead__kind">{{p-4-discipline}}</span></li>
+          <li class="pfx-lead__item"><span class="pfx-lead__year">{{p-5-year}}</span> <span class="pfx-lead__name"><a data-element="link" data-form="underline" href="{{p-5-href}}">{{p-5-name}}</a></span> <span class="pfx-lead__client">{{p-5-client}}</span> <span class="pfx-lead__kind">{{p-5-discipline}}</span></li>
+          <li class="pfx-lead__item"><span class="pfx-lead__year">{{p-6-year}}</span> <span class="pfx-lead__name"><a data-element="link" data-form="underline" href="{{p-6-href}}">{{p-6-name}}</a></span> <span class="pfx-lead__client">{{p-6-client}}</span> <span class="pfx-lead__kind">{{p-6-discipline}}</span></li>
+          <li class="pfx-lead__item"><span class="pfx-lead__year">{{p-7-year}}</span> <span class="pfx-lead__name"><a data-element="link" data-form="underline" href="{{p-7-href}}">{{p-7-name}}</a></span> <span class="pfx-lead__client">{{p-7-client}}</span> <span class="pfx-lead__kind">{{p-7-discipline}}</span></li>
+          <li class="pfx-lead__item"><span class="pfx-lead__year">{{p-8-year}}</span> <span class="pfx-lead__name"><a data-element="link" data-form="underline" href="{{p-8-href}}">{{p-8-name}}</a></span> <span class="pfx-lead__client">{{p-8-client}}</span> <span class="pfx-lead__kind">{{p-8-discipline}}</span></li>
+        </ol>
+        <p class="pfx-lead__empty">{{more-empty}}</p>
+        <p class="pfx-lead__foot"><a data-element="link" data-form="underline" href="{{all-href}}">{{all}}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

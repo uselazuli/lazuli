@@ -1,0 +1,16 @@
+[
+  { "prompt": "This landing page feels like stacked blocks, compose it as one page", "expect": "lazuli-ui-composition", "audience": "designer" },
+  { "prompt": "Choose a grid for this portfolio layout and say why", "expect": "lazuli-ui-composition", "audience": "designer" },
+  { "prompt": "Sketch a few layout options for the new homepage before we write any code", "expect": "lazuli-ui-composition", "audience": "designer" },
+  { "prompt": "Write a rhythm map for the scroll of this product page", "expect": "lazuli-ui-composition", "audience": "designer" },
+  { "prompt": "Give me composition moves that make this studio landing less generic", "expect": "lazuli-ui-composition", "audience": "designer" },
+  { "prompt": "Check if the scroll of this page has rhythm and a climax", "expect": "lazuli-ui-layout-review", "audience": "designer" },
+  { "prompt": "Is this layout just the framework default? Judge the composition of the rendered page", "expect": "lazuli-ui-layout-review", "audience": "designer" },
+  { "prompt": "How far is this site from a generic template layout?", "expect": "lazuli-ui-layout-review", "audience": "designer" },
+  { "prompt": "Review where the focal point and the empty space sit in this layout", "expect": "lazuli-ui-layout-review", "audience": "designer" },
+  { "prompt": "The built page scrolls flat, judge its layout rhythm", "expect": "lazuli-ui-layout-review", "audience": "designer" },
+  { "prompt": "Check that every button on this page has hover, pressed and disabled states", "expect": "lazuli-ui-states-and-system", "audience": "designer" },
+  { "prompt": "Does our button look the same on the home page and the pricing page?", "expect": "lazuli-ui-states-and-system", "audience": "designer" },
+  { "prompt": "Design the loading, empty and error states for this order list", "expect": "lazuli-ui-states-and-system", "audience": "designer" },
+  { "prompt": "I'm a backend developer building our landing page from starter sections. How do I make the layout look less like a template?", "expect": "lazuli-ui-composition", "audience": "developer" }
+]

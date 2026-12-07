@@ -1,0 +1,160 @@
+/*
+  team: who the visitor will see, each person said by what they do for the visitor. The heading, the lede and the way
+  to the full staff list take the first four of twelve columns; the people take the other eight, one ruled row each.
+  A row leads with what the person does, in the display face at the text weight a step above the text, so the
+  sentence reads before the face; at the end of the row a small portrait (the avatar at its large size, the look's
+  own radius) sits beside the name, the role and the days the person is in. The faces stay small and at the row's
+  edge, never a grid of headshots. Type steps on the look's scale (t1 to t4 from 1rem). On a tablet the heading runs
+  over the rows; on a phone each row stacks, the person under what they do.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="team"] {
+  --team-t1: calc(1rem * var(--lz-scale));
+  --team-t2: calc(var(--team-t1) * var(--lz-scale));
+  --team-t3: calc(var(--team-t2) * var(--lz-scale));
+  --team-t4: calc(var(--team-t3) * var(--lz-scale));
+  --team-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --team-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --team-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--team-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="team"] *,
+section[data-piece="team"] *::before,
+section[data-piece="team"] *::after {
+  box-sizing: border-box;
+}
+
+.team__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--team-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.team__head {
+  grid-column: 1 / 5;
+  align-self: start;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.team__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--team-t3), 3vw, var(--team-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.team__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.team__all {
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+.team__people {
+  grid-column: 5 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  min-width: 0;
+}
+
+/* A row: what the person does, then who does it at the row's end. */
+.team__person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  column-gap: calc(1.5 * var(--team-gap));
+  align-items: start;
+  padding-block: calc(1.25 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+.team__does {
+  max-width: 40ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--team-t2);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+.team__who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "face id"
+    "face days";
+  column-gap: var(--lz-space);
+  align-items: start;
+}
+
+.team__who > [data-element="avatar"] {
+  grid-area: face;
+}
+
+.team__id {
+  grid-area: id;
+  display: grid;
+  margin: 0;
+}
+
+.team__name {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.team__role {
+  color: var(--team-quiet);
+}
+
+.team__days {
+  grid-area: days;
+  margin: calc(0.25 * var(--lz-space)) 0 0;
+  color: var(--team-quiet);
+  font-size: 0.9375rem;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+@media (max-width: 64rem) {
+  .team__head,
+  .team__people {
+    grid-column: 1 / -1;
+  }
+
+  .team__title {
+    max-width: 22ch;
+  }
+}
+
+@media (max-width: 40rem) {
+  .team__person {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--lz-space);
+  }
+}

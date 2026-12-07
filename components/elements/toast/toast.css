@@ -1,0 +1,241 @@
+/* Toast. A named region (a section landmark) holding an ordered list that is a polite live region; each toast is a
+   list item, so a toast added to the list is read once without moving focus. A toast is an inverse slab, the ink
+   for its ground and the paper for its words: it floats over content, and the inverse gives it an edge on every
+   depth, the flat looks included (the layered looks add the floating elevation). The region sits by position:
+   sticky at the bottom end of the area it closes (put it last in that area), so at rest it covers nothing and on a
+   long page it stays in view. The mark tells the tone by its shape, as in the field message (data-tone: note,
+   success, warning, alert). toast.js adds a dismiss button to each toast, times out a toast with no action (one
+   with an action stays until dismissed), stops every timer while the pointer is over the region or focus is in it
+   (data-state="paused" on the root) and moves focus on in order when a focused toast leaves.
+   A toast added after load rises and fades in; a dismissed one sinks and fades (data-state="leaving").
+   Below about 22em the action moves to a second row under the message and the dismiss button stays at the top end,
+   so a narrow screen keeps the message on a readable line.
+   The list is polite: news waits for a pause in what is being read. A project announcing an urgent failure (the
+   payment did not go through) may give that one toast role="alert", so it is read at once. */
+[data-element="toast"] {
+  position: sticky;
+  z-index: 3;
+  inset-block-end: var(--lz-space);
+  display: grid;
+  justify-items: end;
+  box-sizing: border-box;
+  inline-size: min(100%, 30rem);
+  margin-block: 0;
+  margin-inline: auto 0;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="toast"][data-form="stack"] > [data-part="stack"] {
+  container-type: inline-size;
+  display: grid;
+  gap: calc(var(--lz-space) * 0.5);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="toast"] [data-part="toast"] {
+  display: grid;
+  grid-template-columns: 1.125em minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.6);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-block: calc(var(--lz-space) * 0.4);
+  padding-inline: calc(var(--lz-space) * 0.9) calc(var(--lz-space) * 0.35);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+  box-shadow: var(--lz-elev-3);
+  line-height: 1.4;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+/* A toast added after load starts a third of a line low and clear; it rises along the spring. */
+@starting-style {
+  [data-element="toast"] [data-part="toast"][data-new] {
+    opacity: 0;
+    translate: 0 0.75em;
+  }
+}
+[data-element="toast"] [data-part="toast"][data-state="leaving"] {
+  opacity: 0;
+  translate: 0 0.75em;
+  pointer-events: none;
+  transition-timing-function: var(--lz-ease-out);
+}
+
+/* Each part keeps its column, so a toast with no mark or no action still lines up. */
+[data-element="toast"] [data-part="toast"] > * {
+  grid-row: 1;
+}
+[data-element="toast"] [data-part="toast"] > [data-part="message"] {
+  grid-column: 2;
+}
+[data-element="toast"] [data-part="toast"] > [data-part="action"] {
+  grid-column: 3;
+}
+[data-element="toast"] [data-part="toast"] > [data-part="close"] {
+  grid-column: 4;
+}
+[data-element="toast"] [data-part="mark"] {
+  grid-column: 1;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="toast"] [data-part$="-mark"],
+[data-element="toast"] [data-part$="-stroke"] {
+  display: none;
+}
+[data-element="toast"] [data-part="toast"]:is(:not([data-tone]), [data-tone="note"]) :is([data-part="note-mark"], [data-part="note-stroke"]),
+[data-element="toast"] [data-part="toast"][data-tone="success"] [data-part="success-mark"],
+[data-element="toast"] [data-part="toast"][data-tone="warning"] :is([data-part="warning-mark"], [data-part="warning-stroke"]),
+[data-element="toast"] [data-part="toast"][data-tone="alert"] :is([data-part="alert-mark"], [data-part="alert-stroke"]) {
+  display: inline;
+}
+[data-element="toast"] :is([data-part="note-mark"], [data-part="warning-mark"], [data-part="alert-mark"]) {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+[data-element="toast"] :is([data-part="note-stroke"], [data-part="warning-stroke"], [data-part="alert-stroke"]) {
+  stroke: var(--lz-ink);
+  stroke-width: 1.9;
+}
+[data-element="toast"] [data-part="success-mark"] {
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+[data-element="toast"] [data-part="message"] {
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.2);
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* The tone in a word (the tone-label slot), read first and hidden from sight (the visually hidden pattern, so it stays in the
+   accessibility tree): the mark shows the tone, this word says it. */
+[data-element="toast"] [data-part="tone-label"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The action: a framed word in the paper, the one thing to do about the news. The dismiss button: a cross, quieter. */
+[data-element="toast"] :is([data-part="action"], [data-part="close"]) {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.75);
+  margin: 0;
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-paper);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="toast"] [data-part="action"] {
+  padding-inline: calc(var(--lz-space) * 0.65);
+  border-color: color-mix(in oklab, var(--lz-paper) 45%, transparent);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  max-inline-size: 12em;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+[data-element="toast"] [data-part="close"] {
+  inline-size: calc(var(--lz-control-h) * 0.75);
+  padding: 0;
+  color: color-mix(in oklab, var(--lz-paper) 78%, var(--lz-ink));
+}
+[data-element="toast"] [data-part="close"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+/* Hover: a tint of the paper on the ink; pressed: a full step more. */
+[data-element="toast"] :is([data-part="action"], [data-part="close"]):hover {
+  border-color: color-mix(in oklab, var(--lz-paper) 70%, transparent);
+  background-color: color-mix(in oklab, var(--lz-paper) 14%, transparent);
+  color: var(--lz-paper);
+}
+[data-element="toast"] :is([data-part="action"], [data-part="close"]):active {
+  background-color: color-mix(in oklab, var(--lz-paper) 28%, transparent);
+}
+[data-element="toast"] :is([data-part="action"], [data-part="close"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-paper);
+  outline-offset: 2px;
+}
+
+/* Narrow: the message takes the width beside the mark, the action goes under it, the dismiss button stays at the top
+   end; mark, first line and dismiss share one center line. */
+@container (inline-size < 22em) {
+  [data-element="toast"] [data-part="toast"] {
+    grid-template-columns: 1.125em minmax(0, 1fr) auto;
+    align-items: start;
+    row-gap: calc(var(--lz-space) * 0.4);
+    padding-block-end: calc(var(--lz-space) * 0.6);
+  }
+  [data-element="toast"] [data-part="toast"] > [data-part="mark"] {
+    margin-block-start: calc((var(--lz-control-h) * 0.75 - 1.125em) / 2);
+  }
+  [data-element="toast"] [data-part="toast"] > [data-part="message"] {
+    margin-block-start: calc((var(--lz-control-h) * 0.75 - 1.4em) / 2);
+    padding-block: 0;
+  }
+  [data-element="toast"] [data-part="toast"] > [data-part="action"] {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: start;
+  }
+  [data-element="toast"] [data-part="toast"] > [data-part="close"] {
+    grid-column: 3;
+  }
+}
+
+/* The cut look where corner-shape is missing: the corners are squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="toast"] :is([data-part="toast"], [data-part="action"], [data-part="close"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: a toast fades in and out over the shortest duration, and does not move. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="toast"] [data-part="toast"] {
+    translate: none !important;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out) !important;
+  }
+  [data-element="toast"] :is([data-part="action"], [data-part="close"]) {
+    transition: none !important;
+  }
+}

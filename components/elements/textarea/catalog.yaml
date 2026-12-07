@@ -1,0 +1,18 @@
+# Synthetic copy for the slots of the textarea, shown by lazuli show-catalog. label names the field; field-id and
+# message-id are the ids of the textarea and its field message (counter-id of the count, in the counter form), one
+# set per field on a page; help shows under it; error replaces help when the text is too short, and names the field
+# and the fix; min and max are the shortest and longest text, in characters. counter is the count with no script;
+# counter-of is the count the script writes ({count} and {max} are filled in); counter-left is read out near the
+# limit ({left} is filled in), and counter-left-one when one character is left.
+label: Notes for the mechanic
+field-id: booking-notes
+message-id: booking-notes-message
+help: Say what you hear or feel, and since when.
+error: Add a few more words to the notes for the mechanic, at least 12 characters.
+min: "12"
+max: "280"
+counter-id: booking-notes-count
+counter: Up to 280 characters
+counter-of: "{count} of {max}"
+counter-left: "{left} characters left"
+counter-left-one: "1 character left"

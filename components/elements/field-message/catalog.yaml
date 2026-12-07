@@ -1,0 +1,6 @@
+# Synthetic copy for the slots of the field message, shown by lazuli show-catalog. The catalog shows it in its invalid
+# state: text names the field and the fix; message-id is its id, which the field's control names in
+# aria-describedby (one per message on a page). Inside a field, the message starts as help and holds the error text
+# in data-error.
+message-id: email-message
+text: Enter an email address like name@example.com, so we can send the booking confirmation.

@@ -1,0 +1,19 @@
+<!-- hero, editorial columns: the headline runs across the top over a rule; under it the captioned picture, the lede and three short paragraphs set in columns stand side by side, as on an opening spread. The picture comes first in the source, so on a phone it follows the headline. -->
+<section data-piece="hero" class="hero hero--editorial-columns" aria-labelledby="hero-title">
+  <div class="hero-editorial">
+    <header class="hero-editorial__head">
+      <p class="hero-editorial__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero-editorial__title" id="hero-title">{{headline}}</h1>
+    </header>
+    <figure data-element="image-frame" data-form="caption" data-ratio="4:3" class="hero-editorial__figure"><div data-part="picture"><img src="{{picture-src}}" alt="{{picture-alt}}" width="{{picture-width}}" height="{{picture-height}}" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{caption}}</span></figcaption></figure>
+    <div class="hero-editorial__lead">
+      <p class="hero-editorial__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+    <div class="hero-editorial__body">
+      <p>{{body-1}}</p>
+      <p>{{body-2}}</p>
+      <p>{{body-3}}</p>
+    </div>
+  </div>
+</section>

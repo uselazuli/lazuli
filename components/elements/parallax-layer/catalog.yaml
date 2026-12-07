@@ -1,0 +1,6 @@
+# Synthetic copy for the slots of the parallax layer, shown by lazuli show-catalog. image-src is a drawing beside this
+# file (wide, about two to one), image-alt says what it shows, caption says where or what it is in one line. As the
+# frame crosses the view the picture drifts slower than the page; at rest and under reduced motion it stands centered.
+image-src: catalog/back-bench.svg
+image-alt: Drawing of a bicycle wheel on the back bench of the workshop, with tool boards on the wall behind it
+caption: The back bench, where every wheel is trued by hand.

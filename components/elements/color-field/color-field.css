@@ -1,0 +1,401 @@
+/* Color field. The well of the inputs family (see text-field.css) holding a real <input type="color"> drawn as a
+   paint chip at its start (a tall square of the color, edged with a hairline of the ink so a pale color reads on the
+   paper and a dark one on the dark ground), then a caption naming the code, the code typed or picked (uppercase, in
+   the look's numerals) and the paint's name, quiet, at the end. Under the well the suggested colors are a row of paint chips (a radio group):
+   hover draws a frame round a chip, pressed sinks it, the checked one is framed in the ink with a check on a paper
+   badge at its corner, popping in on the spring of the look. With no script the browser's own picker is all there
+   is, the code input, its caption and the chips stay out (and the help says only what the swatch does). Form:
+   chips. */
+[data-element="color-field"] {
+  --field-h: var(--lz-control-h);
+  --field-pad: calc(var(--field-h) * 0.3);
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="color-field"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="color-field"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="color-field"] [data-part="label"] {
+  display: block;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The well. Its edges read --field-edge and --field-rule, so a state changes the frame by changing those two. */
+[data-element="color-field"] [data-part="box"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--field-h);
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--field-rule);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  cursor: text;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="color-field"] [data-part="box"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--field-h) / 2));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="color-field"]:dir(rtl) [data-part="box"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="color-field"] [data-part="input"] {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+  margin: 0;
+  padding: 0 var(--field-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration-line: none;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
+  outline: none;
+}
+[data-element="color-field"] [data-part="input"]::placeholder {
+  color: transparent;
+}
+
+/* Hover: the frame steps toward the ink (not on an invalid field: its alert frame stays). */
+[data-element="color-field"] [data-part="box"]:hover:not(:has(> [data-part="input"]:is(:focus, :disabled, [readonly]))):not(:has(> [aria-invalid="true"])) {
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --field-rule: var(--lz-ink);
+}
+/* Focus: the well lifts to the paper, the frame goes to the ink, the writing line is drawn. */
+[data-element="color-field"] [data-part="box"]:has(> [data-part="input"]:focus) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --field-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="color-field"] [data-part="box"]:has(> [data-part="input"]:focus)::after,
+[data-element="color-field"] [data-part="box"]:has(> [aria-invalid="true"])::after {
+  scale: 1 1;
+}
+
+/* Invalid: a heavy start edge (the padding gives back what the edge takes), the frame in the action color, a faint
+   wash, and a wavy line under the value. The words are the field message's. */
+[data-element="color-field"] [data-part="box"]:has(> [aria-invalid="true"]) {
+  --field-edge: var(--field-alert);
+  --field-rule: var(--field-alert);
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+[data-element="color-field"] [data-part="box"]:has(> [aria-invalid="true"]) > :is([data-part="input"], [data-part="label"]) {
+  padding-inline-start: calc(var(--field-pad) - var(--lz-border-w) * 3);
+}
+[data-element="color-field"] [data-part="input"][aria-invalid="true"] {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--lz-action);
+}
+
+/* Disabled: a dashed frame with no well, the label and the value at 45%. */
+[data-element="color-field"]:has([data-part="input"]:disabled) [data-part="label"],
+[data-element="color-field"] [data-part="input"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="color-field"] [data-part="box"]:has(> [data-part="input"]:disabled) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-element="color-field"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+/* Read-only: no frame and no well, only the writing line, dotted: the value reads as printed. A lone line has no
+   corner to round or cut. */
+[data-element="color-field"] [data-part="box"]:has(> [data-part="input"][readonly]) {
+  --field-edge: transparent;
+  --field-rule: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+  border-block-end-style: dotted;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* The cut shape where corner-shape is missing: the well is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="color-field"] [data-part="box"]:not(:has(> [data-part="input"][readonly])) {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+
+/* The label over the well, a short step apart. */
+[data-element="color-field"] > [data-part="label"] {
+  margin-block-end: calc(var(--lz-space) * 0.4);
+}
+/* The paint chip at the start of the well. */
+[data-element="color-field"] [data-part="swatch"] {
+  --chip-h: max(1.5rem, calc(var(--field-h) - var(--lz-border-w) * 3 - 0.5rem));
+  flex: none;
+  box-sizing: border-box;
+  inline-size: calc(var(--chip-h) * 1.3);
+  block-size: var(--chip-h);
+  margin: 0;
+  margin-inline-start: 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+[data-element="color-field"] [data-part="swatch"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+[data-element="color-field"] [data-part="swatch"]::-webkit-color-swatch {
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-ink) 30%, transparent);
+}
+[data-element="color-field"] [data-part="swatch"]::-moz-color-swatch {
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-ink) 30%, transparent);
+}
+[data-element="color-field"] [data-part="swatch"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(1px, var(--lz-border-w));
+}
+[data-element="color-field"] [data-part="swatch"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* The code, uppercase in the look's numerals; with no script it stays out (it could not follow the swatch). */
+[data-element="color-field"] [data-part="input"] {
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* The code's own visible label, a caption in the label voice between the swatch and the code. */
+[data-element="color-field"] [data-part="code-label"] {
+  flex: none;
+  max-inline-size: 40%;
+  padding-inline-start: var(--field-pad);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.75em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: break-word;
+  cursor: text;
+}
+[data-element="color-field"] [data-part="code-label"] + [data-part="input"] {
+  padding-inline-start: calc(var(--field-pad) * 0.5);
+}
+[data-element="color-field"]:has([data-part="swatch"]:disabled) [data-part="code-label"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="color-field"]:not([data-lz-ready]) [data-part="code-label"],
+[data-element="color-field"]:not([data-lz-ready]) [data-part="input"] {
+  display: none;
+}
+/* The paint's name at the end of the well. */
+[data-element="color-field"] [data-part="paint-name"] {
+  flex: none;
+  max-inline-size: 50%;
+  padding-inline-end: var(--field-pad);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.875em;
+  line-height: 1.25;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+[data-element="color-field"] [data-part="paint-name"]:empty {
+  display: none;
+}
+/* A narrow well keeps the swatch, the caption and the whole code; the paint's name steps out (the checked chip under
+   the well still says which paint it is, and the name was never read aloud). */
+[data-element="color-field"] [data-part="box"] {
+  container-type: inline-size;
+}
+@container (max-width: 24rem) {
+  [data-element="color-field"] [data-part="paint-name"] {
+    display: none;
+  }
+}
+
+/* The paint chips under the well. */
+[data-element="color-field"][data-form="chips"] [data-part="chips"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--lz-space) * 0.375);
+  margin-block-start: calc(var(--lz-space) * 0.6);
+}
+[data-element="color-field"] [data-part="chips"]:empty {
+  display: none;
+}
+[data-element="color-field"] [data-part="chip"] {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: max(2rem, calc(var(--field-h) * 0.8));
+  block-size: max(2rem, calc(var(--field-h) * 0.8));
+  margin: 0;
+  padding: calc(var(--lz-border-w) * 2 + 0.125rem);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    scale var(--lz-dur-1) var(--lz-ease-spring);
+}
+[data-element="color-field"] [data-part="paint"] {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: max(calc(var(--lz-radius-s) * 0.7), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  outline: var(--lz-border-w) solid color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  outline-offset: calc(var(--lz-border-w) * -1);
+}
+[data-element="color-field"] [data-part="chip"]:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 60%);
+}
+/* Pressed: the chip sinks, a full step past the hover frame. */
+[data-element="color-field"] [data-part="chip"]:active:not(:disabled) {
+  border-color: var(--lz-ink);
+  scale: 0.9;
+}
+/* Checked: framed in the ink, a check on a paper badge at the end corner (a child of the chip, outside the paint, so
+   the clip of the cut fallback never hides it). */
+[data-element="color-field"] [data-part="chip"][aria-checked="true"] {
+  border-color: var(--lz-ink);
+  border-width: calc(var(--lz-border-w) * 2);
+  padding: calc(var(--lz-border-w) + 0.125rem);
+}
+[data-element="color-field"] [data-part="check"] {
+  position: absolute;
+  inset-block-end: -0.3em;
+  inset-inline-end: -0.3em;
+  display: none;
+  box-sizing: border-box;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  padding: 0.12em;
+  border: var(--lz-border-w) solid var(--lz-ink);
+  border-radius: 50%;
+  background-color: var(--lz-paper);
+  fill: none;
+  stroke: var(--lz-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    scale var(--lz-dur-2) var(--lz-ease-spring),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="color-field"] [data-part="chip"][aria-checked="true"] [data-part="check"] {
+  display: block;
+  scale: 1;
+  opacity: 1;
+}
+@starting-style {
+  [data-element="color-field"] [data-part="chip"][aria-checked="true"] [data-part="check"] {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+[data-element="color-field"] [data-part="chip"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(1px, var(--lz-border-w));
+}
+[data-element="color-field"] [data-part="chip"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The cut shape where corner-shape is missing: the paints are clipped to the bevel (their hairline is an inset
+   outline, inside the clip); the chip frames and the swatch are squared, so no frame or ring is clipped. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="color-field"] :is([data-part="chip"], [data-part="swatch"]) {
+      border-radius: 0;
+    }
+    [data-element="color-field"] [data-part="swatch"]::-webkit-color-swatch {
+      border-radius: 0;
+    }
+    [data-element="color-field"] [data-part="swatch"]::-moz-color-swatch {
+      border-radius: 0;
+    }
+    [data-element="color-field"] [data-part="paint"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Reduced motion: the line, the chips and the check change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="color-field"] [data-part="box"],
+  [data-element="color-field"] [data-part="box"]::after,
+  [data-element="color-field"] [data-part="label"],
+  [data-element="color-field"] [data-part="chip"],
+  [data-element="color-field"] [data-part="check"] {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,71 @@
+/* Typewriter. One sentence, set as a lead in the text face (where typing is most at home: in a mono look it is the
+   face's own voice), that types itself in once, letter by letter, the first time it comes into view from below. A
+   thin caret of the Brand action rides the last typed letter and leaves when the line is done; it never blinks.
+   The real sentence never leaves the page: while it types (data-state="typing") it is only painted clear, and a
+   copy hidden from assistive technology draws the typed letters over it, with the letters still to come in place but
+   unseen, so the lines break exactly as at rest and nothing jumps. At rest, with no script, under reduced motion, on
+   the still look and in print the sentence is simply there. Sizes s, m and l step the type along the look's scale. */
+[data-element="typewriter"] {
+  --typewriter-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  position: relative;
+  box-sizing: border-box;
+  max-inline-size: min(100%, 32ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: var(--typewriter-size);
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.35;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+[data-element="typewriter"][data-form="line"] {
+  letter-spacing: 0em;
+}
+[data-element="typewriter"][data-size="s"] {
+  --typewriter-size: calc(1rem * var(--lz-scale));
+  max-inline-size: min(100%, 38ch);
+}
+[data-element="typewriter"][data-size="l"] {
+  --typewriter-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 26ch);
+  line-height: 1.25;
+}
+[data-element="typewriter"][data-state="typing"] > [data-part="text"] {
+  color: transparent;
+}
+[data-element="typewriter"] [data-part="typed"] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-element="typewriter"] [data-part="rest"] {
+  color: transparent;
+}
+/* The caret: an empty inline box between two letters (so it adds no break), with a bar drawn from it. */
+[data-element="typewriter"] [data-part="caret"] {
+  position: relative;
+}
+[data-element="typewriter"] [data-part="caret"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.08em;
+  inset-inline-start: 0.04em;
+  inline-size: max(2px, calc(var(--lz-border-w) * 2));
+  background: var(--lz-action);
+}
+@media print {
+  [data-element="typewriter"][data-state="typing"] > [data-part="text"] {
+    color: var(--lz-ink);
+  }
+  [data-element="typewriter"] [data-part="typed"] {
+    display: none;
+  }
+}
+/* Forced colors paint the clear sentence in the system ink, so the typed copy goes and the sentence shows once. */
+@media (forced-colors: active) {
+  [data-element="typewriter"] [data-part="typed"] {
+    display: none;
+  }
+}

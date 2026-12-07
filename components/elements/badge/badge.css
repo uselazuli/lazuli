@@ -1,0 +1,129 @@
+/* Badge. A small mark of state set in the line of text it belongs to (em: it follows the text size around it).
+   status: a label with a mark whose shape tells the tone, the vocabulary the callout and the field message speak
+   (note: a disc; success: a check; warning: a triangle; alert: a diamond), so the tone never rests on color. The
+   words stay in the ink; warning and alert pull the mark toward the action color, alert also its edge and a faint
+   wash. data-tone on the root (a missing or empty tone is a note). The corners are the look's small radius.
+   count: the number in the look's numerals on the action fill with a round end; the number itself is hidden from
+   assistive technology and the label (the number with its unit) is read in its place.
+   dot: a dot of the action color with a paper halo, so it stays apart from what it sits on (an avatar, an icon), and
+   a hidden name read in its place. */
+[data-element="badge"] {
+  --badge-mark: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+/* Read by assistive technology, not drawn. */
+[data-element="badge"] > [data-part="label"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Status. */
+[data-element="badge"][data-form="status"] {
+  padding-block: 0.3em;
+  padding-inline: 0.5em 0.65em;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+}
+[data-element="badge"] > [data-part="mark"] {
+  flex: none;
+  inline-size: 0.85em;
+  block-size: 0.85em;
+  overflow: visible;
+  color: var(--badge-mark);
+  fill: currentColor;
+  stroke: none;
+}
+[data-element="badge"] [data-part$="-mark"] {
+  display: none;
+}
+[data-element="badge"]:is(:not([data-tone]), [data-tone=""], [data-tone="note"]) [data-part="note-mark"],
+[data-element="badge"][data-tone="success"] [data-part="success-mark"],
+[data-element="badge"][data-tone="warning"] [data-part="warning-mark"],
+[data-element="badge"][data-tone="alert"] [data-part="alert-mark"] {
+  display: inline;
+}
+[data-element="badge"] [data-part="success-mark"] {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="badge"] [data-part="warning-mark"] {
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+[data-element="badge"] > [data-part="text"] {
+  min-inline-size: 0;
+}
+[data-element="badge"]:is([data-tone="warning"], [data-tone="alert"]) {
+  --badge-mark: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+}
+[data-element="badge"][data-form="status"][data-tone="alert"] {
+  border-color: color-mix(in oklab, var(--badge-mark) 55%, transparent);
+  background-color: color-mix(in oklab, var(--lz-surface-1) 92%, var(--lz-action));
+}
+
+/* Count. */
+[data-element="badge"][data-form="count"] {
+  justify-content: center;
+  min-inline-size: 1.75em;
+  min-block-size: 1.75em;
+  padding-inline: 0.5em;
+  /* On the cut look a small part takes half the chamfer (as the fab's icon tile does), so a one-figure count stays a
+     square with cut corners instead of an octagon. */
+  border-radius: max(var(--lz-radius-pill), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Dot. */
+[data-element="badge"][data-form="dot"] {
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  /* No chamfer: on the cut look a bevelled dot would turn into the alert diamond, so it stays square. */
+  border-radius: var(--lz-radius-pill);
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  box-shadow: 0 0 0 calc(var(--lz-border-w) * 2) var(--lz-paper);
+}
+
+/* The cut look where corner-shape is missing: badges are small, so they are squared instead of clipped. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="badge"][data-form] {
+      border-radius: 0;
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Synthetic copy for the slots of the dropzone, shown by lazuli show-catalog. title says what to drop; choose is the
+# words that open the file chooser; together they name the file input. title-plain takes their place with no script,
+# where only the browser's own file input works (a drop lands on it alone, not on the zone), so it asks to choose. field-id and message-id are the ids of the
+# input and of its field message; help says which files are taken; error replaces it when a file was refused, and
+# names the fix; name is the form name of the files; accept lists the types taken (MIME types or extensions, comma
+# separated, as the accept attribute); max-mb is the largest file in megabytes; files-label names the list of
+# chosen files; remove starts the name of each file's remove key ("Remove chain.jpg"); added and removed start what
+# the status says when files are added or one is removed.
+title: Drop photos of the problem here
+choose: or choose them from your device
+title-plain: Choose photos of the problem
+field-id: repair-photos
+message-id: repair-photos-message
+help: JPG or PNG, up to 10 MB each. A close-up and one of the whole bike help most.
+error: That file was not added. Use JPG or PNG photos of 10 MB or less.
+name: photos
+accept: "image/jpeg,image/png"
+max-mb: "10"
+files-label: Photos to send
+remove: Remove
+added: "Added:"
+removed: "Removed:"

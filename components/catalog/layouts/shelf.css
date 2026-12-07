@@ -1,0 +1,118 @@
+/*
+  catalog, the shelf: the heading and the lede over a shelf of bags. The shelf is a grid of columns at least as wide
+  as a bag needs, so the row holds three, four or two by the width it has and one bag never stretches across it.
+  Each bag stands on its drawing, square, then its name in the display face, where it comes from, its roast in the
+  label voice, its price for the bag in lining tabular figures and its stock in words, the words of a bag that is out
+  in the quiet ink. A line over the shelf says how many coffees show; the pages follow the shelf.
+*/
+[data-layout="shelf"] .cat-shelf__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cat-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="shelf"] .cat-shelf__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="shelf"] .cat-shelf__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cat-t2), 3vw, var(--cat-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="shelf"] .cat-shelf__lede {
+  grid-column: 8 / -1;
+  max-width: 44ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="shelf"] .cat-shelf__count,
+[data-layout="shelf"] .cat-shelf__items,
+[data-layout="shelf"] .cat-shelf__empty,
+[data-layout="shelf"] .cat-shelf__pages {
+  grid-column: 1 / -1;
+}
+
+[data-layout="shelf"] .cat-shelf__count {
+  margin: 0;
+  padding-bottom: calc(0.5 * var(--lz-space));
+  border-bottom: calc(2 * var(--cat-rule)) solid var(--lz-ink);
+  color: var(--cat-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="shelf"] .cat-shelf__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  column-gap: var(--cat-gap);
+  row-gap: calc(2.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="shelf"] .cat-shelf__item {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.25 * var(--lz-space));
+  max-width: 24rem;
+}
+
+[data-layout="shelf"] .cat-shelf__picture {
+  margin: 0 0 calc(0.5 * var(--lz-space));
+}
+
+[data-layout="shelf"] .cat-shelf__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cat-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="shelf"] .cat-shelf__from {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="shelf"] .cat-shelf__roast {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+}
+
+section[data-layout="shelf"] .cat-shelf__price[data-element="price"] {
+  --price-figure: var(--cat-t2);
+  margin-top: calc(0.25 * var(--lz-space));
+}
+
+[data-layout="shelf"] .cat-shelf__stock {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+[data-layout="shelf"] .cat-shelf__stock[data-stock="out"] {
+  color: var(--cat-quiet);
+}
+
+[data-layout="shelf"] .cat-shelf__pages {
+  justify-self: start;
+}

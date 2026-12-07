@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the list item, shown by lazuli show-catalog. glyph picks the drawn feature icon at
+# its start (clock, shield or route); title names the row and detail adds one line under it; meta is a short value
+# at its end (a day and time, a price). link: the title links to href and the whole row is its hit area. In a link row only
+# the title, the glyph and the chevron follow the link; the supporting line and the value stay plain, selectable text,
+# so a click on them does not open the link. The row goes inside each li of the project's own ul or ol (the list keeps
+# its list semantics; the row adds none).
+glyph: route
+title: Pick-up from your door
+detail: "We collect the bike in the morning and bring it back the same evening."
+meta: "$12"
+href: "#pick-up"

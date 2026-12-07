@@ -1,0 +1,32 @@
+<!-- offer-equals: the plans side by side as equals. No plan is recommended and no action leads: each plan has the same frame and the same outline button. Old price, new price and discount must still agree. -->
+<section data-piece="offer" class="offer offer--equals" aria-labelledby="offer-title">
+  <div class="offer__frame">
+    <div class="offer__head">
+      <p class="offer__eyebrow">{{eyebrow}}</p>
+      <h2 class="offer__title" id="offer-title">{{headline}}</h2>
+    </div>
+    <ul class="offer__row">
+      <li class="offer__plan">
+        <h3 class="offer__name">{{plan-1-name}}</h3>
+        <p class="offer__price"><span class="offer__now">{{plan-1-price}}</span></p>
+        <p class="offer__plan-covers">{{plan-1-covers}}</p>
+        <a class="offer__plan-action" href="{{plan-1-action-href}}">{{plan-1-action-label}}</a>
+      </li>
+      <li class="offer__plan">
+        <h3 class="offer__name">{{plan-2-name}}</h3>
+        <p class="offer__price">
+          <span class="offer__now">{{plan-2-price}}</span>
+          <span class="offer__deal"><span class="offer__hidden">{{was-label}} </span><s class="offer__was">{{plan-2-old-price}}</s> <span class="offer__off">{{plan-2-discount}}</span></span>
+        </p>
+        <p class="offer__plan-covers">{{plan-2-covers}}</p>
+        <a class="offer__plan-action" href="{{plan-2-action-href}}">{{plan-2-action-label}}</a>
+      </li>
+      <li class="offer__plan">
+        <h3 class="offer__name">{{plan-3-name}}</h3>
+        <p class="offer__price"><span class="offer__now">{{plan-3-price}}</span></p>
+        <p class="offer__plan-covers">{{plan-3-covers}}</p>
+        <a class="offer__plan-action" href="{{plan-3-action-href}}">{{plan-3-action-label}}</a>
+      </li>
+    </ul>
+  </div>
+</section>

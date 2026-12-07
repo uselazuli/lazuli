@@ -1,0 +1,268 @@
+/*
+  footer: the shops first. A footer is where people look for an address and an opening time, so the name and one
+  sentence that signs the page off open it, and the three shops follow as ruled rows that share one grid (the name
+  in the display face, where it is, when it is open, the way there), each column lined up down the rows. Then the
+  other destinations as three short lines, each led by its label, with the ways to reach a person beside them behind
+  a rule, and the legal line with the way back to the top along the foot. No column of equal links leads it.
+  Below 48rem a shop's row stacks its parts and the label of each group goes above its links.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="footer"] {
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="footer"] *,
+section[data-piece="footer"] *::before,
+section[data-piece="footer"] *::after {
+  box-sizing: border-box;
+}
+
+.footer__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(calc(3 * var(--lz-space)), 6vw, calc(5 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space))) calc(1.5 * var(--lz-space));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.footer__sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: calc(3 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+}
+
+.footer__name {
+  justify-self: start;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 3vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+.footer__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+.footer__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+.footer__name:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+.footer__line {
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.footer__label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.footer__label {
+  margin-block: calc(2.5 * var(--lz-space)) calc(0.5 * var(--lz-space));
+}
+
+.footer__shops {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1.1fr) minmax(0, 1.7fr) minmax(0, 1.5fr) max-content;
+  column-gap: calc(2 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  border-block-start: calc(2 * max(1px, var(--lz-border-w))) solid var(--lz-ink);
+  list-style: none;
+}
+
+.footer__shop {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: var(--lz-space);
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.footer__shop > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer__shop-name {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+}
+
+.footer__shop-hours {
+  font-variant-numeric: var(--lz-numerals);
+}
+
+.footer__more {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: calc(3 * var(--lz-space));
+  row-gap: calc(2 * var(--lz-space));
+  margin-block-start: calc(2.5 * var(--lz-space));
+}
+
+.footer__groups {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+.footer__group {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: calc(1.5 * var(--lz-space));
+}
+
+.footer__group-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.footer__group ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__contact {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.375 * var(--lz-space));
+  min-width: 0;
+  font-style: normal;
+}
+
+.footer__contact > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.footer__contact-title {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.footer__contact-note {
+  max-width: 34ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.footer__contact {
+  padding-inline-start: calc(1.5 * var(--lz-space));
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  font-size: 0.875rem;
+}
+
+.footer__company {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+.footer__policies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__legal {
+  margin-block-start: calc(3 * var(--lz-space));
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+@media (max-width: 48rem) {
+  .footer__shops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__shop {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(0.25 * var(--lz-space));
+  }
+
+  .footer__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__contact {
+    padding-block-start: calc(1.5 * var(--lz-space));
+    padding-inline-start: 0;
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+    border-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__name {
+    transition: none;
+  }
+}

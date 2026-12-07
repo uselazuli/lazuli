@@ -1,0 +1,20 @@
+<!-- team, directory: the whole staff in one table, one row a person, that sorts by any column, so a list of hundreds stays usable: by surname to find a name, by role to see every nurse, by the first day of the week someone is in. Each row says what the person does for the visitor. The heading, the lede and the way to reach anyone not listed sit over the table. -->
+<section data-piece="team" data-layout="directory" class="team-dir" aria-labelledby="team-dir-title">
+  <div class="team-dir__frame">
+    <div class="team-dir__head">
+      <h2 class="team-dir__title" id="team-dir-title">{{dir-title}}</h2>
+      <p class="team-dir__lede">{{dir-lede}}</p>
+    </div>
+    <div data-element="table" data-form="sort" data-size="m" data-sort-rising="{{sort-rising}}" data-sort-falling="{{sort-falling}}" data-sort-status="{{sort-status}}" class="team-dir__table"><div data-part="scroll" role="region" aria-labelledby="{{caption-id}}"><table><caption data-sort-note="{{sort-note}}"><span id="{{caption-id}}">{{caption}}</span></caption><thead><tr><th scope="col" data-sort aria-sort="ascending">{{col-name}}</th><th scope="col" data-sort>{{col-role}}</th><th scope="col">{{col-does}}</th><th scope="col" data-sort>{{col-days}}</th></tr></thead><tbody data-people>
+          <tr><th scope="row" data-value="{{person-8-sort}}">{{person-8-name}}</th><td>{{person-8-role}}</td><td>{{person-8-does}}</td><td data-value="{{person-8-day}}">{{person-8-days}}</td></tr>
+          <tr><th scope="row" data-value="{{person-7-sort}}">{{person-7-name}}</th><td>{{person-7-role}}</td><td>{{person-7-does}}</td><td data-value="{{person-7-day}}">{{person-7-days}}</td></tr>
+          <tr><th scope="row" data-value="{{person-4-sort}}">{{person-4-name}}</th><td>{{person-4-role}}</td><td>{{person-4-does}}</td><td data-value="{{person-4-day}}">{{person-4-days}}</td></tr>
+          <tr><th scope="row" data-value="{{person-5-sort}}">{{person-5-name}}</th><td>{{person-5-role}}</td><td>{{person-5-does}}</td><td data-value="{{person-5-day}}">{{person-5-days}}</td></tr>
+          <tr><th scope="row" data-value="{{person-6-sort}}">{{person-6-name}}</th><td>{{person-6-role}}</td><td>{{person-6-does}}</td><td data-value="{{person-6-day}}">{{person-6-days}}</td></tr>
+          <tr><th scope="row" data-value="{{person-1-sort}}">{{person-1-name}}</th><td>{{person-1-role}}</td><td>{{person-1-does}}</td><td data-value="{{person-1-day}}">{{person-1-days}}</td></tr>
+          <tr><th scope="row" data-value="{{person-3-sort}}">{{person-3-name}}</th><td>{{person-3-role}}</td><td>{{person-3-does}}</td><td data-value="{{person-3-day}}">{{person-3-days}}</td></tr>
+          <tr><th scope="row" data-value="{{person-2-sort}}">{{person-2-name}}</th><td>{{person-2-role}}</td><td>{{person-2-does}}</td><td data-value="{{person-2-day}}">{{person-2-days}}</td></tr>
+        </tbody></table></div></div>
+    <p class="team-dir__missing">{{dir-missing}} <a data-element="link" data-form="underline" href="{{reception-href}}">{{reception-text}}</a></p>
+  </div>
+</section>

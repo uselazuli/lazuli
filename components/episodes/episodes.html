@@ -1,0 +1,30 @@
+<!-- episodes: a podcast. The newest episode leads with its number set large, its title, its guest and a sentence on what it covers, the length and the day it came out in time elements, and one button that plays it: a link to the episode, so nothing plays until the person asks. Under it the earlier episodes stand in a list, each row its number, title and guest, day and length, and a link that plays it. A line shows in place of the list when there is no earlier episode, and a link to the feed closes the band. -->
+<section data-piece="episodes" class="eps" aria-labelledby="episodes-title">
+  <div class="eps__frame">
+    <div class="eps__head">
+      <h2 class="eps__title" id="episodes-title">{{headline}}</h2>
+      <p class="eps__lede">{{lede}}</p>
+    </div>
+    <div class="eps__body">
+      <article class="eps__latest" aria-labelledby="eps-latest-name">
+        <p class="eps__latest-number"><span class="eps__latest-label">{{latest-label}}</span> <data value="{{e-1-number}}">{{e-1-number}}</data></p>
+        <div class="eps__latest-words">
+          <h3 class="eps__latest-name" id="eps-latest-name">{{e-1-title}}</h3>
+          <p class="eps__latest-guest">{{e-1-guest}}</p>
+          <p class="eps__about">{{e-1-about}}</p>
+          <div class="eps__listen"><a data-element="button" data-form="solid" data-size="l" href="{{e-1-href}}" data-primary><span data-part="label">{{e-1-play}}</span><span data-part="busy" aria-hidden="true"></span></a><p class="eps__when"><time datetime="{{e-1-duration}}">{{e-1-length}}</time> <time datetime="{{e-1-date}}">{{e-1-day}}</time></p></div>
+        </div>
+      </article>
+      <h3 class="eps__earlier">{{earlier-title}}</h3>
+      <ol class="eps__list" role="list">
+        <li class="eps__item"><article class="eps__episode"><p class="eps__number"><data value="{{e-2-number}}">{{e-2-number}}</data></p><div class="eps__words"><h4 class="eps__name">{{e-2-title}}</h4><p class="eps__guest">{{e-2-guest}}</p></div><p class="eps__when"><time datetime="{{e-2-date}}">{{e-2-day}}</time> <time datetime="{{e-2-duration}}">{{e-2-length}}</time></p><p class="eps__play"><a data-element="link" data-form="underline" href="{{e-2-href}}">{{e-2-play}}</a></p></article></li>
+        <li class="eps__item"><article class="eps__episode"><p class="eps__number"><data value="{{e-3-number}}">{{e-3-number}}</data></p><div class="eps__words"><h4 class="eps__name">{{e-3-title}}</h4><p class="eps__guest">{{e-3-guest}}</p></div><p class="eps__when"><time datetime="{{e-3-date}}">{{e-3-day}}</time> <time datetime="{{e-3-duration}}">{{e-3-length}}</time></p><p class="eps__play"><a data-element="link" data-form="underline" href="{{e-3-href}}">{{e-3-play}}</a></p></article></li>
+        <li class="eps__item"><article class="eps__episode"><p class="eps__number"><data value="{{e-4-number}}">{{e-4-number}}</data></p><div class="eps__words"><h4 class="eps__name">{{e-4-title}}</h4><p class="eps__guest">{{e-4-guest}}</p></div><p class="eps__when"><time datetime="{{e-4-date}}">{{e-4-day}}</time> <time datetime="{{e-4-duration}}">{{e-4-length}}</time></p><p class="eps__play"><a data-element="link" data-form="underline" href="{{e-4-href}}">{{e-4-play}}</a></p></article></li>
+        <li class="eps__item"><article class="eps__episode"><p class="eps__number"><data value="{{e-5-number}}">{{e-5-number}}</data></p><div class="eps__words"><h4 class="eps__name">{{e-5-title}}</h4><p class="eps__guest">{{e-5-guest}}</p></div><p class="eps__when"><time datetime="{{e-5-date}}">{{e-5-day}}</time> <time datetime="{{e-5-duration}}">{{e-5-length}}</time></p><p class="eps__play"><a data-element="link" data-form="underline" href="{{e-5-href}}">{{e-5-play}}</a></p></article></li>
+        <li class="eps__item"><article class="eps__episode"><p class="eps__number"><data value="{{e-6-number}}">{{e-6-number}}</data></p><div class="eps__words"><h4 class="eps__name">{{e-6-title}}</h4><p class="eps__guest">{{e-6-guest}}</p></div><p class="eps__when"><time datetime="{{e-6-date}}">{{e-6-day}}</time> <time datetime="{{e-6-duration}}">{{e-6-length}}</time></p><p class="eps__play"><a data-element="link" data-form="underline" href="{{e-6-href}}">{{e-6-play}}</a></p></article></li>
+      </ol>
+      <p class="eps__empty">{{empty}}</p>
+      <p class="eps__foot"><a data-element="link" data-form="underline" href="{{feed-href}}">{{feed}}</a></p>
+    </div>
+  </div>
+</section>

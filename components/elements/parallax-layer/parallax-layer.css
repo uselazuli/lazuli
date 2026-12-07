@@ -1,0 +1,96 @@
+/* Parallax layer. A picture in a frame that drifts slower than the page while the frame crosses the view, so the
+   picture seems to sit a little behind the page. The picture is cut larger than its frame (an eighth more above and
+   below), so no edge of it ever shows, and it moves only along the block axis, flat: no perspective, no turn. The
+   drift is scroll-driven CSS (a view timeline on the frame), so it has no duration and needs no script; a browser with
+   no scroll timelines, reduced motion and the still look keep the picture at rest, centered. The frame takes the large
+   radius with the corner shape of the look and the second surface step while the picture loads; the caption sits
+   under it in the text face, after a short rule of the line color. */
+[data-element="parallax-layer"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 56rem;
+  margin: 0;
+}
+[data-element="parallax-layer"][data-form="frame"] [data-part="frame"] {
+  aspect-ratio: 16 / 9;
+}
+[data-element="parallax-layer"] [data-part="frame"] {
+  position: relative;
+  overflow: hidden;
+  background: var(--lz-surface-2);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  box-shadow: var(--lz-elev-1);
+  view-timeline-name: --parallax-layer-frame;
+}
+[data-element="parallax-layer"] [data-part="layer"] {
+  position: absolute;
+  inset-block: -12.5%;
+  inset-inline: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 125%;
+  max-inline-size: none;
+  object-fit: cover;
+}
+@supports (animation-timeline: view()) {
+  [data-element="parallax-layer"] [data-part="layer"] {
+    animation: parallax-layer-drift linear both;
+    animation-timeline: --parallax-layer-frame;
+    animation-range: cover 0% cover 100%;
+  }
+}
+/* Over the frame's whole crossing of the view the picture travels 18% of its own height, 9% each way from center:
+   within the tenth of its height (an eighth of the frame's) it overhangs the frame on each side, so no edge shows. It
+   sits high while the frame is low in the view and low once the frame is high, so it lags the page. */
+@keyframes parallax-layer-drift {
+  from {
+    transform: translateY(-9%);
+  }
+  to {
+    transform: translateY(9%);
+  }
+}
+[data-element="parallax-layer"] [data-part="caption"] {
+  display: flex;
+  align-items: baseline;
+  column-gap: calc(var(--lz-space) * 0.75);
+  max-inline-size: var(--lz-measure);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+[data-element="parallax-layer"] [data-part="caption"]::before {
+  content: "";
+  flex: none;
+  inline-size: calc(var(--lz-space) * 1.5);
+  block-size: max(1px, var(--lz-border-w));
+  align-self: center;
+  background: var(--lz-line);
+}
+:root[data-lz-motion="still"] [data-element="parallax-layer"] [data-part="layer"] {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="parallax-layer"] [data-part="layer"] {
+    animation: none;
+  }
+}
+/* The cut look where corner-shape is missing: the frame is clipped to the chamfer (it has no edge line to lose). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="parallax-layer"] [data-part="frame"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+@media (forced-colors: active) {
+  [data-element="parallax-layer"] [data-part="caption"]::before {
+    background: CanvasText;
+  }
+}

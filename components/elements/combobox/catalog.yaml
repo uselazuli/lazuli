@@ -1,0 +1,23 @@
+# Synthetic copy for the slots of the combobox, shown by lazuli show-catalog. label names the field; field-id,
+# message-id and list-id are the ids of the input, of its field message and of its list of suggestions, one set per
+# field on a page; help shows under it; error replaces help when the text is too short (minlength), and names the
+# field and the fix; empty is said and shown when nothing in the list matches what was typed; count is said a moment
+# after typing when some options match ({n} is their number); option-1 to option-8
+# are the suggestions. The person may also type a value that is not in the list.
+label: Part
+field-id: repair-part
+message-id: repair-part-message
+list-id: repair-part-list
+help: Start typing to pick a part we stock, or describe your own.
+error: Name the part in 3 or more letters, like brake pads.
+minlength: "3"
+empty: No part by that name. Describe it and we will order it in.
+count: "Parts that match: {n}"
+option-1: Brake pads, disc
+option-2: Brake pads, rim
+option-3: Brake cable
+option-4: Chain, 11-speed
+option-5: Chain, 12-speed
+option-6: Inner tube, 700c
+option-7: Inner tube, 29 inch
+option-8: Tubeless sealant

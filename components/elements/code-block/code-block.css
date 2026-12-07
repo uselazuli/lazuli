@@ -1,0 +1,235 @@
+/* Code block. A reading surface for code. A bar names the file in the label voice and its language more quietly,
+   with the copy button (the copy-button element, size s) at its end; the code sits on a sheet in the code font
+   (--lz-font-code: the Brand Font with (code), else ui-monospace, monospace) with faint ruled bands every
+   other line and a start rule in the action color, like a job sheet, in place of the dark editor window with colored
+   dots. Color is kept for meaning: there is no syntax theme. Code does not wrap: the sheet scrolls sideways and takes
+   keyboard focus so the keyboard can scroll it. code-block.js keeps the copy button's (visually hidden) value equal
+   to the code shown, and selects the code shown when the browser refuses to copy.
+   tabs: the WAI-ARIA tabs pattern (the tabs element comes later; this is the same pattern, inside the block). The
+   versions are role=tab buttons in the bar; the selected one is pulled onto the sheet's own color with a short action
+   bar on its top edge, the others stay in the bar. With no script every panel shows, each under its own caption,
+   and the tab row is not drawn (a tab that cannot switch would mislead); each panel may name its language over its
+   code (left empty, the line goes). The copy button and the tab row only show once their scripts run: a button
+   that cannot copy would mislead too. */
+[data-element="code-block"] {
+  --cb-line: color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  --cb-band: color-mix(in oklab, var(--lz-ink) 4%, transparent);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 6));
+  container-type: inline-size;
+  overflow: clip;
+  border: var(--lz-border-w) solid var(--cb-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* The bar. Its line is an inset shadow, so the selected tab can stand over it. */
+[data-element="code-block"] > [data-part="bar"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.75);
+  row-gap: calc(var(--lz-space) * 0.25);
+  min-block-size: calc(var(--lz-control-h) * 1.1);
+  padding-inline: var(--lz-space) calc(var(--lz-space) * 0.375);
+  padding-block: calc(var(--lz-space) * 0.25);
+  background-color: var(--lz-surface-1);
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-line);
+}
+[data-element="code-block"] [data-part="file"] {
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="code-block"] [data-part="lang"] {
+  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-surface-1));
+  font-size: 0.8125rem;
+}
+/* The copy button: at the end of the bar, its value kept for copying but not drawn. */
+[data-element="code-block"] [data-element="copy-button"] {
+  min-inline-size: 0;
+  margin-inline-start: auto;
+}
+[data-element="code-block"] [data-element="copy-button"] > button {
+  overflow-wrap: anywhere;
+}
+[data-element="code-block"] [data-element="copy-button"] > [data-part="value"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}
+
+/* The sheet. */
+[data-element="code-block"] [data-part="sheet"] {
+  margin: 0;
+  padding: calc(var(--lz-space) * 0.875) var(--lz-space) calc(var(--lz-space) * 0.875) calc(var(--lz-space) * 1.25);
+  direction: ltr;
+  text-align: left;
+  font-family: var(--lz-font-code);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  tab-size: 2;
+  white-space: pre;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 1lh, var(--cb-band) 1lh 2lh);
+  background-origin: content-box;
+  background-clip: border-box;
+  background-attachment: local;
+  box-shadow: inset calc(var(--lz-border-w) * 2) 0 0 var(--lz-action);
+}
+[data-element="code-block"] [data-part="sheet"] > code {
+  font-family: inherit;
+  font-size: inherit;
+}
+[data-element="code-block"][data-form="copy"] > [data-part="sheet"],
+[data-element="code-block"][data-form="tabs"] [data-part="panel"] {
+  overflow-x: auto;
+}
+[data-element="code-block"][data-form="tabs"] [data-part="panel"] > [data-part="sheet"] {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  box-sizing: border-box;
+}
+/* Focus on the scrolling sheet (or panel): the ring inside the frame, which clips. */
+[data-element="code-block"] :is([data-part="sheet"], [data-part="panel"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* tabs. */
+[data-element="code-block"][data-form="tabs"] > [data-part="bar"] {
+  padding-inline-start: 0;
+  padding-block: 0;
+}
+[data-element="code-block"] [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+}
+[data-element="code-block"]:not([data-lz-ready]) [role="tablist"],
+[data-element="code-block"][data-form="tabs"]:not([data-lz-ready]) > [data-part="bar"],
+[data-element="code-block"] [data-element="copy-button"]:not([data-lz-ready]) {
+  display: none;
+}
+[data-element="code-block"] [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 1.1);
+  margin: 0;
+  padding-inline: var(--lz-space);
+  border: 0;
+  border-inline-end: var(--lz-border-w) solid var(--cb-line);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-surface-1));
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Hover: the ink and a surface step; pressed: a full step past it. */
+[data-element="code-block"] [role="tab"]:hover {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="code-block"] [role="tab"]:active {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 10%);
+  color: var(--lz-ink);
+}
+/* Selected: on the sheet's own color, over the bar's line, with the action bar on its top edge. */
+[data-element="code-block"] [role="tab"][aria-selected="true"] {
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: inset 0 calc(var(--lz-border-w) * 3) 0 var(--lz-action);
+}
+/* The selected tab still answers the pointer: a faint ink wash on hover, a full step past it pressed. */
+[data-element="code-block"] [role="tab"][aria-selected="true"]:hover {
+  background-color: color-mix(in oklab, var(--lz-paper), var(--lz-ink) 5%);
+}
+[data-element="code-block"] [role="tab"][aria-selected="true"]:active {
+  background-color: color-mix(in oklab, var(--lz-paper), var(--lz-ink) 14%);
+}
+[data-element="code-block"] [role="tab"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+[data-element="code-block"] [role="tabpanel"][hidden] {
+  display: none;
+}
+/* With no script: each panel under its caption. */
+[data-element="code-block"] [data-part="caption"] {
+  display: block;
+  margin: 0;
+  padding: calc(var(--lz-space) * 0.5) var(--lz-space) 0;
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="code-block"] [data-part="panel"] + [data-part="panel"] {
+  border-block-start: var(--lz-border-w) solid var(--cb-line);
+}
+[data-element="code-block"] [data-part="caption"] > [data-part="lang"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-surface-1));
+  font-weight: var(--lz-weight-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+[data-element="code-block"] [data-part="caption"] > [data-part="lang"]:empty {
+  display: none;
+}
+/* With the tabs drawn, the file name is on the tab: the caption keeps only the language, at the panel's end. */
+[data-element="code-block"][data-lz-ready] [data-part="caption"] > [data-part="name"] {
+  display: none;
+}
+[data-element="code-block"][data-lz-ready] [data-part="caption"] {
+  text-align: end;
+}
+[data-element="code-block"][data-lz-ready] [data-part="caption"]:has(> [data-part="lang"]:empty) {
+  display: none;
+}
+
+/* The cut shape where corner-shape is missing: the frame is clipped to the bevel; the focus rings are inside. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="code-block"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Reduced motion: a tab changes at once. */
+/* Forced colors drop the selected tab's sheet and its top bar (a shadow): it takes the system Highlight edge and
+   text instead. */
+@media (forced-colors: active) {
+  [data-element="code-block"] [role="tab"][aria-selected="true"] {
+    border-block-start: calc(var(--lz-border-w) * 3) solid Highlight;
+    color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="code-block"] [role="tab"] {
+    transition: none !important;
+  }
+}

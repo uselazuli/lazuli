@@ -1,0 +1,17 @@
+kind: element
+id: mobile-menu
+name: Mobile menu
+family: navigation
+rules: [AO1, AO2, AO3, AR1, RV2, US3, UR9, UR10, MR1, MR2, MR4, MR10]
+tokens: [action, action-ink, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, elev-3, font-display, font-text, ink, inset, line, paper, radius-l, radius-m, radius-pill, scale, space, stagger, surface-1, surface-2, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [open-label, menu-id, title-id, title, close-label, label, link-1, href-1, link-2, href-2, link-3, href-3, link-4, href-4, action, action-href]
+forms: [sheet, fullscreen]
+sizes: []
+states: [open, closed, current]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one menu button alone has no composition to measure (scale contrast needs a heading and content; the menu itself opens only on request)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one menu button alone has no composition to measure (empty space is all leftover around one button)" }

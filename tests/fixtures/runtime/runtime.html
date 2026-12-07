@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion runtime fixture</title>
+<script>
+  // ?still writes the still motion hint on the root, as add does for the still axis.
+  if (location.search.includes("still")) document.documentElement.setAttribute("data-lz-motion", "still");
+</script>
+<style>
+  :root {
+    --lz-ink: #1d2126; --lz-paper: #f7f5f0; --lz-action: #2c5f8a; --lz-action-ink: #ffffff;
+    --lz-space: 8px;
+    --lz-dur-1: 120ms; --lz-dur-2: 240ms; --lz-dur-3: 400ms; --lz-stagger: 40ms;
+    --lz-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --lz-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --lz-ease-spring: linear(0, 0.28 10%, 0.72 26%, 0.95 44%, 1.01 62%, 1);
+  }
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: var(--lz-ink); background: var(--lz-paper); }
+  main { max-width: 60ch; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; }
+  .gap { height: 1400px; }
+  .marquee { display: flex; align-items: center; gap: 16px; border-block: 1px solid var(--lz-ink); padding: 8px 0; }
+  .marquee span { white-space: nowrap; }
+  .card { height: 120px; border: 1px solid var(--lz-ink); margin: 24px 0;
+    background: radial-gradient(circle at calc(var(--lz-px, 0.5) * 100%) calc(var(--lz-py, 0.5) * 100%), var(--lz-paper), var(--lz-paper)); }
+  .list { display: flex; gap: 8px; padding: 0; list-style: none; }
+  .list li { width: 64px; height: 40px; background: var(--lz-action); color: var(--lz-action-ink); display: grid; place-items: center; }
+  .count { font-size: 32px; font-variant-numeric: tabular-nums; }
+  .block { height: 160px; background: var(--lz-action); margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="top-title" data-reveal="line">A page that moves only when it answers something</h1>
+  <p id="top-text" data-reveal="word">The first view is complete in its first frame: nothing here waits for the script.</p>
+  <div class="marquee" id="marquee"><span>Ninety clients</span><span>Twelve cities</span><span>Four studios</span><span>One small shop</span></div>
+  <div class="card" id="card">Pointer card</div>
+  <ul class="list" id="list"><li>1</li><li>2</li><li>3</li><li>4</li></ul>
+  <p class="count"><span id="count">120</span> projects, <span id="load-count">0</span> hours</p>
+  <div class="gap"></div>
+  <h2 id="low-title" data-reveal="line">Lower down, lines arrive one after another as the reader comes to them, and every line keeps its words whole.</h2>
+  <p id="low-text" data-reveal="word">Words arrive in a short stagger.</p>
+  <div class="block" id="low-block" data-reveal="block"></div>
+</main>
+<script src="../../../components/runtime/lazuli-motion.classic.js"></script>
+<script>
+  for (const el of document.querySelectorAll("[data-reveal]")) lazuliMotion.reveal(el, { by: el.dataset.reveal });
+  lazuliMotion.marquee(document.getElementById("marquee"));
+  lazuliMotion.ticker(document.getElementById("load-count"), 2026);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Synthetic copy for the slots of the checkbox, shown by lazuli show-catalog. single: label names the choice; name and
+# value are what the form sends when it is checked; message-id is the id of its field message, one per checkbox on a
+# page; help shows under it until it is checked; error replaces it when the page makes it required and it is sent
+# unchecked, and says how to fix it. group: legend names the group; all is the parent that checks every child;
+# group-name is the name the children share; each child has its text and the value it sends.
+label: I agree to the repair terms
+name: repair-terms
+value: agreed
+message-id: repair-terms-message
+help: We call you before any work that costs more than the quote.
+error: Tick the box to agree to the repair terms, so we can book the work.
+legend: Add to the service
+all: All three extras
+group-name: extras
+first: Chain clean and lube
+first-value: chain-clean
+second: Brake bleed
+second-value: brake-bleed
+third: Wheel true
+third-value: wheel-true

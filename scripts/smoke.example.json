@@ -1,0 +1,11 @@
+{
+  "sites": [
+    { "label": "test site A", "url": "https://www.example.com/" },
+    { "label": "test site B", "url": "https://www.example.com/" }
+  ],
+  "screens": ["https://www.example.com/", "https://www.example.com/about", "https://www.example.com/contact"],
+  "task": {
+    "url": "https://www.example.com/",
+    "audience": "Adults on a phone, looking for the product between other tasks."
+  }
+}

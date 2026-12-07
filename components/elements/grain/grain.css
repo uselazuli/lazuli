@@ -1,0 +1,90 @@
+/* Grain. A surface with the tooth of film or uncoated stock. The grain is the kit's own grain texture
+   (src/look/texture.mjs): the same fractal noise (frequency, octaves, stitching) drawn once into a tile of the kit's
+   size and repeated, never a filter over the whole area, so a full-bleed panel costs one small tile. Only its color
+   and strength are the element's: the noise is flooded with the ink and laid over the first surface step at a low
+   strength, so it darkens light paper and lifts dark paper by the same few points and text keeps its contrast on
+   every speck. The layer is decoration (aria-hidden, no pointer, no selection); the content sits above it.
+   film: an even grain. wash: the same grain over a slow wash from the surface toward the action, as a print pulled
+   in two inks. The surface is a size container: the title and the inset follow its width, not the screen's. Print
+   and forced colors drop the layer. Nothing moves. */
+[data-element="grain"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+[data-element="grain"]:is([data-form="film"], [data-form="wash"]) {
+  background-color: var(--lz-surface-1);
+}
+[data-element="grain"][data-form="wash"] {
+  background-image: linear-gradient(165deg, var(--lz-surface-1) 25%, color-mix(in oklab, var(--lz-surface-1) 82%, var(--lz-action)));
+}
+
+[data-element="grain"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="grain"] [data-part="ink"] {
+  flood-color: var(--lz-ink);
+}
+
+[data-element="grain"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 4);
+}
+[data-element="grain"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="grain"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the grain's edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="grain"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="grain"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="grain"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="grain"] > [data-part="layer"] {
+    display: none;
+  }
+}

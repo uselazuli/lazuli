@@ -1,0 +1,192 @@
+/*
+  testimonial, star rating: the score of many riders, said in words first. The score "4.8 out of 5" stands at the
+  largest size of the band with the number of riders beside it and its source under it; five drawn stars sit under
+  the words and only repeat them (hidden from assistive technology), filled to the score by a clip, never by color
+  alone: the empty stars are outlined, the filled ones solid. Beside the score, how the ratings split, one bar a row
+  with the count in numerals; under both, two riders' words, each with the score that rider gave in words. Sizes step
+  on the look's scale (--lz-scale) from 1rem.
+*/
+.testimonial.testimonial--stars {
+  --stars-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --stars-t1: calc(1rem * var(--lz-scale));
+  --stars-t2: calc(var(--stars-t1) * var(--lz-scale));
+  --stars-t3: calc(var(--stars-t2) * var(--lz-scale));
+  --stars-t4: calc(var(--stars-t3) * var(--lz-scale));
+  --stars-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--stars-gutter);
+}
+
+.testimonial-stars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: clamp(calc(3 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.testimonial-stars__summary {
+  grid-column: 1 / 7;
+  display: grid;
+  align-content: start;
+  gap: var(--lz-space);
+  min-width: 0;
+}
+
+.testimonial-stars__label {
+  margin: 0;
+  color: var(--stars-quiet);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-stars__score {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--stars-t4);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+.testimonial-stars__count {
+  display: inline-block;
+  font-family: var(--lz-font-text);
+  font-size: var(--stars-t1);
+  font-weight: var(--lz-weight-text);
+  letter-spacing: 0em;
+}
+
+/* The drawn stars: an outlined row, and a solid row over it clipped to the score out of five. */
+.testimonial-stars__drawn {
+  position: relative;
+  display: block;
+  inline-size: calc(var(--stars-t3) * 5);
+  aspect-ratio: 5;
+}
+
+.testimonial-stars__drawn svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.testimonial-stars__empty svg {
+  fill: none;
+  stroke: var(--lz-ink);
+  stroke-width: 1.25;
+}
+
+.testimonial-stars__full svg {
+  fill: var(--lz-action);
+  clip-path: inset(0 calc(100% - var(--score) / 5 * 100%) 0 0);
+}
+
+.testimonial-stars__source {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--stars-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* How the ratings split: a bar a row, as long as its share. */
+.testimonial-stars__split {
+  grid-column: 8 / -1;
+  min-width: 0;
+}
+
+.testimonial-stars__split > .testimonial-stars__label {
+  margin-bottom: var(--lz-space);
+}
+
+.testimonial-stars__rows {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(3rem, 1fr) fit-content(30%);
+  column-gap: var(--lz-space);
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each row takes the three columns of the list, so the bars start and end together whatever the words say. */
+.testimonial-stars__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+.testimonial-stars__bar {
+  block-size: calc(0.5 * var(--lz-space) + 0.25rem);
+  background: linear-gradient(to right, var(--lz-ink) calc(var(--share) * 1%), var(--lz-surface-2) 0%);
+}
+
+.testimonial-stars__n {
+  text-align: end;
+}
+
+/* Two riders' words, each under the score that rider gave. */
+.testimonial-stars__reviews {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  margin: 0;
+  padding: calc(2 * var(--lz-space)) 0 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+.testimonial-stars__review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  overflow-wrap: anywhere;
+  gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+}
+
+.testimonial-stars__given {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.testimonial-stars__review > [data-element="quote"] {
+  --quote-size: var(--stars-t1);
+}
+
+@media (max-width: 64rem) {
+  .testimonial-stars__summary,
+  .testimonial-stars__split {
+    grid-column: 1 / -1;
+  }
+
+  .testimonial-stars__split {
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .testimonial-stars__reviews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .testimonial-stars__score {
+    font-size: var(--stars-t3);
+  }
+}

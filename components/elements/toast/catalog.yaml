@@ -1,0 +1,10 @@
+# Synthetic copy for the slots of the toast region, shown by lazuli show-catalog. region-label names the region (a
+# landmark, one per page); close-label names the dismiss button the script adds to each toast. The catalog shows one
+# toast: message says what just happened, action undoes it (a toast with an action stays until it is dismissed).
+# tone-label is the toast's tone in a word, hidden from sight and read first ("Note:", "Done:", "Warning:", "Error:"),
+# so the announcement carries the tone the mark shows; change it with data-tone.
+region-label: Notifications
+close-label: Dismiss
+tone-label: "Done:"
+message: Your booking moved to Thursday at 10:00.
+action: Undo

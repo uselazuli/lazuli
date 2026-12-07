@@ -1,0 +1,18 @@
+<!-- not-found, best-guess: for a page that moved, when the site can tell where it most likely went. The heading says the address has no page; beside it the one page we think was meant stands as the answer, a card with what it is and when it moved. Under both, a ruled shelf holds a search of the whole site and the other places people usually look for. The error code stays at the foot. -->
+<section data-piece="not-found" data-layout="best-guess" class="not-found-guess" aria-labelledby="{{guess-title-id}}">
+  <div class="not-found-guess__sheet">
+    <div class="not-found-guess__what">
+      <h1 class="not-found-guess__title" id="{{guess-title-id}}">{{guess-title}}</h1>
+      <p class="not-found-guess__why">{{guess-why}}</p>
+    </div>
+    <div class="not-found-guess__answer">
+      <p class="not-found-guess__lead" id="{{guess-id}}-lead">{{guess-lead}}</p>
+      <article data-element="card" data-form="plain" aria-labelledby="{{guess-id}}"><h2 data-part="title" id="{{guess-id}}"><a data-part="link" href="{{guess-href}}" aria-describedby="{{guess-id}}-lead">{{guess-name}}</a></h2><p data-part="body">{{guess-body}}</p><p data-part="meta">{{guess-meta}}</p></article>
+    </div>
+    <div class="not-found-guess__shelf">
+      <form class="not-found-guess__search" action="{{search-action}}" method="get"><search data-element="search-field" data-form="shortcut" data-size="l"><label data-part="label" for="{{guess-search-id}}">{{search-label}}</label><span data-part="box"><svg data-part="glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input data-part="input" id="{{guess-search-id}}" name="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" minlength="{{search-min}}" placeholder=" " aria-keyshortcuts="{{search-key}}" aria-describedby="{{guess-search-id}}-message"><kbd data-part="shortcut" aria-hidden="true">{{search-key}}</kbd></span><p data-element="field-message" data-form="under" data-state="help" id="{{guess-search-id}}-message" data-error="{{search-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{search-help}}</span></p></search><button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{search-submit}}</span><span data-part="busy" aria-hidden="true"></span></button></form>
+      <nav class="not-found-guess__others" aria-labelledby="{{others-id}}"><h2 class="not-found-guess__others-title" id="{{others-id}}">{{others-title}}</h2><ul role="list"><li><a href="{{path-href-1}}">{{path-1}}</a></li><li><a href="{{path-href-2}}">{{path-2}}</a></li><li><a href="{{path-href-3}}">{{path-3}}</a></li><li><a href="{{path-href-4}}">{{path-4}}</a></li></ul></nav>
+    </div>
+    <p class="not-found-guess__code">{{code}} <a data-element="link" data-form="underline" href="{{report-href}}">{{report}}</a></p>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<!-- app-download, code: for a visitor reading on a computer. The heading and what the app does, the two stores as plain links styled as buttons, and beside them a drawn square code to scan with the phone's camera, never alone: the address it opens is written under it as a link a person can type. -->
+<section data-piece="app-download" data-layout="code" class="app-download ad-code" aria-labelledby="ad-code-title">
+  <div class="ad-code__frame">
+    <div class="ad-code__say">
+      <h2 class="ad-code__title" id="ad-code-title">{{code-title}}</h2>
+      <p class="ad-code__lede">{{code-lede}}</p>
+      <p class="app-download__stores"><span class="app-download__store"><a data-element="button" data-form="solid" data-size="l" href="{{ios-href}}" aria-describedby="app-download-ios-for" data-primary><span data-part="label">{{ios-store}}</span><span data-part="busy" aria-hidden="true"></span></a><span class="app-download__for" id="app-download-ios-for">{{ios-for}}</span></span><span class="app-download__store"><a data-element="button" data-form="solid" data-size="l" href="{{android-href}}" aria-describedby="app-download-android-for"><span data-part="label">{{android-store}}</span><span data-part="busy" aria-hidden="true"></span></a><span class="app-download__for" id="app-download-android-for">{{android-for}}</span></span></p>
+      <p class="app-download__note">{{note}}</p>
+    </div>
+    <figure class="ad-code__code">
+      <img class="ad-code__image" src="{{code-src}}" alt="{{code-alt}}" width="290" height="290" loading="lazy" decoding="async">
+      <figcaption class="ad-code__caption"><span class="ad-code__how">{{code-how}}</span> <a data-element="link" data-form="underline" href="{{code-href}}">{{code-address}}</a></figcaption>
+    </figure>
+  </div>
+</section>

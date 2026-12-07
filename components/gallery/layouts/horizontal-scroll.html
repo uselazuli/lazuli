@@ -1,0 +1,22 @@
+<!-- gallery, horizontal scroll: every piece on one floor line at one height, each as wide as its drawing, in a strip that runs out past the end edge of the screen. The strip is the carousel element: it scrolls natively sideways by touch, trackpad, scroll bar and the arrow keys once it has focus, and its script adds the place in the set and previous and next. Pictures are shown as drawn. The line before the closing note shows only when the list is empty. -->
+<section data-piece="gallery" data-layout="horizontal-scroll" class="gallery gallery-strip" aria-labelledby="gallery-strip-title">
+  <div class="gallery-strip__frame">
+    <div class="gallery-strip__head">
+      <p class="gallery-strip__eyebrow">{{eyebrow}}</p>
+      <h2 class="gallery-strip__title" id="gallery-strip-title">{{headline}}</h2>
+      <p class="gallery-strip__lede">{{lede}}</p>
+    </div>
+    <section data-element="carousel" data-form="slides" aria-roledescription="carousel" aria-label="{{strip-label}}" data-counter="{{counter}}"><div data-part="track" id="gallery-strip-track" tabindex="0">
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-1-name}}"><img data-part="picture" src="{{work-1-src}}" alt="{{work-1-alt}}" width="1200" height="800" decoding="async"><p data-part="title">{{work-1-name}}</p><p data-part="text">{{work-1-done}}</p></div>
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-2-name}}"><img data-part="picture" src="{{work-2-src}}" alt="{{work-2-alt}}" width="480" height="600" decoding="async"><p data-part="title">{{work-2-name}}</p><p data-part="text">{{work-2-done}}</p></div>
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-3-name}}"><img data-part="picture" src="{{work-3-src}}" alt="{{work-3-alt}}" width="600" height="600" decoding="async"><p data-part="title">{{work-3-name}}</p><p data-part="text">{{work-3-done}}</p></div>
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-4-name}}"><img data-part="picture" src="{{work-4-src}}" alt="{{work-4-alt}}" width="1200" height="900" decoding="async"><p data-part="title">{{work-4-name}}</p><p data-part="text">{{work-4-done}}</p></div>
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-5-name}}"><img data-part="picture" src="{{work-5-src}}" alt="{{work-5-alt}}" width="1200" height="500" decoding="async"><p data-part="title">{{work-5-name}}</p><p data-part="text">{{work-5-done}}</p></div>
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-6-name}}"><img data-part="picture" src="{{work-6-src}}" alt="{{work-6-alt}}" width="1200" height="800" decoding="async"><p data-part="title">{{work-6-name}}</p><p data-part="text">{{work-6-done}}</p></div>
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-7-name}}"><img data-part="picture" src="{{work-7-src}}" alt="{{work-7-alt}}" width="1200" height="900" decoding="async"><p data-part="title">{{work-7-name}}</p><p data-part="text">{{work-7-done}}</p></div>
+<div data-part="slide" role="group" aria-roledescription="slide" aria-label="{{work-8-name}}"><img data-part="picture" src="{{work-8-src}}" alt="{{work-8-alt}}" width="800" height="800" decoding="async"><p data-part="title">{{work-8-name}}</p><p data-part="text">{{work-8-done}}</p></div>
+</div><div data-part="controls" hidden><p data-part="counter" aria-atomic="true"></p><span data-part="rail" aria-hidden="true"></span><span data-part="steps"><button type="button" data-element="icon-button" data-form="soft" data-size="m" data-part="previous" aria-label="{{previous}}" aria-controls="gallery-strip-track"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" data-element="icon-button" data-form="soft" data-size="m" data-part="next" aria-label="{{next}}" aria-controls="gallery-strip-track"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button></span></div></section>
+    <p class="gallery-strip__empty">{{empty-note}}</p>
+    <p class="gallery-strip__foot">{{foot}}</p>
+  </div>
+</section>

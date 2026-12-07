@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canvas bars</title>
+<style>body { margin: 0; font-family: Arial, sans-serif; background: #fff; } .chart { margin: 40px; }</style>
+</head>
+<body>
+<div class="chart">
+  <canvas id="orders" width="600" height="300" role="img" aria-label="Orders by channel"></canvas>
+</div>
+<script>
+  const g = document.getElementById("orders").getContext("2d");
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, 600, 300);
+  const colors = ["#0040a0", "#d26c3c", "#5a9824"];
+  const values = [[40, 70, 55], [60, 30, 80], [50, 90, 35], [75, 45, 65]];
+  values.forEach((group, i) => {
+    group.forEach((v, j) => {
+      g.fillStyle = colors[j];
+      g.fillRect(80 + i * 130 + j * 36, 260 - v * 2.2, 32, v * 2.2);
+    });
+  });
+  g.fillStyle = "#333333";
+  g.font = "14px Arial";
+  g.textAlign = "right";
+  ["0", "50", "100"].forEach((t, i) => g.fillText(t, 60, 265 - i * 110));
+  g.textAlign = "center";
+  ["Q1", "Q2", "Q3", "Q4"].forEach((t, i) => g.fillText(t, 130 + i * 130, 285));
+</script>
+</body>
+</html>

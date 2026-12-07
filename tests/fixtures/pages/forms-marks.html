@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marks and labels</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; padding: 24px; }
+  label { display: block; margin: 8px 0; }
+  .collapsed { height: 0; overflow: hidden; }
+  .off-left { position: absolute; left: -10000px; }
+</style>
+</head>
+<body>
+  <form id="marks">
+    <label for="m-star">Email *</label>
+    <input id="m-star" name="a" type="email">
+    <label for="m-word">Email (required)</label>
+    <input id="m-word" name="b" type="email" aria-required="true">
+    <label for="m-opt">Email (opcional)</label>
+    <input id="m-opt" name="c" type="email">
+
+    <div class="collapsed"><label for="m-folded">Folded label</label></div>
+    <input id="m-folded" name="d" type="text">
+
+    <label class="off-left" for="m-moved">Moved label</label>
+    <input id="m-moved" name="e" type="text">
+
+    <span id="lb-shown">Shown title</span>
+    <input id="m-lb" name="f" type="text" aria-labelledby="lb-shown">
+    <div class="collapsed"><span id="lb-folded">Folded title</span></div>
+    <input id="m-lb-folded" name="g" type="text" aria-labelledby="lb-folded">
+
+    <input id="m-title" name="h" type="text" title="Your title">
+    <input id="m-nothing" name="whatsapp_number" type="text">
+  </form>
+</body>
+</html>

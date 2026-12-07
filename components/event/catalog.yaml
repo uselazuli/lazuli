@@ -1,0 +1,66 @@
+# Synthetic copy for every slot of the event section, shown by lazuli show-catalog: a one-day meeting of talks on
+# making small books, in a drill hall. when-iso is the start in ISO 8601 with its offset, and zone names the time zone
+# in words. talk-N is one talk of the running order (its start, title, who gives it and what they do). The countdown
+# line is one phrase at rest, the day it was counted from and the time left (left-asof), true with no script; the
+# section script writes the time left from the visitor's clock to when-iso in the words of left-days to left-minute
+# ({n} stands for the number; the -day, -hour and -minute forms are the singular), left-now while the day runs until
+# ends-iso, and left-passed after it.
+title: Quire, a day of talks on making small books
+lede: Four people who bind, print, publish and keep books talk about the work, then take your questions. Lunch and tea are included, and the bookshop stays open until six.
+when-term: When
+when-iso: "2027-05-15T10:00+01:00"
+when: Saturday 15 May 2027, 10:00 to 17:00
+zone: British Summer Time
+where-term: Where
+where: The Old Drill Hall, 14 Mill Lane, Sheffield, step-free from the street
+cost-term: Tickets
+cost: £28, or £12 for students, lunch included
+book-href: "#book"
+book: Book a place
+book-note: Booking closes on 8 May, or sooner once the hall's 180 seats are taken.
+order-title: The running order
+talk-1-iso: "2027-05-15T10:00+01:00"
+talk-1-at: "10:00"
+talk-1-title: Why the first book you sew is always the worst
+talk-1-speaker: Hester Vane
+talk-1-role: Bookbinder at Vane and Daughter
+talk-2-iso: "2027-05-15T11:15+01:00"
+talk-2-at: "11:15"
+talk-2-title: Printing two hundred copies on a press older than your grandmother
+talk-2-speaker: Kofi Asante
+talk-2-role: Letterpress printer
+talk-3-iso: "2027-05-15T13:30+01:00"
+talk-3-at: "13:30"
+talk-3-title: Paying the writers first, and the sums behind a small press
+talk-3-speaker: Ilse Marchetti
+talk-3-role: Publisher at Low Shelf Books
+talk-4-iso: "2027-05-15T14:45+01:00"
+talk-4-at: "14:45"
+talk-4-title: Paper that will outlast us, and how to tell it apart
+talk-4-speaker: Dr Ruth Oyelaran
+talk-4-role: Paper conservator
+talk-5-iso: "2027-05-15T16:00+01:00"
+talk-5-at: "16:00"
+talk-5-title: Your questions to all four, then the bookshop opens
+talk-5-speaker: Sam Petrie
+talk-5-role: Chairs the day
+# The countdown.
+count-title: Quire, a day of talks on making small books, in Sheffield
+ends-iso: "2027-05-15T17:00+01:00"
+left-asof: On 22 April, 23 days to go
+left-days: "{n} days to go"
+left-day: "{n} day to go"
+left-hours: "{n} hours to go"
+left-hour: "{n} hour to go"
+left-minutes: "{n} minutes to go"
+left-minute: "{n} minute to go"
+left-now: Under way now, until 17:00 British Summer Time
+left-passed: Quire took place on Saturday 15 May 2027
+who-term: Who speaks
+who: Hester Vane, Kofi Asante, Ilse Marchetti and Dr Ruth Oyelaran
+# The ticket.
+ticket-title: Quire 2027, talks on making small books
+who-title: Who speaks
+doors-term: Doors
+doors-iso: "2027-05-15T09:30+01:00"
+doors: "9:30"

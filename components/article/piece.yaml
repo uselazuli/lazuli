@@ -1,0 +1,36 @@
+id: article
+name: Article
+effect: The visitor reads a long piece to the end, knows at every point where they are in it and how much is left, and can check where each claim comes from.
+hypothesis: CH28
+rules: [AO1, AO3, AP1, AP4, RV2, TR1, TR2, US3, UR9, UR10]
+tokens: [action, border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, surface-1, surface-2, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [headline, standfirst, author, author-role, date, day, minutes, toc-label, part-1, part-2, part-3, part-4, part-5, text-1, text-2, text-3, text-4, text-5, text-6, text-7, text-8, text-9, write-lead, write-href, write, fig-src, fig-alt, fig-caption, fig-credit, quote, quote-name, quote-role, notes-title, back, note-1, note-2, note-3, sources-title, source-1, source-2, source-3]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an article rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an article rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "TR1 at 390 only, in the full phone column: in its 350px box the paragraphs of the long read, a step over the text size, read 36.8 to 41.1 characters per line over 9 to 10 lines (36.7 to 38.4 over 11 to 13 lines in Portuguese), under the 45-character floor; at 768 and 1440 they keep to 45 to 90, and the floor is a candidate range for wider columns" }
+    - { rule: UR3, reason: "UR3 is not an article rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Long read with its contents beside it
+    elements: [toc, image-frame, quote, link]
+    variants: []
+  - id: margin-notes
+    name: Notes in the margin
+    elements: [toc, image-frame, quote, link]
+    variants: []
+  - id: picture-led
+    name: The picture first
+    elements: [image-frame, toc, quote, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, widths: [1440], reason: "the picture-first layout alone opens on the figure across the band: at 1440 it fills the middle row of the first view (0 to 15% empty) while the row over it keeps the margin above the figure (35 to 44% empty), so the emptiest and fullest areas differ by 44%, under the 50% cutoff; at 768 and 390 the spread keeps over the cutoff" }
+  - id: chapters
+    name: In chapters
+    elements: [toc, image-frame, quote, link]
+    variants: []

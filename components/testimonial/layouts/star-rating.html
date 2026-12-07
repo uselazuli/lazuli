@@ -1,0 +1,25 @@
+<!-- testimonial, star rating: the score of many riders said in words with its source, drawn stars that only repeat it, how the ratings split, and two riders' words each with the score they gave. -->
+<section data-piece="testimonial" class="testimonial testimonial--stars" aria-labelledby="testimonial-stars-title">
+  <div class="testimonial-stars">
+    <div class="testimonial-stars__summary">
+      <h2 class="testimonial-stars__label" id="testimonial-stars-title">{{stars-label}}</h2>
+      <p class="testimonial-stars__score">{{stars-score}} <span class="testimonial-stars__count">{{stars-count}}</span></p>
+      <span class="testimonial-stars__drawn" aria-hidden="true" style="--score: {{stars-value}}"><span class="testimonial-stars__empty"><svg viewBox="0 0 120 24" focusable="false"><path d="M12 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L12 17.02l-5.72 3.2 1.3-6.37L2.8 9.45l6.45-.75zM36 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L36 17.02l-5.72 3.2 1.3-6.37L26.8 9.45l6.45-.75zM60 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L60 17.02l-5.72 3.2 1.3-6.37L50.8 9.45l6.45-.75zM84 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L84 17.02l-5.72 3.2 1.3-6.37L74.8 9.45l6.45-.75zM108 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L108 17.02l-5.72 3.2 1.3-6.37L98.8 9.45l6.45-.75z"/></svg></span><span class="testimonial-stars__full"><svg viewBox="0 0 120 24" focusable="false"><path d="M12 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L12 17.02l-5.72 3.2 1.3-6.37L2.8 9.45l6.45-.75zM36 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L36 17.02l-5.72 3.2 1.3-6.37L26.8 9.45l6.45-.75zM60 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L60 17.02l-5.72 3.2 1.3-6.37L50.8 9.45l6.45-.75zM84 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L84 17.02l-5.72 3.2 1.3-6.37L74.8 9.45l6.45-.75zM108 2.8l2.75 5.9 6.45.75-4.78 4.4 1.3 6.37L108 17.02l-5.72 3.2 1.3-6.37L98.8 9.45l6.45-.75z"/></svg></span></span>
+      <p class="testimonial-stars__source">{{stars-source}}</p>
+    </div>
+    <div class="testimonial-stars__split">
+      <h3 class="testimonial-stars__label">{{stars-breakdown}}</h3>
+      <ol class="testimonial-stars__rows">
+        <li class="testimonial-stars__row" style="--share: {{stars-5-share}}"><span class="testimonial-stars__band">{{stars-5}}</span><span class="testimonial-stars__bar" aria-hidden="true"></span><span class="testimonial-stars__n">{{stars-5-count}}</span></li>
+        <li class="testimonial-stars__row" style="--share: {{stars-4-share}}"><span class="testimonial-stars__band">{{stars-4}}</span><span class="testimonial-stars__bar" aria-hidden="true"></span><span class="testimonial-stars__n">{{stars-4-count}}</span></li>
+        <li class="testimonial-stars__row" style="--share: {{stars-3-share}}"><span class="testimonial-stars__band">{{stars-3}}</span><span class="testimonial-stars__bar" aria-hidden="true"></span><span class="testimonial-stars__n">{{stars-3-count}}</span></li>
+        <li class="testimonial-stars__row" style="--share: {{stars-2-share}}"><span class="testimonial-stars__band">{{stars-2}}</span><span class="testimonial-stars__bar" aria-hidden="true"></span><span class="testimonial-stars__n">{{stars-2-count}}</span></li>
+        <li class="testimonial-stars__row" style="--share: {{stars-1-share}}"><span class="testimonial-stars__band">{{stars-1}}</span><span class="testimonial-stars__bar" aria-hidden="true"></span><span class="testimonial-stars__n">{{stars-1-count}}</span></li>
+      </ol>
+    </div>
+    <ul class="testimonial-stars__reviews">
+      <li class="testimonial-stars__review"><p class="testimonial-stars__given">{{review-1-score}}</p><figure data-element="quote" data-form="pull" data-size="s"><blockquote data-part="text"><p>{{review-1-quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{review-1-name}}</span> <span data-part="role">{{review-1-role}}</span></figcaption></figure></li>
+      <li class="testimonial-stars__review"><p class="testimonial-stars__given">{{review-2-score}}</p><figure data-element="quote" data-form="pull" data-size="s"><blockquote data-part="text"><p>{{review-2-quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{review-2-name}}</span> <span data-part="role">{{review-2-role}}</span></figcaption></figure></li>
+    </ul>
+  </div>
+</section>

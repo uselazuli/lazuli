@@ -1,0 +1,17 @@
+kind: element
+id: logo-tile
+name: Logo tile
+family: display
+rules: [AR1, RV3]
+tokens: [border-w, control-h, corner, cut, ink, radius-m, space, surface-1]
+slots: [name, src]
+forms: [mark]
+sizes: [s, m, l]
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a logo tile shows a logo and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a logo tile shows a logo and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

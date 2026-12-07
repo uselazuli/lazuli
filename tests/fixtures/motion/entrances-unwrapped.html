@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Entrances, one of them on word spans taken out after it</title>
+<style>
+  body { margin: 0; padding: 32px; font: 18px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  .block { margin: 0 0 16px; padding: 24px; background: #eef2f6; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  /* Three blocks fade the same way. */
+  .fade { animation: fade 300ms ease-out both; }
+</style>
+</head>
+<body>
+<h1 class="block" id="title">Words that rise one by one</h1>
+<p class="block fade">A first block that fades</p>
+<p class="block fade">A second block that fades</p>
+<p class="block fade">A third block that fades</p>
+<script>
+  // The heading's words rise one after another on spans of their own; when they are done, the spans are taken out
+  // again and the text is plain, as the motion runtime does for a split entrance.
+  const title = document.getElementById("title");
+  const words = title.textContent.split(" ").map((w) => {
+    const s = document.createElement("span");
+    s.style.display = "inline-block";
+    s.textContent = w;
+    return s;
+  });
+  title.replaceChildren(...words.flatMap((s, i) => (i === 0 ? [s] : [" ", s])));
+  const anims = words.map((s, i) =>
+    s.animate({ opacity: [0, 1], transform: ["translateY(0.6em)", "none"] }, { duration: 500, delay: i * 60, easing: "ease-out", fill: "backwards" }),
+  );
+  Promise.all(anims.map((a) => a.finished)).then(() => {
+    for (const s of words) s.replaceWith(s.textContent);
+    title.normalize();
+  });
+</script>
+</body>
+</html>

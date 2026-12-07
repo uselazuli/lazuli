@@ -1,0 +1,109 @@
+/*
+  proof, trust strip: a low band on the first surface step, between two rules of the look's line, much shorter than
+  a section and meant to sit right under a hero or beside a form. Its name stands at the start in the label voice;
+  then four facts side by side, each a key in the display face (a rating, a term, a date) over the line that backs
+  it, with a rule of the line between them. Two by two on a tablet, one under the other on a phone, where the rules
+  turn to run between the rows.
+*/
+section[data-piece="proof"][data-layout="trust-strip"] {
+  --strip-t1: calc(1rem * var(--lz-scale));
+  --strip-t2: calc(var(--strip-t1) * var(--lz-scale));
+  padding-block: clamp(calc(1.25 * var(--lz-space)), 3vw, calc(2.25 * var(--lz-space)));
+  border-block: var(--lz-border-w) solid var(--lz-line);
+  background: var(--lz-surface-1);
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="trust-strip"] .proof-strip__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  column-gap: clamp(var(--lz-space), 3vw, calc(3 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  align-items: start;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="trust-strip"] .proof-strip__title {
+  max-width: 16ch;
+  margin: 0;
+  padding-top: calc(0.25 * var(--lz-space));
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1.35;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="trust-strip"] .proof-strip__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="trust-strip"] .proof-strip__fact {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.375 * var(--lz-space));
+  min-width: 0;
+  padding-inline: clamp(var(--lz-space), 2vw, calc(1.75 * var(--lz-space)));
+  border-inline-start: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="trust-strip"] .proof-strip__key {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--strip-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="trust-strip"] .proof-strip__line {
+  max-width: 30ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-surface-1));
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="trust-strip"] .proof-strip__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="trust-strip"] .proof-strip__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: calc(1.5 * var(--lz-space));
+  }
+
+  [data-layout="trust-strip"] .proof-strip__fact:nth-child(odd) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+/* A phone: one fact under the other, a rule between the rows. */
+@media (max-width: 40rem) {
+  [data-layout="trust-strip"] .proof-strip__facts {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  [data-layout="trust-strip"] .proof-strip__fact,
+  [data-layout="trust-strip"] .proof-strip__fact:nth-child(odd) {
+    padding: var(--lz-space) 0;
+    border-inline-start: 0;
+    border-top: var(--lz-border-w) solid var(--lz-line);
+  }
+}

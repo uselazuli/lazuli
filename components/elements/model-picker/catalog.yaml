@@ -1,0 +1,18 @@
+# Synthetic copy for the slots of the model picker, shown by lazuli show-catalog. label names the control and is
+# shown beside it; field-id is the id of the select (one per picker on a page) and name the field name sent with a
+# form. model-1 to model-3 are the names of the models a person can pick, value-1 to value-3 what each sends, and
+# note-1 to note-3 a quiet line under each name in the list, saying what the model is good for (drawn from an
+# attribute). Without appearance: base-select (a browser that lacks it) the list shows the model names only and the
+# notes are not seen, so a name must make sense alone. The first is chosen at load.
+label: Model
+field-id: assistant-model
+name: model
+model-1: Brisk
+value-1: brisk
+note-1: Short answers in about a second
+model-2: Balanced
+value-2: balanced
+note-2: Most questions, a few seconds
+model-3: Thorough
+value-3: thorough
+note-3: Full repair plans, up to a minute

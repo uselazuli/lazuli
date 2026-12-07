@@ -1,0 +1,20 @@
+kind: element
+id: avatar
+name: Avatar
+family: display
+rules: [RV2, AR1]
+tokens: [action, border-w, control-h, corner, cut, font-display, ink, numerals, paper, radius-l, surface-2, track-display, weight-display]
+slots: [name, initials, src, group-label, name-2, initials-2, name-3, initials-3, src-3, name-4, initials-4, more, more-label]
+forms: [single, group]
+sizes: [s, m, l]
+states: [default, fallback]
+script: true
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one avatar alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one avatar alone has no composition to measure (empty space is all leftover around one face or one row of faces)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one avatar alone has no composition to measure (no block can lead when the faces are the only blocks)" }
+    - { rule: PA11, reason: "an avatar shows a person and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "an avatar shows a person and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

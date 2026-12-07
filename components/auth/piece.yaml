@@ -1,0 +1,37 @@
+id: auth
+name: Auth
+effect: The person signs in, makes an account or gets back in without guessing what a field wants or what went wrong, and leaves the form for the page they came for.
+hypothesis: CH12
+rules: [AO1, AO3, AR1, RV2, XR1, XR2, XR3, XR5, UR12, CR4, US3, UR9, UR10]
+tokens: [space, paper, ink, font-text, weight-text, font-display, scale, weight-display, track-display, border-w, line, radius-m, corner, surface-1, numerals, track-label, case-label]
+slots: [title-id, title, lede, action, email-id, email-label, email-help, email-error, password-id, password-label, password-help, password-error, reveal, stay-id, stay-label, stay-help, submit, forgot, forgot-href, new-title, new-text, new-link, new-href, track-title, track-text, track-link, track-href]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an auth rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an auth rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not an auth rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an auth rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Sign in
+    elements: [text-field, password-field, checkbox, button, link]
+    variants: []
+  - id: sign-up
+    name: Sign up
+    elements: [text-field, password-field, checkbox, button, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: PA11, reason: "the form asks for name, email and password, each beside why we ask it, and the letter choice comes before the button, so on a tablet and a phone the button starts at or past the foot of the first view and the heading is the heaviest thing left in it; the button is still the only filled control of the band" }
+      - { rule: RV9, reason: "RV9 reads the same order: the action follows the fields and their reasons by design, so in the first view of a tablet or a phone the heading outweighs a button that sits at or below its foot" }
+  - id: reset
+    name: Reset password
+    elements: [text-field, button, link]
+    variants: []
+  - id: one-time-code
+    name: One-time code
+    elements: [code-input, button, link]
+    variants: []

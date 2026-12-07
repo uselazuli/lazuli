@@ -1,0 +1,8 @@
+# Synthetic copy for the slots of the callout, shown by lazuli show-catalog. title names the note in a few words (it
+# is read with the note, so the note takes no name of its own and the title is heard once); body says what to do and
+# why. The catalog shows the note tone; data-tone="success", "warning" or "alert" changes the mark. tone-label is the
+# tone in a word, hidden from sight and read first ("Note:", "Done:", "Warning:", "Error:"), so a screen reader hears
+# the tone the mark shows; change it with data-tone.
+tone-label: "Note:"
+title: Saturday drop-off is at the side door
+body: From 1 March the front shop closes at noon on Saturdays. Leave the bike at the side door and ring the bell.

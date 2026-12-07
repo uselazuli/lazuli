@@ -1,0 +1,19 @@
+kind: element
+id: image-frame
+name: Image frame
+family: media
+rules: [AP1, RV2, TR1, MT5, MT6, MR2, MR10]
+tokens: [action, border-w, case-label, corner, cut, dur-1, dur-3, ease-out, font-text, ink, line, measure, numerals, paper, radius-l, space, stagger, surface-2, track-label, weight-text]
+slots: [picture-src, picture-alt, ratio, width, height, caption, credit]
+forms: [ratios, caption, reveal]
+sizes: []
+states: [default, waiting, shown]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a frame shows a picture, a film or a screen and is not the page's main action, so a page holding only a frame shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a frame shows a picture, a film or a screen and is not the page's main action, so a page holding only a frame shows no main action; the main action of a page is its solid button" }
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the scale contrast of the first view as a page; a page that holds one frame alone has one block and at most one small text, so no text or block can stand far above the rest" }
+    - { rule: UR4, reason: "UR4 is a page rule: it reads the pace of the sections down a page; a page that stacks frames alone (as the family page does) repeats one block of close height and density, which a real page breaks with its own sections" }

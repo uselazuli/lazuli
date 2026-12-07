@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Task form</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; padding: 24px; }
+  label { display: block; margin: 8px 0; }
+  iframe { width: 300px; height: 80px; }
+  .img-submit { width: 60px; height: 24px; }
+</style>
+</head>
+<body>
+  <h1>Book a visit</h1>
+  <form id="book" action="https://example.com/book" method="post">
+    <label for="visitor">Your name</label>
+    <input id="visitor" name="name" type="text">
+    <label><input id="agree" type="checkbox" name="agree"> I agree</label>
+    <label for="day">Day</label>
+    <select id="day" name="day"><option>Monday</option><option>Tuesday</option></select>
+    <button id="send">Send</button>
+    <input id="img-send" class="img-submit" type="image" alt="Go">
+    <button id="reset-btn" type="button">Clear</button>
+  </form>
+  <form id="quiet">
+    <input type="hidden" name="step" value="2">
+    <button id="next" type="submit" formaction="next.html">Next</button>
+  </form>
+  <label for="search">Search</label>
+  <input id="search" name="q" type="search">
+  <details><summary id="faq">Questions</summary><p>Answers.</p></details>
+  <div id="tab" role="tab" tabindex="0">Tab one</div>
+  <button id="dead" disabled>Unavailable</button>
+  <iframe srcdoc="<a href='x.html'>Inside</a>"></iframe>
+  <script>
+    // Counts events a reader must never cause.
+    window.__events = { submit: 0, input: 0, change: 0, click: 0, keydown: 0 };
+    for (const type of Object.keys(window.__events)) {
+      document.addEventListener(type, () => { window.__events[type] += 1; }, true);
+    }
+  </script>
+</body>
+</html>

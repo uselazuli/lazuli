@@ -1,0 +1,80 @@
+id: features
+name: Features
+effect: The visitor sees which feature matters most before reading the rest, and can say what the product does for them in one sentence.
+hypothesis: CH13
+rules: [UR3, CR12]
+tokens: [action, border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, lead-name, lead-detail, lead-spec-1-term, lead-spec-1-detail, lead-spec-2-term, lead-spec-2-detail, lead-spec-3-term, lead-spec-3-detail, lead-spec-4-term, lead-spec-4-detail, lead-spec-5-term, lead-spec-5-detail, lead-spec-6-term, lead-spec-6-detail, lead-spec-7-term, lead-spec-7-detail, lead-spec-8-term, lead-spec-8-detail, lead-spec-9-term, lead-spec-9-detail, lead-more, feature-1-name, feature-1-detail, feature-2-name, feature-2-detail, feature-3-name, feature-3-detail, feature-4-name, feature-4-detail, feature-5-name, feature-5-detail, feature-6-name, feature-6-detail, more-label, more-href]
+variants: []
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "RV9 is not a features rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: PA11, reason: "PA11 is not a features rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a features rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR5, widths: [1440], reason: "UR5 at 1440 only: the map is one per page and the band's beat count changes with width: at 1440 the lead feature and the rest sit side by side and share their rows, one beat (article.features__lead + div.features__rest, 0.72 viewports), so the page has 2 sections; below 1440 they stack as two and the page has the map's 3" }
+layouts:
+  - id: lead-list
+    name: Lead and list
+    elements: [button, definition-list]
+    variants: []
+  - id: ruled-list
+    name: Ruled list
+    elements: [button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the ruled lines run the full width one under the next, so the first view's empty space spreads along them evenly; at 1440 the second row of cells reads 84%, 84%, 89% empty" }
+      - { rule: UR3, reason: "on a tablet and a phone the headline and the first ruled lines stack at one width, so the largest block reads 1.39x the next at 768; each line is a full-width row by design" }
+  - id: alternating
+    name: Alternating rows
+    elements: [button, image-frame]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "each row opens on a picture seven columns wide, and the first row's picture is the largest thing in the band by design, so it ranks before the action; the action is the head's only filled control" }
+      - { rule: PA11, reason: "PA11 reads the same order: the drawing of the phone map in the first row outweighs the action by area, while the action is the one block in the action color" }
+      - { rule: UR2, reason: "the zigzag puts a picture and its words in every row, so on a tablet and a phone the first view's cells stay evenly filled; at 768 the first row reads 43%, 63%, 87% empty and the spread stays at 49%" }
+      - { rule: UR3, reason: "the rows' pictures are set to one size so the zigzag reads as a rhythm, so on a tablet the first picture reads 1.25x the next block rather than twice" }
+  - id: sequence
+    name: Sequence
+    elements: [button, timeline-item]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the steps run down the spine one under the next with no box around any of them, so the first view's empty space spreads along the spine; at 1440 the second row of cells reads 94%, 90%, 76% empty" }
+      - { rule: UR3, reason: "the steps are the same shape on purpose, a number, a name and a line, so no step is twice another, and the headline over the spine reads 1.35x the next block at 768" }
+  - id: capability-table
+    name: Capability table
+    elements: [button, table]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the table runs the full width under the head and its rows and columns fill it evenly by their nature, cell after cell, so on Brut at 1440 the first row of cells reads 60%, 87%, 100% empty and the spread stays at 40%" }
+  - id: in-depth
+    name: One feature in depth
+    elements: [button, image-frame, definition-list]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "one feature told whole leads with its picture in the field, across six columns under the headline, so the picture and the headline rank before the action at every width" }
+      - { rule: PA11, reason: "PA11 reads the same order for this single feature: the field picture and the claim come first by area, and the action is the one block in the action color, beside the claim" }
+      - { rule: UR3, reason: "the field picture shares the first view with the large claim above it, so on Atelier the picture reads 1.75x the next block at 1440 rather than twice" }
+  - id: sticky-index
+    name: Sticky index
+    elements: [button, toc]
+    variants: []
+  - id: fact-grid
+    name: Fact grid
+    elements: [button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the facts fill the right eight columns as a sheet of twelve equal cells drawn by the rules between them, so the empty space is even by design; at 1440 the first row of cells reads 60%, 80%, 78% empty" }
+      - { rule: UR3, reason: "twelve facts of one size are the point of this layout, so no cell leads, and the headline over the sheet reads 1.52x the next block at 768" }

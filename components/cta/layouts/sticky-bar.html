@@ -1,0 +1,11 @@
+<!-- cta, sticky bar: a low bar that stays at the bottom of the view while the page around it scrolls, and rests at the end of its page. Its fold control comes first: folded, only a small tab stays, which opens it again (a details element, so it works with no script). Put it as the last child of the page's main wrapper. -->
+<section data-piece="cta" data-layout="sticky-bar" class="cta cta-bar" aria-labelledby="cta-bar-title">
+  <details class="cta-bar__fold" open>
+    <summary class="cta-bar__toggle"><span class="cta-bar__hide">{{bar-hide}}</span><span class="cta-bar__show">{{bar-show}}</span></summary>
+    <div class="cta-bar__body">
+      <h2 class="cta-bar__title" id="cta-bar-title">{{bar-headline}}</h2>
+      <p class="cta-bar__note">{{bar-note}}</p>
+      <a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+    </div>
+  </details>
+</section>

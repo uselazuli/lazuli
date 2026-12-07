@@ -1,0 +1,158 @@
+/*
+  ai-demo, working: the work shown as a sequence. On the reading edge, the heading, a sentence, the model picker and
+  the question, as the person set them. Beside them an ordered list on one rule: each step carries its number in the
+  look's numerals on that rule, then the step itself, the thinking line, the two checks the assistant ran, and the
+  answer with its sources as chips under it.
+  Below 56rem the steps go under the question; below 36rem each number sits over its step, which takes the full width.
+*/
+[data-layout="working"] .ai-trace__sheet {
+  --trace-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="working"] .ai-trace__ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="working"] .ai-trace__title {
+  max-width: 11em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="working"] .ai-trace__lede {
+  max-width: min(var(--lz-measure), 30em);
+  margin: 0;
+  color: var(--trace-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="working"] .ai-trace__question {
+  display: grid;
+  min-width: 0;
+}
+
+[data-layout="working"] .ai-trace__steps {
+  counter-reset: trace-step;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+/* One step: its number on the rule that joins the steps. */
+[data-layout="working"] .ai-trace__step {
+  counter-increment: trace-step;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding-inline-start: calc(2.75 * var(--lz-space));
+  padding-block-end: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="working"] .ai-trace__step::before {
+  content: counter(trace-step);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: calc(1.75 * var(--lz-space));
+  block-size: calc(1.75 * var(--lz-space));
+  border: max(1px, var(--lz-border-w)) solid var(--lz-ink);
+  border-radius: 50%;
+  background: var(--lz-paper);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+}
+
+[data-layout="working"] .ai-trace__step::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(1.75 * var(--lz-space)) 0;
+  inset-inline-start: calc(0.875 * var(--lz-space));
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="working"] .ai-trace__step:last-child::after {
+  content: none;
+}
+
+[data-layout="working"] .ai-trace__step [data-element="tool-call"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+[data-layout="working"] .ai-trace__step--answer {
+  padding-block-end: 0;
+}
+
+[data-layout="working"] .ai-trace__step--answer [data-element="chat-bubble"] {
+  max-inline-size: none;
+}
+
+[data-layout="working"] .ai-trace__sources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each source: the chip's short label, and under it the full title of the page it links to. */
+[data-layout="working"] .ai-trace__sources li {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(0.25 * var(--lz-space));
+  max-inline-size: 100%;
+}
+
+[data-layout="working"] .ai-trace__page {
+  color: var(--trace-quiet);
+  font-size: calc(1rem / var(--lz-scale));
+  text-wrap: pretty;
+}
+
+@media (max-width: 36rem) {
+  [data-layout="working"] .ai-trace__step {
+    padding-inline-start: 0;
+  }
+
+  [data-layout="working"] .ai-trace__step::before {
+    position: static;
+  }
+
+  [data-layout="working"] .ai-trace__step::after {
+    content: none;
+  }
+}
+
+@media (max-width: 56rem) {
+  [data-layout="working"] .ai-trace__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

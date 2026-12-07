@@ -1,0 +1,22 @@
+<!-- bento: the studio's week leads as a tall tile of its own, every firing and class on the definition list's leader lines under its title; the head with the one action to book a wheel, the member count with its source and a member's words sit beside it, smaller. The first view holds no picture, so the action stays the strongest mark; the other layouts carry the pictures. Nothing moves on its own. -->
+<section data-piece="bento" class="bento" aria-labelledby="bento-title">
+  <div class="bento__frame">
+    <header class="bento__head bento__head--wide">
+      <h2 class="bento__title" id="bento-title">{{headline}}</h2>
+      <p class="bento__lede">{{lede}}</p>
+      <p class="bento__act"><a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </header>
+    <div class="bento__tile bento__lead" data-lead>
+      <h3 class="bento__lead-title">{{schedule-title}}</h3>
+      <dl data-element="definition-list" data-form="leaders" data-size="l"><div data-part="pair"><dt>{{slot-1-term}}</dt><dd>{{slot-1-detail}}</dd></div><div data-part="pair"><dt>{{slot-2-term}}</dt><dd>{{slot-2-detail}}</dd></div><div data-part="pair"><dt>{{slot-3-term}}</dt><dd>{{slot-3-detail}}</dd></div><div data-part="pair"><dt>{{slot-4-term}}</dt><dd>{{slot-4-detail}}</dd></div><div data-part="pair"><dt>{{slot-5-term}}</dt><dd>{{slot-5-detail}}</dd></div></dl>
+      <p class="bento__note">{{schedule-note}}</p>
+    </div>
+    <div class="bento__tile bento__figure">
+      <div data-element="stat" data-form="figure" data-size="m" data-trend="up" role="group" aria-labelledby="bento-members-label"><p data-part="label" id="bento-members-label">{{members-label}}</p><p data-part="value"><span data-part="number">{{members-value}}</span> <span data-part="unit">{{members-unit}}</span></p><p data-part="change"><svg data-part="trend" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="up" d="M2 12l4.5-4.5 3 3L14 6M10.5 6H14v3.5"/><path data-part="down" d="M2 4l4.5 4.5 3-3L14 10M10.5 10H14V6.5"/><path data-part="flat" d="M2 8h11M10 5l3 3-3 3"/></svg><span data-part="change-text">{{members-change}}</span></p></div>
+      <p class="bento__source">{{members-source}}</p>
+    </div>
+    <div class="bento__tile bento__quote">
+      <figure data-element="quote" data-form="pull" data-size="s"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+    </div>
+  </div>
+</section>

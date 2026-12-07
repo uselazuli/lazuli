@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-label="The booking page of a bicycle workshop, with a heading, a calendar of free slots and a book button, drawn in flat shapes">
+  <rect width="1440" height="900" fill="#f3efe7"/>
+  <rect width="1440" height="84" fill="#1f2a33"/>
+  <rect x="64" y="30" width="200" height="24" fill="#f3efe7"/>
+  <g fill="#9fb0bc"><rect x="820" y="34" width="90" height="16"/><rect x="940" y="34" width="90" height="16"/><rect x="1060" y="34" width="90" height="16"/></g>
+  <rect x="1200" y="22" width="176" height="40" fill="#d2552f"/>
+  <rect x="64" y="150" width="560" height="56" fill="#1f2a33"/>
+  <rect x="64" y="222" width="420" height="56" fill="#1f2a33"/>
+  <g fill="#6b7782"><rect x="64" y="316" width="520" height="14"/><rect x="64" y="342" width="480" height="14"/><rect x="64" y="368" width="300" height="14"/></g>
+  <rect x="64" y="420" width="220" height="56" fill="#d2552f"/>
+  <rect x="740" y="150" width="636" height="430" fill="#ffffff"/>
+  <rect x="740" y="150" width="636" height="64" fill="#e4ddd0"/>
+  <g fill="#cfc6b6">
+    <rect x="776" y="248" width="64" height="56"/><rect x="860" y="248" width="64" height="56"/><rect x="944" y="248" width="64" height="56"/><rect x="1028" y="248" width="64" height="56"/><rect x="1112" y="248" width="64" height="56"/><rect x="1196" y="248" width="64" height="56"/><rect x="1280" y="248" width="64" height="56"/>
+    <rect x="776" y="324" width="64" height="56"/><rect x="860" y="324" width="64" height="56"/><rect x="1028" y="324" width="64" height="56"/><rect x="1112" y="324" width="64" height="56"/><rect x="1196" y="324" width="64" height="56"/><rect x="1280" y="324" width="64" height="56"/>
+    <rect x="776" y="400" width="64" height="56"/><rect x="860" y="400" width="64" height="56"/><rect x="944" y="400" width="64" height="56"/><rect x="1028" y="400" width="64" height="56"/><rect x="1196" y="400" width="64" height="56"/><rect x="1280" y="400" width="64" height="56"/>
+  </g>
+  <rect x="944" y="324" width="64" height="56" fill="#2f6f8f"/>
+  <rect x="1112" y="400" width="64" height="56" fill="#2f6f8f"/>
+  <rect x="776" y="496" width="300" height="16" fill="#6b7782"/>
+  <rect x="64" y="640" width="1312" height="200" fill="#e4ddd0"/>
+  <g fill="#b9ad98"><rect x="100" y="676" width="380" height="128"/><rect x="530" y="676" width="380" height="128"/><rect x="960" y="676" width="380" height="128"/></g>
+</svg>

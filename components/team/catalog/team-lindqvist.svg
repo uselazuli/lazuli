@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Bea Lindqvist, the physiotherapist, in a green polo shirt</title>
+<rect width="480" height="480" fill="#d3e3cb"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#4f7d3f"/>
+<path d="M200 312 L240 372 L280 312 Z" fill="#e9efe3"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#f0cdb4"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#f0cdb4"/>
+<path d="M160 196 Q170 132 240 130 Q312 132 320 196 Q300 162 240 160 Q182 162 160 196 Z" fill="#d9b46a"/>
+
+</svg>

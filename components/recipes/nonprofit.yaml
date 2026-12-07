@@ -1,0 +1,18 @@
+id: nonprofit
+name: Nonprofit
+matches: [nonprofit, non profit, charity, ngo, foundation, association, donation, donations, volunteer, ong, fundacao, associacao, doacao, doacoes, voluntario, instituto, causa social]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: false }
+  - { id: about, optional: false }
+  - { id: stats, optional: false }
+  - { id: story, optional: true }
+  - { id: case-study, optional: true }
+  - { id: team, optional: true }
+  - { id: offer, optional: true }
+  - { id: proof, optional: true }
+  - { id: newsletter, optional: true }
+  - { id: cta, optional: false }
+  - { id: contact, optional: true }
+  - { id: footer, optional: false }

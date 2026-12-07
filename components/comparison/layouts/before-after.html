@@ -1,0 +1,14 @@
+<!-- comparison, before and after: one window seen through a heat camera before and after draught-proofing, in the compare slider (with no script the two pictures stand side by side, each whole). Beside it the readings that changed, before and after, on a definition list, the source of the readings, what the work does not change (the cost to the buyer), and the action. -->
+<section data-piece="comparison" data-layout="before-after" class="cmp-pair" aria-labelledby="comparison-pair-title">
+  <div class="cmp-pair__frame">
+    <h2 class="cmp-pair__title" id="comparison-pair-title">{{pair-title}}</h2>
+    <figure data-element="compare-slider" data-form="before-after" data-format="{{pair-format}}" style="--compare: {{pair-value}}" class="cmp-pair__slider"><div data-part="stage"><div data-part="pane" data-side="before"><img data-part="picture" src="{{before-src}}" alt="{{before-alt}}" width="1200" height="900" decoding="async"><span data-part="tag">{{before}}</span></div><div data-part="pane" data-side="after"><img data-part="picture" src="{{after-src}}" alt="{{after-alt}}" width="1200" height="900" decoding="async"><span data-part="tag">{{after}}</span></div><span data-part="seam" aria-hidden="true"><span data-part="grip"></span></span><input data-part="input" id="comparison-pair-slider" type="range" min="0" max="100" step="1" value="{{pair-value}}" aria-valuetext="{{pair-value-text}}"></div><figcaption data-part="caption"><label data-part="label" for="comparison-pair-slider">{{pair-label}}</label></figcaption></figure>
+    <div class="cmp-pair__side">
+      <p class="cmp-pair__lede">{{pair-lede}}</p>
+      <dl data-element="definition-list" data-form="leaders" data-size="m" class="cmp-pair__readings"><div data-part="pair"><dt>{{reading-1}}</dt><dd>{{reading-1-change}}</dd></div><div data-part="pair"><dt>{{reading-2}}</dt><dd>{{reading-2-change}}</dd></div><div data-part="pair"><dt>{{reading-3}}</dt><dd>{{reading-3-change}}</dd></div></dl>
+      <p class="cmp-pair__source">{{pair-source}}</p>
+      <p class="cmp-pair__cost"><strong class="cmp-pair__cost-label">{{pair-cost-label}}</strong> {{pair-cost}}</p>
+      <p class="cmp-pair__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </div>
+  </div>
+</section>

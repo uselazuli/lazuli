@@ -1,0 +1,20 @@
+# Synthetic copy for every slot of the announcement section, shown by lazuli show-catalog: a ferry company on an
+# estuary. date-iso is the machine date of the day the change starts; each layout's heading names its own id.
+title-id: announcement-title
+from-label: From
+date: 12 March
+date-iso: "2027-03-12"
+title: Holm Island sailings move to Pier 6
+text: Pier 4 is shut for repairs to its pontoon until the end of April. Allow five more minutes to walk to Pier 6.
+link: Map of the walk to Pier 6
+href: "#pier-6"
+line-label: Sailing notice
+line-tone: "Note:"
+line-text: From 12 March, sailings to Holm Island leave from Pier 6 while Pier 4 is repaired.
+close-label: Dismiss notice
+band-title-id: announcement-band-title
+band-tone: "Warning:"
+band-title: High winds may stop the evening sailings today
+band-text: The 18:10 and 19:40 sailings are under review at 16:00. Tickets for a cancelled sailing move to the next one.
+band-link: Today's sailing status
+band-href: "#sailing-status"

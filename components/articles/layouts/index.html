@@ -1,0 +1,35 @@
+<!-- articles, index: every title and nothing else, dense, under the year it came out. Each year stands on the start side in the display face with its titles beside it in two columns that read down, each title the link and the short date after it, so a reader scans many titles at once. A year with no piece leaves; when nothing is published a line says so in place of the years. -->
+<section data-piece="articles" data-layout="index" class="arts-idx" aria-labelledby="articles-index-title">
+  <div class="arts-idx__frame">
+    <div class="arts-idx__head">
+      <h2 class="arts-idx__title" id="articles-index-title">{{index-title}}</h2>
+      <p class="arts-idx__lede">{{index-lede}}</p>
+    </div>
+    <div class="arts-idx__body">
+      <section class="arts-idx__year" aria-labelledby="arts-idx-year-1">
+        <h3 class="arts-idx__label" id="arts-idx-year-1">{{year-1}}</h3>
+        <ol class="arts-idx__list" role="list">
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a1-href}}">{{a1-title}}</a> <time datetime="{{a1-date}}">{{a1-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a2-href}}">{{a2-title}}</a> <time datetime="{{a2-date}}">{{a2-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a3-href}}">{{a3-title}}</a> <time datetime="{{a3-date}}">{{a3-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a4-href}}">{{a4-title}}</a> <time datetime="{{a4-date}}">{{a4-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a5-href}}">{{a5-title}}</a> <time datetime="{{a5-date}}">{{a5-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a6-href}}">{{a6-title}}</a> <time datetime="{{a6-date}}">{{a6-short}}</time></li>
+        </ol>
+      </section>
+      <section class="arts-idx__year" aria-labelledby="arts-idx-year-2">
+        <h3 class="arts-idx__label" id="arts-idx-year-2">{{year-2}}</h3>
+        <ol class="arts-idx__list" role="list">
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a7-href}}">{{a7-title}}</a> <time datetime="{{a7-date}}">{{a7-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a8-href}}">{{a8-title}}</a> <time datetime="{{a8-date}}">{{a8-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a9-href}}">{{a9-title}}</a> <time datetime="{{a9-date}}">{{a9-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a10-href}}">{{a10-title}}</a> <time datetime="{{a10-date}}">{{a10-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a11-href}}">{{a11-title}}</a> <time datetime="{{a11-date}}">{{a11-short}}</time></li>
+          <li class="arts-idx__item"><a data-element="link" data-form="underline" href="{{a12-href}}">{{a12-title}}</a> <time datetime="{{a12-date}}">{{a12-short}}</time></li>
+        </ol>
+      </section>
+      <p class="arts-idx__empty">{{empty}}</p>
+      <p class="arts-idx__foot"><a data-element="link" data-form="underline" href="{{archive-href}}">{{archive}}</a></p>
+    </div>
+  </div>
+</section>

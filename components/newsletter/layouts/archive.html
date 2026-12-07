@@ -1,0 +1,21 @@
+<!-- newsletter, archive: the letters already sent are the evidence. The heading, what the letter is and the form stand in one row over the list of the last five letters, each with its date, its title as a link to read it in full and one line of what it held, newest first. The form posts with no script. -->
+<section data-piece="newsletter" data-layout="archive" class="newsletter nl-archive" aria-labelledby="nl-archive-title">
+  <div class="nl-archive__frame">
+    <div class="nl-archive__say">
+      <h2 class="nl-archive__title" id="nl-archive-title">{{archive-title}}</h2>
+      <p class="nl-archive__lede">{{archive-lede}}</p>
+    </div>
+    <form class="nl-archive__form" action="{{action}}" method="post">
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="{{email-id}}">{{email-label}}</label><span data-part="box"><input data-part="input" id="{{email-id}}" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="{{email-id}}-message"></span><p data-element="field-message" data-form="under" data-state="help" id="{{email-id}}-message" data-error="{{email-error}}" data-success="{{email-success}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+      <button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{send}}</span><span data-part="busy" aria-hidden="true"></span></button>
+    </form>
+    <p class="nl-archive__label" id="nl-archive-list">{{archive-list}}</p>
+    <ol class="nl-archive__letters" aria-labelledby="nl-archive-list">
+      <li class="nl-archive__letter"><time class="nl-archive__when" datetime="{{letter-1-iso}}">{{letter-1-date}}</time><p class="nl-archive__name"><a data-element="link" data-form="underline" href="{{letter-1-href}}">{{letter-1-title}}</a></p><p class="nl-archive__held">{{letter-1-held}}</p></li>
+      <li class="nl-archive__letter"><time class="nl-archive__when" datetime="{{letter-2-iso}}">{{letter-2-date}}</time><p class="nl-archive__name"><a data-element="link" data-form="underline" href="{{letter-2-href}}">{{letter-2-title}}</a></p><p class="nl-archive__held">{{letter-2-held}}</p></li>
+      <li class="nl-archive__letter"><time class="nl-archive__when" datetime="{{letter-3-iso}}">{{letter-3-date}}</time><p class="nl-archive__name"><a data-element="link" data-form="underline" href="{{letter-3-href}}">{{letter-3-title}}</a></p><p class="nl-archive__held">{{letter-3-held}}</p></li>
+      <li class="nl-archive__letter"><time class="nl-archive__when" datetime="{{letter-4-iso}}">{{letter-4-date}}</time><p class="nl-archive__name"><a data-element="link" data-form="underline" href="{{letter-4-href}}">{{letter-4-title}}</a></p><p class="nl-archive__held">{{letter-4-held}}</p></li>
+      <li class="nl-archive__letter"><time class="nl-archive__when" datetime="{{letter-5-iso}}">{{letter-5-date}}</time><p class="nl-archive__name"><a data-element="link" data-form="underline" href="{{letter-5-href}}">{{letter-5-title}}</a></p><p class="nl-archive__held">{{letter-5-held}}</p></li>
+    </ol>
+  </div>
+</section>

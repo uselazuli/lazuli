@@ -1,0 +1,13 @@
+.sample {
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+.sample__headline {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * 1.333 * 1.333 * 1.333);
+}
+.sample__action {
+  background: var(--lz-action);
+  color: var(--lz-action-ink);
+}

@@ -1,0 +1,241 @@
+/*
+  testimonial: one named customer in her own words, set like a page of a printed interview, not a card. The quote
+  is reading text in the display serif, roman and left aligned, held to about 60 to 75 characters a line so it is read
+  to the end; its opening mark hangs outside the text edge in the action color, the one bold mark of the band. The
+  quote hangs from the top of the portrait and the signature (name, what was done, what a typical customer gets)
+  stands on the family's grey ground rule beside it. The portrait is shown as drawn: no filter and no blend mode
+  touches it (CR14).
+  Type steps on a 1.333 scale from 1rem (the hero's scale): 1, 1.333 and 5.61 rem for the mark. The quote is reading
+  text, so it sits at 1.5rem on wide screens, the top of the body range of TC5, and at 1.333rem on a phone.
+*/
+section[data-piece="testimonial"] {
+  --testimonial-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --testimonial-rule: var(--lz-line);
+  --testimonial-quiet: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  box-sizing: border-box;
+  padding: clamp(calc(4 * var(--lz-space)), 9vw, calc(8 * var(--lz-space))) var(--testimonial-gutter) clamp(calc(3 * var(--lz-space)), 6vw, calc(5 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+section[data-piece="testimonial"] *,
+section[data-piece="testimonial"] *::before {
+  box-sizing: border-box;
+}
+
+.testimonial__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  border-bottom: var(--lz-border-w) solid var(--testimonial-rule);
+}
+
+.testimonial__eyebrow {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  margin: 0 0 clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4.5 * var(--lz-space)));
+  padding-left: calc(2.5rem + 0.75 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.testimonial__eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 2.5rem;
+  height: 0.1875rem;
+  background: var(--lz-action);
+}
+
+/* The portrait stands on the ground rule, in its own colors. */
+.testimonial__portrait {
+  grid-column: 1 / 5;
+  grid-row: 2;
+  align-self: end;
+  min-width: 0;
+}
+
+.testimonial__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The words: the quote hangs from the top, the signature stands on the floor. */
+.testimonial__words {
+  grid-column: 6 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(3 * var(--lz-space));
+  min-width: 0;
+  margin: 0;
+}
+
+.testimonial__quote {
+  position: relative;
+  margin: 0;
+}
+
+/* The opening mark hangs in the gutter, so the left edge of the words stays clean. */
+.testimonial__quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.08em;
+  right: 100%;
+  margin-right: 0.12em;
+  color: var(--lz-action);
+  font-family: var(--lz-font-display);
+  font-size: 5.61rem;
+  line-height: 1;
+}
+
+.testimonial__quote p {
+  max-width: 30em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 1.5rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.testimonial__source {
+  display: grid;
+  gap: calc(0.25 * var(--lz-space));
+  max-width: 40rem;
+  padding-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+.testimonial__name,
+.testimonial__detail,
+.testimonial__typical {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.testimonial__name {
+  font-size: 1.333rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.testimonial__detail {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.testimonial__typical {
+  max-width: 60ch;
+  margin-top: var(--lz-space);
+  padding-top: var(--lz-space);
+  border-top: var(--lz-border-w) solid var(--testimonial-rule);
+  color: var(--testimonial-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Narrower: the quote takes the whole measure, and the portrait shrinks to a picture beside the signature. The
+   words stay one block (a subgrid over the frame), so the band reads as eyebrow, words, portrait at every width. */
+@media (max-width: 64rem) {
+  .testimonial__frame {
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    column-gap: calc(1.5 * var(--lz-space));
+  }
+
+  .testimonial__words {
+    grid-column: 1 / -1;
+    grid-row: 2 / span 2;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    gap: 0 calc(1.5 * var(--lz-space));
+  }
+
+  .testimonial__quote {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: calc(3 * var(--lz-space));
+  }
+
+  .testimonial__quote::before {
+    position: static;
+    display: block;
+    height: 0.5em;
+    margin: 0 0 calc(0.75 * var(--lz-space));
+  }
+
+  .testimonial__source {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .testimonial__portrait {
+    grid-column: 1;
+    grid-row: 3;
+    padding-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  }
+}
+
+/* A phone: the portrait beside the name and the work done, the line about a typical customer under both. */
+@media (max-width: 40rem) {
+  /* One grey rule at the foot on a phone: the footnote's rule closes the band, so the ground rule steps aside. */
+  .testimonial__frame {
+    grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+    column-gap: var(--lz-space);
+    border-bottom: 0;
+  }
+
+  .testimonial__words {
+    grid-row: 2 / span 4;
+    column-gap: var(--lz-space);
+  }
+
+  .testimonial__quote p {
+    font-size: 1.333rem;
+  }
+
+  .testimonial__source {
+    display: contents;
+  }
+
+  .testimonial__name,
+  .testimonial__detail {
+    grid-column: 2;
+  }
+
+  .testimonial__name {
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .testimonial__detail {
+    grid-row: 3;
+  }
+
+  .testimonial__typical {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: calc(1.5 * var(--lz-space)) 0 calc(2 * var(--lz-space));
+  }
+
+  .testimonial__portrait {
+    grid-row: 3 / 5;
+    padding-bottom: 0;
+  }
+}

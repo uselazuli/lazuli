@@ -1,0 +1,128 @@
+/*
+  legal, long-read: the name of the terms beside the dates as a ticket, over a thick ink rule; under it the table of
+  contents on the reading edge, held in sight while the clauses scroll past (sticky inside its own column, so it never
+  covers the text), and the clauses at the measure of the look, each heading in the display face with an address of
+  its own. Linking to a clause leaves room above its heading. The table follows the reading through its own script;
+  with none it is a plain list of links.
+  Below 52rem the table of contents sits above the clauses and scrolls away with them.
+*/
+[data-layout="long-read"] .legal-long__sheet {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, min(var(--lz-measure), 40em));
+  grid-template-areas:
+    "head head"
+    "rail read";
+  column-gap: clamp(calc(2 * var(--lz-space)), 6vw, calc(6 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 72rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="long-read"] .legal-long__head {
+  grid-area: head;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: end;
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  padding-block-end: calc(1.5 * var(--lz-space));
+  border-block-end: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-ink);
+}
+
+[data-layout="long-read"] .legal-long__title {
+  max-width: 16em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="long-read"] .legal-long__head [data-element="definition-list"] {
+  inline-size: 100%;
+}
+
+[data-layout="long-read"] .legal-long__rail {
+  grid-area: rail;
+  min-width: 0;
+}
+
+[data-layout="long-read"] .legal-long__rail [data-element="toc"] {
+  position: sticky;
+  inset-block-start: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="long-read"] .legal-long__read {
+  grid-area: read;
+  min-width: 0;
+}
+
+[data-layout="long-read"] .legal-long__read > p {
+  margin: 0;
+  margin-block-end: var(--lz-space);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+[data-layout="long-read"] .legal-long__intro {
+  font-size: calc(1em * var(--lz-scale));
+  line-height: 1.5;
+}
+
+[data-layout="long-read"] .legal-long__clause,
+[data-layout="long-read"] .legal-long__sub {
+  margin: 0;
+  margin-block: calc(1.75 * var(--lz-space)) calc(0.5 * var(--lz-space));
+  scroll-margin-block-start: calc(1.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="long-read"] .legal-long__clause {
+  padding-block-start: calc(0.75 * var(--lz-space));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-size: calc(1em * var(--lz-scale) * var(--lz-scale));
+}
+
+[data-layout="long-read"] .legal-long__sub {
+  font-size: calc(1em * var(--lz-scale));
+}
+
+[data-layout="long-read"] .legal-long__ask {
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+}
+
+@media (max-width: 52rem) {
+  [data-layout="long-read"] .legal-long__sheet,
+  [data-layout="long-read"] .legal-long__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="long-read"] .legal-long__sheet {
+    grid-template-areas:
+      "head"
+      "rail"
+      "read";
+  }
+
+  [data-layout="long-read"] .legal-long__rail [data-element="toc"] {
+    position: static;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="long-read"] .legal-long__intro {
+    font-size: 1em;
+    font-weight: clamp(500, var(--lz-weight-text), 600);
+  }
+}

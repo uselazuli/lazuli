@@ -1,0 +1,270 @@
+/*
+  article: a long read. The heading, the opening paragraph and the byline stand over the text column, from the fourth
+  of twelve columns, so the opening and the text share one edge. The table of contents takes the first three columns
+  beside the text and sticks near the top while the text scrolls; its own script marks the part being read. The
+  text runs at the reading line (the look's measure, held to 64 to 73 characters), a step over the look's text size, with each part opening on a heading in
+  the display face; the figure reaches past the measure to the end of the band, the pull quote stays in the text, and
+  each reference is a small raised number linked to its note. The notes and sources close the piece in a quieter
+  size under a rule. On a tablet and a phone the table of contents stands above the text and scrolls away with it.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="article"] {
+  --art-t1: calc(1rem * var(--lz-scale));
+  --art-t2: calc(var(--art-t1) * var(--lz-scale));
+  --art-t3: calc(var(--art-t2) * var(--lz-scale));
+  --art-t4: calc(var(--art-t3) * var(--lz-scale));
+  --art-t5: calc(var(--art-t4) * var(--lz-scale));
+  --art-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --art-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --art-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --art-rule: max(1px, var(--lz-border-w));
+  --art-read: 1.125rem;
+  /* The line of the long read: the look's measure is counted in zeros, which run wider than the average letter, so
+     the text also stops at 32em: a text face's average letter runs about 0.44 to 0.5em, so 32em holds 64 to 73
+     characters, inside 60 to 75 for any of them. */
+  --art-line: min(var(--lz-measure), 32em);
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--art-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="article"] *,
+section[data-piece="article"] *::before,
+section[data-piece="article"] *::after {
+  box-sizing: border-box;
+}
+
+/* A reference to a note is a small raised number that keeps the line's height; its link reaches 24 px. */
+section[data-piece="article"] sup {
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+section[data-piece="article"] sup > a {
+  display: inline-block;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  padding-inline: 0.25em;
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.5rem;
+  text-align: center;
+  text-decoration-thickness: var(--art-rule);
+  text-underline-offset: 0.15em;
+}
+
+section[data-piece="article"] sup > a:hover {
+  background: var(--lz-surface-2);
+}
+
+section[data-piece="article"] sup > a:active {
+  background: var(--lz-surface-3);
+}
+
+section[data-piece="article"] sup > a:focus-visible,
+section[data-piece="article"] :is(ol, ul) li > a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* A link at the end of a note leads back to the line that calls it. */
+section[data-piece="article"] :is(ol, ul) li > a {
+  display: inline-block;
+  min-block-size: 1.5rem;
+  color: var(--lz-ink);
+  text-decoration-thickness: var(--art-rule);
+  text-underline-offset: 0.15em;
+}
+
+section[data-piece="article"] :is(ol, ul) li > a:hover {
+  background: var(--lz-surface-2);
+}
+
+section[data-piece="article"] :is(ol, ul) li > a:active {
+  background: var(--lz-surface-3);
+}
+
+section[data-piece="article"] time {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.art__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--art-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.art__head {
+  grid-column: 4 / -1;
+  display: grid;
+  row-gap: var(--lz-space);
+  margin-bottom: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space)));
+}
+
+.art__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--art-t3), 4vw, var(--art-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.art__standfirst {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--art-t1);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.art__byline {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  margin: 0;
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: var(--art-rule) solid var(--lz-line);
+  color: var(--art-quiet);
+  font-size: 0.9375rem;
+}
+
+.art__author {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.art__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+.art__toc {
+  grid-column: 1 / 4;
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+.art__story {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, var(--art-line)) minmax(0, 1fr);
+  font-size: var(--art-read);
+}
+
+.art__story > * {
+  grid-column: 1;
+}
+
+.art__part {
+  margin: calc(2 * var(--lz-space)) 0 calc(0.75 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--art-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.art__part:first-child {
+  margin-top: 0;
+}
+
+.art__text {
+  max-width: var(--art-line);
+  margin: 0 0 var(--lz-space);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.art__figure {
+  grid-column: 1 / -1;
+  max-inline-size: none;
+  margin-block: calc(1.5 * var(--lz-space)) calc(2 * var(--lz-space));
+  font-size: 1rem;
+}
+
+.art__quote {
+  margin-block: calc(1.5 * var(--lz-space)) calc(2 * var(--lz-space));
+  font-size: 1rem;
+}
+
+.art__write {
+  margin: var(--lz-space) 0 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.art__notes,
+.art__sources {
+  margin-top: calc(2.5 * var(--lz-space));
+  padding-top: var(--lz-space);
+  border-top: calc(2 * var(--art-rule)) solid var(--lz-ink);
+  font-size: 0.9375rem;
+}
+
+.art__sources {
+  margin-top: calc(1.5 * var(--lz-space));
+  border-top-width: var(--art-rule);
+  border-top-color: var(--lz-line);
+}
+
+.art__end-title {
+  margin: 0 0 calc(0.5 * var(--lz-space));
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.art__note-list,
+.art__source-list {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding-inline-start: calc(1.5 * var(--lz-space));
+  color: var(--art-quiet);
+}
+
+.art__note-list li:target {
+  color: var(--lz-ink);
+  background: var(--lz-surface-1);
+}
+
+@media (max-width: 64rem) {
+  .art__head,
+  .art__toc,
+  .art__story {
+    grid-column: 1 / -1;
+  }
+
+  .art__toc {
+    position: static;
+    margin-bottom: calc(2 * var(--lz-space));
+  }
+
+  .art__story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .art__standfirst {
+    font-size: var(--art-read);
+  }
+}

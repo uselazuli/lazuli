@@ -1,0 +1,7 @@
+area: motion
+title: Motion
+summary: "Microinteractions and transitions recorded frame by frame: durations, curves, jumps, long frames, bands, flashes, time to settle and reduced motion, measured, never described."
+order: 70
+prefixes: [MI, MT, MR]
+skills:
+  - lazuli-motion-micro-and-transitions

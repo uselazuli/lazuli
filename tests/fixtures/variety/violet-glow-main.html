@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow page on a wrapper</title>
+<style>
+  body { margin: 0; background: #ffffff; color: #1c1c1c; font-family: Arial, sans-serif; }
+  main { background: #0b0b12; color: #ececf1; }
+  .top { position: relative; padding: 120px 80px; }
+  .glow { position: absolute; left: 40px; top: 20px; width: 720px; height: 420px; background: radial-gradient(circle at center, rgba(124, 58, 237, 0.55), rgba(124, 58, 237, 0) 70%); }
+  h1 { position: relative; font-size: 64px; margin: 0 0 24px; }
+  a { color: #ececf1; }
+  footer { padding: 32px 80px; }
+</style>
+</head>
+<body>
+  <main>
+    <section class="top">
+      <div class="glow" aria-hidden="true"></div>
+      <h1>Ship the report on Friday</h1>
+      <p>A planning tool for small teams.</p>
+      <a href="#start">Start a plan</a>
+    </section>
+  </main>
+  <footer><p>Made by a small team.</p></footer>
+</body>
+</html>

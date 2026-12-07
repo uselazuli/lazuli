@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beam page</title>
+<style>
+  body { margin: 0; background: #ffffff; color: #1c1c1c; font-family: Arial, sans-serif; }
+  section { padding: 64px 80px; }
+  .row { display: flex; gap: 24px; }
+  .tile { position: relative; width: 320px; padding: 24px; background: #f6f6f6; }
+  .tile::before { content: ""; position: absolute; inset: 0; padding: 1px; background-image: conic-gradient(from 0deg, transparent 70%, #23399a); -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0); mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0); -webkit-mask-clip: content-box, border-box; mask-clip: content-box, border-box; -webkit-mask-composite: xor; mask-composite: exclude; animation: beam 4s linear infinite; }
+  @keyframes beam { from { opacity: 1; } to { opacity: 0.6; } }
+</style>
+</head>
+<body>
+  <section>
+    <h1>Two ways to rent a bike</h1>
+    <div class="row">
+      <div class="tile"><h2>By the hour</h2><p>Pick up at the station.</p></div>
+      <div class="tile"><h2>By the week</h2><p>We bring it to your door.</p></div>
+    </div>
+  </section>
+</body>
+</html>

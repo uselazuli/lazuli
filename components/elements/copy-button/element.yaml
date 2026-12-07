@@ -1,0 +1,19 @@
+kind: element
+id: copy-button
+name: Copy button
+family: actions
+rules: [AO1, AO3, RV2, US3, UR9, UR10, UR11, MR1, MR10]
+tokens: [ink, paper, action, line, font-text, weight-display, weight-text, track-label, case-label, numerals, radius-s, cut, corner, border-w, inset, control-h, space, surface-2, surface-3, dur-1, dur-2, ease-out, ease-spring]
+slots: [value, label, done, copied, failed]
+forms: [value]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, disabled, done, failed]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (empty space is all leftover around one control)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (no block can lead when the control is the only block)" }
+    - { rule: PA11, reason: "copying a value is a secondary action on purpose (the value is the content), so a page holding only it shows no main action; the main action of the page is a solid button" }
+    - { rule: RV9, reason: "copying a value is a secondary action on purpose (the value is the content), so a page holding only it shows no main action; the main action of the page is a solid button" }

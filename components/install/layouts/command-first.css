@@ -1,0 +1,95 @@
+/*
+  install, command-first: the heading on the reading edge, then the command across the whole band, its code set three
+  steps up the look's scale so it reads from across a desk, still in the code font and still copyable. Under it two
+  columns: on the reading edge what the command adds and the next thing to read; beside it, on the first surface
+  step, the lines the install leaves in package.json. Below 52rem the two columns stack.
+*/
+[data-layout="command-first"] .install-line__sheet {
+  --line-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas:
+    "title title"
+    "command command"
+    "what package";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="command-first"] .install-line__title {
+  grid-area: title;
+  max-width: 16em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="command-first"] .install-line__command {
+  grid-area: command;
+  min-width: 0;
+}
+
+/* The command at three steps of the look's scale, its sheet given room to match. */
+[data-layout="command-first"] .install-line__command [data-element="code-block"] [data-part="sheet"] {
+  padding-block: calc(1.25 * var(--lz-space));
+  font-size: clamp(1rem, 3.4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  line-height: 1.3;
+}
+
+[data-layout="command-first"] .install-line__what {
+  grid-area: what;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="command-first"] .install-line__text {
+  max-width: min(var(--lz-measure), 34em);
+  margin: 0;
+  color: var(--line-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="command-first"] .install-line__next {
+  margin: 0;
+  font-size: calc(1rem * var(--lz-scale));
+}
+
+[data-layout="command-first"] .install-line__package {
+  grid-area: package;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  margin: 0;
+  padding: var(--lz-space);
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="command-first"] .install-line__caption {
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+@media (max-width: 52rem) {
+  [data-layout="command-first"] .install-line__sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "command"
+      "what"
+      "package";
+  }
+}

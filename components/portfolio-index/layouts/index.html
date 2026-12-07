@@ -1,0 +1,23 @@
+<!-- portfolio-index, text index: every project as a row of a real table, newest first: the year, the project as the row head and the link, the client and the discipline. No picture: a client who knows what they are looking for scans names and years. The table keeps its heads in sight while it scrolls inside a box of about six rows, so a long list of work stays one band high; on a narrow screen it scrolls sideways in its own named region. When there is no work a line says so in place of the table. -->
+<section data-piece="portfolio-index" data-layout="index" class="pfx-idx" aria-labelledby="portfolio-index-title">
+  <div class="pfx-idx__frame">
+    <div class="pfx-idx__head">
+      <h2 class="pfx-idx__title" id="portfolio-index-title">{{index-title}}</h2>
+      <p class="pfx-idx__lede">{{index-lede}}</p>
+    </div>
+    <div class="pfx-idx__body">
+      <div data-element="table" data-form="sticky-header" data-size="m" class="pfx-idx__table"><div data-part="scroll" role="region" aria-labelledby="pfx-idx-caption" tabindex="0"><table><caption><span id="pfx-idx-caption">{{index-caption}}</span></caption><thead><tr><th scope="col">{{col-year}}</th><th scope="col">{{col-project}}</th><th scope="col">{{col-client}}</th><th scope="col">{{col-discipline}}</th></tr></thead><tbody>
+          <tr class="pfx-idx__item"><td data-value="{{p-1-year}}">{{p-1-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-1-href}}">{{p-1-name}}</a></th><td>{{p-1-client}}</td><td>{{p-1-discipline}}</td></tr>
+          <tr class="pfx-idx__item"><td data-value="{{p-2-year}}">{{p-2-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-2-href}}">{{p-2-name}}</a></th><td>{{p-2-client}}</td><td>{{p-2-discipline}}</td></tr>
+          <tr class="pfx-idx__item"><td data-value="{{p-3-year}}">{{p-3-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-3-href}}">{{p-3-name}}</a></th><td>{{p-3-client}}</td><td>{{p-3-discipline}}</td></tr>
+          <tr class="pfx-idx__item"><td data-value="{{p-4-year}}">{{p-4-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-4-href}}">{{p-4-name}}</a></th><td>{{p-4-client}}</td><td>{{p-4-discipline}}</td></tr>
+          <tr class="pfx-idx__item"><td data-value="{{p-5-year}}">{{p-5-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-5-href}}">{{p-5-name}}</a></th><td>{{p-5-client}}</td><td>{{p-5-discipline}}</td></tr>
+          <tr class="pfx-idx__item"><td data-value="{{p-6-year}}">{{p-6-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-6-href}}">{{p-6-name}}</a></th><td>{{p-6-client}}</td><td>{{p-6-discipline}}</td></tr>
+          <tr class="pfx-idx__item"><td data-value="{{p-7-year}}">{{p-7-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-7-href}}">{{p-7-name}}</a></th><td>{{p-7-client}}</td><td>{{p-7-discipline}}</td></tr>
+          <tr class="pfx-idx__item"><td data-value="{{p-8-year}}">{{p-8-year}}</td><th scope="row"><a data-element="link" data-form="underline" href="{{p-8-href}}">{{p-8-name}}</a></th><td>{{p-8-client}}</td><td>{{p-8-discipline}}</td></tr>
+        </tbody></table></div></div>
+      <p class="pfx-idx__empty">{{empty}}</p>
+      <p class="pfx-idx__foot"><a data-element="link" data-form="underline" href="{{all-href}}">{{all}}</a></p>
+    </div>
+  </div>
+</section>

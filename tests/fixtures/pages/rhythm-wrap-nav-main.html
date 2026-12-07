@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm nav beside main</title>
+<!-- body > div.wrap > a side nav beside the main, which holds three bands. The nav and the main share their rows;
+     the main is the tallest, so its bands are the beats, as with a main standing alone. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  p { margin: 0; }
+  .wrap { display: grid; grid-template-columns: 200px 1fr; }
+  .nav { align-self: start; }
+  .b { height: 100vh; }
+</style></head>
+<body>
+<div class="wrap">
+  <nav class="nav"><p>Home</p><p>About</p></nav>
+  <main><section class="b b1"><p>One.</p></section><section class="b b2"><p>Two.</p></section><section class="b b3"><p>Three.</p></section></main>
+</div>
+</body></html>

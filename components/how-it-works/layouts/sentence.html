@@ -1,0 +1,17 @@
+<!-- how-it-works, sentence: the whole service told as one run of numbered phrases, the steps of one ordered list set inline. In each step, what the person does is set large in the display face as a sentence of its own, full stop included, and what they get follows it as the next sentence in the text face at the body size, so the eye can skim the doing and read the getting. When each happens closes the step in the label voice. The action and the price follow the sentence. -->
+<section data-piece="how-it-works" data-layout="sentence" class="hiw-run" aria-labelledby="how-it-works-sentence-title">
+  <div class="hiw-run__frame">
+    <h2 class="hiw-run__title" id="how-it-works-sentence-title">{{sentence-title}}</h2>
+    <ol class="hiw-run__steps">
+      <li class="hiw-run__step"><span class="hiw-run__do">{{sentence-step-1}}</span> <span class="hiw-run__get"><span class="hiw-run__get-label">{{get-label}}</span> {{step-1-get}}</span> <span class="hiw-run__when"><time datetime="{{step-1-iso}}">{{step-1-when}}</time></span></li>
+      <li class="hiw-run__step"><span class="hiw-run__do">{{sentence-step-2}}</span> <span class="hiw-run__get"><span class="hiw-run__get-label">{{get-label}}</span> {{step-2-get}}</span> <span class="hiw-run__when"><time datetime="{{step-2-iso}}">{{step-2-when}}</time></span></li>
+      <li class="hiw-run__step"><span class="hiw-run__do">{{sentence-step-3}}</span> <span class="hiw-run__get"><span class="hiw-run__get-label">{{get-label}}</span> {{step-3-get}}</span> <span class="hiw-run__when"><time datetime="{{step-3-iso}}">{{step-3-when}}</time></span></li>
+      <li class="hiw-run__step"><span class="hiw-run__do">{{sentence-step-4}}</span> <span class="hiw-run__get"><span class="hiw-run__get-label">{{get-label}}</span> {{step-4-get}}</span> <span class="hiw-run__when"><time datetime="{{step-4-iso}}">{{step-4-when}}</time></span></li>
+    </ol>
+    <div class="hiw-run__foot">
+      <p class="hiw-run__total">{{total}}</p>
+      <p class="hiw-run__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="hiw-run__price">{{price-note}}</p>
+    </div>
+  </div>
+</section>

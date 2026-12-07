@@ -1,0 +1,20 @@
+<!-- auth, reset: for a lost password. The heading and one line; then the email and the button on one line, the only thing to do here; under them, in order, what happens next, so a person knows to look in their inbox and how long the link lasts. The way back to sign in closes it. It posts with no script. -->
+<section data-piece="auth" data-layout="reset" class="auth-reset" aria-labelledby="{{reset-title-id}}">
+  <div class="auth-reset__sheet">
+    <h1 class="auth-reset__title" id="{{reset-title-id}}">{{reset-title}}</h1>
+    <p class="auth-reset__lede">{{reset-lede}}</p>
+    <form class="auth-reset__form" action="{{reset-action}}" method="post">
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="{{reset-email-id}}">{{email-label}}</label><span data-part="box"><input data-part="input" id="{{reset-email-id}}" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="{{reset-email-id}}-message"></span><p data-element="field-message" data-form="under" data-state="help" id="{{reset-email-id}}-message" data-error="{{email-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{reset-email-help}}</span></p></div>
+      <button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{reset-submit}}</span><span data-part="busy" aria-hidden="true"></span></button>
+    </form>
+    <div class="auth-reset__next">
+      <h2 class="auth-reset__next-title" id="{{next-id}}">{{next-title}}</h2>
+      <ol aria-labelledby="{{next-id}}">
+        <li><strong>{{step-1}}</strong> {{step-1-text}}</li>
+        <li><strong>{{step-2}}</strong> {{step-2-text}}</li>
+        <li><strong>{{step-3}}</strong> {{step-3-text}}</li>
+      </ol>
+    </div>
+    <p class="auth-reset__back"><a data-element="link" data-form="underline" href="{{sign-in-href}}">{{back-link}}</a></p>
+  </div>
+</section>

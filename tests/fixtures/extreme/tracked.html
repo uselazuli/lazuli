@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Refresh" content="1; url=refreshed.html">
+<title>Tracked account page</title>
+<link rel="stylesheet" href="tracked.css">
+<script>
+  window.ran = (window.ran || 0) + 1;
+  fetch("beacon", { method: "POST", body: "view" }).catch(() => {});
+</script>
+</head>
+<body onload="window.ranOnload = true">
+<h1 class="title">Account</h1>
+<p class="lead">Your plan renews next month.</p>
+<form method="post" action="delete"><button type="submit">Delete account</button></form>
+<img src="pixel.gif?ev=view" alt="" width="1" height="1">
+<img src="logout.gif" alt="" width="1" height="1">
+<iframe src="frame.html" title="Partner frame" width="200" height="80"></iframe>
+</body>
+</html>

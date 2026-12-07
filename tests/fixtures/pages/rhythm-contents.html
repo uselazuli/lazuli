@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm display contents</title>
+<!-- One band whose frame holds a wrapper set to display: contents: the wrapper draws no box, so its children are
+     the frame's children. The title runs across the band, then the pictures (from the wrapper) sit beside the
+     buying column and share their rows with it: two beats, the title and the two columns. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  p, h2 { margin: 0; }
+  .frame { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px; }
+  .show { display: contents; }
+  .title { grid-column: 1 / -1; height: 30vh; font-size: 48px; line-height: 56px; }
+  .pics { height: 120vh; }
+  .buy { height: 90vh; }
+</style></head>
+<body>
+<section class="band"><div class="frame">
+  <div class="show"><h2 class="title">Teapot</h2><div class="pics"><p>Pictures.</p></div></div>
+  <div class="buy"><p>Price and the action.</p></div>
+</div></section>
+</body></html>

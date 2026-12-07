@@ -1,0 +1,94 @@
+/*
+  app-download, code: one sheet on the first surface of the look, its line and medium radius. The words on the
+  start side: the heading, what the app does in a paragraph, the two stores and the note. On the end side, past a
+  rule of the look's line, the square code at a size a phone camera reads from a screen, on white paper of its own
+  so it scans on a dark look too, with how to use it and the address it opens under it, the address a link a person
+  can type. On a tablet and a phone the code goes under the stores: a person reading on a phone uses the stores, and the code
+  stays for showing to someone else.
+*/
+[data-layout="code"] .ad-code__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: stretch;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="code"] .ad-code__say {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+}
+
+[data-layout="code"] .ad-code__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--app-t3), 3vw, var(--app-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="code"] .ad-code__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="code"] .ad-code__code {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  row-gap: var(--lz-space);
+  min-width: 0;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  border-inline-start: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="code"] .ad-code__image {
+  display: block;
+  inline-size: min(100%, 13rem);
+  block-size: auto;
+  border-radius: var(--lz-radius-s);
+  corner-shape: var(--lz-corner);
+}
+
+[data-layout="code"] .ad-code__caption {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  max-width: 30ch;
+  text-align: center;
+}
+
+[data-layout="code"] .ad-code__how {
+  color: var(--app-quiet);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="code"] .ad-code__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="code"] .ad-code__code {
+    border-inline-start: 0px;
+    border-top: var(--lz-border-w) solid var(--lz-line);
+  }
+}
+
+@media (max-width: 40rem) {
+
+  [data-layout="code"] .app-download__store {
+    flex: 1 1 100%;
+  }
+}

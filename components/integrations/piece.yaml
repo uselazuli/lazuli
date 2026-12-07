@@ -1,0 +1,44 @@
+id: integrations
+name: Integrations
+effect: The visitor finds the tools they already use, knows what each connection does for them, and trusts that nothing moves without their knowing.
+hypothesis: CH17
+rules: [AP1, AR1, RV2, TR1, CR12, CW8]
+tokens: [action, border-w, case-label, control-h, dur-1, ease-out, font-display, font-text, ink, line, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, action-href, action, ask-lead, ask-href, ask, job-1, partner-1-mark, partner-1, partner-1-does, partner-1-when, partner-8-mark, partner-8, partner-8-does, partner-8-when, job-2, partner-2-mark, partner-2, partner-2-does, partner-2-when, partner-6-mark, partner-6, partner-6-does, partner-6-when, job-3, partner-3-mark, partner-3, partner-3-does, partner-3-when, partner-4-mark, partner-4, partner-4-does, partner-4-when, partner-5-mark, partner-5, partner-5-does, partner-5-when, job-4, partner-7-mark, partner-7, partner-7-does, partner-7-when]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an integrations rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an integrations rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "TR1 at 390 only, in the full phone column: in its 350px box the lede reads 33.8 characters per line over 4 lines, under the 45-character floor; at 768 and 1440 it keeps to 45 to 90, and the floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not an integrations rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an integrations rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR5, widths: [1440], reason: "UR5 at 1440 only: the map is one per page and the band's beat count changes with width: at 1440 the head and the groups sit side by side and share their rows, one beat (div.intg__frame, 0.8 viewports), and below 1440 they stack as two, the count the map declares" }
+variants: []
+layouts:
+  - id: default
+    name: By job
+    elements: [logo-tile, button, link]
+    variants: []
+  - id: directory
+    name: Directory
+    elements: [filter-chip, logo-tile, link]
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "the directory holds no filled action on purpose: each tool name is the link to its own setup guide, where the action to connect it lives, so no data-primary action is in its first view" }
+      - { rule: PA11, reason: "read by the same main action search as RV9: the directory leads to each tool by its name and holds no filled action to find" }
+    variants: []
+  - id: flow
+    name: What goes where
+    elements: [logo-tile, button]
+    variants: []
+  - id: spotlight
+    name: One in depth
+    elements: [logo-tile, definition-list, button, link]
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "the spotlight shows one tool in depth: on a phone its mark, what it does, what moves and the three moves to connect it come before the action that connects it, which then lands at the foot of the first view or just under it" }
+      - { rule: PA11, reason: "read by the same main action search as RV9: on a phone the action follows the three moves to connect the tool, at the foot of the first view or just under it" }
+    variants: []

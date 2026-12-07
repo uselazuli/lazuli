@@ -1,0 +1,19 @@
+kind: element
+id: split-reveal
+name: Split reveal
+family: kinetic-text
+rules: [RV2, TR1, MR2, MR3, MR4, MR10, MR13]
+tokens: [dur-3, ease-out, font-display, ink, scale, space, stagger, track-display, weight-display]
+slots: [text]
+forms: [lines, words]
+sizes: [s, m, l]
+states: [default]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one display heading alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one display heading alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: PA11, reason: "a split reveal shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a split reveal shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

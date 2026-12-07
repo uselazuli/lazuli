@@ -1,0 +1,59 @@
+/*
+  contact, one line: the offer is the heading, set large across most of the band in the display face, and the form
+  under it is one row: the phone number with its label at the start and the button beside it. Under the row, in a
+  quieter ink and at a reading measure, one sentence gives the other ways in. Nothing else: the band is short on
+  purpose. On a phone the label goes over the field and the button under it at full width.
+*/
+[data-layout="one-line"] .ct-line__frame {
+  display: grid;
+  justify-items: start;
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+[data-layout="one-line"] .ct-line__title {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ct-t3), 4.2vw, var(--ct-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="one-line"] .ct-line__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="one-line"] .ct-line__form > [data-element="text-field"] {
+  flex: 0 1 34rem;
+  max-inline-size: 34rem;
+}
+
+[data-layout="one-line"] .ct-line__other {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--ct-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="one-line"] .ct-line__address {
+  color: var(--lz-ink);
+}
+
+@media (max-width: 40rem) {
+  [data-layout="one-line"] .ct-line__form {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  [data-layout="one-line"] .ct-line__form > [data-element="text-field"] {
+    max-inline-size: none;
+  }
+}

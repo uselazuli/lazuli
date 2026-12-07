@@ -1,0 +1,91 @@
+# Synthetic copy for every slot of the locations section, shown by lazuli show-catalog: an optician with three
+# practices in one town. Each practice has its address, its hours as real times (the -iso slots are the machine
+# readable times), what to know before coming, a phone number as a tel: link and a link that opens the address in a
+# map service of the person's own (the -map-href slots search the address; a project may point them at any map).
+# The map on the page is a drawing, so nothing is fetched. Its pins and the caption are the project's own drawing and
+# must follow the list: a pin and a letter for each practice, the caption a key naming each practice by its letter.
+headline: Three practices in Bradwell, each a short walk from a bus stop
+lede: Book an eye test at any of them; your records follow you, so you can collect glasses at whichever is nearest.
+map-a: "A: Market Square, by the market"
+map-b: "B: Linden Park, beside the park gates"
+map-c: "C: Weir Lane, on the river"
+to: to
+open-map: Open in a map
+place-1-name: Market Square
+place-1-street: 12 Market Square
+place-1-town: Bradwell BR1 2AX
+place-1-days: Monday to Saturday,
+place-1-opens: "9:00"
+place-1-opens-iso: "09:00"
+place-1-closes: "17:30"
+place-1-closes-iso: "17:30"
+place-1-note: Ground floor, step-free from the square. Eye tests and children's frames.
+place-1-phone-href: tel:+441632960512
+place-1-phone: 01632 960512
+place-1-map-href: https://www.openstreetmap.org/search?query=12%20Market%20Square%2C%20Bradwell
+place-2-name: Linden Park
+place-2-street: 3 Park Parade
+place-2-town: Bradwell BR2 6LP
+place-2-days: Tuesday to Saturday,
+place-2-opens: "10:00"
+place-2-opens-iso: "10:00"
+place-2-closes: "18:00"
+place-2-closes-iso: "18:00"
+place-2-note: Free parking behind the parade. Contact lens fittings by appointment.
+place-2-phone-href: tel:+441632960513
+place-2-phone: 01632 960513
+place-2-map-href: https://www.openstreetmap.org/search?query=3%20Park%20Parade%2C%20Bradwell
+place-3-name: Weir Lane
+place-3-street: 41 Weir Lane
+place-3-town: Bradwell BR3 9WL
+place-3-days: Monday to Friday,
+place-3-opens: "8:30"
+place-3-opens-iso: "08:30"
+place-3-closes: "16:30"
+place-3-closes-iso: "16:30"
+place-3-note: First floor with a lift. Home visits for anyone who cannot come in are arranged from here.
+place-3-phone-href: tel:+441632960514
+place-3-phone: 01632 960514
+place-3-map-href: https://www.openstreetmap.org/search?query=41%20Weir%20Lane%2C%20Bradwell
+empty-note: Our practices are closed for now. Ring 01632 960512 and we will see you at home or tell you when we reopen.
+one-title: Linden Opticians on Market Square
+call-lead: To book an eye test, ring
+hours-sub: Opening hours
+days-1: Monday to Friday
+days-1-opens: "9:00"
+days-1-opens-iso: "09:00"
+days-1-closes: "17:30"
+days-1-closes-iso: "17:30"
+days-2: Thursday late opening
+days-2-opens: "9:00"
+days-2-opens-iso: "09:00"
+days-2-closes: "19:30"
+days-2-closes-iso: "19:30"
+days-3: Saturday
+days-3-opens: "9:00"
+days-3-opens-iso: "09:00"
+days-3-closes: "16:00"
+days-3-closes-iso: "16:00"
+days-4: Sunday
+closed: Closed
+getting-sub: Getting here
+by-bus: By bus
+by-bus-text: The 4 and the 11 stop at Market Square, outside the door.
+by-car: By car
+by-car-text: Park in the Corn Street car park, three minutes away. We have no spaces of our own.
+on-foot: On foot
+on-foot-text: Six minutes from Bradwell station by Station Road and Market Street.
+step-free: Without steps
+step-free-text: Level entry from the square, a wide door, and every test room on the ground floor.
+one-caption: The practice is on the west side of the square, beside the bank.
+way-title: Walking to Market Square from Bradwell station
+way-caption: The walk from the station, drawn on the streets of the town centre, about six minutes.
+way-from: From the main entrance of Bradwell station
+walk-1: Leave by the main entrance and turn left onto Station Road.
+walk-1-time: 1 minute
+walk-2: At the lights, cross to the bakery and follow Market Street west.
+walk-2-time: 3 minutes
+walk-3: Turn right at the bank into Market Square.
+walk-3-time: 1 minute
+walk-4: The practice is the green door beside the bank, with the bell on the left.
+walk-4-time: 1 minute

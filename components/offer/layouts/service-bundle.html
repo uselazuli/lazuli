@@ -1,0 +1,17 @@
+<!-- offer, service bundle: four jobs sold together, set as the slip the counter hands over, and the slip leads on the start side. The bundle price heads the slip; each job keeps its own price on a leader line under it, the sum of the four sits under them, and the saving and the one main action close the slip; the heading and why the bundle costs less stand beside it, small. -->
+<section data-piece="offer" class="offer offer--bundle" aria-labelledby="offer-bundle-title">
+  <div class="offer-bundle">
+    <div class="offer-bundle__head">
+      <p class="offer-bundle__eyebrow">{{bundle-eyebrow}}</p>
+      <h2 class="offer-bundle__title" id="offer-bundle-title">{{bundle-headline}}</h2>
+      <p class="offer-bundle__lede">{{bundle-lede}}</p>
+    </div>
+    <div class="offer-bundle__slip">
+      <p data-element="price" data-form="inline" data-size="l"><span data-part="currency">{{currency}}</span><span data-part="amount">{{bundle-price}}</span> <span data-part="period">{{bundle-period}}</span></p>
+      <h3 class="offer-bundle__label">{{bundle-items-label}}</h3>
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{bundle-item-1}}</dt><dd>{{bundle-cost-1}}</dd></div><div data-part="pair"><dt>{{bundle-item-2}}</dt><dd>{{bundle-cost-2}}</dd></div><div data-part="pair"><dt>{{bundle-item-3}}</dt><dd>{{bundle-cost-3}}</dd></div><div data-part="pair"><dt>{{bundle-item-4}}</dt><dd>{{bundle-cost-4}}</dd></div><div data-part="pair"><dt>{{bundle-item-5}}</dt><dd>{{bundle-cost-5}}</dd></div></dl>
+      <p class="offer-bundle__saving">{{bundle-saving}}</p>
+      <a data-element="button" data-form="solid" data-size="m" href="{{bundle-action-href}}" data-primary><span data-part="label">{{bundle-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+id: footer
+name: Footer
+effect: The visitor who scrolls to the end finds how to reach the place, when it is open and every other way on, without hunting.
+hypothesis: CH8
+rules: [AO1, AO3, AU2, RV2, US3, UR9, UR10]
+tokens: [paper, ink, font-text, weight-text, space, border-w, line, font-display, scale, weight-display, track-display, dur-1, ease-out, action, track-label, case-label, numerals, surface-1, control-h, surface-2]
+slots: [home-href, brand, sign-off, shops-id, shops-title, shop-1, shop-1-where, shop-1-hours, shop-1-way, shop-1-map, shop-2, shop-2-where, shop-2-hours, shop-2-way, shop-2-map, shop-3, shop-3-where, shop-3-hours, shop-3-way, shop-3-map, groups-label, groups-id, group-1, g1-link-1, g1-href-1, g1-link-2, g1-href-2, g1-link-3, g1-href-3, group-2, g2-link-1, g2-href-1, g2-link-2, g2-href-2, g2-link-3, g2-href-3, group-3, g3-link-1, g3-href-1, g3-link-2, g3-href-2, g3-link-3, g3-href-3, contact-title, phone, phone-href, email, email-href, contact-note, legal, privacy, privacy-href, cookies, cookies-href, access, access-href, top-href, top-text]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a footer rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a footer rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a footer rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a footer rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Shop rows
+    elements: [link, back-to-top]
+    variants: []
+  - id: wordmark
+    name: Big wordmark
+    elements: [link, back-to-top]
+    variants: []
+  - id: link-columns
+    name: Link columns
+    elements: [link, back-to-top]
+    variants: []
+  - id: single-line
+    name: Single line
+    elements: [link, back-to-top]
+    variants: []
+  - id: sign-up
+    name: Sign-up first
+    elements: [text-field, button, link, back-to-top]
+    variants: []
+  - id: sitemap
+    name: Sitemap
+    elements: [link, back-to-top]
+    variants: []

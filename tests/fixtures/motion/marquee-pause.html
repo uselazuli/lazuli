@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marquee with pause</title>
+<style>
+  body { margin: 0; padding: 48px 0; font: 24px/1.4 system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  .strip { overflow: hidden; background: #f0f0f0; }
+  /* The same endless ticker, with a visible control named "Pause". */
+  @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  #ticker { width: max-content; padding: 16px 0; white-space: nowrap; animation: run 12s linear infinite; }
+  #ticker.paused { animation-play-state: paused; }
+  #pause { margin: 16px 48px; font: inherit; }
+</style>
+</head>
+<body>
+<h1 style="padding: 0 48px">News</h1>
+<div class="strip">
+  <div id="ticker">First headline of the day &middot; Second headline, a longer one &middot; Third headline &middot; Fourth headline of the ticker &middot; First headline of the day &middot; Second headline, a longer one &middot; Third headline &middot; Fourth headline of the ticker &middot; </div>
+</div>
+<button id="pause" type="button" onclick="document.getElementById('ticker').classList.toggle('paused')">Pause</button>
+</body>
+</html>

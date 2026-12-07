@@ -1,0 +1,189 @@
+# Charts. One chart, one message, in the form that fits the comparison, read at first look. These rules are for
+# the moment the chart is made. The reviewer judges them from the code and the rendered page, and the first look
+# says whether the message shows; the review rules that read the chart measure come later in this area.
+
+- id: DC1
+  name: One message per chart, written as its title
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Before drawing, write the one thing the chart has to show as a sentence, and make that sentence the chart's title: the finding, not the topic. A second statistical line under it may say what the data is, where and when. When the data holds two messages, make two charts.
+  why: >-
+    A title that states the finding tells the reader what to look for, so the chart confirms a message instead of asking the reader to find one; a topic title leaves every reader to draw their own, often different, conclusion.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (sections "What is the message?" and "Titles", opened 2026-11-26): asks whether a chart tries to communicate too many messages, and says the headline title should communicate the headline message of the chart, with a statistical subtitle saying what the data is, the geography and the time period. That the title is the place where the message is written for every chart, dashboards included, is our claim.
+  when_to_break: >-
+    A chart meant for exploration (a tool where the reader picks the series and the period) has no single finding; it may carry a topic title, declared with break-a-rule first, and says in its first line what the reader can explore.
+  break_effect: >-
+    The reader gets freedom to look for their own finding, at the cost of a chart that shows nothing at first look.
+  test: >-
+    The reviewer reads every chart title and asks whether it states a finding a reader could check against the chart; the first look on the rendered page says what the chart shows, and the reviewer compares it with the title (DR6).
+  example: >-
+    A line chart titled "Online sales passed store sales in March", with the subtitle "Monthly sales by channel, Brazil, 2025 to 2026".
+  counterexample: >-
+    A chart titled "Sales by channel" with four lines and no hint of which change matters.
+
+- id: DC2
+  name: The form follows the comparison
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Name the comparison the message makes, then pick the form for it: amounts and rankings in bars, change over time in lines (more than one time series always in lines, never in clustered bars), relation between two measures in dots, parts of a whole in bars, and in a pie or donut only when there are few parts that differ clearly. When no form fits, a table or one sentence with the number may be the answer.
+  why: >-
+    Each form makes one comparison easy and the others hard: lengths from a common base are read well, angles and areas poorly, so the wrong form hides the message even when the data is right.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (sections "Statistical relationships", "Using bar charts" and "Using pie charts", opened 2026-11-26): a table matches statistical relationships (distribution, time series, ranking, deviation, correlation, magnitude, part-to-whole) to recommended chart types; it says to use a line chart instead of a bar chart when there is more than one time series, that small differences are hard to see on a pie chart, and that pie charts should be limited to a few categories. That lengths are read better than angles and areas is our claim here: no page on perception was opened in this task.
+  when_to_break: >-
+    An audience that knows one form by convention (a population pyramid, a candlestick chart for traders) may keep it for a comparison another form would show better, declared with break-a-rule first.
+  break_effect: >-
+    The familiar form is read without learning, at the cost of the comparison it does not make easy.
+  test: >-
+    The reviewer names the comparison each chart makes from its title and checks the form against it; a pie with many similar parts, or two time series in clustered bars, is a finding.
+  example: >-
+    Sales by region compared as horizontal bars sorted from largest to smallest.
+  counterexample: >-
+    A pie of nine regions whose slices differ by a sliver, read only through a legend.
+
+- id: DC3
+  name: Bars start at zero, and a cut line axis says so
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    The value axis of a bar chart starts at zero, so the length of each bar is proportional to its value. A line chart may start its axis elsewhere only when the range is the message (values that never come near zero, a small change that matters), and then the axis shows the cut with a break mark, the cut starts at a round number, and the text alternative mentions it.
+  why: >-
+    Bars are read by their length: a bar axis that does not start at zero makes a small difference look large. Lines are read by their slope and position, so a cut axis distorts them less, but only when the reader can see that it is cut.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (sections "Formatting bar charts", "Do not break the numerical axis on bar charts", and "Considerations for line charts", "Breaking the y-axis", opened 2026-11-26): breaking the numerical axis on a bar chart distorts the relative proportions of the bars; it is acceptable to break a numerical y-axis on a line chart when necessary, with a clear broken axis symbol, a break from a rounded number, and a mention of the break in the text description.
+  when_to_break: >-
+    None for bars: when zero hides the story, change the form (a dot plot, or the difference from an average) instead of cutting the bars. A line chart may cut its axis only as the rule says.
+  break_effect: >-
+    Not applicable to bars; a cut line axis shows the range at the cost of some mental effort from the reader.
+  test: >-
+    The reviewer reads the lowest value of every bar chart's axis in the code or on the rendered page and checks that it is zero; for a line axis that does not start at zero, the reviewer looks for the break mark and the mention in the text alternative. check-design reads the base of svg bar charts (DR1).
+  example: >-
+    A line chart of an immunisation rate whose axis runs over the upper part of the scale, with a broken axis symbol and the sentence "the axis starts above zero to show the fall" under it.
+  counterexample: >-
+    A bar chart of inflation whose axis starts high, so a small fall looks like a collapse.
+
+- id: DC4
+  name: Name the series at the data, not in a legend
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Write the name of each series next to its data: at the end of each line, on or beside each bar or slice, on the first cluster of a grouped bar chart. Use a legend only when direct labels cannot fit, and then keep the legend in the same order and orientation as the data and say so above the chart. Labels are dark text, not the series color, unless lines are so close that only color shows which label is whose.
+  why: >-
+    A legend makes the reader match each name to its data by color, back and forth, which is slow for everyone and impossible for some people with color vision deficiencies; a name next to its data needs no matching.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (sections "Formatting line charts", "Labelling lines", and "Formatting stacked bar charts", "Legends", opened 2026-11-26): avoid legends unless necessary because they use colour to match labels to data; label lines directly, at the end of the line if needed; label stacks directly where possible; when a legend is needed, match the order and orientation of the data and state it above the chart; use black or dark grey text for labels.
+  when_to_break: >-
+    A chart whose series overlap so densely that no label fits next to its data (many lines in a small space) may use a legend, declared with break-a-rule first, ordered as the data; consider small multiples or a focus chart before.
+  break_effect: >-
+    The chart keeps every series, at the cost of a color matching step for the reader.
+  test: >-
+    The reviewer lists each chart's series and checks that each name sits next to its data; a legend is a finding unless the chart cannot fit direct labels, and then its order is checked against the data. check-design hints with series named only in a legend or not at all (DR3).
+  example: >-
+    A line chart with four lines, each named in dark text at its right end.
+  counterexample: >-
+    A line chart with six colored lines and a legend in a box below it, in a different order than the lines.
+
+- id: DC5
+  name: Color by intent, one highlight and the rest neutral
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Give color to the series that carries the message and keep the others neutral (a light grey), so the highlight is the first thing seen. Use few categorical colors, and when categories outgrow them, group the small ones or use small multiples. Show ordered data (low to high) in one hue from light to dark, and data that goes both ways from a middle value in two hues with a neutral middle. Status colors in a chart (an alert, a target missed) follow `lazuli-color-states-and-signals`, never a series color.
+  why: >-
+    Color draws the eye before anything else in a chart, so it should point at the message; many strong colors compete with each other, and a rainbow scale on ordered data reads as categories instead of an order.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (section "Considerations for line charts", "Alternative example: focus chart", opened 2026-11-26): give a colour to the line showing the series of interest and a light grey to all other lines; it says presenting many lines often makes the chart cluttered. The clauses on ordered data in one hue, on data both ways from a middle in two hues and on grouping categories are our claim: no page saying them was opened in this task.
+  when_to_break: >-
+    A chart whose categories are all equal in weight and must each be found (a map legend of parties) may color every category, declared with break-a-rule first, keeping the colors apart for color vision deficiencies (DC6).
+  break_effect: >-
+    Every category can be found by color, at the cost of a chart with no single point of attention.
+  test: >-
+    The reviewer counts the strong colors of each chart and names the series each points at; the first look on the rendered page says what it saw first, and the reviewer compares it with the title. check-design counts the saturated series colors (DR4) and the pairs that come close in simulated color vision deficiencies (DR5).
+  example: >-
+    A line chart where the company's own line is dark blue and the competitors' lines are light grey.
+  counterexample: >-
+    A bar chart of eight months with a different bright color for every bar.
+
+- id: DC6
+  name: Never tell series apart by color alone
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    WCAG 2.2 1.4.1 Use of Color (level A): Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element. In a chart, every series and every meaning that has a color also has a second cue: a direct label, a position, a line style, a marker shape, a pattern, or a difference in lightness with a contrast ratio of at least 3:1 between the colors. A smaller difference in lightness is color alone (our claim).
+  why: >-
+    People with color vision deficiencies, and anyone reading a grey print or a screen in sunlight, cannot match series by hue; a chart that conveys its series only through color, with a legend that only repeats the colors, fails them.
+  origin: norm
+  source: >-
+    W3C, Web Content Accessibility Guidelines (WCAG) 2.2, Understanding Success Criterion 1.4.1: Use of Color, https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html (sections "Success Criterion", "Intent" and "Failures", opened 2026-11-26): the criterion text quoted in the rule, level A; a note in "Intent" counts colors that also differ significantly in lightness as an additional visual distinction as long as the difference in relative luminance between the colors leads to a contrast ratio of 3:1 or greater; the failure F13 names a chart that conveys information by color with a text alternative that does not include the information conveyed by color. Related reading: Understanding SC 1.4.11 Non-text Contrast, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (section "Graphical Objects", opened 2026-11-26), says each line in a graph is a graphical object whose contrast matters when it is required to understand the content.
+  when_to_break: >-
+    No break waives 1.4.1. A chart may lean on color for decoration that carries no information; the information itself always has a second cue.
+  break_effect: >-
+    Not applicable: the criterion is a norm of level A.
+  test: >-
+    The reviewer covers the hue of each chart (in a grey or color vision deficiency view of the rendered page) and checks that every series can still be named; a series found only by its color is a finding. check-design hints with series named only in a legend or not at all (DR3) and with close color pairs, and writes the simulated views on the chart sheet (DR5).
+  example: >-
+    Two lines, one solid and one dashed, each named at its end, that can still be told apart in grey.
+  counterexample: >-
+    A red and a green line of the same lightness, named only in a legend of colored squares.
+
+- id: DC7
+  name: Every chart has a text alternative with its message
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    WCAG 2.2 1.1.1 Non-text Content (level A): all non-text content that is presented to the user has a text alternative that serves the equivalent purpose. For a chart, the text alternative states the message (the title's finding), the type of chart and the trend that supports it, including anything the chart shows only through color or annotation; a chart drawn as an svg or canvas has it through a name or a description in the page (our claim). Giving the data itself as a table next to the chart, or behind a link, is part of this rule (our claim).
+  why: >-
+    A person who cannot see the chart gets the same message only from text; a text alternative that only repeats the title, or lists every point, does not serve the equivalent purpose.
+  origin: norm
+  source: >-
+    W3C, Web Content Accessibility Guidelines (WCAG) 2.2, Understanding Success Criterion 1.1.1: Non-text Content, https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html (sections "Success Criterion" and "Examples", "A data chart", opened 2026-11-26): the criterion text quoted in the rule, level A; the chart example gives a short label and a longer description that identifies the type of chart and summarizes the data, trends and implications, and provides the actual data in a table where possible and practical. Related: Government Analysis Function (UK), Data visualisation: charts, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (section "Alternative text", opened 2026-11-26): the text description says what users should understand from the chart, not a literal description of every point.
+  when_to_break: >-
+    No break waives 1.1.1. A chart that is pure decoration (a sparkline whose trend is written in the text next to it) may be hidden from assistive technology, because the text next to it carries the information.
+  break_effect: >-
+    Not applicable: the criterion is a norm of level A.
+  test: >-
+    The reviewer finds the text alternative of every chart in the code (its name, its description, the text under it) and checks that it states the finding of the title; a chart with no text alternative is a finding.
+  example: >-
+    A bar chart followed by the sentence "Bar chart: the north region sold the most in 2026, ahead of the south and the centre" and a link to the data as a table.
+  counterexample: >-
+    A canvas chart with no name at all, or an image whose alternative text is "chart".
+
+- id: DC8
+  name: Labels people read, with units and their number format
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Set every chart label (axis ticks, series names, values, annotations) at a size people read at every width the page runs at, written horizontally, never scaled down with the chart. Every number carries its unit, and numbers use the audience's format: the thousands and decimal marks of their language, their currency sign. The size the kit uses is the hypothesis H1 in `HYPOTHESES.md` of this area.
+  why: >-
+    A chart scaled to fit a phone shrinks its text with it, and a label nobody can read hides the message; a number without a unit or in a foreign format is misread even when it is legible. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim: the size is the round starting value of H1, set before any chart was measured. Related reading, not the source of the size and never a reason to move it: Government Analysis Function (UK), Data visualisation: charts, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (section "Chart labels", opened 2026-11-26) asks for a large enough font for all labels, says it is not possible to suggest a specific minimum font size because images are resized when published, asks for horizontal text on axes, and for separators of thousands.
+  when_to_break: >-
+    A dense chart for a large screen only (a control room wall) may set smaller labels, declared with break-a-rule first, when the page never runs at a small width.
+  break_effect: >-
+    More labels fit, at the cost of the readers who view the chart closer or smaller than planned.
+  test: >-
+    The reviewer reads the font size of chart labels in the code at the smallest width against H1 and checks that every number has a unit and the audience's format; the first look on the rendered page at the smallest width says whether the labels can be read. check-design reads the rendered size of svg chart labels (DR2).
+  example: >-
+    An axis that reads "R$ 1.200 mil" for a Brazilian audience, with tick labels that stay the same size when the chart narrows.
+  counterexample: >-
+    An svg chart scaled with its viewBox, whose tick labels shrink to a blur on a phone and read "1200000" with no unit.

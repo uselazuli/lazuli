@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scroll linked only</title>
+<style>
+  body { margin: 0; padding: 48px; height: 3000px; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  .bar { position: fixed; top: 0; left: 0; width: 100%; height: 8px; background: #0b5cad; transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll(root); }
+  @keyframes grow { from { transform: scaleX(0.2); } to { transform: scaleX(1); } }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<p>Scroll to grow the bar.</p>
+</body>
+</html>

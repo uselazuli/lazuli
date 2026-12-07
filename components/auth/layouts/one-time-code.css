@@ -1,0 +1,96 @@
+/*
+  auth, one-time-code: two columns. On the reading edge, on the first surface step, where the code went: a small line,
+  the last digits of the phone set large in the display face with the look's numerals, and when it was sent and how
+  long it lasts, so a person picks up the right device. Beside it the heading, the code field at its large size, the
+  button that confirms it and, beside that, the outlined button that sends a new code; another way in closes it.
+  Below 48rem the place the code went comes first as a short strip and the form follows.
+*/
+[data-layout="one-time-code"] .auth-code__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 34rem);
+  justify-content: center;
+  align-items: start;
+  column-gap: clamp(calc(2 * var(--lz-space)), 6vw, calc(6 * var(--lz-space)));
+  row-gap: calc(1.5 * var(--lz-space));
+  overflow-wrap: anywhere;
+}
+
+[data-layout="one-time-code"] .auth-code__sent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  padding: calc(1.5 * var(--lz-space));
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="one-time-code"] .auth-code__sent p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="one-time-code"] .auth-code__sent-label,
+[data-layout="one-time-code"] .auth-code__when {
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  line-height: 1.45;
+}
+
+[data-layout="one-time-code"] .auth-code__where {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="one-time-code"] .auth-code__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="one-time-code"] .auth-code__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 3vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="one-time-code"] .auth-code__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(1.25 * var(--lz-space));
+}
+
+[data-layout="one-time-code"] .auth-code__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="one-time-code"] .auth-code__other {
+  margin: 0;
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  [data-layout="one-time-code"] .auth-code__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="one-time-code"] .auth-code__sent {
+    padding: var(--lz-space);
+  }
+}

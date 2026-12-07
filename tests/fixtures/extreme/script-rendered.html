@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rendered by a script</title>
+<style id="app-styles"></style>
+<style>body { margin: 0; padding: 16px; font-family: Arial, sans-serif; } li { padding: 4px 0; }</style>
+</head>
+<body>
+<main id="app"><h1 id="title">Loading</h1><ul id="list"></ul><p id="ticker">tick 0</p></main>
+<script>
+  window.ran = true;
+  // A rule inserted through the CSSOM (as styled-components and emotion do in production): the style element stays empty.
+  document.getElementById("app-styles").sheet.insertRule("#title { color: rgb(200, 0, 0); }");
+  document.getElementById("title").textContent = "Orders this week";
+  const list = document.getElementById("list");
+  for (const name of ["Linen shirt", "Cotton scarf", "Wool socks"]) {
+    const li = document.createElement("li");
+    li.textContent = name;
+    list.appendChild(li);
+  }
+  // A face added through the Font Loading API (no @font-face rule): not in the case pages.
+  const face = new FontFace("Script Face", "local(Arial), local(Helvetica), local(Liberation Sans)");
+  document.fonts.add(face);
+  face.load().catch(() => {});
+  document.getElementById("ticker").style.fontFamily = '"Script Face", sans-serif';
+  fetch("beacon", { method: "POST", body: "rendered" }).catch(() => {});
+  let n = 0;
+  setInterval(() => { n += 1; document.getElementById("ticker").textContent = `tick ${n}`; }, 100);
+</script>
+</body>
+</html>

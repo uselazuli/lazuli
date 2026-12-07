@@ -1,0 +1,12 @@
+# Synthetic copy for the slots of the image frame, shown by lazuli show-catalog. picture-src is the picture (a drawing beside
+# this file) and picture-alt says what it shows (an empty picture-alt makes the picture decorative, on purpose: a
+# reader of the page hears nothing for it); width and height are the picture file's own size, so the page keeps its
+# room before the file arrives; ratio is the crop of the frame (16:9, 3:2, 4:3, 1:1 or 4:5). The caption and reveal
+# forms add the caption (what the picture tells the reader) and the credit (who made it).
+picture-src: catalog/frame-doorway.svg
+picture-alt: The side door of the workshop at dusk, open onto the bench, with two bikes hanging on hooks inside
+ratio: "3:2"
+width: "1200"
+height: "800"
+caption: The side door on Mill Lane stays open until seven on weekdays, so you can leave a bike on the way home.
+credit: Drawing by the workshop

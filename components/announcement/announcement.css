@@ -1,0 +1,121 @@
+/*
+  announcement: a dated notice set in the content. The day the change starts leads at the reading edge, a large step
+  in the display face under a small word that says it is the start, and a thick rule in the action color stands
+  between it and the notice: what changes as a heading, what to do about it, and one link to the rest. It sits on the
+  first surface step so it reads as a note in the page, not as a section of it. Nothing moves and nothing is hidden.
+  Below 40rem the day goes above the notice and the rule runs along the top.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="announcement"] {
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="announcement"] *,
+section[data-piece="announcement"] *::before,
+section[data-piece="announcement"] *::after {
+  box-sizing: border-box;
+}
+
+.announcement {
+  padding: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+}
+
+.announcement__notice {
+  display: grid;
+  grid-template-columns: fit-content(18rem) minmax(0, 1fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+.announcement__when {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: start;
+  align-content: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  padding-inline-end: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  border-inline-end: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-action);
+}
+
+.announcement__from {
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.announcement__date {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+.announcement__body {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+}
+
+.announcement__body > * {
+  max-width: 100%;
+}
+
+.announcement__title {
+  max-width: 40ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.announcement__text {
+  max-width: min(100%, var(--lz-measure));
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .announcement {
+    padding-inline: 0;
+  }
+
+  .announcement__notice {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--lz-space);
+    padding-inline: var(--lz-space);
+    border-radius: 0;
+  }
+
+  .announcement__when {
+    padding-inline-end: 0;
+    padding-block-end: var(--lz-space);
+    border-inline-end: 0;
+    border-block-end: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-action);
+  }
+}

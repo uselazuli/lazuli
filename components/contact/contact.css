@@ -1,0 +1,228 @@
+/*
+  contact: write to the workshop. The heading takes eight of twelve columns, set in the display face, with the lede
+  under it on who reads the messages. The form takes the first seven columns: name and email side by side, the phone
+  under them, the message across both, then the button with the reply promise beside it in the display face, so the
+  promise is read in the same look as the button. The last five columns hold what happens after you send, past a
+  rule of the ink: three moments in order, each led by when it happens. At the foot, on a rule of the ink two lines
+  thick, the three direct ways in, side by side: the phone number, the email address and the workshop's address.
+  Nothing is a card and nothing hides: the form is the page and the reply time is part of it. Below 64rem what
+  happens next goes under the form; below 40rem everything is one column and the button takes the full width.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="contact"] {
+  --ct-t1: calc(1rem * var(--lz-scale));
+  --ct-t2: calc(var(--ct-t1) * var(--lz-scale));
+  --ct-t3: calc(var(--ct-t2) * var(--lz-scale));
+  --ct-t4: calc(var(--ct-t3) * var(--lz-scale));
+  --ct-t5: calc(var(--ct-t4) * var(--lz-scale));
+  --ct-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --ct-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --ct-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --ct-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--ct-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="contact"] *,
+section[data-piece="contact"] *::before,
+section[data-piece="contact"] *::after {
+  box-sizing: border-box;
+}
+
+/* No heading of any layout ends on one word alone, and no form, list or address keeps the browser's margins. */
+section[data-piece="contact"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+section[data-piece="contact"] :is(form, fieldset, address, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+section[data-piece="contact"] address {
+  font-style: normal;
+}
+
+/* A field in a form of any layout takes the width its column gives it; the column sets the reading width. */
+section[data-piece="contact"] form :is([data-element="text-field"]:not([data-form="inline"]), [data-element="textarea"]) {
+  max-inline-size: none;
+}
+
+/* On a phone the main button of every layout takes the full width of the form, under the thumb. */
+@media (max-width: 40rem) {
+  section[data-piece="contact"] [data-element="button"][data-primary] {
+    inline-size: 100%;
+  }
+}
+
+.ct__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ct-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.ct__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.ct__title {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ct-t3), 3.4vw, var(--ct-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+.ct__lede {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--ct-quiet);
+  font-size: var(--ct-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.ct__form {
+  grid-column: 1 / 8;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  column-gap: var(--ct-gap);
+  row-gap: calc(1.25 * var(--lz-space));
+}
+
+.ct__form > [data-element="textarea"],
+.ct__send {
+  grid-column: 1 / -1;
+}
+
+.ct__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+  margin-block-start: calc(0.5 * var(--lz-space));
+}
+
+.ct__promise {
+  flex: 1 1 16rem;
+  max-width: 30ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ct-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-display);
+}
+
+.ct__next {
+  grid-column: 8 / -1;
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+  padding-inline-start: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  border-inline-start: var(--ct-rule) solid var(--lz-ink);
+}
+
+.ct__next-title,
+.ct__direct-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ct-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+.ct__steps {
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  list-style: none;
+}
+
+.ct__step {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+}
+
+.ct__when {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.ct__what {
+  color: var(--ct-quiet);
+  text-wrap: pretty;
+}
+
+.ct__direct {
+  grid-column: 1 / -1;
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  padding-block-start: calc(1.5 * var(--lz-space));
+  border-block-start: calc(2 * var(--ct-rule)) solid var(--lz-ink);
+}
+
+.ct__ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--ct-gap);
+  row-gap: calc(1.5 * var(--lz-space));
+}
+
+.ct__way {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.35 * var(--lz-space));
+}
+
+.ct__way-name {
+  color: var(--ct-quiet);
+}
+
+.ct__way-reach {
+  font-size: var(--ct-t1);
+  line-height: 1.35;
+}
+
+.ct__way-note {
+  color: var(--ct-quiet);
+}
+
+@media (max-width: 64rem) {
+  .ct__head,
+  .ct__form,
+  .ct__next {
+    grid-column: 1 / -1;
+  }
+
+  .ct__next {
+    max-width: 40rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .ct__form,
+  .ct__ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

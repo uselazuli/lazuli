@@ -1,0 +1,17 @@
+<!-- newsletter: the promise before the field. The heading says what the letter brings; beside it, the terms of the letter as a list a person can check (what arrives, how often, what it costs, how to stop), and under them a line from a letter already sent, dated, so the promise has a sample. The email field and the button that sends it sit under the heading. The form posts with no script; the field has a real label, the email type and autocomplete, an error that says how to fix it and a line once the address looks right. -->
+<section data-piece="newsletter" class="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter__frame">
+    <div class="newsletter__ask">
+      <h2 class="newsletter__title" id="newsletter-title">{{title}}</h2>
+      <p class="newsletter__lede">{{lede}}</p>
+      <form class="newsletter__form" action="{{action}}" method="post">
+        <div data-element="text-field" data-form="above" data-size="l"><label data-part="label" for="{{email-id}}">{{email-label}}</label><span data-part="box"><input data-part="input" id="{{email-id}}" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="{{email-id}}-message"></span><p data-element="field-message" data-form="under" data-state="help" id="{{email-id}}-message" data-error="{{email-error}}" data-success="{{email-success}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+        <button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{send}}</span><span data-part="busy" aria-hidden="true"></span></button>
+      </form>
+    </div>
+    <div class="newsletter__terms">
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{term-1}}</dt><dd>{{detail-1}}</dd></div><div data-part="pair"><dt>{{term-2}}</dt><dd>{{detail-2}}</dd></div><div data-part="pair"><dt>{{term-3}}</dt><dd>{{detail-3}}</dd></div><div data-part="pair"><dt>{{term-4}}</dt><dd>{{detail-4}}</dd></div></dl>
+      <figure data-element="quote" data-form="pull" data-size="s"><blockquote data-part="text"><p>{{sample}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{sample-from}}</span> <span data-part="role"><time datetime="{{sample-iso}}">{{sample-date}}</time></span></figcaption></figure>
+    </div>
+  </div>
+</section>

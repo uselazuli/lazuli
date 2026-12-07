@@ -1,0 +1,21 @@
+<!-- event: the day as it will run. The start side answers what, when, where and what it costs, the date in a time element with the time zone in words, then the one way to register and when booking closes. The running order takes the rest: each talk at its time, its title, who gives it and what they do. Nothing moves. -->
+<section data-piece="event" class="event" aria-labelledby="event-title">
+  <div class="event__frame">
+    <div class="event__facts">
+      <div class="event__head"><h2 class="event__title" id="event-title">{{title}}</h2><p class="event__lede">{{lede}}</p></div>
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{when-term}}</dt><dd><time datetime="{{when-iso}}">{{when}}</time>, {{zone}}</dd></div><div data-part="pair"><dt>{{where-term}}</dt><dd>{{where}}</dd></div><div data-part="pair"><dt>{{cost-term}}</dt><dd>{{cost}}</dd></div></dl>
+      <p class="event__act"><a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="event__note">{{book-note}}</p>
+    </div>
+    <div class="event__day">
+      <h3 class="event__day-title" id="event-order">{{order-title}}</h3>
+      <ol class="event__order" aria-labelledby="event-order">
+        <li class="event__talk"><time class="event__at" datetime="{{talk-1-iso}}">{{talk-1-at}}</time><div class="event__about"><p class="event__talk-title">{{talk-1-title}}</p><p class="event__who"><span class="event__speaker">{{talk-1-speaker}}</span> <span class="event__role">{{talk-1-role}}</span></p></div></li>
+        <li class="event__talk"><time class="event__at" datetime="{{talk-2-iso}}">{{talk-2-at}}</time><div class="event__about"><p class="event__talk-title">{{talk-2-title}}</p><p class="event__who"><span class="event__speaker">{{talk-2-speaker}}</span> <span class="event__role">{{talk-2-role}}</span></p></div></li>
+        <li class="event__talk"><time class="event__at" datetime="{{talk-3-iso}}">{{talk-3-at}}</time><div class="event__about"><p class="event__talk-title">{{talk-3-title}}</p><p class="event__who"><span class="event__speaker">{{talk-3-speaker}}</span> <span class="event__role">{{talk-3-role}}</span></p></div></li>
+        <li class="event__talk"><time class="event__at" datetime="{{talk-4-iso}}">{{talk-4-at}}</time><div class="event__about"><p class="event__talk-title">{{talk-4-title}}</p><p class="event__who"><span class="event__speaker">{{talk-4-speaker}}</span> <span class="event__role">{{talk-4-role}}</span></p></div></li>
+        <li class="event__talk"><time class="event__at" datetime="{{talk-5-iso}}">{{talk-5-at}}</time><div class="event__about"><p class="event__talk-title">{{talk-5-title}}</p><p class="event__who"><span class="event__speaker">{{talk-5-speaker}}</span> <span class="event__role">{{talk-5-role}}</span></p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>

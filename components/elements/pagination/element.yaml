@@ -1,0 +1,21 @@
+# numbers is a page in the middle of the run; first-page and last-page are the two ends, where Previous or Next is
+# role="link" with aria-disabled="true" and no href, and the CSS draws it disabled.
+kind: element
+id: pagination
+name: Pagination
+family: navigation
+rules: [AO1, AO3, AR1, RV2, US3, UR9, UR10, UR11, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, font-text, ink, line, numerals, paper, space, surface-1, surface-2, track-label, weight-display, weight-text, dur-1, dur-2, ease-out]
+slots: [label, page, previous, previous-href, next, next-href, first, first-href, before, before-href, current, current-href, after, after-href, last, last-href, second, second-href, third, third-href, second-last, second-last-href, third-last, third-last-href]
+forms: [numbers, first-page, last-page]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, current, disabled]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one row of page links alone has no composition to measure (empty space is all leftover around one row of page links)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one row of page links alone has no composition to measure (no block can lead when the row of page links is the only block)" }
+    - { rule: PA11, reason: "Moving between pages is a way around the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is the solid button of its own section" }
+    - { rule: RV9, reason: "Moving between pages is a way around the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is the solid button of its own section" }

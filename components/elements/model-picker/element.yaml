@@ -1,0 +1,18 @@
+kind: element
+id: model-picker
+name: Model picker
+family: ai
+rules: [AO1, AO3, AR1, RV2, UR9, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, elev-3, font-text, ink, line, numerals, paper, radius-m, radius-s, space, surface-1, surface-2, surface-3, track-label, weight-display, weight-text]
+slots: [label, field-id, name, value-1, model-1, note-1, value-2, model-2, note-2, value-3, model-3, note-3]
+forms: [compact]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, open, closed, selected, disabled]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a model picker sets how the assistant answers and is not an action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a model picker sets how the assistant answers and is not an action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one model picker alone has no composition to measure (empty space is all leftover around one block)" }

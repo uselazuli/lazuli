@@ -1,0 +1,166 @@
+/* Image frame. A print mounted on the page: the picture is cropped into a set ratio (data-ratio: 16:9, 3:2, 4:3, 1:1
+   or 4:5; 3:2 when the value is missing or unknown) over the second surface step, so a picture still on its way never
+   leaves a hole in the page, and it carries an inner keyline in the line of the look, so a pale picture keeps its
+   edge on pale paper. The corners are the large radius with the corner shape of the look. Which part of the picture
+   the crop keeps is --image-frame-focus (an object-position, the middle by default), set on the root by the page.
+   Forms: ratios (the picture alone); caption (a caption under the picture in the text face, hung from a short tick of
+   the action color at the picture's start edge, with the credit in the label voice of the look); reveal (the caption
+   form, uncovered from its lower edge when the reader reaches it, the picture settling from a slight enlargement and
+   the caption following one stagger step later). Only a frame below the first view is ever covered, and only once its
+   script is watching it (data-state="waiting", then "shown"); with no script, at the top of the page, in print and
+   at rest the picture is whole. Reduced motion makes the reveal a short fade; the still axis leaves it out. */
+[data-element="image-frame"] {
+  --image-frame-ratio: 3 / 2;
+  --image-frame-focus: 50% 50%;
+  display: grid;
+  row-gap: calc(var(--lz-space) * 1.25);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 44rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* ratios: the picture alone, nothing under it. */
+[data-element="image-frame"][data-form="ratios"] {
+  row-gap: 0;
+}
+[data-element="image-frame"][data-ratio="16:9"] {
+  --image-frame-ratio: 16 / 9;
+}
+[data-element="image-frame"][data-ratio="4:3"] {
+  --image-frame-ratio: 4 / 3;
+}
+[data-element="image-frame"][data-ratio="1:1"] {
+  --image-frame-ratio: 1 / 1;
+}
+[data-element="image-frame"][data-ratio="4:5"] {
+  --image-frame-ratio: 4 / 5;
+}
+
+[data-element="image-frame"] > [data-part="picture"] {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--image-frame-ratio);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+[data-element="image-frame"] > [data-part="picture"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--image-frame-focus);
+}
+/* The keyline: inside the frame, over the picture, so no clip can hide it. */
+[data-element="image-frame"] > [data-part="picture"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+
+/* The caption: the tick hangs from the picture's start edge, then the text, then the credit. */
+[data-element="image-frame"] > [data-part="caption"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.375);
+  max-inline-size: var(--lz-measure);
+  padding-inline-start: calc(var(--lz-space) * 1.5);
+  position: relative;
+  font-size: 0.9375rem;
+}
+[data-element="image-frame"] > [data-part="caption"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--lz-space) * -1.25);
+  inset-inline-start: 0;
+  inline-size: calc(var(--lz-border-w) * 2);
+  block-size: calc(var(--lz-space) * 1.25 + 0.75lh);
+  background-color: var(--lz-action);
+}
+[data-element="image-frame"] [data-part="text"] {
+  color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+  text-wrap: pretty;
+}
+[data-element="image-frame"] [data-part="credit"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+/* reveal: waiting below the view, the picture file is covered from the top down to its lower edge and slightly
+   enlarged inside its frame (the frame, its ground and its keyline stay, so the room is held), and the caption is
+   out; shown, the cover lifts and the picture settles, the caption one stagger step later. */
+[data-element="image-frame"][data-form="reveal"] > [data-part="picture"] > img {
+  clip-path: inset(0 0 0 0);
+}
+/* Only the way in moves: taking the waiting state below the view is instant. */
+[data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="picture"] > img {
+  transition:
+    clip-path var(--lz-dur-3) var(--lz-ease-out),
+    scale var(--lz-dur-3) var(--lz-ease-out);
+}
+[data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="caption"] {
+  transition: opacity var(--lz-dur-3) var(--lz-ease-out) var(--lz-stagger);
+}
+[data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="picture"] > img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.06;
+}
+[data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="caption"] {
+  opacity: 0;
+}
+
+/* The cut shape where corner-shape is missing: the picture's corners are clipped to the bevel, the keyline with them
+   (it is drawn inside the clip, so it follows the cut edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="image-frame"] > [data-part="picture"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="image-frame"] > [data-part="picture"]::after {
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 100% / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 100% / var(--lz-cut) var(--lz-cut) no-repeat;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+    }
+  }
+}
+
+/* Reduced motion: no cover and no enlargement; a frame waiting below the view is only faded out, and comes in with a
+   short fade. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="picture"] > img {
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="caption"] {
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="picture"] > img {
+    clip-path: inset(0 0 0 0);
+    scale: none;
+    opacity: 0;
+  }
+}
+
+/* In print every frame is whole, whatever the script left. */
+@media print {
+  [data-element="image-frame"][data-form="reveal"] > [data-part="caption"],
+  [data-element="image-frame"][data-form="reveal"] > [data-part="picture"] > img {
+    clip-path: none !important;
+    opacity: 1 !important;
+    scale: none !important;
+  }
+}

@@ -1,0 +1,5 @@
+# Synthetic copy for the slots of the price, shown by lazuli show-catalog. currency is the sign as written in the
+# project's language, amount the figure, and period what the amount buys or how often it is paid, read after it.
+currency: $
+amount: "65"
+period: per tune-up, parts extra

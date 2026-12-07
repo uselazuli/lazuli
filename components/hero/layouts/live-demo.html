@@ -1,0 +1,14 @@
+<!-- hero, live demo: the headline over a working instrument, here a slider that shows the work before and after; the lede and the action stand in a narrow column beside it. Complete with no script: both pictures show, split at the starting value. -->
+<section data-piece="hero" class="hero hero--live-demo" aria-labelledby="hero-title">
+  <div class="hero-demo">
+    <div class="hero-demo__head">
+      <p class="hero__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero-demo__title" id="hero-title">{{headline}}</h1>
+    </div>
+    <figure data-element="compare-slider" data-form="before-after" data-format="{{demo-format}}" style="--compare: {{demo-value}}" class="hero-demo__stage"><div data-part="stage"><div data-part="pane" data-side="before"><img data-part="picture" src="{{demo-before-src}}" alt="{{demo-before-alt}}" width="{{demo-width}}" height="{{demo-height}}" decoding="async"><span data-part="tag">{{demo-before}}</span></div><div data-part="pane" data-side="after"><img data-part="picture" src="{{demo-after-src}}" alt="{{demo-after-alt}}" width="{{demo-width}}" height="{{demo-height}}" decoding="async"><span data-part="tag">{{demo-after}}</span></div><span data-part="seam" aria-hidden="true"><span data-part="grip"></span></span><input data-part="input" id="{{demo-id}}" type="range" min="0" max="100" step="1" value="{{demo-value}}" aria-valuetext="{{demo-value-text}}"></div><figcaption data-part="caption"><label data-part="label" for="{{demo-id}}">{{demo-label}}</label></figcaption></figure>
+    <div class="hero-demo__aside">
+      <p class="hero-demo__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+  </div>
+</section>

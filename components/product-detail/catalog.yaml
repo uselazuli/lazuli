@@ -1,0 +1,84 @@
+# Synthetic copy for every slot of the product-detail section, shown by lazuli show-catalog: a stoneware teapot from a
+# small pottery. amount is the price of the default choice, period what it covers; rating is the score in words with
+# how many buyers gave it, rating-source where and when the reviews were left. The glaze, size and quantity slots fill
+# the kit's radio group, select, choice cards, segmented control and number field, each with its legend or label,
+# its help and its error. delivery, returns and made are said in plain words. whole-src, lid-src and pour-src are
+# drawings beside this file, each with alt text saying what it shows.
+name: The Saltmarsh teapot, in stoneware
+about: A squat pot that keeps tea hot for a second cup, thrown and glazed by hand in our workshop on the Dengie coast.
+currency: "£"
+amount: "68"
+period: for the 0.6 litre pot, VAT included
+rating: Rated 4.8 out of 5 by 136 buyers.
+rating-source: Reviews left on our own shop after delivery, May 2024 to May 2026.
+reviews-href: "#reviews"
+reviews-link: Read the reviews
+basket-href: "#basket"
+glaze-legend: Glaze
+glaze-1: Samphire green
+glaze-1-detail: A soft green that pools darker where the glaze runs thick.
+glaze-1-value: samphire
+glaze-2: Oyster white
+glaze-2-detail: A warm white with flecks of iron showing through.
+glaze-2-value: oyster
+glaze-3: Tide black
+glaze-3-detail: A deep satin black that goes brown at the edges.
+glaze-3-value: tide
+glaze-help: Each pot is glazed by hand, so no two are quite the same.
+glaze-error: Choose a glaze for the teapot.
+size-label: Size
+size-1: 0.6 litre, 2 to 3 cups, £68
+size-1-value: "0.6"
+size-2: 1 litre, 4 to 5 cups, £82
+size-2-value: "1"
+size-help: The price of the larger pot is shown beside it.
+size-error: Choose the size of the teapot.
+size-1-name: 0.6 litre
+size-1-detail: Two to three cups.
+size-1-amount: "68"
+size-1-time: Posted in 2 working days
+size-2-name: 1 litre
+size-2-detail: Four to five cups.
+size-2-amount: "82"
+size-2-time: Posted in 2 working days
+qty-label: Quantity
+qty-max: "6"
+qty-less: One fewer teapot
+qty-more: One more teapot
+qty-help: Up to 6 in one order.
+qty-error: Choose a quantity from 1 to 6.
+add: Add to basket
+stock: In stock. Ordered by 2 pm on a working day, it is packed and posted the same day.
+included-label: In the box
+included-1: The teapot and its lid
+included-2: A stainless steel infuser that sits in the neck
+included-3: A card on caring for the glaze
+included-4: Packing of paper and card only, all of it recyclable
+delivery-term: Delivery
+delivery: Tracked courier in 2 to 3 working days, £5.50 in the UK, free on orders over £100.
+returns-term: Returns
+returns: Send it back unused within 30 days for a full refund. If it arrives broken, we send a new one and pay the return.
+made-term: Made
+made: Thrown, trimmed and glazed by hand in Bradwell-on-Sea, Essex.
+whole-src: catalog/pd-whole.svg
+whole-alt: Drawing of a squat green teapot seen from the side, with a short spout and a round handle
+lid-src: catalog/pd-lid.svg
+lid-alt: Drawing of the teapot lid seen from above beside the steel infuser that sits in the neck
+pour-src: catalog/pd-pour.svg
+pour-alt: Drawing of the green teapot tipped to pour tea into a white cup on a wooden table
+pour-caption: The spout is cut so the pot pours clean and stops without a drip.
+story-1: Each pot starts as a ball of stoneware clay from Stoke, thrown on the wheel, left a day to firm and trimmed. The spout and the handle are pulled by hand and joined while the clay is still soft, so every pot is a little different.
+story-2: It is fired twice, the second time to 1,260°C, which makes it hard enough for a dishwasher, though the glaze keeps its sheen longer when washed by hand.
+specs-title: Specifications
+spec-1-term: Holds
+spec-1: 0.6 litre or 1 litre
+spec-2-term: Size
+spec-2: 13 cm high, 18 cm from spout to handle (0.6 litre)
+spec-3-term: Weight
+spec-3: 780 g empty (0.6 litre)
+spec-4-term: Clay
+spec-4: Stoneware, fired to 1,260°C
+spec-5-term: Care
+spec-5: Dishwasher safe; not for the hob or the microwave
+spec-6-term: Made in
+spec-6: Bradwell-on-Sea, Essex

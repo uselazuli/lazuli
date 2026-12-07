@@ -1,0 +1,102 @@
+# Synthetic copy for every slot of the newsletter section, shown by lazuli show-catalog: a fortnightly letter from a
+# small company that guides walks on a tidal coast. The default states what arrives, how often, what it costs and how
+# to stop (term-N and detail-N), with a line from a letter already sent (sample, dated by sample-iso). The sample
+# issue sets that letter out in full; the waitlist is for guided night walks that open for booking on a stated date;
+# the archive lists the last five letters. No count of readers is shown anywhere: a count would need its source.
+title: Low tides for the next fortnight, and one walk to use them on
+lede: The Low Tide Letter comes every other Friday at seven in the morning, short enough to read before you put your boots on.
+action: "#subscribe"
+email-id: tide-email
+email-label: Your email address
+email-help: We send the letter to this address and to nowhere else.
+email-error: Enter an email address like name@example.com, so the letter can reach you.
+email-success: That address looks right. Press the button to get the next letter.
+send: Send me the letter
+term-1: What arrives
+detail-1: Low water times for six beaches between Wrayhaven and Cold Point, and one walk of three to eight miles with a drawn map.
+term-2: How often
+detail-2: Every other Friday, twenty-six letters a year, and nothing in between.
+term-3: What it costs
+detail-3: Nothing. The guided walks we sell pay for it, and the letter mentions one at most once a month.
+term-4: Stopping
+detail-4: One link at the foot of every letter takes you off the list the same day.
+sample: Low water at Cold Point is 11:42 on Sunday, so the causeway to Gull Island stays dry from half past ten until two. Go early; the oystercatchers leave by noon.
+sample-from: The Low Tide Letter, number 112
+sample-iso: "2027-02-19"
+sample-date: Friday 19 February 2027
+# The sample issue: the letter of 19 February in full, then the next one.
+issue-title: Read the last letter, then get the next one
+issue-lede: This is the letter that went out on 19 February, as it arrived. The next one will look the same, with new tides and a new walk.
+issue-next: "The next letter goes out on"
+next-iso: "2027-03-05"
+next-date: Friday 5 March 2027
+issue-name: The Low Tide Letter
+issue-number: Number 112
+issue-opening: Spring tides this weekend, so the sands go further out than they will again until April. Sunday is the morning for the long walks.
+issue-tides-title: Low water, Saturday and Sunday
+tide-1: Wrayhaven
+tide-1-time: 10:58 and 11:31
+tide-2: Saltings Bay
+tide-2-time: 11:06 and 11:40
+tide-3: Merrow Sands
+tide-3-time: 11:12 and 11:44
+tide-4: Cold Point
+tide-4-time: 11:09 and 11:42
+tide-5: Hollins Scar
+tide-5-time: 11:20 and 11:53
+issue-walk-title: This fortnight's walk
+issue-walk: From Cold Point across the causeway to Gull Island and back by the shingle, five miles, about three hours. Leave the point by eleven to be back on the causeway by half past one.
+issue-foot: You get this letter because you asked for it. One click on the link below takes you off the list.
+# The inline layout: the letter in one line.
+line-title: Get the low tides every other Friday
+line-what: Six beaches, one walk with a map, at seven in the morning. Free, and one link stops it.
+line-send: Send me the letter
+# The waitlist: guided night walks on the sands, opening for booking on a stated date. No place in line is shown.
+wait-title: Walk the sands by moonlight this spring
+wait-lede: Six guided night walks on Merrow Sands at the low tides of April and May, with a guide who has walked them for twenty years.
+wait-term-1: First walk
+wait-first-iso: "2027-04-10"
+wait-first: Saturday 10 April 2027
+wait-term-2: Booking opens
+wait-opens-iso: "2027-03-03T09:00+00:00"
+wait-opens: Wednesday 3 March 2027, 9:00, UK time
+wait-term-3: On each walk
+wait-size: Twelve people and two guides
+wait-term-4: Price
+wait-price: £24 a person, head torch included
+wait-step-1: Leave your address
+wait-action: "#waitlist"
+wait-send: Put me on the list
+wait-step-2: We write to everyone at once
+wait-step-2-text: At nine on 3 March the whole list gets the same letter at the same minute, with the six dates and a link to book. Nobody is ahead of anyone else.
+wait-step-3: Book the night you want
+wait-step-3-text: Places go to whoever books first. Once a walk is full we say so on the booking page, and the list hears of any place that comes free.
+# The archive: the last five letters, newest first, each a link to read it in full.
+archive-title: Every letter we have sent is here to read
+archive-lede: Read a few before you sign up. Each one is the letter exactly as it went out, tides, walk and map.
+archive-list: The last five letters
+letter-1-iso: "2027-02-19"
+letter-1-date: 19 February 2027
+letter-1-href: "#letter-112"
+letter-1-title: Spring tides, and the causeway to Gull Island
+letter-1-held: The longest low water until April, and a five-mile loop out to the island and back by the shingle.
+letter-2-iso: "2027-02-05"
+letter-2-date: 5 February 2027
+letter-2-href: "#letter-111"
+letter-2-title: Seals on Hollins Scar
+letter-2-held: Where to stand to watch the grey seals haul out without sending them back into the water.
+letter-3-iso: "2027-01-22"
+letter-3-date: 22 January 2027
+letter-3-href: "#letter-110"
+letter-3-title: A short walk for a short day
+letter-3-held: Three miles from Wrayhaven harbour along the sea wall, done before the light goes at four.
+letter-4-iso: "2027-01-08"
+letter-4-date: 8 January 2027
+letter-4-href: "#letter-109"
+letter-4-title: After the storm, what the sands gave up
+letter-4-held: The wreck timbers uncovered at Saltings Bay, and the tides you need to reach them safely.
+letter-5-iso: "2026-12-25"
+letter-5-date: 25 December 2026
+letter-5-href: "#letter-108"
+letter-5-title: Christmas morning at Merrow
+letter-5-held: Low water at half past nine, and the walk that gets you home in time for lunch.

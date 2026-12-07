@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Drawing of a small blue folding bike with a new rear rack, unfolded by the shop door</title>
+<rect width="1200" height="800" fill="#cfd8e3"/>
+<rect x="820" y="80" width="260" height="480" fill="#e9edf2"/>
+<rect x="840" y="100" width="220" height="440" fill="#b7c4d3"/>
+<rect y="600" width="1200" height="200" fill="#8b9aab"/>
+<circle cx="360" cy="520" r="120" fill="none" stroke="#24282d" stroke-width="20"/>
+<circle cx="360" cy="520" r="12" fill="#24282d"/>
+<circle cx="760" cy="520" r="120" fill="none" stroke="#24282d" stroke-width="20"/>
+<circle cx="760" cy="520" r="12" fill="#24282d"/>
+<g stroke="#2f5d8f" stroke-width="22" stroke-linecap="round" fill="none"><path d="M360 520 L 540 520 L 470 360"/><path d="M430 330 L 660 330 L 760 520"/><path d="M540 520 L 610 330"/><path d="M660 330 L 690 200"/></g>
+<path d="M640 200 L 740 200" stroke="#24282d" stroke-width="18" stroke-linecap="round"/>
+<path d="M430 300 L 520 300" stroke="#24282d" stroke-width="26" stroke-linecap="round"/>
+<path d="M280 420 L 470 420" stroke="#4a5158" stroke-width="12"/>
+<path d="M300 420 L 360 520" stroke="#4a5158" stroke-width="10"/>
+<circle cx="540" cy="520" r="34" fill="none" stroke="#4a5158" stroke-width="10"/>
+</svg>

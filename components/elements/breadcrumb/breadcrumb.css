@@ -1,0 +1,107 @@
+/* Breadcrumb. A nav named by its label holding an ordered list of links, the last one the page itself
+   (aria-current="page"). The separators are short slanted strokes in the look's line color, drawn by the CSS so
+   assistive tech never reads them; each one ends the crumb before it, so a wrapped line never starts with one. The
+   trail is a quieter ink; hover draws a thin line under a crumb on a light ground, pressed thickens it toward the
+   ink on a darker one; the current page is the full ink with the family's thick rule
+   under it. The trail wraps at narrow widths, and every crumb is at least 24 px tall and wide. */
+[data-element="breadcrumb"][data-form="trail"] {
+  --bc-h: max(1.5rem, calc(var(--lz-control-h) * 0.66));
+  --bc-rule: var(--lz-border-w);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+[data-element="breadcrumb"][data-size="s"] {
+  --bc-h: max(1.5rem, calc(var(--lz-control-h) * 0.6));
+  font-size: 0.8125rem;
+}
+[data-element="breadcrumb"][data-size="l"] {
+  --bc-h: max(1.5rem, calc(var(--lz-control-h) * 0.8));
+  font-size: 1.0625rem;
+}
+[data-element="breadcrumb"] > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: calc(var(--lz-space) * 0.25);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A crumb is a line of text, not a box, so when a long one wraps its separator follows its last word. */
+[data-element="breadcrumb"] > ol > li {
+  display: block;
+  min-inline-size: 0;
+}
+/* The separator: a slanted stroke, leaning forward in the reading direction, after every crumb but the page itself. */
+[data-element="breadcrumb"] > ol > li:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: max(1px, var(--bc-rule));
+  block-size: 0.95em;
+  margin-inline: calc(var(--lz-space) * 0.45);
+  background-color: var(--lz-line);
+  transform: skewX(-22deg);
+}
+[data-element="breadcrumb"]:dir(rtl) > ol > li:not(:last-child)::after {
+  transform: skewX(22deg);
+}
+/* The target reaches the crumb height through its padding above and below the line. */
+[data-element="breadcrumb"] a {
+  display: inline;
+  padding-block: max(0px, calc((var(--bc-h) - 1lh) / 2));
+  padding-inline: calc(var(--lz-space) * 0.2);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: max(1px, var(--bc-rule));
+  text-underline-offset: 0.35em;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="breadcrumb"] li:first-child > a {
+  padding-inline-start: 0;
+}
+[data-element="breadcrumb"] a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+}
+/* Pressed is a full step past hover: the line thickens toward the ink and a ground shows. */
+[data-element="breadcrumb"] a:active {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(max(1px, var(--bc-rule)) * 2);
+}
+/* The page itself: full ink, the label weight and the family's thick rule. */
+[data-element="breadcrumb"] a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(max(1px, var(--bc-rule)) * 3);
+  cursor: default;
+}
+/* The page itself keeps its thick rule when pressed. */
+[data-element="breadcrumb"] a[aria-current="page"]:active {
+  background-color: var(--lz-surface-2);
+  text-decoration-thickness: calc(max(1px, var(--bc-rule)) * 3);
+}
+[data-element="breadcrumb"] a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: colors and lines change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="breadcrumb"] a {
+    transition: none !important;
+  }
+}

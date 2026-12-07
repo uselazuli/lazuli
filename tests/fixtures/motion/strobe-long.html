@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Long strobe</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  /* Planted: from load, the full viewport black and white every 100 ms for 8 s (80 toggles), in place. */
+  @keyframes flip { from { background: #000; } to { background: #fff; } }
+  #field { position: fixed; inset: 0; background: #000; }
+  #field.on { animation: flip 200ms steps(2, jump-none) 40; }
+</style>
+</head>
+<body>
+<div id="field"></div>
+<script>
+  addEventListener("load", () => document.getElementById("field").classList.add("on"));
+</script>
+</body>
+</html>

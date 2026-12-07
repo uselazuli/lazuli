@@ -1,0 +1,16 @@
+<!-- app-download: what the app does for the person first, then where to get it. The heading, a line on who the app is for, the three things it does for them, and the two stores as plain links styled as buttons, each named by its store, with the phones it serves on a line under it that describes the link; then, beside the words on a wide screen and under them on a phone, a drawn phone with the screen a person uses most, upright and flat. No store artwork is copied. -->
+<section data-piece="app-download" class="app-download" aria-labelledby="app-download-title">
+  <div class="app-download__frame">
+    <div class="app-download__say">
+      <div class="app-download__head"><h2 class="app-download__title" id="app-download-title">{{title}}</h2><p class="app-download__lede">{{lede}}</p></div>
+      <ul class="app-download__does">
+        <li class="app-download__thing"><p class="app-download__thing-title">{{does-1}}</p><p class="app-download__thing-text">{{does-1-text}}</p></li>
+        <li class="app-download__thing"><p class="app-download__thing-title">{{does-2}}</p><p class="app-download__thing-text">{{does-2-text}}</p></li>
+        <li class="app-download__thing"><p class="app-download__thing-title">{{does-3}}</p><p class="app-download__thing-text">{{does-3-text}}</p></li>
+      </ul>
+      <p class="app-download__stores"><span class="app-download__store"><a data-element="button" data-form="solid" data-size="l" href="{{ios-href}}" aria-describedby="app-download-ios-for" data-primary><span data-part="label">{{ios-store}}</span><span data-part="busy" aria-hidden="true"></span></a><span class="app-download__for" id="app-download-ios-for">{{ios-for}}</span></span><span class="app-download__store"><a data-element="button" data-form="solid" data-size="l" href="{{android-href}}" aria-describedby="app-download-android-for"><span data-part="label">{{android-store}}</span><span data-part="busy" aria-hidden="true"></span></a><span class="app-download__for" id="app-download-android-for">{{android-for}}</span></span></p>
+      <p class="app-download__note">{{note}}</p>
+    </div>
+    <div class="app-download__phone"><figure data-element="device-frame" data-form="phone"><span data-part="speaker" aria-hidden="true"></span><div data-part="screen"><img src="{{phone-src}}" alt="{{phone-alt}}" width="390" height="844" loading="lazy" decoding="async"></div></figure></div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+[
+  { "prompt": "The hover on our buttons feels sluggish, check the animation timing", "expect": "lazuli-motion-micro-and-transitions", "audience": "designer" },
+  { "prompt": "Make the cards enter the page with motion that is not the same fade everywhere", "expect": "lazuli-motion-micro-and-transitions", "audience": "designer" },
+  { "prompt": "Does our hero animation respect reduced motion?", "expect": "lazuli-motion-micro-and-transitions", "audience": "developer" },
+  { "prompt": "Content jumps while the page loads and the carousel never stops, review the motion", "expect": "lazuli-motion-micro-and-transitions", "audience": "designer" },
+  { "prompt": "Pick durations and easing curves for our page transitions", "expect": "lazuli-motion-micro-and-transitions", "audience": "designer" },
+  { "prompt": "Animate the entrance of the sections on our landing page", "expect": "lazuli-motion-micro-and-transitions", "audience": "designer" },
+  { "prompt": "The logo ticker never stops and there is no way to pause it, is that a problem?", "expect": "lazuli-motion-micro-and-transitions", "audience": "designer" },
+  { "prompt": "How long should the open and close animation of my modal take, and which easing should I use?", "expect": "lazuli-motion-micro-and-transitions", "audience": "developer" }
+]

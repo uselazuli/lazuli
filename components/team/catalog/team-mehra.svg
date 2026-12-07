@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Sunil Mehra, the practice manager, in a brick-red shirt</title>
+<rect width="480" height="480" fill="#ecd9cf"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#9c3d2c"/>
+<path d="M200 312 L240 372 L280 312 Z" fill="#f1e4dc"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#8c5a3c"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#8c5a3c"/>
+<path d="M168 214 Q170 196 176 188 L176 226 Z M312 188 Q318 200 314 226 L304 226 Z" fill="#2b2b2b"/>
+<path d="M190 270 Q240 312 290 270 Q284 296 240 304 Q196 296 190 270 Z" fill="#2b2b2b"/>
+</svg>

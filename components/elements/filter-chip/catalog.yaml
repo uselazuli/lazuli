@@ -1,0 +1,17 @@
+# Synthetic copy for the slots of the filter chips, shown by lazuli show-catalog. legend names what the chips filter;
+# name is the name the chips share, one per set on a page; each chip has its text, the count of what it would show
+# and the value it sends.
+legend: Show repairs for
+name: repair-type
+first: Brakes
+first-count: "12"
+first-value: brakes
+second: Gears
+second-count: "8"
+second-value: gears
+third: Wheels
+third-count: "15"
+third-value: wheels
+fourth: Electric bikes
+fourth-count: "4"
+fourth-value: electric

@@ -1,0 +1,31 @@
+<!-- article, notes in the margin: the long read with each note set in the margin beside the paragraph that calls it, so a reader checks a source without leaving the line. The table of contents stands beside the opening paragraph at the top. The figure runs across the text and the margin with its caption; the pull quote sits in the text through the quote element; the sources close the piece. On a phone each note falls under its paragraph, set in from the edge, and the table of contents stands over the text. -->
+<section data-piece="article" data-layout="margin-notes" class="art-mn" aria-labelledby="art-mn-title">
+  <article class="art-mn__frame">
+    <header class="art-mn__head">
+      <h2 class="art-mn__title" id="art-mn-title">{{headline}}</h2>
+      <p class="art-mn__standfirst">{{standfirst}}</p>
+      <p class="art-mn__byline"><span class="art-mn__author">{{author}}</span> <span class="art-mn__role">{{author-role}}</span> <time datetime="{{date}}">{{day}}</time> <span class="art-mn__time">{{minutes}}</span></p>
+      <nav data-element="toc" data-form="rail" data-size="m" class="art-mn__toc" aria-labelledby="art-mn-toc-label"><p id="art-mn-toc-label" data-part="label">{{toc-label}}</p><ol data-part="rail"><li><a href="#art-mn-part-1">{{part-1}}</a></li><li><a href="#art-mn-part-2">{{part-2}}</a></li><li><a href="#art-mn-part-3">{{part-3}}</a></li><li><a href="#art-mn-part-4">{{part-4}}</a></li><li><a href="#art-mn-part-5">{{part-5}}</a></li></ol></nav>
+    </header>
+    <div class="art-mn__body">
+      <h3 class="art-mn__part" id="art-mn-part-1">{{part-1}}</h3>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-1}}</p></div>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-2}}</p></div>
+      <h3 class="art-mn__part" id="art-mn-part-2">{{part-2}}</h3>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-3}}<sup class="art-mn__mark"><a href="#art-mn-note-1" id="art-mn-ref-1">1</a></sup></p><aside class="art-mn__note" id="art-mn-note-1" aria-label="{{note-label}} 1"><span class="art-mn__note-n" aria-hidden="true">1</span> {{note-1}}</aside></div>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-4}}</p></div>
+      <figure data-element="image-frame" data-form="caption" data-ratio="16:9" class="art-mn__figure"><div data-part="picture"><img src="{{fig-src}}" alt="{{fig-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{fig-caption}}</span> <span data-part="credit">{{fig-credit}}</span></figcaption></figure>
+      <h3 class="art-mn__part" id="art-mn-part-3">{{part-3}}</h3>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-5}}<sup class="art-mn__mark"><a href="#art-mn-note-2" id="art-mn-ref-2">2</a></sup></p><aside class="art-mn__note" id="art-mn-note-2" aria-label="{{note-label}} 2"><span class="art-mn__note-n" aria-hidden="true">2</span> {{note-2}}</aside></div>
+      <figure data-element="quote" data-form="pull" data-size="m" class="art-mn__quote"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-6}}</p></div>
+      <h3 class="art-mn__part" id="art-mn-part-4">{{part-4}}</h3>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-7}}</p></div>
+      <h3 class="art-mn__part" id="art-mn-part-5">{{part-5}}</h3>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-8}}<sup class="art-mn__mark"><a href="#art-mn-note-3" id="art-mn-ref-3">3</a></sup></p><aside class="art-mn__note" id="art-mn-note-3" aria-label="{{note-label}} 3"><span class="art-mn__note-n" aria-hidden="true">3</span> {{note-3}}</aside></div>
+      <div class="art-mn__pair"><p class="art-mn__text">{{text-9}}</p></div>
+      <p class="art-mn__write">{{write-lead}} <a data-element="link" data-form="underline" href="{{write-href}}">{{write}}</a>.</p>
+      <section class="art-mn__sources" aria-labelledby="art-mn-sources-title"><h3 class="art-mn__end-title" id="art-mn-sources-title">{{sources-title}}</h3><ul class="art-mn__source-list"><li>{{source-1}}</li><li>{{source-2}}</li><li>{{source-3}}</li></ul></section>
+    </div>
+  </article>
+</section>

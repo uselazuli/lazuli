@@ -1,0 +1,51 @@
+<!-- changelog, release: one release in depth, for the update worth explaining. The version number stands large on the reading edge, with its date; beside it the heading says what the driver can now do, and a drawing shows it: a route of four stops, one being dragged to a new place. Under them the changes are grouped as new, better and fixed, and a link leads to the earlier releases. -->
+<section data-piece="changelog" data-layout="release" class="changelog-one" aria-labelledby="{{one-title-id}}">
+  <div class="changelog-one__sheet">
+    <div class="changelog-one__mark">
+      <p class="changelog-one__version">{{one-version}}</p>
+      <p class="changelog-one__date">{{one-released}} <time datetime="{{r1-iso}}">{{r1-date}}</time></p>
+    </div>
+    <div class="changelog-one__head">
+      <h2 class="changelog-one__title" id="{{one-title-id}}">{{one-title}}</h2>
+      <p class="changelog-one__lede">{{one-lede}}</p>
+    </div>
+    <figure class="changelog-one__figure">
+      <svg class="changelog-one__drawing" viewBox="0 0 480 200" role="img" aria-labelledby="{{one-figure-id}}" focusable="false">
+        <path class="changelog-one__road" d="M24 160 C 96 160 96 56 176 56 S 280 152 344 120 S 432 40 456 40"/>
+        <path class="changelog-one__road-done" d="M24 160 C 96 160 96 56 176 56"/>
+        <circle class="changelog-one__stop" cx="24" cy="160" r="9"/>
+        <circle class="changelog-one__stop" cx="176" cy="56" r="9"/>
+        <circle class="changelog-one__stop" cx="344" cy="120" r="9"/>
+        <circle class="changelog-one__stop" cx="456" cy="40" r="9"/>
+        <path class="changelog-one__move" d="M262 176 C 290 176 320 150 336 132"/>
+        <rect class="changelog-one__lifted" x="236" y="160" width="40" height="32" rx="6"/>
+        <path class="changelog-one__grip" d="M248 172h16M248 180h16"/>
+      </svg>
+      <figcaption class="changelog-one__caption" id="{{one-figure-id}}">{{one-caption}}</figcaption>
+    </figure>
+    <div class="changelog-one__groups">
+      <section class="changelog-one__group" aria-labelledby="{{one-new-id}}">
+        <h3 class="changelog-one__group-title" id="{{one-new-id}}">{{one-new-title}}</h3>
+        <ul role="list">
+          <li>{{one-new-1}}</li>
+          <li>{{one-new-2}}</li>
+        </ul>
+      </section>
+      <section class="changelog-one__group" aria-labelledby="{{one-better-id}}">
+        <h3 class="changelog-one__group-title" id="{{one-better-id}}">{{one-better-title}}</h3>
+        <ul role="list">
+          <li>{{one-better-1}}</li>
+          <li>{{one-better-2}}</li>
+        </ul>
+      </section>
+      <section class="changelog-one__group" aria-labelledby="{{one-fixed-id}}">
+        <h3 class="changelog-one__group-title" id="{{one-fixed-id}}">{{one-fixed-title}}</h3>
+        <ul role="list">
+          <li>{{one-fixed-1}}</li>
+          <li>{{one-fixed-2}}</li>
+        </ul>
+      </section>
+    </div>
+    <p class="changelog-one__earlier"><a data-element="link" data-form="underline" href="{{earlier-href}}">{{earlier-text}}</a></p>
+  </div>
+</section>

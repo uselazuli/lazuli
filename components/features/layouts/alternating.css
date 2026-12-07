@@ -1,0 +1,163 @@
+/*
+  features, alternating: the head on the left, then three rows, each a picture of seven columns and words of four,
+  the picture on the left in the first and last row and on the right in the middle one, so the band walks in a
+  zigzag. The words sit low beside the picture, the fact under a short rule of the action color. The first row's
+  picture is the largest thing in the band. On a tablet the picture and the words split the row in halves, still walking the zigzag; one column on a phone,
+  the picture first in every row.
+*/
+[data-layout="alternating"] .features-zig__frame {
+  display: grid;
+  row-gap: clamp(calc(3 * var(--lz-space)), 6vw, calc(6 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="alternating"] .features-zig__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: var(--lz-space);
+  align-items: end;
+}
+
+[data-layout="alternating"] .features-zig__title {
+  grid-column: 1 / 8;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ft-t3), 4vw, var(--ft-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="alternating"] .features-zig__lede {
+  grid-column: 8 / -1;
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--ft-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="alternating"] .features-zig__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: calc(1.5 * var(--lz-space));
+  align-items: end;
+}
+
+[data-layout="alternating"] .features-zig__row [data-element="image-frame"] {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  max-inline-size: none;
+}
+
+[data-layout="alternating"] .features-zig__words {
+  grid-column: 9 / -1;
+  grid-row: 1;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding-bottom: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="alternating"] .features-zig__row:nth-of-type(even) [data-element="image-frame"] {
+  grid-column: 6 / -1;
+}
+
+[data-layout="alternating"] .features-zig__row:nth-of-type(even) .features-zig__words {
+  grid-column: 1 / 5;
+}
+
+[data-layout="alternating"] .features-zig__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ft-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="alternating"] .features-zig__detail {
+  max-width: var(--lz-measure);
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="alternating"] .features-zig__fact {
+  position: relative;
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+  padding-top: calc(0.75 * var(--lz-space));
+  color: var(--ft-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="alternating"] .features-zig__fact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.5rem;
+  height: calc(2 * var(--lz-border-w));
+  min-height: 0.125rem;
+  background: var(--lz-action);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="alternating"] .features-zig__title,
+  [data-layout="alternating"] .features-zig__lede {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  [data-layout="alternating"] .features-zig__row [data-element="image-frame"] {
+    grid-column: 1 / 7;
+  }
+
+  [data-layout="alternating"] .features-zig__words {
+    grid-column: 7 / -1;
+  }
+
+  [data-layout="alternating"] .features-zig__row:nth-of-type(even) [data-element="image-frame"] {
+    grid-column: 7 / -1;
+  }
+
+  [data-layout="alternating"] .features-zig__row:nth-of-type(even) .features-zig__words {
+    grid-column: 1 / 7;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="alternating"] .features-zig__row [data-element="image-frame"],
+  [data-layout="alternating"] .features-zig__row:nth-of-type(even) [data-element="image-frame"],
+  [data-layout="alternating"] .features-zig__words,
+  [data-layout="alternating"] .features-zig__row:nth-of-type(even) .features-zig__words {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* The one action of the band is a control at its own size; the headline leads the band by its type size. */
+[data-layout="alternating"] .features-zig__act {
+  grid-column: 8 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="alternating"] .features-zig__act {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,27 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    # A full run took about 16 minutes on Windows and Linux and about 34 on macOS, before the browser drew pages
+    # in software (which costs more time where a GPU did the drawing, as on macOS). A test that hangs (a server or
+    # browser left open keeps node --test waiting forever) fails the job here instead of holding the runner for hours.
+    timeout-minutes: ${{ matrix.os == 'macos-latest' && 80 || 40 }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Browser tests skip with a message when Chrome or Edge is missing on the runner.
+      # The hosted Windows, Ubuntu and macOS images ship Google Chrome, so no step installs one.
+      - run: npm test

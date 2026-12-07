@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><title>x</title>
+<style>.sec { margin-top: 60px; } .sized { width: 13px; height: 13px; }</style></head>
+<body style="margin:0;padding:16px;font:16px sans-serif">
+<h1>t</h1>
+<!-- Inside a sentence, on adjacent lines: exempt (inline exception). -->
+<p style="width:300px">Read the <a href="#a" id="inl">terms of service</a> and the <a href="#a2" id="inl2">privacy notice</a> before you go on to the next step of the form.</p>
+<!-- Block-level links stacked: reported. -->
+<div class="sec"><a href="#b" id="s1" style="display:block">Stack one</a><a href="#b2" id="s2" style="display:block">Stack two</a></div>
+<!-- The only words are in a nested block, not in the links' own line context: reported. -->
+<div class="sec"><p>Copyright 2026 Company</p><a href="#n1" id="n1">Privacy</a><br><a href="#n2" id="n2">Terms</a></div>
+<!-- Words in the parent, but the links are display:block, so not in a sentence: reported. -->
+<div class="sec">Some words here <a href="#c1" id="b1" style="display:block">One</a><a href="#c2" id="b2" style="display:block">Two</a></div>
+<!-- Native checkbox the browser sizes: exempt. -->
+<input type="checkbox" id="cb" style="margin:60px" aria-label="c">
+<!-- Custom drawn checkbox, 13 px, isolated: spacing exception. -->
+<input type="checkbox" id="cb2" style="margin:60px;appearance:none;width:13px;height:13px;border:1px solid" aria-label="c2">
+<!-- Native appearance but the author set the size, two stacked: reported. -->
+<div class="sec"><input type="checkbox" id="k1" style="display:block;margin:0;width:13px;height:13px" aria-label="k1"><input type="checkbox" id="k2" style="display:block;margin:0;width:13px;height:13px" aria-label="k2"></div>
+<!-- Native appearance, sized by a class rule (not an inline style), two stacked: reported. -->
+<div class="sec"><input type="checkbox" id="c1" class="sized" style="display:block;margin:0" aria-label="c1"><input type="checkbox" id="c2" class="sized" style="display:block;margin:0" aria-label="c2"></div>
+</body></html>

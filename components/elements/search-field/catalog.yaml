@@ -1,0 +1,13 @@
+# Synthetic copy for the slots of the search field, shown by lazuli show-catalog. label names the search (always a
+# real label); field-id and message-id are the ids of the input and of its field message, one pair per search on a
+# page; help shows under it; error replaces help when the search is too short, and names the field and the fix; key
+# is the one character that moves focus to the search, shown on the key cap; minlength is the shortest search, which
+# error names. The shortcut is read from the input's aria-keyshortcuts at each key press: a page that lets people
+# turn single-key shortcuts off removes that attribute (and the key cap), and the key does nothing (WCAG 2.1.4).
+label: Search parts and repairs
+field-id: parts-search
+message-id: parts-search-message
+help: Try a part name or a booking code.
+error: Type 2 or more letters to search parts and repairs.
+minlength: "2"
+key: /

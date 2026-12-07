@@ -1,0 +1,203 @@
+# Synthetic copy for every slot of the catalog section, shown by lazuli show-catalog: a cafe that roasts its own coffee,
+# with its menu and the coffee it sells. A dish has its name, what is in it (desc), its dietary marks in letters
+# (marks, empty when it has none; mark-1 to mark-3 with what each says form the key) and its price. A drink has a
+# price for each size. A coffee for sale has its name, where it comes from (origin), its roast (roast, and roast-word
+# with roast-order to sort the list by it), its price for the small and the large bag (price, kilo), its stock in
+# words (stock) and stock-state (in or out). The bag-N-src are drawings beside this file. empty-* is the line a list
+# shows when it holds nothing.
+headline: What we cook at Fernhill, Tuesday to Sunday
+lede: Bread from our own oven, eggs from Low Sizergh Farm and coffee roasted in the back room. Prices include VAT, and we add no service charge.
+currency: "£"
+key-label: "The marks:"
+mark-1: V
+mark-1-says: vegetarian
+mark-2: VG
+mark-2-says: vegan
+mark-3: GF
+mark-3-says: made without gluten
+part-1: Breakfast
+part-1-when: Served from 8 to 11:30
+part-2: Lunch
+part-2-when: Served from 12 to 3
+part-3: Cakes
+part-3-when: All day, until they run out
+dish-1-name: Rye toast and marmalade
+dish-1-desc: Two slices of our dark rye with salted butter and Seville orange marmalade.
+dish-1-marks: V
+dish-1-price: "4.50"
+dish-2-name: Baked eggs with tomato and fennel
+dish-2-desc: Two eggs baked in a spiced tomato sauce, with yoghurt and sourdough to dip.
+dish-2-marks: V
+dish-2-price: "9.00"
+dish-3-name: Oat porridge with rhubarb
+dish-3-desc: Gluten-free oats cooked in oat milk, with poached rhubarb and toasted seeds.
+dish-3-marks: VG, GF
+dish-3-price: "6.50"
+dish-4-name: Bacon roll
+dish-4-desc: Dry-cured bacon from Bowness on a soft white bap, brown sauce on the side.
+dish-4-marks: ""
+dish-4-price: "7.00"
+dish-5-name: Leek and potato soup
+dish-5-desc: With a rye roll and butter; ask for it without the butter and it is vegan.
+dish-5-marks: V
+dish-5-price: "7.50"
+dish-6-name: Smoked mackerel on rye
+dish-6-desc: Beetroot, horseradish cream and watercress on toasted rye.
+dish-6-marks: ""
+dish-6-price: "11.00"
+dish-7-name: Roast squash and lentils
+dish-7-desc: Puy lentils, chicory, toasted hazelnuts and a mustard dressing.
+dish-7-marks: VG, GF
+dish-7-price: "10.50"
+dish-8-name: Cheese and onion pie
+dish-8-desc: Lancashire cheese in shortcrust, with pickled red cabbage.
+dish-8-marks: V
+dish-8-price: "9.50"
+dish-9-name: Ginger parkin
+dish-9-desc: Oats and black treacle, baked the day before so it turns sticky.
+dish-9-marks: V
+dish-9-price: "3.50"
+dish-10-name: Lemon polenta cake
+dish-10-desc: Almond and polenta, soaked in lemon syrup while it is warm.
+dish-10-marks: V, GF
+dish-10-price: "4.00"
+dish-11-name: Chocolate rye cookie
+dish-11-desc: Dark chocolate, rye flour and flaky salt.
+dish-11-marks: V
+dish-11-price: "2.80"
+empty-part: Nothing from this part of the menu today.
+allergens: Our kitchen handles nuts, sesame and gluten, so any dish can carry traces, and the counter can tell you what is in each one.
+allergens-href: "#allergens"
+allergens-link: Read the allergen sheet for every dish
+card-title: The menu at Fernhill
+card-lede: Any lunch dish comes as a half portion for two thirds of the price; ask when you order.
+size-title: Coffee and other drinks, by the cup
+size-lede: Every espresso drink is a double shot of the house blend, roasted on Tuesday. Choose the drink, then the cup.
+size-caption: Drinks at Fernhill, with the price of a small and a large cup
+col-drink: Drink
+col-small: Small, 8 oz
+col-large: Large, 12 oz
+col-marks: Marks
+drink-1-name: Flat white
+drink-1-desc: Double shot and steamed whole milk
+drink-1-small: "3.20"
+drink-1-large: "3.60"
+drink-1-marks: V, GF
+drink-2-name: Filter coffee
+drink-2-desc: This week's single origin, brewed by the cup
+drink-2-small: "2.80"
+drink-2-large: "3.30"
+drink-2-marks: VG, GF
+drink-3-name: Latte
+drink-3-desc: Double shot, more milk and less foam
+drink-3-small: "3.30"
+drink-3-large: "3.80"
+drink-3-marks: V, GF
+drink-4-name: Hot chocolate
+drink-4-desc: Dark chocolate melted into whole milk
+drink-4-small: "3.40"
+drink-4-large: "3.90"
+drink-4-marks: V, GF
+drink-5-name: Chai
+drink-5-desc: Spiced black tea brewed with oat milk
+drink-5-small: "3.20"
+drink-5-large: "3.70"
+drink-5-marks: VG
+drink-6-name: Fresh mint tea
+drink-6-desc: Mint from the yard, steeped in a pot
+drink-6-small: "2.60"
+drink-6-large: "3.00"
+drink-6-marks: VG, GF
+empty-drinks: No drinks are on the menu yet.
+milk-note: Oat or soya milk in any drink at no extra cost; a drink made with it is vegan.
+shelf-title: Coffee to take home
+shelf-lede: Roasted in the back room every Tuesday and Friday and posted the next working day. Every bag carries the day it was roasted.
+shelf-count: Showing 6 of 23 coffees, the newest roast first.
+bag-1-src: catalog/cat-bag-1.svg
+bag-2-src: catalog/cat-bag-2.svg
+bag-3-src: catalog/cat-bag-3.svg
+per-bag: for 250 g
+product-1-name: La Esperanza
+product-1-alt: Drawing of a paper bag of coffee with a green label
+product-1-origin: Washed, from Huila in Colombia
+product-1-roast: Medium roast
+product-1-roast-word: Medium
+product-1-roast-order: "2"
+product-1-price: "9.50"
+product-1-kilo: "32.00"
+product-1-stock-state: in
+product-1-stock: In stock, posted tomorrow
+product-2-name: Kiambu AA
+product-2-alt: Drawing of a paper bag of coffee with a red label
+product-2-origin: Washed, from Kiambu in Kenya
+product-2-roast: Light roast
+product-2-roast-word: Light
+product-2-roast-order: "1"
+product-2-price: "11.80"
+product-2-kilo: "40.00"
+product-2-stock-state: in
+product-2-stock: In stock, posted tomorrow
+product-3-name: Sidama Bensa
+product-3-alt: Drawing of a paper bag of coffee with a blue label
+product-3-origin: Natural, from Sidama in Ethiopia
+product-3-roast: Light roast
+product-3-roast-word: Light
+product-3-roast-order: "1"
+product-3-price: "10.90"
+product-3-kilo: "37.00"
+product-3-stock-state: out
+product-3-stock: Sold out until the roast of 12 June
+product-4-name: Daterra Reserve
+product-4-alt: Drawing of a paper bag of coffee with a red label
+product-4-origin: Pulped natural, from Minas Gerais in Brazil
+product-4-roast: Medium-dark roast
+product-4-roast-word: Medium-dark
+product-4-roast-order: "3"
+product-4-price: "8.70"
+product-4-kilo: "29.00"
+product-4-stock-state: in
+product-4-stock: In stock, posted tomorrow
+product-5-name: Fernhill House
+product-5-alt: Drawing of a paper bag of coffee with a green label
+product-5-origin: Brazil and Colombia, blended for milk
+product-5-roast: Dark roast
+product-5-roast-word: Dark
+product-5-roast-order: "4"
+product-5-price: "7.90"
+product-5-kilo: "26.00"
+product-5-stock-state: in
+product-5-stock: In stock, posted tomorrow
+product-6-name: Decaf Huila
+product-6-alt: Drawing of a paper bag of coffee with a blue label
+product-6-origin: Sugarcane decaf, from Huila in Colombia
+product-6-roast: Medium roast
+product-6-roast-word: Medium
+product-6-roast-order: "2"
+product-6-price: "9.20"
+product-6-kilo: "31.00"
+product-6-stock-state: in
+product-6-stock: In stock, posted tomorrow
+empty-coffees: There is no coffee for sale right now. The next roast goes on sale here on Tuesday.
+pages-label: Pages of coffees
+page: Page
+previous: Previous
+next: Next
+page-1-href: "#coffee-page-1"
+page-2-href: "#coffee-page-2"
+page-3-href: "#coffee-page-3"
+page-last: "4"
+page-last-href: "#coffee-page-4"
+list-title: Every coffee we sell, side by side
+list-lede: Sort by roast or by price. The 1 kg bag works out cheaper by the cup, and both sizes are ground to order or left whole.
+list-caption: Coffees from Fernhill, with origin, roast, the price of each bag and stock
+col-coffee: Coffee
+col-origin: Origin and process
+col-roast: Roast
+col-small-bag: 250 g
+col-large-bag: 1 kg
+col-stock: Stock
+sort-note: Choose a column head to sort the coffees by it.
+sort-rising: ascending
+sort-falling: descending
+sort-status: "Sorted by {column}, {order}."
+list-count: Showing 6 of 23 coffees.

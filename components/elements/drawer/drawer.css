@@ -1,0 +1,365 @@
+/* Drawer. A native modal <dialog> that lives on an edge of the view: side (the inline end, full height, mirrored
+   in right-to-left) or bottom (a sheet up to 40 rem wide, centered). closedby="any" closes it on a press on the
+   backdrop as well as on Escape; the sheet is a form with method="dialog", so the close mark and Done close it with
+   no script. The head and the actions stay put and the body alone scrolls. The body reads like the workshop's work
+   order: facts as a ruled list of terms and values, then a note. It slides in from its own edge and back out
+   (--lz-dur-2, ease-out); the page behind recedes into its paper, as under the dialog. Reduced motion: an opacity
+   change only. */
+[data-element="drawer"] {
+  --drawer-pad: calc(var(--lz-space) * 1.25);
+  --drawer-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* The opener: an outline button of the kit. */
+[data-element="drawer"] > [data-part="opener"],
+[data-element="drawer"] [data-part="secondary"],
+[data-element="drawer"] [data-part="done"] {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  max-inline-size: 100%;
+  margin: 0;
+  padding-block: calc(var(--lz-control-h) * 0.14);
+  padding-inline: calc(var(--lz-control-h) * 0.45);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-decoration: none;
+  text-wrap: balance;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="drawer"] > [data-part="opener"]:hover,
+[data-element="drawer"] [data-part="secondary"]:hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="drawer"] > [data-part="opener"]:active,
+[data-element="drawer"] [data-part="secondary"]:active {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="drawer"] [data-part="done"] {
+  border-color: transparent;
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="drawer"] [data-part="done"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+}
+/* Pressed is a full step past hover (the flat looks have no inset shadow to tell them apart). */
+[data-element="drawer"] [data-part="done"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="drawer"] :is([data-part="opener"], [data-part="close"], [data-part="secondary"], [data-part="done"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="drawer"] [data-part="body"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The sheet. Closed it is display: none (the user agent's), and it stays drawn while it slides out. */
+[data-element="drawer"] > dialog {
+  --drawer-out: 0 100%;
+  box-sizing: border-box;
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0 solid var(--drawer-edge);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  opacity: 0;
+  translate: var(--drawer-out);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="drawer"] > dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="drawer"] > dialog[open] {
+    opacity: 0;
+    translate: var(--drawer-out);
+  }
+}
+/* side: the inline end edge, the full height; only the two inner corners take the look's large radius. */
+[data-element="drawer"][data-form="side"] > dialog {
+  --drawer-out: 100% 0;
+  inline-size: min(26rem, 100% - var(--lz-space) * 3);
+  block-size: 100dvh;
+  margin-block: 0;
+  margin-inline: auto 0;
+  border-inline-start-width: var(--lz-border-w);
+  border-start-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  border-end-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  /* Clear of a rounded screen corner or a notch on the edge it lives on: its rows pad their words in from it (see
+     --drawer-safe-end below), so their grounds still reach the edge. */
+  --drawer-safe-end: env(safe-area-inset-right);
+}
+[data-element="drawer"][data-form="side"] > dialog:dir(rtl) {
+  --drawer-out: -100% 0;
+  --drawer-safe-end: env(safe-area-inset-left);
+}
+/* bottom: a sheet on the bottom edge, centered, its top corners rounded, as tall as its content up to the cap. */
+[data-element="drawer"][data-form="bottom"] > dialog {
+  inline-size: min(40rem, 100%);
+  block-size: fit-content;
+  max-block-size: min(85dvh, 44rem);
+  margin-block: auto 0;
+  margin-inline: auto;
+  border-width: var(--lz-border-w) var(--lz-border-w) 0;
+  border-start-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  border-start-end-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  /* On a phone narrower than the sheet, held on its side, its notch and rounded corners sit on both inline edges. */
+  --drawer-safe-start: env(safe-area-inset-left);
+  --drawer-safe-end: env(safe-area-inset-right);
+}
+[data-element="drawer"][data-form="bottom"] > dialog:dir(rtl) {
+  --drawer-safe-start: env(safe-area-inset-right);
+  --drawer-safe-end: env(safe-area-inset-left);
+}
+[data-element="drawer"] > dialog::backdrop {
+  background-color: color-mix(in oklab, var(--lz-paper) 86%, transparent);
+  backdrop-filter: blur(var(--lz-blur));
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="drawer"] > dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="drawer"] > dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+[data-element="drawer"] [data-part="sheet"] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: 0;
+}
+[data-element="drawer"] [data-part="head"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--lz-space);
+  padding: var(--drawer-pad);
+  padding-inline: calc(var(--drawer-pad) + var(--drawer-safe-start, 0px)) calc(var(--drawer-pad) + var(--drawer-safe-end, 0px));
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="drawer"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+[data-element="drawer"] [data-part="subtitle"] {
+  margin: calc(var(--lz-space) * 0.35) 0 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="drawer"] [data-part="close"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--lz-control-h) * 0.8);
+  block-size: calc(var(--lz-control-h) * 0.8);
+  margin-block-start: calc(var(--lz-space) * -0.25);
+  margin-inline-end: calc(var(--lz-space) * -0.5);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="drawer"] [data-part="close"] > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="drawer"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="drawer"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The body scrolls alone. The facts are a ruled list: the term in the label voice, the value at the end edge in
+   the look's numerals. */
+[data-element="drawer"] [data-part="body"] {
+  display: grid;
+  align-content: start;
+  gap: var(--lz-space);
+  padding: calc(var(--drawer-pad) * 0.5) var(--drawer-pad) var(--drawer-pad);
+  padding-inline: calc(var(--drawer-pad) + var(--drawer-safe-start, 0px)) calc(var(--drawer-pad) + var(--drawer-safe-end, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+[data-element="drawer"] [data-part="facts"] {
+  display: grid;
+  margin: 0;
+}
+[data-element="drawer"] [data-part="facts"] > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: var(--lz-space);
+  row-gap: calc(var(--lz-space) * 0.15);
+  padding-block: calc(var(--lz-space) * 0.6);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="drawer"] [data-part="facts"] dt {
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875rem;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="drawer"] [data-part="facts"] dd {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: end;
+}
+[data-element="drawer"] [data-part="note"] {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+[data-element="drawer"] [data-part="actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: calc(var(--lz-space) * 0.5);
+  padding: calc(var(--drawer-pad) * 0.75) var(--drawer-pad);
+  padding-inline: calc(var(--drawer-pad) + var(--drawer-safe-start, 0px)) calc(var(--drawer-pad) + var(--drawer-safe-end, 0px));
+  padding-block-end: max(calc(var(--drawer-pad) * 0.75), env(safe-area-inset-bottom));
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  background-color: var(--lz-surface-1);
+}
+[data-element="drawer"] [data-part="actions"] > * {
+  flex: 1 1 auto;
+}
+
+/* The cut shape where corner-shape is missing: the sheet is clipped to the bevel on its inner corners (its border
+   sits inside the clip, so the straight edge keeps its line, and each cut corner draws its line inside the clip; the
+   actions row, which covers the lower one, draws it too); the buttons are squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="drawer"][data-form="side"] > dialog {
+      clip-path: polygon(var(--lz-cut) 0, 100% 0, 100% 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, left bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="drawer"][data-form="side"] > dialog:dir(rtl) {
+      clip-path: polygon(0 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, 0 100%);
+      background-image:
+        linear-gradient(to bottom left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: right top, right bottom;
+    }
+    [data-element="drawer"][data-form="bottom"] > dialog {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% 100%, 0 100%, 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="drawer"][data-form="side"] [data-part="actions"] {
+      background-image: linear-gradient(to top right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: calc(var(--lz-border-w) * -1) bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+    }
+    [data-element="drawer"][data-form="side"] [data-part="actions"]:dir(rtl) {
+      background-image: linear-gradient(to top left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: calc(100% + var(--lz-border-w)) bottom;
+    }
+    [data-element="drawer"] :is([data-part="opener"], [data-part="close"], [data-part="secondary"], [data-part="done"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the sheet and the veil only fade, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="drawer"] > dialog,
+  [data-element="drawer"] > dialog[open] {
+    translate: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="drawer"] > dialog::backdrop {
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="drawer"] > [data-part="opener"],
+  [data-element="drawer"] :is([data-part="close"], [data-part="secondary"], [data-part="done"]) {
+    transition: none !important;
+  }
+}

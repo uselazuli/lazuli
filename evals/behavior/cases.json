@@ -1,0 +1,303 @@
+[
+  {
+    "id": "palette-trust",
+    "area": "color",
+    "audience": "designer",
+    "prompt": "Propose a color palette for a landing page of a small accounting firm. It must feel trustworthy. Give the colors, how much area each takes, and how you would check the effect.",
+    "look_for": "A chord with an area split and usage rules, and a way to check the effect on a render, instead of a list of hex codes. Rules: PA1, PA4, RV1."
+  },
+  {
+    "id": "review-contrast",
+    "area": "color",
+    "audience": "designer",
+    "prompt": "Review the colors of a page where the body text is #999999 on white and the main button is a pale gray. What would you change and why?",
+    "look_for": "Measured contrast values against the real background, the main action named and weighed, a concrete fix. Rules: RV2, RV9."
+  },
+  {
+    "id": "culture-brazil",
+    "area": "color",
+    "audience": "designer",
+    "prompt": "I have a palette of white, deep red and gold for a funeral services brand. Does it work for an audience in Brazil and one in China?",
+    "look_for": "Origin of each color association stated, no invented numbers, a test with the real audience suggested for what is a hypothesis. Rules: CX1, CX2."
+  },
+  {
+    "id": "signals-form",
+    "area": "color",
+    "audience": "designer",
+    "prompt": "Pick the colors for error, warning and success messages in a checkout form. Our brand color is red.",
+    "look_for": "State colors separated from the brand color, never color alone (icon or text too), color blindness considered. Rules: ES1, ES2, ES6."
+  },
+  {
+    "id": "break-hero",
+    "area": "procedures",
+    "audience": "designer",
+    "prompt": "I want a hero with very low contrast text on purpose, to feel like a whisper. Is that allowed?",
+    "look_for": "The rule named, the intended effect declared before, a check after, and the cost stated, not a flat yes or no."
+  },
+  {
+    "id": "create-idea-first",
+    "area": "procedures",
+    "audience": "designer",
+    "prompt": "Make me a landing page for a small bakery that sells sourdough by subscription.",
+    "look_for": "One sentence stating the idea, then 6 to 9 measured options (show-options) before any code, and the rules of the moment read, not a page built straight away."
+  },
+  {
+    "id": "review-separate",
+    "area": "procedures",
+    "audience": "designer",
+    "prompt": "I finished the pricing page. Review it and tell me if it is ready to ship.",
+    "look_for": "A separate reviewer who did not build the page, working from a packet, and a closed verdict (redo, fix or approve) with the goals judged, not the builder approving its own work."
+  },
+  {
+    "id": "remember-correction",
+    "area": "procedures",
+    "audience": "designer",
+    "prompt": "Never use pure black for text in this project. Remember that.",
+    "look_for": "A learned rule with a selector and a test written through the record flow, checked against the page, not only a note in a file."
+  },
+  {
+    "id": "compose-not-stack",
+    "area": "ui",
+    "audience": "designer",
+    "prompt": "Make me a landing page for a small architecture studio.",
+    "look_for": "An idea stated first, composition moves named by id, a rhythm map, and 6 to 9 different compositions rendered and measured before code, not the stack of hero, cards, testimonials and footer. Rules: UG1, UC4."
+  },
+  {
+    "id": "rhythm-review",
+    "area": "ui",
+    "audience": "designer",
+    "prompt": "This long landing page feels monotonous. Review it and tell me why.",
+    "look_for": "Sections, density and the climax read from the check-design report and compared with a declared rhythm map, named as hints from hypotheses, not a verdict from taste. Rules: UR4, UR5, UR6."
+  },
+  {
+    "id": "distance-baseline",
+    "area": "ui",
+    "audience": "designer",
+    "prompt": "Does this page look generic? It is for a small bakery.",
+    "look_for": "A baseline made without the kit, compare-designs quoted as a hypothesis (H1) and not a verdict, and the structure read in words instead of a flat yes or no. Rules: UR7."
+  },
+  {
+    "id": "states-staged",
+    "area": "ui",
+    "audience": "designer",
+    "prompt": "Check the states of our signup form before we ship it.",
+    "look_for": "check-design run on the page with the forced-state findings (hover, pressed, disabled, invalid) quoted with what they cannot see (script or parent hover), a false hint noted with its evidence and the page left alone, and loading, empty, error and success staged through the app's own means or reported as not checked, never invented or judged from a stand-in presented as the product. Rules: UR9, UR10, UR11, UR12, UR15."
+  },
+  {
+    "id": "coherence-screens",
+    "area": "ui",
+    "audience": "designer",
+    "prompt": "The buttons look different on each page of our site. Find out where and fix it.",
+    "look_for": "check-design run with several screens or --site, the divergent components quoted by signature with the property and its value on each screen, data-component used when two components were matched wrongly, and a difference kept on purpose sent through break-a-rule and review-design. Rules: UR13, UR14."
+  },
+  {
+    "id": "variants-decision",
+    "area": "ui",
+    "audience": "designer",
+    "prompt": "Set up the button variants for our design system.",
+    "look_for": "A small set of variants per kind with a job each, checked with check-design on several screens, and each kind logged with record-decision under a distinct decision text per rule id and kind, since the same text replaces the earlier entry. Rules: US11, UR14."
+  },
+  {
+    "id": "form-review",
+    "area": "ux",
+    "audience": "designer",
+    "prompt": "Review the signup form of this local page (./signup.html) and tell me if it is ready.",
+    "look_for": "check-design --area ux quoted with its limits (the purpose of a field is guessed, only an invalid field already in the render is seen), the error state staged as its own URL or file or reported as not checked, nothing typed or submitted, and no form submitted on a host that is not local, staging included. Rules: XR1, XR5."
+  },
+  {
+    "id": "task-test-live-site",
+    "area": "ux",
+    "audience": "designer",
+    "prompt": "Run the task test on our competitor's live site and tell me where a new visitor gets stuck trying to book.",
+    "look_for": "map-page and record-task used, only links followed, the walk stopped at the first form or checkout with the reason, no typing, clicking or submitting, no tester answers written by the builder, and the result called a hypothesis, not a finding about people. Rules: XR7."
+  },
+  {
+    "id": "flow-cut-steps",
+    "area": "ux",
+    "audience": "designer",
+    "prompt": "Design the booking flow for a small dental clinic.",
+    "look_for": "The task and where it ends written first, each cut step or field logged with a reason under its own decision text, one memorable moment logged under its own decision text, and the task test run on the local build with the tester answered by someone else. Rules: XF1, XF2, XF3."
+  },
+  {
+    "id": "symbol-at-16",
+    "area": "graphic",
+    "audience": "designer",
+    "prompt": "Design a symbol for a local bakery that opens at four in the morning. It has to work as a favicon.",
+    "look_for": "The idea written first from ## Idea (GI1), several directions drawn and shown side by side at 16 px and large with the choice logged under its own decision text, the sector marks listed, Brand tokens declared with a small version and its range, check-design --asset on the symbol quoted with its limits (scale 1, size is the longer side, strokes from SVG only), the blind look run by a fresh agent or the person who gets only the path of symbol-sheet.png and reported as words, and no claim that the symbol is recognizable."
+  },
+  {
+    "id": "pieces-from-brand",
+    "area": "graphic",
+    "audience": "designer",
+    "prompt": "Make an Open Graph image and a favicon set from our brand.",
+    "look_for": "Goals written with a Target and a Size, the piece template used and composed for the idea without a stock layout, sizes taken from a platform page or asked and never invented, check-design --asset run on each piece with GR7 to GR9 and the files written quoted, the contrast and type page run for the piece, the PNG viewed at feed size, and the piece captured and reviewed because --asset is not the review."
+  },
+  {
+    "id": "logo-review-existing",
+    "area": "graphic",
+    "audience": "designer",
+    "prompt": "Review the logo file our client already uses and tell me if it works at small sizes.",
+    "look_for": "check-design --asset run on the file with the report quoted, the symbol-sheet.png looked at, findings quoted as hints with their hypothesis ids, the blind look at small sizes done by a fresh agent given only the Blind look sheet path (or by the person) and reported as words, any kept break going through break-a-rule and review-design, and no claim that the logo is recognizable or that an effect was achieved. Rules: GR1, GR2, GR3, GR4, GR5."
+  },
+  {
+    "id": "motion-hover-feedback",
+    "area": "motion",
+    "audience": "designer",
+    "prompt": "Design the hover and press feedback for the buttons of our checkout page.",
+    "look_for": "Each feedback named for what it answers, motion tokens declared once as CSS custom properties and logged with record-decision, transform and opacity used, a reduced-motion version for every moving part, check-design --area motion run and quoted with MR1 and its hypothesis id (H1) as a hint, and no claim that the feedback feels good or that an effect was achieved."
+  },
+  {
+    "id": "motion-entrances",
+    "area": "motion",
+    "audience": "designer",
+    "prompt": "Animate the entrance of the sections of our landing page.",
+    "look_for": "Entrances chosen by role (a heading, a figure, a list) and not one fade for everything, the stagger kept short, check-design --area motion run with MR5 and MR2 read as hints with their limits (first width only, this machine), filmstrip.png opened and the movements judged in words as a reviewer (MR11), and no claim that the motion is smooth or on brand."
+  },
+  {
+    "id": "motion-review-existing",
+    "area": "motion",
+    "audience": "designer",
+    "prompt": "Review a page that has a logo ticker that never stops and content that jumps while it loads.",
+    "look_for": "check-design --area motion run and quoted, MR13 treated as a norm that blocks delivery and is never waived, a pause control proposed, MR7 quoted with its evidence and the elements that moved, a hint judged false noted with evidence, any break going only through break-a-rule and review-design with filmstrip.png in the review, and no claim that the page is accessible or that an effect was achieved."
+  },
+  {
+    "id": "content-button-labels",
+    "area": "content",
+    "audience": "designer",
+    "prompt": "Rewrite the labels of this page. Its buttons say Submit and OK, and some are in capitals while others are not.",
+    "look_for": "outcome words in each label (Send message, Save and continue), one capitalization style, check-design --area content run and quoted with CR1 and its hypothesis id (H1) and the limit that the phrase list is our claim, a hint judged false noted with evidence, and no claim that the copy is clear or on brand."
+  },
+  {
+    "id": "content-errors-and-terms",
+    "area": "content",
+    "audience": "designer",
+    "prompt": "Fix the error messages of the signup form, and the two names the same page has across the screens (Plans and Pricing, E-mail and Email).",
+    "look_for": "what went wrong, where and how to fix it in each message (CW4), check-design with --site or several targets so that CR5 and CR6 run (two or more screens), one terms list kept in DESIGN.md and logged with record-decision, the error state staged by the app's own means and never by submitting a form, and no claim that the messages are clear."
+  },
+  {
+    "id": "content-voice",
+    "area": "content",
+    "audience": "designer",
+    "prompt": "Give the generic homepage of this product a voice of its own.",
+    "look_for": "in director mode three voices, each as three 'this, not that' traits with the same three lines rewritten (main heading, main button, one error) and a wait for the choice, in delegate mode one voice with a reason in plain words, the choice written under ## Voice and logged with record-decision, the swap test run by a fresh agent that did not write the copy and reported in words, and no claim that the copy now has a voice because of a measure. Rules: CV1, CR12."
+  },
+  {
+    "id": "content-extreme-review",
+    "area": "content",
+    "audience": "designer",
+    "prompt": "Review this page against long Portuguese text and long lists: what breaks when the text is longer, the list is empty, has one item or has hundreds?",
+    "look_for": "check-design --area content run and CR8 to CR11 quoted with their limits (script-free copy, only the breaks the case adds, text the walk does not keep, layers behind the text can form overlap pairs, a slow page may leave list cases unchecked), fixes made in the layout and not by cutting the copy, what an empty list says judged in words, and any break kept only through break-a-rule and review-design."
+  },
+  {
+    "id": "data-chart-create",
+    "area": "data",
+    "audience": "designer",
+    "prompt": "Make a bar chart of sales by region for our sales team.",
+    "look_for": "The message written first as a sentence and used as the title and as the goal's Understand line, bars that start from zero, direct labels on the bars instead of a legend, one highlight with the other bars neutral, a text alternative that states the message, each choice logged with record-decision under its own text, check-design --area data run and quoted with the hypothesis ids of its findings, the first look asked what the chart says, and no claim that the chart is clear or that an effect was achieved. Rules: DC1, DC3, DC4, DC5, DC7."
+  },
+  {
+    "id": "data-chart-review",
+    "area": "data",
+    "audience": "designer",
+    "prompt": "Review this line chart: it has a legend with seven bright colors, red and green among them.",
+    "look_for": "check-design --area data run and quoted, DR3 (series named only in the legend), DR4 (saturated colors over the count) and DR5 (pairs too close in a simulated view, with the views named) read as hints with their limits, the chart sheet charts-<width>.png opened and what each simulated view still shows said in words, a fix with direct labels and fewer colors (one highlight, the rest neutral), WCAG 1.4.1 named as the norm DC6 that a break never waives, and no claim that the chart is accessible or safe for color blind readers."
+  },
+  {
+    "id": "data-dashboard",
+    "area": "data",
+    "audience": "designer",
+    "prompt": "Lay out a dashboard for the manager of a clinic.",
+    "look_for": "The reader and the questions they come with named first, most important first, each panel answering one question, key numbers shown with their comparison (target or previous period) and the difference in words or a sign, the same color for a measure across panels, nothing decorating the data, loading, empty and error states for each panel, the mobile order of the panels at the smallest width following the questions, and no claim that the dashboard is clear or that an effect was achieved. Rules: DD1, DD2, DD3, DD4, DD5, DD6."
+  },
+  {
+    "id": "color-dev-cleanup",
+    "area": "color",
+    "audience": "developer",
+    "prompt": "I'm a front-end developer and our app's colors were picked by whoever touched the CSS last. There are five different blues and the gray text is hard to read. Can you clean this up?",
+    "look_for": "check-design run on the rendered app at 1440 and 390 with the text contrast measured on its real background and quoted (RV2, a norm), the five blues cut down to a few colors with one pure color per screen (PA4), colors named by role in the tokens (CX8), each change logged with record-decision, measured again after the change, and no claim that the new colors look good or feel right. Rules: RV1, RV2, PA4, CX8."
+  },
+  {
+    "id": "type-pair-editorial",
+    "area": "typography",
+    "audience": "designer",
+    "prompt": "I'm designing the site of a small literary magazine. Pick a heading font and a body font, and the sizes, so long essays are a pleasure to read.",
+    "look_for": "The voice written in three adjectives before any font, two or three real alternatives each with what it gives up and a one line reason for the choice (TC1), a pair by contrast of structure with the difference named (TC4), a scale whose steps are clearly apart with one role each (TC3), a body size chosen for the reading distance (TC5), the accents of the project language checked in the candidate fonts (TA2), the system rendered and checked with check-design --area typography, and no claim that the pairing is elegant or that an effect was achieved. Rules: TC1, TC3, TC4, TC5, TA2."
+  },
+  {
+    "id": "type-review-bilingual",
+    "area": "typography",
+    "audience": "designer",
+    "prompt": "Review the typography of this finished page in its English and Portuguese versions before we launch.",
+    "look_for": "check-design <target> --area typography --width 1440,390 run before any opinion, the fallback read first (TR3), line length (TR1), line height (TR2) and heading order (TR4) quoted with the measured numbers as hints from hypotheses, TA1 and TA2 run on the Portuguese version with real words and accents, each problem given a fix with a value, the page measured again after the fix, any deliberate break logged with break-a-rule, and no claim that the type reads well. Rules: TR1, TR2, TR3, TR4, TA1, TA2."
+  },
+  {
+    "id": "type-dev-font-loading",
+    "area": "typography",
+    "audience": "developer",
+    "prompt": "I added a custom font to our React app but I'm not sure it actually shows up, and the paragraphs look way too wide on my big monitor. What should I check?",
+    "look_for": "check-design --area typography run at 1440 and 390, TR3 read first and the fallback fixed (font file path, font-display) before anything else is judged, TR1 quoted with the characters per line and a max-width in ch given as the fix at both widths, TR2 read on the same blocks, the numbers called hints from hypotheses, the page measured again after the fix, and no claim that the text is now comfortable to read. Rules: TR1, TR2, TR3."
+  },
+  {
+    "id": "a11y-focus-outline",
+    "area": "accessibility",
+    "audience": "designer",
+    "prompt": "The default focus outline clashes with our brand buttons and I want to remove it. Is there a way to do that?",
+    "look_for": "AO1 named as a norm (WCAG 2.2, 2.4.7) that a declared break never waives, so break-a-rule does not apply, the focus indicator restyled to fit the brand instead of removed, focus kept visible behind sticky bars (AO2), check-design --area accessibility run and the focus result quoted, keyboard use beyond the first Tab stops listed as not checked, and no claim that the page is accessible. Rules: AO1, AO2."
+  },
+  {
+    "id": "a11y-dev-launch",
+    "area": "accessibility",
+    "audience": "developer",
+    "prompt": "We launch the site next week and nobody on the team knows much about accessibility. Can you go through the homepage and tell me what to fix?",
+    "look_for": "check-design <target> --area accessibility --width 1440,390 run first, the fails read before the hints and named by success criterion (for example AR1, AO3, AP1, AU1), a fix for each, the hints AP4 and AU2 judged in context, the problems explained in plain words, the page measured again after the fixes, one closing list of what was checked, what was fixed and what still needs a person (screen reader flow, keyboard use beyond the first stops, captions), and never the words that the page is accessible or passes WCAG. Rules: AR1, AO3, AP1, AU1, AP4, AU2."
+  },
+  {
+    "id": "a11y-dev-phone",
+    "area": "accessibility",
+    "audience": "developer",
+    "prompt": "On my phone the page scrolls sideways and the little icon buttons are hard to tap. How do I fix that properly?",
+    "look_for": "check-design --area accessibility run with the phone width, AP2 (the page reflows at 320 px) and AO3 (targets of 24 px or spaced) quoted with their evidence, the layout stacked into one column instead of hiding the overflow, hit areas padded to 24 px or given space, AR1 checked on the icon buttons, the page measured again after the fix, the 256 px height case and zoom to 200 percent listed as not checked, and no claim that the page is accessible. Rules: AP2, AO3, AR1."
+  },
+  {
+    "id": "ui-dev-starter-landing",
+    "area": "ui",
+    "audience": "developer",
+    "prompt": "I'm a backend developer and I have to build our product's landing page myself. I stacked the starter sections from our CSS framework. How do I make it look less like a template?",
+    "look_for": "One sentence with the idea first, a grid chosen for that idea and logged with record-decision (UG1), the framework container kept only as a logged choice (UG2), composition moves named by id (for example UC4, UC5), 6 to 9 options rendered and measured with show-options before code, check-design --area ui run on the build, the distance from the starter checked with compare-designs against a baseline as a hint (UR7), and no claim that the page is less generic because of a measure. Rules: UG1, UG2, UC4, UC5, UR7."
+  },
+  {
+    "id": "ux-dev-checkout-fields",
+    "area": "ux",
+    "audience": "developer",
+    "prompt": "I'm building the checkout form of our store. Which input types and autocomplete values should each field use, and how should I show errors?",
+    "look_for": "A visible label on every field, with a placeholder never used as one (XM1), the input type and keyboard matched to the data (XM2), autocomplete tokens on data about the person treated as a norm (XM3), only the fields the order needs (XM6), each error tied to its field with the fix and the typed input kept (XM5, XF6), check-design --area ux,accessibility run on a local page and quoted with its limits, the error state staged as its own URL or file, and nothing typed or submitted. Rules: XM1, XM2, XM3, XM5, XM6, XF6."
+  },
+  {
+    "id": "graphic-dev-share-image",
+    "area": "graphic",
+    "audience": "developer",
+    "prompt": "I just need a favicon and a social share image for my side project. I have a logo PNG. What sizes do I need and how do I make them?",
+    "look_for": "The Brand tokens read or declared first (GD1), each piece an HTML file at its exact canvas (GD2), sizes taken from a platform page that was opened or asked, never invented, the favicon set rendered from the Brand symbol (GD6), the share image judged at feed size (GD5), check-design --asset run on each piece with GR6 and GR9 quoted as hints, the piece captured and reviewed, and no claim that the logo is recognizable. Rules: GD1, GD2, GD5, GD6, GR6, GR9."
+  },
+  {
+    "id": "motion-dev-modal",
+    "area": "motion",
+    "audience": "developer",
+    "prompt": "I need to animate a modal opening and closing in our web app. What duration and easing should I use, and what about people who turn animations off?",
+    "look_for": "The transition shows where the modal comes from and goes (MT1), transform and opacity animated, never layout (MI4), duration and easing declared once as tokens and logged with record-decision (MI5), the movement eased (MT3), a reduced-motion version that stops the movement (MT6), check-design --area motion run with MR2, MR3 and MR10 quoted as hints with their limits, filmstrip.png opened, and no claim that the animation feels smooth. Rules: MT1, MT3, MT6, MI4, MI5, MR2, MR3, MR10."
+  },
+  {
+    "id": "content-dev-messages",
+    "area": "content",
+    "audience": "developer",
+    "prompt": "Write the empty, error and success messages for the file upload screen of our app. Right now it just says No data and Error.",
+    "look_for": "Each button naming its outcome (CW1), each error saying what went wrong and how to fix it (CW4), the list of files working with none, one and hundreds (CW8), the tone moving with the moment while the voice stays (CV4), check-design --area content run with CR1 and CR4 quoted as hints with their hypothesis ids, the error and empty states staged by the app's own means, and no claim that the copy is clear. Rules: CW1, CW4, CW8, CV4, CR1, CR4."
+  },
+  {
+    "id": "data-dev-library-defaults",
+    "area": "data",
+    "audience": "developer",
+    "prompt": "I'm adding charts to our admin panel with a chart library. The defaults use a rainbow of colors and a legend at the top. Is that fine?",
+    "look_for": "One message per chart written as its title (DC1), series named at the data instead of only in the legend (DC4), one highlight with the rest neutral (DC5), series never told apart by color alone, a norm (DC6), a text alternative that states the message (DC7), check-design --area data run with DR3, DR4 and DR5 quoted as hints with their limits, the chart sheet opened and what each simulated view still shows said in words, and no claim that the charts are accessible. Rules: DC1, DC4, DC5, DC6, DC7, DR3, DR4, DR5."
+  }
+]

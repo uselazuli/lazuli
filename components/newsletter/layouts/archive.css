@@ -1,0 +1,134 @@
+/*
+  newsletter, archive: the heading and what the letter is on the first six of twelve columns, the form on the last
+  five, the field across them and the filled button under it, standing on the band's top. Under them, across the
+  whole frame, the last five letters, newest first, one ruled row each: the date in a column of its own in the quiet
+  ink with the look's numerals, the title as a link in the display face a step up the scale, and what the letter
+  held in a line beside it. On a tablet the form runs under the words and each row puts what it held under its
+  title; on a phone the date goes over the title.
+*/
+[data-layout="archive"] .nl-archive__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--newsletter-gap);
+  row-gap: calc(1.5 * var(--lz-space));
+  align-items: end;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="archive"] .nl-archive__say {
+  grid-column: 1 / 7;
+  display: grid;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="archive"] .nl-archive__title {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--newsletter-t3), 3vw, var(--newsletter-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="archive"] .nl-archive__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="archive"] .nl-archive__form {
+  grid-column: 8 / -1;
+  display: grid;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  align-content: start;
+  margin: 0;
+  min-width: 0;
+}
+
+[data-layout="archive"] .nl-archive__form > [data-element="text-field"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+[data-layout="archive"] .nl-archive__label {
+  grid-column: 1 / -1;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+  color: var(--newsletter-quiet);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="archive"] .nl-archive__letters {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="archive"] .nl-archive__letter {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
+  column-gap: var(--newsletter-gap);
+  align-items: baseline;
+  padding-block: calc(1.25 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="archive"] .nl-archive__when {
+  color: var(--newsletter-quiet);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="archive"] .nl-archive__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--newsletter-t2);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+[data-layout="archive"] .nl-archive__held {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="archive"] .nl-archive__say,
+  [data-layout="archive"] .nl-archive__form {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="archive"] .nl-archive__letter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    row-gap: calc(0.5 * var(--lz-space));
+  }
+
+  [data-layout="archive"] .nl-archive__held {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="archive"] .nl-archive__form > [data-element="button"] {
+    inline-size: 100%;
+  }
+
+  [data-layout="archive"] .nl-archive__letter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="archive"] .nl-archive__held {
+    grid-column: 1;
+  }
+}

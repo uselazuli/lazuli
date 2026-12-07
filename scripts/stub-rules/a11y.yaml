@@ -1,0 +1,74 @@
+# STUB RULES for scripts/run-measurer.mjs. Not kit data: the thresholds below are fixture-level
+# values so the accessibility evaluators have something to compare against when the measurer is
+# exercised on its own (tests/fixtures/pages/a11y-defects.html and a11y-good.html use the same
+# numbers). The kit's real thresholds live in rules/accessibility/ with their WCAG 2.2 criteria.
+- id: STUB-A1
+  name: Stub names
+  area: accessibility
+  measure: a11y.names
+  origin: norm
+  status: active
+- id: STUB-A2
+  name: Stub image alternatives
+  area: accessibility
+  measure: a11y.alt
+  origin: norm
+  status: active
+- id: STUB-A3
+  name: Stub page language
+  area: accessibility
+  measure: a11y.lang
+  origin: norm
+  status: active
+- id: STUB-A4
+  name: Stub page title
+  area: accessibility
+  measure: a11y.title
+  origin: norm
+  status: active
+- id: STUB-A5
+  name: Stub headings
+  area: accessibility
+  measure: a11y.headings
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-A6
+  name: Stub generic links
+  area: accessibility
+  measure: a11y.generic-links
+  origin: hypothesis
+  status: hypothesis
+  threshold: { phrases: ["click here", "saiba mais"] }
+- id: STUB-A7
+  name: Stub target size
+  area: accessibility
+  measure: a11y.target-size
+  origin: norm
+  status: active
+  threshold: { minPx: 24 }
+- id: STUB-A8
+  name: Stub focus visible
+  area: accessibility
+  measure: a11y.focus-visible
+  origin: norm
+  status: active
+- id: STUB-A9
+  name: Stub focus not obscured
+  area: accessibility
+  measure: a11y.focus-obscured
+  origin: norm
+  status: active
+- id: STUB-A10
+  name: Stub reflow
+  area: accessibility
+  measure: a11y.reflow
+  origin: norm
+  status: active
+  threshold: { width: 320 }
+- id: STUB-A11
+  name: Stub text spacing
+  area: accessibility
+  measure: a11y.text-spacing
+  origin: norm
+  status: active
+  threshold: { lineHeight: 1.5, paragraphSpacing: 2, letterSpacing: 0.12, wordSpacing: 0.16 }

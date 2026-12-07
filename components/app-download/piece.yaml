@@ -1,0 +1,38 @@
+id: app-download
+name: App download
+effect: The visitor knows what the app does for them before being asked to get it, and reaches the right store for their phone in one press, or with the camera from a computer.
+hypothesis: CH39
+rules: [AO1, AO3, AP1, AR1, AU2, RV2, TR1, CR12, US3, UR9, UR10]
+tokens: [border-w, corner, font-display, font-text, ink, line, measure, numerals, paper, radius-m, radius-s, scale, space, surface-1, track-display, weight-display, weight-text]
+slots: [phone-src, phone-alt, title, lede, does-1, does-1-text, does-2, does-2-text, does-3, does-3-text, ios-href, ios-store, ios-for, android-href, android-store, android-for, note]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "the main action is one pair of equal store links, the lead one marked; the band puts what the app does before the ask, so the drawn phone and the lede outweigh it: rank 3 at 1440 (after the phone and the lede, bottom edge at 756 of 900 px), rank 3 to 4 at 768 (the phone, the lede and, in English, the other store link; bottom edge at 731 px), rank 2 at 390 in the dark (after the lede, at 828 px); the link is in the first view at every width" }
+    - { rule: RV9, reason: "the same reading as PA11: the drawn phone and the lede come before the store pair on purpose, so the lead store link ranks 3 at 1440 (756 of 900 px), 3 to 4 at 768 (731 px) and 2 at 390 in the dark (828 px), always inside the first view" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column holds 36 characters per line over 4 lines in the lede in Portuguese, at the look's text size; at 768 and 1440 the lede keeps to the reading measure; TR1's 45-character floor is a candidate range for wider columns" }
+    - { rule: UR2, reason: "UR2 is not an app-download rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an app-download rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR5, widths: [1440, 768], reason: "UR5 at 1440 and 768: the map is one per page and the band's beat count changes with width: at 1440 the words and the phone sit side by side and share their rows, one beat (div.app-download__frame, 0.81 viewports, 0.9 in Portuguese), and at 768 too in Portuguese (1.03 viewports; the English page does not scroll there); at 390 they stack as the map's two (div.app-download__say, then div.app-download__phone)" }
+variants: []
+layouts:
+  - id: default
+    name: Phone beside
+    elements: [device-frame, button]
+    variants: []
+  - id: code
+    name: Code for a computer
+    elements: [button, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: TR1, widths: [390], reason: "at 390 the sheet keeps its padding inside the phone column, so the lede runs 30.4 characters per line over 5 lines at the look's text size; at 768 and 1440 the lede keeps to the reading measure" }
+  - id: one-trip
+    name: One trip
+    elements: [device-frame, button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR1, widths: [768, 390], reason: "under Brut at 768 and 390 the heading sits at the scale's third step, 1.95x the body, and the largest block, one step with its drawn phone, is 1.78x the median block, since the three steps of the trip are one size by design; Atelier and 1440 pass" }

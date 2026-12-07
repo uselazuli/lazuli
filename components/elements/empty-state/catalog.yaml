@@ -1,0 +1,8 @@
+# Synthetic copy for the slots of the empty state, shown by lazuli show-catalog. title says what is not there yet and
+# title-id is its id (the group is named by it, one per empty state on a page); body says what will appear here and
+# how; action names the one thing to do, and href is where it goes (the action is a link in the solid button form).
+title-id: repairs-empty
+title: No repairs booked yet
+body: Book a repair and it shows here with its drop-off day and where the work is up to.
+action: Book a repair
+href: "#book"

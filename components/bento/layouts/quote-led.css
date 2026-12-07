@@ -1,0 +1,89 @@
+/*
+  bento, quote led: the member's words lead. The head runs across the top with its headline set small, so the quote
+  a step past the large quote size is the largest type in the band; under it the quote takes eight columns in the
+  action color mixed far into the paper, the one tile with a ground of its own, and the member count, with the
+  opening hours under it, stands at four beside it, to the quote's height. The week's firings run across
+  the last row, a day to a column. No picture competes with the words. On a tablet the quote takes the whole width
+  under the head; on a phone the tiles stack.
+*/
+[data-layout="quote-led"] .bento__title {
+  font-size: clamp(var(--bt-t2), 2.4vw, var(--bt-t3));
+}
+
+[data-layout="quote-led"] .bento-voice__lead {
+  grid-column: 1 / -1;
+  align-content: start;
+  padding: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  background: color-mix(in oklab, var(--lz-action) 10%, var(--lz-paper));
+}
+
+/* The quote takes the fourth step of the scale, one past the element's large size, and runs the width of its
+   tile, so the words are the largest block of the band. */
+[data-layout="quote-led"] .bento-voice__lead [data-element="quote"] {
+  --quote-size: var(--bt-t4);
+  max-inline-size: none;
+}
+
+[data-layout="quote-led"] .bento-voice__figure {
+  grid-template-rows: auto auto 1fr;
+}
+
+[data-layout="quote-led"] .bento-voice__figure [data-element="stat"] {
+  max-inline-size: none;
+}
+
+/* The opening hours close the member tile at its foot, so it reaches the quote's height with words. */
+[data-layout="quote-led"] .bento-voice__open {
+  align-self: end;
+  margin: 0;
+  padding-block-start: var(--lz-space);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  font-family: var(--lz-font-display);
+  font-size: var(--bt-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 64.0625rem) {
+  [data-layout="quote-led"] .bento-voice__head {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-items: end;
+  }
+
+  [data-layout="quote-led"] .bento-voice__head .bento__title {
+    grid-column: 1 / 8;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  [data-layout="quote-led"] .bento-voice__head .bento__lede,
+  [data-layout="quote-led"] .bento-voice__head .bento__act {
+    grid-column: 8 / -1;
+  }
+
+  [data-layout="quote-led"] .bento-voice__lead {
+    grid-column: 1 / 9;
+    grid-row: 2;
+  }
+
+  [data-layout="quote-led"] .bento-voice__figure {
+    grid-column: 9 / -1;
+    grid-row: 2;
+  }
+
+  [data-layout="quote-led"] .bento-voice__list {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  [data-layout="quote-led"] .bento-voice__list .bento__week {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--bt-gap);
+  }
+}

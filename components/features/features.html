@@ -1,0 +1,26 @@
+<!-- features: the lead feature heads seven columns under a heavy rule, its name over two sentences and its specifics on the definition list's leader lines, and the rest follow it as a ruled list, one line each, so the visitor sees which one matters most before reading the others; the headline is the largest block and the one action sits under the lede. -->
+<section data-piece="features" class="features" aria-labelledby="features-title">
+  <div class="features__frame">
+    <header class="features__head">
+      <h2 class="features__title" id="features-title">{{headline}}</h2>
+      <p class="features__lede">{{lede}}</p>
+      <p class="features__act"><a data-element="button" data-form="solid" data-size="l" href="{{more-href}}" data-primary><span data-part="label">{{more-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </header>
+    <article class="features__lead" aria-labelledby="features-lead-name">
+      <h3 class="features__lead-name" id="features-lead-name">{{lead-name}}</h3>
+      <p class="features__lead-detail">{{lead-detail}}</p>
+      <dl data-element="definition-list" data-form="leaders" data-size="l"><div data-part="pair"><dt>{{lead-spec-1-term}}</dt><dd>{{lead-spec-1-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-2-term}}</dt><dd>{{lead-spec-2-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-3-term}}</dt><dd>{{lead-spec-3-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-4-term}}</dt><dd>{{lead-spec-4-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-5-term}}</dt><dd>{{lead-spec-5-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-6-term}}</dt><dd>{{lead-spec-6-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-7-term}}</dt><dd>{{lead-spec-7-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-8-term}}</dt><dd>{{lead-spec-8-detail}}</dd></div><div data-part="pair"><dt>{{lead-spec-9-term}}</dt><dd>{{lead-spec-9-detail}}</dd></div></dl>
+      <p class="features__lead-more">{{lead-more}}</p>
+    </article>
+    <div class="features__rest">
+      <ul class="features__list" role="list">
+        <li class="features__item"><h3 class="features__name">{{feature-1-name}}</h3><p class="features__detail">{{feature-1-detail}}</p></li>
+        <li class="features__item"><h3 class="features__name">{{feature-2-name}}</h3><p class="features__detail">{{feature-2-detail}}</p></li>
+        <li class="features__item"><h3 class="features__name">{{feature-3-name}}</h3><p class="features__detail">{{feature-3-detail}}</p></li>
+        <li class="features__item"><h3 class="features__name">{{feature-4-name}}</h3><p class="features__detail">{{feature-4-detail}}</p></li>
+        <li class="features__item"><h3 class="features__name">{{feature-5-name}}</h3><p class="features__detail">{{feature-5-detail}}</p></li>
+        <li class="features__item"><h3 class="features__name">{{feature-6-name}}</h3><p class="features__detail">{{feature-6-detail}}</p></li>
+      </ul>
+    </div>
+  </div>
+</section>

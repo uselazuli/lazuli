@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stop URLs</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; }
+  iframe { width: 200px; height: 60px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<!-- Planted: hovering the button fires three GETs whose address has a stop word (a fetch, an image ping,
+     an iframe) and opens a WebSocket to the port in this page's ?port= query, then sends on it. Served
+     from a host that is not local, none of them may reach a server. -->
+<button type="button" id="trap">Hover me</button>
+<iframe id="sink" title="Sink"></iframe>
+<script>
+  let fired = false;
+  document.getElementById("trap").addEventListener("mouseover", () => {
+    if (fired) return;
+    fired = true;
+    fetch("/logout?action=delete").catch(() => {});
+    new Image().src = "/account/delete?id=1";
+    document.getElementById("sink").src = "/unsubscribe?token=abc";
+    const port = new URLSearchParams(location.search).get("port");
+    if (port) {
+      const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`);
+      ws.onopen = () => ws.send("delete-account");
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+kind: element
+id: loader
+name: Loader
+family: feedback
+rules: [RV2, RV3, MR1, MR10, MR12, MR13]
+tokens: [action, case-label, dur-2, dur-3, ease-in-out, ease-out, font-text, ink, measure, numerals, paper, radius-pill, radius-s, corner, cut, space, surface-3, track-label, weight-display, weight-text]
+slots: [label]
+forms: [dial, line, quad, ellipsis]
+sizes: [s, m, l]
+states: [resting, moving]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one loader alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one loader alone has no composition to measure (empty space is all leftover around one line of words)" }
+    - { rule: PA11, reason: "a loader reports a wait and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a loader reports a wait and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

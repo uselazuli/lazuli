@@ -1,0 +1,3 @@
+[data-element="sample"] {
+  margin-inline-start: calc(var(--lz-space) * 8);
+}

@@ -1,0 +1,146 @@
+/* Tree. A catalogue drawer read from the top: branches in the heavier weight with a small chevron that turns down
+   when they open, items in the reading weight. Each open branch drops a guide of the look's line under its chevron,
+   and a short tick runs from the guide to every child, so the depth reads as a drawing of the structure and not as
+   indentation alone. The chosen item (aria-selected) carries a short thick bar of the ink on its reading edge and the
+   second surface step, the family's way of saying "this one"; the pointer gives a row the first step and a press the
+   next with the look's pressed highlight; focus is the action-color ring round the row.
+   With no script every branch shows open and nothing can be closed, so the tree reads as a nested list. Sizes s, m,
+   l set the text; a row is never under 24 px high. */
+[data-element="tree"] {
+  --tree-chev: 1em;
+  --tree-gap: 0.4em;
+  --tree-pad: 0.4em;
+  --tree-edge: calc(max(1px, var(--lz-border-w)) * 3);
+  --tree-guide: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  inline-size: min(100%, 22rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+[data-element="tree"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="tree"][data-size="l"] {
+  font-size: 1.125rem;
+}
+[data-element="tree"] :is([data-part="tree"], [data-part="group"]) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="tree"][data-form="guides"] [data-part="group"] {
+  margin-inline-start: calc(var(--tree-edge) + var(--tree-pad) + var(--tree-chev) / 2);
+  padding-inline-start: calc(var(--tree-chev) / 2 + var(--tree-gap));
+  border-inline-start: var(--tree-guide) solid var(--lz-line);
+}
+[data-element="tree"] [data-part="group"][hidden] {
+  display: none;
+}
+[data-element="tree"] [data-part="item"] {
+  outline: none;
+}
+[data-element="tree"] [data-part="row"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  column-gap: var(--tree-gap);
+  box-sizing: border-box;
+  min-block-size: max(1.5rem, calc(var(--lz-control-h) * 0.72));
+  padding-block: calc(var(--lz-space) * 0.2);
+  padding-inline: calc(var(--tree-edge) + var(--tree-pad)) calc(var(--tree-pad) * 1.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  cursor: default;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Items with no chevron keep their label in line with the branches' labels. */
+[data-element="tree"] [data-part="item"]:not(:has(> [data-part="group"])) > [data-part="row"] {
+  padding-inline-start: calc(var(--tree-edge) + var(--tree-pad) + var(--tree-chev) + var(--tree-gap));
+}
+/* The tick from the guide to a child. */
+[data-element="tree"] [data-part="group"] > [data-part="item"] > [data-part="row"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 100%;
+  inline-size: calc(var(--tree-chev) / 2 + var(--tree-gap) * 0.6);
+  block-size: var(--tree-guide);
+  background-color: var(--lz-line);
+}
+[data-element="tree"] [data-part="item"]:has(> [data-part="group"]) > [data-part="row"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="tree"] [data-part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="tree"] [data-part="chevron"] {
+  flex: none;
+  inline-size: var(--tree-chev);
+  block-size: var(--tree-chev);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tree"] [data-part="item"]:not([aria-expanded="false"]) > [data-part="row"] > [data-part="chevron"] {
+  rotate: 0.25turn;
+}
+[data-element="tree"]:dir(rtl) [data-part="chevron"] {
+  scale: -1 1;
+}
+[data-element="tree"]:dir(rtl) [data-part="item"]:not([aria-expanded="false"]) > [data-part="row"] > [data-part="chevron"] {
+  rotate: -0.25turn;
+}
+
+/* States: the pointer, a press, the chosen item, focus. */
+[data-element="tree"] [data-part="row"]:hover {
+  background-color: var(--lz-surface-1);
+}
+[data-element="tree"] [data-part="row"]:active {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="tree"] [aria-selected="true"] > [data-part="row"] {
+  background-color: var(--lz-surface-2);
+}
+/* The rule of the chosen item: a straight bar on the reading edge inside the row, whatever the corners. */
+[data-element="tree"] [aria-selected="true"] > [data-part="row"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.3em;
+  inset-inline-start: calc(var(--tree-pad) * 0.4);
+  inline-size: var(--tree-edge);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: var(--lz-ink);
+}
+[data-element="tree"] [aria-selected="true"] > [data-part="row"]:hover {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tree"] [data-part="item"]:focus-visible > [data-part="row"] {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The cut look where corner-shape is missing: rows are squared (a clip would cut the rule and the ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tree"] [data-part="row"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the chevron turns and the rows change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="tree"] [data-part="row"],
+  [data-element="tree"] [data-part="chevron"] {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,23 @@
+<!-- header: a letterhead. The skip link first; then the name of the place set large at the reading edge with what it is under it, and beside it two ruled lines: today's hours with the way to reach a person, and the top destinations with the one action of the site. On a phone the name keeps its line, the hours stay under it and the destinations move into the menu. -->
+<section data-piece="header" class="header">
+  <a data-element="skip-link" data-form="on-focus" href="{{skip-href}}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.75 8.5 8 12.75l4.25-4.25"/></svg>{{skip-text}}</a>
+  <header class="header__sheet" role="banner">
+    <p class="header__mark"><a class="header__name" href="{{home-href}}">{{brand}}</a><span class="header__what">{{descriptor}}</span></p>
+    <div class="header__day">
+      <p class="header__hours">{{hours}}</p>
+      <a data-element="link" data-form="underline" href="{{contact-href}}">{{contact}}</a>
+    </div>
+    <div class="header__way">
+      <nav class="header__nav" aria-label="{{nav-label}}">
+        <ul>
+          <li><a href="{{href-1}}" aria-current="page">{{link-1}}</a></li>
+          <li><a href="{{href-2}}">{{link-2}}</a></li>
+          <li><a href="{{href-3}}">{{link-3}}</a></li>
+          <li><a href="{{href-4}}">{{link-4}}</a></li>
+        </ul>
+      </nav>
+      <a data-element="button" data-form="solid" data-size="m" href="{{action-href}}"><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a>
+    </div>
+    <div data-element="mobile-menu" data-form="sheet"><button type="button" data-part="open" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{menu-id}}" commandfor="{{menu-id}}" command="show-modal"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5.5h11M2.5 10.5h7"/></svg>{{menu-open}}</button><dialog id="{{menu-id}}" data-part="panel" aria-labelledby="{{menu-id}}-title" closedby="any"><div data-part="head"><p id="{{menu-id}}-title" data-part="title">{{brand}}</p><button type="button" data-part="close" commandfor="{{menu-id}}" command="close" aria-label="{{menu-close}}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><nav aria-label="{{nav-label}}"><ul><li><a href="{{href-1}}" aria-current="page">{{link-1}}</a></li><li><a href="{{href-2}}">{{link-2}}</a></li><li><a href="{{href-3}}">{{link-3}}</a></li><li><a href="{{href-4}}">{{link-4}}</a></li></ul></nav><a data-part="action" href="{{action-href}}">{{action}}</a></dialog></div>
+  </header>
+</section>

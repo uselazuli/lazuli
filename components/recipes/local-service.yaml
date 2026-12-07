@@ -1,0 +1,18 @@
+id: local-service
+name: Local service
+matches: [plumber, plumbing, electrician, locksmith, cleaning, handyman, repair, barbershop, salon, encanador, eletricista, chaveiro, limpeza, conserto, reparo, barbearia, salao, mecanico, pet shop, laundry, lavanderia, pet grooming]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: false }
+  - { id: services, optional: false }
+  - { id: proof, optional: false }
+  - { id: how-it-works, optional: true }
+  - { id: testimonial, optional: false }
+  - { id: gallery, optional: true }
+  - { id: faq, optional: true }
+  - { id: locations, optional: true }
+  - { id: booking, optional: true }
+  - { id: contact, optional: false }
+  - { id: cta, optional: false }
+  - { id: footer, optional: false }

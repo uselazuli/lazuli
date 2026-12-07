@@ -1,0 +1,255 @@
+/* Hover card. A link in running text (a person) that opens a preview of who it leads to: the face (the avatar's
+   shape, hidden from assistive technology since the name follows), the name in the display face, what the person does,
+   and two short facts set as a small table of term and value. The card is the link's description and only adds to
+   the page the link opens, so it holds nothing to press.
+   It hangs from the link's start by the same leader as the tooltip (a hairline in the action color across the gap),
+   on a paper surface with the look's line edge (a flat look keeps that edge alone over content) and its raised
+   shadow. It waits longer than the tooltip on hover (a passing pointer does not throw cards around) and shows at once
+   on keyboard focus. WCAG 1.4.13: hoverable (the leader's strip is part of the card), dismissible (Escape:
+   hover-card.js sets data-card="hidden" until the pointer leaves or the focus moves), persistent.
+   Placement: before the card shows, hover-card.js measures it and keeps it on screen. --card-shift slides it along
+   the line (the leader slides back by the same amount) and data-side="above" sets it over the link when there is no
+   room under it. With no script, CSS anchor positioning flips it where the browser has it. The hover wait is the
+   script's (a wait, not a motion, so reduced motion keeps it); with no script, CSS waits. */
+[data-element="hover-card"] {
+  --card-gap: calc(var(--lz-space) * 0.75);
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+/* The link: the ink with a solid underline in the action color; hover thickens it over a faint wash of the action,
+   pressed is a full step deeper wash. */
+[data-element="hover-card"] > [data-part="trigger"] {
+  display: inline-block;
+  min-block-size: 1.5rem;
+  border-radius: var(--lz-radius-s);
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.5;
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.24em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    text-decoration-thickness var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="hover-card"] > [data-part="trigger"]:hover {
+  text-decoration-thickness: max(3px, calc(var(--lz-border-w) * 2));
+  background-color: color-mix(in oklab, var(--lz-action) 10%, transparent);
+}
+[data-element="hover-card"] > [data-part="trigger"]:active {
+  text-decoration-thickness: max(3px, calc(var(--lz-border-w) * 2));
+  background-color: color-mix(in oklab, var(--lz-action) 22%, transparent);
+}
+[data-element="hover-card"] > [data-part="trigger"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The card. */
+[data-element="hover-card"] > [data-part="card"] {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(100% + var(--card-gap));
+  inset-inline-start: var(--card-shift, 0px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: min(21rem, calc(100vw - var(--lz-space) * 4));
+  padding: var(--lz-space);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 25%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  box-shadow: var(--lz-elev-3);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.875rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  text-align: start;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(var(--card-gap) * -0.5);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    visibility var(--lz-dur-2) var(--lz-ease-out);
+}
+/* The leader across the gap, part of the card. */
+[data-element="hover-card"] > [data-part="card"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: calc(var(--card-gap) + var(--lz-border-w));
+  background-image: linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-size: max(2px, var(--lz-border-w)) 100%;
+  background-position: calc(max(var(--lz-space), var(--lz-cut)) * 0.75 + var(--lz-cut) - var(--card-shift, 0px)) 0;
+}
+[data-element="hover-card"]:dir(rtl) > [data-part="card"]::before {
+  background-position: calc(100% - max(var(--lz-space), var(--lz-cut)) * 0.75 - var(--lz-cut) + var(--card-shift, 0px)) 0;
+}
+/* Turned over the link for room: the card above it, the leader under it, the rise downward. */
+[data-element="hover-card"][data-side="above"] > [data-part="card"] {
+  inset-block: auto calc(100% + var(--card-gap));
+  translate: 0 calc(var(--card-gap) * 0.5);
+}
+[data-element="hover-card"][data-side="above"] > [data-part="card"]::before {
+  inset-block: 100% auto;
+}
+
+/* The face: the photo over the initials, in the look's large radius (the avatar's shape, drawn here since the card
+   is hidden at rest). A photo that cannot load draws the initials again in its generated content. */
+[data-element="hover-card"][data-form="person"] [data-part="face"] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--lz-control-h);
+  block-size: var(--lz-control-h);
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: color-mix(in oklab, var(--lz-action) 18%, var(--lz-paper));
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+}
+[data-element="hover-card"] [data-part="face"] > [data-part="initials"],
+[data-element="hover-card"] [data-part="face"] > [data-part="photo"]::after {
+  grid-area: 1 / 1;
+  font-family: var(--lz-font-display);
+  font-size: calc(var(--lz-control-h) * 0.36);
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+[data-element="hover-card"] [data-part="face"] > [data-part="photo"] {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+[data-element="hover-card"] [data-part="face"] > [data-part="photo"]::after {
+  content: attr(data-initials);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: color-mix(in oklab, var(--lz-action) 18%, var(--lz-paper));
+  color: var(--lz-ink);
+}
+[data-element="hover-card"] [data-part="who"] {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+}
+[data-element="hover-card"] [data-part="name"] {
+  font-family: var(--lz-font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="hover-card"] [data-part="role"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+}
+/* The facts: a small table under a rule, the terms in the label voice, the values in the look's numerals. */
+[data-element="hover-card"] [data-part="facts"] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--lz-space) * 0.375) var(--lz-space);
+  margin-block-start: calc(var(--lz-space) * 0.875);
+  padding-block-start: calc(var(--lz-space) * 0.75);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="hover-card"] [data-part="fact"] {
+  display: contents;
+}
+[data-element="hover-card"] [data-part="term"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.75rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  line-height: 1.6;
+}
+[data-element="hover-card"] [data-part="value"] {
+  font-variant-numeric: var(--lz-numerals);
+}
+
+/* Shown: on hover after a longer wait (the script's wait, data-hover; with no script, CSS waits), at once on keyboard
+   focus. Escape's hidden wins. */
+[data-element="hover-card"]:not([data-lz-ready]):hover:not([data-card="hidden"]) > [data-part="card"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: var(--lz-dur-3);
+}
+[data-element="hover-card"]:is(:has(:focus-visible), [data-hover]):not([data-card="hidden"]) > [data-part="card"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+/* With no script, where the browser has anchor positioning: the card is placed on the link and flips over it, or to
+   the link's end, when it would leave the screen. A flipped card has no leader line here (the line cannot follow the
+   flip), only clear strips on both sides that keep it hoverable. */
+@supports (anchor-name: --a) {
+  [data-element="hover-card"]:not([data-lz-ready]) {
+    anchor-scope: --hover-card-link;
+  }
+  [data-element="hover-card"]:not([data-lz-ready]) > [data-part="trigger"] {
+    anchor-name: --hover-card-link;
+  }
+  [data-element="hover-card"]:not([data-lz-ready]) > [data-part="card"] {
+    position: fixed;
+    position-anchor: --hover-card-link;
+    inset: auto;
+    margin: var(--card-gap) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  [data-element="hover-card"]:not([data-lz-ready]) > [data-part="card"]::before,
+  [data-element="hover-card"]:not([data-lz-ready]) > [data-part="card"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: auto 100%;
+    block-size: calc(var(--card-gap) + var(--lz-border-w));
+    background-image: none;
+  }
+  [data-element="hover-card"]:not([data-lz-ready]) > [data-part="card"]::after {
+    inset-block: 100% auto;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the card squares instead of being clipped, so its edge line stays
+   whole all round over the content. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="hover-card"] > [data-part="card"] {
+      border-radius: var(--lz-radius-m);
+    }
+  }
+}
+
+/* Reduced motion: the card appears and goes at once, with no rise. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="hover-card"] > [data-part="trigger"],
+  [data-element="hover-card"] > [data-part="card"] {
+    transition: none !important;
+  }
+  [data-element="hover-card"] > [data-part="card"] {
+    translate: none !important;
+  }
+}

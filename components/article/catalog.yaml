@@ -1,0 +1,51 @@
+# Synthetic copy for every slot of the article section, shown by lazuli show-catalog: one long read in an invented
+# reader-funded journal about a river estuary. part-1 to part-5 are the headings of its parts, which the table of
+# contents lists; text-1 to text-9 are its paragraphs; note-1 to note-3 are its notes, called from text-3, text-5 and text-8, and back is
+# the link that leads from a note to its line; source-1 to source-3 are its sources. fig-* is the figure inside the
+# text and open-* the wide picture that opens the piece in the picture-first layout. date is the day of the piece as
+# an ISO date for machines (written to the time element) and day the same day in words.
+headline: The sea wall was never meant to last this long
+standfirst: Every winter the council prices a higher wall, and every winter the wall holds. We walked its length at three low tides with the engineer who inspects it, and found the reason a few metres out from the stones.
+author: Ines Calloway
+author-role: writes on the coast for the Almanac
+date: "2026-11-14"
+day: 14 November 2026
+minutes: 14-minute read
+toc-label: In this piece
+part-1: A wall built for thirty years
+part-2: What the engineer found
+part-3: The marsh as a breakwater
+part-4: What a higher wall would cost
+part-5: Letting the marsh grow
+text-1: The sea wall at Hale was finished in the spring of 1953, three months after the January surge that flooded the lower town. Its drawings, kept in the county archive, give it a design life of thirty years. It has now stood for seventy-three, through every winter storm since, and the council's own inspection last March graded it fair, the second-best mark on its scale.
+text-2: Each autumn the coast committee is shown a price for raising it by a metre, and each autumn the price goes up and the vote is put off. The wall, meanwhile, holds. We wanted to know why a structure built for one generation has lasted nearly three, and whether that luck can be counted on for a fourth.
+text-3: Ruth Adeyemi has inspected the wall for eleven years. She walks it at the lowest spring tides, when the toe of the stones is uncovered, and photographs the same forty points each time. In all that time, she told us, the face of the wall has barely moved; what has changed is everything in front of it.
+text-4: In 1953 the tide reached the stones twice a day. Today, at an ordinary high water, it stops about twenty metres short, at the edge of a saltmarsh that was a strip of bare mud in the photographs of the 1960s. The marsh has risen by roughly four millimetres a year, trapping silt in its grasses, and it now stands higher than the mud it grew on by the length of a forearm.
+text-5: A marsh slows water the way a crowd slows someone running through it. Waves that cross a hundred metres of grass lose most of their height before they reach whatever stands behind it; field studies on the Essex coast measured a loss of about two thirds over a marsh of that width. At Hale, the waves that reach the wall on a winter storm tide are smaller than the ones it was built to stop.
+text-6: That is why the wall has outlived its drawings. It was designed to take the full force of the sea, and for most of its life it has taken a fraction of it. The marsh has been doing the heavy work, unpaid and largely unnoticed, and it will keep doing it only for as long as it can keep up with the rising sea.
+text-7: The scheme the committee will see again in January raises the wall by a metre along its whole length of 1.4 kilometres, at an estimated £9.6 million. The estimate assumes the marsh stays as it is. If the marsh were lost, Adeyemi's view is that a higher wall would face waves it was never shaped for, and the bill would not stop at the first nine million.
+text-8: There is a cheaper path, and it uses the mud the town already pays to move. Each dredge of the harbour lifts around forty thousand tonnes of silt, which is now carried out past the bar and dumped at sea. Spread thinly on the marsh instead, as has been done on the Blackwater since 2012, it would help the grasses stay ahead of the water.
+text-9: None of this means the wall can be forgotten. It means the wall and the marsh are one defence, and only one of them is in the budget. The committee meets on 14 January to decide which scheme goes to the full council, and it reads every letter it is sent before that meeting.
+write-lead: The committee takes letters until 10 January.
+write-href: "#write-to-the-committee"
+write: Write to the coast committee
+fig-src: catalog/art-survey.svg
+fig-alt: Cross-section of the wall and the marsh in front of it, with the high water line of 1953 reaching the stones and the line of today stopping at the edge of the marsh
+fig-caption: High water against the wall in 1953 and today, drawn from the engineer's survey.
+fig-credit: Drawing by the Almanac
+open-src: catalog/art-wall.svg
+open-alt: The sea wall at Hale at low tide, the stones on the right and the saltmarsh grass running out from them toward the channel
+open-caption: The wall at Hale at low water in October, the marsh in front of it.
+quote: If the marsh goes, the wall has about ten winters left in it, and nobody has priced that.
+quote-name: Ruth Adeyemi
+quote-role: coastal engineer, Merrow District Council
+notes-title: Notes
+note-label: Note
+back: Back to the line
+note-1: Inspection reports of the Hale sea wall, Merrow District Council, 2015 to 2026, read at the council offices.
+note-2: Wave loss over saltmarsh from field measurements on the Essex coast; the figure for Hale is the engineer's estimate, not a measurement.
+note-3: Use of dredged silt on the Blackwater estuary in Essex, spread on the marsh each winter since 2012.
+sources-title: Sources
+source-1: Drawings of the Hale sea wall, 1952, in the county archive.
+source-2: Papers of the Merrow District Council coast committee, November 2026.
+source-3: Three walks along the wall with Ruth Adeyemi, on 3, 17 and 31 October 2026.

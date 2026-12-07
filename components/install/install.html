@@ -1,0 +1,27 @@
+<!-- install: three steps. The heading, what Pagefold does and what it needs stand at the reading edge; beside them the install is a numbered sequence, because it is one: add the package (npm or pnpm, as tabs on one code block), fold a first file with a short script, then the next thing to read. Each number stands in its own gutter on a rule that joins the steps. -->
+<section data-piece="install" class="install" aria-labelledby="{{title-id}}">
+  <div class="install__sheet">
+    <div class="install__head">
+      <h2 class="install__title" id="{{title-id}}">{{title}}</h2>
+      <p class="install__lede">{{lede}}</p>
+      <dl data-element="definition-list" data-form="leaders" data-size="s"><div data-part="pair"><dt>{{needs-term-1}}</dt><dd>{{needs-detail-1}}</dd></div><div data-part="pair"><dt>{{needs-term-2}}</dt><dd>{{needs-detail-2}}</dd></div><div data-part="pair"><dt>{{needs-term-3}}</dt><dd>{{needs-detail-3}}</dd></div></dl>
+    </div>
+    <ol class="install__steps" role="list">
+      <li class="install__step">
+        <h3 class="install__step-title">{{step-1}}</h3>
+        <p class="install__step-text">{{step-1-text}}</p>
+        <div data-element="code-block" data-form="tabs"><div data-part="bar"><div data-part="tabs" role="tablist" aria-label="{{add-tabs-label}}"><button type="button" role="tab" id="{{add-tab-1-id}}" aria-controls="{{add-panel-1-id}}" aria-selected="true" tabindex="0">{{add-tab-1}}</button><button type="button" role="tab" id="{{add-tab-2-id}}" aria-controls="{{add-panel-2-id}}" aria-selected="false" tabindex="-1">{{add-tab-2}}</button></div><div data-element="copy-button" data-form="value" data-size="s" data-state="idle"><span data-part="value" aria-hidden="true"></span><button type="button"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path data-part="copy-mark" d="M9.25 8.75V5.5a1 1 0 0 1 1-1h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1h-3.25M5.5 9.25h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-8.25a1 1 0 0 1 1-1z"/><path data-part="done-mark" pathLength="1" d="M5.25 12.75l4.25 4.25 9.25-10"/></svg><span data-part="labels"><span data-part="label">{{copy}}</span><span data-part="done" aria-hidden="true">{{done}}</span></span></button><span role="status" data-part="status" data-copied="{{copied}}" data-failed="{{failed}}"></span></div></div><div data-part="panel" role="tabpanel" id="{{add-panel-1-id}}" aria-labelledby="{{add-tab-1-id}}" tabindex="0"><span data-part="caption"><span data-part="name">{{add-tab-1}}</span> <span data-part="lang">{{add-lang-1}}</span></span><pre data-part="sheet"><code>{{add-code}}</code></pre></div><div data-part="panel" role="tabpanel" id="{{add-panel-2-id}}" aria-labelledby="{{add-tab-2-id}}" tabindex="0"><span data-part="caption"><span data-part="name">{{add-tab-2}}</span> <span data-part="lang">{{add-lang-2}}</span></span><pre data-part="sheet"><code>{{add-code-2}}</code></pre></div></div>
+      </li>
+      <li class="install__step">
+        <h3 class="install__step-title">{{step-2}}</h3>
+        <p class="install__step-text">{{step-2-text}} <code>{{step-2-command}}</code> {{step-2-after}}</p>
+        <div data-element="code-block" data-form="copy"><div data-part="bar"><span data-part="file">{{use-file}}</span><span data-part="lang">{{use-lang}}</span><div data-element="copy-button" data-form="value" data-size="s" data-state="idle"><span data-part="value" aria-hidden="true"></span><button type="button"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path data-part="copy-mark" d="M9.25 8.75V5.5a1 1 0 0 1 1-1h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1h-3.25M5.5 9.25h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-8.25a1 1 0 0 1 1-1z"/><path data-part="done-mark" pathLength="1" d="M5.25 12.75l4.25 4.25 9.25-10"/></svg><span data-part="labels"><span data-part="label">{{copy}}</span><span data-part="done" aria-hidden="true">{{done}}</span></span></button><span role="status" data-part="status" data-copied="{{copied}}" data-failed="{{failed}}"></span></div></div><pre data-part="sheet" tabindex="0"><code>{{use-code}}</code></pre></div>
+      </li>
+      <li class="install__step">
+        <h3 class="install__step-title">{{step-3}}</h3>
+        <p class="install__step-text">{{step-3-text}}</p>
+        <p class="install__next"><a data-element="link" data-form="underline" href="{{next-href}}">{{next-text}}</a></p>
+      </li>
+    </ol>
+  </div>
+</section>

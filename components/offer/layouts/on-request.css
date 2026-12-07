@@ -1,0 +1,205 @@
+/*
+  offer, on request: there is no price list, so the band does not pretend to have one. It reads in the order the
+  price is set. The band's name stands small at the top; how the price is set runs across the band under it, three
+  numbered steps side by side on one ink rule, because they happen in that order. The statement stands under the
+  steps at the largest size of the band, with why under it and the one filled button, the phone number beside it as a
+  quiet text button for those who would rather ask. The builds of the last months close the band at the end side on
+  a leader list, which gives the range of real prices with their source under it. On a phone the steps stack and the
+  statement comes first, so the action stays in the first view. Sizes step on the look's scale (--lz-scale) from 1rem.
+*/
+.offer.offer--request {
+  --request-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --request-t1: calc(1rem * var(--lz-scale));
+  --request-t2: calc(var(--request-t1) * var(--lz-scale));
+  --request-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  --request-heading: color-mix(in oklab, var(--lz-ink) 85%, var(--lz-paper));
+  display: block;
+  min-height: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--request-gutter);
+}
+
+.offer-request {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  align-items: start;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.offer-request__title,
+.offer-request__statement,
+.offer-request__lede,
+.offer-request__call,
+.offer-request__source {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.offer-request__title {
+  grid-column: 1 / 7;
+  color: var(--request-heading);
+  font-family: var(--lz-font-display);
+  font-size: var(--request-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.3;
+}
+
+.offer-request__label {
+  margin: 0 0 calc(0.75 * var(--lz-space));
+  color: var(--request-quiet);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The steps across the band: one ink rule, three columns, a numeral of the look at the head of each. */
+.offer-request__how {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.offer-request__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  counter-reset: request-step;
+}
+
+.offer-request__steps li {
+  display: grid;
+  grid-template-columns: calc(2 * var(--lz-space)) minmax(0, 1fr);
+  column-gap: calc(0.5 * var(--lz-space));
+  max-width: 34ch;
+  padding-top: calc(0.75 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  counter-increment: request-step;
+}
+
+.offer-request__steps li::before {
+  content: counter(request-step);
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  color: var(--lz-action);
+}
+
+/* The statement under the steps: the largest type of the band, why under it, then the action. */
+.offer-request__say {
+  grid-column: 1 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+  padding-top: var(--lz-space);
+}
+
+.offer-request__statement {
+  max-width: 17ch;
+  font-family: var(--lz-font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.offer-request__lede {
+  max-width: 40ch;
+  color: var(--request-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.offer-request__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lz-space) calc(1.5 * var(--lz-space));
+}
+
+.offer-request__act > [data-element="button"] {
+  max-width: 100%;
+}
+
+.offer-request__call {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.offer-request__recent {
+  grid-column: 9 / -1;
+  align-self: end;
+  min-width: 0;
+}
+
+.offer-request__recent > [data-element="definition-list"] {
+  inline-size: 100%;
+}
+
+.offer-request__source {
+  margin-top: calc(0.75 * var(--lz-space));
+  color: var(--request-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 64rem) {
+  .offer-request__say {
+    grid-column: 1 / -1;
+  }
+
+  .offer-request__recent {
+    grid-column: 1 / 9;
+  }
+}
+
+/* A phone: the statement and its action first, then the steps one under the other, then the builds. */
+@media (max-width: 40rem) {
+  .offer-request__title {
+    grid-column: 1 / -1;
+  }
+
+  .offer-request__say {
+    order: -1;
+    padding-top: 0;
+  }
+
+  .offer-request__title {
+    order: -2;
+  }
+
+  .offer-request__steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(0.75 * var(--lz-space));
+  }
+
+  /* The words keep to a short measure on the start side, so the end side of the phone stays clear. */
+  .offer-request__lede,
+  .offer-request__steps li {
+    max-width: 15rem;
+  }
+
+  .offer-request__recent {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A price list: the build runs into its leader across the column and the price sits at the end edge. */
+.offer-request__recent [data-element="definition-list"] > [data-part="pair"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.offer-request__recent [data-element="definition-list"] dd {
+  font-variant-numeric: var(--lz-numerals);
+  text-align: end;
+}

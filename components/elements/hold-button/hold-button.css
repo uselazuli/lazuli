@@ -1,0 +1,210 @@
+/* Hold button: hold to confirm a weighty action. The root holds the button and a visible hint under it that says
+   to hold (the button points at it with aria-describedby). A ring at the start of the button fills clockwise while
+   the pointer, Space or Enter is held (hold-button.js writes the progress, 0 to 1, into --hold-p on the root);
+   a release before the end cancels and the ring springs back empty (--lz-dur-2). At the end the ring becomes a disc
+   of the action with a check, the hint reads the done text and the button is done (aria-disabled).
+   data-state on the root: idle, holding, done. */
+[data-element="hold-button"] {
+  --hold-h: var(--lz-control-h);
+  --hold-p: 0;
+  display: inline-grid;
+  justify-items: start;
+  gap: calc(var(--lz-space) * 0.375);
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="hold-button"][data-size="s"] {
+  --hold-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="hold-button"][data-size="l"] {
+  --hold-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="hold-button"] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--hold-h) * 0.22);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--hold-h);
+  margin: 0;
+  padding-block: calc(var(--hold-h) * 0.14);
+  padding-inline: calc(var(--hold-h) * 0.3) calc(var(--hold-h) * 0.5);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="hold-button"] > button > [data-part="label"] {
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+
+/* The ring: a small clock face, a circle with one hand at twelve (a bare circle beside a label would read as a
+   radio button, a dashed one as a spinner). While held, an arc of the action color fills it from the top and the
+   hand sweeps with it, clockwise. */
+[data-element="hold-button"][data-form="ring"] [data-part="ring"] {
+  display: grid;
+  flex: none;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+}
+[data-element="hold-button"] [data-part="ring"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  rotate: -0.25turn;
+}
+[data-element="hold-button"] [data-part="ring"] circle {
+  fill: none;
+  stroke-width: 3;
+}
+[data-element="hold-button"] [data-part="ring-track"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  transition: fill var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="hold-button"] [data-part="ring-fill"] {
+  stroke: var(--lz-action);
+  stroke-linecap: butt;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--hold-p));
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="hold-button"] [data-part="ring-hand"] {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  transform-origin: 12px 12px;
+  rotate: calc(var(--hold-p) * 1turn);
+  transition:
+    rotate var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="hold-button"][data-state="holding"] [data-part="ring-hand"] {
+  transition: none;
+}
+[data-element="hold-button"] [data-part="ring-check"] {
+  fill: none;
+  stroke: var(--lz-action-ink);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  rotate: 0.25turn;
+  transform-origin: 12px 12px;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+
+/* Hover: one surface step. Holding (pressed): the action tint, the label down; the ring follows the hold with no
+   lag of its own. */
+[data-element="hold-button"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+  border-color: var(--lz-ink);
+}
+[data-element="hold-button"] > button:active:not(:disabled, [aria-disabled="true"]),
+[data-element="hold-button"][data-state="holding"] > button {
+  border-color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 18%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 40%, var(--lz-ink));
+}
+[data-element="hold-button"] > button:active:not(:disabled, [aria-disabled="true"]) > [data-part="label"],
+[data-element="hold-button"][data-state="holding"] > button > [data-part="label"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="hold-button"][data-state="holding"] [data-part="ring-fill"] {
+  transition: none;
+}
+[data-element="hold-button"] > button:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The hint: quiet, under the button, aligned with its text. */
+[data-element="hold-button"] > [data-part="hint"] {
+  padding-inline-start: calc(var(--hold-h) * 0.3 + var(--lz-border-w));
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.8125em;
+  line-height: 1.35;
+}
+
+/* Done: the ring is a disc of the action with its check drawn, the face keeps the action tint and stops acting. */
+[data-element="hold-button"][data-state="done"] > button {
+  cursor: default;
+  border-color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 12%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 40%, var(--lz-ink));
+}
+[data-element="hold-button"][data-state="done"] [data-part="ring-track"] {
+  fill: var(--lz-action);
+  stroke: var(--lz-action);
+  stroke-dasharray: none;
+}
+[data-element="hold-button"][data-state="done"] [data-part="ring-check"] {
+  stroke-dashoffset: 0;
+}
+[data-element="hold-button"][data-state="done"] [data-part="ring-hand"] {
+  opacity: 0;
+}
+[data-element="hold-button"][data-state="done"] > [data-part="hint"] {
+  color: var(--lz-ink);
+}
+
+/* Disabled (not done): a dashed line, the text and the ring at 45%. */
+[data-element="hold-button"]:not([data-state="done"]) > button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="hold-button"]:not([data-state="done"]) > button:is(:disabled, [aria-disabled="true"]) [data-part="ring-track"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 24%, transparent);
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel, and the focus ring is drawn
+   just inside the edge, where the clip keeps it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="hold-button"] > button {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="hold-button"] > button:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the ring fills in quarter steps (hold-button.js), empties and shows its check at once, and the
+   label does not travel. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="hold-button"] > button,
+  [data-element="hold-button"] > button > [data-part="label"],
+  [data-element="hold-button"] [data-part="ring"] :is(circle, path) {
+    transition: none !important;
+  }
+}

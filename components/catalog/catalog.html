@@ -1,0 +1,45 @@
+<!-- catalog, menu in sections: the menu as it is printed for the tables, its parts side by side. Each part names when it is served; each dish gives its name and its price on one line, the price set right in lining tabular figures so the prices line up, what is in it under the name, and its dietary marks in letters that the key at the top spells out in words. A part with nothing on it today says so in a line, so an empty part never leaves a hole. -->
+<section data-piece="catalog" class="cat" aria-labelledby="catalog-title">
+  <div class="cat__frame">
+    <div class="cat__head">
+      <h2 class="cat__title" id="catalog-title">{{headline}}</h2>
+      <p class="cat__lede">{{lede}}</p>
+      <div class="cat__legend"><p class="cat__key-label" id="catalog-key">{{key-label}}</p><dl class="cat__key" aria-labelledby="catalog-key"><div class="cat__key-pair"><dt>{{mark-1}}</dt><dd>{{mark-1-says}}</dd></div><div class="cat__key-pair"><dt>{{mark-2}}</dt><dd>{{mark-2-says}}</dd></div><div class="cat__key-pair"><dt>{{mark-3}}</dt><dd>{{mark-3-says}}</dd></div></dl></div>
+    </div>
+    <div class="cat__parts">
+      <div class="cat__part">
+        <h3 class="cat__part-title" id="catalog-part-1">{{part-1}}</h3>
+        <p class="cat__when">{{part-1-when}}</p>
+        <ul class="cat__dishes" role="list">
+          <li class="cat__item"><p class="cat__dish">{{dish-1-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-1-price}}</span></p><p class="cat__desc">{{dish-1-desc}}</p><p class="cat__marks">{{dish-1-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-2-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-2-price}}</span></p><p class="cat__desc">{{dish-2-desc}}</p><p class="cat__marks">{{dish-2-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-3-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-3-price}}</span></p><p class="cat__desc">{{dish-3-desc}}</p><p class="cat__marks">{{dish-3-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-4-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-4-price}}</span></p><p class="cat__desc">{{dish-4-desc}}</p><p class="cat__marks">{{dish-4-marks}}</p></li>
+        </ul>
+        <p class="cat__empty">{{empty-part}}</p>
+      </div>
+      <div class="cat__part">
+        <h3 class="cat__part-title" id="catalog-part-2">{{part-2}}</h3>
+        <p class="cat__when">{{part-2-when}}</p>
+        <ul class="cat__dishes" role="list">
+          <li class="cat__item"><p class="cat__dish">{{dish-5-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-5-price}}</span></p><p class="cat__desc">{{dish-5-desc}}</p><p class="cat__marks">{{dish-5-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-6-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-6-price}}</span></p><p class="cat__desc">{{dish-6-desc}}</p><p class="cat__marks">{{dish-6-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-7-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-7-price}}</span></p><p class="cat__desc">{{dish-7-desc}}</p><p class="cat__marks">{{dish-7-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-8-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-8-price}}</span></p><p class="cat__desc">{{dish-8-desc}}</p><p class="cat__marks">{{dish-8-marks}}</p></li>
+        </ul>
+        <p class="cat__empty">{{empty-part}}</p>
+      </div>
+      <div class="cat__part">
+        <h3 class="cat__part-title" id="catalog-part-3">{{part-3}}</h3>
+        <p class="cat__when">{{part-3-when}}</p>
+        <ul class="cat__dishes" role="list">
+          <li class="cat__item"><p class="cat__dish">{{dish-9-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-9-price}}</span></p><p class="cat__desc">{{dish-9-desc}}</p><p class="cat__marks">{{dish-9-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-10-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-10-price}}</span></p><p class="cat__desc">{{dish-10-desc}}</p><p class="cat__marks">{{dish-10-marks}}</p></li>
+          <li class="cat__item"><p class="cat__dish">{{dish-11-name}}</p><p data-element="price" data-form="inline" data-size="s" class="cat__price"><span data-part="currency">{{currency}}</span><span data-part="amount">{{dish-11-price}}</span></p><p class="cat__desc">{{dish-11-desc}}</p><p class="cat__marks">{{dish-11-marks}}</p></li>
+        </ul>
+        <p class="cat__empty">{{empty-part}}</p>
+      </div>
+    </div>
+    <p class="cat__foot">{{allergens}} <a data-element="link" data-form="underline" href="{{allergens-href}}">{{allergens-link}}</a></p>
+  </div>
+</section>

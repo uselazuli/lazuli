@@ -1,0 +1,198 @@
+/* Carousel. The WAI-ARIA carousel pattern on a native scroll-snap track: each slide (a picture, a title and a line
+   of text) fills most of the width, so the edge of the next one shows and says there is more. With no script the
+   track is a plain horizontal scroller with its scroll bar, and the controls are not shown. carousel.js adds the
+   control row under the track (above it in the rotating form, where the pause control leads): the place in the set in the look's numerals, a rail of short rules (the current one
+   in the action color) and previous and next as the kit's icon buttons. The rotating form adds the pause control at
+   the start of the row, and the current rule fills over the time to the next slide. Forms: slides (no rotation) and
+   rotating. */
+[data-element="carousel"] {
+  --gap: calc(var(--lz-space) * 2);
+  --slide: 86%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--lz-space) * 1.5);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  container: lz-carousel / inline-size;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+}
+
+/* The track. */
+[data-element="carousel"] [data-part="track"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--slide);
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-block-end: calc(var(--lz-space) * 0.5);
+  outline: none;
+}
+[data-element="carousel"] [data-part="track"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* A glide the script runs sets the snap aside until it lands. */
+[data-element="carousel"] [data-part="track"][data-state="moving"] {
+  scroll-snap-type: none;
+}
+[data-element="carousel"][data-lz-ready] [data-part="track"] {
+  scrollbar-width: none;
+}
+[data-element="carousel"][data-lz-ready] [data-part="track"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* A slide. */
+[data-element="carousel"] [data-part="slide"] {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--lz-space) * 0.5);
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+[data-element="carousel"] [data-part="picture"] {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-end: calc(var(--lz-space) * 0.5);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  object-fit: cover;
+}
+[data-element="carousel"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+[data-element="carousel"] [data-part="text"] {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+/* The control row. */
+[data-element="carousel"] [data-part="controls"]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 1.5);
+  row-gap: var(--lz-space);
+}
+[data-element="carousel"] [data-part="counter"] {
+  min-inline-size: 6ch;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  overflow-wrap: anywhere;
+}
+/* The rail: one short rule per slide, the current one thicker and in the action color. */
+[data-element="carousel"] [data-part="rail"] {
+  display: flex;
+  flex: 1 1 2.5rem;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  max-inline-size: 16rem;
+  min-block-size: 0.5rem;
+}
+/* Under a narrow carousel the rail takes a row of its own, so each rule keeps a readable length. */
+@container lz-carousel (max-width: 30rem) {
+  [data-element="carousel"] [data-part="rail"] {
+    flex-basis: 100%;
+    order: 1;
+    max-inline-size: none;
+  }
+}
+[data-element="carousel"] [data-part="tick"] {
+  position: relative;
+  flex: 1;
+  min-inline-size: 1.5rem;
+  block-size: max(4px, calc(var(--lz-border-w) * 3));
+  overflow: hidden;
+  scale: 1 0.5;
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: color-mix(in oklab, var(--lz-ink) 28%, var(--lz-paper));
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="carousel"] [data-part="fill"] {
+  position: absolute;
+  inset: 0;
+  background-color: var(--lz-action);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+[data-element="carousel"] [data-part="fill"]:dir(rtl) {
+  transform-origin: 100% 50%;
+}
+[data-element="carousel"] [data-part="tick"][data-state="current"] {
+  scale: 1 1;
+}
+[data-element="carousel"] [data-part="tick"][data-state="current"] [data-part="fill"] {
+  transform: none;
+}
+/* Rotating: the current rule fills over the time to the next slide (the script animates it). */
+[data-element="carousel"][data-form="rotating"][data-state="playing"] [data-part="tick"][data-state="current"] [data-part="fill"] {
+  transform: scaleX(0);
+}
+/* Previous and next stay together at the end of the row. */
+[data-element="carousel"]:is([data-form="slides"], [data-form="rotating"]) [data-part="steps"] {
+  display: flex;
+  flex: none;
+  gap: calc(var(--lz-space) * 0.5);
+  margin-inline-start: auto;
+}
+[data-element="carousel"] [data-part="controls"] [data-part="icon"]:dir(rtl) {
+  scale: -1 1;
+}
+/* The pause control shows the mark of what a press does. */
+[data-element="carousel"] [data-part="rotate"] [data-part="icon"]:dir(rtl) {
+  scale: 1 1;
+}
+[data-element="carousel"][data-form="rotating"] [data-part="play-icon"],
+[data-element="carousel"][data-form="rotating"][data-state="paused"] [data-part="pause-icon"] {
+  display: none;
+}
+[data-element="carousel"][data-form="rotating"][data-state="paused"] [data-part="play-icon"] {
+  display: inline;
+}
+
+/* The cut shape where corner-shape is missing: the pictures are clipped to the bevel and the rules squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="carousel"] [data-part="picture"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="carousel"] [data-part="tick"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Narrow: a slide takes more of the width, still showing the next one's edge. */
+@media (max-width: 40rem) {
+  [data-element="carousel"] {
+    --gap: calc(var(--lz-space) * 1.5);
+    --slide: 82%;
+  }
+}
+
+/* Reduced motion: the rules change at once (slides change at once too, in the script). */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="carousel"] [data-part="tick"] {
+    transition: none !important;
+  }
+}

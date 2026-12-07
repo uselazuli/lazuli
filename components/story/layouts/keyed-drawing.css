@@ -1,0 +1,111 @@
+/*
+  story, keyed drawing: the heading and the lede over a large drawing of one boat in the first eight of twelve
+  columns, its numbered marks drawn on the parts that changed. The key stands beside it in the last four columns as
+  a numbered list matching the marks: each number set in the display face, the part's name with its year after it in
+  the look's numerals, and a sentence on why it is that way. On a tablet and a phone the key runs under the drawing.
+*/
+[data-layout="keyed-drawing"] .story-key__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--story-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="keyed-drawing"] .story-key__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="keyed-drawing"] .story-key__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--story-t3), 3vw, var(--story-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="keyed-drawing"] .story-key__lede {
+  max-width: 50ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="keyed-drawing"] .story-key__drawing {
+  grid-column: 1 / 9;
+  align-self: start;
+  min-width: 0;
+}
+
+[data-layout="keyed-drawing"] .story-key__key {
+  grid-column: 9 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: var(--lz-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: story-key;
+  min-width: 0;
+}
+
+[data-layout="keyed-drawing"] .story-key__part {
+  counter-increment: story-key;
+  display: grid;
+  grid-template-columns: calc(1.3 * var(--story-t2)) minmax(0, 1fr);
+  column-gap: calc(0.75 * var(--lz-space));
+  padding-block-start: calc(0.75 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="keyed-drawing"] .story-key__part::before {
+  content: counter(story-key);
+  grid-row: 1 / span 2;
+  font-family: var(--lz-font-display);
+  font-size: var(--story-t2);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.1;
+}
+
+[data-layout="keyed-drawing"] .story-key__name {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="keyed-drawing"] .story-key__name time {
+  color: var(--story-quiet);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="keyed-drawing"] .story-key__is {
+  max-width: 44ch;
+  margin: calc(0.25 * var(--lz-space)) 0 0;
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="keyed-drawing"] .story-key__head,
+  [data-layout="keyed-drawing"] .story-key__drawing,
+  [data-layout="keyed-drawing"] .story-key__key {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="keyed-drawing"] .story-key__key {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--story-gap);
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="keyed-drawing"] .story-key__key {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

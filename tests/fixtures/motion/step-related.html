@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step related</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  .go { padding: 16px 32px; font: inherit; color: #fff; background-color: #0b5cad; border: 0; transition: transform 200ms ease-out; }
+  .go:hover { transform: translateY(-2px); }
+  @keyframes nudge { from { transform: translateX(0); } to { transform: translateX(40px); } }
+  #ticker { width: 200px; height: 40px; margin-top: 32px; background: #ddd; }
+  /* Planted: hovering the button starts an animation on another element, not inside it. */
+  #ticker.on { animation: nudge 300ms ease-out; }
+</style>
+</head>
+<body>
+<button class="go" type="button">Go</button>
+<div id="ticker"></div>
+<script>
+  document.querySelector(".go").addEventListener("mouseenter", () => document.getElementById("ticker").classList.add("on"));
+</script>
+</body>
+</html>

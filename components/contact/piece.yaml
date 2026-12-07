@@ -1,0 +1,42 @@
+id: contact
+name: Contact
+effect: The visitor knows every way to reach the business, who answers each one and how soon, and sends a message without wondering whether anyone will read it.
+hypothesis: CH34
+rules: [AO1, AO3, AR1, RV2, XR1, XR2, XR3, XR5, UR12, CR4, US3, UR9, UR10]
+tokens: [border-w, case-label, font-display, font-text, ink, line, paper, radius-m, scale, space, surface-1, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, action, name-label, name-error, name-help, email-label, email-error, email-help, phone-label, phone-error, phone-help, message-label, message-error, message-help, submit, promise, next-title, step-1-when, step-1, step-2-when, step-2, step-3-when, step-3, direct-title, phone-way, phone-href, phone, phone-note, email-way, email-href, email-address, email-note, visit-way, street, town, visit-note]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a contact rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a contact rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a contact rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a contact rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "TR1 at 390 only, in the full phone column: in its 333px box a step of what happens next reads 35 characters per line over 4 lines in Portuguese, under the 45-character floor; at 768 and 1440 it keeps to 45 to 90, and the floor is a candidate range for wider columns" }
+    - { rule: UR5, widths: [1440], reason: "UR5 at 1440 only: the map is one per page and the band's beat count changes with width: at 1440 the form and what happens next sit side by side and share their rows, one beat (form.ct__form + div.ct__next, 0.5 viewports), so the page has 3 sections; below 1440 they stack and the page has the map's 4" }
+variants: []
+layouts:
+  - id: default
+    name: Write with the reply time
+    elements: [text-field, textarea, button, link]
+    variants: []
+  - id: channels-first
+    name: Channels first
+    elements: [link, text-field, textarea, button]
+    variants: []
+  - id: split-hours
+    name: Split with hours
+    elements: [definition-list, link, text-field, textarea, button]
+    variants: []
+  - id: one-line
+    name: One line
+    elements: [text-field, button, link]
+    variants: []
+  - id: by-reason
+    name: By reason
+    elements: [radio-group, text-field, textarea, button, link]
+    variants: []
+  - id: person
+    name: The person who answers
+    elements: [avatar, link, textarea, text-field, button]
+    variants: []

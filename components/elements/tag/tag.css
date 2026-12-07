@@ -1,0 +1,42 @@
+/* Tag. A topic, not a state, with a body of its own: a luggage tag, pointed at its start, with a punched hole (a mask,
+   so the ground shows through it), filled with a surface step tinted toward the action color. The far end takes the
+   look's small radius, and its bevel on the cut look. It has no edge, and its pointed start sets it apart from a
+   filter chip, a badge or a button even where the look rounds its far end. It follows the text size around it (em). */
+[data-element="tag"][data-form="punched"] {
+  --tag-point: 0.6em;
+  --tag-hole: 0.21em;
+  display: inline-block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  padding-block: 0.32em;
+  padding-inline: calc(var(--tag-point) + 0.55em) 0.75em;
+  border-start-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: color-mix(in oklab, var(--lz-surface-2), var(--lz-action) 12%);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+  clip-path: polygon(0 50%, var(--tag-point) 0, 100% 0, 100% 100%, var(--tag-point) 100%);
+  mask-image: radial-gradient(circle at calc(var(--tag-point) * 0.95) 50%, transparent var(--tag-hole), var(--lz-ink) calc(var(--tag-hole) + 0.03em));
+}
+/* In a right-to-left line the point and the hole sit on the right. */
+[data-element="tag"][data-form="punched"]:dir(rtl) {
+  clip-path: polygon(100% 50%, calc(100% - var(--tag-point)) 0, 0 0, 0 100%, calc(100% - var(--tag-point)) 100%);
+  mask-image: radial-gradient(circle at calc(100% - var(--tag-point) * 0.95) 50%, transparent var(--tag-hole), var(--lz-ink) calc(var(--tag-hole) + 0.03em));
+}
+
+/* The cut look where corner-shape is missing: the far end is squared (the tag is small). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tag"][data-form="punched"] {
+      border-radius: 0;
+    }
+  }
+}

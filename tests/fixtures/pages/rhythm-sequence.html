@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm sequence</title>
+<!-- Five sections of 100vh, 50vh, 150vh, 100vh and 60vh (460vh in all). Margins are zeroed so the tops
+     follow the heights exactly. The 16 px copy of the second and fifth sections carries the most
+     characters, so the body size is 16 px. Built densities, lowest first: the fourth (one short word),
+     the first (one 32 px line), the third (a 160 px headline and one line of body), the fifth (a
+     four-line paragraph), the second (a long paragraph over most of its height). The median is the
+     third, so both breathe sections sit below it and the accelerate section above it. The third holds
+     the largest type (160 px over 16 px, scale 10): the climax, its headline on the top line of the third
+     section, centered 80 px below 150vh, about 35% of 460vh. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  h1, h2, p { margin: 0; }
+  .s1 { height: 100vh; }
+  .s2 { height: 50vh; }
+  .s3 { height: 150vh; }
+  .s4 { height: 100vh; }
+  .s5 { height: 60vh; }
+  .s1 h2 { font-size: 32px; line-height: 40px; }
+  .s3 h1 { font-size: 160px; line-height: 160px; }
+</style></head>
+<body>
+<section class="s1"><h2>Opening</h2></section>
+<section class="s2"><p>Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area. Dense copy fills this section line after line so that the block covers most of its area.</p></section>
+<section class="s3"><h1>Peak</h1><p>One line of body copy under the headline.</p></section>
+<section class="s4"><p>Pause</p></section>
+<section class="s5"><p>A closing paragraph of four lines or so, set in the body size. A closing paragraph of four lines or so, set in the body size. A closing paragraph of four lines or so, set in the body size. A closing paragraph of four lines or so, set in the body size. A closing paragraph of four lines or so, set in the body size. A closing paragraph of four lines or so, set in the body size. A closing paragraph of four lines or so, set in the body size. A closing paragraph of four lines or so, set in the body size.</p></section>
+</body></html>

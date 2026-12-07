@@ -1,0 +1,44 @@
+<!-- gallery-wall: every piece of work packed edge to edge in a mosaic that fills the first view, each tile shaped to its drawing and captioned on its foot, on purpose: a catalog wall with no clearing. The heading comes first in the markup and is set under the wall. Pictures are shown as drawn, cropped to their tiles. -->
+<section data-piece="gallery" class="gallery gallery--wall" aria-labelledby="gallery-title">
+  <div class="gallery__frame">
+    <div class="gallery__head">
+      <p class="gallery__eyebrow">{{eyebrow}}</p>
+      <h2 class="gallery__title" id="gallery-title">{{headline}}</h2>
+      <p class="gallery__lede">{{lede}}</p>
+      <p class="gallery__foot">{{foot}}</p>
+    </div>
+    <ul class="gallery__works">
+      <li class="gallery__work">
+        <figure>
+          <img src="{{work-1-src}}" alt="{{work-1-alt}}" width="1200" height="800">
+          <figcaption><span class="gallery__name">{{work-1-name}}</span> <span class="gallery__done">{{work-1-done}}</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="{{work-2-src}}" alt="{{work-2-alt}}" width="480" height="600">
+          <figcaption><span class="gallery__name">{{work-2-name}}</span> <span class="gallery__done">{{work-2-done}}</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="{{work-3-src}}" alt="{{work-3-alt}}" width="600" height="600">
+          <figcaption><span class="gallery__name">{{work-3-name}}</span> <span class="gallery__done">{{work-3-done}}</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="{{work-4-src}}" alt="{{work-4-alt}}" width="1200" height="900">
+          <figcaption><span class="gallery__name">{{work-4-name}}</span> <span class="gallery__done">{{work-4-done}}</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="{{work-5-src}}" alt="{{work-5-alt}}" width="1200" height="500">
+          <figcaption><span class="gallery__name">{{work-5-name}}</span> <span class="gallery__done">{{work-5-done}}</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+    <p class="gallery__empty">{{empty-note}}</p>
+  </div>
+</section>

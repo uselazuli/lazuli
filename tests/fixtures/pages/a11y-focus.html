@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Focus</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 60px; background: #223; z-index: 10; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 40px; background: #223; z-index: 10; }
+  main { padding-top: 120px; }
+  #nofocus { outline: none; }
+  #ring:focus { outline: 3px solid #00f; }
+  #under { position: absolute; top: 10px; left: 20px; }
+  #half { position: absolute; display: block; top: calc(100vh - 50px); left: 20px; height: 20px; width: 120px; background: #ddd; }
+</style></head>
+<body>
+<header></header>
+<main>
+  <button id="nofocus">No indicator</button>
+  <button id="ring">Three pixel ring</button>
+</main>
+<a id="under" href="#under">Under the header</a>
+<a id="half" href="#half">Half covered</a>
+<div class="bar"></div>
+</body></html>

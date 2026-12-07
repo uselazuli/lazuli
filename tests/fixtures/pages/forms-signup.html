@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; padding: 24px; }
+  label, fieldset { display: block; margin: 8px 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .error { color: #b00; }
+</style>
+</head>
+<body>
+  <h1>Create your account</h1>
+  <form id="signup" action="/signup" method="post">
+    <label for="full-name">Full name</label>
+    <input id="full-name" name="fullname" type="text">
+
+    <input id="email" name="email" type="email" placeholder="you@example.com">
+
+    <input id="phone" name="contact" type="tel" aria-label="Phone">
+
+    <label for="cep">CEP</label>
+    <input id="cep" name="cep" type="text">
+
+    <label class="sr-only" for="password">Password</label>
+    <input id="password" name="password" type="password">
+
+    <label for="company">Company name</label>
+    <input id="company" name="org" type="text" aria-label="Company">
+
+    <fieldset>
+      <legend>Plan</legend>
+      <label><input id="plan-basic" type="radio" name="plan" value="basic"> Basic</label>
+      <label><input id="plan-pro" type="radio" name="plan" value="pro"> Pro</label>
+      <label><input id="plan-team" type="radio" name="plan" value="team"> Team</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Topics</legend>
+      <label><input id="topic-news" type="checkbox" name="topics" value="news"> News</label>
+      <label><input id="topic-tips" type="checkbox" name="topics" value="tips"> Tips</label>
+    </fieldset>
+
+    <label for="about">About you</label>
+    <textarea id="about" name="about">Hello</textarea>
+
+    <label>Country
+      <select id="country" name="country" autocomplete="country">
+        <option>Brazil</option>
+        <option>Portugal</option>
+      </select>
+    </label>
+
+    <label for="city">City <span aria-hidden="true">*</span></label>
+    <input id="city" name="city" type="text" required>
+
+    <label for="nickname">Nickname (optional)</label>
+    <input id="nickname" name="nickname" type="text">
+
+    <label for="birth">Birthday</label>
+    <input id="birth" name="birthday" type="text" aria-invalid="true" aria-describedby="birth-error">
+    <p id="birth-error" class="error">Use the format DD/MM/YYYY.</p>
+
+    <label for="coupon">Coupon</label>
+    <input id="coupon" name="coupon" type="text" aria-invalid="true">
+
+    <button id="create" type="submit">Create account</button>
+  </form>
+  <script>
+    // Counts events a reader must never cause.
+    window.__events = { submit: 0, input: 0, change: 0, click: 0, keydown: 0 };
+    for (const type of Object.keys(window.__events)) {
+      document.addEventListener(type, () => { window.__events[type] += 1; }, true);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dots page</title>
+<style>
+  body { margin: 0; background: #fafafa; color: #1c1c1c; font-family: Arial, sans-serif; }
+  .top { position: relative; min-height: 100vh; padding: 120px 80px; box-sizing: border-box; }
+  .top::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, #c8c8d0 1px, transparent 1.5px); background-size: 20px 20px; -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%); }
+  h1 { position: relative; font-size: 56px; margin: 0 0 24px; }
+  p { position: relative; }
+</style>
+</head>
+<body>
+  <section class="top">
+    <h1>Count the trees in your street</h1>
+    <p>A map the neighbors fill in together.</p>
+  </section>
+</body>
+</html>

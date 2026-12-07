@@ -1,0 +1,194 @@
+/* Switch. A native checkbox with role="switch" (the WAI-ARIA switch pattern): Space flips it, the browser says on or
+   off, and the form sends its value only when on. It lies over the whole row (label and track), so the row is the
+   target; the label never changes. The track takes the small radius of the look (square on a straight look, a pill on
+   a round one) and the thumb its corner less the inset. Off: a surface track with an ink-grey thumb at the start.
+   On: the track fills with the action color, the thumb slides to the end on the spring curve (--lz-dur-2) and a
+   short upright bar draws in on the track where the thumb was, so on and off differ by place, fill and mark (the
+   thumb itself stays plain, so a square thumb never reads as a ticked checkbox). Hover takes the edge to the ink
+   and steps the track; a press stretches the thumb toward where it will go. */
+[data-element="switch"] {
+  --sw-h: var(--lz-control-h);
+  --sw-edge: color-mix(in oklab, var(--lz-ink) 62%, var(--lz-paper));
+  --sw-w: 2.6em;
+  --sw-t: 1.5em;
+  --sw-pad: 0.1875em;
+  --sw-run: calc(var(--sw-w) - var(--sw-t));
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content) auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 0.85em;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: max(1.5rem, calc(var(--sw-h) * 0.75));
+  padding-block: calc(var(--sw-h) * 0.1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.35;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="switch"][data-size="s"] {
+  --sw-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="switch"][data-size="l"] {
+  --sw-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="switch"][data-form="inline"] > [data-part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+[data-element="switch"] > [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* The track and its thumb. */
+[data-element="switch"] > [data-part="track"] {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--sw-w);
+  block-size: var(--sw-t);
+  border: max(1.5px, var(--lz-border-w)) solid var(--sw-edge);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="switch"] [data-part="thumb"] {
+  position: absolute;
+  inset-block: calc(var(--sw-pad) - max(1.5px, var(--lz-border-w)));
+  inset-inline-start: calc(var(--sw-pad) - max(1.5px, var(--lz-border-w)));
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: max(calc(var(--lz-radius-s) * 0.8), calc(var(--lz-cut) * 0.6));
+  corner-shape: var(--lz-corner);
+  background-color: var(--sw-edge);
+  box-shadow: var(--lz-elev-1);
+  transform-origin: 0 50%;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    scale var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="switch"]:dir(rtl) [data-part="thumb"] {
+  transform-origin: 100% 50%;
+}
+/* The on mark: a short upright bar (the "on" of a power switch) drawn on the track in the place the thumb leaves, so
+   the thumb stays a plain block and never reads as a ticked box on a straight look. */
+[data-element="switch"] [data-part="mark"] {
+  position: absolute;
+  inset-block-start: calc(var(--sw-pad) - max(1.5px, var(--lz-border-w)));
+  inset-inline-start: calc(var(--sw-pad) - max(1.5px, var(--lz-border-w)));
+  inline-size: calc(var(--sw-t) - var(--sw-pad) * 2);
+  block-size: calc(var(--sw-t) - var(--sw-pad) * 2);
+  color: var(--lz-action-ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+
+/* Hover: the edge in the ink and a step on the track. Pressed: the thumb stretches toward where it goes. */
+[data-element="switch"]:hover:not(:has(> input:disabled)) > [data-part="track"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-3);
+}
+[data-element="switch"]:active:not(:has(> input:disabled)) [data-part="thumb"] {
+  scale: 1.22 0.92;
+}
+[data-element="switch"]:has(> input:focus-visible) > [data-part="track"] {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* On: the action fill, the thumb at the end in the action ink, the bar drawn where the thumb was. */
+[data-element="switch"] > input:checked + [data-part="track"] {
+  border-color: var(--lz-action);
+  background-color: var(--lz-action);
+}
+[data-element="switch"]:hover:not(:has(> input:disabled)) > input:checked + [data-part="track"] {
+  border-color: color-mix(in oklab, var(--lz-action) 80%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 80%, var(--lz-ink));
+}
+[data-element="switch"] > input:checked + [data-part="track"] > [data-part="thumb"] {
+  translate: var(--sw-run) 0;
+  background-color: var(--lz-action-ink);
+  transform-origin: 100% 50%;
+}
+[data-element="switch"]:dir(rtl) > input:checked + [data-part="track"] > [data-part="thumb"] {
+  translate: calc(var(--sw-run) * -1) 0;
+  transform-origin: 0 50%;
+}
+[data-element="switch"] > input:checked + [data-part="track"] > [data-part="mark"] {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Disabled: the label at 45%, a dashed track with no fill; a disabled "on" keeps its place and its bar. */
+[data-element="switch"]:has(> input:disabled) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="switch"] > input:disabled + [data-part="track"] {
+  border-style: dashed;
+  border-color: currentColor;
+  background-color: transparent;
+  box-shadow: none;
+}
+[data-element="switch"] > input:disabled + [data-part="track"] > [data-part="thumb"] {
+  background-color: color-mix(in oklab, var(--lz-ink) 30%, var(--lz-paper));
+  box-shadow: none;
+}
+[data-element="switch"] > input:disabled + [data-part="track"] > [data-part="mark"] {
+  color: currentColor;
+}
+
+/* The cut shape where corner-shape is missing: the track and the thumb are squared instead of clipped, so the edge
+   of the track stays whole. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="switch"] > [data-part="track"],
+    [data-element="switch"] [data-part="thumb"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the thumb is at its end at once, no stretch, the bar whole. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="switch"] > [data-part="track"],
+  [data-element="switch"] [data-part="thumb"],
+  [data-element="switch"] [data-part="mark"] {
+    transition: none !important;
+  }
+  [data-element="switch"]:active [data-part="thumb"] {
+    scale: none !important;
+  }
+}

@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type fallback</title>
+<style>
+  @font-face { font-family: "Missing Sans"; src: url("missing-sans-does-not-exist.woff2") format("woff2"); }
+  body { margin: 0; padding: 16px; font-family: "Missing Sans", Arial, sans-serif; font-size: 16px; }
+</style></head>
+<body>
+<h1>Headline in a font that never loads</h1>
+<p>Body text that asks for Missing Sans first and gets something else.</p>
+</body></html>

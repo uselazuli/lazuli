@@ -1,0 +1,4 @@
+# Synthetic copy for the slots of the feature icon, shown by lazuli show-catalog. glyph picks one of the drawn glyphs:
+# clock (same-day work), shield (a warranty) or route (pick-up and delivery). The icon is decoration beside the
+# feature's own title, so it carries no words.
+glyph: clock

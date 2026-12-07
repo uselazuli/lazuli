@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SVG and color functions</title>
+<style>
+body{margin:0;background:#fff;font-family:system-ui,sans-serif;font-size:20px}
+.mix{color:color-mix(in srgb, #ff0000 50%, #0000ff);padding:8px}
+.ok{background:oklch(0.55 0.2 30);color:#fff;padding:8px}
+</style></head><body>
+<svg width="400" height="120" viewBox="0 0 400 120"><rect width="400" height="120" fill="#fff7ed"/><circle cx="60" cy="60" r="30" fill="#0e7490" stroke="#164e63" stroke-width="4"/>
+<text x="120" y="70" font-size="28" fill="#ff00aa">Vector label</text><text x="120" y="105" font-size="28" fill="none" stroke="#7c3aed" stroke-width="1">Outline label</text></svg>
+<p class="mix">Mixed color text</p>
+<p class="clip" style="color:transparent;background:linear-gradient(90deg,#f00,#00f);-webkit-background-clip:text;background-clip:text">Gradient clipped text</p>
+<p class="ok">Perceptual color block</p>
+</body></html>

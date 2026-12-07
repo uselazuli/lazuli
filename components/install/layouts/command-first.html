@@ -1,0 +1,17 @@
+<!-- install, command-first: the one command leads. The heading sits over it, and the command fills the width of the band at a size read from across a desk. Under it, side by side: what the command adds and what to do next, and the lines it leaves in the project's package.json, so the person knows what changed in their folder. -->
+<section data-piece="install" data-layout="command-first" class="install-line" aria-labelledby="{{line-title-id}}">
+  <div class="install-line__sheet">
+    <h2 class="install-line__title" id="{{line-title-id}}">{{line-title}}</h2>
+    <div class="install-line__command">
+      <div data-element="code-block" data-form="copy"><div data-part="bar"><span data-part="file">{{line-file}}</span><span data-part="lang">{{line-lang}}</span><div data-element="copy-button" data-form="value" data-size="s" data-state="idle"><span data-part="value" aria-hidden="true"></span><button type="button"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path data-part="copy-mark" d="M9.25 8.75V5.5a1 1 0 0 1 1-1h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1h-3.25M5.5 9.25h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-8.25a1 1 0 0 1 1-1z"/><path data-part="done-mark" pathLength="1" d="M5.25 12.75l4.25 4.25 9.25-10"/></svg><span data-part="labels"><span data-part="label">{{copy}}</span><span data-part="done" aria-hidden="true">{{done}}</span></span></button><span role="status" data-part="status" data-copied="{{copied}}" data-failed="{{failed}}"></span></div></div><pre data-part="sheet" tabindex="0"><code>{{line-code}}</code></pre></div>
+    </div>
+    <div class="install-line__what">
+      <p class="install-line__text">{{line-what}}</p>
+      <p class="install-line__next"><a data-element="link" data-form="underline" href="{{next-href}}">{{next-text}}</a></p>
+    </div>
+    <figure class="install-line__package">
+      <figcaption class="install-line__caption">{{package-caption}}</figcaption>
+      <div data-element="code-block" data-form="copy"><div data-part="bar"><span data-part="file">{{package-file}}</span><span data-part="lang">{{package-lang}}</span><div data-element="copy-button" data-form="value" data-size="s" data-state="idle"><span data-part="value" aria-hidden="true"></span><button type="button"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path data-part="copy-mark" d="M9.25 8.75V5.5a1 1 0 0 1 1-1h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1h-3.25M5.5 9.25h8.25a1 1 0 0 1 1 1v8.25a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-8.25a1 1 0 0 1 1-1z"/><path data-part="done-mark" pathLength="1" d="M5.25 12.75l4.25 4.25 9.25-10"/></svg><span data-part="labels"><span data-part="label">{{copy}}</span><span data-part="done" aria-hidden="true">{{done}}</span></span></button><span role="status" data-part="status" data-copied="{{copied}}" data-failed="{{failed}}"></span></div></div><pre data-part="sheet" tabindex="0"><code>{{package-code}}</code></pre></div>
+    </figure>
+  </div>
+</section>

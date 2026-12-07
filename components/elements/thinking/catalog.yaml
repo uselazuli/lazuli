@@ -1,0 +1,8 @@
+# Synthetic copy for the slots of the thinking line, shown by lazuli show-catalog. label says in one word that the
+# assistant is working; detail says on what, in a few words. Both are written once and not changed while it works,
+# so the status is not announced again. A status is announced when words are written into it: for the line to be
+# read out once, the page inserts the empty root first and the words after; inserted whole, some screen readers do
+# not read it at all. The full stop between label and detail is read and not drawn (it has no size), so a screen
+# reader pauses there; that pause is best effort, as a browser may leave out text of no size.
+label: Thinking
+detail: Checking the parts list for your bike

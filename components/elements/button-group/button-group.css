@@ -1,0 +1,261 @@
+/* Button group. group: related actions joined into one bar, one line around it, inner dividers, only the outer
+   corners rounded. split: the main action and a menu button that opens a native popover menu (button-group.js
+   adds the WAI-ARIA menu button keys). The buttons move like the button element: a quick press, a spring back. */
+[data-element="button-group"] {
+  --group-h: var(--lz-control-h);
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="button-group"][data-size="s"] {
+  --group-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="button-group"][data-size="l"] {
+  --group-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="button-group"] > button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--group-h);
+  margin: 0;
+  padding-block: calc(var(--group-h) * 0.14);
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  padding-inline: calc(var(--group-h) * 0.42);
+  border: 0;
+  border-radius: 0;
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button-group"] > button:first-child {
+  border-start-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"] > button:nth-last-child(1 of button) {
+  border-start-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"] > button:focus-visible {
+  z-index: 1;
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="button-group"] > button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* group: one line around the bar and between the buttons. The lines are the bar showing through a gap the width
+   of a border, so when a narrow screen wraps the bar, the rows stay ruled inside one frame. Focus is drawn inside
+   each button, since the frame clips. */
+[data-element="button-group"][data-form="group"] {
+  flex-wrap: wrap;
+  gap: var(--lz-border-w);
+  overflow: clip;
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  background-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button-group"][data-form="group"] > button {
+  flex: 1 1 auto;
+  border-radius: 0;
+  background-color: var(--lz-paper);
+}
+[data-element="button-group"][data-form="group"] > button:focus-visible {
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+/* The first and the last button take the outer corner while focused, so the ring inside them follows the frame
+   (on a pill frame a square ring would be cut at its ends). */
+[data-element="button-group"][data-form="group"] > button:first-child:focus-visible {
+  border-start-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-start-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"][data-form="group"] > button:nth-last-child(1 of button):focus-visible {
+  border-start-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+  border-end-end-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="button-group"][data-form="group"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-1);
+}
+/* Pressed is two surface steps past hover, so it differs from hover on the flat looks too (no inset there). */
+[data-element="button-group"][data-form="group"] > button:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+/* Disabled speaks the kit's disabled language: a dashed line (here inside the cell) and the text at 45%. */
+[data-element="button-group"][data-form="group"] > button:is(:disabled, [aria-disabled="true"]):not(:focus-visible) {
+  outline: var(--lz-border-w) dashed color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+
+/* split: two solid buttons in the action color, divided by a line of the action ink. */
+[data-element="button-group"][data-form="split"] {
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button-group"][data-form="split"] > button {
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+}
+[data-element="button-group"][data-form="split"] > [data-part="toggle"] {
+  padding-inline: calc(var(--group-h) * 0.28);
+  border-inline-start: var(--lz-border-w) solid color-mix(in oklab, var(--lz-action-ink) 40%, transparent);
+}
+[data-element="button-group"][data-form="split"] > [data-part="toggle"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="button-group"][data-form="split"] > [data-part="toggle"][aria-expanded="true"] > svg {
+  rotate: 0.5turn;
+}
+[data-element="button-group"][data-form="split"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+}
+[data-element="button-group"][data-form="split"] > button:active:not(:disabled, [aria-disabled="true"]),
+[data-element="button-group"][data-form="split"] > [data-part="toggle"][aria-expanded="true"] {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="button-group"][data-form="split"] > button:is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-2);
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The menu: a floating layer of the look. It opens under the group, aligned to its end edge. */
+[data-element="button-group"] > [data-part="menu"] {
+  box-sizing: border-box;
+  min-inline-size: 12rem;
+  padding: calc(var(--lz-space) * 0.375);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="button-group"] > [data-part="menu"]:popover-open {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="button-group"] > [data-part="menu"]:popover-open {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+@supports (anchor-name: --a) {
+  [data-element="button-group"][data-form="split"] {
+    anchor-scope: --button-group-toggle;
+  }
+  [data-element="button-group"] > [data-part="toggle"] {
+    anchor-name: --button-group-toggle;
+  }
+  [data-element="button-group"] > [data-part="menu"] {
+    position-anchor: --button-group-toggle;
+    inset: auto;
+    margin: calc(var(--lz-space) * 0.375) 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+  }
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="button-group"] > [data-part="menu"] > [role="menuitem"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The cut shape where corner-shape is missing: the bar and the menu are clipped to the bevel. The rings of the
+   split buttons are drawn just inside their edge there, where the clip keeps them (the group form draws them
+   inside already). The open menu sits in the top layer, so the clip of the bar never cuts it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="button-group"],
+    [data-element="button-group"] > [data-part="menu"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="button-group"][data-form="split"] > button:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the menu appears at once, the chevron snaps. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="button-group"] > button,
+  [data-element="button-group"] > [data-part="toggle"] > svg,
+  [data-element="button-group"] > [data-part="menu"],
+  [data-element="button-group"] > [data-part="menu"] > [role="menuitem"] {
+    transition: none !important;
+  }
+}

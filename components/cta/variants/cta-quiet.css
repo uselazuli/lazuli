@@ -1,0 +1,67 @@
+/*
+  cta-quiet (breaks RV9): the statement leads alone, one step above the default and over the full width, in the
+  ink, and the main action is a plain underlined link at text size inside the closing sentence. It keeps
+  data-primary, so the measure reads the action as the main one and finds it ranked below the statement. Only
+  --lz-* tokens give the color, and the same lines serve light and dark.
+*/
+.cta--quiet .cta__title {
+  grid-column: 1 / -1;
+  max-width: 19ch;
+  color: var(--lz-ink);
+  font-size: 5.61rem;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.cta--quiet .cta__next {
+  grid-column: 1 / 9;
+  grid-row: 3;
+  margin-top: calc(2 * var(--lz-space));
+}
+
+.cta--quiet .cta__note {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 1.333rem;
+}
+
+/* A link in a sentence: the size of the text around it, an underline in the action color, no box. */
+.cta__link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.3em;
+}
+
+.cta__link:hover {
+  text-decoration-color: currentColor;
+}
+
+.cta__link:active {
+  color: var(--cta-quiet);
+  text-decoration-thickness: 0.25rem;
+}
+
+@media (max-width: 64rem) {
+  .cta--quiet .cta__title {
+    font-size: 4.209rem;
+  }
+
+  .cta--quiet .cta__next {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .cta--quiet .cta__title {
+    font-size: 3.157rem;
+    line-height: 1.1;
+  }
+
+  .cta--quiet .cta__note {
+    font-size: 1rem;
+  }
+}

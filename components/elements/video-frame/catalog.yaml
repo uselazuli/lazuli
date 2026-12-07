@@ -1,0 +1,21 @@
+# Synthetic copy for the slots of the video frame, shown by lazuli show-catalog. poster-src is the still shown before
+# playing (a drawing beside this file); video-url and video-type are the film the project links (its own file, which
+# the catalog does not carry, so nothing plays here); captions-url, captions-lang and captions-label are its captions
+# track (a WebVTT file of the project); the track is off until the person turns it on, so a project that wants captions
+# on from the start adds the default attribute to the track. play names what the control starts and length is how long
+# it runs; caption names the film under it and is required (caption-id is its id, and the video takes its name from
+# it). fallback is the link a browser with no video support shows instead, and the line the frame shows under itself
+# when the film cannot load.
+# The root is a size container, so its width comes from where it sits, never from what it holds: in a parent that
+# shrinks to fit its content (a float, an inline-block, a flex item with no basis), give the root a width.
+poster-src: catalog/tour-poster.svg
+video-url: media/workshop-tour.webm
+video-type: video/webm
+captions-url: media/workshop-tour.en.vtt
+captions-lang: en
+captions-label: English
+play: Play the tour
+length: "1:42"
+caption-id: workshop-tour
+caption: "A walk round the workshop: where you leave the bike, how a tune-up runs, and where you pick it up."
+fallback: Download the workshop tour (WebM, 1 minute 42 seconds)

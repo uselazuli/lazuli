@@ -1,0 +1,19 @@
+kind: element
+id: source-chip
+name: Source chip
+family: ai
+rules: [AO1, AO3, RV2, UR9, UR10, MR1, MR10]
+tokens: [action, border-w, control-h, corner, cut, dur-1, ease-out, font-text, ink, line, numerals, paper, radius-pill, radius-s, space, surface-1, surface-2, surface-3, weight-display, weight-text]
+slots: [href, mark, title, host, number]
+forms: [chip, number]
+sizes: []
+states: [default, hover, focus-visible, pressed]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a source chip is a link to read more, of low emphasis on purpose, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a source chip is a link to read more, of low emphasis on purpose, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one citation numeral alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one source chip alone has no composition to measure (empty space is all leftover around one block)" }

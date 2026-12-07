@@ -1,0 +1,160 @@
+/* Avatar. A face named by the person's name (role="img"): the initials in the display face under the photo, so while
+   the photo loads, or when it fails, the initials already show. The script marks data-state="fallback" when the
+   photo cannot load and the photo is taken away; with no script a broken photo covers the browser's broken-image icon with
+   the initials. The face takes the look's large radius (a circle on a round look, a square on a straight one, the
+   bevel on cut), and an inner hairline keeps a pale photo's edge on the paper.
+   group: a named list of faces overlapping by about a sixth, each ringed by the paper so the stack reads as
+   cut-outs; faces with initials cycle through tints of the action, the ink, and the action pulled toward the ink; the overflow is a face of
+   its own with + and a number in the look's numerals, and the words read in its place. Sizes s, m, l follow the
+   control height, and the radius grows with the face, so a face keeps its shape at every size. */
+[data-element="avatar"] {
+  --av: var(--lz-control-h);
+  --av-fill: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+  box-sizing: border-box;
+  color: var(--lz-ink);
+}
+[data-element="avatar"][data-size="s"] {
+  --av: calc(var(--lz-control-h) * 0.72);
+}
+[data-element="avatar"][data-size="l"] {
+  --av: calc(var(--lz-control-h) * 1.5);
+}
+
+/* The radius grows with the face, so a face keeps its shape at every size. */
+[data-element="avatar"][data-form="single"][data-size="s"],
+[data-element="avatar"][data-size="s"] [data-part="face"],
+[data-element="avatar"][data-size="s"] > [data-part="more"] {
+  border-radius: max(calc(var(--lz-radius-l) * 0.72), var(--lz-cut));
+}
+[data-element="avatar"][data-form="single"][data-size="l"],
+[data-element="avatar"][data-size="l"] [data-part="face"],
+[data-element="avatar"][data-size="l"] > [data-part="more"] {
+  border-radius: max(calc(var(--lz-radius-l) * 1.5), var(--lz-cut));
+}
+
+/* A face: the single avatar's root, each face of a group, and the overflow. */
+[data-element="avatar"][data-form="single"],
+[data-element="avatar"] [data-part="face"],
+[data-element="avatar"] > [data-part="more"] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--av);
+  block-size: var(--av);
+  overflow: hidden;
+  vertical-align: middle;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--av-fill);
+  user-select: none;
+}
+[data-element="avatar"][data-form="single"]::after,
+[data-element="avatar"] [data-part="face"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) currentColor;
+  color: color-mix(in oklab, var(--lz-ink) 12%, transparent);
+  pointer-events: none;
+}
+[data-element="avatar"] [data-part="initials"],
+[data-element="avatar"] [data-part="photo"]::after {
+  grid-area: 1 / 1;
+  font-family: var(--lz-font-display);
+  font-size: calc(var(--av) * 0.36);
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+  white-space: nowrap;
+}
+[data-element="avatar"] [data-part="photo"] {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* With no script, a photo that cannot load draws its generated content in place of the browser's broken-image icon:
+   the face's fill and the initials again, from data-initials (a loaded photo draws no generated content). */
+[data-element="avatar"] [data-part="photo"]::after {
+  content: attr(data-initials);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--av-fill);
+  color: var(--lz-ink);
+}
+[data-element="avatar"][data-state="fallback"] [data-part="photo"],
+[data-element="avatar"] [data-part="face"][data-state="fallback"] [data-part="photo"] {
+  display: none;
+}
+
+/* Group. */
+[data-element="avatar"][data-form="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: calc(var(--av) * 0.12);
+  margin: 0;
+  padding: 0;
+  padding-inline-start: calc(var(--av) * 0.16);
+  list-style: none;
+}
+[data-element="avatar"][data-form="group"] > li {
+  margin: 0;
+  margin-inline-start: calc(var(--av) * -0.16);
+  padding: 0;
+}
+[data-element="avatar"][data-form="group"] > [data-part="person"] {
+  display: flex;
+}
+[data-element="avatar"][data-form="group"] [data-part="face"],
+[data-element="avatar"][data-form="group"] > [data-part="more"] {
+  box-shadow: 0 0 0 calc(var(--lz-border-w) * 2) var(--lz-paper);
+}
+[data-element="avatar"][data-form="group"] > [data-part="person"]:nth-child(3n + 2) {
+  --av-fill: color-mix(in oklab, var(--lz-ink) 13%, var(--lz-paper));
+}
+[data-element="avatar"][data-form="group"] > [data-part="person"]:nth-child(3n + 3) {
+  --av-fill: color-mix(in oklab, color-mix(in oklab, var(--lz-action) 45%, var(--lz-ink)) 22%, var(--lz-paper));
+}
+[data-element="avatar"] > [data-part="more"] {
+  background-color: var(--lz-surface-2);
+  font-family: var(--lz-font-display);
+  font-size: calc(var(--av) * 0.34);
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="avatar"] > [data-part="more"] > [data-part="label"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The cut look where corner-shape is missing: the faces are squared (a clip would cut the paper ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="avatar"][data-form="single"],
+    [data-element="avatar"][data-form="single"][data-size],
+    [data-element="avatar"] [data-part="face"],
+    [data-element="avatar"][data-size] [data-part="face"],
+    [data-element="avatar"] [data-part="face"]::after,
+    [data-element="avatar"] [data-part="photo"],
+    [data-element="avatar"] > [data-part="more"],
+    [data-element="avatar"][data-size] > [data-part="more"] {
+      border-radius: 0;
+    }
+  }
+}

@@ -1,0 +1,210 @@
+/* Radio group. A native radio group in a fieldset named by its legend: Tab reaches the chosen option, the arrow keys
+   move and choose, and the form value comes from the browser. Each radio lies over its whole row (ring, name and
+   detail line), so the row is the target. The ring is a true circle on every look, the only round mark of the family,
+   so it never reads as a checkbox; chosen takes the ring to the action color and springs a dot out from its centre
+   (--lz-dur-2, the spring curve). The name keeps its weight when chosen, so nothing reflows. Hover rings the ring with
+   a surface halo; a press sinks it. Invalid (aria-invalid="true" on the fieldset, written by field-message.js when a
+   required group is sent empty) gives every ring a heavy edge in the action color pulled toward the ink, with the
+   field message's mark and words under the group. */
+[data-element="radio-group"] {
+  --rg-h: var(--lz-control-h);
+  --rg-edge: color-mix(in oklab, var(--lz-ink) 62%, var(--lz-paper));
+  --rg-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: min(100%, 30rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.35;
+}
+[data-element="radio-group"][data-size="s"] {
+  --rg-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="radio-group"][data-size="l"] {
+  --rg-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="radio-group"] > legend {
+  margin-block-end: calc(var(--lz-space) * 0.35);
+  padding: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="radio-group"][data-form="stack"] > [data-part="options"] {
+  display: grid;
+  justify-items: start;
+  max-inline-size: 100%;
+}
+
+/* A row: the ring on the first line of the name, the detail under the name. */
+[data-element="radio-group"] [data-part="option"] {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  column-gap: 0.7em;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: max(1.5rem, calc(var(--rg-h) * 0.75));
+  padding-block: calc(var(--rg-h) * 0.14);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="radio-group"] [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-element="radio-group"] [data-part="text"] {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.1em;
+}
+[data-element="radio-group"] [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+[data-element="radio-group"] [data-part="detail"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.9375em;
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* The ring and its dot. */
+[data-element="radio-group"] [data-part="ring"] {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: calc((1lh - 1.25em) / 2);
+  border: max(1.5px, var(--lz-border-w)) solid var(--rg-edge);
+  border-radius: 50%;
+  background-color: var(--lz-paper);
+  box-shadow: var(--lz-inset);
+  transition:
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="radio-group"] [data-part="ring"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.34em;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="radio-group"] [data-part="ring"]::after {
+  content: "";
+  position: absolute;
+  inset: 0.2em;
+  border-radius: 50%;
+  background-color: var(--lz-action);
+  scale: 0;
+  transition: scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+
+/* Hover: the halo and the ink edge, never over the alert edge of an invalid group. Pressed: a darker halo, the ring
+   sinks. */
+[data-element="radio-group"]:not([aria-invalid="true"]) [data-part="option"]:hover:not(:has(> input:disabled)) > [data-part="ring"] {
+  border-color: var(--lz-ink);
+}
+[data-element="radio-group"] [data-part="option"]:hover:not(:has(> input:disabled)) > [data-part="ring"]::before {
+  background-color: var(--lz-surface-2);
+}
+[data-element="radio-group"] [data-part="option"]:active:not(:has(> input:disabled)) > [data-part="ring"] {
+  scale: 0.86;
+  transition-duration: var(--lz-dur-1), var(--lz-dur-1);
+}
+[data-element="radio-group"] [data-part="option"]:active:not(:has(> input:disabled)) > [data-part="ring"]::before {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 14%);
+}
+[data-element="radio-group"] [data-part="option"]:has(> input:focus-visible) > [data-part="ring"] {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* Chosen: the ring in the action color and the dot sprung out. */
+[data-element="radio-group"] input:checked + [data-part="ring"] {
+  border-color: var(--lz-action);
+}
+[data-element="radio-group"] input:checked + [data-part="ring"]::after {
+  scale: 1;
+}
+[data-element="radio-group"] [data-part="option"]:hover:not(:has(> input:disabled)) > input:checked + [data-part="ring"] {
+  border-color: color-mix(in oklab, var(--lz-action) 80%, var(--lz-ink));
+}
+
+/* Invalid: every ring takes the alert edge, heavier, and a faint wash. */
+[data-element="radio-group"][aria-invalid="true"] [data-part="ring"] {
+  border-width: calc(max(1.5px, var(--lz-border-w)) * 1.6);
+  border-color: var(--rg-alert);
+  background-color: color-mix(in oklab, var(--lz-action) 9%, var(--lz-paper));
+}
+
+/* Disabled (the fieldset or one option): the text at 45%, a dashed ring; a disabled chosen ring keeps its dot. */
+[data-element="radio-group"] [data-part="option"]:has(> input:disabled),
+[data-element="radio-group"] [data-part="option"]:has(> input:disabled) [data-part="detail"] {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="radio-group"] input:disabled + [data-part="ring"] {
+  border-style: dashed;
+  border-color: currentColor;
+  background-color: var(--lz-surface-2);
+  box-shadow: none;
+}
+[data-element="radio-group"] input:disabled + [data-part="ring"]::after {
+  background-color: currentColor;
+}
+
+/* The field message lines up with the names. */
+[data-element="radio-group"] > [data-element="field-message"] {
+  margin-block-start: calc(var(--lz-space) * 0.2);
+  margin-inline-start: calc((1.25em + 0.7em) / 0.875);
+}
+
+/* Reduced motion: the dot shows whole at once, nothing scales. */
+/* Forced colors drop the dot's ground: the chosen dot and its ring take the system Highlight. */
+@media (forced-colors: active) {
+  [data-element="radio-group"] input:checked + [data-part="ring"] {
+    border-color: Highlight;
+  }
+  [data-element="radio-group"] input:checked + [data-part="ring"]::after {
+    background-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="radio-group"] [data-part="ring"],
+  [data-element="radio-group"] [data-part="ring"]::before,
+  [data-element="radio-group"] [data-part="ring"]::after {
+    transition: none !important;
+  }
+}

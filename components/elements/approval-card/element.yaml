@@ -1,0 +1,20 @@
+kind: element
+id: approval-card
+name: Approval card
+family: ai
+rules: [AO1, AO3, RV2, TR1, CR4]
+tokens: [border-w, case-label, corner, cut, elev-2, font-display, font-text, ink, line, measure, numerals, paper, radius-l, scale, space, surface-1, track-display, track-label, weight-display, weight-text]
+uses: [button, badge]
+slots: [action, title-id, consequence-id, asker, title, warning, consequence, term-1, detail-1, term-2, detail-2, term-3, detail-3, name, keep-value, keep, confirm-value, confirm]
+forms: [card]
+sizes: []
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "the safe choice comes first in the order on purpose (it is the default button of the form and the first Tab stop), so the first button found is the outline one; the solid button, last, is the choice that acts" }
+    - { rule: RV9, reason: "the safe choice comes first in the order on purpose (it is the default button of the form and the first Tab stop), so the first button found is the outline one; the solid button, last, is the choice that acts" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one approval card alone has no composition to measure (empty space is all leftover around one block)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one approval card alone has no composition to measure (on airy looks the card and its question are near one size, so no block leads)" }

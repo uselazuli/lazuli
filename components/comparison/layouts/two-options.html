@@ -1,0 +1,17 @@
+<!-- comparison, two options side by side: two of the brand's own services set as equals, a column each with a rule between them, so the choice is fair and nothing pushes one: what it is, its price, what it does, what it costs the buyer beyond the price, and who it suits. One action under both books the survey where the choice is made. -->
+<section data-piece="comparison" data-layout="two-options" class="cmp-opts" aria-labelledby="comparison-options-title">
+  <div class="cmp-opts__frame">
+    <div class="cmp-opts__head">
+      <h2 class="cmp-opts__title" id="comparison-options-title">{{options-title}}</h2>
+      <p class="cmp-opts__lede">{{options-lede}}</p>
+    </div>
+    <ul class="cmp-opts__list" role="list">
+      <li class="cmp-opts__option"><h3 class="cmp-opts__name">{{option-1}}</h3><p class="cmp-opts__price">{{option-1-price}}</p><p class="cmp-opts__does">{{option-1-does}}</p><dl class="cmp-opts__facts"><div class="cmp-opts__fact"><dt>{{cost-term}}</dt><dd>{{option-1-cost}}</dd></div><div class="cmp-opts__fact"><dt>{{suits-term}}</dt><dd>{{option-1-suits}}</dd></div></dl></li>
+      <li class="cmp-opts__option"><h3 class="cmp-opts__name">{{option-2}}</h3><p class="cmp-opts__price">{{option-2-price}}</p><p class="cmp-opts__does">{{option-2-does}}</p><dl class="cmp-opts__facts"><div class="cmp-opts__fact"><dt>{{cost-term}}</dt><dd>{{option-2-cost}}</dd></div><div class="cmp-opts__fact"><dt>{{suits-term}}</dt><dd>{{option-2-suits}}</dd></div></dl></li>
+    </ul>
+    <div class="cmp-opts__foot">
+      <p class="cmp-opts__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="cmp-opts__note">{{options-note}}</p>
+    </div>
+  </div>
+</section>

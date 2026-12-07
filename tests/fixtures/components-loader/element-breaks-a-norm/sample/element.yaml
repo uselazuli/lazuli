@@ -1,0 +1,21 @@
+kind: element
+id: sample
+name: Sample
+family: actions
+rules: [AO3, RV2]
+tokens: [ink, paper, action, action-ink, font-text, radius-m, border-w, control-h, space, dur-1, ease-out]
+slots: [label]
+forms: [solid, quiet]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, disabled]
+script: true
+motion: true
+expected:
+  fail: []
+  hint: []
+variants:
+  - id: sample-standoff
+    breaks: RV2
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (UR3 at level break), plus a separate reviewer"
+    measured_by: []

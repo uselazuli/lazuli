@@ -1,0 +1,214 @@
+/*
+  article, in chapters: the heading and the opening paragraph on the first eight of twelve columns, the table of
+  contents of the chapters beside them on the last four. Each chapter opens on a rule of the ink two lines thick
+  with its number, counted by the page, set in the display face over its title across the band; its text follows at
+  the reading measure from the third column. The figure in the second chapter spans the band; the pull quote of the
+  third is set at the large size of the quote element. Notes and sources stand side by side at the end. On a phone
+  the table of contents stands over the text, which then runs from the start edge.
+*/
+[data-layout="chapters"] .art-ch__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--art-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="chapters"] .art-ch__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+  align-items: start;
+  margin-bottom: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space)));
+}
+
+[data-layout="chapters"] .art-ch__title,
+[data-layout="chapters"] .art-ch__standfirst,
+[data-layout="chapters"] .art-ch__byline {
+  grid-column: 1 / 9;
+}
+
+[data-layout="chapters"] .art-ch__title {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--art-t3), 4vw, var(--art-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="chapters"] .art-ch__standfirst {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--art-t1);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+[data-layout="chapters"] .art-ch__byline {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  margin: 0;
+  color: var(--art-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="chapters"] .art-ch__author {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="chapters"] .art-ch__toc {
+  grid-column: 9 / -1;
+  grid-row: 1 / span 3;
+  align-self: start;
+}
+
+[data-layout="chapters"] .art-ch__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  counter-reset: art-chapter;
+}
+
+[data-layout="chapters"] .art-ch__chapter {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding-top: var(--lz-space);
+  margin-bottom: calc(2.5 * var(--lz-space));
+  border-top: calc(2 * var(--art-rule)) solid var(--lz-ink);
+  counter-increment: art-chapter;
+}
+
+[data-layout="chapters"] .art-ch__part {
+  grid-column: 1 / -1;
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0 0 calc(1.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--art-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="chapters"] .art-ch__part::before {
+  content: counter(art-chapter);
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+  font-size: var(--art-t3);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+}
+
+[data-layout="chapters"] .art-ch__words {
+  grid-column: 3 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, var(--art-line)) minmax(0, 1fr);
+  font-size: var(--art-read);
+}
+
+[data-layout="chapters"] .art-ch__words > * {
+  grid-column: 1;
+}
+
+[data-layout="chapters"] .art-ch__text {
+  max-width: var(--art-line);
+  margin: 0 0 var(--lz-space);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+[data-layout="chapters"] .art-ch__figure {
+  grid-column: 1 / -1;
+  max-inline-size: none;
+  margin-block: calc(1.5 * var(--lz-space)) var(--lz-space);
+  font-size: 1rem;
+}
+
+[data-layout="chapters"] .art-ch__quote {
+  grid-column: 1 / -1;
+  margin-block: calc(1.5 * var(--lz-space)) calc(2 * var(--lz-space));
+  font-size: 1rem;
+}
+
+[data-layout="chapters"] .art-ch__write {
+  margin: var(--lz-space) 0 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="chapters"] .art-ch__end {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding-top: var(--lz-space);
+  border-top: var(--art-rule) solid var(--lz-line);
+  font-size: 0.9375rem;
+}
+
+[data-layout="chapters"] .art-ch__notes {
+  grid-column: 1 / 7;
+}
+
+[data-layout="chapters"] .art-ch__sources {
+  grid-column: 7 / -1;
+}
+
+[data-layout="chapters"] .art-ch__end-title {
+  margin: 0 0 calc(0.5 * var(--lz-space));
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="chapters"] .art-ch__note-list,
+[data-layout="chapters"] .art-ch__source-list {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding-inline-start: calc(1.5 * var(--lz-space));
+  color: var(--art-quiet);
+}
+
+[data-layout="chapters"] .art-ch__note-list li:target {
+  color: var(--lz-ink);
+  background: var(--lz-surface-1);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="chapters"] .art-ch__title,
+  [data-layout="chapters"] .art-ch__standfirst,
+  [data-layout="chapters"] .art-ch__byline,
+  [data-layout="chapters"] .art-ch__toc {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  [data-layout="chapters"] .art-ch__words {
+    grid-column: 2 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="chapters"] .art-ch__standfirst {
+    font-size: var(--art-read);
+  }
+
+  [data-layout="chapters"] .art-ch__words,
+  [data-layout="chapters"] .art-ch__notes,
+  [data-layout="chapters"] .art-ch__sources {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="chapters"] .art-ch__sources {
+    margin-top: calc(1.5 * var(--lz-space));
+  }
+}

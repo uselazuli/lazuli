@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hidden charts</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #fff; }
+  figure { margin: 40px; }
+  .tab { display: none; }
+  .collapsed { height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="tab">
+  <svg class="chart" id="in-tab" width="600" height="320" viewBox="0 0 600 320">
+    <g class="y-axis" font-size="14" fill="#333333" text-anchor="end" dominant-baseline="central">
+      <text x="60" y="280">0</text><text x="60" y="160">50</text><text x="60" y="40">100</text>
+    </g>
+    <g fill="#1f5fbf"><rect x="100" y="184" width="60" height="96"/><rect x="220" y="112" width="60" height="168"/><rect x="340" y="148" width="60" height="132"/></g>
+  </svg>
+</div>
+<div class="collapsed">
+  <svg class="chart" id="collapsed" width="600" height="320" viewBox="0 0 600 320">
+    <g class="y-axis" font-size="14" fill="#333333" text-anchor="end" dominant-baseline="central">
+      <text x="60" y="280">0</text><text x="60" y="160">50</text><text x="60" y="40">100</text>
+    </g>
+    <g fill="#1f5fbf"><rect x="100" y="184" width="60" height="96"/><rect x="220" y="112" width="60" height="168"/><rect x="340" y="148" width="60" height="132"/></g>
+  </svg>
+</div>
+<figure>
+  <svg class="chart" id="shown" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="Sales by month">
+    <g class="y-axis" font-size="14" fill="#333333" text-anchor="end" dominant-baseline="central">
+      <text x="60" y="280">0</text><text x="60" y="220" style="display: none">25</text><text x="60" y="160">50</text>
+      <text x="60" y="100">75</text><text x="60" y="40">100</text>
+    </g>
+    <g fill="#1f5fbf">
+      <rect x="100" y="184" width="40" height="96"/><rect x="220" y="112" width="40" height="168"/><rect x="340" y="148" width="40" height="132"/>
+      <rect x="640" y="100" width="40" height="180"/>
+    </g>
+    <g fill="#e07b00" style="visibility: hidden">
+      <rect x="150" y="160" width="40" height="120"/><rect x="270" y="200" width="40" height="80"/><rect x="390" y="130" width="40" height="150"/>
+    </g>
+    <g font-size="14" fill="#333333" text-anchor="middle">
+      <text x="145" y="305">Jan</text><text x="265" y="305">Feb</text><text x="385" y="305">Mar</text>
+    </g>
+  </svg>
+</figure>
+</body>
+</html>

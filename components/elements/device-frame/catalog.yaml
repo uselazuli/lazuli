@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the device frame, shown by lazuli show-catalog. The browser and minimal forms hold
+# a wide screen (screen-src, a drawing beside this file, and screen-alt, what the screen shows); the browser form's bar
+# shows the address of that page. The phone form holds a tall screen (phone-src and phone-alt). An empty screen-alt or
+# phone-alt makes the screen decorative, on purpose: a reader of the page hears nothing for it.
+# The root is a size container, so its width comes from where it sits, never from what it holds: in a parent that
+# shrinks to fit its content (a float, an inline-block, a flex item with no basis), give the root a width.
+address: northgate-bikes.example/book
+screen-src: catalog/booking-screen.svg
+screen-alt: "The booking page of the workshop: a heading, a calendar with two free slots marked and a Book a repair button"
+phone-src: catalog/booking-phone.svg
+phone-alt: "The booking page of the workshop on a phone: a heading, two free days marked in a calendar and a Book a repair button"

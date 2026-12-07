@@ -1,0 +1,48 @@
+# Synthetic copy for every slot of the legal section, shown by lazuli show-catalog: the terms of use of a harbour
+# town's bike share. The dates carry a machine-readable form (effective-iso, changed-iso) for the time element.
+title-id: legal-title
+title: Terms of use for Quayside Bike Share
+dates-label: Dates of these terms
+effective-label: In effect from
+effective: 1 March 2027
+effective-iso: "2027-03-01"
+changed-label: Last changed
+changed: 12 February 2027
+changed-iso: "2027-02-12"
+what-changed-label: What changed
+what-changed: Late returns are now charged per quarter hour instead of per hour.
+ask: Questions about these terms?
+ask-link: Write to the members' desk
+ask-href: "#members-desk"
+summary-id: legal-summary
+summary-title: The short version
+point-1: You need to be 16 or over and have a payment card in your own name to ride.
+point-2: The first 30 minutes of every ride are free for members; after that each quarter hour costs 50p.
+point-3: Return the bike to any dock and wait for the green light, or the ride keeps running.
+point-4: Tell us within 24 hours if a bike is damaged or stolen while you have it.
+full-title: The full terms
+clause-1: 1. Who can ride
+clause-1-text: You can join if you are 16 or over and hold a payment card in your own name. A rider aged 16 or 17 needs a parent or guardian to accept these terms with them. One membership covers one rider; you may not lend your card or your app login to anyone else.
+clause-2: 2. What you pay
+clause-2-text: Membership costs £60 a year or £8 a month, taken on the day you join and on the same date after that. Day passes cost £4 and run until midnight. We take ride charges from your card once a day.
+clause-3: 2.1 Ride charges
+clause-3-text: The first 30 minutes of every ride are included for members and the first 15 for day passes. After that each quarter hour, or part of one, costs 50p, shown in the app as the ride runs.
+clause-4: 2.2 Late returns
+clause-4-text: A bike not docked after 24 hours is treated as lost. We first try to reach you by phone and email, then charge a recovery fee of £45, refunded in full if the bike is found undamaged at a dock.
+clause-5: 3. Damage and ending your membership
+clause-5-text: Report any damage before you ride, or within 24 hours if it happens during a ride; you pay for damage only if it was caused on purpose or by plain carelessness. You can end your membership at any time in the app, and we refund the unused months.
+long-title-id: legal-long-title
+toc-id: legal-toc
+toc-label: Clauses
+intro: These terms are the agreement between you and Quayside Bike Share for every ride you take. Each clause has its own address, so you can link to it.
+target-1: who-can-ride
+target-2: what-you-pay
+target-3: ride-charges
+target-4: late-returns
+target-5: damage-and-ending
+# The default's own clause ids (the long read keeps target-1 to target-5), so both can share one page.
+clause-1-id: terms-who-can-ride
+clause-2-id: terms-what-you-pay
+clause-3-id: terms-ride-charges
+clause-4-id: terms-late-returns
+clause-5-id: terms-damage-and-ending

@@ -1,0 +1,126 @@
+/*
+  story, chapters: the heading and the lede, then three parts, each a row of its own on a heavy rule. A part opens in
+  the first four of twelve columns: its label in the label voice, its years in the display face, its title as the
+  part's heading a step under the section heading, and a drawing of the time under them. In the next columns the
+  part is told as a paragraph a little larger than the text, and its moments follow on a short spine of timeline
+  items at the medium size. On a phone each part runs in one column, the drawing after its title.
+*/
+[data-layout="chapters"] .story-ch__frame {
+  display: grid;
+  row-gap: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="chapters"] .story-ch__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--story-gap);
+  row-gap: var(--lz-space);
+  align-items: end;
+}
+
+[data-layout="chapters"] .story-ch__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--story-t3), 3vw, var(--story-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="chapters"] .story-ch__lede {
+  grid-column: 8 / -1;
+  max-width: 40ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="chapters"] .story-ch__part {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--story-gap);
+  row-gap: var(--lz-space);
+  padding-block-start: calc(1.25 * var(--lz-space));
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="chapters"] .story-ch__side {
+  grid-column: 1 / 5;
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="chapters"] .story-ch__label {
+  margin: 0;
+  color: var(--story-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="chapters"] .story-ch__years {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--story-t2);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="chapters"] .story-ch__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--story-t2);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="chapters"] .story-ch__picture {
+  margin-block-start: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="chapters"] .story-ch__body {
+  grid-column: 6 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.5 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="chapters"] .story-ch__text {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+[data-layout="chapters"] .story-ch__moments {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 52rem) {
+  [data-layout="chapters"] .story-ch__title,
+  [data-layout="chapters"] .story-ch__lede,
+  [data-layout="chapters"] .story-ch__side,
+  [data-layout="chapters"] .story-ch__body {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="chapters"] .story-ch__picture {
+    max-inline-size: 28rem;
+  }
+}

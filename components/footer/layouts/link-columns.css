@@ -1,0 +1,183 @@
+/*
+  footer, link-columns: the index of a site with many pages. The name, what the place is and the ways to reach a
+  person in the widest column at the reading edge; the three groups of destinations in narrower columns beside it,
+  each a title over a list; the legal line along the foot behind a rule. Below 48rem the columns stack, the groups
+  two by two where they fit.
+*/
+[data-layout="link-columns"] .footer-cols__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: calc(4 * var(--lz-space));
+  row-gap: calc(2.5 * var(--lz-space));
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 6vw, calc(5 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space))) calc(1.5 * var(--lz-space));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="link-columns"] .footer-cols__brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="link-columns"] .footer-cols__name {
+  justify-self: start;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="link-columns"] .footer-cols__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+[data-layout="link-columns"] .footer-cols__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+[data-layout="link-columns"] .footer-cols__name:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="link-columns"] .footer-cols__about {
+  max-width: 38ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="link-columns"] .footer-cols__contact {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.375 * var(--lz-space));
+  min-width: 0;
+  font-style: normal;
+}
+
+[data-layout="link-columns"] .footer-cols__contact > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="link-columns"] .footer-cols__contact-title {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="link-columns"] .footer-cols__contact-note {
+  max-width: 34ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="link-columns"] .footer-cols__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="link-columns"] .footer-cols__group-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="link-columns"] .footer-cols__group-title {
+  margin-block-end: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="link-columns"] .footer-cols__group ul {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="link-columns"] .footer-cols__group a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(1.5rem, calc(0.75 * var(--lz-control-h)));
+  color: var(--lz-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="link-columns"] .footer-cols__group a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+
+[data-layout="link-columns"] .footer-cols__group a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+[data-layout="link-columns"] .footer-cols__group a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="link-columns"] .footer-cols__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  font-size: 0.875rem;
+}
+
+[data-layout="link-columns"] .footer-cols__company {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="link-columns"] .footer-cols__policies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="link-columns"] .footer-cols__legal {
+  grid-column: 1 / -1;
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+@media (max-width: 48rem) {
+  [data-layout="link-columns"] .footer-cols__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

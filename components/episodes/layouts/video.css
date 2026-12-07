@@ -1,0 +1,210 @@
+/*
+  episodes, a video series: the heading and the lede, then the newest episode in the video frame on the first eight
+  of twelve columns, its number, title, guest, length and day under the frame; the earlier episodes stand beside it
+  on the last four under an ink rule, each row a link to the episode with its number and title, then the guest,
+  length and day in the quiet ink. A row's link answers hover with the first ground and a press with the third, and
+  shows focus in the action color. On a tablet and a phone the list falls under the film.
+*/
+[data-layout="video"] .eps-vid__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--eps-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="video"] .eps-vid__head,
+[data-layout="video"] .eps-vid__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+[data-layout="video"] .eps-vid__head {
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+}
+
+[data-layout="video"] .eps-vid__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--eps-t3), 3vw, var(--eps-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="video"] .eps-vid__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--eps-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="video"] .eps-vid__latest {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  align-content: start;
+}
+
+[data-layout="video"] .eps-vid__film {
+  max-inline-size: none;
+}
+
+/* The number takes what it needs up to a third of the row, so a long one wraps and the words keep their column. */
+[data-layout="video"] .eps-vid__about {
+  display: grid;
+  grid-template-columns: fit-content(33%) minmax(0, 1fr);
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.375 * var(--lz-space));
+  align-items: baseline;
+}
+
+[data-layout="video"] .eps-vid__about .eps-vid__number {
+  grid-row: 1 / span 3;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--eps-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1;
+}
+
+[data-layout="video"] .eps-vid__latest-name {
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--eps-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="video"] .eps-vid__about :is(.eps-vid__guest, .eps-vid__when) {
+  grid-column: 2;
+}
+
+[data-layout="video"] .eps-vid__guest {
+  margin: 0;
+}
+
+[data-layout="video"] .eps-vid__side {
+  grid-column: 9 / -1;
+  align-self: start;
+  border-top: calc(2 * var(--eps-rule)) solid var(--lz-ink);
+}
+
+[data-layout="video"] .eps-vid__earlier {
+  margin: 0;
+  padding-block: calc(0.75 * var(--lz-space));
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="video"] .eps-vid__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="video"] .eps-vid__item {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block: calc(0.75 * var(--lz-space));
+  border-top: var(--eps-rule) solid var(--lz-line);
+}
+
+[data-layout="video"] .eps-vid__pick {
+  display: flex;
+  column-gap: calc(0.75 * var(--lz-space));
+  align-items: baseline;
+  min-block-size: 1.5rem;
+  margin-inline: calc(-0.25 * var(--lz-space));
+  padding-inline: calc(0.25 * var(--lz-space));
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--eps-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: underline;
+  text-decoration-thickness: var(--eps-rule);
+  text-underline-offset: 0.2em;
+}
+
+[data-layout="video"] .eps-vid__pick:hover {
+  background: var(--lz-surface-1);
+  text-decoration-thickness: calc(2 * var(--eps-rule));
+}
+
+[data-layout="video"] .eps-vid__pick:active {
+  background: var(--lz-surface-3);
+}
+
+[data-layout="video"] .eps-vid__pick:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+[data-layout="video"] .eps-vid__item .eps-vid__guest,
+[data-layout="video"] .eps-vid__item .eps-vid__when {
+  font-size: 0.9375rem;
+}
+
+[data-layout="video"] .eps-vid__item .eps-vid__guest {
+  color: var(--eps-quiet);
+}
+
+[data-layout="video"] .eps-vid__empty {
+  display: none;
+  margin: 0;
+  padding-block: var(--lz-space);
+  border-top: var(--eps-rule) solid var(--lz-line);
+  text-wrap: pretty;
+}
+
+[data-layout="video"] .eps-vid__list:not(:has(> li)) {
+  display: none;
+}
+
+[data-layout="video"] .eps-vid__list:not(:has(> li)) ~ .eps-vid__empty {
+  display: block;
+}
+
+[data-layout="video"] .eps-vid__foot {
+  margin: 0;
+  padding-top: var(--lz-space);
+  border-top: var(--eps-rule) solid var(--lz-line);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="video"] .eps-vid__title,
+  [data-layout="video"] .eps-vid__lede,
+  [data-layout="video"] .eps-vid__latest,
+  [data-layout="video"] .eps-vid__side {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="video"] .eps-vid__side {
+    margin-top: calc(2.5 * var(--lz-space));
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="video"] .eps-vid__lede {
+    font-size: 1rem;
+  }
+
+  [data-layout="video"] .eps-vid__about .eps-vid__number {
+    font-size: var(--eps-t2);
+  }
+}

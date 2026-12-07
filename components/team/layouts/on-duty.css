@@ -1,0 +1,156 @@
+/*
+  team, on duty: the rota of one day. The day is the heading, its date under the words in the quieter ink. Under it
+  the three parts of the day head three columns on a heavy rule, and each person sits in the column of their part,
+  in the order the markup gives, with their hours in the look's numerals, a portrait at the avatar's middle size, the
+  name, the role and room, and what they do for the visitor. The part of the day is said again in each entry for
+  assistive tech; it shows only on a phone, where the columns become one list in time order and the column heads go.
+*/
+[data-layout="on-duty"] .team-duty__frame {
+  display: grid;
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="on-duty"] .team-duty__title {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--team-t3), 3vw, var(--team-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="on-duty"] .team-duty__date {
+  color: var(--team-quiet);
+  font-size: 0.6em;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="on-duty"] .team-duty__shifts,
+[data-layout="on-duty"] .team-duty__people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--team-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="on-duty"] .team-duty__shift {
+  padding-block-end: calc(0.5 * var(--lz-space));
+  border-bottom: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--team-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="on-duty"] .team-duty__people {
+  grid-auto-flow: row dense;
+  row-gap: calc(1.25 * var(--lz-space));
+  margin-block-start: calc(-0.25 * var(--lz-space));
+}
+
+[data-layout="on-duty"] .team-duty__person {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  align-content: start;
+  padding-block-end: calc(1.25 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+  min-width: 0;
+}
+
+[data-layout="on-duty"] .team-duty__person[data-shift="1"] {
+  grid-column: 1;
+}
+
+[data-layout="on-duty"] .team-duty__person[data-shift="2"] {
+  grid-column: 2;
+}
+
+[data-layout="on-duty"] .team-duty__person[data-shift="3"] {
+  grid-column: 3;
+}
+
+[data-layout="on-duty"] .team-duty__hours {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+/* The part of the day, read by assistive tech in each entry; shown on a phone only. */
+[data-layout="on-duty"] .team-duty__part {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-layout="on-duty"] .team-duty__who {
+  display: flex;
+  align-items: center;
+  gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="on-duty"] .team-duty__id {
+  display: grid;
+  margin: 0;
+}
+
+[data-layout="on-duty"] .team-duty__name {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="on-duty"] .team-duty__role {
+  color: var(--team-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="on-duty"] .team-duty__does {
+  max-width: 44ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 52rem) {
+  [data-layout="on-duty"] .team-duty__shifts {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-layout="on-duty"] .team-duty__people {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: 0;
+  }
+
+  [data-layout="on-duty"] .team-duty__person[data-shift] {
+    grid-column: 1;
+  }
+
+  [data-layout="on-duty"] .team-duty__part {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0 calc(0.5 * var(--lz-space)) 0 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    color: var(--team-quiet);
+    letter-spacing: var(--lz-track-label);
+    text-transform: var(--lz-case-label);
+  }
+}

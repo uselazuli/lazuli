@@ -1,0 +1,63 @@
+id: cta
+name: Call to action
+effect: The next step is obvious and named by its outcome.
+hypothesis: CH4
+rules: [RV9, XF4, CR1, CR2, AO1, AO3, RV2, UR9, UR10]
+tokens: [ink, paper, action, action-ink, font-display, font-text, border-w, line, radius-s, space, track-display, weight-display, case-label, control-h, corner, dur-1, ease-out, elev-2, inset, radius-l, scale, surface-1, surface-2, surface-3, track-label, weight-text]
+slots: [eyebrow, headline, action-label, action-href, note]
+defaults:
+  scale-ratio: { value: 1.333, source: "(our claim)" }
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is not a cta rule; it reads the first view of a fixture page that holds only this band" }
+variants:
+  - id: cta-quiet
+    breaks: RV9
+    effect: the page feels confident and does not push; people who act do so by choice
+    check: "check-design on the page (RV9 at level break: the statement leads and the data-primary action is a plain link at text size; AO3 still passes), plus a test with people from the audience: did you find what to do next?"
+    measured_by: [RV9]
+layouts:
+  - id: default
+    name: Default
+    elements: []
+    variants: [cta-quiet]
+  - id: split-image
+    name: Split with image
+    elements: [image-frame, button]
+    variants: [cta-quiet]
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "the picture of the work fills half the band at every width (beside the ask, then over it on a phone), and the weight order ranks that picture first by its area; the action is the only filled control and the strongest block of the text half" }
+      - { rule: PA11, reason: "PA11 reads the same weight order: the half-band picture comes before the action by area; on the fixture the action stays the warmest and most saturated block of the band, since that picture holds no color of the action hue, and a picture in the action hue can take that place too" }
+  - id: card
+    name: Card
+    elements: [button]
+    variants: [cta-quiet]
+    expected:
+      fail: []
+      hint:
+      - { rule: UR1, reason: "the ticket keeps its statement small so the full-width button on the stub leads, so at 390 the card's text sizes sit at neighboring steps; its scale contrast is the card against the page around it, which a page holding this band alone does not show" }
+      - { rule: UR3, reason: "the ticket splits into a main part and a stub on purpose, cut by the tear line, so its two largest blocks are close in size and neither is twice the other; on a page the card itself is the one block of its band" }
+  - id: inline-email
+    name: Inline email
+    elements: [text-field, button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR1, reason: "the statement steps down on purpose so the field and its send button lead; the statement, the note and the field label then sit at neighboring steps, and the band has no picture to raise the contrast" }
+      - { rule: UR3, reason: "the field and its send button share one row at the height of the field's well, so the two largest blocks of the band read as one pair and neither is twice the other" }
+  - id: sticky-bar
+    name: Sticky bar
+    elements: [button]
+    variants: []
+  - id: closing-statement
+    name: Closing statement
+    elements: [definition-list, button, back-to-top]
+    variants: [cta-quiet]
+    expected:
+      fail: []
+      hint:
+      - { rule: UR3, reason: "the closing line recedes in a lighter ink so the action leads, and the foot under it splits into the shop's details, the note with the action and the way back to the top, so no block is twice the next" }

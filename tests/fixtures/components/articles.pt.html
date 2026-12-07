@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles, pt-BR</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Articles</h1>
+<section data-piece="articles" class="arts" aria-labelledby="articles-title">
+<style>
+section[data-piece="articles"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="articles"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="articles"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/*
+  articles: a list of writing, chosen by what each piece says. The heading runs wide over the band and the lede
+  stands under it on the column where the titles of the list start, so the eye drops from the lede straight onto the
+  first title. Under an ink rule two lines thick, each row holds the day the piece came out on the first two of
+  twelve columns, in the quiet ink and lining tabular figures so the dates line up; the title in the display face
+  with the line on what it argues under it on the next seven; and how long it takes to read with its subject on the
+  last three. Rows part on the look's line. No picture, no card and no read-more line: the words choose. When the
+  list is empty a line says when the first piece comes out, in its place. On a tablet and a phone each row stacks
+  over the whole width, the date first and the reading time under the argument, so the argument keeps a full line.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="articles"] {
+  --arts-t1: calc(1rem * var(--lz-scale));
+  --arts-t2: calc(var(--arts-t1) * var(--lz-scale));
+  --arts-t3: calc(var(--arts-t2) * var(--lz-scale));
+  --arts-t4: calc(var(--arts-t3) * var(--lz-scale));
+  --arts-t5: calc(var(--arts-t4) * var(--lz-scale));
+  --arts-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --arts-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --arts-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --arts-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--arts-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="articles"] *,
+section[data-piece="articles"] *::before,
+section[data-piece="articles"] *::after {
+  box-sizing: border-box;
+}
+
+/* A date that stands in a column lines up by its digits, whatever the look's numerals. */
+section[data-piece="articles"] time {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.arts__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--arts-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.arts__head,
+.arts__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.arts__head {
+  row-gap: var(--lz-space);
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+}
+
+.arts__title {
+  grid-column: 1 / 11;
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--arts-t3), 3vw, var(--arts-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.arts__lede {
+  grid-column: 3 / 10;
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+.arts__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+}
+
+.arts__item {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-bottom: var(--arts-rule) solid var(--lz-line);
+}
+
+.arts__piece {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: calc(0.5 * var(--lz-space));
+  align-items: baseline;
+  padding-block: calc(1.25 * var(--lz-space));
+}
+
+.arts__when {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  margin: 0;
+  color: var(--arts-quiet);
+  font-size: 0.9375rem;
+}
+
+.arts__name {
+  grid-column: 3 / 10;
+  grid-row: 1;
+  max-width: 36ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--arts-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.arts__name [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+.arts__argues {
+  grid-column: 3 / 10;
+  grid-row: 2;
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+.arts__meta {
+  grid-column: 10 / -1;
+  grid-row: 1;
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  color: var(--arts-quiet);
+  font-size: 0.9375rem;
+}
+
+.arts__topic {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+/* The line that stands in for an empty list shows only when the list holds no piece. */
+.arts__empty {
+  display: none;
+  grid-column: 3 / 10;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+.arts__list:not(:has(> li)) {
+  display: none;
+}
+
+.arts__list:not(:has(> li)) ~ .arts__empty {
+  display: block;
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+}
+
+.arts__foot {
+  grid-column: 3 / -1;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+}
+
+@media (max-width: 64rem) {
+  .arts__title {
+    grid-column: 1 / -1;
+  }
+
+  .arts__lede,
+  .arts__empty,
+  .arts__foot {
+    grid-column: 1 / -1;
+  }
+
+  .arts__when,
+  .arts__name,
+  .arts__argues,
+  .arts__meta {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .arts__meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--lz-space);
+  }
+}
+
+@media (max-width: 40rem) {
+  .arts__lede {
+    font-size: 1rem;
+  }
+
+  .arts__argues {
+    font-size: 1rem;
+  }
+}
+</style>
+  <div class="arts__frame">
+    <div class="arts__head">
+      <h2 class="arts__title" id="articles-title">O que escrevemos sobre o estuário e a cidade neste outono</h2>
+      <p class="arts__lede">Reportagens longas sobre o rio Merrow e a cidade que vive dele, apuradas pelos nossos próprios repórteres e pagas pelos nossos leitores, sem anúncio nenhum.</p>
+    </div>
+    <div class="arts__body">
+    <ol class="arts__list" role="list">
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="#quebra-mar">O quebra-mar nunca foi feito para durar tanto tempo</a></h3><p class="arts__argues">O quebra-mar de 1953 continua de pé porque o mangue salgado à frente dele quebra as ondas primeiro, e deixar o mangue crescer custa menos do que levantar o muro.</p><p class="arts__when"><time datetime="2026-11-14">14 de novembro de 2026</time></p><p class="arts__meta"><span class="arts__time">Leitura de 14 minutos</span> <span class="arts__topic">Litoral</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="#bancos-de-ostras">Por que os bancos de ostras voltaram sozinhos</a></h3><p class="arts__argues">Ninguém replantou as ostras. Foi a água mais limpa depois da reforma da estação de esgoto, e os bancos só resistem enquanto esse dinheiro continuar chegando.</p><p class="arts__when"><time datetime="2026-10-30">30 de outubro de 2026</time></p><p class="arts__meta"><span class="arts__time">Leitura de 9 minutos</span> <span class="arts__topic">Água</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="#macaricos">Contando maçaricos de dentro de um caiaque</a></h3><p class="arts__argues">Um inverno inteiro de contagens ao amanhecer mostra que as aves subiram o rio, longe da trilha nova, em vez de abandonar o estuário de vez.</p><p class="arts__when"><time datetime="2026-10-12">12 de outubro de 2026</time></p><p class="arts__meta"><span class="arts__time">Leitura de 6 minutos</span> <span class="arts__topic">Vida selvagem</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="#dragagem">Quanto uma dragagem do porto custa à cidade, linha por linha</a></h3><p class="arts__argues">A maior parte da conta de R$ 7 milhões paga para mover a mesma lama duas vezes; espalhá-la sobre o mangue reduziria o custo pela metade e ainda alimentaria o mangue.</p><p class="arts__when"><time datetime="2026-09-28">28 de setembro de 2026</time></p><p class="arts__meta"><span class="arts__time">Leitura de 11 minutos</span> <span class="arts__topic">Dinheiro</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="#balsa">A tabela da balsa é uma tábua de marés disfarçada</a></h3><p class="arts__argues">A balsa não consegue atravessar na maré baixa, então os horários estranhos seguem a lua, e imprimir a maré ao lado deles acabaria com quase todas as reclamações.</p><p class="arts__when"><time datetime="2026-09-03">3 de setembro de 2026</time></p><p class="arts__meta"><span class="arts__time">Leitura de 5 minutos</span> <span class="arts__topic">Cidade</span></p></article></li>
+    </ol>
+    <p class="arts__empty">Ainda não publicamos nada. A primeira reportagem sai no dia 1º de dezembro, e quem assina recebe por e-mail no mesmo dia.</p>
+    <p class="arts__foot"><a data-element="link" data-form="underline" href="#arquivo">Todas as reportagens publicadas desde 2019</a></p>
+    </div>
+  </div>
+</section>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing = false;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing, "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing: easing || "ease-out" });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by === "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines[lines.length - 1].push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by === "line" || by === "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  for (const k of Object.keys(props)) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id === "lz-spring") a.cancel();
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5 && Math.abs(d.sx - 1) < 0.01 && Math.abs(d.sy - 1) < 0.01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, 0.5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition === "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName === n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id === "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b !== el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType === "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop = null;
+  let chosen = prefersStill();
+  const held = { pointer: false, focus: false };
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+kind: element
+id: button
+name: Button
+family: actions
+rules: [AO1, AO3, RV2, US3, UR9, UR10, UR11, MR1, MR10]
+tokens: [ink, paper, action, action-ink, line, font-text, weight-display, track-label, case-label, numerals, radius-s, cut, corner, border-w, elev-1, elev-2, inset, control-h, space, surface-1, surface-2, surface-3, dur-1, dur-2, dur-3, ease-out, ease-spring]
+slots: [label]
+forms: [solid, soft, outline, ghost, link, glow-edge, offset, pressable]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, disabled, loading]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (empty space is all leftover around one control)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (no block can lead when the control is the only block)" }
+    - { rule: RV3, reason: "the soft and link forms set their label in an action tint; alone on a page that label is all the text there is, so all the text is chromatic; on a page it is a few words" }
+    - { rule: PA11, reason: "the link form is the lowest emphasis on purpose, so a page holding only it shows no main action; the solid form is the main action" }
+    - { rule: RV9, reason: "the link form is the lowest emphasis on purpose, so a page holding only it shows no main action; the solid form is the main action" }

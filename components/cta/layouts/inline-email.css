@@ -1,0 +1,91 @@
+/*
+  cta, inline email: the statement over the start of the frame, a step smaller than the other cta layouts so the form
+  leads, then one line: the email field (the text field element, label above, at the large size) and the filled button
+  that sends it, both on the same baseline, the button as tall as the field's well. What happens to the address sits
+  under the field as its help, read by assistive technology with the field. On a phone the button goes under the field
+  at the full width. Type steps on the look's scale.
+*/
+section[data-piece="cta"][data-layout="inline-email"] {
+  --mail-t1: calc(1rem * var(--lz-scale));
+  --mail-t2: calc(var(--mail-t1) * var(--lz-scale));
+  --mail-t3: calc(var(--mail-t2) * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="inline-email"] .cta-mail__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(1.5 * var(--lz-space));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="inline-email"] .cta-mail__title {
+  grid-column: 1 / 9;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--mail-t1), 2.4vw, var(--mail-t2));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="inline-email"] .cta-mail__note {
+  grid-column: 1 / 7;
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The field and the button on one line. The field lends its three rows (label, well, help) to the form, so the
+   button sits on the well's row, as tall as the well, and never on the help under it. */
+[data-layout="inline-email"] .cta-mail__form {
+  grid-column: 1 / 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  column-gap: var(--lz-space);
+  align-items: start;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+}
+
+[data-layout="inline-email"] .cta-mail__form [data-element="text-field"] {
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
+  max-inline-size: none;
+}
+
+[data-layout="inline-email"] .cta-mail__form [data-element="button"] {
+  grid-row: 2;
+  align-self: stretch;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="inline-email"] .cta-mail__title,
+  [data-layout="inline-email"] .cta-mail__note,
+  [data-layout="inline-email"] .cta-mail__form {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A phone: the button under the field, as wide as it. */
+@media (max-width: 40rem) {
+  [data-layout="inline-email"] .cta-mail__form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+  }
+
+  [data-layout="inline-email"] .cta-mail__form [data-element="button"] {
+    grid-row: 4;
+    margin-top: var(--lz-space);
+    width: 100%;
+  }
+}

@@ -1,0 +1,172 @@
+/*
+  cta, sticky bar: the section itself sticks to the bottom of the view (position sticky, so it rests in its own place
+  at the end of its page and never covers what comes after it). A low bar on the first surface step under a rule of
+  the line: the statement in a short line one step above the text, what to send, the one filled button at the large
+  size, so the action leads the bar. The fold control comes first in the markup and stands at the end edge: open, it
+  folds the bar (and says so); folded, only a small tab stays, which opens it again. It keeps clear of the notch and
+  the home bar (safe-area insets). On a phone the button takes the width.
+*/
+section[data-piece="cta"][data-layout="sticky-bar"] {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: calc(0.875 * var(--lz-space)) max(var(--cta-gutter), env(safe-area-inset-right)) max(calc(0.875 * var(--lz-space)), env(safe-area-inset-bottom)) max(var(--cta-gutter), env(safe-area-inset-left));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  background: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="sticky-bar"] .cta-bar__fold {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: clamp(var(--lz-space), 2vw, calc(2 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+/* The details' content box takes the room the fold control leaves, so the body runs from the start edge. A browser
+   without ::details-content puts the fold control above the body instead, and the body keeps the width of its
+   content; the bar still folds and opens. */
+[data-layout="sticky-bar"] .cta-bar__fold::details-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-layout="sticky-bar"] .cta-bar__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(0.5 * var(--lz-space)) clamp(var(--lz-space), 2.5vw, calc(2.5 * var(--lz-space)));
+  min-width: 0;
+}
+
+[data-layout="sticky-bar"] .cta-bar__title {
+  flex: 0 1 auto;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sticky-bar"] .cta-bar__note {
+  flex: 1 1 18rem;
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-surface-1));
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sticky-bar"] .cta-bar__body [data-element="button"] {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* The fold control: words and a chevron, a plain control on the bar. */
+[data-layout="sticky-bar"] .cta-bar__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(0.5 * var(--lz-space));
+  min-height: max(1.5rem, calc(0.75 * var(--lz-control-h)));
+  padding: 0 calc(0.75 * var(--lz-space));
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: var(--lz-radius-s);
+  corner-shape: var(--lz-corner);
+  color: var(--lz-ink);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="sticky-bar"] .cta-bar__toggle::-webkit-details-marker {
+  display: none;
+}
+
+[data-layout="sticky-bar"] .cta-bar__toggle::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: 0.3em;
+  border-right: max(2px, var(--lz-border-w)) solid currentColor;
+  border-bottom: max(2px, var(--lz-border-w)) solid currentColor;
+  rotate: -135deg;
+}
+
+[data-layout="sticky-bar"] .cta-bar__fold[open] .cta-bar__toggle::after {
+  margin-top: -0.3em;
+  rotate: 45deg;
+}
+
+[data-layout="sticky-bar"] .cta-bar__toggle:hover {
+  background: var(--lz-surface-3);
+}
+
+[data-layout="sticky-bar"] .cta-bar__toggle:active {
+  background: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 12%);
+  box-shadow: var(--lz-inset);
+}
+
+[data-layout="sticky-bar"] .cta-bar__toggle:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* Open, the control says it folds; folded, it names what it brings back. */
+[data-layout="sticky-bar"] .cta-bar__fold:not([open]) .cta-bar__hide,
+[data-layout="sticky-bar"] .cta-bar__fold[open] .cta-bar__show {
+  display: none;
+}
+
+/* Folded: the bar keeps only its tab, at the end edge, on no ground of its own. */
+section[data-piece="cta"][data-layout="sticky-bar"]:has(.cta-bar__fold:not([open])) {
+  padding-block: calc(0.5 * var(--lz-space)) max(calc(0.5 * var(--lz-space)), env(safe-area-inset-bottom));
+  border-top-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+[data-layout="sticky-bar"] .cta-bar__fold:not([open]) .cta-bar__toggle {
+  margin-inline-start: auto;
+  background: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+  pointer-events: auto;
+}
+
+[data-layout="sticky-bar"] .cta-bar__fold:not([open]) .cta-bar__toggle:hover {
+  background: var(--lz-surface-3);
+}
+
+@media (max-width: 40rem) {
+  [data-layout="sticky-bar"] .cta-bar__fold {
+    align-items: flex-start;
+  }
+
+  [data-layout="sticky-bar"] .cta-bar__note {
+    flex-basis: 100%;
+  }
+
+  [data-layout="sticky-bar"] .cta-bar__body [data-element="button"] {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-layout="sticky-bar"] .cta-bar__toggle {
+    transition: none;
+  }
+}

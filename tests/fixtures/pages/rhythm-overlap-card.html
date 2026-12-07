@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm overlapping card</title>
+<!-- Three bands; the second pulls up over the bottom of the first with a negative margin, a card riding over the
+     band above. The two overlap down the page but also across it, so they are not side by side: three beats. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  p { margin: 0; }
+  .one { height: 100vh; }
+  .card { height: 60vh; margin: -120px 40px 0; background: #ddd; }
+  .three { height: 100vh; }
+</style></head>
+<body>
+<section class="one"><p>First band.</p></section>
+<section class="card"><p>A card over the band above.</p></section>
+<section class="three"><p>Third band.</p></section>
+</body></html>

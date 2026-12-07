@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer, dark</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Footer</h1>
+<section data-piece="footer" class="footer">
+<style>
+section[data-piece="footer"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="footer"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="footer"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/* Back to top. An in-flow link at the end of long content, complete and visible at rest (never a floating circle that
+   appears on scroll): a small ruled square holding an upward stroke, then the words. Hover fills the square in ink and
+   lifts the stroke a step; pressed sets it down a shade lighter. back-to-top.js scrolls to the target smoothly
+   (instantly under reduced motion or the still axis) and moves focus there; with no script the browser jumps there.
+   Sizes s, m (the default) and l, each at least 24 px tall. */
+[data-element="back-to-top"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.625);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline-end: calc(var(--lz-space) * 0.25);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: var(--lz-case-label);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="back-to-top"][data-size="s"] {
+  min-block-size: calc(var(--lz-control-h) * 0.75);
+  font-size: 0.875rem;
+}
+[data-element="back-to-top"][data-size="l"] {
+  min-block-size: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="back-to-top"] > [data-part="mark"] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 2em;
+  block-size: 2em;
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="back-to-top"] > [data-part="mark"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="back-to-top"][data-form="link"] > [data-part="text"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+[data-element="back-to-top"]:hover > [data-part="mark"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+}
+[data-element="back-to-top"]:hover > [data-part="mark"] > svg {
+  translate: 0 -0.125em;
+}
+[data-element="back-to-top"]:hover > [data-part="text"] {
+  text-decoration-color: currentColor;
+}
+[data-element="back-to-top"]:active > [data-part="mark"] {
+  border-color: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  color: var(--lz-paper);
+}
+[data-element="back-to-top"]:active > [data-part="mark"] > svg {
+  translate: 0 0;
+}
+[data-element="back-to-top"]:active > [data-part="text"] {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="back-to-top"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="back-to-top"] > [data-part="mark"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the square still fills, the stroke does not move. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="back-to-top"] > [data-part="mark"] > svg {
+    translate: none !important;
+    transition: none !important;
+  }
+}
+
+/*
+  footer: the shops first. A footer is where people look for an address and an opening time, so the name and one
+  sentence that signs the page off open it, and the three shops follow as ruled rows that share one grid (the name
+  in the display face, where it is, when it is open, the way there), each column lined up down the rows. Then the
+  other destinations as three short lines, each led by its label, with the ways to reach a person beside them behind
+  a rule, and the legal line with the way back to the top along the foot. No column of equal links leads it.
+  Below 48rem a shop's row stacks its parts and the label of each group goes above its links.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="footer"] {
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="footer"] *,
+section[data-piece="footer"] *::before,
+section[data-piece="footer"] *::after {
+  box-sizing: border-box;
+}
+
+.footer__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(calc(3 * var(--lz-space)), 6vw, calc(5 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space))) calc(1.5 * var(--lz-space));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.footer__sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: calc(3 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+}
+
+.footer__name {
+  justify-self: start;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 3vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+.footer__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+.footer__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+.footer__name:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+.footer__line {
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.footer__label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.footer__label {
+  margin-block: calc(2.5 * var(--lz-space)) calc(0.5 * var(--lz-space));
+}
+
+.footer__shops {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1.1fr) minmax(0, 1.7fr) minmax(0, 1.5fr) max-content;
+  column-gap: calc(2 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  border-block-start: calc(2 * max(1px, var(--lz-border-w))) solid var(--lz-ink);
+  list-style: none;
+}
+
+.footer__shop {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: var(--lz-space);
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.footer__shop > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer__shop-name {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+}
+
+.footer__shop-hours {
+  font-variant-numeric: var(--lz-numerals);
+}
+
+.footer__more {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: calc(3 * var(--lz-space));
+  row-gap: calc(2 * var(--lz-space));
+  margin-block-start: calc(2.5 * var(--lz-space));
+}
+
+.footer__groups {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+.footer__group {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: calc(1.5 * var(--lz-space));
+}
+
+.footer__group-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.footer__group ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__contact {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.375 * var(--lz-space));
+  min-width: 0;
+  font-style: normal;
+}
+
+.footer__contact > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.footer__contact-title {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.footer__contact-note {
+  max-width: 34ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.footer__contact {
+  padding-inline-start: calc(1.5 * var(--lz-space));
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  font-size: 0.875rem;
+}
+
+.footer__company {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+.footer__policies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__legal {
+  margin-block-start: calc(3 * var(--lz-space));
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+@media (max-width: 48rem) {
+  .footer__shops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__shop {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(0.25 * var(--lz-space));
+  }
+
+  .footer__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__contact {
+    padding-block-start: calc(1.5 * var(--lz-space));
+    padding-inline-start: 0;
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+    border-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__name {
+    transition: none;
+  }
+}
+</style>
+  <footer class="footer__sheet" role="contentinfo">
+    <div class="footer__sign"><a class="footer__name" href="#home">Brindle &amp; Rye</a><p class="footer__line">Bread from seven in the morning until it runs out, baked in the yard behind Fen Street.</p></div>
+    <h2 class="footer__label" id="footer-shops">Where to find the bread</h2>
+    <ul class="footer__shops" aria-labelledby="footer-shops" role="list">
+      <li class="footer__shop"><p class="footer__shop-name">Fen Street</p><p class="footer__shop-where">12 Fen Street, by the old dye works</p><p class="footer__shop-hours">Tuesday to Sunday, 7 to 3</p><a data-element="link" data-form="underline" href="#map-fen-street">Map to Fen Street</a></li>
+      <li class="footer__shop"><p class="footer__shop-name">Market Hall</p><p class="footer__shop-where">Stall 8, Market Hall, Corn Square</p><p class="footer__shop-hours">Thursday to Saturday, 8 to 2</p><a data-element="link" data-form="underline" href="#map-market-hall">Map to the Market Hall</a></li>
+      <li class="footer__shop"><p class="footer__shop-name">The Bakehouse</p><p class="footer__shop-where">Unit 3, Dray Yard, for wholesale collection</p><p class="footer__shop-hours">Monday to Friday, 5 to 11</p><a data-element="link" data-form="underline" href="#map-bakehouse">Map to the Bakehouse</a></li>
+    </ul>
+    <div class="footer__more">
+      <nav class="footer__groups" aria-label="More of the bakery"><div class="footer__group"><h2 class="footer__group-title" id="footer-group-1">Order</h2><ul aria-labelledby="footer-group-1" role="list"><li><a data-element="link" data-form="underline" href="#cakes">Cakes to order</a></li><li><a data-element="link" data-form="underline" href="#wholesale">Wholesale</a></li><li><a data-element="link" data-form="underline" href="#gift-cards">Gift cards</a></li></ul></div><div class="footer__group"><h2 class="footer__group-title" id="footer-group-2">Learn</h2><ul aria-labelledby="footer-group-2" role="list"><li><a data-element="link" data-form="underline" href="#classes">Bread classes</a></li><li><a data-element="link" data-form="underline" href="#flour">Our flour</a></li><li><a data-element="link" data-form="underline" href="#journal">Journal</a></li></ul></div><div class="footer__group"><h2 class="footer__group-title" id="footer-group-3">The bakery</h2><ul aria-labelledby="footer-group-3" role="list"><li><a data-element="link" data-form="underline" href="#people">Who bakes here</a></li><li><a data-element="link" data-form="underline" href="#jobs">Jobs at the bakehouse</a></li><li><a data-element="link" data-form="underline" href="#allergens">Allergens</a></li></ul></div></nav>
+      <address class="footer__contact"><p class="footer__contact-title">Talk to a baker</p><a data-element="link" data-form="underline" href="tel:+441632960733">01632 960733</a><a data-element="link" data-form="underline" href="mailto:orders@brindleandrye.example">orders@brindleandrye.example</a><p class="footer__contact-note">Orders in by 2 in the afternoon are baked for the next morning.</p></address>
+    </div>
+    <div class="footer__legal"><p class="footer__company">Brindle and Rye Bakery Ltd, registered in England, company 08123345</p><ul class="footer__policies" role="list"><li><a data-element="link" data-form="underline" href="#privacy">Privacy</a></li><li><a data-element="link" data-form="underline" href="#cookies">Cookies</a></li><li><a data-element="link" data-form="underline" href="#accessibility">Accessibility</a></li></ul><a data-element="back-to-top" data-form="link" data-size="m" href="#top"><span data-part="mark" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M8 13V3.5M3.75 7.5 8 3.25l4.25 4.25"/></svg></span><span data-part="text">Back to the top</span></a></div>
+  </footer>
+</section>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing = false;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing, "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing: easing || "ease-out" });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by === "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines[lines.length - 1].push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by === "line" || by === "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  for (const k of Object.keys(props)) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id === "lz-spring") a.cancel();
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5 && Math.abs(d.sx - 1) < 0.01 && Math.abs(d.sy - 1) < 0.01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, 0.5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition === "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName === n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id === "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b !== el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType === "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop = null;
+  let chosen = prefersStill();
+  const held = { pointer: false, focus: false };
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// Back to top: taken, the page scrolls to the target of the link smoothly (instantly under reduced motion or the
+// still axis), the address takes its fragment as a jump would, and focus moves to the target (which gets
+// tabindex="-1" when it cannot take focus), so a keyboard user lands where a sighted user lands. "#top" with no
+// element of that id is the top of the document: focus then goes to the first stop of the page. A link to anything
+// else is left to the browser.
+{
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled], [type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const still = () =>
+    typeof window.lazuliMotion?.prefersStill === "function"
+      ? window.lazuliMotion.prefersStill()
+      : document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const root of document.querySelectorAll('[data-element="back-to-top"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    root.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (root.origin !== location.origin || root.pathname !== location.pathname || root.search !== location.search) return;
+      const id = decodeURIComponent(root.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (!target && id.toLowerCase() !== "top") return;
+      e.preventDefault();
+      const behavior = still() ? "instant" : "smooth";
+      if (target) target.scrollIntoView({ behavior, block: "start" });
+      else scrollTo({ top: 0, behavior });
+      if (location.hash !== root.hash) history.pushState(null, "", root.hash);
+      const to = target ?? [...document.querySelectorAll(FOCUSABLE)].find((el) => el.checkVisibility());
+      if (!to) return;
+      if (to === target && !to.matches(FOCUSABLE)) to.setAttribute("tabindex", "-1");
+      to.focus({ preventScroll: true });
+    });
+  }
+}
+</script>
+</main>
+</body>
+</html>

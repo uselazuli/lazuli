@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm main beside aside</title>
+<!-- body > a header, the main with an aside beside it, a footer. The main and the aside share their rows; the main
+     is the tallest, so its three bands are the beats between the header and the footer. -->
+<style>
+  html, body { margin: 0; }
+  body { display: grid; grid-template-columns: 1fr 240px; font-family: monospace; font-size: 16px; line-height: 20px; }
+  p { margin: 0; }
+  .top, .foot { grid-column: 1 / -1; height: 120px; }
+  .side { align-self: start; }
+  .b { height: 100vh; }
+</style></head>
+<body>
+<header class="top"><p>Brand</p></header>
+<main><section class="b b1"><p>One.</p></section><section class="b b2"><p>Two.</p></section><section class="b b3"><p>Three.</p></section></main>
+<aside class="side"><p>Related.</p></aside>
+<footer class="foot"><p>Footer.</p></footer>
+</body></html>

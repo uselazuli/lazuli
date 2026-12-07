@@ -1,0 +1,494 @@
+/* Date field. The well of the inputs family (see text-field.css) around a real <input type="date">: the browser's own
+   date entry, the date in the look's numerals, the empty date quieter. With the script, a calendar key at the end of
+   the well opens the calendar: a floating sheet of the look (paper, the look's line and elevation, radius-m with the
+   cut) with the month in the display voice and the year in the look's numerals, the two month keys
+   at its end, and the days as a diary page: weekday heads in the label voice, today a short ink line under its
+   figure, the chosen day in the ink with the paper for its figure and an action bar at its foot, a day that cannot
+   be taken struck through with one hairline. The sheet drops in; date-field.js slides the days on a month change.
+   Form: calendar. */
+[data-element="date-field"] {
+  --field-h: var(--lz-control-h);
+  --field-pad: calc(var(--field-h) * 0.3);
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="date-field"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="date-field"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="date-field"] [data-part="label"] {
+  display: block;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The well. Its edges read --field-edge and --field-rule, so a state changes the frame by changing those two. */
+[data-element="date-field"] [data-part="box"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--field-h);
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--field-rule);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  cursor: text;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="date-field"] [data-part="box"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--field-h) / 2));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="date-field"]:dir(rtl) [data-part="box"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="date-field"] [data-part="input"] {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+  margin: 0;
+  padding: 0 var(--field-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration-line: none;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
+  outline: none;
+}
+[data-element="date-field"] [data-part="input"]::placeholder {
+  color: transparent;
+}
+
+/* Hover: the frame steps toward the ink (not on an invalid field: its alert frame stays). */
+[data-element="date-field"] [data-part="box"]:hover:not(:has(> [data-part="input"]:is(:focus, :disabled, [readonly]))):not(:has(> [aria-invalid="true"])) {
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --field-rule: var(--lz-ink);
+}
+/* Focus: the well lifts to the paper, the frame goes to the ink, the writing line is drawn. */
+[data-element="date-field"] [data-part="box"]:has(> [data-part="input"]:focus) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --field-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="date-field"] [data-part="box"]:has(> [data-part="input"]:focus)::after,
+[data-element="date-field"] [data-part="box"]:has(> [aria-invalid="true"])::after {
+  scale: 1 1;
+}
+
+/* Invalid: a heavy start edge (the padding gives back what the edge takes), the frame in the action color, a faint
+   wash, and a wavy line under the value. The words are the field message's. */
+[data-element="date-field"] [data-part="box"]:has(> [aria-invalid="true"]) {
+  --field-edge: var(--field-alert);
+  --field-rule: var(--field-alert);
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+[data-element="date-field"] [data-part="box"]:has(> [aria-invalid="true"]) > :is([data-part="input"], [data-part="label"]) {
+  padding-inline-start: calc(var(--field-pad) - var(--lz-border-w) * 3);
+}
+[data-element="date-field"] [data-part="input"][aria-invalid="true"] {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--lz-action);
+}
+
+/* Disabled: a dashed frame with no well, the label and the value at 45%. */
+[data-element="date-field"]:has([data-part="input"]:disabled) [data-part="label"],
+[data-element="date-field"] [data-part="input"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="date-field"] [data-part="box"]:has(> [data-part="input"]:disabled) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-element="date-field"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+/* Read-only: no frame and no well, only the writing line, dotted: the value reads as printed. A lone line has no
+   corner to round or cut. */
+[data-element="date-field"] [data-part="box"]:has(> [data-part="input"][readonly]) {
+  --field-edge: transparent;
+  --field-rule: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+  border-block-end-style: dotted;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* The cut shape where corner-shape is missing: the well is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="date-field"] [data-part="box"]:not(:has(> [data-part="input"][readonly])) {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+
+/* The label over the well, a short step apart. */
+[data-element="date-field"] > [data-part="label"] {
+  margin-block-end: calc(var(--lz-space) * 0.4);
+}
+/* The date in the look's numerals; while it is empty (data-empty, written by the script) the day, month and year
+   placeholders are quieter than a date. */
+[data-element="date-field"] [data-part="input"] {
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="date-field"] [data-part="input"]::-webkit-datetime-edit {
+  padding: 0;
+}
+[data-element="date-field"][data-empty] [data-part="input"]:not(:focus) {
+  color: color-mix(in oklab, var(--lz-ink) 68%, var(--lz-paper));
+}
+/* With the script, the calendar key stands for the browser's picker icon. */
+[data-element="date-field"][data-lz-ready] [data-part="input"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* The calendar key: a square at the end of the well, at least 24 px. With no script it could do nothing, so it is
+   not shown and the browser's own picker stays. */
+[data-element="date-field"][data-form="calendar"] [data-part="open"] {
+  --key: max(1.5rem, calc(var(--field-h) - var(--lz-border-w) * 3 - 0.5rem));
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--key);
+  block-size: var(--key);
+  margin: 0 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  cursor: pointer;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="date-field"]:not([data-lz-ready]) [data-part="open"] {
+  display: none;
+}
+[data-element="date-field"] [data-part="open"] > svg {
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--lz-border-w) * 1.5 + 0.75px);
+  stroke-linejoin: round;
+}
+[data-element="date-field"] [data-part="open"] [data-part="day-mark"] {
+  fill: currentColor;
+  stroke: none;
+}
+[data-element="date-field"] [data-part="open"]:hover:not(:disabled) {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+/* Pressed and open: the key sinks into the ink step past hover (on a dark ground the ink is light, so it reads
+   lighter, as in the button). */
+[data-element="date-field"] [data-part="open"]:active:not(:disabled),
+[data-element="date-field"][data-state="open"] [data-part="open"] {
+  background-color: color-mix(in oklab, var(--lz-surface-2), var(--lz-ink) 22%);
+  color: var(--lz-ink);
+}
+[data-element="date-field"] [data-part="open"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+[data-element="date-field"] [data-part="open"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 40%, var(--lz-paper));
+  cursor: not-allowed;
+}
+[data-element="date-field"]:has([data-part="input"][readonly]) [data-part="open"] {
+  display: none;
+}
+
+/* The calendar: a floating sheet of the look under the well, from its start edge (above it when there is no room). */
+[data-element="date-field"] > [data-part="calendar"] {
+  --day: max(1.75rem, calc(var(--field-h) * 0.82));
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - var(--lz-space));
+  margin-block-start: calc(var(--lz-space) * 0.5);
+  padding: calc(var(--lz-space) * 0.75);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: inherit;
+  overflow: hidden;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="date-field"] > [data-part="calendar"]:popover-open,
+[data-element="date-field"] > [data-part="calendar"]:not([popover], [hidden]) {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="date-field"] > [data-part="calendar"]:popover-open,
+  [data-element="date-field"] > [data-part="calendar"]:not([popover], [hidden]) {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+/* Without the popover API the closed sheet is hidden, so it takes no room and no click. */
+[data-element="date-field"] > [data-part="calendar"][hidden] {
+  display: none;
+  pointer-events: none;
+}
+@supports (anchor-name: --a) {
+  [data-element="date-field"] {
+    anchor-scope: --date-box;
+  }
+  [data-element="date-field"] [data-part="box"] {
+    anchor-name: --date-box;
+  }
+  [data-element="date-field"] > [data-part="calendar"] {
+    position-anchor: --date-box;
+    inset: auto;
+    margin: calc(var(--lz-space) * 0.5) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+/* The month row: the month and year at the start, the two keys at the end. */
+[data-element="date-field"] [data-part="head"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.25);
+  margin-block-end: calc(var(--lz-space) * 0.5);
+}
+[data-element="date-field"] [data-part="month"] {
+  flex: 1 1 auto;
+  order: -1;
+  margin: 0;
+  padding-inline-start: calc(var(--lz-space) * 0.25);
+  font-family: var(--lz-font-display);
+  font-size: 1.125em;
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="date-field"] [data-part="month-key"] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--day);
+  block-size: var(--day);
+  margin: 0;
+  padding: 0;
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="date-field"] [data-part="month-key"] > svg {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--lz-border-w) * 1.5 + 0.75px);
+  stroke-linecap: square;
+}
+[data-element="date-field"] [data-part="month-key"]:dir(rtl) > svg {
+  scale: -1 1;
+}
+[data-element="date-field"] [data-part="month-key"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="date-field"] [data-part="month-key"]:active {
+  background-color: color-mix(in oklab, var(--lz-surface-2), var(--lz-ink) 22%);
+}
+[data-element="date-field"] [data-part="month-key"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(1px, var(--lz-border-w));
+}
+
+/* The days: a diary page. */
+[data-element="date-field"] [data-part="days"] {
+  border-collapse: separate;
+  border-spacing: calc(var(--lz-space) * 0.125);
+  margin: calc(var(--lz-space) * -0.125);
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="date-field"] [data-part="days"] th {
+  padding-block-end: calc(var(--lz-space) * 0.25);
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-size: 0.75em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-align: center;
+}
+[data-element="date-field"] [data-part="days"] td {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--day);
+  block-size: var(--day);
+  padding: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  text-align: center;
+  line-height: 1;
+}
+[data-element="date-field"] [data-part="days"] td[data-date] {
+  cursor: pointer;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="date-field"] [data-part="days"] td[data-date]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="date-field"] [data-part="days"] td[data-date]:active {
+  background-color: color-mix(in oklab, var(--lz-surface-2), var(--lz-ink) 22%);
+}
+/* Today: the figure in the label weight with a short ink line under it, the writing line of the family. */
+[data-element="date-field"] [data-part="days"] td[aria-current="date"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="date-field"] [data-part="days"] td[aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 32%;
+  inset-block-end: 16%;
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: currentColor;
+}
+/* The chosen day: the ink, the paper for its figure, and a short action bar at its foot, a straight stroke set in
+   from the edge so it stays a bar on a round day too (an inset shadow would follow the curve into a crescent). */
+[data-element="date-field"] [data-part="days"] td[aria-selected="true"],
+[data-element="date-field"] [data-part="days"] td[aria-selected="true"]:hover {
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="date-field"] [data-part="days"] td[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 30%;
+  inset-block-end: 9%;
+  block-size: calc(var(--lz-border-w) * 3);
+  background-color: var(--lz-action);
+}
+/* Chosen and today: today's line rises a little, over the action bar. */
+[data-element="date-field"] [data-part="days"] td[aria-selected="true"][aria-current="date"]::after {
+  inset-block-end: 22%;
+}
+/* A day that cannot be taken: struck through with one hairline, like a crossed-out day on a paper calendar. */
+[data-element="date-field"] [data-part="days"] td[aria-disabled="true"] {
+  color: color-mix(in oklab, var(--lz-ink) 42%, var(--lz-paper));
+  background-image: linear-gradient(to top right, transparent calc(50% - var(--lz-border-w) / 2), color-mix(in oklab, var(--lz-ink) 42%, var(--lz-paper)) calc(50% - var(--lz-border-w) / 2), color-mix(in oklab, var(--lz-ink) 42%, var(--lz-paper)) calc(50% + var(--lz-border-w) / 2), transparent calc(50% + var(--lz-border-w) / 2));
+  background-position: center;
+  background-size: 58% 58%;
+  background-repeat: no-repeat;
+  cursor: not-allowed;
+}
+[data-element="date-field"] [data-part="days"] td[aria-disabled="true"]:hover {
+  background-color: transparent;
+}
+[data-element="date-field"] [data-part="days"] td:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(1px, var(--lz-border-w));
+}
+
+/* The cut shape where corner-shape is missing: the sheet, the keys and the days are squared rather than clipped
+   (a clip would cut off the sheet's edge line and its shadow at the corners, and the focus rings of the keys and
+   days, which sit outside them); a rounded max(radius, cut) would read as round, not cut. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="date-field"] > [data-part="calendar"],
+    [data-element="date-field"] :is([data-part="open"], [data-part="month-key"]),
+    [data-element="date-field"] [data-part="days"] td {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the line, the keys, the days and the sheet change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="date-field"] [data-part="box"],
+  [data-element="date-field"] [data-part="box"]::after,
+  [data-element="date-field"] [data-part="label"],
+  [data-element="date-field"] [data-part="open"],
+  [data-element="date-field"] [data-part="month-key"],
+  [data-element="date-field"] [data-part="days"] td,
+  [data-element="date-field"] > [data-part="calendar"] {
+    transition: none !important;
+  }
+}

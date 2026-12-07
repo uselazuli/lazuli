@@ -1,0 +1,157 @@
+/*
+  contact, channels first: the heading and its lede over the left of the band, then the three ways in as wide rows,
+  fastest first, each on a rule of the look's line: the way in the display face on the first four columns, who answers
+  and how soon on the next five, and the number or the address to use on the last three, set a step up so it can be
+  read from across a room. The form closes the band on a quiet surface: three fields and the button with the reply
+  promise beside it, in two columns from a laptop up. On a tablet the rows put the number under who answers; on a
+  phone each row stacks.
+*/
+[data-layout="channels-first"] .ct-ways__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ct-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="channels-first"] .ct-ways__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="channels-first"] .ct-ways__title {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ct-t3), 3.4vw, var(--ct-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="channels-first"] .ct-ways__lede {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--ct-quiet);
+  font-size: var(--ct-t1);
+  line-height: 1.45;
+}
+
+[data-layout="channels-first"] .ct-ways__list {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: var(--ct-rule) solid var(--lz-line);
+}
+
+[data-layout="channels-first"] .ct-ways__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ct-gap);
+  row-gap: calc(0.5 * var(--lz-space));
+  align-items: baseline;
+  padding-block: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  border-block-start: var(--ct-rule) solid var(--lz-line);
+}
+
+[data-layout="channels-first"] .ct-ways__row:first-child {
+  border-block-start: calc(2 * var(--ct-rule)) solid var(--lz-ink);
+}
+
+[data-layout="channels-first"] .ct-ways__name {
+  grid-column: 1 / 4;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ct-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="channels-first"] .ct-ways__who {
+  grid-column: 4 / 8;
+  max-width: 44ch;
+  margin: 0;
+  color: var(--ct-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="channels-first"] .ct-ways__reach {
+  grid-column: 8 / -1;
+  margin: 0;
+  font-size: var(--ct-t1);
+  line-height: 1.35;
+}
+
+[data-layout="channels-first"] .ct-ways__form {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ct-gap);
+  row-gap: calc(1.25 * var(--lz-space));
+  padding: clamp(calc(1.25 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  background: var(--lz-surface-1);
+  border-radius: var(--lz-radius-m);
+}
+
+[data-layout="channels-first"] .ct-ways__form-title,
+[data-layout="channels-first"] .ct-ways__form > [data-element="textarea"],
+[data-layout="channels-first"] .ct-ways__send {
+  grid-column: 1 / -1;
+}
+
+[data-layout="channels-first"] .ct-ways__form-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ct-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="channels-first"] .ct-ways__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="channels-first"] .ct-ways__promise {
+  flex: 1 1 16rem;
+  max-width: 44ch;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="channels-first"] .ct-ways__head {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="channels-first"] .ct-ways__name {
+    grid-column: 1 / 6;
+    grid-row: span 2;
+  }
+
+  [data-layout="channels-first"] .ct-ways__who,
+  [data-layout="channels-first"] .ct-ways__reach {
+    grid-column: 6 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="channels-first"] .ct-ways__name,
+  [data-layout="channels-first"] .ct-ways__who,
+  [data-layout="channels-first"] .ct-ways__reach {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  [data-layout="channels-first"] .ct-ways__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

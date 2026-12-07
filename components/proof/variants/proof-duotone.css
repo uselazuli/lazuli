@@ -1,0 +1,58 @@
+/*
+  proof-duotone (breaks CR14): every customer picture is put through one brand duotone. The picture turns gray and
+  is multiplied over the accent mixed with the paper, so its lights take a pale accent, its middle tones the accent
+  and its darks stay dark; only --lz-* tokens
+  give the color, and the same lines serve light and dark. The band ends with a link to the originals, the case
+  the rule names for this break: the treatment is the idea of the section, and the pictures as taken are one
+  click away (in the press quotes layout, through the link element).
+*/
+.proof--duotone .proof__shot {
+  isolation: isolate;
+  background: color-mix(in oklab, var(--lz-accent) 55%, var(--lz-paper));
+}
+
+.proof--duotone .proof__shot img {
+  filter: grayscale(1) contrast(1.3) brightness(1.1);
+  mix-blend-mode: multiply;
+}
+
+.proof--duotone .proof__originals {
+  grid-column: 4 / -1;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proof--duotone .proof__originals a:not([data-element]) {
+  color: inherit;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.25em;
+}
+
+.proof--duotone .proof__originals a:not([data-element]):hover {
+  text-decoration-color: currentColor;
+}
+
+.proof--duotone .proof__originals a:not([data-element]):active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  text-decoration-thickness: 0.25rem;
+}
+
+.proof--duotone .proof__originals a:not([data-element]):focus-visible {
+  outline: 0.1875rem solid var(--lz-ink);
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 64rem) {
+  .proof--duotone .proof__originals {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .proof--duotone .proof__originals {
+    margin-top: calc(2 * var(--lz-space));
+  }
+}

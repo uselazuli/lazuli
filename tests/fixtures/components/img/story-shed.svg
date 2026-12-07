@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>The boat shed on the river with its doors open and a half-planked hull on the slipway inside</title>
+<rect width="1200" height="800" fill="#dfe6e8"/>
+<rect y="620" width="1200" height="180" fill="#7f9fae"/>
+<path d="M220 620 L220 300 L600 120 L980 300 L980 620 Z" fill="#8a5a3c"/>
+<rect x="380" y="330" width="440" height="290" fill="#2b211a"/>
+<path d="M420 560 Q600 640 780 560 L760 520 L440 520 Z" fill="#c9a36b"/>
+<path d="M440 520 Q600 470 760 520" stroke="#c9a36b" stroke-width="10" fill="none"/>
+<path d="M470 540 Q600 500 730 540 M500 500 L500 560 M560 488 L560 570 M620 488 L620 574 M680 494 L680 566" stroke="#a67c45" stroke-width="8" fill="none"/>
+<path d="M480 620 L720 620 L760 800 L440 800 Z" fill="#5d4a3a"/>
+</svg>

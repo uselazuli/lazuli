@@ -1,0 +1,252 @@
+/*
+  how-it-works: the steps as one ordered list of ruled rows, read in the order the person meets them. The heading,
+  the lede, the one action and the price take the first five of twelve columns; the list takes the other seven. Each
+  row reads across on one rule of the look's line: the step's number large in the display face, in an ink a step
+  quieter so it orders the rows without outranking the action; when it happens in the label voice, what the person
+  does as the row's heading and how in a sentence under it; and, apart in its own column behind a rule, what they get
+  from it under its label. The rows are rules, never cards or circles, and the list closes on a heavy rule with the
+  whole time door to door. Type steps on the look's scale (t1 to t5 from 1rem). On a tablet the heading runs over the
+  list; on a phone each row stacks, the number beside when it happens and what they get under a rule of its own.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="how-it-works"] {
+  --hiw-t1: calc(1rem * var(--lz-scale));
+  --hiw-t2: calc(var(--hiw-t1) * var(--lz-scale));
+  --hiw-t3: calc(var(--hiw-t2) * var(--lz-scale));
+  --hiw-t4: calc(var(--hiw-t3) * var(--lz-scale));
+  --hiw-t5: calc(var(--hiw-t4) * var(--lz-scale));
+  --hiw-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --hiw-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --hiw-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--hiw-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  /* Any text, labels and times included, breaks inside a long word before it runs out of its box. */
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="how-it-works"] *,
+section[data-piece="how-it-works"] *::before,
+section[data-piece="how-it-works"] *::after {
+  box-sizing: border-box;
+}
+
+.hiw__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--hiw-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hiw__head {
+  grid-column: 1 / 6;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.hiw__title {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--hiw-t3), 3vw, var(--hiw-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hiw__lede {
+  max-width: min(100%, 38ch);
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The action fills its column, up to 32rem; the headline stays at full ink and weight beside it. */
+.hiw__act {
+  justify-self: stretch;
+  max-width: min(100%, 32rem);
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+.hiw__act > [data-element="button"] {
+  inline-size: 100%;
+}
+
+.hiw__price {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--hiw-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.hiw__path {
+  grid-column: 6 / -1;
+  min-width: 0;
+}
+
+.hiw__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: hiw-step;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+/* A row: the number, then what the person does and how, then what they get, apart behind a rule. */
+.hiw__step {
+  counter-increment: hiw-step;
+  display: grid;
+  grid-template-columns: calc(1.4 * var(--hiw-t3)) minmax(0, 1fr) minmax(0, 15rem);
+  grid-template-areas:
+    "num when get"
+    "num do get"
+    "num how get";
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--hiw-gap);
+  padding-block: calc(1.25 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+.hiw__step::before {
+  content: counter(hiw-step);
+  grid-area: num;
+  color: var(--hiw-quiet);
+  font-family: var(--lz-font-display);
+  font-size: var(--hiw-t3);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+.hiw__when {
+  grid-area: when;
+  margin: 0 0 calc(0.25 * var(--lz-space));
+  color: var(--hiw-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.hiw__do {
+  grid-area: do;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--hiw-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hiw__how {
+  grid-area: how;
+  max-width: 44ch;
+  margin: calc(0.375 * var(--lz-space)) 0 0;
+  color: var(--hiw-quiet);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.hiw__get {
+  grid-area: get;
+  align-self: start;
+  margin: 0;
+  padding-inline-start: var(--hiw-gap);
+  border-inline-start: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.hiw__get-label {
+  display: block;
+  margin-bottom: calc(0.25 * var(--lz-space));
+  color: var(--hiw-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.hiw__total {
+  margin: 0;
+  padding-block-start: calc(1.25 * var(--lz-space));
+  padding-inline-start: calc(1.4 * var(--hiw-t3) + var(--hiw-gap));
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--hiw-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The steps run off the bottom of the list into the total, so the last row keeps no rule of its own. */
+.hiw__step:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 64rem) {
+  .hiw__head,
+  .hiw__path {
+    grid-column: 1 / -1;
+  }
+
+  .hiw__title {
+    max-width: 22ch;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hiw__step {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "num when"
+      "do do"
+      "how how"
+      "get get";
+    grid-template-rows: auto;
+    align-items: baseline;
+    column-gap: calc(0.75 * var(--lz-space));
+  }
+
+  .hiw__step::before {
+    font-size: var(--hiw-t2);
+  }
+
+  .hiw__when {
+    margin-bottom: calc(0.5 * var(--lz-space));
+  }
+
+  .hiw__get {
+    margin-top: var(--lz-space);
+    padding-inline-start: var(--lz-space);
+  }
+
+  .hiw__total {
+    padding-inline-start: 0;
+  }
+}

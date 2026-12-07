@@ -1,0 +1,22 @@
+<!-- gallery, immersive scroll: the heading opens the band, then each piece fills the width of the screen and most of its height, one after another as the page scrolls, with its name and what was done under it. Each picture is the parallax layer element: it drifts a little slower than the page while it crosses the view, by scroll-driven CSS, so the page scrolls as it always does; under reduced motion, the still look or a browser with no scroll timelines it stands at rest. Pictures are shown as drawn. The line before the closing note shows only when the list is empty. -->
+<section data-piece="gallery" data-layout="immersive-scroll" class="gallery gallery-deep" aria-labelledby="gallery-deep-title">
+  <div class="gallery-deep__frame">
+    <div class="gallery-deep__head">
+      <p class="gallery-deep__eyebrow">{{eyebrow}}</p>
+      <h2 class="gallery-deep__title" id="gallery-deep-title">{{headline}}</h2>
+      <p class="gallery-deep__lede">{{lede}}</p>
+    </div>
+    <ol class="gallery-deep__works">
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-1-src}}" alt="{{work-1-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-1-name}}</span> <span class="gallery-deep__done">{{work-1-done}}</span></figcaption></figure></li>
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-2-src}}" alt="{{work-2-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-2-name}}</span> <span class="gallery-deep__done">{{work-2-done}}</span></figcaption></figure></li>
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-3-src}}" alt="{{work-3-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-3-name}}</span> <span class="gallery-deep__done">{{work-3-done}}</span></figcaption></figure></li>
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-4-src}}" alt="{{work-4-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-4-name}}</span> <span class="gallery-deep__done">{{work-4-done}}</span></figcaption></figure></li>
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-5-src}}" alt="{{work-5-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-5-name}}</span> <span class="gallery-deep__done">{{work-5-done}}</span></figcaption></figure></li>
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-6-src}}" alt="{{work-6-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-6-name}}</span> <span class="gallery-deep__done">{{work-6-done}}</span></figcaption></figure></li>
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-7-src}}" alt="{{work-7-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-7-name}}</span> <span class="gallery-deep__done">{{work-7-done}}</span></figcaption></figure></li>
+      <li class="gallery-deep__work"><figure data-element="parallax-layer" data-form="frame"><div data-part="frame"><img data-part="layer" src="{{work-8-src}}" alt="{{work-8-alt}}" decoding="async"></div><figcaption data-part="caption"><span class="gallery-deep__name">{{work-8-name}}</span> <span class="gallery-deep__done">{{work-8-done}}</span></figcaption></figure></li>
+    </ol>
+    <p class="gallery-deep__empty">{{empty-note}}</p>
+    <p class="gallery-deep__foot">{{foot}}</p>
+  </div>
+</section>

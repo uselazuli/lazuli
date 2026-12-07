@@ -1,0 +1,192 @@
+/* Marquee. A band that runs, between two rules of the look's line, with its edges cut clean (never faded). The
+   motion runtime's marquee builds the loop inside the belt and puts its pause control at the start of the band
+   (WCAG 2.2.2): a soft button with the mark of what a press does and its word. The loop pauses while the pointer is
+   over the band or focus is inside it; under reduced motion or the still axis it starts paused and the items wrap in
+   rows, so all of it reads standing still. With no script the items wrap the same way. Forms: logos (the kit's logo
+   tiles, small, printed in the ink of the look) and text (short lines in the display face, a small mark in the action
+   color after each). marquee.js says on the root whether the band plays (data-state). */
+[data-element="marquee"] {
+  --seam: calc(var(--lz-space) * 3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+[data-element="marquee"] [data-part="title"] {
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The band: two rules, the control, then the running view. */
+[data-element="marquee"] [data-part="belt"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 1.5);
+  min-inline-size: 0;
+  padding-block: var(--lz-space);
+  border-block: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="marquee"] [data-part="items"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lz-space) var(--seam);
+  margin: 0;
+  padding: 0;
+  padding-inline-end: calc(var(--seam) - var(--lz-space));
+  list-style: none;
+}
+[data-element="marquee"] [data-part="item"] {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The running view starts after a rule of its own, so a cut item reads as passing behind it. It scrolls sideways
+   (with no bar) instead of only clipping, so an item past its edge can be reached by hand too, not only by waiting. */
+[data-element="marquee"] .lz-marquee-view {
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+[data-element="marquee"] .lz-marquee-view::-webkit-scrollbar {
+  display: none;
+}
+
+/* The pause control the runtime adds. */
+[data-element="marquee"] .lz-marquee-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: max(1.75rem, calc(var(--lz-control-h) * 0.8));
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0 calc(var(--lz-space) * 0.875);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The mark: two bars while it plays (a press pauses), a triangle while it is paused (a press plays). */
+[data-element="marquee"] .lz-marquee-toggle::before {
+  content: "";
+  flex: none;
+  inline-size: 0.625rem;
+  block-size: 0.75rem;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 34% 100%;
+  background-position: 0 0, 100% 0;
+}
+[data-element="marquee"][data-state="paused"] .lz-marquee-toggle::before {
+  background-color: currentColor;
+  background-image: none;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+[data-element="marquee"]:dir(rtl) .lz-marquee-toggle::before {
+  scale: -1 1;
+}
+[data-element="marquee"] .lz-marquee-toggle:hover {
+  background-color: var(--lz-surface-3);
+}
+[data-element="marquee"] .lz-marquee-toggle:active {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 10%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="marquee"] .lz-marquee-toggle:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* text: short lines in the display face, a small square mark in the action color after each. */
+[data-element="marquee"][data-form="text"] [data-part="item"] {
+  gap: var(--seam);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.3;
+}
+[data-element="marquee"][data-form="text"] [data-part="item"]::after {
+  content: "";
+  flex: none;
+  inline-size: 0.3em;
+  block-size: 0.3em;
+  background-color: var(--lz-action);
+  rotate: 45deg;
+}
+[data-element="marquee"][data-form="text"] [data-part="items"] {
+  gap: var(--lz-space) var(--seam);
+}
+
+/* logos: the tiles sit close, their own ground marks each one. */
+[data-element="marquee"][data-form="logos"] [data-part="items"] {
+  --seam: calc(var(--lz-space) * 1.5);
+}
+/* Narrow: the control stands above the band, so the band keeps the whole width. */
+@media (max-width: 30rem) {
+  [data-element="marquee"] [data-part="belt"] {
+    display: grid;
+    justify-items: start;
+  }
+  [data-element="marquee"] .lz-marquee-view {
+    justify-self: stretch;
+    border-inline-start: 0;
+  }
+}
+
+/* High contrast: the control keeps an edge. */
+@media (forced-colors: active) {
+  [data-element="marquee"] .lz-marquee-toggle {
+    border-color: ButtonText;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the control is clipped to the bevel and its focus ring drawn inside. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="marquee"] .lz-marquee-toggle {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="marquee"] .lz-marquee-toggle:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the band starts paused (the runtime) and the control changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="marquee"] .lz-marquee-toggle {
+    transition: none !important;
+  }
+}

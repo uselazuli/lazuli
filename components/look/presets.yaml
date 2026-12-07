@@ -1,0 +1,58 @@
+# Named starting points: each is only a value on each of the seven axes, and any axis can be changed after it
+# with its own line under ## Look. No preset is a default for everyone.
+# Classic is the look of the Lazuli 1.1 pieces, for projects made with 1.1. Its tokens pin the numbers those
+# pieces were drawn with (read from components/<piece>/<piece>.css): they apply on each axis that keeps the
+# Classic value, and an axis line written after the preset takes the axis value instead.
+
+Atelier: { shape: crisp, depth: hairline, type: serif, density: airy, motion: calm, texture: plain, ground: light }
+Ledger: { shape: straight, depth: ruled, type: mono, density: compact, motion: mechanical, texture: grid, ground: light }
+Circuit: { shape: crisp, depth: hairline, type: mono, density: regular, motion: mechanical, texture: grid, ground: dark }
+Tactile: { shape: round, depth: pressed, type: humanist, density: regular, motion: springy, texture: plain, ground: tinted }
+Brut: { shape: straight, depth: offset, type: grotesk, density: regular, motion: mechanical, texture: plain, ground: contrast }
+Swiss: { shape: straight, depth: flat, type: grotesk, density: regular, motion: mechanical, texture: plain, ground: light }
+Press: { shape: crisp, depth: ruled, type: serif, density: compact, motion: calm, texture: halftone, ground: tinted }
+Lumen: { shape: soft, depth: glass, type: humanist, density: airy, motion: calm, texture: mesh, ground: light }
+Studio: { shape: pill, depth: layered, type: humanist, density: airy, motion: springy, texture: grain, ground: tinted }
+Signal: { shape: straight, depth: flat, type: mono, density: compact, motion: still, texture: plain, ground: contrast }
+Kinetic: { shape: soft, depth: flat, type: contrast, density: airy, motion: cinematic, texture: plain, ground: dark }
+Garden: { shape: squircle, depth: layered, type: humanist, density: airy, motion: calm, texture: grain, ground: tinted }
+
+Classic:
+  shape: crisp
+  depth: ruled
+  type: serif
+  density: regular
+  motion: still
+  texture: plain
+  ground: light
+  tokens:
+    # The action buttons: border-radius 0.25rem; nothing else in 1.1 is rounded.
+    shape:
+      --lz-radius-s: 0.25rem
+      --lz-radius-m: 0.25rem
+      --lz-radius-l: 0.25rem
+    # The rules under each band: 0.125rem in the ink at 35%, and no shadow anywhere.
+    depth:
+      --lz-border-w: 0.125rem
+      --lz-line: color-mix(in oklab, var(--lz-ink) 35%, transparent)
+      --lz-elev-1: none
+      --lz-elev-2: none
+      --lz-elev-3: none
+      --lz-inset: none
+    # A 1.333 scale from 1rem, headlines at weight 400 and -0.02em, labels as written, figures lining and tabular.
+    type:
+      # The 1.1 scale ratio (hero piece.yaml defaults.scale-ratio, every piece header); our claim, as the type axis.
+      --lz-scale: "1.333"
+      --lz-weight-display: "400"
+      --lz-weight-text: "400"
+      --lz-track-display: -0.02em
+      --lz-track-label: 0em
+      --lz-case-label: none
+      --lz-numerals: lining-nums tabular-nums
+    # A 1rem base step, the hero action 3.75rem tall, the hero lede 58ch wide.
+    density:
+      --lz-space: 1rem
+      # .hero__action min-height in 1.1 (60 px), above the AO3 floor of 24 px.
+      --lz-control-h: 3.75rem
+      # .hero__lede max-width in 1.1, within TR1 (45 to 90 characters).
+      --lz-measure: 58ch

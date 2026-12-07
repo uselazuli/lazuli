@@ -1,0 +1,195 @@
+/*
+  integrations: the tools grouped by the job they do for the business, never a wall of logos. The heading, the lede,
+  the one action and the way to ask for a missing tool take the first four of twelve columns; the groups take the
+  last seven, set in two columns that fill in turn, so a big group and a small one sit side by side without a grid of
+  equal boxes. Each group opens on a heavy rule with its job in the display face; each tool is a row: its mark on a
+  square logo tile, its name, what it does in one line, and when that happens in the label voice. On a tablet the
+  head runs over the groups; on a phone the groups run in one column.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="integrations"] {
+  --intg-t1: calc(1rem * var(--lz-scale));
+  --intg-t2: calc(var(--intg-t1) * var(--lz-scale));
+  --intg-t3: calc(var(--intg-t2) * var(--lz-scale));
+  --intg-t4: calc(var(--intg-t3) * var(--lz-scale));
+  --intg-t5: calc(var(--intg-t4) * var(--lz-scale));
+  --intg-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --intg-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --intg-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--intg-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  /* Any text, labels and times included, breaks inside a long word before it runs out of its box. */
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="integrations"] *,
+section[data-piece="integrations"] *::before,
+section[data-piece="integrations"] *::after {
+  box-sizing: border-box;
+}
+
+/* A mark beside a name is a square tile, so the rows keep one edge. */
+section[data-piece="integrations"] [data-element="logo-tile"] {
+  flex: none;
+  inline-size: var(--lt-h);
+  padding: calc(var(--lt-h) * 0.22);
+}
+
+.intg__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--intg-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.intg__head {
+  grid-column: 1 / 5;
+  display: grid;
+  align-self: start;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.intg__title {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--intg-t3), 3vw, var(--intg-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.intg__lede {
+  max-width: min(100%, 36ch);
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The action fills its column, up to 32rem; the headline stays at full ink and weight beside it. */
+.intg__act {
+  justify-self: stretch;
+  max-width: min(100%, 32rem);
+  margin: calc(0.25 * var(--lz-space)) 0 0;
+}
+
+.intg__act > [data-element="button"] {
+  inline-size: 100%;
+}
+
+.intg__ask {
+  max-width: 100%;
+  margin: 0;
+  color: var(--intg-quiet);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.intg__jobs {
+  grid-column: 6 / -1;
+  columns: 2;
+  column-gap: calc(2 * var(--intg-gap));
+  min-width: 0;
+}
+
+.intg__job {
+  break-inside: avoid;
+  margin-bottom: calc(2 * var(--lz-space));
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.intg__job-title {
+  margin: 0 0 calc(0.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--intg-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.intg__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intg__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "mark name"
+    "mark does"
+    "mark when";
+  column-gap: calc(0.875 * var(--lz-space));
+  padding-block: calc(0.875 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+.intg__item:last-child {
+  border-bottom: 0;
+}
+
+.intg__item > [data-element="logo-tile"] {
+  grid-area: mark;
+}
+
+.intg__name {
+  grid-area: name;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: clamp(550, calc(var(--lz-weight-text) + 200), 750);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.intg__does {
+  grid-area: does;
+  max-width: 42ch;
+  margin: calc(0.125 * var(--lz-space)) 0 0;
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.intg__when {
+  grid-area: when;
+  margin: calc(0.25 * var(--lz-space)) 0 0;
+  color: var(--intg-quiet);
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+@media (max-width: 64rem) {
+  .intg__head,
+  .intg__jobs {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .intg__jobs {
+    columns: 1;
+  }
+}

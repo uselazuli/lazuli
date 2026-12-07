@@ -1,0 +1,106 @@
+/* Thinking. A status (role="status") that says in words that the assistant is working and on what; the words are
+   written once and never changed, so they are not announced again (a page that wants them announced inserts the root
+   first and writes the words into it after). Beside them, a small drawing of a short paragraph of a draft: two full
+   lines and a shorter last one, so at rest it reads as text, not as a sort or filter mark. While thinking.js runs it
+   (data-moving on the root), the lines are drawn again one after another, each pulled back and written out to its
+   length, the last one in the action color like the pen's current line; the
+   script stops it on a whole cycle at or before 4.8 s, under the five seconds of WCAG 2.2.2, and each cycle ends in
+   the resting pose, so the stop does not jump. The resting pose is the still form: what JavaScript off, reduced
+   motion and the still motion look show, complete on its own. One cycle is four steps of --lz-dur-3, each line eased
+   by --lz-ease-in-out, so the look's motion personality is the movement.
+   Sizes s, m, l set the text and, with it, the drawing (em). */
+[data-element="thinking"] {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  max-inline-size: min(100%, var(--lz-measure));
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="thinking"][hidden] {
+  display: none;
+}
+[data-element="thinking"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="thinking"][data-size="l"] {
+  font-size: 1.125rem;
+}
+[data-element="thinking"][data-form="inline"] > [data-part="draft"] {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: 0.07em;
+  overflow: visible;
+}
+[data-element="thinking"] [data-part="line"] {
+  fill: color-mix(in oklab, var(--lz-ink) 55%, var(--lz-paper));
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+[data-element="thinking"]:dir(rtl) [data-part="draft"] {
+  scale: -1 1;
+}
+[data-element="thinking"] [data-part="line"]:last-child {
+  fill: var(--lz-action);
+}
+[data-element="thinking"] > [data-part="words"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="thinking"] [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="thinking"] [data-part="detail"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+/* A full stop read by assistive technology between the two parts, not drawn: the words are seen as two, heard as two
+   sentences. It stays in the line of text (no size, never taken out of the flow), so no stray space is read
+   before it. */
+[data-element="thinking"] [data-part="stop"] {
+  font-size: 0;
+}
+[data-element="thinking"] [data-part="label"]::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.25em;
+}
+
+/* Each line is written again in its own quarter of the cycle and stands at its length for the rest of it. */
+[data-element="thinking"][data-moving] [data-part="line"] {
+  animation: thinking-line-1 calc(var(--lz-dur-3) * 4) var(--lz-ease-in-out) infinite;
+}
+[data-element="thinking"][data-moving] [data-part="line"]:nth-child(2) {
+  animation-name: thinking-line-2;
+}
+[data-element="thinking"][data-moving] [data-part="line"]:nth-child(3) {
+  animation-name: thinking-line-3;
+}
+@keyframes thinking-line-1 {
+  from, 40%, to { scale: 1 1; }
+  15% { scale: 0.3 1; }
+}
+@keyframes thinking-line-2 {
+  from, 25%, 65%, to { scale: 1 1; }
+  40% { scale: 0.3 1; }
+}
+@keyframes thinking-line-3 {
+  from, 50%, 90%, to { scale: 1 1; }
+  65% { scale: 0.3 1; }
+}
+
+/* Reduced motion: nothing moves, even if a project sets data-moving itself; the resting pose shows. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="thinking"] [data-part="line"] {
+    animation: none !important;
+  }
+}
+:root[data-lz-motion="still"] [data-element="thinking"] [data-part="line"] {
+  animation: none;
+}

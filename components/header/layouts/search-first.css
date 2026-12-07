@@ -1,0 +1,195 @@
+/*
+  header, search-first: the search is the widest thing on the first line, between the name and the way to past
+  orders with the action, so finding one thing is the first move the header offers. Under that line a shelf of the
+  main departments on the first surface step, ruled above and below. The search's label stays in sight over the
+  field; its help stays for assistive technology and leaves the line, and a message about a search too short shows
+  under the field.
+  At 48rem and below the name, the past orders and the menu button share the first line, the search takes the next
+  one at full width, and with a script the shelf and the action move into the menu; with no script the shelf stays.
+*/
+[data-layout="search-first"] .header-search__bar {
+  display: grid;
+  grid-template-columns: fit-content(18rem) minmax(0, 1fr) fit-content(12rem) fit-content(16rem);
+  grid-template-areas:
+    "name search account action"
+    "shelf shelf shelf shelf";
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  margin: 0;
+  padding-block-start: calc(0.75 * var(--lz-space));
+  padding-inline: clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space)));
+}
+
+[data-layout="search-first"] .header-search__name {
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="search-first"] .header-search__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+[data-layout="search-first"] .header-search__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+[data-layout="search-first"] .header-search__name:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="search-first"] .header-search__name {
+  grid-area: name;
+}
+
+[data-layout="search-first"] [data-element="search-field"] {
+  grid-area: search;
+  justify-self: stretch;
+  max-inline-size: 44rem;
+}
+
+[data-layout="search-first"] [data-element="search-field"] > [data-element="field-message"]:not([data-state="invalid"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[data-layout="search-first"] .header-search__account {
+  grid-area: account;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="search-first"] .header-search__shelf li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="search-first"] .header-search__bar > [data-element="button"] {
+  grid-area: action;
+}
+
+[data-layout="search-first"] .header-search__bar > [data-element="mobile-menu"] {
+  grid-area: menu;
+  display: none;
+}
+
+[data-layout="search-first"] .header-search__shelf {
+  grid-area: shelf;
+  margin-block-start: calc(0.75 * var(--lz-space));
+  margin-inline: calc(-1 * clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space))));
+  padding-inline: clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space)));
+  border-block: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="search-first"] .header-search__shelf ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="search-first"] .header-search__shelf a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--lz-control-h);
+  color: var(--lz-ink);
+  text-decoration: none;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="search-first"] .header-search__shelf a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(50% - 0.95em);
+  block-size: max(1px, var(--lz-border-w));
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="search-first"] .header-search__shelf a:hover::after {
+  opacity: 1;
+}
+
+[data-layout="search-first"] .header-search__shelf a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+[data-layout="search-first"] .header-search__shelf a[aria-current="page"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="search-first"] .header-search__shelf a[aria-current="page"]:hover {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+
+[data-layout="search-first"] .header-search__shelf a[aria-current="page"]::after {
+  block-size: calc(3 * max(1px, var(--lz-border-w)));
+  opacity: 1;
+}
+
+[data-layout="search-first"] .header-search__shelf a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@media (max-width: 48rem) {
+  [data-layout="search-first"] .header-search__bar {
+    grid-template-columns: minmax(0, 1fr) fit-content(40%) max-content;
+    grid-template-areas:
+      "name account menu"
+      "search search search"
+      "action action action"
+      "shelf shelf shelf";
+    row-gap: calc(0.5 * var(--lz-space));
+    column-gap: var(--lz-space);
+  }
+
+  [data-layout="search-first"] .header-search__name {
+    font-size: calc(1rem * var(--lz-scale));
+  }
+
+  [data-layout="search-first"] .header-search__bar > [data-element="button"] {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 48rem) and (scripting: enabled) {
+  [data-layout="search-first"] .header-search__bar {
+    grid-template-areas:
+      "name account menu"
+      "search search search";
+    padding-block-end: calc(0.75 * var(--lz-space));
+    border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  }
+
+  [data-layout="search-first"] .header-search__bar > [data-element="mobile-menu"] {
+    display: block;
+  }
+
+  [data-layout="search-first"] .header-search__bar > [data-element="button"],
+  [data-layout="search-first"] .header-search__shelf {
+    display: none;
+  }
+}

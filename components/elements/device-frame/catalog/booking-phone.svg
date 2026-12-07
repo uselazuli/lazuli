@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" role="img" aria-label="The booking page of a bicycle workshop on a phone, with a heading, a row of free days and a book button, drawn in flat shapes">
+  <rect width="390" height="844" fill="#f3efe7"/>
+  <rect width="390" height="96" fill="#1f2a33"/>
+  <rect x="24" y="52" width="150" height="20" fill="#f3efe7"/>
+  <g fill="#f3efe7"><rect x="326" y="50" width="40" height="5"/><rect x="326" y="60" width="40" height="5"/><rect x="326" y="70" width="40" height="5"/></g>
+  <rect x="24" y="132" width="320" height="40" fill="#1f2a33"/>
+  <rect x="24" y="182" width="240" height="40" fill="#1f2a33"/>
+  <g fill="#6b7782"><rect x="24" y="246" width="330" height="12"/><rect x="24" y="268" width="300" height="12"/><rect x="24" y="290" width="200" height="12"/></g>
+  <rect x="24" y="336" width="342" height="250" fill="#ffffff"/>
+  <g fill="#cfc6b6"><rect x="40" y="370" width="66" height="60"/><rect x="118" y="370" width="66" height="60"/><rect x="274" y="370" width="66" height="60"/><rect x="40" y="446" width="66" height="60"/><rect x="196" y="446" width="66" height="60"/><rect x="274" y="446" width="66" height="60"/></g>
+  <rect x="196" y="370" width="66" height="60" fill="#2f6f8f"/>
+  <rect x="118" y="446" width="66" height="60" fill="#2f6f8f"/>
+  <rect x="40" y="530" width="200" height="12" fill="#6b7782"/>
+  <rect x="24" y="616" width="342" height="56" fill="#d2552f"/>
+  <rect x="24" y="704" width="342" height="110" fill="#e4ddd0"/>
+</svg>

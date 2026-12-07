@@ -1,0 +1,17 @@
+# STUB RULES for scripts/run-measurer.mjs and tests/measure-coherence.test.mjs. Not kit data: they only
+# point at the two coherence ids while the ui area has no rules for them. maxLooks 3 equals the kit value
+# fixed before any page was measured (our claim: one main, one secondary and one quiet look
+# per kind); the kit rule arrives with rules/ui/ and carries its hypothesis id (H14).
+- id: STUB-C1
+  name: Stub same component across screens
+  area: ui
+  measure: coherence.same-component
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C2
+  name: Stub variants per kind
+  area: ui
+  measure: coherence.variants
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxLooks: 3 }

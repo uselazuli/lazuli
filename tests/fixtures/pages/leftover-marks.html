@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Leftover marks</title>
+<!-- A finished page that still carries option marks: the hero title is marked data-block (50 px) and the
+     offer heading is not (64 px). Read as a page, the offer section holds the largest type; read as an
+     option sheet only the marked hero would count. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  h1, h2, p { margin: 0; }
+  section { height: 100vh; padding: 40px 64px; box-sizing: border-box; }
+  h1 { font-size: 50px; line-height: 60px; }
+  h2 { font-size: 64px; line-height: 72px; }
+</style></head>
+<body>
+<section class="hero"><h1 data-block="title">Hero heading</h1><p data-block="text">Short copy under the hero heading.</p></section>
+<section class="mid"><p>A middle section with one line of body copy.</p></section>
+<section class="offer"><h2>Offer heading</h2><p>One line of copy under the offer.</p></section>
+</body></html>

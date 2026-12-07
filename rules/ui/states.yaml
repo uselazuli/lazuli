@@ -1,0 +1,257 @@
+# Component states and the system. Every component is designed in each state it can be in,
+# and the same component looks the same on every screen of one product. The CLI renders
+# the default page only: hover, focus, pressed, disabled and invalid can be read from it, while
+# loading, empty, error and success need app data, so the agent stages them and the reviewer judges them.
+
+- id: US1
+  name: The default state is the base look, built from tokens
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Design the default (enabled, at rest) look of each component first, from the project's tokens for color, type, radius and spacing. Every other state starts from it and changes only a few properties (a background, a border, a text color), so the component stays recognizable in all of them.
+  why: >-
+    When states are swaps of a few tokens on one base, the person reads them as the same control changing, not as a different control; states drawn one by one drift apart and the component loses its identity.
+  origin: source
+  source: >-
+    Carbon Design System, Button style, https://carbondesignsystem.com/components/button/style/ (sections "interactive state color" per variant, opened 2026-11-25): the base tokens give the enabled look, and hover, focus, active and disabled each swap a few tokens of it (a background token, a focus border, the label and icon tokens). That this keeps the control recognizable and that states drawn one by one drift apart is our claim.
+  when_to_break: >-
+    A component whose state is its whole message (a toggle that flips from off to on, a selected tab) may change more than a few properties, declared with break-a-rule first.
+  break_effect: >-
+    The change itself becomes the signal, so the person notices the switch at once, at the cost of the two looks reading less clearly as one component.
+  test: >-
+    The reviewer checks that the default look uses the project's tokens and that each other state differs from it in a few properties only. check-design reports the forced hover and pressed looks against the default on the rendered page.
+  example: >-
+    A button whose default uses the brand color token and the medium radius token; hover darkens only the background token, and every other property stays.
+  counterexample: >-
+    A hover look with a new radius, a new font weight, a shadow and a different color, so the button seems to turn into another control under the pointer.
+
+- id: US2
+  name: Hover answers the pointer without losing contrast
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Give every control a hover look that changes something visible on the control itself, and keep the hovered look within the contrast minimums of RV2. Do not carry meaning only in hover: anything the person needs must also be there without a pointer.
+  why: >-
+    Hover tells a pointer user that the thing under the cursor responds before they commit; touch and keyboard users never see it, so it can confirm but never inform.
+  origin: source
+  source: >-
+    W3C, Understanding SC 1.4.11 Non-text Contrast, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (section on hover, opened 2026-11-25): author hover styles are supplemental and need no 3:1 ratio, but a hover effect must not make the component lose contrast against adjacent colors. Carbon Design System, Button style, https://carbondesignsystem.com/components/button/style/ (sections "interactive state color", opened 2026-11-25): every button variant has a hover token. That every control needs a visible hover, that touch and keyboard users never see it, and that meaning must not live only in hover are our claim.
+  when_to_break: >-
+    A dense list where every row is a control (a table, a file list) may hover the row instead of each control in it, declared with break-a-rule first.
+  break_effect: >-
+    The screen stays calm under a moving pointer, and the row becomes the unit the person acts on.
+  test: >-
+    check-design forces :hover on the rendered controls and lists those whose look did not change (UR9 reads the result). The reviewer checks that a hover made by a script or styled on a parent works by pointing at it.
+  example: >-
+    A link that gains an underline and a button whose background darkens one step under the pointer.
+  counterexample: >-
+    A button that looks exactly the same under the pointer, or one whose label fades to the background color on hover.
+
+- id: US3
+  name: Focus looks like the brand and differs from hover
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    The norm that keyboard focus is visible is AO1 (a11y.focus-visible), checked by the accessibility area; this rule adds the design part. Draw the focus indicator from the brand (its color token, its line weight, its radius), keep it within the contrast minimum RV2 gives interface components, and make it differ from the hover look, so a person moving with the keyboard and a pointer at once can tell which control is focused.
+  why: >-
+    A focus ring that looks like the brand reads as designed rather than as a browser default left behind, and one that differs from hover keeps two different facts (where the keyboard is, where the pointer is) from merging into one signal.
+  origin: source
+  source: >-
+    Carbon Design System, Button style, https://carbondesignsystem.com/components/button/style/ (sections "interactive state color", opened 2026-11-25): focus adds a focus border token with an inset on most variants, while hover swaps the background token, so the two states use different properties. W3C, Understanding SC 1.4.11 Non-text Contrast, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (section on focus visible, opened 2026-11-25): a focus indicator needs contrast against the adjacent background. That the indicator should come from the brand and that a focus look shared with hover merges two signals are our claim.
+  when_to_break: >-
+    A product may use the browser's own focus ring on purpose (an internal tool, a plain document), declared with break-a-rule first; AO1 still applies and is never broken.
+  break_effect: >-
+    The page feels native to the platform instead of branded, which suits tools where the person expects the system look.
+  test: >-
+    check-design runs AO1 (a11y.focus-visible) for the norm. The reviewer compares the focused look with the hover look of the same control in a capture and checks they differ and that the focus look uses brand tokens.
+  example: >-
+    A 2 px ring in the brand accent, offset from the button, while hover only darkens the fill.
+  counterexample: >-
+    The same darker fill for hover and for focus, so a keyboard user cannot tell focus from a resting pointer.
+
+- id: US4
+  name: The active (pressed) state shows the press landed
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Give every button and pressable control an active (pressed) look, distinct from hover, that appears while it is pressed: a deeper fill, an inset, a small shift. It confirms the press at the moment it happens, before any result arrives.
+  why: >-
+    The press is the moment the person commits; a visible answer at that instant tells them the control took it, which matters most when the result takes time.
+  origin: source
+  source: >-
+    Carbon Design System, Button style, https://carbondesignsystem.com/components/button/style/ (sections "interactive state color", opened 2026-11-25): primary, secondary and danger buttons swap to an active background token, distinct from the hover token. Nielsen Norman Group, "Progress Indicators Make a Slow System Less Insufferable", https://www.nngroup.com/articles/progress-indicators/ (opening section, published 2014-10-26, opened 2026-11-25): show a visual response as soon as the person acts. That this applies to every pressable control is our claim.
+  when_to_break: >-
+    A control whose result appears instantly and in place (a checkbox ticking, a switch flipping) may let the result itself be the answer, declared with break-a-rule first.
+  break_effect: >-
+    The interface feels lighter, with one change per action instead of two.
+  test: >-
+    check-design forces :active on the rendered controls and lists those whose look did not change (UR10 reads the result). The reviewer checks the pressed look differs from the hover look.
+  example: >-
+    A button whose fill goes one step darker than its hover fill while pressed.
+  counterexample: >-
+    A button with a hover color and no pressed look, so a slow click gives no sign it was taken.
+
+- id: US5
+  name: Disabled looks unavailable, stays readable, says why
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Prefer keeping a control enabled and explaining what is missing when it is used. When a control must be disabled, make it look unavailable, keep its label readable (the norm behind RV2, WCAG 1.4.3, exempts text in disabled controls from the contrast minimum; keeping it readable is our claim), and say on the page why it is disabled and what makes it available.
+  why: >-
+    A disabled control tells the person they cannot act but not why; a faded label that cannot be read hides even what the control was, so they are left guessing what to change.
+  origin: source
+  source: >-
+    GOV.UK Design System, Button, https://design-system.service.gov.uk/components/button/ (section "Disabled buttons", opened 2026-11-25): disabled buttons have poor contrast and can confuse some users, so avoid them unless research shows they help. W3C, Understanding SC 1.4.3 Contrast (Minimum), https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html (section "Inactive User Interface Components", opened 2026-11-25): text in inactive components is exempt from the contrast requirement. WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/ (section "aria-disabled state", opened 2026-11-25): a disabled element is "perceivable but disabled, so it is not editable or otherwise operable". That the label should stay readable although the norm exempts it, and that the page should say why, are our claim.
+  when_to_break: >-
+    A control that is unavailable for a reason the whole screen already states (a form step not reached yet, shown by the progress of the form) may stay disabled without its own explanation, declared with break-a-rule first.
+  break_effect: >-
+    The screen stays quieter, and the person reads the sequence of the form instead of one note per control.
+  test: >-
+    check-design compares disabled controls on the rendered page with an enabled control of the same kind and lists those that look the same as the enabled one (UR11 reads the result). The reviewer checks the label stays readable and that the page says why the control is disabled.
+  example: >-
+    A Pay button shown in a muted fill with a readable label and, beside it, the line "Accept the terms to continue".
+  counterexample: >-
+    A gray button with a label at the same gray, and nothing on the page that says what is missing.
+
+- id: US6
+  name: Loading shows that work is under way
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Design the loading state of every component that waits for data or for an action: show at once that the request was taken, say in words what is loading, and keep the control that started it from being sent twice. Mark the region that is updating as busy for assistive technology.
+  why: >-
+    A wait with no sign looks like a broken page, and a person who sees nothing happen tends to press again; words and a busy region tell both the eye and the screen reader that the page is working.
+  origin: source
+  source: >-
+    Nielsen Norman Group, "Progress Indicators Make a Slow System Less Insufferable", https://www.nngroup.com/articles/progress-indicators/ (sections on thresholds and looped animation, published 2014-10-26, opened 2026-11-25): give immediate feedback, use a progress indicator for actions longer than about 1 second, a looped one for about 2 to 10 seconds with text explaining what is loading, and a percent-done one beyond that. Carbon Design System, Button usage, https://carbondesignsystem.com/components/button/usage/ (section on loading, opened 2026-11-25): a button can show inline loading and is disabled while it runs. W3C, Understanding SC 4.1.3 Status Messages, https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html (examples, opened 2026-11-25): a busy indicator is a status message. WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/ (section "aria-busy state", opened 2026-11-25): while an element is busy, assistive technologies may ignore changes to its content. That every waiting component needs a designed loading state is our claim.
+  when_to_break: >-
+    A result that always arrives faster than the eye notices may skip the loading look, declared with break-a-rule first.
+  break_effect: >-
+    The interface feels instant, with no flash of a spinner before the content.
+  test: >-
+    Staged: the CLI cannot produce this state. The agent stages it through the app's own means (a query string, mocked data, a story, a dev flag) and checks each staged render with check-design and capture, or reports it as not checked. The reviewer judges the staged captures.
+  example: >-
+    An order list that shows "Loading your orders" with a looped indicator, and a Pay button that shows a spinner and cannot be pressed again while the payment runs.
+  counterexample: >-
+    A blank area that stays white until the data arrives, and a button that can be pressed again during the wait.
+
+- id: US7
+  name: Empty says why and offers the next step
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Design the empty state of every list, table, search and dashboard: say what would normally be here and why it is empty now (first use, no results, removed, no access), and offer one next step (add the first item, change the search). Show it only after loading has finished, never while data may still arrive.
+  why: >-
+    An empty area with no words looks like an error or a slow load; an empty state that explains and offers one action turns a dead end into the start of the task.
+  origin: source
+  source: >-
+    Nielsen Norman Group, empty states article by Kate Kaplan, https://www.nngroup.com/articles/empty-state-interface-design/ (sections "Use Empty States to Communicate System Status", "Provide Learning Cues", "Provide Direct Pathways for Key Tasks", published 2021-09-19, opened 2026-11-25): tell an empty result from an error or a slow load, do not show "no records" while loading, explain how to fill the space and give a direct way to act. Carbon Design System, Empty states pattern, https://carbondesignsystem.com/patterns/empty-states-pattern/ (sections on types and anatomy, opened 2026-11-25): first-use, user-action and error kinds; a title, a body with the next step, an optional primary action; avoid dead ends. That every list, table, search and dashboard needs one is our claim.
+  when_to_break: >-
+    A space that is empty by design and says so by its context (an inbox the person just cleared, with the count at zero) may stay quiet, declared with break-a-rule first.
+  break_effect: >-
+    The calm of the empty space becomes the reward for finishing, instead of a prompt to do more.
+  test: >-
+    Staged: the CLI cannot produce this state. The agent stages it through the app's own means (a query string, mocked data, a story, a dev flag) and checks each staged render with check-design and capture, or reports it as not checked. The reviewer judges the staged captures.
+  example: >-
+    An order list with no orders that says "No orders yet. Your orders will show here after your first purchase." and a Browse products button.
+  counterexample: >-
+    A table header with no rows under it and no words at all.
+
+- id: US8
+  name: An error names the field, what went wrong and the fix
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Design the error state of every field, form and data view: mark the field in error and place a message next to it that says what went wrong and how to fix it, in the words of its label, not with color alone (ES2). Mark the invalid field with aria-invalid only after the person has entered or submitted, and keep what they typed.
+  why: >-
+    The person fixes an error faster when the message sits next to the field and tells them what to do; a generic message or a red border alone makes them search and guess.
+  origin: source
+  source: >-
+    GOV.UK Design System, Error message, https://design-system.service.gov.uk/components/error-message/ (sections "How it works", "Be clear and concise", "Be specific", opened 2026-11-25): show the message after the question, say what went wrong and how to fix it, reuse the label wording, avoid generic messages. Nielsen Norman Group, "10 Design Guidelines for Reporting Errors in Forms", https://www.nngroup.com/articles/errors-forms-design-guidelines/ (sections on placement, inline validation and color plus icon, published 2019-02-03, opened 2026-11-25): place errors next to the field, validate when the person finishes a field, add an icon to the red. W3C, Understanding SC 3.3.1 Error Identification, https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html (section "Success Criterion", opened 2026-11-25): a detected error is identified and described in text. WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/ (section "aria-invalid state", opened 2026-11-25): set when a value fails the expected format, and do not flag an empty required field before a submit attempt. That the person's input should be kept is our claim.
+  when_to_break: >-
+    A form of one or two fields may show one message for the form instead of one per field, declared with break-a-rule first.
+  break_effect: >-
+    The screen stays compact, at the cost of the person having to work out which field the message means.
+  test: >-
+    Staged: the CLI cannot produce this state. The agent stages it through the app's own means (a query string, mocked data, a story, a dev flag) and checks each staged render with check-design and capture, or reports it as not checked. On a rendered page that already holds an invalid field, check-design compares the aria-invalid field with a valid one (UR12). The reviewer judges the message text and its place.
+  example: >-
+    An email field with a red border, an icon and the line "Enter an email address in the correct format, like name@example.com" right under it, the typed text kept.
+  counterexample: >-
+    A banner at the top that says "An error occurred" and a form emptied of what the person typed.
+
+- id: US9
+  name: Success confirms what happened
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Design the success state of every action the person waits on: say in words what was done (not only "Success"), place it where the person is looking, and expose it as a status message so assistive technology announces it without moving focus. Remove it when the person moves on.
+  why: >-
+    A confirmation that names the outcome ends the doubt the action created; a color flash or a vague word leaves the person checking whether it really worked.
+  origin: source
+  source: >-
+    GOV.UK Design System, Notification banner, https://design-system.service.gov.uk/components/notification-banner/ (sections on the success version, opened 2026-11-25): use it to confirm that something the person expected has happened, start with a plain status heading so color is not the only cue, state what was completed, remove it when the person moves to a new page. W3C, Understanding SC 4.1.3 Status Messages, https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html (section "Success Criterion", opened 2026-11-25): a message reporting the success of an action is a status message, presented without receiving focus. That every awaited action needs one and that it sits where the person is looking are our claim.
+  when_to_break: >-
+    An action whose result is plain on the screen (an item that appears in the list) may let the result be the confirmation, declared with break-a-rule first.
+  break_effect: >-
+    The interface feels direct, with the change itself as the answer.
+  test: >-
+    Staged: the CLI cannot produce this state. The agent stages it through the app's own means (a query string, mocked data, a story, a dev flag) and checks each staged render with check-design and capture, or reports it as not checked. The reviewer judges the message text and where it appears.
+  example: >-
+    After saving an address, a banner headed "Saved" with the line "Your delivery address was updated", which disappears on the next page.
+  counterexample: >-
+    The button turns green for a moment and nothing says what happened.
+
+- id: US10
+  name: One component, one look on every screen
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    A component with the same identity (the same kind and the same text, such as the "Get started" button) looks the same on every screen of one product: same color, type, radius and spacing. Two different components that share a kind and a text are told apart with a data-component attribute, because the kit cannot match them by their text.
+  why: >-
+    The person learns a component once and recognizes it everywhere; the same button with a different radius on the next screen reads as a different action or as a careless product.
+  origin: source
+  source: >-
+    Nielsen Norman Group, consistency and standards article, https://www.nngroup.com/articles/consistency-and-standards/ (section "Internal Consistency", published 2021-01-10, opened 2026-11-25): a product uses the same patterns throughout, for example one primary color for links and primary buttons, and a design system gives one source of truth for components. Identity by kind and text, and data-component as the name for two components the kit cannot match, are our claim.
+  when_to_break: >-
+    A campaign or launch screen may restyle a component on purpose for one moment, declared with break-a-rule first.
+  break_effect: >-
+    The screen stands out from the rest of the product as an event, so the person notices it is special.
+  test: >-
+    check-design run on several screens of the product compares the look of each component found on more than one of them (UR13). The reviewer checks that components the kit cannot match by text carry a data-component name.
+  example: >-
+    The "Get started" button with the same fill, radius and type on the home page and the pricing page, though the two pages write it with different class lists.
+  counterexample: >-
+    The "Get started" button rounded 8 px on the home page and 4 px on the pricing page.
+
+- id: US11
+  name: A small set of variants per kind, each logged
+  area: ui
+  moment: create
+  skill: lazuli-ui-states-and-system
+  rule: >-
+    Choose a small set of variants for each kind of component (for buttons, for example, primary, secondary and a quiet one), give each a job, and log each set as a decision with record-decision, one decision text per kind. A new look that fits none of the variants is either added to the set on purpose or replaced by one of them.
+  why: >-
+    A few variants with a clear job keep the hierarchy readable: the person sees which action leads. A new look for every screen dilutes that hierarchy until no action leads.
+  origin: source
+  source: >-
+    Carbon Design System, Button usage, https://carbondesignsystem.com/components/button/usage/ (sections on variants and emphasis, opened 2026-11-25): five button variants, primary buttons once per screen with stated exceptions, one high-emphasis button per layout, a clear hierarchy among buttons. That the set should be small, chosen per product and logged per kind is our claim.
+  when_to_break: >-
+    A product with many kinds of action (an editor, a dashboard) may need more variants, each still logged; going past the logged set is declared with break-a-rule first.
+  break_effect: >-
+    The interface can say more kinds of action, at the cost of the person learning more looks.
+  test: >-
+    check-design run on several screens counts the looks of buttons and fields (UR14). The reviewer checks the Decisions log in LAZULI.md has one entry per kind naming the variants and their jobs.
+  example: >-
+    Buttons logged as primary (filled, one per screen), secondary (outlined) and quiet (text only); fields logged as one look.
+  counterexample: >-
+    Seven button looks across five screens, none logged, each picked when the screen was built.

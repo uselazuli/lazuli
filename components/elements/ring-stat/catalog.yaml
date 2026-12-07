@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the ring stat, shown by lazuli show-catalog. label says what share is shown and
+# label-id is its id (the ring stat is a group named by it, one per ring stat on a page); value and max are plain
+# numbers, and the share of the ring drawn is value / max; figure and unit say the share as it is read (the figure in
+# the middle of the ring), and detail says it in full words with what it is out of. The ring only repeats the words.
+label-id: on-time-repairs
+label: Repairs ready on the promised day
+value: "46"
+max: "50"
+figure: "92"
+unit: "%"
+detail: 46 of 50 bikes this month, three more than in November.

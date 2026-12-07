@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clean page</title>
+<style>
+  body { margin: 0; background: #f6f4ef; color: #1c1c1c; font-family: Arial, sans-serif; }
+  h1, h2 { font-family: Georgia, serif; }
+  section { padding: 64px 80px; }
+  .hero { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: end; }
+  .hero h1 { font-size: 64px; margin: 0 0 24px; text-align: left; }
+  .btn { display: inline-block; padding: 12px 20px; background: #23399a; color: #fff; text-decoration: none; border-radius: 6px; }
+  .cards { display: flex; gap: 24px; }
+  .card { flex: 0 0 auto; padding: 24px; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+  .card:nth-child(1) { width: 380px; }
+  .card:nth-child(2) { width: 260px; }
+  .card:nth-child(3) { width: 300px; }
+  .note { padding: 20px; border: 2px solid #23399a; border-radius: 4px; width: 520px; }
+</style>
+</head>
+<body>
+  <section data-piece="hero" data-layout="split" class="hero">
+    <div>
+      <h1>Bread baked before the town wakes</h1>
+      <p>A small bakery on the corner of the market street. We open at six and close when the shelves are empty.</p>
+      <a class="btn" href="#visit" data-element="button" data-form="solid">Book a visit</a>
+    </div>
+    <svg width="420" height="300" viewBox="0 0 420 300" role="img" aria-label="A loaf drawn in two shapes"><rect width="420" height="300" fill="#e3d9c6"/><ellipse cx="210" cy="170" rx="150" ry="70" fill="#b07a3c"/></svg>
+  </section>
+  <section data-piece="proof">
+    <h2>What the street says</h2>
+    <div class="cards">
+      <div class="card" data-element="card"><p>The rye keeps for a week and tastes better on the third day.</p></div>
+      <div class="card" data-element="card"><p>Worth the early walk.</p></div>
+      <div class="card"><p>The seeded loaf sells out by nine, so come early on Saturdays.</p></div>
+    </div>
+  </section>
+  <section data-piece="cta" data-layout="quiet">
+    <div class="note"><p>Orders for the weekend close on Thursday at noon.</p></div>
+    <a class="btn" href="#order" data-element="button" data-form="solid">Order for the weekend</a>
+  </section>
+</body>
+</html>

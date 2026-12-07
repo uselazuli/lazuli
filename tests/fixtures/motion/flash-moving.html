@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flash that moves</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #808080; }
+  /* Planted: a large panel black and white every 100 ms for 1.5 s from load, sliding 24 px right while it
+     does (the inventory reads the panel's box once, after the load window, so the slide stays short). */
+  @keyframes flip { from { background: #000; } to { background: #fff; } }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(24px); } }
+  #panel { position: absolute; top: 120px; left: 40px; width: 480px; height: 420px; background: #000; }
+  #panel.on { animation: flip 200ms steps(2, jump-none) 7.5, slide 1500ms linear; }
+</style>
+</head>
+<body>
+<div id="panel"></div>
+<script>
+  addEventListener("load", () => document.getElementById("panel").classList.add("on"));
+</script>
+</body>
+</html>

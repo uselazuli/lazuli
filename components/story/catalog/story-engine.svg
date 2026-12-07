@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>A crabber of the engine years with a small wheelhouse aft and its mast and sail still standing</title>
+<rect width="1200" height="800" fill="#dfe5e6"/>
+<rect y="560" width="1200" height="240" fill="#7c9fab"/>
+<path d="M180 520 L1020 520 Q960 650 820 660 L360 660 Q230 650 180 520 Z" fill="#2f5d6b"/>
+<path d="M200 560 L1000 560 M240 600 L960 600" stroke="#00000033" stroke-width="6"/>
+<rect x="590" y="140" width="16" height="380" fill="#3b2a1e"/><path d="M606 160 L606 500 L920 500 Z" fill="#d9cfb5"/><path d="M590 200 L590 500 L340 500 Z" fill="#d9cfb5" opacity="0.85"/>
+<rect x="760" y="440" width="150" height="80" fill="#e9e4d6"/><rect x="780" y="456" width="40" height="30" fill="#7fa3b5"/><rect x="840" y="456" width="40" height="30" fill="#7fa3b5"/><rect x="860" y="400" width="16" height="40" fill="#3b2a1e"/>
+</svg>

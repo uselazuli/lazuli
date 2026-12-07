@@ -1,0 +1,78 @@
+# STUB RULES for scripts/run-measurer.mjs and the content tests (tests/measure-content.test.mjs, then the terms
+# and extreme tests). Not kit data: these rules only point at the eleven content, terms and extreme measure ids
+# while rules/content has no CR rules. The thresholds equal the values fixed before any real page was
+# measured (hypothesis cutoffs maxWords 5 and growth 1.3) and the two phrase lists of the content measure (our
+# claim, copied into CR1 and CR4). The kit's real rules (CR1 to CR11) carry the same values; a test checks
+# that they are equal.
+- id: STUB-C1
+  name: Stub generic button labels
+  area: content
+  measure: content.generic-labels
+  origin: hypothesis
+  status: hypothesis
+  threshold:
+    phrases: [submit, send, ok, okay, go, click, click here, button, enviar, submeter, ir, clique, clique aqui, botão]
+- id: STUB-C2
+  name: Stub button label length
+  area: content
+  measure: content.label-length
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxWords: 5 }
+- id: STUB-C3
+  name: Stub capitalization style
+  area: content
+  measure: content.label-case
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C4
+  name: Stub error message parts
+  area: content
+  measure: content.errors
+  origin: hypothesis
+  status: hypothesis
+  threshold:
+    phrases: [error, invalid, invalid value, invalid input, something went wrong, an error occurred, oops, try again, erro, inválido, invalido, valor inválido, campo inválido, algo deu errado, ocorreu um erro, tente novamente, ops]
+- id: STUB-C5
+  name: Stub one destination one name
+  area: content
+  measure: terms.same-target
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C6
+  name: Stub one term one spelling
+  area: content
+  measure: terms.spelling
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C7
+  name: Stub text growth
+  area: content
+  measure: extreme.growth
+  origin: hypothesis
+  status: hypothesis
+  threshold: { growth: 1.3 }
+- id: STUB-C8
+  name: Stub long Portuguese text
+  area: content
+  measure: extreme.long-text
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C9
+  name: Stub empty list
+  area: content
+  measure: extreme.empty
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C10
+  name: Stub one item
+  area: content
+  measure: extreme.one
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C11
+  name: Stub hundreds of items
+  area: content
+  measure: extreme.many
+  origin: hypothesis
+  status: hypothesis

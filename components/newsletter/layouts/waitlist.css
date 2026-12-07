@@ -1,0 +1,126 @@
+/*
+  newsletter, waitlist: what the person waits for on the first five of twelve columns (the heading, the lede, and the
+  definition list of when the first walks are, when booking opens, how many go on each and what it costs); what
+  happens next on the last six, as the ordered steps it is. Each step hangs its number in the display face in a
+  column of its own, two steps up the scale and in the quiet ink, so the sequence reads down that edge; the first
+  step holds the form, the field over the filled button. Steps sit between rules of the look's line. On a tablet the
+  steps run under the facts.
+*/
+[data-layout="waitlist"] .nl-wait__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--newsletter-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="waitlist"] .nl-wait__what {
+  grid-column: 1 / 6;
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="waitlist"] .nl-wait__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--newsletter-t3), 3vw, var(--newsletter-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="waitlist"] .nl-wait__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="waitlist"] .nl-wait__what > [data-element="definition-list"] {
+  inline-size: 100%;
+}
+
+[data-layout="waitlist"] .nl-wait__steps {
+  grid-column: 7 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: nl-wait;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  min-width: 0;
+}
+
+[data-layout="waitlist"] .nl-wait__step {
+  counter-increment: nl-wait;
+  display: grid;
+  grid-template-columns: calc(2.5 * var(--newsletter-t2)) minmax(0, 1fr);
+  column-gap: var(--newsletter-gap);
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: calc(1.5 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="waitlist"] .nl-wait__step::before {
+  content: counter(nl-wait);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  color: var(--newsletter-quiet);
+  font-family: var(--lz-font-display);
+  font-size: var(--newsletter-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="waitlist"] .nl-wait__step > * {
+  grid-column: 2;
+}
+
+[data-layout="waitlist"] .nl-wait__step-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--newsletter-t2);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+[data-layout="waitlist"] .nl-wait__step-text {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="waitlist"] .nl-wait__form {
+  display: grid;
+  row-gap: var(--lz-space);
+  justify-items: start;
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+[data-layout="waitlist"] .nl-wait__form > [data-element="text-field"] {
+  inline-size: 100%;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="waitlist"] .nl-wait__what,
+  [data-layout="waitlist"] .nl-wait__steps {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="waitlist"] .nl-wait__step {
+    grid-template-columns: calc(1.5 * var(--newsletter-t2)) minmax(0, 1fr);
+  }
+
+  [data-layout="waitlist"] .nl-wait__form > [data-element="button"] {
+    inline-size: 100%;
+  }
+}

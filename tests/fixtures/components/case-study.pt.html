@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study, pt-BR</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Case study</h1>
+<section data-piece="case-study" class="cs" aria-labelledby="case-study-title">
+<style>
+section[data-piece="case-study"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="case-study"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="case-study"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/* Definition list. The details of one thing read as a ticket: each term (in the quieter ink, with the look's label
+   case and tracking) runs into a dotted leader of the look's line that carries the eye across to what it stands
+   for, in the full ink. Every term column has the same width, so the details start on one edge and the list reads
+   down that edge as well as across; the list sits between two rules of the line, top and bottom, and the pairs are
+   not boxed. Under 24rem of width each term sits over its detail and the leader goes. Sizes s, m, l set the text. */
+[data-element="definition-list"] {
+  --dl-term: minmax(6em, 11em);
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 2));
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.5);
+  border-block: var(--lz-border-w) solid var(--lz-line);
+  container-type: inline-size;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="definition-list"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="definition-list"][data-size="l"] {
+  font-size: 1.125rem;
+}
+[data-element="definition-list"] > [data-part="pair"] {
+  display: grid;
+  grid-template-columns: var(--dl-term) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: calc(var(--lz-space) * 0.45);
+}
+[data-element="definition-list"] dt {
+  display: flex;
+  align-items: flex-end;
+  min-inline-size: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+/* The leader: from the end of the term to the detail's edge, the line pulled toward the ink so its dots hold on a
+   dark ground as on a light one. */
+[data-element="definition-list"][data-form="leaders"] dt::after {
+  content: "";
+  flex: 1 0 1.5em;
+  margin-block-end: 0.35em;
+  margin-inline: 0.5em 0.75em;
+  border-block-end: calc(max(1px, var(--lz-border-w)) * 1.5) dotted color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+}
+[data-element="definition-list"] dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+/* Narrow: the term over its detail, no leader. */
+@container (max-width: 24rem) {
+  [data-element="definition-list"] > [data-part="pair"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--lz-space) * 0.15);
+  }
+  [data-element="definition-list"][data-form="leaders"] dt::after {
+    content: none;
+  }
+}
+
+/* Image frame. A print mounted on the page: the picture is cropped into a set ratio (data-ratio: 16:9, 3:2, 4:3, 1:1
+   or 4:5; 3:2 when the value is missing or unknown) over the second surface step, so a picture still on its way never
+   leaves a hole in the page, and it carries an inner keyline in the line of the look, so a pale picture keeps its
+   edge on pale paper. The corners are the large radius with the corner shape of the look. Which part of the picture
+   the crop keeps is --image-frame-focus (an object-position, the middle by default), set on the root by the page.
+   Forms: ratios (the picture alone); caption (a caption under the picture in the text face, hung from a short tick of
+   the action color at the picture's start edge, with the credit in the label voice of the look); reveal (the caption
+   form, uncovered from its lower edge when the reader reaches it, the picture settling from a slight enlargement and
+   the caption following one stagger step later). Only a frame below the first view is ever covered, and only once its
+   script is watching it (data-state="waiting", then "shown"); with no script, at the top of the page, in print and
+   at rest the picture is whole. Reduced motion makes the reveal a short fade; the still axis leaves it out. */
+[data-element="image-frame"] {
+  --image-frame-ratio: 3 / 2;
+  --image-frame-focus: 50% 50%;
+  display: grid;
+  row-gap: calc(var(--lz-space) * 1.25);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 44rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* ratios: the picture alone, nothing under it. */
+[data-element="image-frame"][data-form="ratios"] {
+  row-gap: 0;
+}
+[data-element="image-frame"][data-ratio="16:9"] {
+  --image-frame-ratio: 16 / 9;
+}
+[data-element="image-frame"][data-ratio="4:3"] {
+  --image-frame-ratio: 4 / 3;
+}
+[data-element="image-frame"][data-ratio="1:1"] {
+  --image-frame-ratio: 1 / 1;
+}
+[data-element="image-frame"][data-ratio="4:5"] {
+  --image-frame-ratio: 4 / 5;
+}
+
+[data-element="image-frame"] > [data-part="picture"] {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--image-frame-ratio);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+[data-element="image-frame"] > [data-part="picture"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--image-frame-focus);
+}
+/* The keyline: inside the frame, over the picture, so no clip can hide it. */
+[data-element="image-frame"] > [data-part="picture"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+
+/* The caption: the tick hangs from the picture's start edge, then the text, then the credit. */
+[data-element="image-frame"] > [data-part="caption"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.375);
+  max-inline-size: var(--lz-measure);
+  padding-inline-start: calc(var(--lz-space) * 1.5);
+  position: relative;
+  font-size: 0.9375rem;
+}
+[data-element="image-frame"] > [data-part="caption"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--lz-space) * -1.25);
+  inset-inline-start: 0;
+  inline-size: calc(var(--lz-border-w) * 2);
+  block-size: calc(var(--lz-space) * 1.25 + 0.75lh);
+  background-color: var(--lz-action);
+}
+[data-element="image-frame"] [data-part="text"] {
+  color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+  text-wrap: pretty;
+}
+[data-element="image-frame"] [data-part="credit"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+/* reveal: waiting below the view, the picture file is covered from the top down to its lower edge and slightly
+   enlarged inside its frame (the frame, its ground and its keyline stay, so the room is held), and the caption is
+   out; shown, the cover lifts and the picture settles, the caption one stagger step later. */
+[data-element="image-frame"][data-form="reveal"] > [data-part="picture"] > img {
+  clip-path: inset(0 0 0 0);
+}
+/* Only the way in moves: taking the waiting state below the view is instant. */
+[data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="picture"] > img {
+  transition:
+    clip-path var(--lz-dur-3) var(--lz-ease-out),
+    scale var(--lz-dur-3) var(--lz-ease-out);
+}
+[data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="caption"] {
+  transition: opacity var(--lz-dur-3) var(--lz-ease-out) var(--lz-stagger);
+}
+[data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="picture"] > img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.06;
+}
+[data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="caption"] {
+  opacity: 0;
+}
+
+/* The cut shape where corner-shape is missing: the picture's corners are clipped to the bevel, the keyline with them
+   (it is drawn inside the clip, so it follows the cut edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="image-frame"] > [data-part="picture"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="image-frame"] > [data-part="picture"]::after {
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 100% / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 100% / var(--lz-cut) var(--lz-cut) no-repeat;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+    }
+  }
+}
+
+/* Reduced motion: no cover and no enlargement; a frame waiting below the view is only faded out, and comes in with a
+   short fade. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="picture"] > img {
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="caption"] {
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="picture"] > img {
+    clip-path: inset(0 0 0 0);
+    scale: none;
+    opacity: 0;
+  }
+}
+
+/* In print every frame is whole, whatever the script left. */
+@media print {
+  [data-element="image-frame"][data-form="reveal"] > [data-part="caption"],
+  [data-element="image-frame"][data-form="reveal"] > [data-part="picture"] > img {
+    clip-path: none !important;
+    opacity: 1 !important;
+    scale: none !important;
+  }
+}
+
+/* Quote. The words in the display face, one step up the scale, with the opening mark of the page's language hung in
+   the margin so the text keeps its edge, the mark in the action pulled toward the ink. The source sits under a rule
+   of the border weight that runs only as wide as the name: the name in weight, the role under it in a quieter ink.
+   Sizes s, m, l step the words along the type scale of the look. */
+[data-element="quote"] {
+  --quote-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  display: grid;
+  row-gap: calc(var(--lz-space) * 1);
+  box-sizing: border-box;
+  max-inline-size: calc(var(--lz-measure) + var(--quote-size) * 0.45);
+  margin: 0;
+  padding-inline-start: calc(var(--quote-size) * 0.45);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="quote"][data-size="s"] {
+  --quote-size: calc(1rem * var(--lz-scale));
+}
+[data-element="quote"][data-size="l"] {
+  --quote-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+}
+[data-element="quote"] > [data-part="text"] {
+  margin: 0;
+  quotes: auto;
+}
+[data-element="quote"] > [data-part="text"] > p {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--quote-size);
+  font-weight: clamp(300, var(--lz-weight-display), 500);
+  line-height: 1.35;
+  letter-spacing: var(--lz-track-display);
+  text-indent: -0.45em;
+  text-wrap: pretty;
+}
+/* The pull form: the opening mark hung in the margin. */
+[data-element="quote"][data-form="pull"] > [data-part="text"] > p::before {
+  content: open-quote;
+  display: inline-block;
+  inline-size: 0.45em;
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+  text-indent: 0;
+}
+[data-element="quote"] > [data-part="text"] > p::after {
+  content: close-quote;
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+}
+[data-element="quote"] > [data-part="source"] {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.15);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+[data-element="quote"] [data-part="name"] {
+  padding-block-start: calc(var(--lz-space) * 0.6);
+  border-block-start: max(2px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="quote"] [data-part="role"] {
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+}
+
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/*
+  case-study: a long read. The client's name and place in the text voice, the heading that says the outcome and the
+  lede across the first nine of twelve columns. Under them, the facts of the job stand on the first three columns as
+  a definition list, staying in sight beside the start of the story from a laptop up; the story takes columns five to
+  eleven at the look's measure: the problem, the work with its picture and caption, and what changed, each part an
+  h3 in the display face on a rule of the ink. What changed is a list of three results, each its figure in the
+  display face with lining tabular figures, what it measures beside it and its source in words in the quiet ink
+  under that. The client's words close the story as a pull quote with their name and role, then a link to the work.
+  On a tablet and a phone the facts stand over the story and scroll with the page.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="case-study"] {
+  --cs-t1: calc(1rem * var(--lz-scale));
+  --cs-t2: calc(var(--cs-t1) * var(--lz-scale));
+  --cs-t3: calc(var(--cs-t2) * var(--lz-scale));
+  --cs-t4: calc(var(--cs-t3) * var(--lz-scale));
+  --cs-t5: calc(var(--cs-t4) * var(--lz-scale));
+  --cs-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --cs-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --cs-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --cs-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--cs-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="case-study"] *,
+section[data-piece="case-study"] *::before,
+section[data-piece="case-study"] *::after {
+  box-sizing: border-box;
+}
+
+/* The source of a result is always named in words; its label is set in the label voice. */
+section[data-piece="case-study"] .cs__source-label {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.cs__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cs-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.cs__head {
+  grid-column: 1 / 10;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.cs__client {
+  margin: 0;
+  color: var(--cs-quiet);
+  font-size: 1.0625rem;
+}
+
+.cs__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cs-t3), 3.2vw, var(--cs-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.cs__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--cs-t1);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* The facts and the story are one part of the page under the head, on the same twelve columns. */
+.cs__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: inherit;
+}
+
+.cs__facts {
+  grid-column: 1 / 4;
+  align-self: start;
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+.cs__story {
+  grid-column: 5 / 12;
+  display: grid;
+  row-gap: var(--lz-space);
+  max-width: calc(var(--lz-measure) + 4rem);
+}
+
+.cs__part {
+  margin: var(--lz-space) 0 0;
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: calc(2 * var(--cs-rule)) solid var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.cs__part:first-child {
+  margin-top: 0;
+}
+
+.cs__text {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.cs__picture {
+  max-inline-size: none;
+  margin-block: calc(0.5 * var(--lz-space));
+}
+
+.cs__results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs__result {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  column-gap: var(--cs-gap);
+  row-gap: calc(0.25 * var(--lz-space));
+  align-items: baseline;
+  padding-block: calc(0.75 * var(--lz-space));
+  border-bottom: var(--cs-rule) solid var(--lz-line);
+}
+
+.cs__figure {
+  grid-row: 1 / 3;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t3);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+.cs__what {
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.cs__source {
+  margin: 0;
+  color: var(--cs-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.cs__quote {
+  margin-block: var(--lz-space);
+}
+
+.cs__next {
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  .cs__head,
+  .cs__facts,
+  .cs__story {
+    grid-column: 1 / -1;
+  }
+
+  .cs__facts {
+    position: static;
+  }
+
+  /* Once the story runs under the head, the head stays the largest type of the band. */
+  .cs__figure {
+    font-size: var(--cs-t2);
+  }
+}
+
+@media (max-width: 40rem) {
+  .cs__lede {
+    font-size: 1.0625rem;
+  }
+
+  .cs__result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs__figure {
+    grid-row: auto;
+  }
+}
+</style>
+  <div class="cs__frame">
+    <div class="cs__head">
+      <p class="cs__client">Padaria da Rua Marlow, uma rede de três lojas na cidade de Whitford</p>
+      <h2 class="cs__title" id="case-study-title">Pão encomendado na noite anterior, e uma fila mais curta às oito da manhã</h2>
+      <p class="cs__lede">A padaria vendia todos os pães que as pessoas vinham buscar enquanto a fila saía pela porta. Criamos um jeito de encomendar na noite anterior e retirar numa prateleira ao lado do caixa.</p>
+    </div>
+    <div class="cs__body">
+    <dl data-element="definition-list" data-form="leaders" data-size="m" class="cs__facts"><div data-part="pair"><dt>Cliente atendido</dt><dd>Padaria da Rua Marlow</dd></div><div data-part="pair"><dt>O que fizemos</dt><dd>Site de encomendas, etiquetas para a prateleira de retirada e um guia curto para a equipe</dd></div><div data-part="pair"><dt>Quanto tempo</dt><dd>Nove semanas de trabalho, de outubro a dezembro de 2025</dd></div><div data-part="pair"><dt>Quem fez</dt><dd>Duas designers e um desenvolvedor do nosso estúdio</dd></div></dl>
+    <div class="cs__story">
+      <h3 class="cs__part">O problema que a padaria tinha</h3>
+      <p class="cs__text">Entre 7h30 e 9h00 as lojas de Whitford faziam um terço das vendas do dia, com um único caixa funcionando em cada uma. A fila chegava a onze minutos, e quem estava no fim ia embora antes de ser atendido.</p>
+      <p class="cs__text">A equipe assava na base do palpite, então o pão de fermentação natural acabava às 8h15 enquanto bandejas de pão branco iam para o banco de alimentos no fechamento.</p>
+      <h3 class="cs__part">O que fizemos para resolver</h3>
+      <p class="cs__text">Passamos duas manhãs atrás do balcão e depois criamos uma página de encomendas que recebe os pães do dia seguinte até as 20h00 e imprime às 4h00 a lista de separação para os padeiros.</p>
+      <figure data-element="image-frame" data-form="caption" data-ratio="3:2" class="cs__picture"><div data-part="picture"><img src="catalog/cs-work.svg" alt="Desenho da página de encomendas num notebook e num celular, com os pães listados por bandeja e um botão de retirar" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">A página de encomendas: o pão de amanhã por bandeja, com quanto ainda resta de cada um.</span> <span data-part="credit">Desenho do estúdio</span></figcaption></figure>
+      <p class="cs__text">As encomendas esperam numa prateleira etiquetada ao lado do caixa, então quem encomendou passa direto pela fila e sai em menos de um minuto.</p>
+      <h3 class="cs__part">O que mudou depois do lançamento</h3>
+      <ul class="cs__results" role="list"><li class="cs__result"><p class="cs__figure"><data value="0.38">38%</data></p><p class="cs__what">das vendas das manhãs de dias úteis, nas três lojas, agora são encomendadas na noite anterior</p><p class="cs__source"><span class="cs__source-label">Fonte:</span> relatórios do caixa da padaria, de fevereiro a abril de 2026.</p></li><li class="cs__result"><p class="cs__figure"><data value="4">4 min</data></p><p class="cs__what">de espera máxima às 8h00, contra os 11 minutos de antes</p><p class="cs__source"><span class="cs__source-label">Fonte:</span> cronometragem da equipe em 20 manhãs de dias úteis, antes e depois do lançamento.</p></li><li class="cs__result"><p class="cs__figure"><data value="0.27">27%</data></p><p class="cs__what">menos pão sobrando e doado no fechamento a cada semana</p><p class="cs__source"><span class="cs__source-label">Fonte:</span> registro de desperdício da padaria, 12 semanas antes e 12 semanas depois.</p></li></ul>
+      <figure data-element="quote" data-form="pull" data-size="m" class="cs__quote"><blockquote data-part="text"><p>Agora assamos pela lista, e não mais no palpite. O pão de fermentação natural dura até as dez, e ninguém mais desiste da fila no meio do caminho.</p></blockquote><figcaption data-part="source"><span data-part="name">Ruth Okafor</span> <span data-part="role">dona e padeira-chefe da Padaria da Rua Marlow</span></figcaption></figure>
+      <p class="cs__next"><a data-element="link" data-form="underline" href="#pagina-de-encomendas">Ver a página de encomendas que a padaria usa</a></p>
+    </div>
+    </div>
+  </div>
+</section>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing = false;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing, "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing: easing || "ease-out" });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by === "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines[lines.length - 1].push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by === "line" || by === "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  for (const k of Object.keys(props)) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id === "lz-spring") a.cancel();
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5 && Math.abs(d.sx - 1) < 0.01 && Math.abs(d.sy - 1) < 0.01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, 0.5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition === "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName === n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id === "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b !== el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType === "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop = null;
+  let chosen = prefersStill();
+  const held = { pointer: false, focus: false };
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// The image frame. The reveal form only: a frame that is below the view when the script runs is watched, and only
+// once the observer exists does it take data-state="waiting" (covered, or under reduced motion faded out); when a
+// fifth of it comes into view it takes data-state="shown" and the CSS uncovers it with the motion tokens. A frame
+// that touches the view at that moment, a browser with no IntersectionObserver and the still axis are left whole
+// (no state). Before printing every waiting frame is shown.
+{
+  const still = () => document.documentElement.getAttribute("data-lz-motion") === "still";
+  const waiting = new Set();
+  const show = (el) => {
+    waiting.delete(el);
+    el.setAttribute("data-state", "shown");
+  };
+  for (const el of document.querySelectorAll('[data-element="image-frame"][data-form="reveal"]')) {
+    if (el.hasAttribute("data-lz-ready")) continue;
+    el.setAttribute("data-lz-ready", "");
+    if (still() || !("IntersectionObserver" in window) || el.getBoundingClientRect().top < innerHeight) continue;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        show(el);
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    el.setAttribute("data-state", "waiting");
+    waiting.add(el);
+  }
+  addEventListener("beforeprint", () => waiting.forEach(show));
+}
+</script>
+</main>
+</body>
+</html>

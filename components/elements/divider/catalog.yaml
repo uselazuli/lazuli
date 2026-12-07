@@ -1,0 +1,4 @@
+# Synthetic copy for the slot of the divider, shown by lazuli show-catalog. Rule and ornament hold no text. labeled:
+# label names what follows the break in a few words, read as text. The labeled form is a div with no separator
+# role on purpose: a separator's children are presentational, so the label would not be read.
+label: Earlier this week

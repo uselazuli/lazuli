@@ -1,0 +1,119 @@
+/*
+  hero, index of links: a contents page. The copy holds five of twelve columns at the left, the headline at its top
+  and the action at its foot; the index holds the other seven, one row per destination between rules, each row a
+  large link with its line of detail beside it, the rows sharing the height of the view so the index reads as the
+  page's own table of contents. Under 64rem the index follows the copy and the detail goes under each link.
+*/
+section[data-piece="hero"].hero--index-of-links {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s2: calc(var(--hero-s1) * var(--lz-scale));
+  --hero-s3: calc(var(--hero-s2) * var(--lz-scale));
+  --hero-s5: calc(var(--hero-s3) * var(--lz-scale) * var(--lz-scale));
+  display: flex;
+}
+
+.hero--index-of-links .hero-index {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(6 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--index-of-links .hero-index__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero--index-of-links .hero-index__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(max(var(--hero-s5), 5.5vw), 6.5vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--index-of-links .hero-index__lede {
+  max-width: var(--lz-measure);
+  margin: calc(2 * var(--lz-space)) 0 calc(2.5 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hero--index-of-links .hero-index__copy .hero__action {
+  margin-top: auto;
+}
+
+.hero--index-of-links .hero-index__nav {
+  min-width: 0;
+}
+
+.hero--index-of-links .hero-index__list {
+  display: grid;
+  grid-auto-rows: 1fr;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+.hero--index-of-links .hero-index__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  column-gap: calc(2 * var(--lz-space));
+  align-items: center;
+  padding-block: calc(1.5 * var(--lz-space));
+  line-height: 1.5;
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+.hero--index-of-links .hero-index__entry [data-element="link"] {
+  justify-self: start;
+  font-family: var(--lz-font-display);
+  font-size: var(--hero-s3);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+.hero--index-of-links .hero-index__detail {
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--lz-ink) 84%, var(--lz-paper));
+}
+
+@media (max-width: 64rem) {
+  .hero--index-of-links .hero-index {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(4 * var(--lz-space));
+  }
+
+  .hero--index-of-links .hero-index__title {
+    font-size: min(var(--hero-s5), 13vw);
+  }
+
+  .hero--index-of-links .hero-index__copy .hero__action {
+    margin-top: 0;
+  }
+
+  .hero--index-of-links .hero-index__list {
+    grid-auto-rows: auto;
+  }
+
+  .hero--index-of-links .hero-index__entry {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(0.5 * var(--lz-space));
+  }
+
+  .hero--index-of-links .hero-index__entry [data-element="link"] {
+    font-size: var(--hero-s2);
+  }
+}

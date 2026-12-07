@@ -1,0 +1,70 @@
+# Synthetic copy for every slot of the header section, shown by lazuli show-catalog: a pottery studio and school.
+# Every id is a slot, so a page can hold more than one header; the menu dialog of each layout names its own id.
+skip-href: "#main"
+skip-text: Skip to the main content
+home-href: "#home"
+brand: Orla Kiln
+descriptor: Pottery studio and school on Harbour Row
+nav-label: Main
+link-1: Classes
+href-1: "#classes"
+link-2: Studio hire
+href-2: "#studio-hire"
+link-3: Shop
+href-3: "#shop"
+link-4: Journal
+href-4: "#journal"
+action: Book a wheel
+action-href: "#book"
+hours: Open today 10 to 6, evening classes until 9
+contact: Call 01632 960418
+contact-href: "tel:+441632960418"
+menu-open: Menu
+menu-close: Close menu
+menu-id: header-menu
+bar-menu-id: header-bar-menu
+masthead-menu-id: header-masthead-menu
+mega-menu-id: header-mega-menu
+pill-menu-id: header-pill-menu
+search-menu-id: header-search-menu
+lean-menu-id: header-lean-menu
+trail-menu-id: header-trail-menu
+trail-menu-open: All pages
+panel-id: header-classes-panel
+group-1: Courses
+sub-1: Wheel throwing
+sub-href-1: "#wheel"
+sub-2: Hand building
+sub-href-2: "#hand-building"
+sub-3: Glazing
+sub-href-3: "#glazing"
+sub-4: Raku firing
+sub-href-4: "#raku"
+group-2: One evening
+sub-5: Taster night
+sub-href-5: "#taster"
+sub-6: Make a mug
+sub-href-6: "#mug"
+sub-7: Gift a class
+sub-href-7: "#gift"
+note-title: New to clay?
+note: The taster night puts you on a wheel for two hours, with the clay, the tools and the firing included.
+note-link: See the next taster nights
+note-href: "#taster-dates"
+search-id: header-search
+search-label: Search the shop and the classes
+search-help: Try a glaze, a tool or the name of a class.
+search-error: Type 2 or more letters to search the shop and the classes.
+search-min: "2"
+search-key: /
+account: Your orders
+account-href: "#orders"
+trail-label: You are here
+crumb-1: Classes
+crumb-href-1: "#classes"
+crumb-2: Evening classes
+crumb-href-2: "#evening"
+crumb-3: Wheel throwing
+crumb-href-3: "#wheel"
+crumb-4: Beginners, six Tuesdays
+crumb-href-4: "#beginners"

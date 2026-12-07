@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm climax at the top of a tall band</title>
+<!-- Three sections of 400vh, 50vh and 50vh (500vh in all). The first opens with the largest type, a 160 px headline
+     on the very top line of the page, and runs on with body copy far below it. The climax is where that headline
+     sits, near 0% of the page, not at the middle of the band that holds it (200vh of 500vh, 40%): a reader meets
+     the headline first. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  h1, p { margin: 0; }
+  .s1 { height: 400vh; display: flex; flex-direction: column; justify-content: space-between; }
+  .s2, .s3 { height: 50vh; }
+  .s1 h1 { font-size: 160px; line-height: 160px; }
+</style></head>
+<body>
+<section class="s1"><h1>Peak</h1><p>Body copy at the foot of the long first band.</p></section>
+<section class="s2"><p>A short band of body copy.</p></section>
+<section class="s3"><p>Another short band of body copy.</p></section>
+</body></html>

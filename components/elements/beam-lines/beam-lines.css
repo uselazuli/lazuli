@@ -1,0 +1,143 @@
+/* Beam lines. A surface with a bank of fine rails across its foot, below the words, and three short beams of the
+   action resting on them, each a light with a tail, like signals on a line diagram. The rails are fine rules of the
+   ink; the bank has room of its own (the content's foot padding), so no beam ever sits under text. Beams on rails,
+   never a beam running round a card's border. The layer is decoration (aria-hidden, no pointer, no selection) and
+   mirrors in right-to-left pages. The surface is a size container: the title and the inset follow its width.
+   rest (the default): the beams rest. run: when the surface rises past the bottom fifth of the view each beam runs
+   in from the start side along its rail and stops at its place (one --lz-dur-3 each, a --lz-stagger apart, so the
+   move ends within 1000 ms on every motion value); nothing loops. The script holds a surface below the view at the
+   first pose (drawn, never hidden) until then; with no script the beams rest. Reduced motion and the still motion
+   look: no run, the beams rest. Print and forced colors drop the layer. The kit never picks the beam lines on its
+   own: a person asks for them. */
+[data-element="beam-lines"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  --rail: calc(var(--lz-space) * 1.25);
+  --rail-w: max(1px, var(--lz-border-w));
+}
+
+[data-element="beam-lines"] > [data-part="layer"] {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  block-size: calc(var(--rail) * 5);
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--lz-ink) 18%, transparent) var(--rail-w), transparent 0);
+  background-size: 100% var(--rail);
+}
+[data-element="beam-lines"] [data-part="beam"] {
+  position: absolute;
+  inline-size: 22%;
+  block-size: calc(var(--rail-w) * 3);
+  margin-block-start: calc(var(--rail-w) * -1);
+  background-image: linear-gradient(to right, transparent, color-mix(in oklab, var(--lz-action) 50%, transparent) 70%, var(--lz-action));
+}
+[data-element="beam-lines"] [data-part="beam"]:nth-child(1) {
+  inset-block-start: var(--rail);
+  inset-inline-start: 58%;
+}
+[data-element="beam-lines"] [data-part="beam"]:nth-child(2) {
+  inset-block-start: calc(var(--rail) * 2);
+  inset-inline-start: 30%;
+  inline-size: 30%;
+}
+[data-element="beam-lines"] [data-part="beam"]:nth-child(3) {
+  inset-block-start: calc(var(--rail) * 4);
+  inset-inline-start: 72%;
+  inline-size: 16%;
+}
+[data-element="beam-lines"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+[data-element="beam-lines"][data-form="rest"] [data-part="beam"] {
+  animation: none;
+}
+/* The script sets data-state: waiting below the view (held at the first pose), shown once in view (plays). */
+[data-element="beam-lines"][data-form="run"]:is([data-state="waiting"], [data-state="shown"]) [data-part="beam"] {
+  animation: beam-lines-run var(--lz-dur-3) var(--lz-ease-out) both;
+}
+[data-element="beam-lines"][data-form="run"][data-state="waiting"] [data-part="beam"] {
+  animation-play-state: paused;
+}
+[data-element="beam-lines"][data-form="run"] [data-part="beam"]:nth-child(2) {
+  animation-delay: var(--lz-stagger);
+}
+[data-element="beam-lines"][data-form="run"] [data-part="beam"]:nth-child(3) {
+  animation-delay: calc(var(--lz-stagger) * 2);
+}
+@keyframes beam-lines-run {
+  from {
+    translate: -420% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+[data-element="beam-lines"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 2 + var(--rail) * 6);
+}
+[data-element="beam-lines"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="beam-lines"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the rails at the edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="beam-lines"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="beam-lines"] [data-part="beam"] {
+    animation: none !important;
+  }
+}
+:root[data-lz-motion="still"] [data-element="beam-lines"] [data-part="beam"] {
+  animation: none !important;
+}
+@media print {
+  [data-element="beam-lines"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="beam-lines"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="beam-lines"] > [data-part="layer"] {
+    display: none;
+  }
+}

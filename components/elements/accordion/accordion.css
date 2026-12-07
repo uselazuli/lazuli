@@ -1,0 +1,180 @@
+/* Accordion. A group of native disclosures (details and summary): each question is a full-width row holding a real
+   heading in the display face and, at its end, a plus drawn in the ink. Opening an item turns the plus's upright stroke a
+   quarter turn onto the level one, so a minus is left: the mark says "more here" closed and "this is open" open, and the
+   words of the question never move. The open answer hangs off a guide, the family's thick ink rule at its start edge
+   (as the side navigation marks the page it is on), at the look's measure, so an open answer is found by its edge
+   while scrolling. The answer grows open from no height where ::details-content can be sized; elsewhere it opens at
+   once. Hover lays a first ground on the row and draws the title's underline, pressed steps the ground again, and
+   keyboard focus rings the row in the action color.
+   Forms: ruled (the group stands on a heavy rule of the ink and a thin rule of the look's line parts the items);
+   plain (no rules: the plus stands before the question and the items are parted by space alone, for a group set
+   inside a card or a column of text); single (the ruled look, with every details named by one group name, so opening
+   one item closes the others with no script; a browser that does not know the name attribute opens them one by one).
+   Sizes s, m, l step the question along the type scale of the look. */
+[data-element="accordion"] {
+  --acc-title: calc(1rem * var(--lz-scale));
+  --acc-pad: calc(var(--lz-space) * 0.75);
+  --acc-rule: max(1px, var(--lz-border-w));
+  --acc-mark: 1.125em;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 48rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+[data-element="accordion"][data-size="s"] {
+  --acc-title: 1rem;
+  --acc-pad: calc(var(--lz-space) * 0.55);
+  font-size: 0.9375rem;
+}
+[data-element="accordion"][data-size="l"] {
+  --acc-title: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  --acc-pad: calc(var(--lz-space) * 0.95);
+  font-size: 1.0625rem;
+}
+[data-element="accordion"] :is(h2, h3, h4, h5, h6, p) {
+  margin: 0;
+}
+
+/* The row: the whole summary is the target, at least the look's control height. */
+[data-element="accordion"] [data-part="toggle"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--lz-space);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-block: var(--acc-pad);
+  padding-inline: calc(var(--acc-pad) * 0.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="accordion"] [data-part="toggle"]::-webkit-details-marker {
+  display: none;
+}
+[data-element="accordion"] [data-part="title"] {
+  min-inline-size: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--acc-title);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--acc-rule);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="accordion"] [data-part="toggle"]:hover {
+  background-color: var(--lz-surface-1);
+}
+[data-element="accordion"] [data-part="toggle"]:hover [data-part="title"] {
+  text-decoration-color: currentColor;
+}
+[data-element="accordion"] [data-part="toggle"]:active {
+  background-color: var(--lz-surface-3);
+}
+[data-element="accordion"] [data-part="toggle"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The mark: a plus whose upright stroke turns a quarter turn onto the level one as the item opens, so a minus is left. */
+[data-element="accordion"] [data-part="mark"] {
+  flex: none;
+  inline-size: var(--acc-mark);
+  block-size: var(--acc-mark);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="accordion"] [data-part="upright"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="accordion"] [data-part="item"][open] > [data-part="toggle"] [data-part="upright"] {
+  rotate: 0.25turn;
+}
+
+/* The answer hangs off the thick ink guide, at the look's measure. */
+[data-element="accordion"] [data-part="answer"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.5);
+  max-inline-size: var(--lz-measure);
+  margin-block: calc(var(--lz-space) * 0.15) var(--acc-pad);
+  margin-inline-start: calc(var(--acc-pad) * 0.5);
+  padding-inline-start: var(--acc-pad);
+  border-inline-start: calc(var(--acc-rule) * 3) solid var(--lz-ink);
+  text-wrap: pretty;
+}
+
+/* The answer grows open from no height, where the content of a details can be sized. */
+[data-element="accordion"] [data-part="item"] {
+  interpolate-size: allow-keywords;
+}
+[data-element="accordion"] [data-part="item"]::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--lz-dur-2) var(--lz-ease-out),
+    content-visibility var(--lz-dur-2) allow-discrete;
+}
+[data-element="accordion"] [data-part="item"][open]::details-content {
+  block-size: auto;
+}
+
+/* ruled and single: the group stands on a heavy rule of the ink, and a thin rule of the look's line parts the items. */
+[data-element="accordion"]:is([data-form="ruled"], [data-form="single"]) {
+  border-block-start: calc(var(--acc-rule) * 2) solid var(--lz-ink);
+}
+[data-element="accordion"]:is([data-form="ruled"], [data-form="single"]) > [data-part="item"] {
+  border-block-end: var(--acc-rule) solid var(--lz-line);
+}
+
+/* plain: no rules; the plus stands before the question, the items are parted by space, the answer under the words. */
+[data-element="accordion"][data-form="plain"] {
+  row-gap: calc(var(--lz-space) * 0.25);
+}
+[data-element="accordion"][data-form="plain"] [data-part="toggle"] {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  column-gap: calc(var(--acc-pad) * 0.9);
+}
+[data-element="accordion"][data-form="plain"] [data-part="answer"] {
+  margin-inline-start: calc(var(--acc-pad) * 0.5 + var(--acc-mark) * 0.5 - var(--acc-rule) * 1.5);
+  padding-inline-start: calc(var(--acc-mark) * 0.5 + var(--acc-pad) * 0.9 - var(--acc-rule) * 1.5);
+}
+
+/* The cut shape where corner-shape is missing: the rows are squared (their focus rings would be clipped). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="accordion"] [data-part="toggle"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: an item opens at once, the mark snaps to its minus, the grounds change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="accordion"] [data-part="toggle"],
+  [data-element="accordion"] [data-part="title"],
+  [data-element="accordion"] [data-part="mark"],
+  [data-element="accordion"] [data-part="upright"],
+  [data-element="accordion"] [data-part="item"]::details-content {
+    transition: none !important;
+  }
+}

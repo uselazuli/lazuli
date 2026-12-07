@@ -1,0 +1,107 @@
+# Synthetic copy for every slot of the episodes section, shown by lazuli show-catalog: an invented podcast about
+# working potters, one guest a week. Each episode e-N has its number, title, guest, page (e-N-href), the label of the
+# control that plays it (e-N-play), its length as an ISO duration for machines (e-N-duration, written to the time
+# element) and in words (e-N-length), and the day it came out as an ISO date (e-N-date) and in words (e-N-day). e-1 is
+# the newest and also has a sentence on what it covers (e-1-about). Episodes 7 and 8 show only in the seasons layout.
+# The video layout plays e-1 as a film: poster-src is the still (a drawing beside this file), video-url and
+# video-type the film the project links, captions-url, captions-lang and captions-label its captions track; nothing
+# plays here and nothing plays by itself.
+headline: The Kiln Hours, a potter at the wheel every week
+lede: One working potter a week on what they make, what it sells for, and what went wrong in the last firing.
+latest-label: Newest episode
+earlier-title: Earlier episodes
+empty: The first episode comes out on Thursday 8 January. Follow the feed to get it the day it does.
+feed: Follow the show in your podcast app
+feed-href: "#feed"
+play: Play episode 43
+play-length: 52 minutes
+e-1-number: "43"
+e-1-title: Throwing for a restaurant that breaks forty plates a month
+e-1-guest: With Mara Ostrowski, Ostrowski Clay, Leith
+e-1-about: Mara makes every plate for one kitchen. She talks through the order that nearly closed her studio, the glaze she changed so chefs stop chipping rims, and why she now charges for breakage up front.
+e-1-href: "#episode-43"
+e-1-play: Play episode 43
+e-1-duration: PT52M
+e-1-length: 52 minutes
+e-1-date: "2026-11-27"
+e-1-day: 27 November 2026
+e-2-number: "42"
+e-2-title: A wood kiln, four neighbours and one very long weekend
+e-2-guest: With Tomasz Reyes, Hill Barn Pottery
+e-2-href: "#episode-42"
+e-2-play: Play episode 42
+e-2-duration: PT47M
+e-2-length: 47 minutes
+e-2-date: "2026-11-20"
+e-2-day: 20 November 2026
+e-3-number: "41"
+e-3-title: Pricing a mug when the clay went up a third
+e-3-guest: With Aisha Barnard, Barnard Stoneware
+e-3-href: "#episode-41"
+e-3-play: Play episode 41
+e-3-duration: PT38M
+e-3-length: 38 minutes
+e-3-date: "2026-11-13"
+e-3-day: 13 November 2026
+e-4-number: "40"
+e-4-title: Teaching evening classes without losing the studio days
+e-4-guest: With Fenella Okafor, Northgate Clay Works
+e-4-href: "#episode-40"
+e-4-play: Play episode 40
+e-4-duration: PT44M
+e-4-length: 44 minutes
+e-4-date: "2026-11-06"
+e-4-day: 6 November 2026
+e-5-number: "39"
+e-5-title: What a crawled glaze taught me about my own kiln
+e-5-guest: With Joon Park, Ember Lane Ceramics
+e-5-href: "#episode-39"
+e-5-play: Play episode 39
+e-5-duration: PT56M
+e-5-length: 56 minutes
+e-5-date: "2026-10-30"
+e-5-day: 30 October 2026
+e-6-number: "38"
+e-6-title: Selling at markets for twenty years, and the year it stopped working
+e-6-guest: With Bridget Lomax, Lomax Pots
+e-6-href: "#episode-38"
+e-6-play: Play episode 38
+e-6-duration: PT1H3M
+e-6-length: 1 hour 3 minutes
+e-6-date: "2026-10-23"
+e-6-day: 23 October 2026
+e-7-number: "37"
+e-7-title: Digging our own clay from the riverbank
+e-7-guest: With Ruth and Owen Hale, Hale Earthenware
+e-7-href: "#episode-37"
+e-7-play: Play episode 37
+e-7-duration: PT41M
+e-7-length: 41 minutes
+e-7-date: "2026-10-16"
+e-7-day: 16 October 2026
+e-8-number: "36"
+e-8-title: The first year with an electric kiln in a flat
+e-8-guest: With Dev Malhotra, Third Floor Pots
+e-8-href: "#episode-36"
+e-8-play: Play episode 36
+e-8-duration: PT35M
+e-8-length: 35 minutes
+e-8-date: "2026-10-09"
+e-8-day: 9 October 2026
+seasons-title: The Kiln Hours, season by season
+seasons-lede: Each season follows one question across four potters, so listen in order or start where your question is.
+season-1: Season 2, The cost of a pot
+season-1-note: Clay, kilns, pricing and the bills behind a shelf of mugs.
+season-2: Season 1, Making a living
+season-2-note: Markets, classes and the jobs potters take to keep the wheel turning.
+video-title: The Kiln Hours, filmed at the wheel
+video-lede: Every episode is filmed in the guest's own studio, so you can watch the throw as well as hear it.
+video-empty: The first film comes out on Thursday 8 January. Follow the show to see it the day it does.
+poster-src: catalog/eps-poster.svg
+video-url: media/kiln-hours-43.webm
+video-type: video/webm
+captions-url: media/kiln-hours-43.en.vtt
+captions-lang: en
+captions-label: English
+fallback: Download episode 43 (WebM, 52 minutes)
+caption: Episode 43, filmed in Mara Ostrowski's studio in Leith.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Lucia, a mobile bike mechanic in a work apron, holding her phone beside a bike wheel on a repair stand at the back of her van</title>
+<rect width="480" height="600" fill="#cfd9dd"/>
+<rect x="250" y="60" width="230" height="420" fill="#f4f4f0"/>
+<rect x="266" y="80" width="198" height="380" fill="#3a4250"/>
+<g fill="#c9a24a"><rect x="282" y="110" width="40" height="80" rx="4"/><rect x="334" y="110" width="40" height="80" rx="4"/><rect x="386" y="110" width="60" height="30" rx="4"/></g>
+<rect y="480" width="480" height="120" fill="#8d969c"/>
+<circle cx="370" cy="380" r="70" fill="none" stroke="#1f2228" stroke-width="12"/>
+<line x1="370" y1="380" x2="370" y2="560" stroke="#6b737c" stroke-width="8"/>
+<rect x="330" y="548" width="80" height="12" fill="#6b737c"/>
+<path d="M70 600 L82 420 Q94 340 170 330 L252 330 Q326 340 336 420 L348 600 Z" fill="#5a6f86"/>
+<path d="M136 600 L142 372 L282 372 L288 600 Z" fill="#2e2c2a"/>
+<rect x="190" y="276" width="38" height="64" rx="12" fill="#e3b796"/>
+<ellipse cx="209" cy="226" rx="60" ry="70" fill="#e3b796"/>
+<path d="M146 236 Q138 144 210 140 Q284 142 274 236 Q266 186 212 180 Q160 186 154 260 Q150 300 140 320 Q126 280 146 236 Z" fill="#8f8a84"/>
+<rect x="200" y="420" width="44" height="76" rx="8" fill="#1d1f24"/>
+<rect x="206" y="428" width="32" height="56" rx="3" fill="#9ed1c4"/>
+</svg>

@@ -1,0 +1,195 @@
+/* Tool call. One step the assistant took with a tool, as a native disclosure (details and summary): it opens and
+   closes with no script, by click, Enter or Space, and assistive technology hears it as expanded or collapsed.
+   The summary is one line of a log: an angle mark (never a box, which would read as a checkbox), what was done in
+   plain words, the tool's name in a quieter ink, then the status in words through the badge (Done, Running, Failed, each with its own mark), and a chevron that
+   turns a quarter when it is open (--lz-dur-2). Opened, the request and the result show as a short definition list,
+   ruled at the start edge like a received chat message, so the two read as one voice; they appear by a fade of
+   --lz-dur-2. The frame is the look's medium radius on the first surface. */
+[data-element="tool-call"] {
+  container: lz-tool-call / inline-size;
+  box-sizing: border-box;
+  inline-size: min(100%, var(--lz-measure));
+  max-inline-size: 100%;
+  margin: 0;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  transition: border-color var(--lz-dur-1) var(--lz-ease-out), box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tool-call"] > [data-part="summary"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "mark what status chevron";
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.375) calc(var(--lz-space) * 0.625);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-block: calc(var(--lz-space) * 0.5);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tool-call"] > [data-part="summary"]::-webkit-details-marker {
+  display: none;
+}
+[data-element="tool-call"][open] > [data-part="summary"] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+[data-element="tool-call"] > [data-part="summary"]:hover {
+  background-color: var(--lz-surface-2);
+}
+/* A second sign of hover, seen on dark grounds too where the two surfaces sit close: the frame's edge takes the action
+   color. */
+[data-element="tool-call"]:has(> [data-part="summary"]:hover) {
+  border-color: var(--lz-action);
+}
+[data-element="tool-call"] > [data-part="summary"]:active {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tool-call"] > [data-part="summary"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="tool-call"] [data-part="summary"] > [data-part="mark"] {
+  grid-area: mark;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: var(--lz-action);
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+[data-element="tool-call"] [data-part="what"] {
+  grid-area: what;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="tool-call"] [data-part="action"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="tool-call"] [data-part="tool"] {
+  margin-inline-start: calc(var(--lz-space) * 0.25);
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-size: 0.875em;
+  letter-spacing: var(--lz-track-label);
+}
+[data-element="tool-call"] [data-part="summary"] > [data-element="badge"] {
+  grid-area: status;
+  justify-self: start;
+  min-inline-size: 0;
+}
+/* Narrow: the status goes under what was done, the mark and the chevron stay at the two ends of the first line. */
+@container lz-tool-call (inline-size < 28rem) {
+  [data-element="tool-call"] > [data-part="summary"] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "mark what chevron" ". status .";
+  }
+  [data-element="tool-call"] [data-part="summary"] > [data-part="mark"] {
+    align-self: start;
+    margin-block-start: 0.2em;
+  }
+}
+[data-element="tool-call"] [data-part="chevron"] {
+  grid-area: chevron;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="tool-call"]:dir(rtl) [data-part="chevron"] {
+  scale: -1 1;
+}
+[data-element="tool-call"][open] [data-part="chevron"] {
+  rotate: 90deg;
+}
+/* Right to left the chevron is mirrored first, so it turns the other way to point down. */
+[data-element="tool-call"][open]:dir(rtl) [data-part="chevron"] {
+  rotate: -90deg;
+}
+
+/* The request and the result. */
+[data-element="tool-call"][data-form="row"] > [data-part="detail"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.625);
+  margin: 0;
+  margin-inline: calc(var(--lz-space) * 0.75);
+  margin-block: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.875);
+  padding-inline-start: var(--lz-space);
+  border-inline-start: calc(var(--lz-border-w) * 2) solid color-mix(in oklab, var(--lz-action) 55%, var(--lz-line));
+  overflow-wrap: anywhere;
+}
+[data-element="tool-call"] [data-part="row"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.125);
+}
+[data-element="tool-call"] [data-part="row"] > dt {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="tool-call"] [data-part="row"] > dd {
+  margin: 0;
+}
+[data-element="tool-call"]::details-content {
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    content-visibility var(--lz-dur-2) allow-discrete;
+}
+[data-element="tool-call"][open]::details-content {
+  opacity: 1;
+}
+
+/* The cut look where corner-shape is missing: the frame is clipped to the bevel, its edge drawn inside the clip. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tool-call"] {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="tool-call"]:has(> [data-part="summary"]:hover) {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-action);
+    }
+    [data-element="tool-call"] > [data-part="summary"] {
+      border-radius: 0;
+    }
+    /* The ring goes inside the summary, where the clip cannot cut it. */
+    [data-element="tool-call"] > [data-part="summary"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+  }
+}
+
+/* Reduced motion: the chevron turns and the result shows at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="tool-call"],
+  [data-element="tool-call"] > [data-part="summary"],
+  [data-element="tool-call"] [data-part="chevron"] {
+    transition: none !important;
+  }
+  /* On its own: a browser that does not know ::details-content drops only this rule. */
+  [data-element="tool-call"]::details-content {
+    transition: none !important;
+  }
+}

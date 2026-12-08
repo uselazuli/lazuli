@@ -1,0 +1,19 @@
+id: dev-tool
+name: Developer tool
+matches: [developer, api, sdk, cli, library, framework, open source, command line, npm, package, desenvolvedor, biblioteca, codigo aberto, linha de comando, pacote]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: false }
+  - { id: install, optional: false }
+  - { id: features, optional: false }
+  - { id: how-it-works, optional: true }
+  - { id: ai-demo, optional: true }
+  - { id: integrations, optional: false }
+  - { id: proof, optional: true }
+  - { id: comparison, optional: true }
+  - { id: changelog, optional: true }
+  - { id: offer, optional: true }
+  - { id: faq, optional: false }
+  - { id: cta, optional: false }
+  - { id: footer, optional: false }

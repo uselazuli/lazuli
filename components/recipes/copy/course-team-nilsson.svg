@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Freya Nilsson, a tutor, with a fair bob and a headset for the live painting evenings, in a rust jumper</title>
+<rect width="480" height="480" fill="#f0e2cf"/>
+<path d="M152 210 Q150 116 240 114 Q330 116 328 210 L336 300 Q300 312 292 280 L188 280 Q180 312 144 300 Z" fill="#e3c07a"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#b0583a"/>
+<path d="M196 312 Q240 340 284 312 L284 326 Q240 356 196 326 Z" fill="#8f4229"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#f3d2b8"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#f3d2b8"/>
+<path d="M154 214 Q150 118 240 116 Q330 118 326 214 Q300 154 212 160 Q178 170 154 214 Z" fill="#e3c07a"/>
+<path d="M150 214 Q150 100 240 98 Q330 100 330 214" fill="none" stroke="#2b2b2e" stroke-width="14"/><rect x="138" y="196" width="28" height="56" rx="12" fill="#2b2b2e"/><rect x="314" y="196" width="28" height="56" rx="12" fill="#2b2b2e"/><path d="M152 246 Q166 296 220 296" fill="none" stroke="#2b2b2e" stroke-width="6"/><circle cx="222" cy="296" r="8" fill="#2b2b2e"/>
+</svg>

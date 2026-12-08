@@ -1,0 +1,265 @@
+# The seven look axes. Each value of each axis sets the tokens of that axis (components/tokens.css names them).
+# A number a rule measures carries its source: the rule and threshold it sits within, and that the value itself
+# is our claim. Spacing, radii, shadows, textures and curves are design choices and carry no source.
+# A measured value is written { value, source }; a texture is { drawn: <name> }, drawn by the kit.
+
+shape:
+  straight:
+    --lz-radius-s: 0rem
+    --lz-radius-m: 0rem
+    --lz-radius-l: 0rem
+    --lz-radius-pill: 0rem
+    --lz-corner: round
+    --lz-cut: 0rem
+  crisp:
+    --lz-radius-s: 0.125rem
+    --lz-radius-m: 0.25rem
+    --lz-radius-l: 0.375rem
+    --lz-radius-pill: 999rem
+    --lz-corner: round
+    --lz-cut: 0rem
+  soft:
+    --lz-radius-s: 0.375rem
+    --lz-radius-m: 0.625rem
+    --lz-radius-l: 1rem
+    --lz-radius-pill: 999rem
+    --lz-corner: round
+    --lz-cut: 0rem
+  round:
+    --lz-radius-s: 0.625rem
+    --lz-radius-m: 1rem
+    --lz-radius-l: 1.5rem
+    --lz-radius-pill: 999rem
+    --lz-corner: round
+    --lz-cut: 0rem
+  pill:
+    --lz-radius-s: 999rem
+    --lz-radius-m: 1.25rem
+    --lz-radius-l: 1.75rem
+    --lz-radius-pill: 999rem
+    --lz-corner: round
+    --lz-cut: 0rem
+  squircle:
+    --lz-radius-s: 0.75rem
+    --lz-radius-m: 1.25rem
+    --lz-radius-l: 2rem
+    --lz-radius-pill: 999rem
+    --lz-corner: squircle
+    --lz-cut: 0rem
+  cut:
+    --lz-radius-s: 0rem
+    --lz-radius-m: 0rem
+    --lz-radius-l: 0rem
+    --lz-radius-pill: 0rem
+    --lz-corner: bevel
+    --lz-cut: 0.5rem
+
+depth:
+  flat:
+    --lz-border-w: 1px
+    --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent)
+    --lz-elev-1: none
+    --lz-elev-2: none
+    --lz-elev-3: none
+    --lz-inset: none
+    --lz-blur: 0px
+  hairline:
+    --lz-border-w: 1px
+    --lz-line: color-mix(in oklab, var(--lz-ink) 30%, transparent)
+    --lz-elev-1: none
+    --lz-elev-2: 0 1px 0 color-mix(in oklab, var(--lz-ink) 12%, transparent)
+    --lz-elev-3: 0 0 0 1px color-mix(in oklab, var(--lz-ink) 18%, transparent)
+    --lz-inset: none
+    --lz-blur: 0px
+  ruled:
+    --lz-border-w: 2px
+    --lz-line: color-mix(in oklab, var(--lz-ink) 40%, transparent)
+    --lz-elev-1: none
+    --lz-elev-2: none
+    --lz-elev-3: none
+    --lz-inset: none
+    --lz-blur: 0px
+  layered:
+    --lz-border-w: 1px
+    --lz-line: color-mix(in oklab, var(--lz-ink) 12%, transparent)
+    --lz-elev-1: 0 1px 2px color-mix(in oklab, var(--lz-ink) 10%, transparent), 0 1px 1px color-mix(in oklab, var(--lz-ink) 6%, transparent)
+    --lz-elev-2: 0 4px 10px -2px color-mix(in oklab, var(--lz-ink) 12%, transparent), 0 2px 4px -2px color-mix(in oklab, var(--lz-ink) 8%, transparent)
+    --lz-elev-3: 0 18px 40px -12px color-mix(in oklab, var(--lz-ink) 22%, transparent), 0 6px 12px -6px color-mix(in oklab, var(--lz-ink) 10%, transparent)
+    --lz-inset: none
+    --lz-blur: 0px
+  pressed:
+    --lz-border-w: 1px
+    --lz-line: color-mix(in oklab, var(--lz-ink) 14%, transparent)
+    --lz-elev-1: 0 1px 0 color-mix(in oklab, var(--lz-paper) 70%, white), 0 1px 2px color-mix(in oklab, var(--lz-ink) 14%, transparent)
+    --lz-elev-2: 0 1px 0 color-mix(in oklab, var(--lz-paper) 70%, white), 0 3px 6px color-mix(in oklab, var(--lz-ink) 14%, transparent)
+    --lz-elev-3: 0 1px 0 color-mix(in oklab, var(--lz-paper) 70%, white), 0 10px 24px -8px color-mix(in oklab, var(--lz-ink) 22%, transparent)
+    --lz-inset: inset 0 2px 4px color-mix(in oklab, var(--lz-ink) 18%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--lz-paper) 70%, white)
+    --lz-blur: 0px
+  offset:
+    --lz-border-w: 2px
+    --lz-line: var(--lz-ink)
+    --lz-elev-1: 2px 2px 0 var(--lz-ink)
+    --lz-elev-2: 4px 4px 0 var(--lz-ink)
+    --lz-elev-3: 8px 8px 0 var(--lz-ink)
+    --lz-inset: inset 2px 2px 0 color-mix(in oklab, var(--lz-ink) 20%, transparent)
+    --lz-blur: 0px
+  glass:
+    --lz-border-w: 1px
+    --lz-line: color-mix(in oklab, var(--lz-paper) 55%, transparent)
+    --lz-elev-1: 0 1px 2px color-mix(in oklab, var(--lz-ink) 8%, transparent)
+    --lz-elev-2: 0 8px 24px -8px color-mix(in oklab, var(--lz-ink) 18%, transparent)
+    --lz-elev-3: 0 24px 60px -20px color-mix(in oklab, var(--lz-ink) 28%, transparent)
+    --lz-inset: inset 0 1px 0 color-mix(in oklab, var(--lz-paper) 60%, transparent)
+    --lz-blur: 16px
+
+type:
+  grotesk:
+    --lz-scale: { value: "1.25", source: (our claim) }
+    --lz-scale-steep: { value: "no", source: (our claim) }
+    --lz-weight-display: "600"
+    --lz-weight-text: "400"
+    --lz-track-display: -0.025em
+    --lz-track-label: 0.01em
+    --lz-case-label: none
+    --lz-numerals: lining-nums tabular-nums
+  humanist:
+    --lz-scale: { value: "1.2", source: (our claim) }
+    --lz-scale-steep: { value: "no", source: (our claim) }
+    --lz-weight-display: "500"
+    --lz-weight-text: "400"
+    --lz-track-display: -0.01em
+    --lz-track-label: 0.01em
+    --lz-case-label: none
+    --lz-numerals: proportional-nums
+  serif:
+    --lz-scale: { value: "1.333", source: (our claim) }
+    --lz-scale-steep: { value: "no", source: (our claim) }
+    --lz-weight-display: "400"
+    --lz-weight-text: "400"
+    --lz-track-display: -0.015em
+    --lz-track-label: 0.08em
+    --lz-case-label: uppercase
+    --lz-numerals: oldstyle-nums proportional-nums
+  mono:
+    --lz-scale: { value: "1.2", source: (our claim) }
+    --lz-scale-steep: { value: "no", source: (our claim) }
+    --lz-weight-display: "500"
+    --lz-weight-text: "400"
+    --lz-track-display: -0.02em
+    --lz-track-label: 0.04em
+    --lz-case-label: uppercase
+    --lz-numerals: tabular-nums slashed-zero
+  contrast:
+    --lz-scale: { value: "1.5", source: (our claim) }
+    --lz-scale-steep: { value: "yes", source: (our claim) }
+    --lz-weight-display: "800"
+    --lz-weight-text: "400"
+    --lz-track-display: -0.04em
+    --lz-track-label: 0.12em
+    --lz-case-label: uppercase
+    --lz-numerals: lining-nums proportional-nums
+  condensed:
+    --lz-scale: { value: "1.414", source: (our claim) }
+    --lz-scale-steep: { value: "yes", source: (our claim) }
+    --lz-weight-display: "700"
+    --lz-weight-text: "400"
+    --lz-track-display: -0.01em
+    --lz-track-label: 0.1em
+    --lz-case-label: uppercase
+    --lz-numerals: lining-nums tabular-nums
+
+density:
+  compact:
+    --lz-space: 0.75rem
+    --lz-control-h: { value: 36px, source: "AO3: at least 24 px; the value is our claim" }
+    --lz-measure: { value: 60ch, source: "TR1: within 45 to 90 characters; the value is our claim" }
+  regular:
+    --lz-space: 1rem
+    --lz-control-h: { value: 44px, source: "AO3: at least 24 px; the value is our claim" }
+    --lz-measure: { value: 66ch, source: "TR1: within 45 to 90 characters; the value is our claim" }
+  airy:
+    --lz-space: 1.25rem
+    --lz-control-h: { value: 52px, source: "AO3: at least 24 px; the value is our claim" }
+    --lz-measure: { value: 72ch, source: "TR1: within 45 to 90 characters; the value is our claim" }
+
+# dur-1 and dur-2 sit within MR1 (400 ms), dur-3 within MR2 (1000 ms). The runtime caps a staggered entrance so
+# the last start plus dur-3 stays within MR2.
+motion:
+  still:
+    --lz-dur-1: { value: 0ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-2: { value: 0ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-3: { value: 0ms, source: "MR2: within 1000 ms; the value is our claim" }
+    --lz-stagger: { value: 0ms, source: "(our claim); the runtime keeps a staggered entrance within MR2 (1000 ms)" }
+    --lz-ease-out: linear
+    --lz-ease-in-out: linear
+    --lz-ease-spring: linear(0, 1)
+  calm:
+    --lz-dur-1: { value: 120ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-2: { value: 240ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-3: { value: 400ms, source: "MR2: within 1000 ms; the value is our claim" }
+    --lz-stagger: { value: 40ms, source: "(our claim); the runtime keeps a staggered entrance within MR2 (1000 ms)" }
+    --lz-ease-out: cubic-bezier(0.22, 1, 0.36, 1)
+    --lz-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1)
+    --lz-ease-spring: linear(0, 0.28 10%, 0.72 26%, 0.95 44%, 1.01 62%, 1)
+  springy:
+    --lz-dur-1: { value: 140ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-2: { value: 280ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-3: { value: 400ms, source: "MR2: within 1000 ms; the value is our claim" }
+    --lz-stagger: { value: 50ms, source: "(our claim); the runtime keeps a staggered entrance within MR2 (1000 ms)" }
+    --lz-ease-out: cubic-bezier(0.34, 1.4, 0.64, 1)
+    --lz-ease-in-out: cubic-bezier(0.68, -0.3, 0.32, 1.3)
+    --lz-ease-spring: linear(0, 0.2 7%, 0.64 17%, 1.04 29%, 1.12 37%, 1.07 46%, 0.99 58%, 0.98 68%, 1)
+  mechanical:
+    --lz-dur-1: { value: 80ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-2: { value: 160ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-3: { value: 240ms, source: "MR2: within 1000 ms; the value is our claim" }
+    --lz-stagger: { value: 30ms, source: "(our claim); the runtime keeps a staggered entrance within MR2 (1000 ms)" }
+    --lz-ease-out: cubic-bezier(0.2, 0, 0, 1)
+    --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1)
+    --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1)
+  cinematic:
+    --lz-dur-1: { value: 160ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-2: { value: 400ms, source: "MR1: within 400 ms; the value is our claim" }
+    --lz-dur-3: { value: 800ms, source: "MR2: within 1000 ms; the value is our claim" }
+    --lz-stagger: { value: 80ms, source: "(our claim); the runtime keeps a staggered entrance within MR2 (1000 ms)" }
+    --lz-ease-out: cubic-bezier(0.16, 1, 0.3, 1)
+    --lz-ease-in-out: cubic-bezier(0.83, 0, 0.17, 1)
+    --lz-ease-spring: linear(0, 0.12 10%, 0.48 28%, 0.84 50%, 1.02 70%, 1.01 84%, 1)
+
+texture:
+  plain:
+    --lz-texture: { drawn: plain }
+  grain:
+    --lz-texture: { drawn: grain }
+  halftone:
+    --lz-texture: { drawn: halftone }
+  grid:
+    --lz-texture: { drawn: grid }
+  mesh:
+    --lz-texture: { drawn: mesh }
+  dither:
+    --lz-texture: { drawn: dither }
+
+# Every ground keeps the surfaces as steps from the paper toward the ink. light and dark use the Brand pairs as
+# they are; dark opens the page in the dark pair. tinted mixes the paper toward the action, and contrast pushes
+# the ink and the paper apart toward black and white (in dark, the other way). The amounts are our claim and the
+# token tests check ink and action text against RV2 on them.
+ground:
+  light:
+    --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink))
+    --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink))
+    --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink))
+  dark:
+    --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink))
+    --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink))
+    --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink))
+  tinted:
+    --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink))
+    --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink))
+    --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink))
+    mix: { paper-toward-action: 8, source: (our claim) }
+  contrast:
+    --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink))
+    --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink))
+    --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink))
+    mix: { apart: 40, source: (our claim) }

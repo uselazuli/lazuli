@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Drawing of the Corn Exchange front with a long painted sign for the Saturday market over three arched doorways, and stall awnings inside</title>
+<rect width="1200" height="800" fill="#e9e2d4"/>
+<rect y="680" width="1200" height="120" fill="#b5ab9a"/>
+<rect x="120" y="140" width="960" height="540" fill="#c6a982"/>
+<rect x="120" y="110" width="960" height="40" fill="#a98c66"/>
+<rect x="170" y="190" width="860" height="110" fill="#2f6f68"/>
+<g fill="#f6eedc"><rect x="210" y="226" width="60" height="40"/><rect x="290" y="226" width="60" height="40"/><rect x="370" y="226" width="60" height="40"/><rect x="450" y="226" width="60" height="40"/><rect x="560" y="226" width="60" height="40"/><rect x="640" y="226" width="60" height="40"/><rect x="720" y="226" width="60" height="40"/><rect x="800" y="226" width="60" height="40"/><rect x="900" y="226" width="90" height="40"/></g>
+<g fill="#3b2c22"><path d="M200 680 V440 Q200 360 300 360 Q400 360 400 440 V680 Z"/><path d="M500 680 V440 Q500 360 600 360 Q700 360 700 440 V680 Z"/><path d="M800 680 V440 Q800 360 900 360 Q1000 360 1000 440 V680 Z"/></g>
+<g fill="#e07a2f"><path d="M220 520 H380 L360 560 H240 Z"/><path d="M820 520 H980 L960 560 H840 Z"/></g>
+<g fill="#f3e2a8"><path d="M520 520 H680 L660 560 H540 Z"/></g>
+</svg>

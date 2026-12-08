@@ -1,0 +1,17 @@
+kind: element
+id: icon-button
+name: Icon button
+family: actions
+rules: [AO1, AO3, RV2, US3, UR9, UR10, UR11, MR1, MR10]
+tokens: [ink, paper, action, font-text, track-label, case-label, radius-s, cut, corner, border-w, inset, control-h, space, surface-2, surface-3, dur-1, dur-2, ease-out, ease-spring]
+slots: [label]
+forms: [soft]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, disabled]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (empty space is all leftover around one control)" }

@@ -1,0 +1,8 @@
+# Synthetic copy for the slots of the logo tile, shown by lazuli show-catalog. name is the company (the tile is an
+# image named by it, and the name is also printed in the tile, visually hidden); src is its logo, any image with a
+# transparent ground (here a drawn stand-in, the wordmark of a made-up courier firm): the tile prints its shape in
+# the ink of the look. The logo is a CSS mask: a file that fails to load, or a page whose Content-Security-Policy
+# refuses the logo's URL as an image, leaves the tile blank (the name is still read out), so serve the logo from the
+# page's own origin.
+name: Lintel
+src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='48' viewBox='0 0 176 48'%3E%3Cpath d='M4 8h10l14 16-14 16H4l14-16zM40 10h6v22h12v6H40zM64 10h6v28h-6zM76 10h6l10 16V10h6v28h-6L82 22v16h-6zM104 10h20v6h-7v22h-6V16h-7zM130 10h17v6h-11v5h10v6h-10v5h11v6h-17zM153 10h6v22h12v6h-18z'/%3E%3C/svg%3E"

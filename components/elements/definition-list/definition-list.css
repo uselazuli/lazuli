@@ -1,0 +1,68 @@
+/* Definition list. The details of one thing read as a ticket: each term (in the quieter ink, with the look's label
+   case and tracking) runs into a dotted leader of the look's line that carries the eye across to what it stands
+   for, in the full ink. Every term column has the same width, so the details start on one edge and the list reads
+   down that edge as well as across; the list sits between two rules of the line, top and bottom, and the pairs are
+   not boxed. Under 24rem of width each term sits over its detail and the leader goes. Sizes s, m, l set the text. */
+[data-element="definition-list"] {
+  --dl-term: minmax(6em, 11em);
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 2));
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.5);
+  border-block: var(--lz-border-w) solid var(--lz-line);
+  container-type: inline-size;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="definition-list"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="definition-list"][data-size="l"] {
+  font-size: 1.125rem;
+}
+[data-element="definition-list"] > [data-part="pair"] {
+  display: grid;
+  grid-template-columns: var(--dl-term) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: calc(var(--lz-space) * 0.45);
+}
+[data-element="definition-list"] dt {
+  display: flex;
+  align-items: flex-end;
+  min-inline-size: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+/* The leader: from the end of the term to the detail's edge, the line pulled toward the ink so its dots hold on a
+   dark ground as on a light one. */
+[data-element="definition-list"][data-form="leaders"] dt::after {
+  content: "";
+  flex: 1 0 1.5em;
+  margin-block-end: 0.35em;
+  margin-inline: 0.5em 0.75em;
+  border-block-end: calc(max(1px, var(--lz-border-w)) * 1.5) dotted color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+}
+[data-element="definition-list"] dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+/* Narrow: the term over its detail, no leader. */
+@container (max-width: 24rem) {
+  [data-element="definition-list"] > [data-part="pair"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--lz-space) * 0.15);
+  }
+  [data-element="definition-list"][data-form="leaders"] dt::after {
+    content: none;
+  }
+}

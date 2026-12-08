@@ -1,0 +1,10 @@
+<!-- hero, full-bleed poster: the picture is the ground of the whole view, edge to edge; the copy sits on a panel of the paper color cut into its lower left corner, so the text never stands on the picture. -->
+<section data-piece="hero" class="hero hero--full-bleed-poster" aria-labelledby="hero-title">
+  <figure data-element="image-frame" data-form="ratios" data-ratio="16:9" class="hero-poster__picture"><div data-part="picture"><img src="{{picture-src}}" alt="{{picture-alt}}" width="{{picture-width}}" height="{{picture-height}}" decoding="async"></div></figure>
+  <div class="hero-poster__panel">
+    <p class="hero__eyebrow">{{eyebrow}}</p>
+    <h1 class="hero-poster__title" id="hero-title">{{headline}}</h1>
+    <p class="hero-poster__lede">{{lede}}</p>
+    <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+  </div>
+</section>

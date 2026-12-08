@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>States entrance</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 24px; }
+  /* A finite entrance animation. Turning animations off and on again replays it; the measurer waits for it
+     to end, so the page is left at the frame it was read on. */
+  .rise { font: inherit; padding: 8px 16px; color: #fff; background: #246; border: 0; animation: rise 0.6s ease-out both; }
+  .rise:hover { background: #135; }
+  @keyframes rise { from { opacity: 0.2; translate: 0 24px; } to { opacity: 1; translate: none; } }
+</style>
+</head>
+<body>
+  <main>
+    <button class="rise">Join</button>
+  </main>
+</body>
+</html>

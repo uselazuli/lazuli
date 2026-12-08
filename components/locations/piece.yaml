@@ -1,0 +1,31 @@
+id: locations
+name: Locations
+effect: The visitor finds the place nearest to them, knows when it is open and how to get there, and opens the address in their own map in one move.
+hypothesis: CH35
+rules: [AO1, AO3, RV2, TR1, CR9, CR10, CR11]
+tokens: [accent, action, border-w, case-label, font-display, font-text, ink, line, numerals, paper, radius-m, scale, space, surface-1, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, map-a, map-b, map-c, place-1-name, place-1-street, place-1-town, place-1-days, place-1-opens-iso, place-1-opens, to, place-1-closes-iso, place-1-closes, place-1-note, place-1-phone-href, place-1-phone, place-1-map-href, open-map, place-2-name, place-2-street, place-2-town, place-2-days, place-2-opens-iso, place-2-opens, place-2-closes-iso, place-2-closes, place-2-note, place-2-phone-href, place-2-phone, place-2-map-href, place-3-name, place-3-street, place-3-town, place-3-days, place-3-opens-iso, place-3-opens, place-3-closes-iso, place-3-closes, place-3-note, place-3-phone-href, place-3-phone, place-3-map-href, empty-note]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a locations rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a locations rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a locations rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Practices and a map
+    elements: [link]
+    variants: []
+  - id: one-place
+    name: One place in full
+    elements: [link, definition-list]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR3, widths: [390], reason: "UR3 is not a locations rule; at 390 the first view holds the heading and the address set a step under it as a pair, then the hours, so no block is twice the next: the largest reads 1.1x on Atelier (the address) and 1.14x on Brut (an hours line)" }
+  - id: route
+    name: The way there
+    elements: [link]
+    variants: []

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A spill under overflow hidden</title>
+<style>
+  html, body { margin: 0; overflow: hidden; }
+  body { background: #23399a; }
+  /* Its box ends 40 px below a 400x300 canvas: top 240 px, 100 px tall. */
+  .block { position: absolute; left: 0; top: 240px; width: 200px; height: 100px; background: #f4efe6; }
+</style>
+</head>
+<body>
+  <div class="block"></div>
+</body>
+</html>

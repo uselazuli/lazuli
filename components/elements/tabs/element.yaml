@@ -1,0 +1,20 @@
+kind: element
+id: tabs
+name: Tabs
+family: navigation
+rules: [AO1, AO2, AO3, AR1, RV2, US3, UR9, UR10, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, ease-in-out, elev-2, font-text, ink, line, measure, paper, radius-m, radius-pill, radius-s, space, surface-1, surface-2, surface-3, track-label, weight-display, weight-text]
+slots: [label, tab-1, tab-1-id, panel-1-id, panel-1, tab-2, tab-2-id, panel-2-id, panel-2, tab-3, tab-3-id, panel-3-id, panel-3]
+forms: [underline, pill, sliding-indicator, vertical]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, selected, disabled]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one row of tabs with its panel alone has no composition to measure (scale contrast needs a heading and the content around it)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one row of tabs with its panel alone has no composition to measure (empty space is all leftover around one row of tabs with its panel)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one row of tabs with its panel alone has no composition to measure (no block can lead when the row of tabs with its panel is the only block)" }
+    - { rule: PA11, reason: "Switching tabs is a way around the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is the solid button of its own section" }
+    - { rule: RV9, reason: "Switching tabs is a way around the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is the solid button of its own section" }

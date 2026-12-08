@@ -1,0 +1,22 @@
+<!-- features, alternating: three features, each a row of a picture of it in use and its words, the picture changing sides from row to row so the eye walks down the band in a zigzag; each row carries one concrete detail under a rule. -->
+<section data-piece="features" data-layout="alternating" class="features features-zig" aria-labelledby="features-zig-title">
+  <div class="features-zig__frame">
+    <header class="features-zig__head">
+      <h2 class="features-zig__title" id="features-zig-title">{{headline}}</h2>
+      <p class="features-zig__lede">{{lede}}</p>
+      <p class="features-zig__act"><a data-element="button" data-form="solid" data-size="l" href="{{more-href}}" data-primary><span data-part="label">{{more-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </header>
+    <article class="features-zig__row" aria-labelledby="features-zig-1">
+      <figure data-element="image-frame" data-form="ratios" data-ratio="3:2"><div data-part="picture"><img src="{{lead-src}}" alt="{{lead-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      <div class="features-zig__words"><h3 class="features-zig__name" id="features-zig-1">{{lead-name}}</h3><p class="features-zig__detail">{{lead-detail}}</p><p class="features-zig__fact">{{lead-fact}}</p></div>
+    </article>
+    <article class="features-zig__row" aria-labelledby="features-zig-2">
+      <figure data-element="image-frame" data-form="ratios" data-ratio="3:2"><div data-part="picture"><img src="{{species-src}}" alt="{{species-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      <div class="features-zig__words"><h3 class="features-zig__name" id="features-zig-2">{{feature-2-name}}</h3><p class="features-zig__detail">{{feature-2-long}}</p><p class="features-zig__fact">{{feature-2-fact}}</p></div>
+    </article>
+    <article class="features-zig__row" aria-labelledby="features-zig-3">
+      <figure data-element="image-frame" data-form="ratios" data-ratio="3:2"><div data-part="picture"><img src="{{export-src}}" alt="{{export-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      <div class="features-zig__words"><h3 class="features-zig__name" id="features-zig-3">{{feature-5-name}}</h3><p class="features-zig__detail">{{feature-5-long}}</p><p class="features-zig__fact">{{feature-5-fact}}</p></div>
+    </article>
+  </div>
+</section>

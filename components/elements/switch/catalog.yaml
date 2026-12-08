@@ -1,0 +1,5 @@
+# Synthetic copy for the slots of the switch, shown by lazuli show-catalog. label names what the switch turns on and
+# stays the same in both states; name and value are what the form sends while it is on.
+label: Send me service reminders
+name: reminders
+value: "on"

@@ -1,0 +1,19 @@
+kind: element
+id: ring-stat
+name: Ring stat
+family: data
+rules: [RV2, RV3, TR1, MR1, MR10]
+tokens: [action, case-label, control-h, dur-2, ease-out, font-display, font-text, ink, numerals, paper, space, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [label-id, label, value, max, figure, unit, detail]
+forms: [dial]
+sizes: [s, m, l]
+states: [default]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one ring stat alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one ring stat alone has no composition to measure (no block can lead when it is the only block)" }
+    - { rule: PA11, reason: "a ring stat reports and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a ring stat reports and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

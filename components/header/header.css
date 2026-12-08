@@ -1,0 +1,226 @@
+/*
+  header: a letterhead. The name of the place is set large in the display face at the reading edge, with one line
+  under it saying what the place is, and a rule stands between it and the two lines beside it: the hours of today
+  with the way to reach a person, then the top destinations and the one action of the site. The page you are on is
+  the thick ink rule under its link. The skip link comes first and stays out of sight until it takes focus.
+  Below 48rem the name keeps the first line with the menu button beside it, the hours go under it, and the
+  destinations and the action move into the menu (a modal sheet that keeps focus inside). With no script the
+  destinations stay on the page under the hours, wrapping as they need.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="header"] {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+
+section[data-piece="header"] *,
+section[data-piece="header"] *::before,
+section[data-piece="header"] *::after {
+  box-sizing: border-box;
+}
+
+.header__sheet {
+  --header-gutter: clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space)));
+  --header-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas:
+    "mark day"
+    "mark way";
+  margin: 0;
+  padding-inline: var(--header-gutter);
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.header__mark {
+  grid-area: mark;
+  display: grid;
+  align-content: center;
+  row-gap: calc(0.25 * var(--lz-space));
+  max-width: 22rem;
+  padding-block: calc(1.25 * var(--lz-space));
+  padding-inline-end: calc(2 * var(--lz-space));
+  margin: 0;
+  border-inline-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.header__name {
+  justify-self: start;
+  color: var(--lz-ink);
+  text-decoration: none;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 2.6vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+.header__what {
+  color: var(--header-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.header__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+.header__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+.header__day {
+  grid-area: day;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block: calc(0.5 * var(--lz-space));
+  padding-inline-start: calc(2 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-size: 0.9375rem;
+}
+
+.header__hours {
+  margin: 0;
+  color: var(--header-quiet);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+.header__way {
+  grid-area: way;
+  display: flex;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  padding-block: calc(0.5 * var(--lz-space));
+  padding-inline-start: calc(2 * var(--lz-space));
+}
+
+.header__nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--lz-control-h);
+  color: var(--lz-ink);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+/* Hover draws a thin line under the word; the page you are on is the same line drawn thick in ink. */
+.header__nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(50% - 0.95em);
+  block-size: max(1px, var(--lz-border-w));
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+
+.header__nav a:hover::after {
+  opacity: 1;
+}
+
+.header__nav a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+.header__nav a[aria-current="page"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+/* The page you are on keeps its thick line; hover then lightens its words. */
+.header__nav a[aria-current="page"]:hover {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+
+.header__nav a[aria-current="page"]::after {
+  block-size: calc(3 * max(1px, var(--lz-border-w)));
+  opacity: 1;
+}
+
+.header__name:focus-visible,
+.header__nav a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+.header__sheet > [data-element="mobile-menu"] {
+  grid-area: menu;
+  display: none;
+  align-self: center;
+}
+
+@media (max-width: 48rem) {
+  .header__sheet {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "mark menu"
+      "day day"
+      "way way";
+    column-gap: var(--lz-space);
+  }
+
+  .header__mark {
+    padding-block: var(--lz-space);
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+
+  .header__day,
+  .header__way {
+    padding-inline-start: 0;
+  }
+
+  .header__day {
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+    border-block-end: 0;
+  }
+
+  .header__way {
+    flex-wrap: wrap;
+    row-gap: calc(0.5 * var(--lz-space));
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  }
+}
+
+/* With a script the menu holds the destinations on a phone; with none they stay on the page above. */
+@media (max-width: 48rem) and (scripting: enabled) {
+  .header__sheet > [data-element="mobile-menu"] {
+    display: block;
+  }
+
+  .header__way {
+    display: none;
+  }
+}

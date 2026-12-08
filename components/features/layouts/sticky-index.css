@@ -1,0 +1,140 @@
+/*
+  features, sticky index: the headline over the band, then two columns: the index on the left three, held in view
+  by position sticky while the band passes, and the features on the right as short articles at a reading measure,
+  each under a rule with its name in the display face. On a tablet and a phone the index comes first, in the flow,
+  and does not stick.
+*/
+[data-layout="sticky-index"] .features-index__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="sticky-index"] .features-index__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+  align-items: end;
+}
+
+[data-layout="sticky-index"] .features-index__title {
+  color: var(--ft-head);
+  grid-column: 4 / 11;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ft-t6);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sticky-index"] .features-index__lede {
+  grid-column: 4 / 10;
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--ft-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sticky-index"] .features-index__aside {
+  grid-column: 1 / 4;
+  min-width: 0;
+}
+
+[data-layout="sticky-index"] .features-index__aside [data-element="toc"] {
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+[data-layout="sticky-index"] .features-index__body {
+  grid-column: 4 / 11;
+  display: grid;
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  min-width: 0;
+}
+
+[data-layout="sticky-index"] .features-index__entry {
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+  padding-top: calc(1.25 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  scroll-margin-top: calc(2 * var(--lz-space));
+}
+
+[data-layout="sticky-index"] .features-index__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ft-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sticky-index"] .features-index__entry p {
+  max-width: var(--lz-measure);
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="sticky-index"] .features-index__title,
+  [data-layout="sticky-index"] .features-index__lede,
+  [data-layout="sticky-index"] .features-index__aside,
+  [data-layout="sticky-index"] .features-index__body {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="sticky-index"] .features-index__aside [data-element="toc"] {
+    position: static;
+  }
+}
+
+/* The one action of the band is a control at its own size; the headline leads the band by its type size. */
+[data-layout="sticky-index"] .features-index__act {
+  grid-column: 4 / 10;
+  margin: 0;
+}
+
+/* The headline keeps the top step of the scale, and the step under it on a phone, over the lede and the articles. */
+@media (max-width: 40rem) {
+  [data-layout="sticky-index"] .features-index__title {
+    font-size: var(--ft-t5);
+  }
+}
+
+@media (max-width: 64rem) {
+  [data-layout="sticky-index"] .features-index__act {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A steep scale (the look's --lz-scale-steep, set per type in the look data) reaches at step 4 the size the other scales
+   reach at step 6, and its step 6 holds a word or two a line here. There the headline climbs two steps fewer, at
+   every width, so it keeps the look's own steps and whole phrases on its lines. */
+@container style(--lz-scale-steep: yes) {
+  [data-layout="sticky-index"] .features-index__title {
+    font-size: var(--ft-t4);
+  }
+}
+
+@media (max-width: 40rem) {
+  @container style(--lz-scale-steep: yes) {
+    [data-layout="sticky-index"] .features-index__title {
+      font-size: var(--ft-t3);
+    }
+  }
+}

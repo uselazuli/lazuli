@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Layout backdrop</title>
+<!-- A full-view image under a headline (ground, not figure), a position: fixed header with text and a
+     link, a numeral whose five monospace digits at font-size 100vw run about 300vw wide, clipped by
+     overflow-x: hidden on body, and an image with margin-bottom: -200px that runs into the next section. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; overflow-x: hidden; }
+  header { position: fixed; top: 0; left: 0; right: 0; padding: 16px; z-index: 2; }
+  header a { background: #222; color: #fff; padding: 8px 16px; }
+  .hero { position: relative; height: 100vh; }
+  .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero h1 { position: relative; margin: 0; padding: 200px 64px 0; font-size: 64px; }
+  .count { padding: 40px 0; }
+  .numeral { margin: 0; font-size: 100vw; line-height: 1; white-space: nowrap; }
+  .media { padding: 40px 0; }
+  .media img.cross { display: block; width: 600px; height: 400px; margin: 0 auto -200px; }
+  .next { padding: 40px; }
+</style></head>
+<body>
+<header><span>Brand</span> <a href="#menu">Menu</a></header>
+<section class="hero"><img class="bg" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23ccc'/%3E%3C/svg%3E"><h1>Headline over a photo</h1></section>
+<section class="count"><p class="numeral">20260</p></section>
+<section class="media"><img class="cross" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23888'/%3E%3C/svg%3E"></section>
+<section class="next"><p>The next section starts under the image above.</p></section>
+</body></html>

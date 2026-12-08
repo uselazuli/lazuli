@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Headings</title>
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style></head>
+<body>
+<h1 class="sr">Visually hidden but real h1</h1>
+<div role="heading" aria-level="2">A role heading at level 2</div>
+<div role="heading">A role heading without a level</div>
+<h2 style="display:none">Not rendered</h2>
+<h2 aria-hidden="true">Hidden from assistive technology</h2>
+<h2 style="visibility:hidden">Invisible</h2>
+</body></html>

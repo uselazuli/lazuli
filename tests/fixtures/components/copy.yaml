@@ -1,0 +1,3253 @@
+# Synthetic copy for every slot of every piece, read by scripts/build-component-fixtures.mjs.
+# en fills the default and variant pages; pt-BR (about 30 percent longer) fills <piece>.pt.html;
+# variants.<id> overrides slots on that variant's pages only.
+
+hero:
+  en:
+    eyebrow: Bicycle repair, open Monday to Saturday
+    headline: Bring the bike in on Monday, ride it home on Friday.
+    lede: We true wheels, bleed brakes and rebuild hubs, and we call you with the price before we touch a bolt.
+    action-label: Book a repair slot
+    action-href: "#book"
+    media-src: img/hero-wheel.svg
+    media-alt: Drawing of a spoked wheel laced three-cross
+  pt-BR:
+    eyebrow: Conserto de bicicletas, aberto de segunda-feira a sábado
+    headline: Traga a bicicleta na segunda-feira e volte pedalando com ela na sexta.
+    lede: Centramos rodas, sangramos freios e remontamos cubos, e ligamos para você com o preço antes de mexer em qualquer parafuso.
+    action-label: Reservar um horário de conserto
+    action-href: "#reservar"
+    media-src: img/hero-wheel.svg
+    media-alt: Desenho de uma roda de bicicleta com os raios cruzados três vezes
+  variants:
+    hero-bleed:
+      eyebrow: In on Monday, back on the road by
+      headline: Friday
+
+proof:
+  en:
+    eyebrow: From our repair tickets and our pick-up survey
+    headline: Counted from our own records, not guessed
+    stat-1-value: "1,184"
+    stat-1-label: repairs finished and collected
+    stat-1-source: "Source: our repair tickets, January to October 2026"
+    stat-2-value: 4.1 days
+    stat-2-label: from drop-off to pick-up, on average
+    stat-2-source: "Source: the drop-off and pick-up dates on the same tickets"
+    stat-3-value: 9 in 10
+    stat-3-label: would bring their bike back to us
+    stat-3-source: "Source: our pick-up survey, October 2026, answered by 312 customers"
+    people-note: Customers at pick-up, drawn from the photos they let us take.
+    photo-1-src: img/proof-ana.svg
+    photo-1-alt: Drawing of Ana in a mustard jacket holding her commuter bike
+    photo-1-caption: Ana R., commuter bike. Both wheels trued and a new chain.
+    photo-2-src: img/proof-tomas.svg
+    photo-2-alt: Drawing of Tomas in a navy jersey and an orange helmet beside his road bike
+    photo-2-caption: Tomas B., road bike. Hydraulic brakes bled and new pads.
+    photo-3-src: img/proof-ines.svg
+    photo-3-alt: Drawing of Ines in a green raincoat leaning on the box of her cargo bike
+    photo-3-caption: Ines C., cargo bike. Rear hub rebuilt before the school run.
+  pt-BR:
+    eyebrow: Das nossas fichas de conserto e da nossa pesquisa na retirada
+    headline: Contado nos nossos próprios registros, nunca estimado
+    stat-1-value: "1.184"
+    stat-1-label: consertos terminados e retirados pelos donos
+    stat-1-source: "Fonte: nossas fichas de conserto, de janeiro a outubro de 2026"
+    stat-2-value: 4,1 dias
+    stat-2-label: entre a entrega e a retirada da bicicleta, em média
+    stat-2-source: "Fonte: as datas de entrega e de retirada anotadas nas mesmas fichas"
+    stat-3-value: 9 em 10
+    stat-3-label: voltariam a deixar a bicicleta aos nossos cuidados
+    stat-3-source: "Fonte: nossa pesquisa na retirada, outubro de 2026, respondida por 312 clientes"
+    people-note: Clientes no dia da retirada, desenhados a partir das fotos que nos deixaram tirar.
+    photo-1-src: img/proof-ana.svg
+    photo-1-alt: Desenho de Ana de jaqueta mostarda segurando a sua bicicleta de ir ao trabalho
+    photo-1-caption: Ana R., bicicleta urbana. As duas rodas centradas e uma corrente nova instalada.
+    photo-2-src: img/proof-tomas.svg
+    photo-2-alt: Desenho de Tomás de camisa azul-marinho e capacete laranja ao lado da sua bicicleta de estrada
+    photo-2-caption: Tomás B., bicicleta de estrada. Freios hidráulicos sangrados e pastilhas novas.
+    photo-3-src: img/proof-ines.svg
+    photo-3-alt: Desenho de Inês de capa de chuva verde apoiada na caixa da sua bicicleta de carga
+    photo-3-caption: Inês C., bicicleta de carga. Cubo traseiro remontado antes da volta às aulas.
+  variants:
+    proof-duotone:
+      originals-label: See the drawings in their own colors
+      originals-href: "#originals"
+
+offer:
+  en:
+    eyebrow: Three services, priced before we start
+    headline: Most bikes need the full service
+    plan-2-why: What we recommend for a bike ridden every week
+    plan-2-name: Full service
+    plan-2-price: "$96"
+    plan-2-old-price: "$120"
+    was-label: was
+    plan-2-discount: 20% off until 28 February 2027
+    plan-2-item-1: Both wheels trued and the spokes tensioned
+    plan-2-item-2: Brakes bled or new cables, with new pads
+    plan-2-item-3: Chain and cassette cleaned, chain replaced if worn
+    plan-2-item-4: A test ride before you collect it
+    plan-2-action-label: Book a full service
+    plan-2-action-href: "#book-full"
+    plan-1-name: Safety check
+    plan-1-price: "$35"
+    plan-1-covers: Brakes, tyres and gears checked and adjusted while you wait.
+    plan-1-action-label: Book a safety check
+    plan-1-action-href: "#book-check"
+    plan-3-name: Overhaul
+    plan-3-price: "$240"
+    plan-3-covers: The bike taken apart, every bearing cleaned or replaced, and rebuilt.
+    plan-3-action-label: Book an overhaul
+    plan-3-action-href: "#book-overhaul"
+  pt-BR:
+    eyebrow: Três serviços, com o preço dito antes de começarmos
+    headline: A revisão completa é a que quase toda bicicleta pede
+    plan-2-why: O que recomendamos para uma bicicleta usada toda semana
+    plan-2-name: Revisão completa
+    plan-2-price: R$ 480
+    plan-2-old-price: R$ 600
+    was-label: antes
+    plan-2-discount: 20% de desconto até 28 de fevereiro de 2027
+    plan-2-item-1: As duas rodas centradas e os raios tensionados por igual
+    plan-2-item-2: Freios sangrados ou cabos novos, com pastilhas novas
+    plan-2-item-3: Corrente e cassete limpos, e a corrente trocada se estiver gasta
+    plan-2-item-4: Um teste na rua antes de você vir buscar a bicicleta
+    plan-2-action-label: Reservar a revisão completa
+    plan-2-action-href: "#reservar-revisao"
+    plan-1-name: Inspeção de freios e pneus
+    plan-1-price: R$ 175
+    plan-1-covers: Freios, pneus e marchas conferidos e regulados enquanto você espera no balcão.
+    plan-1-action-label: Reservar uma inspeção
+    plan-1-action-href: "#reservar-inspecao"
+    plan-3-name: Reforma geral
+    plan-3-price: R$ 1.200
+    plan-3-covers: A bicicleta desmontada peça por peça, cada rolamento limpo ou trocado, e montada de novo.
+    plan-3-action-label: Reservar uma reforma geral
+    plan-3-action-href: "#reservar-reforma"
+  variants:
+    offer-equals:
+      eyebrow: Three services, priced before we start
+      headline: Pick the service your bike needs
+      plan-2-covers: Wheels trued, brakes bled or recabled with new pads, drivetrain cleaned, and a test ride.
+
+cta:
+  en:
+    eyebrow: Not sure what your bike needs?
+    headline: Describe the noise. We name the price.
+    action-label: Get a repair price
+    action-href: "#price"
+    note: Tell us which bike, what the noise sounds like and when it started.
+  pt-BR:
+    eyebrow: Não sabe do que a sua bicicleta precisa?
+    headline: Descreva o barulho que a bicicleta faz. Nós dizemos o preço.
+    action-label: Receber o preço do conserto
+    action-href: "#preco"
+    note: Conte qual é a bicicleta, como soa o barulho e desde quando ele aparece.
+  variants:
+    cta-quiet:
+      note: Send us the noise and
+      action-label: get a repair price
+
+testimonial:
+  en:
+    eyebrow: In her own words, at pick-up
+    quote: I came in on a Monday with a back wheel that wobbled like a dinner plate and a long ride booked for Sunday. They rang me before lunch with the price, told me the rim was sound and only the spokes needed work, and on Thursday I rode home on a wheel that spins without a sound. I did the ride, and I have stopped listening for the noise.
+    name: Lucia F., commuter bike
+    detail: Back wheel trued and its spokes re-tensioned, March 2026
+    typical: Lucia waited three days. Across all our repairs the average is 4.1 days, from our repair tickets, January to October 2026.
+    portrait-src: img/testimonial-lucia.svg
+    portrait-alt: Drawing of Lucia, gray haired, in a blue raincoat, holding the back wheel of her bike
+  pt-BR:
+    eyebrow: Nas palavras dela, no balcão, no dia da retirada
+    quote: Cheguei numa segunda-feira de manhã com a roda traseira balançando feito um prato de jantar e com um passeio longo que eu já tinha deixado marcado para o domingo. Me ligaram antes do almoço com o preço, disseram que o aro estava bom e que só os raios precisavam de ajuste, e na quinta-feira voltei para casa pedalando numa roda que gira sem fazer nenhum barulho. Fiz o passeio inteiro, e parei de ficar escutando à espera daquele barulho.
+    name: Lúcia F., bicicleta urbana de ir ao trabalho
+    detail: Roda traseira centrada e com todos os raios tensionados de novo, em março de 2026
+    typical: A Lúcia esperou três dias. Em todos os nossos consertos a média é de 4,1 dias, nas fichas de janeiro a outubro de 2026.
+    portrait-src: img/testimonial-lucia.svg
+    portrait-alt: Desenho de Lúcia, de cabelos grisalhos e capa de chuva azul, segurando com as duas mãos a roda traseira da sua bicicleta
+  variants:
+    testimonial-punch:
+      quote-lead: Three days later my back wheel runs
+      quote-last: true.
+gallery:
+  en:
+    eyebrow: Off the bench in 2026
+    headline: What left the bench this year
+    lede: A full restoration takes more room than a trued wheel, so each piece is shown at the size of the work.
+    work-1-src: img/gallery-roadbike.svg
+    work-1-alt: Drawing of a green steel road bike from 1984, side view, rebuilt on the workshop floor
+    work-1-name: Steel road bike, 1984
+    work-1-done: Stripped to the frame, rust treated, rebuilt on its own gears.
+    work-2-src: img/gallery-hub.svg
+    work-2-alt: Drawing of a rebuilt rear hub with its cassette and new spokes, close up
+    work-2-name: Rear hub, touring bike
+    work-2-done: New bearings and 32 new spokes.
+    work-3-src: img/gallery-wheel.svg
+    work-3-alt: Drawing of a front wheel clamped in a truing stand after its spokes were evened out
+    work-3-name: Front wheel, commuter bike
+    work-3-done: Trued in the stand after a kerb.
+    work-4-src: img/gallery-cargo.svg
+    work-4-alt: Drawing of a cargo bike with an orange front box and new red disc brakes
+    work-4-name: Cargo bike, family of four
+    work-4-done: New disc brakes, and a box hinge that no longer rattles.
+    work-5-src: img/gallery-tandem.svg
+    work-5-alt: Drawing of a red tandem bike, long and low, with two saddles
+    work-5-name: Tandem, from the nineties
+    work-5-done: New chains and both saddles, ready for a long weekend.
+    empty-note: No finished work to show this month yet. Bikes appear here once their owners collect them.
+    foot: Every picture is drawn from a photo the owner let us take at pick-up.
+  pt-BR:
+    eyebrow: Saiu da nossa bancada de conserto em 2026
+    headline: O que saiu da nossa bancada neste ano
+    lede: Uma restauração completa ocupa mais espaço do que uma roda centrada, então cada trabalho aparece do tamanho do serviço que ele pediu.
+    work-1-src: img/gallery-roadbike.svg
+    work-1-alt: Desenho de uma bicicleta de estrada verde, de aço, de 1984, vista de lado, remontada no chão da loja de conserto
+    work-1-name: Bicicleta de estrada de aço, de 1984
+    work-1-done: Desmontada até o quadro, tratada contra a ferrugem e remontada com as marchas originais.
+    work-2-src: img/gallery-hub.svg
+    work-2-alt: Desenho de um cubo traseiro refeito, com o cassete e os raios novos, visto de perto
+    work-2-name: Cubo traseiro, bicicleta de viagem
+    work-2-done: Rolamentos novos e 32 raios novos, todos tensionados.
+    work-3-src: img/gallery-wheel.svg
+    work-3-alt: Desenho de uma roda dianteira presa no centralizador depois de todos os raios serem igualados
+    work-3-name: Roda dianteira, bicicleta urbana
+    work-3-done: Centrada no suporte depois de bater numa guia de calçada.
+    work-4-src: img/gallery-cargo.svg
+    work-4-alt: Desenho de uma bicicleta de carga com o baú dianteiro laranja e freios a disco vermelhos novos
+    work-4-name: Bicicleta de carga, de uma família de quatro
+    work-4-done: Freios a disco novos, e a dobradiça do baú não faz mais barulho.
+    work-5-src: img/gallery-tandem.svg
+    work-5-alt: Desenho de uma bicicleta tandem vermelha, comprida e baixa, com dois selins
+    work-5-name: Tandem, dos anos noventa
+    work-5-done: Correntes novas e os dois selins trocados, pronta para um fim de semana longo.
+    empty-note: Ainda não há trabalho pronto para mostrar neste mês. As bicicletas aparecem aqui assim que os donos vêm buscá-las.
+    foot: Cada desenho foi feito a partir de uma foto que o dono deixou a gente tirar no dia da retirada.
+  variants:
+    gallery-wall:
+      eyebrow: This year at the bench, on one wall
+      headline: Bikes, wheels and hubs that left our bench this year
+      lede: Every job of the year side by side, with the most room for the full restoration.
+
+# Long copy for the layouts of proof and cta, over their catalog copy: each layout must hold it at 390 px with
+# nothing running off the side.
+proof-layouts:
+  en:
+    wall-headline: The makers of the parts on your bike send their own warranty repairs to our bench
+    wall-1-what: Wheels, hubs and freewheels under warranty, about thirty of them every single month of the year
+    wall-more-label: Every workshop, courier fleet and school that sends us their bikes for service
+    run-headline: Parts we can get again within two working days, from makers we know by their first names
+    strip-headline: What to know before you leave your bike with us for a repair
+    strip-1-key: 4.8 out of 5 stars
+    strip-2-line: Warranty on our work for twelve months, written on every repair ticket we hand over
+    numbers-headline: A whole year at the bench, counted from our own repair tickets and nothing else
+    num-1-value: "12,184"
+    num-1-label: Repairs finished, paid for and collected by their owners
+    num-4-source: "Source: our pick-up survey, October 2026, answered by 312 of the 1,184 customers who collected a bike"
+    numbers-method-link: How we count the repairs, the days and the answers
+    press-1-quote: They told me the price before they even touched the bike, and on Friday afternoon the bill matched that price to the very last cent.
+    press-1-link: Read the whole article in the weekend section of the Valley Courier
+    award-1-name: Independent Bicycle Repair Workshop of the Year for the whole northern region
+    award-3-result: Shortlisted for the prize
+    certs-headline: Certified by the guild and the council, and you can check every number yourself
+    cert-1-name: Master wheel builder and hub specialist, level three of three
+    cert-1-number: CMG-3-20418-2026-NORTH
+cta-layouts:
+  en:
+    headline: Describe the noise your bike makes and we will name the price before we touch it
+    note: Tell us which bike it is, what the noise sounds like, where it comes from and when it started.
+    action-label: Get a repair price today
+    ticket-label: What you get back from us within one working day
+    ticket-3: What we would leave alone for now, and why we think it can wait
+    mail-headline: Get the winter service price list for every kind of bike by email
+    mail-label: Your email address
+    mail-action-label: Email me the winter prices
+    bar-headline: The bench is free this Thursday morning
+    bar-note: Bring the bike before ten in the morning and ride it home the same evening, with the price agreed first.
+    close-headline: Bring your bike in on Monday morning and ride it home again on Friday evening.
+    close-detail-3: 14 Mill Lane, by the canal bridge, opposite the bakery with the green door
+
+# Long copy for the layouts of the gallery, over its catalog copy: each layout must hold it at 390 px with nothing
+# running off the side.
+gallery-layouts:
+  en:
+    headline: Every bike, wheel, hub and saddle that left our bench this year, at the size of the work it took
+    lede: A full restoration takes weeks and a trued wheel takes an afternoon, so each piece here is shown at the size of the work it needed.
+    count: Eight pieces this year, from a whole steel road bike rebuilt on its own gears down to one leather saddle.
+    work-1-name: Steel road bike from 1984, rebuilt on its original gears
+    work-1-done: Stripped down to the bare frame, the rust treated by hand, then rebuilt on its own gears and brakes.
+    work-5-name: Tandem from the nineties, ready for a long weekend away
+    kind-4: Saddles, cranks and other small parts
+    sort-legend: Show the finished work on
+    sort-none: Nothing is ticked at the moment, so nothing shows here. Tick one kind of work above to see it again.
+    viewer-hint: Open any piece to see it whole and as drawn. The arrow keys take you on to the next piece and back.
+    empty-note: No finished work to show this month yet. Bikes, wheels and parts appear here once their owners collect them.
+
+header:
+  en:
+    skip-href: "#main"
+    skip-text: Skip to the main content
+    home-href: "#home"
+    brand: Orla Kiln
+    descriptor: Pottery studio and school on Harbour Row
+    hours: Open today 10 to 6, evening classes until 9
+    contact: Call 01632 960418
+    contact-href: "tel:+441632960418"
+    nav-label: Main
+    link-1: Classes
+    href-1: "#classes"
+    link-2: Studio hire
+    href-2: "#studio-hire"
+    link-3: Shop
+    href-3: "#shop"
+    link-4: Journal
+    href-4: "#journal"
+    action: Book a wheel
+    action-href: "#book"
+    menu-open: Menu
+    menu-id: header-menu
+    menu-close: Close menu
+  pt-BR:
+    skip-href: "#principal"
+    skip-text: Pular para o conteúdo principal da página
+    home-href: "#inicio"
+    brand: Ateliê Orla Kiln
+    descriptor: Ateliê e escola de cerâmica na Rua do Porto, número 14
+    hours: Aberto hoje das 10h às 18h, com aulas à noite até as 21h
+    contact: Ligar 01632 960418
+    contact-href: "tel:+441632960418"
+    nav-label: Principal
+    link-1: Aulas e cursos
+    href-1: "#aulas"
+    link-2: Aluguel do ateliê
+    href-2: "#aluguel"
+    link-3: Loja
+    href-3: "#loja"
+    link-4: Diário do ateliê
+    href-4: "#diario"
+    action: Reservar um torno
+    action-href: "#reservar"
+    menu-open: Menu
+    menu-id: header-menu
+    menu-close: Fechar o menu
+
+footer:
+  en:
+    home-href: "#home"
+    brand: Brindle & Rye
+    sign-off: Bread from seven in the morning until it runs out, baked in the yard behind Fen Street.
+    shops-id: footer-shops
+    shops-title: Where to find the bread
+    shop-1: Fen Street
+    shop-1-where: 12 Fen Street, by the old dye works
+    shop-1-hours: Tuesday to Sunday, 7 to 3
+    shop-1-way: Map to Fen Street
+    shop-1-map: "#map-fen-street"
+    shop-2: Market Hall
+    shop-2-where: Stall 8, Market Hall, Corn Square
+    shop-2-hours: Thursday to Saturday, 8 to 2
+    shop-2-way: Map to the Market Hall
+    shop-2-map: "#map-market-hall"
+    shop-3: The Bakehouse
+    shop-3-where: Unit 3, Dray Yard, for wholesale collection
+    shop-3-hours: Monday to Friday, 5 to 11
+    shop-3-way: Map to the Bakehouse
+    shop-3-map: "#map-bakehouse"
+    groups-label: More of the bakery
+    groups-id: footer-group
+    group-1: Order
+    g1-link-1: Cakes to order
+    g1-href-1: "#cakes"
+    g1-link-2: Wholesale
+    g1-href-2: "#wholesale"
+    g1-link-3: Gift cards
+    g1-href-3: "#gift-cards"
+    group-2: Learn
+    g2-link-1: Bread classes
+    g2-href-1: "#classes"
+    g2-link-2: Our flour
+    g2-href-2: "#flour"
+    g2-link-3: Journal
+    g2-href-3: "#journal"
+    group-3: The bakery
+    g3-link-1: Who bakes here
+    g3-href-1: "#people"
+    g3-link-2: Jobs at the bakehouse
+    g3-href-2: "#jobs"
+    g3-link-3: Allergens
+    g3-href-3: "#allergens"
+    contact-title: Talk to a baker
+    phone: 01632 960733
+    phone-href: "tel:+441632960733"
+    email: orders@brindleandrye.example
+    email-href: "mailto:orders@brindleandrye.example"
+    contact-note: Orders in by 2 in the afternoon are baked for the next morning.
+    legal: Brindle and Rye Bakery Ltd, registered in England, company 08123345
+    privacy: Privacy
+    privacy-href: "#privacy"
+    cookies: Cookies
+    cookies-href: "#cookies"
+    access: Accessibility
+    access-href: "#accessibility"
+    top-href: "#top"
+    top-text: Back to the top
+  pt-BR:
+    home-href: "#inicio"
+    brand: Padaria Brindle & Rye
+    sign-off: Pão a partir das sete da manhã até acabar, assado no quintal que fica atrás da loja da Rua Fen.
+    shops-id: footer-lojas
+    shops-title: Onde encontrar o nosso pão todos os dias
+    shop-1: Rua Fen
+    shop-1-where: Rua Fen, 12, ao lado da antiga tinturaria do bairro
+    shop-1-hours: De terça a domingo, das 7h às 15h
+    shop-1-way: Mapa até a loja da Rua Fen
+    shop-1-map: "#mapa-rua-fen"
+    shop-2: Mercado Municipal
+    shop-2-where: Banca 8 do Mercado Municipal, na Praça do Trigo
+    shop-2-hours: De quinta a sábado, das 8h às 14h
+    shop-2-way: Mapa até a banca do Mercado
+    shop-2-map: "#mapa-mercado"
+    shop-3: A Casa do Forno
+    shop-3-where: Galpão 3, Pátio Dray, para retirada de pedidos no atacado
+    shop-3-hours: De segunda a sexta, das 5h às 11h
+    shop-3-way: Mapa até a Casa do Forno
+    shop-3-map: "#mapa-casa-do-forno"
+    groups-label: Mais da padaria
+    groups-id: footer-grupo
+    group-1: Encomendas
+    g1-link-1: Bolos por encomenda
+    g1-href-1: "#bolos"
+    g1-link-2: Venda no atacado
+    g1-href-2: "#atacado"
+    g1-link-3: Vale-presente
+    g1-href-3: "#vale-presente"
+    group-2: Aprender
+    g2-link-1: Aulas de panificação
+    g2-href-1: "#aulas"
+    g2-link-2: A nossa farinha
+    g2-href-2: "#farinha"
+    g2-link-3: Diário da padaria
+    g2-href-3: "#diario"
+    group-3: A padaria
+    g3-link-1: Quem faz o pão aqui
+    g3-href-1: "#pessoas"
+    g3-link-2: Vagas na Casa do Forno
+    g3-href-2: "#vagas"
+    g3-link-3: Alergênicos
+    g3-href-3: "#alergenicos"
+    contact-title: Fale com um padeiro
+    phone: 01632 960733
+    phone-href: "tel:+441632960733"
+    email: pedidos@brindleandrye.example
+    email-href: "mailto:pedidos@brindleandrye.example"
+    contact-note: Pedidos feitos até as 14h são assados para a manhã do dia seguinte, a tempo do café.
+    legal: Brindle and Rye Padaria Ltda., registrada na Inglaterra sob o número de empresa 08123345
+    privacy: Privacidade
+    privacy-href: "#privacidade"
+    cookies: Cookies
+    cookies-href: "#cookies"
+    access: Acessibilidade
+    access-href: "#acessibilidade"
+    top-href: "#top"
+    top-text: Voltar ao topo da página
+
+announcement:
+  en:
+    title-id: announcement-title
+    from-label: From
+    date: 12 March
+    date-iso: "2027-03-12"
+    title: Holm Island sailings move to Pier 6
+    text: Pier 4 is shut for repairs to its pontoon until the end of April. Allow five more minutes to walk to Pier 6.
+    link: Map of the walk to Pier 6
+    href: "#pier-6"
+  pt-BR:
+    title-id: announcement-title
+    from-label: A partir de
+    date: 12 de março
+    date-iso: "2027-03-12"
+    title: As travessias para a Ilha Holm mudam para o Píer 6
+    text: O Píer 4 fica fechado para o conserto do seu flutuante até o fim de abril. Reserve cinco minutos a mais para caminhar até o Píer 6.
+    link: Mapa do caminho a pé até o Píer 6
+    href: "#pier-6"
+
+# Long copy for the layouts of the header, footer and announcement, over their catalog copy: each layout must hold
+# it at 390 px with nothing running off the side.
+header-layouts:
+  en:
+    brand: Orla Kiln Pottery Studio and School
+    descriptor: Pottery studio, glaze kitchen and school on Harbour Row, by the old fish market
+    hours: Open today from 10 in the morning to 6, with evening classes on the wheels until 9
+    link-2: Studio hire by the hour or the month
+    link-4: Journal from the glaze kitchen
+    action: Book a wheel for this week
+    account: Your orders and class bookings
+    crumb-3: Wheel throwing for complete beginners
+    crumb-4: Beginners, six Tuesday evenings from March
+footer-layouts:
+  en:
+    brand: Brindle & Rye Sourdough Bakery
+    sign-off: Bread from seven in the morning until it runs out, baked by hand in the yard behind the Fen Street shop.
+    shop-3-where: Unit 3, Dray Yard, off Tannery Lane, for wholesale collection before eleven
+    g3-link-2: Jobs at the bakehouse, early mornings
+    email: wholesale.orders@brindleandrye.example
+    legal: Brindle and Rye Bakery Ltd, registered in England and Wales, company number 08123345, VAT 214 5550 21
+    letter-title: The Thursday loaf list, with the weekend specials
+    map-2-link-3: Wedding and celebration cakes
+announcement-layouts:
+  en:
+    date: 12 September
+    title: Sailings to Holm Island leave from Pier 6 while Pier 4 is repaired
+    line-text: From 12 March until the end of April, every sailing to Holm Island leaves from Pier 6, past the ticket hall, while the pontoon of Pier 4 is repaired.
+    band-title: High winds may stop the evening sailings to Holm Island today
+    band-link: Today's sailing status, updated every half hour from the harbour office
+    link: Map of the walk from the ticket hall to Pier 6
+not-found:
+  en:
+    title-id: not-found-title
+    title: We could not find a page at this address
+    why: It may have moved when the catalogue changed in May, or the link that brought you here has a typing mistake in it.
+    search-action: "#search"
+    search-id: not-found-search
+    search-label: Search books, events and branches
+    search-help: Try a title, an author or the name of a branch.
+    search-error: Type 2 or more letters to search books, events and branches.
+    search-min: "2"
+    search-key: /
+    search-submit: Search
+    paths-id: not-found-paths
+    paths-title: Most people were looking for
+    path-1: Find a book in the catalogue
+    path-href-1: "#catalogue"
+    path-detail-1: Reserve it online and collect it at any branch
+    path-2: Opening hours of every branch
+    path-href-2: "#hours"
+    path-detail-2: Six branches, with late evenings on Thursdays
+    path-3: Your loans and renewals
+    path-href-3: "#account"
+    path-detail-3: Renew up to three times with your card number
+    path-4: Events this month
+    path-href-4: "#events"
+    path-detail-4: Story times, homework club and talks
+    code: "Error 404, page not found."
+    report: Tell us about the broken link
+    report-href: "#report"
+  pt-BR:
+    title-id: not-found-title
+    title: Não encontramos nenhuma página neste endereço
+    why: Ela pode ter mudado de lugar quando o catálogo foi renovado em maio, ou o link que trouxe você até aqui tem um erro de digitação.
+    search-action: "#search"
+    search-id: not-found-search
+    search-label: Buscar livros, eventos e unidades da biblioteca
+    search-help: Tente um título, o nome de um autor ou o nome de uma unidade.
+    search-error: Digite 2 ou mais letras para buscar livros, eventos e unidades.
+    search-min: "2"
+    search-key: /
+    search-submit: Buscar
+    paths-id: not-found-paths
+    paths-title: O que a maioria das pessoas procurava
+    path-1: Encontrar um livro no catálogo
+    path-href-1: "#catalogue"
+    path-detail-1: Reserve pela internet e retire em qualquer unidade da rede
+    path-2: Horário de funcionamento de cada unidade
+    path-href-2: "#hours"
+    path-detail-2: Seis unidades, abertas até mais tarde às quintas-feiras
+    path-3: Seus empréstimos e renovações
+    path-href-3: "#account"
+    path-detail-3: Renove até três vezes usando o número da sua carteirinha
+    path-4: Eventos deste mês na biblioteca
+    path-href-4: "#events"
+    path-detail-4: Hora do conto, reforço escolar e palestras abertas
+    code: "Erro 404, página não encontrada."
+    report: Avise a gente sobre o link quebrado
+    report-href: "#report"
+legal:
+  en:
+    title-id: legal-title
+    title: Terms of use for Quayside Bike Share
+    dates-label: Dates of these terms
+    effective-label: In effect from
+    effective: 1 March 2027
+    effective-iso: "2027-03-01"
+    changed-label: Last changed
+    changed: 12 February 2027
+    changed-iso: "2027-02-12"
+    what-changed-label: What changed
+    what-changed: Late returns are now charged per quarter hour instead of per hour.
+    ask: Questions about these terms?
+    ask-link: Write to the members' desk
+    ask-href: "#members-desk"
+    summary-id: legal-summary
+    summary-title: The short version
+    point-1: You need to be 16 or over and have a payment card in your own name to ride.
+    point-2: The first 30 minutes of every ride are free for members; after that each quarter hour costs 50p.
+    point-3: Return the bike to any dock and wait for the green light, or the ride keeps running.
+    point-4: Tell us within 24 hours if a bike is damaged or stolen while you have it.
+    full-title: The full terms
+    clause-1: 1. Who can ride
+    clause-1-text: You can join if you are 16 or over and hold a payment card in your own name. A rider aged 16 or 17 needs a parent or guardian to accept these terms with them. One membership covers one rider; you may not lend your card or your app login to anyone else.
+    clause-2: 2. What you pay
+    clause-2-text: Membership costs £60 a year or £8 a month, taken on the day you join and on the same date after that. Day passes cost £4 and run until midnight. We take ride charges from your card once a day.
+    clause-3: 2.1 Ride charges
+    clause-3-text: The first 30 minutes of every ride are included for members and the first 15 for day passes. After that each quarter hour, or part of one, costs 50p, shown in the app as the ride runs.
+    clause-4: 2.2 Late returns
+    clause-4-text: A bike not docked after 24 hours is treated as lost. We first try to reach you by phone and email, then charge a recovery fee of £45, refunded in full if the bike is found undamaged at a dock.
+    clause-5: 3. Damage and ending your membership
+    clause-5-text: Report any damage before you ride, or within 24 hours if it happens during a ride; you pay for damage only if it was caused on purpose or by plain carelessness. You can end your membership at any time in the app, and we refund the unused months.
+    clause-1-id: terms-who-can-ride
+    clause-2-id: terms-what-you-pay
+    clause-3-id: terms-ride-charges
+    clause-4-id: terms-late-returns
+    clause-5-id: terms-damage-and-ending
+  pt-BR:
+    title-id: legal-title
+    title: Termos de uso do Quayside Bike Share, as bicicletas compartilhadas do porto
+    dates-label: Datas destes termos
+    effective-label: Em vigor desde
+    effective: 1º de março de 2027
+    effective-iso: "2027-03-01"
+    changed-label: Última alteração
+    changed: 12 de fevereiro de 2027
+    changed-iso: "2027-02-12"
+    what-changed-label: O que mudou
+    what-changed: A devolução atrasada agora é cobrada a cada quinze minutos, e não mais a cada hora inteira.
+    ask: Tem alguma dúvida sobre estes termos?
+    ask-link: Escreva para o atendimento aos associados
+    ask-href: "#members-desk"
+    summary-id: legal-summary
+    summary-title: A versão curta
+    point-1: Para pedalar, você precisa ter 16 anos ou mais e um cartão de pagamento no seu próprio nome.
+    point-2: Os primeiros 30 minutos de cada viagem são gratuitos para associados; depois disso, cada quinze minutos custam R$ 2,50.
+    point-3: Devolva a bicicleta em qualquer estação e espere a luz verde acender, senão a viagem continua contando.
+    point-4: Avise a gente em até 24 horas se uma bicicleta for danificada ou roubada enquanto estiver com você.
+    full-title: Os termos completos
+    clause-1: 1. Quem pode pedalar
+    clause-1-text: Você pode se associar se tiver 16 anos ou mais e um cartão de pagamento no seu próprio nome. Quem tem 16 ou 17 anos precisa que um dos pais ou responsável aceite estes termos junto. Cada associação vale para uma pessoa só; você não pode emprestar seu cartão nem o seu acesso ao aplicativo para nenhuma outra pessoa, nem mesmo da família.
+    clause-2: 2. O que você paga
+    clause-2-text: A associação custa R$ 300 por ano ou R$ 40 por mês, cobrados no dia em que você se associa e na mesma data a cada período seguinte. O passe diário custa R$ 20 e vale até a meia-noite. As tarifas das viagens são cobradas no seu cartão uma vez por dia.
+    clause-3: 2.1 Tarifas das viagens
+    clause-3-text: Os primeiros 30 minutos de cada viagem estão incluídos para associados, e os primeiros 15 para quem tem passe diário. Depois disso, cada quinze minutos, ou parte deles, custam R$ 2,50, mostrados no aplicativo enquanto a viagem acontece.
+    clause-4: 2.2 Devoluções atrasadas
+    clause-4-text: Uma bicicleta que não for devolvida a uma estação em 24 horas é considerada perdida. Primeiro tentamos falar com você por telefone e por e-mail, depois cobramos uma taxa de recuperação de R$ 225, devolvida por inteiro se a bicicleta for encontrada sem danos em uma estação.
+    clause-5: 3. Danos e cancelamento da associação
+    clause-5-text: Informe qualquer dano antes de pedalar, ou em até 24 horas se ele acontecer durante a viagem; você só paga pelo dano se ele for causado de propósito ou por puro descuido. Você pode cancelar a associação quando quiser pelo aplicativo, e devolvemos os meses que não foram usados.
+    clause-1-id: termos-quem-pode-pedalar
+    clause-2-id: termos-quanto-voce-paga
+    clause-3-id: termos-cobranca-das-viagens
+    clause-4-id: termos-devolucoes-atrasadas
+    clause-5-id: termos-danos-e-cancelamento
+auth:
+  en:
+    title-id: auth-title
+    title: Sign in to your Larchmoor account
+    lede: Change what goes in your monthly box, move a delivery or see your orders.
+    action: "#sign-in"
+    email-id: auth-email
+    email-label: Email address
+    email-help: The address your tea box confirmations go to.
+    email-error: Enter your email address in the form name@example.com.
+    password-id: auth-password
+    password-label: Password
+    password-help: Passwords are case sensitive.
+    password-error: Enter your password to sign in.
+    reveal: Show password
+    stay-id: auth-stay
+    stay-label: Keep me signed in on this device (optional)
+    stay-help: Leave this off on a shared or public computer.
+    submit: Sign in
+    forgot: Forgot your password?
+    forgot-href: "#reset"
+    new-title: New to Larchmoor?
+    new-text: Make an account to choose your teas and pause the box whenever you like.
+    new-link: Create an account
+    new-href: "#join"
+    track-title: Only following a parcel?
+    track-text: You need no account for that, only the order number from your email.
+    track-link: Track a delivery
+    track-href: "#track"
+  pt-BR:
+    title-id: auth-title
+    title: Entre na sua conta da Larchmoor
+    lede: Mude o que vem na sua caixa do mês, remarque uma entrega ou veja os seus pedidos anteriores.
+    action: "#sign-in"
+    email-id: auth-email
+    email-label: Endereço de e-mail
+    email-help: O endereço que recebe as confirmações da sua caixa de chá.
+    email-error: Digite o seu endereço de e-mail no formato nome@empresa.example.
+    password-id: auth-password
+    password-label: Senha
+    password-help: A senha diferencia letras maiúsculas de minúsculas.
+    password-error: Digite a sua senha para entrar na conta.
+    reveal: Mostrar senha
+    stay-id: auth-stay
+    stay-label: Manter a conta conectada neste aparelho (opcional)
+    stay-help: Deixe desmarcado em um computador compartilhado ou público.
+    submit: Entrar
+    forgot: Esqueceu a sua senha?
+    forgot-href: "#reset"
+    new-title: Primeira vez na Larchmoor?
+    new-text: Crie uma conta para escolher os seus chás e pausar a caixa quando quiser, sem multa.
+    new-link: Criar uma conta
+    new-href: "#join"
+    track-title: Só quer acompanhar uma entrega?
+    track-text: Para isso você não precisa de conta, só do número do pedido que chegou no seu e-mail.
+    track-link: Acompanhar uma entrega
+    track-href: "#track"
+
+# Long copy for the layouts of the not-found, legal and auth sections, over their catalog copy: each layout must hold
+# it at 390 px with nothing running off the side.
+not-found-layouts:
+  en:
+    title: We could not find a page at this address on the Fernhill Libraries website
+    search-label: Search books, ebooks, events, study rooms and every branch
+    path-2: Opening hours of every branch, including the mobile library stops
+    path-detail-3: Renew up to three times online with your library card number and PIN
+    guess-name: Summer reading challenge 2027 for readers aged four to sixteen
+    g2-link-3: Study rooms, computers, printing and scanning
+    report: Tell us about the broken link so we can mend it
+legal-layouts:
+  en:
+    title: Terms of use for Quayside Bike Share members, day pass riders and business accounts
+    what-changed: Late returns are now charged per quarter hour instead of per hour, from the first minute past the free half hour.
+    clause-5: 3. Damage, loss, theft and ending your membership early
+    ask-link: Write to the members' desk at members@quaysidebikeshare.example
+    toc-label: Clauses of these terms
+auth-layouts:
+  en:
+    title: Sign in to your Larchmoor Loose Leaf Tea account
+    email-label: Email address you signed up with
+    stay-label: Keep me signed in on this device for thirty days (optional)
+    track-link: Track a delivery with your order number
+    join-title: Create your Larchmoor Loose Leaf Tea account
+    password-why: Only you need it. We store it scrambled and cannot read it back to you or to anyone else.
+    sent-to: "07700 900418"
+    code-submit: Confirm the code and sign in
+    other-link: Get the code by email to the address on your account instead
+install:
+  en:
+    title-id: install-title
+    title: Install Pagefold and print your first page
+    lede: Pagefold turns a Markdown file into a PDF you can print at home or send to a print shop, with page numbers, running heads and crop marks.
+    needs-term-1: Needs
+    needs-detail-1: Node.js 20 or later
+    needs-term-2: Adds
+    needs-detail-2: One package, no other dependencies
+    needs-term-3: Licence
+    needs-detail-3: MIT
+    step-1: Add it to your project
+    step-1-text: Run one of these in the folder of your project. Both install the same package.
+    add-tabs-label: Package manager
+    add-tab-1: npm
+    add-tab-1-id: install-npm-tab
+    add-panel-1-id: install-npm
+    add-lang-1: Shell
+    add-code: npm install pagefold
+    add-tab-2: pnpm
+    add-tab-2-id: install-pnpm-tab
+    add-panel-2-id: install-pnpm
+    add-lang-2: Shell
+    add-code-2: pnpm add pagefold
+    step-2: Fold a Markdown file into a PDF
+    step-2-text: Save this as print.mjs beside your notes, then run
+    step-2-command: node print.mjs
+    step-2-after: in the same folder.
+    use-file: print.mjs
+    use-lang: JavaScript
+    use-code: |-
+      import { fold } from "pagefold";
+
+      await fold("notes.md", {
+        out: "notes.pdf",
+        page: "A5",
+        margins: "18mm",
+      });
+    step-3: Next, set the page size and margins
+    step-3-text: The guide shows every page size, how to add a cover, and how to keep a table on one page.
+    next-text: Read the page setup guide
+    next-href: "#page-setup"
+    copy: Copy
+    done: Copied
+    copied: Copied to the clipboard
+    failed: "Could not copy. The text is selected, so press Ctrl+C or Cmd+C."
+  pt-BR:
+    title-id: install-title
+    title: Instale o Pagefold e imprima a sua primeira página ainda hoje
+    lede: O Pagefold transforma um arquivo Markdown em um PDF pronto para imprimir em casa ou mandar para a gráfica, com números de página, cabeçalhos correntes e marcas de corte.
+    needs-term-1: Precisa de
+    needs-detail-1: Node.js 20 ou uma versão mais nova
+    needs-term-2: Acrescenta
+    needs-detail-2: Um único pacote, sem nenhuma outra dependência
+    needs-term-3: Licença
+    needs-detail-3: MIT, de uso livre
+    step-1: Acrescente o pacote ao seu projeto
+    step-1-text: Rode um destes comandos na pasta do seu projeto. Os dois instalam exatamente o mesmo pacote.
+    add-tabs-label: Gerenciador de pacotes
+    add-tab-1: npm
+    add-tab-1-id: install-npm-tab
+    add-panel-1-id: install-npm
+    add-lang-1: Shell
+    add-code: npm install pagefold
+    add-tab-2: pnpm
+    add-tab-2-id: install-pnpm-tab
+    add-panel-2-id: install-pnpm
+    add-lang-2: Shell
+    add-code-2: pnpm add pagefold
+    step-2: Transforme um arquivo Markdown em um PDF
+    step-2-text: Salve isto como print.mjs ao lado das suas anotações e depois rode
+    step-2-command: node print.mjs
+    step-2-after: na mesma pasta.
+    use-file: print.mjs
+    use-lang: JavaScript
+    use-code: |-
+      import { fold } from "pagefold";
+
+      await fold("notas.md", {
+        out: "notas.pdf",
+        page: "A5",
+        margins: "18mm",
+      });
+    step-3: Depois, ajuste o tamanho da página e as margens
+    step-3-text: O guia mostra todos os tamanhos de página, como acrescentar uma capa e como manter uma tabela inteira em uma só página.
+    next-text: Ler o guia de configuração da página
+    next-href: "#configurar-pagina"
+    copy: Copiar
+    done: Copiado
+    copied: Copiado para a área de transferência
+    failed: "Não foi possível copiar. O texto está selecionado, então pressione Ctrl+C ou Cmd+C."
+changelog:
+  en:
+    title-id: changelog-title
+    title: What changed in Cartwheel
+    lede: New releases reach the app on your phone within a day. Here is what each one changes for your rounds.
+    feed-text: Follow new releases by RSS
+    feed-href: "#releases-feed"
+    kind-new: New
+    kind-better: Better
+    kind-fixed: Fixed
+    r1-id: changelog-4-12
+    r1-version: "4.12"
+    r1-title: Reorder your stops by dragging them
+    r1-date: 18 March 2027
+    r1-iso: "2027-03-18"
+    r1-change-1: Drag a stop up or down the list, and the arrival times of every stop after it update as you drop it.
+    r1-change-2: Routes for vans taller than 3 metres now go around low bridges instead of only warning you.
+    r1-change-3: The map stays where you moved it while you look ahead, instead of jumping back to your van.
+    r2-id: changelog-4-11
+    r2-version: "4.11"
+    r2-title: Say where you left a parcel
+    r2-date: 25 February 2027
+    r2-iso: "2027-02-25"
+    r2-change-1: Mark a parcel as left with a neighbour and add their house number; the customer gets it in their text.
+    r2-change-2: The end of day summary shows the miles you drove next to the miles planned.
+    r3-id: changelog-4-10
+    r3-version: "4.10"
+    r3-title: Fewer taps at the door
+    r3-date: 4 February 2027
+    r3-iso: "2027-02-04"
+    r3-change-1: Taking a photo of a delivered parcel is now one tap from the stop, without opening it first.
+    r3-change-2: A stop you skipped no longer comes back at the top of the list after you lock your phone.
+  pt-BR:
+    title-id: changelog-title
+    title: O que mudou no Cartwheel nas últimas versões
+    lede: As versões novas chegam ao aplicativo no seu celular em até um dia. Aqui está o que cada uma muda nas suas rotas de entrega.
+    feed-text: Acompanhar as versões novas por RSS
+    feed-href: "#feed-de-versoes"
+    kind-new: Novo
+    kind-better: Melhor
+    kind-fixed: Corrigido
+    r1-id: changelog-4-12
+    r1-version: "4.12"
+    r1-title: Mude a ordem das suas paradas arrastando cada uma
+    r1-date: 18 de março de 2027
+    r1-iso: "2027-03-18"
+    r1-change-1: Arraste uma parada para cima ou para baixo na lista, e os horários de chegada de todas as paradas seguintes se atualizam assim que você solta.
+    r1-change-2: As rotas de vans com mais de 3 metros de altura agora desviam de viadutos baixos, em vez de só mostrar um aviso para você.
+    r1-change-3: O mapa fica onde você o deixou enquanto olha o caminho à frente, em vez de voltar de repente para a posição da sua van.
+    r2-id: changelog-4-11
+    r2-version: "4.11"
+    r2-title: Diga onde você deixou cada encomenda
+    r2-date: 25 de fevereiro de 2027
+    r2-iso: "2027-02-25"
+    r2-change-1: Marque uma encomenda como deixada com um vizinho e anote o número da casa dele; o cliente recebe essa informação na mensagem de texto.
+    r2-change-2: O resumo do fim do dia mostra os quilômetros que você rodou ao lado dos quilômetros que estavam planejados.
+    r3-id: changelog-4-10
+    r3-version: "4.10"
+    r3-title: Menos toques na porta do cliente
+    r3-date: 4 de fevereiro de 2027
+    r3-iso: "2027-02-04"
+    r3-change-1: Tirar a foto de uma encomenda entregue agora leva um único toque a partir da parada, sem precisar abrir a parada antes.
+    r3-change-2: Uma parada que você pulou não volta mais para o topo da lista depois que você bloqueia a tela do celular.
+ai-demo:
+  en:
+    title-id: ai-demo-title
+    title: Ask the hire counter before you drive over
+    lede: The Hirewell assistant answers from our own guides and from the stock at your branch today, and shows where each answer came from.
+    try-text: Ask your own question
+    try-href: "#assistant"
+    talk-caption: A customer's question, answered on a Thursday evening
+    ask-person: You
+    ask-person-time: "19:12"
+    ask-person-datetime: "2027-03-18T19:12"
+    ask-person-text: I'm sanding about 30 square metres of old oak boards this weekend. Which sander do I need, and can I collect on Saturday morning?
+    check-action: Checked Saturday stock at the Kingsway branch
+    check-tool: stock.lookup
+    check-tone: success
+    check-status: Done
+    check-input-label: Asked for
+    check-input: Drum floor sander and edging sander, Kingsway, Saturday 20 March
+    check-output-label: Found
+    check-output: 2 drum sanders and 3 edging sanders free from 8:00
+    answer-from: Hirewell assistant
+    answer-time: "19:12"
+    answer-datetime: "2027-03-18T19:12"
+    answer-text: For 30 square metres of old oak, hire the drum sander for the open floor and the edging sander for the strip along the walls.
+    answer-stock: Both are free at Kingsway from 8:00 on Saturday.
+    answer-price: "The pair costs £86 for the weekend; sanding sheets are extra, and most oak floors take about twelve."
+    sources-id: ai-demo-sources
+    sources-title: Read from
+    source-1-number: "1"
+    source-1-mark: G
+    source-1-title: Sanding a wooden floor
+    source-1-label: Sanding guide
+    source-1-host: hirewell.example
+    source-1-href: https://hirewell.example/guides/sanding-a-floor
+    source-2-number: "2"
+    source-2-mark: K
+    source-2-title: Kingsway branch stock
+    source-2-label: Kingsway stock
+    source-2-host: hirewell.example
+    source-2-href: https://hirewell.example/branches/kingsway
+    source-3-number: "3"
+    source-3-mark: P
+    source-3-title: Tool hire prices by the day and the weekend
+    source-3-label: Hire prices
+    source-3-host: hirewell.example
+    source-3-href: https://hirewell.example/prices
+  pt-BR:
+    title-id: ai-demo-title
+    title: Pergunte ao balcão de aluguel antes de sair de casa
+    lede: O assistente da Hirewell responde com base nos nossos próprios guias e no estoque da sua loja hoje, e mostra de onde veio cada parte da resposta.
+    try-text: Fazer a sua própria pergunta ao assistente
+    try-href: "#assistente"
+    talk-caption: A pergunta de um cliente, respondida numa quinta-feira à noite
+    ask-person: Você
+    ask-person-time: "19:12"
+    ask-person-datetime: "2027-03-18T19:12"
+    ask-person-text: Vou lixar uns 30 metros quadrados de tábuas antigas de carvalho neste fim de semana. Qual lixadeira eu preciso, e posso retirar no sábado de manhã?
+    check-action: Consultou o estoque de sábado na loja Kingsway
+    check-tool: stock.lookup
+    check-tone: success
+    check-status: Feito
+    check-input-label: Pediu
+    check-input: Lixadeira de piso de tambor e lixadeira de borda, loja Kingsway, sábado 20 de março
+    check-output-label: Encontrou
+    check-output: 2 lixadeiras de tambor e 3 lixadeiras de borda livres a partir das 8:00
+    answer-from: Assistente da Hirewell
+    answer-time: "19:12"
+    answer-datetime: "2027-03-18T19:12"
+    answer-text: Para 30 metros quadrados de carvalho antigo, alugue a lixadeira de tambor para o meio do piso e a lixadeira de borda para a faixa junto às paredes.
+    answer-stock: As duas estão livres na Kingsway a partir das 8:00 de sábado.
+    answer-price: "O par custa £86 pelo fim de semana; as lixas são cobradas à parte, e a maioria dos pisos de carvalho usa umas doze."
+    sources-id: ai-demo-sources
+    sources-title: Lido em
+    source-1-number: "1"
+    source-1-mark: G
+    source-1-title: Como lixar um piso de madeira antigo
+    source-1-label: Guia de lixamento
+    source-1-host: hirewell.example
+    source-1-href: https://hirewell.example/guides/sanding-a-floor
+    source-2-number: "2"
+    source-2-mark: K
+    source-2-title: Estoque da loja Kingsway
+    source-2-label: Estoque Kingsway
+    source-2-host: hirewell.example
+    source-2-href: https://hirewell.example/branches/kingsway
+    source-3-number: "3"
+    source-3-mark: P
+    source-3-title: Preços de aluguel por dia e por fim de semana
+    source-3-label: Preços de aluguel
+    source-3-host: hirewell.example
+    source-3-href: https://hirewell.example/prices
+
+# Long copy for the layouts of the install, changelog and ai-demo sections, over their catalog copy: each layout must
+# hold it at 390 px with nothing running off the side.
+install-layouts:
+  en:
+    title: Install Pagefold and print your first page from the notes you already keep
+    needs-detail-1: Node.js 20 or later, on Windows, macOS or Linux
+    step-2: Fold a Markdown file into a PDF with page numbers and running heads
+    line-title: One command, and your notes, recipes and reports can go to print
+    package-caption: The install adds only the dependencies line to your package.json; the print script under scripts is the one line you add yourself
+    pick-note-1: If your project has a package-lock.json file at its root, or no lock file of any kind yet.
+    check-result: It prints the version, such as 2.4.0.
+    check-fix: If it prints an error instead of a version, the install did not finish in this folder; run the install command again here, then run the check once more.
+    more-3-text: Print every document again in a build on every push to the main branch
+changelog-layouts:
+  en:
+    title: What changed in Cartwheel for drivers, dispatchers and depot managers
+    r1-change-2: Routes for vans taller than 3 metres, including those with a roof rack fitted, now go around low bridges instead of only warning you.
+    line-1-detail: Download your area before a shift, and the route still draws in tunnels, underground car parks, basements and on country lanes with no signal.
+    one-title: Reorder the stops of your route by holding and dragging them
+    one-better-1: Vans taller than 3 metres are routed around low bridges, level crossings with height barriers and narrow archways.
+    log-row-4-col-1: Name the neighbour who took the parcel in, with their house number
+ai-demo-layouts:
+  en:
+    title: Ask the hire counter what you need before you load the car and drive over
+    ask-person-text: I'm sanding about 30 square metres of old oak boards in a Victorian terrace this weekend, with a fireplace in the middle. Which sander do I need, and can I collect on Saturday morning before nine?
+    check-output: 2 drum sanders and 3 edging sanders free from 8:00, with dust bags and a spare drive belt each
+    source-1-title: Sanding a wooden floor, from bare boards to the last coat of oil
+    think-detail: Matching the floor to the guide on old oak boards with gaps between them
+    hold-detail-2: Saturday 20 March from 8:00, at the Kingsway branch counter by the car park
+    reply-text: I can hold both at Kingsway from 8:00 on Saturday. Holding them takes a deposit on the card you saved last time, so I need your yes before I do anything.
+
+# How it works, comparison and integrations: the default markup's slots, in English and in Brazilian Portuguese.
+how-it-works:
+  en:
+    headline: Mended by hand and back on your doorstep in about two weeks
+    lede: You post the garment, we send photos and a fixed price, and nothing is mended until you say yes.
+    action-href: "#book"
+    action: Book a repair
+    price-note: Repairs start at £14, with postage both ways included.
+    step-1-iso: P1D
+    step-1-when: Day 1
+    step-1-do: Book the repair online
+    step-1-detail: Say what is torn and where, and add a photo if you have one.
+    get-label: "You get:"
+    step-1-get: a prepaid postage label by email, within minutes.
+    step-2-iso: P2D
+    step-2-when: Day 1 or 2
+    step-2-do: Post it in any bag
+    step-2-detail: Stick the label on and leave it at a post office or a parcel locker.
+    step-2-get: tracking from the counter to our workroom.
+    step-3-iso: P4D
+    step-3-when: By day 4
+    step-3-do: Say yes to the price
+    step-3-detail: We look at the damage in daylight and send close-up photos with one fixed price.
+    step-3-get: no surprise on the bill. Say no and we post it back for free.
+    step-4-iso: P14D
+    step-4-when: By day 14
+    step-4-do: Wear it again
+    step-4-detail: We darn, patch or reweave it by hand, then wash and fold it.
+    step-4-get: the garment back with a card that says what we did and how to care for it.
+    total: About two weeks, door to door
+  pt-BR:
+    headline: Consertado à mão e de volta na sua porta em cerca de duas semanas
+    lede: Você envia a peça pelo correio, nós mandamos fotos e um preço fechado, e nada é consertado até você dizer sim.
+    action-href: "#book"
+    action: Agendar um conserto
+    price-note: Os consertos começam em R$ 90, com o frete de ida e de volta já incluído no preço.
+    step-1-iso: P1D
+    step-1-when: Dia 1
+    step-1-do: Agende o conserto pelo site
+    step-1-detail: Diga o que rasgou e em que lugar, e mande uma foto se tiver uma à mão.
+    get-label: "Você recebe:"
+    step-1-get: uma etiqueta de postagem já paga, enviada por e-mail em poucos minutos.
+    step-2-iso: P2D
+    step-2-when: Dia 1 ou 2
+    step-2-do: Poste em qualquer sacola
+    step-2-detail: Cole a etiqueta e deixe a sacola numa agência dos Correios ou num armário de encomendas.
+    step-2-get: o rastreio completo do balcão da agência até o nosso ateliê, passo a passo.
+    step-3-iso: P4D
+    step-3-when: Até o dia 4
+    step-3-do: Diga sim ao preço fechado
+    step-3-detail: Olhamos o estrago com luz do dia e mandamos fotos de perto com um único preço fechado.
+    step-3-get: nenhuma surpresa na conta. Se disser não, devolvemos a peça pelo correio sem custo.
+    step-4-iso: P14D
+    step-4-when: Até o dia 14
+    step-4-do: Use a peça de novo
+    step-4-detail: Cerzimos, remendamos ou tecemos de novo à mão, e depois lavamos, passamos e dobramos a peça.
+    step-4-get: a peça de volta com um cartão que diz o que fizemos e como cuidar dela daqui em diante.
+    total: Cerca de duas semanas, de porta a porta
+comparison:
+  en:
+    headline: Keep your sash windows and stop the draught
+    lede: Most people are told to replace old sashes. Here is how draught-proofing the ones you have compares, including where it loses.
+    ours: Draught-proofing
+    usual: New double glazing
+    q1-ahead: ours
+    q1: What it costs
+    q1-ours: £240 a window, fitted in a day with no plaster dust.
+    q1-usual: £1,100 to £1,600 a window, with new frames and sills.
+    q1-verdict: Draught-proofing costs a fifth as much
+    q2-ahead: usual
+    q2: How warm the room gets
+    q2-ours: The draught stops, but the single glass still lets heat out.
+    q2-usual: Warmer. Two panes keep in about twice the heat of one.
+    q2-verdict: New double glazing is warmer
+    q3-ahead: ours
+    q3: What you keep
+    q3-ours: Your own frames and the old glass, ripples and all.
+    q3-usual: New frames made to look like the old ones.
+    q3-verdict: Draught-proofing keeps the house as built
+    q4-ahead: usual
+    q4: How long it lasts
+    q4-ours: The brushes and beads last 15 to 20 years.
+    q4-usual: The sealed panes last 20 to 25 years before they mist.
+    q4-verdict: New double glazing lasts a little longer
+    q5-ahead: ours
+    q5: In a conservation area
+    q5-ours: No planning permission needed.
+    q5-usual: Permission is often needed and sometimes refused.
+    q5-verdict: Draught-proofing needs no permission
+    own-cost-label: "Where we lose:"
+    own-cost: if the warmest room you can get matters most, new double glazing beats us, and we will say so at the survey.
+    action-href: "#survey"
+    action: Book a free survey
+    source: Prices from our 2027 list for a standard sash 1.2 metres tall; heat and life figures from the makers' data sheets.
+  pt-BR:
+    headline: Mantenha suas janelas de guilhotina e acabe com a corrente de ar
+    lede: Quase todo mundo ouve que precisa trocar as janelas de guilhotina antigas. Veja como a vedação das que você já tem se compara, inclusive nos pontos em que ela perde.
+    ours: Vedação das janelas
+    usual: Vidros duplos novos
+    q1-ahead: ours
+    q1: Quanto custa no total
+    q1-ours: R$ 1.400 por janela, instalada em um dia e sem poeira de reboco.
+    q1-usual: De R$ 6.500 a R$ 9.500 por janela, com caixilhos e peitoris novos.
+    q1-verdict: A vedação custa só um quinto do preço
+    q2-ahead: usual
+    q2: Quanto o cômodo esquenta no inverno
+    q2-ours: A corrente de ar acaba, mas o vidro simples ainda deixa o calor escapar.
+    q2-usual: Esquenta mais. Dois vidros seguram cerca do dobro do calor de um só.
+    q2-verdict: O vidro duplo novo esquenta mais o cômodo
+    q3-ahead: ours
+    q3: O que você mantém
+    q3-ours: Os seus próprios caixilhos e o vidro antigo, com as ondulações e tudo.
+    q3-usual: Caixilhos novos feitos sob medida para parecer com os antigos.
+    q3-verdict: A vedação mantém a casa como foi construída
+    q4-ahead: usual
+    q4: Quanto tempo dura
+    q4-ours: As escovas e os frisos de vedação duram de 15 a 20 anos.
+    q4-usual: Os vidros selados duram de 20 a 25 anos antes de embaçar por dentro.
+    q4-verdict: O vidro duplo novo dura um pouco mais de tempo
+    q5-ahead: ours
+    q5: Em área de patrimônio tombado
+    q5-ours: Não precisa de licença nenhuma da prefeitura.
+    q5-usual: Muitas vezes precisa de licença, e às vezes ela é negada.
+    q5-verdict: A vedação não precisa de licença nenhuma
+    own-cost-label: "Onde perdemos:"
+    own-cost: se o que mais importa é ter o cômodo mais quente possível, o vidro duplo novo ganha de nós, e vamos dizer isso com franqueza já na visita técnica.
+    action-href: "#survey"
+    action: Agendar uma visita técnica grátis
+    source: Preços da nossa tabela de 2027 para uma janela de guilhotina padrão com 1,2 metro de altura; os números de calor e de vida útil vêm das fichas técnicas dos fabricantes.
+integrations:
+  en:
+    headline: Plinth works with the tools your clinic already pays for
+    lede: Bookings, payments and notes go where they belong without anyone typing them twice.
+    action-href: "#connect"
+    action: Connect your tools
+    ask-lead: Missing one you use?
+    ask-href: "#ask"
+    ask: Ask us to build it
+    job-1: Get paid
+    partner-1: Pennant Pay
+    partner-1-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect x='8' y='4' width='4' height='40'/%3E%3Cpath d='M12 6 L42 15 L12 24 Z'/%3E%3C/svg%3E
+    partner-1-does: Takes the deposit when a patient books, and pays it into your account the next working day.
+    partner-1-when: As each booking is made
+    partner-8: Claimline
+    partner-8-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 2 L42 8 V22 C42 34 34 42 24 46 C14 42 6 34 6 22 V8 Z M14 22 H34 V27 H14 Z' fill-rule='evenodd'/%3E%3C/svg%3E
+    partner-8-does: Sends the session codes to the patient's insurer after each visit, so the claim starts without paper.
+    partner-8-when: After each visit
+    job-2: Keep the books
+    partner-2: Tallyhouse
+    partner-2-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect x='6' y='8' width='4' height='32'/%3E%3Crect x='15' y='8' width='4' height='32'/%3E%3Crect x='24' y='8' width='4' height='32'/%3E%3Crect x='33' y='8' width='4' height='32'/%3E%3Cpath d='M2 34 L44 12 L46 16 L4 38 Z'/%3E%3C/svg%3E
+    partner-2-does: Sends every paid invoice to your books with the VAT split out.
+    partner-2-when: Every night
+    partner-6: Holloway Payroll
+    partner-6-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 A20 20 0 1 1 23.9 4 Z M24 12 A12 12 0 1 0 24.1 12 Z' fill-rule='evenodd'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/svg%3E
+    partner-6-does: Counts each physio's sessions for the month and hands the count to payroll.
+    partner-6-when: On the last day of the month
+    job-3: Fill the diary and keep in touch
+    partner-3: Quaycal
+    partner-3-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 6 H44 V42 H4 Z M8 18 V38 H40 V18 Z' fill-rule='evenodd'/%3E%3Cpath d='M8 28 C14 22 18 34 24 28 S34 22 40 28 V38 H8 Z'/%3E%3C/svg%3E
+    partner-3-does: Puts each appointment in the physio's own calendar and blocks the time.
+    partner-3-when: Both ways, within a minute
+    partner-4: Lanternmail
+    partner-4-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M18 4 H30 V8 H18 Z M14 10 H34 L38 38 H10 Z M20 16 V32 H28 V16 Z' fill-rule='evenodd'/%3E%3Crect x='8' y='40' width='32' height='4'/%3E%3C/svg%3E
+    partner-4-does: Adds the patients who said yes to news to your mailing list, and nobody else.
+    partner-4-when: Once a week
+    partner-5: Wrenchat
+    partner-5-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 6 H44 V32 H20 L10 42 V32 H4 Z'/%3E%3C/svg%3E
+    partner-5-does: Tells the front desk in its team channel when a patient cancels on the day.
+    partner-5-when: As it happens
+    job-4: Keep records
+    partner-7: Ferrybox
+    partner-7-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 8 H42 V26 H6 Z'/%3E%3Cpath d='M2 30 H46 L38 42 H10 Z'/%3E%3C/svg%3E
+    partner-7-does: Files each signed consent form in the patient's folder.
+    partner-7-when: When the form is signed
+  pt-BR:
+    headline: O Plinth funciona com as ferramentas que a sua clínica já paga
+    lede: Agendamentos, pagamentos e anotações clínicas vão direto para onde devem ir, sem que ninguém da equipe precise digitar tudo duas vezes.
+    action-href: "#connect"
+    action: Conectar as suas ferramentas
+    ask-lead: Falta alguma que você usa?
+    ask-href: "#ask"
+    ask: Peça para a gente criar a conexão
+    job-1: Receber os pagamentos
+    partner-1: Pennant Pay
+    partner-1-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect x='8' y='4' width='4' height='40'/%3E%3Cpath d='M12 6 L42 15 L12 24 Z'/%3E%3C/svg%3E
+    partner-1-does: Cobra o sinal quando o paciente agenda e deposita o valor na sua conta no dia útil seguinte.
+    partner-1-when: A cada agendamento feito
+    partner-8: Claimline
+    partner-8-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 2 L42 8 V22 C42 34 34 42 24 46 C14 42 6 34 6 22 V8 Z M14 22 H34 V27 H14 Z' fill-rule='evenodd'/%3E%3C/svg%3E
+    partner-8-does: Envia os códigos da sessão ao convênio do paciente depois de cada consulta, para o reembolso começar sem papel.
+    partner-8-when: Depois de cada consulta
+    job-2: Manter a contabilidade em dia
+    partner-2: Tallyhouse
+    partner-2-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect x='6' y='8' width='4' height='32'/%3E%3Crect x='15' y='8' width='4' height='32'/%3E%3Crect x='24' y='8' width='4' height='32'/%3E%3Crect x='33' y='8' width='4' height='32'/%3E%3Cpath d='M2 34 L44 12 L46 16 L4 38 Z'/%3E%3C/svg%3E
+    partner-2-does: Envia cada fatura paga para a sua contabilidade, com os impostos já separados linha por linha.
+    partner-2-when: Toda noite, depois do expediente
+    partner-6: Holloway Payroll
+    partner-6-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 A20 20 0 1 1 23.9 4 Z M24 12 A12 12 0 1 0 24.1 12 Z' fill-rule='evenodd'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/svg%3E
+    partner-6-does: Conta as sessões de cada fisioterapeuta no mês e passa a contagem para a folha de pagamento.
+    partner-6-when: No último dia do mês
+    job-3: Encher a agenda e manter contato
+    partner-3: Quaycal
+    partner-3-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 6 H44 V42 H4 Z M8 18 V38 H40 V18 Z' fill-rule='evenodd'/%3E%3Cpath d='M8 28 C14 22 18 34 24 28 S34 22 40 28 V38 H8 Z'/%3E%3C/svg%3E
+    partner-3-does: Coloca cada consulta na agenda do próprio fisioterapeuta e bloqueia aquele horário para outros compromissos.
+    partner-3-when: Nos dois sentidos, em até um minuto
+    partner-4: Lanternmail
+    partner-4-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M18 4 H30 V8 H18 Z M14 10 H34 L38 38 H10 Z M20 16 V32 H28 V16 Z' fill-rule='evenodd'/%3E%3Crect x='8' y='40' width='32' height='4'/%3E%3C/svg%3E
+    partner-4-does: Adiciona à sua lista de e-mails os pacientes que aceitaram receber novidades, e mais ninguém.
+    partner-4-when: Uma vez por semana
+    partner-5: Wrenchat
+    partner-5-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 6 H44 V32 H20 L10 42 V32 H4 Z'/%3E%3C/svg%3E
+    partner-5-does: Avisa a recepção no canal da equipe quando um paciente cancela no próprio dia.
+    partner-5-when: Na hora em que acontece
+    job-4: Guardar os registros dos pacientes
+    partner-7: Ferrybox
+    partner-7-mark: data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 8 H42 V26 H6 Z'/%3E%3Cpath d='M2 30 H46 L38 42 H10 Z'/%3E%3C/svg%3E
+    partner-7-does: Arquiva cada termo de consentimento assinado na pasta digital do paciente, no mesmo dia.
+    partner-7-when: Quando o termo é assinado
+
+# Long copy for the layouts of how it works, comparison and integrations, over their catalog copy: each layout must
+# hold it at 390 px with nothing running off the side.
+how-it-works-layouts:
+  en:
+    headline: Darned, patched or rewoven by hand in our workroom and back on your doorstep in about two weeks
+    action: Book a repair for a coat, jumper or pair of trousers
+    price-note: Repairs start at £14 for a small hole, with tracked postage both ways included in every price we quote.
+    step-1-do: Book the repair online in a couple of minutes
+    step-1-get: a prepaid postage label by email, within minutes, with a reference number written on it.
+    step-2-when: Day 1 or 2, whenever suits you
+    step-3-do: Say yes to the price we send with the photographs
+    step-3-get: no surprise on the bill. Say no and we post it back to you for free, with the photographs to keep.
+    step-4-do: Wear the mended garment again for years
+    step-4-get: the garment back with a handwritten card that says what we did and how to care for it from now on.
+    total: About two weeks from your door to ours and back again
+    sentence-title: How a repair goes, from the first booking to the parcel back on your doorstep
+    sentence-step-1: Book the repair online in a couple of minutes.
+    sentence-step-3: Say yes to the price we send with the photographs.
+    sentence-step-4: Wear the mended garment again for years.
+    wait-note: Ten days at the bench, give or take, while the darning, patching or reweaving is done by hand.
+comparison-layouts:
+  en:
+    headline: Keep the sash windows your house was built with and stop the draught for good
+    ours: Draught-proofing the windows you have
+    usual: Replacing them with new double glazing
+    q2-verdict: New double glazing keeps the room noticeably warmer
+    own-cost: if the warmest room you can possibly get matters most to you, new double glazing beats us, and we will say so at the survey.
+    action: Book a free survey of your windows
+    caption: How draught-proofing compares with secondary glazing and new double glazing, question by question
+    opt-1: Draught-proofing the windows you have
+    opt-2: Secondary glazing fitted inside
+    opt-3: Replacing with new double glazing
+    row-1-a: £240 a window, fitted in a single day with no plaster dust
+    table-cost: draught-proofing alone leaves the single glass in the frame, so the room stays cooler than with either of the others, and secondary glazing adds a second pane to open every time you open the window.
+    pair-title: The same bay window photographed through a heat camera before and after the work
+    pair-cost: the glass is still single, so the pane itself stays cold to the touch and the window reads cooler on the camera than double glazing would.
+    option-1: Draught-proofing the windows you already have
+    option-2: Draught-proofing with secondary glazing fitted inside
+    option-2-suits: Bedrooms on a busy road, where the noise from outside matters as much as the draught does
+    options-note: At the survey we look at each window in turn and tell you which one it needs. Many houses end up with some of each, and both are fitted by the same two joiners in a day or two.
+integrations-layouts:
+  en:
+    headline: Plinth works with the booking, payment, accounting and record tools your clinic already pays for every month
+    action: Connect the tools your clinic already uses
+    ask: Ask us to build a connection to the tool you use
+    job-3: Fill the diary, remind patients and keep in touch between visits
+    partner-6: Holloway Payroll and Pensions
+    partner-6-does: Counts each physiotherapist's sessions for the month, split by room and by kind of visit, and hands the count to payroll.
+    partner-3-when: Both ways, usually within a minute of a change
+    kind-3: Diary, reminders and keeping in touch
+    filter-none: Nothing is ticked at the moment, so no tools show here. Tick one kind of tool above to see them again.
+    flow-title: What goes between Plinth and each tool you connect, and which way it goes
+    partner-2-moves: Every paid invoice, with the VAT split out, goes to the books overnight
+    spot-title: Pennant Pay takes the deposit when a patient books and pays it in the next working day
+    spot-step-2: Sign in to Pennant Pay with the account your clinic already uses and allow Plinth to take deposits on its behalf.
+    spot-action: Connect Pennant Pay to your clinic's appointment book
+features:
+  en:
+    headline: Everything a survey day asks of a phone in a wet glove
+    lede: Quadrat records plots, species and photos where there is no signal, then hands the day to the office as one clean sheet.
+    lead-name: Plots that find themselves again
+    lead-detail: Each plot is pinned to its corner stakes by the phone's position. Next season the map walks you back to the same square.
+    lead-spec-1-term: Position held
+    lead-spec-1-detail: To 3 m on an ordinary phone
+    lead-spec-2-term: Plots per survey
+    lead-spec-2-detail: Up to 400, each with its stakes
+    lead-spec-3-term: Next season
+    lead-spec-3-detail: The map opens on last year's squares
+    lead-spec-4-term: Corners per plot
+    lead-spec-4-detail: Four stakes, or as many as the shape needs
+    lead-spec-5-term: Accuracy shown
+    lead-spec-5-detail: Beside every corner, as the phone reports it
+    lead-spec-6-term: Map layers
+    lead-spec-6-detail: Last season, this season and the stakes
+    lead-spec-7-term: Species list
+    lead-spec-7-detail: The regional list, loaded before you leave
+    lead-spec-8-term: Export
+    lead-spec-8-detail: CSV or GeoJSON, one row per plot
+    lead-spec-9-term: Plot notes
+    lead-spec-9-detail: A line of text kept with each corner
+    lead-more: When the stakes have gone, the map still shows the square, so you can put new ones in the old holes.
+    feature-1-name: Works with no signal
+    feature-1-detail: Every record stays on the phone until a network appears, for weeks if it has to.
+    feature-2-name: Species by their first letters
+    feature-2-detail: Type three letters and the regional list offers the plant before you finish the name.
+    feature-3-name: Photos filed to their plot
+    feature-3-detail: A picture taken inside a plot lands in that plot, with the time and the direction you faced.
+    feature-4-name: Made for gloves
+    feature-4-detail: Every button is thumb sized, and the screen keeps to strong contrast in bright sun.
+    feature-5-name: One sheet for the office
+    feature-5-detail: Export the day as CSV or GeoJSON, with the same column names every time.
+    feature-6-name: A team on one map
+    feature-6-detail: Surveyors on the same project see each other's finished plots once they sync.
+    more-label: See a full export
+    more-href: "#export"
+  pt-BR:
+    headline: Tudo o que um dia de levantamento pede de um celular numa luva molhada
+    lede: O Quadrat registra parcelas, espécies e fotos onde não há sinal, e entrega o dia ao escritório numa única planilha limpa.
+    lead-name: Parcelas que se encontram sozinhas de novo
+    lead-detail: Cada parcela fica presa às estacas de canto pela posição do celular. Na temporada seguinte, o mapa leva você ao mesmo quadrado.
+    lead-spec-1-term: Posição guardada
+    lead-spec-1-detail: Até 3 m num celular comum
+    lead-spec-2-term: Parcelas por levantamento
+    lead-spec-2-detail: Até 400, cada uma com suas estacas
+    lead-spec-3-term: Temporada seguinte
+    lead-spec-3-detail: O mapa abre nos quadrados do ano anterior
+    lead-spec-4-term: Cantos por parcela
+    lead-spec-4-detail: Quatro estacas, ou quantas a forma pedir
+    lead-spec-5-term: Precisão exibida
+    lead-spec-5-detail: Ao lado de cada canto, como o celular informa
+    lead-spec-6-term: Camadas do mapa
+    lead-spec-6-detail: A temporada passada, esta e as estacas
+    lead-spec-7-term: Lista de espécies
+    lead-spec-7-detail: A lista regional, carregada antes de sair
+    lead-spec-8-term: Exportação
+    lead-spec-8-detail: CSV ou GeoJSON, uma linha por parcela
+    lead-spec-9-term: Notas da parcela
+    lead-spec-9-detail: Uma linha de texto guardada com cada canto
+    lead-more: Quando as estacas já sumiram, o mapa ainda mostra o quadrado, então você pode cravar estacas novas nos mesmos buracos antigos.
+    feature-1-name: Funciona sem sinal nenhum
+    feature-1-detail: Cada registro fica guardado no celular até aparecer uma rede, por semanas inteiras se for preciso.
+    feature-2-name: Espécies pelas primeiras letras do nome
+    feature-2-detail: Digite três letras e a lista da sua região oferece a planta antes de você terminar de escrever o nome.
+    feature-3-name: Fotos arquivadas na própria parcela
+    feature-3-detail: Uma foto tirada dentro de uma parcela vai para essa parcela, com a hora e a direção para onde você olhava.
+    feature-4-name: Feito para usar de luvas
+    feature-4-detail: Cada botão tem o tamanho de um polegar, e a tela mantém um contraste forte mesmo sob sol forte.
+    feature-5-name: Uma única planilha para o escritório
+    feature-5-detail: Exporte o dia em CSV ou GeoJSON, sempre com os mesmos nomes de coluna, de uma temporada para outra.
+    feature-6-name: Uma equipe inteira em um só mapa
+    feature-6-detail: Quem faz o levantamento no mesmo projeto vê as parcelas já concluídas dos colegas assim que sincroniza.
+    more-label: Ver uma exportação completa
+    more-href: "#export"
+
+bento:
+  en:
+    headline: What the studio is firing, teaching and saying this month
+    lede: "Slipway is a shared ceramics studio by the old boatyard: twelve wheels, two kilns and a long table, open to members every day."
+    schedule-title: This week at the kilns and the wheels
+    slot-1-term: Monday
+    slot-1-detail: Bisque firing, loaded by noon
+    slot-2-term: Tuesday
+    slot-2-detail: Beginners on the wheel, 7 to 9 pm
+    slot-3-term: Wednesday
+    slot-3-detail: Stoneware glaze firing
+    slot-4-term: Thursday
+    slot-4-detail: Handbuilding class, 7 to 9 pm
+    slot-5-term: Friday
+    slot-5-detail: Raku in the yard, from 6 pm
+    schedule-note: Put a piece on the firing shelf by the evening before, with your name on the tape.
+    members-label: Members
+    members-value: "412"
+    members-unit: people
+    members-change: 38 joined since September
+    members-source: "Source: our member list on 1 November 2026."
+    quote: I came for one evening class and now I have a shelf with my name on it.
+    quote-name: Wren Adeyemi
+    quote-role: Member since 2024
+    book-label: Book a wheel
+    book-href: "#book"
+  pt-BR:
+    headline: O que o ateliê está queimando, ensinando e dizendo neste mês
+    lede: "O Slipway é um ateliê de cerâmica compartilhado junto ao velho estaleiro: doze tornos, dois fornos e uma mesa comprida."
+    schedule-title: Esta semana nos fornos e nos tornos do ateliê
+    slot-1-term: Segunda-feira
+    slot-1-detail: Queima de biscoito, forno carregado até o meio-dia
+    slot-2-term: Terça-feira
+    slot-2-detail: Iniciantes no torno, das 19h às 21h
+    slot-3-term: Quarta-feira
+    slot-3-detail: Queima de esmalte de grés de alta temperatura
+    slot-4-term: Quinta-feira
+    slot-4-detail: Aula de modelagem manual, das 19h às 21h
+    slot-5-term: Sexta-feira
+    slot-5-detail: Raku no quintal, a partir das 18h
+    schedule-note: Deixe a peça na prateleira de queima até a noite anterior, com o seu nome escrito na fita crepe.
+    members-label: Membros
+    members-value: "412"
+    members-unit: pessoas
+    members-change: 38 entraram desde o mês de setembro
+    members-source: "Fonte: a nossa lista de membros no dia 1 de novembro de 2026."
+    quote: Vim para uma única aula à noite e agora tenho uma prateleira inteira com o meu nome escrito nela.
+    quote-name: Wren Adeyemi
+    quote-role: Membro do ateliê desde 2024
+    book-label: Reservar um torno
+    book-href: "#book"
+
+# Long copy for the layouts of features and bento, over their catalog copy: each layout must hold it at 390 px with
+# nothing running off the side.
+features-layouts:
+  en:
+    headline: Everything a whole survey day asks of a phone held in a wet glove on a windy hillside
+    lead-name: Plots that find themselves again next season, even when every stake has gone
+    feature-2-name: Species found by the first three letters of their Latin or common names
+    feature-5-when: Back at the desk at the end of a long survey day
+    day-headline: A whole survey day, from the desk the evening before and back again
+    step-3-title: Record the species, the cover of each one and the photos of the plot
+    table-headline: What works on which device, from the field to the office
+    cap-5-phone: Send the export to your own email address
+    deep-headline: A whole week on the moor with no signal at all, and every single record still there
+    spec-4-term: Two surveyors editing the same plot
+    facts-headline: The small print of a survey season, set out in plain words
+    fact-4-text: The phone's own position, with its reported accuracy saved beside every corner.
+    index-headline: What a whole survey day asks of a phone held in a wet glove
+    index-label: Every feature described on this page
+bento-layouts:
+  en:
+    headline: Everything that happened at the studio by the boatyard this month
+    quote: I came for one single evening class in the spring and now I have a whole shelf with my name written on it.
+    members-change: Thirty-eight new members joined the studio since the start of September
+    members-source: "Source: our member list as it stood on the morning of 1 November 2026."
+    ticker-label: pieces of work fired through both kilns in the month of October
+    week-3-what: Raku firing out in the yard behind the studio, from six in the evening
+    open-hours: Open every single day, from seven in the morning to ten at night
+    studio-1-detail: Twelve wheels, two of them set up for left-handed potters
+    schedule-title: This week at the kilns, the wheels and the long table by the window
+    book-label: Book a wheel for an evening this week or next
+
+# Stats, faq and case-study: the default markup's slots, in English and in Brazilian Portuguese.
+stats:
+  en:
+    headline: What a year of lending tools did for Kettle Lane
+    lede: Every figure here comes from our own loan desk or a count of members, and each one says which.
+    lead-value: "14212"
+    lead-figure: 14,212
+    lead-what: tools lent in 2025, about one every nine minutes the library was open.
+    source-label: "Source:"
+    lead-source: loan desk records, 1 January to 31 December 2025.
+    stat-1-what: members who borrowed at least once
+    stat-1-value: "1140"
+    stat-1-figure: 1,140
+    stat-1-source: membership list on 31 December 2025.
+    stat-2-what: saved on an average loan, against buying the same tool new
+    stat-2-value: "41"
+    stat-2-figure: £41
+    stat-2-source: shop prices of 300 tools checked in March 2025.
+    stat-3-what: of tools came back on or before the day they were due
+    stat-3-value: "0.96"
+    stat-3-figure: 96%
+    stat-3-source: loan desk records, 2025.
+    method: A loan counts each time a tool leaves the shelf, so a drill lent twice counts twice.
+    report-href: "#report-2025"
+    report: Read the 2025 report
+  pt-BR:
+    headline: O que um ano emprestando ferramentas fez pela Rua da Chaleira
+    lede: Cada número abaixo vem do nosso próprio balcão de empréstimos ou da contagem de sócios, e cada um diz de onde veio.
+    lead-value: "14212"
+    lead-figure: "14.212"
+    lead-what: ferramentas emprestadas em 2025, mais ou menos uma a cada nove minutos em que a biblioteca esteve aberta.
+    source-label: "Fonte:"
+    lead-source: registros do balcão de empréstimos, de 1º de janeiro a 31 de dezembro de 2025.
+    stat-1-what: sócios que pegaram ao menos uma ferramenta emprestada
+    stat-1-value: "1140"
+    stat-1-figure: "1.140"
+    stat-1-source: lista de sócios em 31 de dezembro de 2025.
+    stat-2-what: economizados num empréstimo médio, contra comprar a mesma ferramenta nova
+    stat-2-value: "190"
+    stat-2-figure: R$ 190
+    stat-2-source: preços de loja de 300 ferramentas, conferidos em março de 2025.
+    stat-3-what: das ferramentas voltaram no dia combinado ou antes dele
+    stat-3-value: "0.96"
+    stat-3-figure: 96%
+    stat-3-source: registros do balcão de empréstimos, 2025.
+    method: Um empréstimo conta cada vez que uma ferramenta sai da prateleira, então uma furadeira emprestada duas vezes conta duas vezes.
+    report-href: "#relatorio-2025"
+    report: Ler o relatório completo de 2025
+faq:
+  en:
+    headline: Before you swim at Brindle Lido
+    lede: The questions the front desk hears most, each answered in full. If yours is not here, ring us; we answer the phone from 6:30.
+    index-label: Questions on this page
+    q1: Do I need to book a swim?
+    a1: "On weekends and in school holidays, yes: sessions sell out by Friday. On weekdays the early swim from 6:30 to 9:00 is walk-in, and you pay at the gate."
+    q2: How warm is the water?
+    a2: We heat the pool to 24°C from April to October. The board at the gate shows the reading taken at opening, and the same reading is on the home page by 7.
+    q3: Can children swim on their own?
+    a3: From 11, after a short swim test with a lifeguard on their first visit. Children under 11 swim with an adult who stays in the water with them.
+    q4: What should I bring?
+    a4: A towel, a padlock or a £1 coin for the lockers, and flip-flops for the poolside. Goggles and swim caps are on sale at the desk.
+    q5: Can I get in without steps?
+    a5: Yes. A ramp runs from the gate to the poolside, there is a hoist at the shallow end, and the accessible changing room has a bench and a shower seat.
+    q6: What happens if it rains?
+    a6: We stay open in rain. We close the pool only for thunder or lightning, and if we close during your session we refund it or move it to another day, as you prefer.
+    ask-lead: Not answered here?
+    ask-text: The front desk answers the phone every day from 6:30 to 20:00 on
+    phone-href: tel:+441632960418
+    phone: 01632 960418
+    ask-href: "#ask-the-desk"
+    ask-action: Write to the front desk
+  pt-BR:
+    headline: Antes de vir nadar no Parque Aquático Brindle
+    lede: As perguntas que a recepção mais ouve, cada uma respondida por inteiro. Se a sua não estiver aqui, ligue para nós; atendemos o telefone a partir das 6h30.
+    index-label: Perguntas nesta página
+    q1: Preciso reservar um horário antes de vir nadar?
+    a1: "Nos fins de semana e nas férias escolares, sim: os horários se esgotam até sexta-feira. Nos dias úteis, o nado das 6h30 às 9h00 dispensa reserva, e você paga direto na portaria, em dinheiro ou no cartão."
+    q2: Qual é a temperatura da água da piscina?
+    a2: Aquecemos a piscina a 24 °C de abril a outubro. O quadro na portaria mostra a medição feita na abertura, e a mesma medição aparece na página inicial do site até as 7h, todos os dias da temporada.
+    q3: Crianças podem nadar sozinhas, sem um adulto?
+    a3: A partir dos 11 anos, depois de um teste rápido de natação com um salva-vidas na primeira visita. Crianças com menos de 11 anos nadam com um adulto que fique dentro da água com elas.
+    q4: O que devo levar no dia da visita?
+    a4: Uma toalha, um cadeado ou uma moeda de R$ 1 para os armários e chinelos para a borda da piscina. Óculos de natação, toucas e protetor solar estão à venda na recepção.
+    q5: Dá para entrar e chegar à piscina sem degraus?
+    a5: Sim. Uma rampa com corrimão vai da portaria até a borda da piscina, há um elevador de transferência na parte rasa, e o vestiário acessível tem banco e cadeira de banho.
+    q6: O que acontece com a minha reserva se chover?
+    a6: Continuamos abertos com chuva. Só fechamos a piscina quando há trovões ou raios, e se fecharmos durante o seu horário devolvemos o valor ou passamos a reserva para outro dia, como você preferir.
+    ask-lead: Não encontrou a resposta aqui?
+    ask-text: A recepção atende o telefone todos os dias, das 6h30 às 20h00, no número
+    phone-href: tel:+551130040418
+    phone: (11) 3004-0418
+    ask-href: "#pergunte-a-recepcao"
+    ask-action: Escrever para a recepção
+case-study:
+  en:
+    client-line: Marlow Street Bakery, three shops in Whitford
+    headline: Bread ordered the night before, and a shorter queue at eight
+    lede: The bakery sold out of the loaves people came for while the queue ran out of the door. We built a way to order the evening before and collect from a shelf by the till.
+    fact-1-term: Client
+    fact-1: Marlow Street Bakery
+    fact-2-term: What we did
+    fact-2: Order-ahead site, shelf labels, staff guide
+    fact-3-term: How long
+    fact-3: Nine weeks, October to December 2025
+    fact-4-term: Who did it
+    fact-4: Two designers and one developer
+    problem-title: The problem
+    problem-1: Between 7:30 and 9:00 the Whitford shops took a third of the day's sales, with one till each. The queue reached eleven minutes, and people at the back left before they were served.
+    problem-2: Staff baked to guesses, so the sourdough sold out by 8:15 while trays of white rolls went to the food bank at close.
+    work-title: What we did
+    work-1: We spent two mornings behind the counter, then made an order page that takes the next day's bread until 20:00 and prints a pick list for the bakers at 4:00.
+    work-src: catalog/cs-work.svg
+    work-alt: Drawing of the order page on a laptop and a phone, listing loaves by the tray with a collect button
+    work-caption: "The order page: tomorrow's bread by the tray, with what is left of each."
+    work-credit: Drawing by the studio
+    work-2: Orders wait on a labelled shelf beside the till, so a customer who ordered walks past the queue and is out in under a minute.
+    result-title: What changed
+    result-1-value: "0.38"
+    result-1-figure: 38%
+    result-1-what: of weekday morning sales now ordered the evening before
+    source-label: "Source:"
+    result-1-source: the bakery's till reports, February to April 2026.
+    result-2-value: "4"
+    result-2-figure: 4 min
+    result-2-what: longest wait at 8:00, down from 11 minutes
+    result-2-source: staff timing on 20 weekday mornings before and after launch.
+    result-3-value: "0.27"
+    result-3-figure: 27%
+    result-3-what: less bread given away at close each week
+    result-3-source: the bakery's waste log, 12 weeks before and 12 weeks after.
+    quote: We bake to the list now, not to a guess. The sourdough lasts till ten, and nobody walks out of the queue any more.
+    quote-name: Ruth Okafor
+    quote-role: owner, Marlow Street Bakery
+    work-href: "#marlow-street-order-page"
+    work-link: See the order page
+  pt-BR:
+    client-line: Padaria da Rua Marlow, uma rede de três lojas na cidade de Whitford
+    headline: Pão encomendado na noite anterior, e uma fila mais curta às oito da manhã
+    lede: A padaria vendia todos os pães que as pessoas vinham buscar enquanto a fila saía pela porta. Criamos um jeito de encomendar na noite anterior e retirar numa prateleira ao lado do caixa.
+    fact-1-term: Cliente atendido
+    fact-1: Padaria da Rua Marlow
+    fact-2-term: O que fizemos
+    fact-2: Site de encomendas, etiquetas para a prateleira de retirada e um guia curto para a equipe
+    fact-3-term: Quanto tempo
+    fact-3: Nove semanas de trabalho, de outubro a dezembro de 2025
+    fact-4-term: Quem fez
+    fact-4: Duas designers e um desenvolvedor do nosso estúdio
+    problem-title: O problema que a padaria tinha
+    problem-1: Entre 7h30 e 9h00 as lojas de Whitford faziam um terço das vendas do dia, com um único caixa funcionando em cada uma. A fila chegava a onze minutos, e quem estava no fim ia embora antes de ser atendido.
+    problem-2: A equipe assava na base do palpite, então o pão de fermentação natural acabava às 8h15 enquanto bandejas de pão branco iam para o banco de alimentos no fechamento.
+    work-title: O que fizemos para resolver
+    work-1: Passamos duas manhãs atrás do balcão e depois criamos uma página de encomendas que recebe os pães do dia seguinte até as 20h00 e imprime às 4h00 a lista de separação para os padeiros.
+    work-src: catalog/cs-work.svg
+    work-alt: Desenho da página de encomendas num notebook e num celular, com os pães listados por bandeja e um botão de retirar
+    work-caption: "A página de encomendas: o pão de amanhã por bandeja, com quanto ainda resta de cada um."
+    work-credit: Desenho do estúdio
+    work-2: As encomendas esperam numa prateleira etiquetada ao lado do caixa, então quem encomendou passa direto pela fila e sai em menos de um minuto.
+    result-title: O que mudou depois do lançamento
+    result-1-value: "0.38"
+    result-1-figure: 38%
+    result-1-what: das vendas das manhãs de dias úteis, nas três lojas, agora são encomendadas na noite anterior
+    source-label: "Fonte:"
+    result-1-source: relatórios do caixa da padaria, de fevereiro a abril de 2026.
+    result-2-value: "4"
+    result-2-figure: 4 min
+    result-2-what: de espera máxima às 8h00, contra os 11 minutos de antes
+    result-2-source: cronometragem da equipe em 20 manhãs de dias úteis, antes e depois do lançamento.
+    result-3-value: "0.27"
+    result-3-figure: 27%
+    result-3-what: menos pão sobrando e doado no fechamento a cada semana
+    result-3-source: registro de desperdício da padaria, 12 semanas antes e 12 semanas depois.
+    quote: Agora assamos pela lista, e não mais no palpite. O pão de fermentação natural dura até as dez, e ninguém mais desiste da fila no meio do caminho.
+    quote-name: Ruth Okafor
+    quote-role: dona e padeira-chefe da Padaria da Rua Marlow
+    work-href: "#pagina-de-encomendas"
+    work-link: Ver a página de encomendas que a padaria usa
+
+# Long copy for the layouts of stats, faq and case-study, over their catalog copy: each layout must hold it at 390 px
+# with nothing running off the side.
+stats-layouts:
+  en:
+    headline: What a whole year of lending drills, ladders and sanders did for the households of Kettle Lane
+    lead-figure: 114,212
+    stat-2-what: saved on an average loan by each member, against buying the same tool new from a high-street shop
+    stat-3-source: loan desk records for every tool lent between 1 January and 31 December 2025, counted by hand each week.
+    say-5: Borrowing instead of buying a tool that would sit in a cupboard for most of the year saved each of them
+    report: Read the full 2025 report, with every figure broken down by month and by kind of tool
+    year-caption: Loans, members, savings and returns at Kettle Lane Tool Library, for every year we have kept records, 2023 to 2025
+    row-3: Saved by a member on an average loan, against the shop price
+    row-1-2025: 114,212
+    run-1-summary: Up from 702 in January. Loans climbed steadily through the spring decorating season and the summer garden jobs, and peaked in the week before Christmas.
+    one-title: The one number from 2025 that every member of the library helped to make
+faq-layouts:
+  en:
+    headline: Everything people ask the front desk before their first swim at Brindle Lido
+    q3: Can children swim on their own, or does an adult have to come into the water with them?
+    a5: Yes. A ramp runs from the gate to the poolside with a handrail on both sides, there is a hoist at the shallow end that a lifeguard will work for you, and the accessible changing room has a bench, a shower seat and an alarm cord.
+    ask-action: Send the front desk your question in writing and get an answer the same day
+    topic-3: Getting in, getting changed and what to bring with you
+    search-label: Search every answer the lido has written, the pool rules included
+    most-label: The questions asked most at the front desk this season
+    more-title: Other questions people ask before they come
+    top-title: Three answers that cover most of the questions people ring the front desk about
+case-study-layouts:
+  en:
+    headline: Bread ordered the night before, a shorter queue at eight and less of it left at close
+    result-2-figure: 4 minutes
+    result-1-what: of every weekday morning's sales across the three shops now ordered the evening before
+    result-3-source: the bakery's own waste log, kept by the closing staff for the 12 weeks before and the 12 weeks after the order page went live.
+    work-link: See the order page the bakery uses every evening
+    change-1-before: up to 11 minutes at the busiest point, and people at the back left before they were served
+    pair-title: The same eight o'clock at the Whitford shop, before the order page and after it went live
+    quote: We bake to the list now, not to a guess. The sourdough lasts till ten most days, and nobody walks out of the queue any more because they have a train to catch.
+    quote-title: What the owner of the bakery says about the order page, four months after it went live
+    result-short: More than a third of morning sales now come in the night before, the queue at eight is under five minutes on the busiest days and less bread is left over at close.
+team:
+  en:
+    title: Who you will see at Wenlow
+    lede: Two doctors, a nurse, a pharmacist and a physiotherapist, with a manager who reads every complaint. Ask for the right one when you book.
+    all-href: "#directory"
+    all-text: Everyone at the centre, by name
+    person-1-does: Looks after long-term conditions such as diabetes and high blood pressure, and reviews your medicines once a year.
+    person-1-name: Dr Amara Osei
+    person-1-initials: AO
+    person-1-src: img/team-osei.svg
+    person-1-role: GP partner
+    person-1-days: In on Mondays, Tuesdays and Thursdays
+    person-2-does: Takes the same-day appointments, so when you ring at eight with something new it is usually him you see.
+    person-2-name: Dr Tomasz Wilk
+    person-2-initials: TW
+    person-2-src: img/team-wilk.svg
+    person-2-role: GP
+    person-2-days: In every weekday morning
+    person-3-does: Does smear tests, travel jabs and wound dressings, and talks you through a new diagnosis at your own pace.
+    person-3-name: Rina Patel
+    person-3-initials: RP
+    person-3-src: img/team-patel.svg
+    person-3-role: Practice nurse
+    person-3-days: In Tuesday to Friday
+    person-4-does: Answers questions about side effects and sorts out a repeat prescription that will not go through.
+    person-4-name: Joel Hartley
+    person-4-initials: JH
+    person-4-src: img/team-hartley.svg
+    person-4-role: Clinical pharmacist
+    person-4-days: In on Mondays, Wednesdays and Fridays
+    person-5-does: Sees backs, knees and shoulders without a doctor's referral first, so you can book her directly.
+    person-5-name: Bea Lindqvist
+    person-5-initials: BL
+    person-5-src: img/team-lindqvist.svg
+    person-5-role: Physiotherapist
+    person-5-days: In on Wednesday and Thursday evenings
+    person-6-does: Reads every complaint himself and replies to you in writing within ten working days.
+    person-6-name: Sunil Mehra
+    person-6-initials: SM
+    person-6-src: img/team-mehra.svg
+    person-6-role: Practice manager
+    person-6-days: In every weekday
+  pt-BR:
+    title: Quem vai atender você no posto de saúde Wenlow
+    lede: Dois médicos, uma enfermeira, um farmacêutico e uma fisioterapeuta, com um gerente que lê cada reclamação. Peça a pessoa certa na hora de marcar.
+    all-href: "#equipe"
+    all-text: Todas as pessoas do posto, pelo nome
+    person-1-does: Acompanha doenças crônicas como diabetes e pressão alta, e revisa todos os seus remédios uma vez por ano, com calma.
+    person-1-name: Dra. Amara Osei
+    person-1-initials: AO
+    person-1-src: img/team-osei.svg
+    person-1-role: Médica de família e sócia
+    person-1-days: Atende às segundas, terças e quintas-feiras
+    person-2-does: Faz os atendimentos do mesmo dia, então quando você liga às oito com um problema novo, quase sempre é ele quem atende.
+    person-2-name: Dr. Tomasz Wilk
+    person-2-initials: TW
+    person-2-src: img/team-wilk.svg
+    person-2-role: Médico de família
+    person-2-days: Atende todas as manhãs, de segunda a sexta-feira
+    person-3-does: Faz preventivo, vacinas de viagem e curativos, e explica um diagnóstico novo no seu tempo, sem pressa nenhuma.
+    person-3-name: Rina Patel
+    person-3-initials: RP
+    person-3-src: img/team-patel.svg
+    person-3-role: Enfermeira do posto
+    person-3-days: Atende de terça a sexta-feira
+    person-4-does: Tira dúvidas sobre efeitos colaterais e resolve a receita de uso contínuo que não está sendo liberada na farmácia.
+    person-4-name: Joel Hartley
+    person-4-initials: JH
+    person-4-src: img/team-hartley.svg
+    person-4-role: Farmacêutico clínico
+    person-4-days: Atende às segundas, quartas e sextas-feiras
+    person-5-does: Atende coluna, joelho e ombro sem precisar de encaminhamento médico antes, então você pode marcar direto com ela.
+    person-5-name: Bea Lindqvist
+    person-5-initials: BL
+    person-5-src: img/team-lindqvist.svg
+    person-5-role: Fisioterapeuta
+    person-5-days: Atende nas noites de quarta e quinta-feira
+    person-6-does: Lê pessoalmente cada reclamação e responde a você por escrito em até dez dias úteis, sem exceção.
+    person-6-name: Sunil Mehra
+    person-6-initials: SM
+    person-6-src: img/team-mehra.svg
+    person-6-role: Gerente do posto
+    person-6-days: Está no posto todos os dias úteis
+about:
+  en:
+    title: Seed grown on forty-one small farms, so you can save your own next year
+    lede: Commonfield sells vegetable seed that breeds true. Grow it, keep the best plants for seed, and next spring you will not need us.
+    body: Every variety is grown out by one of the farms in the valley, cleaned in our shed by the station and packed by hand. The farm's name is printed on each packet, so you know whose field it came from.
+    fact-1: Started
+    fact-1-is: In a garden shed, in the spring of 1998
+    fact-2: Grown by
+    fact-2-is: 41 farms, none more than sixty miles away
+    fact-3: Varieties
+    fact-3-is: 312, every one open-pollinated
+    fact-4: Packed by
+    fact-4-is: 9 people, by hand
+    farms-href: "#farms"
+    farms-text: Every farm, by name and village
+    map-src: img/about-valley.svg
+    map-alt: Map of the valley with the river running through it, the packing shed in the town at its middle and the forty-one farms that grow the seed marked as dots within a ring of sixty miles.
+    map-caption: Every dot is a farm that grows for us. The red square is the shed where the seed is cleaned and packed.
+    map-credit: Drawn by Commonfield
+  pt-BR:
+    title: Sementes cultivadas em quarenta e uma pequenas fazendas, para você guardar as suas no ano que vem
+    lede: A Commonfield vende sementes de hortaliças que se reproduzem iguais. Plante, guarde as melhores plantas para semente e, na próxima primavera, você não vai precisar de nós.
+    body: Cada variedade é cultivada por uma das fazendas do vale, limpa no nosso galpão perto da estação e embalada à mão. O nome da fazenda vem impresso em cada pacote, para você saber de que roça ela saiu.
+    fact-1: Começou
+    fact-1-is: Num galpão de quintal, na primavera de 1998
+    fact-2: Cultivada por
+    fact-2-is: 41 fazendas, nenhuma a mais de cem quilômetros daqui
+    fact-3: Variedades
+    fact-3-is: 312, todas de polinização aberta
+    fact-4: Embalada por
+    fact-4-is: 9 pessoas, uma a uma, à mão
+    farms-href: "#fazendas"
+    farms-text: Todas as fazendas, pelo nome e pela cidade
+    map-src: img/about-valley.svg
+    map-alt: Mapa do vale com o rio cortando o meio, o galpão de embalagem na cidade ao centro e as quarenta e uma fazendas que cultivam as sementes marcadas como pontos dentro de um círculo de cem quilômetros.
+    map-caption: Cada ponto é uma fazenda que cultiva para nós. O quadrado vermelho é o galpão onde as sementes são limpas e embaladas.
+    map-credit: Desenho da Commonfield
+story:
+  en:
+    title: Ninety-five years of boats built to the same lines
+    lede: Four generations of one family, one river and four hundred boats, most of them still fishing or sailing.
+    done: "Done:"
+    e1-iso: "1931"
+    e1-year: "1931"
+    e1-title: Edwin Penhallow builds his first crabber on the beach
+    e1-detail: There was no shed yet. He built the hull on the shingle above the tide line and sold it to his brother.
+    first-src: img/story-first.svg
+    first-alt: The first Penhallow crabber on the beach, an open wooden boat under a brown lugsail.
+    e2-iso: "1947"
+    e2-year: "1947"
+    e2-title: The yard moves into the old pilchard cellar
+    e2-detail: The long stone floor holds two hulls side by side, and its slipway runs straight down into the river.
+    shed-src: img/story-shed.svg
+    shed-alt: The boat shed on the river with its doors open and a half-planked hull on the slipway inside.
+    e3-iso: "1962"
+    e3-year: "1962"
+    e3-title: The first engine goes in, and the sail stays
+    e3-detail: Owners wanted engines. Edwin fitted them under a box aft and kept every mast, so a boat can still come home without fuel.
+    e4-iso: "1988"
+    e4-year: "1988"
+    e4-title: Ruth Penhallow takes over the yard
+    e4-detail: Edwin's granddaughter, the first woman to run a yard on the river, starts drawing every boat's lines into one book.
+    e5-iso: "2009"
+    e5-year: "2009"
+    e5-title: The owners buy the slipway
+    e5-detail: When the cellar was put up for sale, the people who owned a Penhallow boat clubbed together and bought it for the yard.
+    now: "Latest:"
+    e6-iso: "2024"
+    e6-year: "2024"
+    e6-title: Boat number four hundred is launched
+    e6-detail: A crabber for a family in the next village, built to the lines of the first one with a little more room in her.
+    next: "Next:"
+    e7-iso: "2027"
+    e7-year: "2027"
+    e7-title: Two apprentices build a boat of their own
+    e7-detail: Mia and Tobias have both been at the yard four years. Their first boat goes on the slip next spring.
+  pt-BR:
+    title: Noventa e cinco anos de barcos construídos com as mesmas linhas de casco
+    lede: Quatro gerações de uma família, um rio e quatrocentos barcos, a maioria deles ainda pescando ou velejando por aí.
+    done: "Feito:"
+    e1-iso: "1931"
+    e1-year: "1931"
+    e1-title: Edwin Penhallow constrói o seu primeiro barco de pesca na praia
+    e1-detail: Ainda não havia galpão. Ele montou o casco no cascalho acima da linha da maré e vendeu o barco para o próprio irmão.
+    first-src: img/story-first.svg
+    first-alt: O primeiro barco de pesca Penhallow na praia, um barco aberto de madeira com uma vela marrom.
+    e2-iso: "1947"
+    e2-year: "1947"
+    e2-title: O estaleiro se muda para o antigo armazém de sardinha
+    e2-detail: O longo piso de pedra cabe dois cascos lado a lado, e a rampa de lançamento desce direto para dentro do rio.
+    shed-src: img/story-shed.svg
+    shed-alt: O galpão de barcos no rio com as portas abertas e um casco ainda pela metade sobre a rampa lá dentro.
+    e3-iso: "1962"
+    e3-year: "1962"
+    e3-title: Entra o primeiro motor, e a vela continua no lugar
+    e3-detail: Os donos queriam motor. Edwin instalou os motores debaixo de uma caixa na popa e manteve todos os mastros, para que o barco ainda volte para casa sem combustível.
+    e4-iso: "1988"
+    e4-year: "1988"
+    e4-title: Ruth Penhallow assume o comando do estaleiro
+    e4-detail: Neta de Edwin, a primeira mulher a dirigir um estaleiro no rio, começa a desenhar as linhas de cada barco num só livro.
+    e5-iso: "2009"
+    e5-year: "2009"
+    e5-title: Os donos dos barcos compram a rampa de lançamento
+    e5-detail: Quando o armazém foi posto à venda, as pessoas que tinham um barco Penhallow fizeram uma vaquinha e compraram o lugar para o estaleiro.
+    now: "Mais recente:"
+    e6-iso: "2024"
+    e6-year: "2024"
+    e6-title: O barco número quatrocentos vai para a água
+    e6-detail: Um barco de pesca para uma família do vilarejo vizinho, construído com as linhas do primeiro, só que com um pouco mais de espaço a bordo.
+    next: "Próximo:"
+    e7-iso: "2027"
+    e7-year: "2027"
+    e7-title: Dois aprendizes constroem um barco só deles
+    e7-detail: Mia e Tobias estão no estaleiro há quatro anos. O primeiro barco dos dois entra na rampa na próxima primavera.
+team-layouts:
+  en:
+    title: Who you will see at Wenlow Health Centre, and what each of them does for you when you come in
+    person-1-does: Looks after long-term conditions such as diabetes, asthma and high blood pressure, and reviews every medicine you take once a year, sitting down with you.
+    person-2-name: Dr Tomasz Wilk-Szczepański
+    person-5-role: Musculoskeletal physiotherapist and clinic lead for the evening sessions
+    person-7-does: Plans the rota so the phones are answered from eight in the morning, and sorts out any booking that went wrong, whoever made it.
+    group-title: The front desk, the five people who answer when you ring and when you walk in through the door
+    dir-lede: The eight people you are most likely to see when you come in, from the front desk to the partners. Sort the table by role, or by the first day of the week someone is in, to find the right person to ask for when you book.
+    duty-title: Which room to find each person in, and who is in on
+    person-5-room: Physio room on the first floor, up the stairs or the lift by the waiting room
+    lead-words: Come in early with something small, even if it feels like nothing at all.
+    lead-words-why: I would much rather spend ten minutes on a worry than an hour, or a week in hospital, on what it turned into because nobody asked.
+    reception-text: Ring reception on 01632 960214, open from eight until half past six
+about-layouts:
+  en:
+    title: Seed grown on forty-one small farms in one valley, so you can save your own from it next year and the year after
+    statement-1: Seed should outlive the packet it came in, and the garden it was sown in.
+    why-2: Each packet carries the farm and the year of harvest, and we print it even when the farm is a small one and the lot is only a few hundred packets.
+    note-1: I started Commonfield with three neighbours and a biscuit tin of runner bean seed my grandmother had kept going since before the war. The beans were better than anything I could buy in a shop, and nobody anywhere was selling them.
+    note-role: Founder, who still sows the trial beds every spring and reads every letter
+    value-3: Our seed comes up when you sow it, the way the packet says it will.
+    proof-3-figure: 91 seeds in 100
+    source-3: Germination test of every lot we packed this season
+    measure-4: Gardens and allotments we post seed to each spring
+    now-4: "2,400"
+    then-note: One thing has not moved in all those years. A packet of beans still costs less than a cup of coffee in the town, and it always will while we run it.
+story-layouts:
+  en:
+    title: Ninety-five years of wooden boats built by one family to the same lines on the same river
+    e1-title: Edwin Penhallow builds his first crabber on the beach below the village
+    e3-detail: Owners wanted engines for the long trips out to the crab grounds. Edwin fitted them under a box aft and kept every mast, so a boat can still come home without fuel.
+    e4-short: Edwin's granddaughter draws every boat's lines into one book, the first time anyone wrote them down.
+    chapter-2-title: Engines, owners from away, and a book of every boat's lines
+    chapter-3-text: The yard nearly closed and did not, because the people who owned its boats would not let it. Today it builds two boats a year and mends the rest of the fleet, more than two hundred boats, every winter.
+    part-5-is: Bought by the owners of the fleet, who clubbed together so the yard could stay on the river where it has always been.
+    keyed-title: One boat, and the ninety-five years you can see in her planks, her keel and her rig
+articles:
+  en:
+    headline: What we wrote about the estuary this autumn
+    lede: Long reads on the Merrow and the town that lives off it, reported by our own writers and paid for by our readers.
+    a1-href: "#sea-wall"
+    a1-title: The sea wall was never meant to last this long
+    a1-argues: The 1953 wall still stands because the saltmarsh in front of it breaks the waves first, and letting the marsh grow costs less than raising the wall.
+    a1-date: "2026-11-14"
+    a1-day: 14 November 2026
+    a1-minutes: 14-minute read
+    a1-topic: Coast
+    a2-href: "#oyster-beds"
+    a2-title: Why the oyster beds came back on their own
+    a2-argues: Nobody reseeded them. Cleaner water after the sewage works upgrade did, and the beds will hold only while that money keeps flowing.
+    a2-date: "2026-10-30"
+    a2-day: 30 October 2026
+    a2-minutes: 9-minute read
+    a2-topic: Water
+    a3-href: "#curlews"
+    a3-title: Counting curlews from a kayak
+    a3-argues: A winter of dawn counts shows the birds have moved upriver, away from the new footpath, rather than left the estuary.
+    a3-date: "2026-10-12"
+    a3-day: 12 October 2026
+    a3-minutes: 6-minute read
+    a3-topic: Wildlife
+    a4-href: "#dredge"
+    a4-title: What a harbour dredge costs the town, line by line
+    a4-argues: Most of the £1.2 million bill pays for moving mud twice; putting it on the marsh instead would halve the cost and feed the marsh.
+    a4-date: "2026-09-28"
+    a4-day: 28 September 2026
+    a4-minutes: 11-minute read
+    a4-topic: Money
+    a5-href: "#ferry"
+    a5-title: The ferry timetable is a tide table in disguise
+    a5-argues: The ferry cannot cross at low water, so its odd times follow the moon, and printing the tide beside them would end most complaints.
+    a5-date: "2026-09-03"
+    a5-day: 3 September 2026
+    a5-minutes: 5-minute read
+    a5-topic: Town
+    empty: Nothing is published yet. The first piece comes out on 1 December.
+    archive-href: "#archive"
+    archive: Every piece since 2019
+  pt-BR:
+    headline: O que escrevemos sobre o estuário e a cidade neste outono
+    lede: Reportagens longas sobre o rio Merrow e a cidade que vive dele, apuradas pelos nossos próprios repórteres e pagas pelos nossos leitores, sem anúncio nenhum.
+    a1-href: "#quebra-mar"
+    a1-title: O quebra-mar nunca foi feito para durar tanto tempo
+    a1-argues: O quebra-mar de 1953 continua de pé porque o mangue salgado à frente dele quebra as ondas primeiro, e deixar o mangue crescer custa menos do que levantar o muro.
+    a1-date: "2026-11-14"
+    a1-day: 14 de novembro de 2026
+    a1-minutes: Leitura de 14 minutos
+    a1-topic: Litoral
+    a2-href: "#bancos-de-ostras"
+    a2-title: Por que os bancos de ostras voltaram sozinhos
+    a2-argues: Ninguém replantou as ostras. Foi a água mais limpa depois da reforma da estação de esgoto, e os bancos só resistem enquanto esse dinheiro continuar chegando.
+    a2-date: "2026-10-30"
+    a2-day: 30 de outubro de 2026
+    a2-minutes: Leitura de 9 minutos
+    a2-topic: Água
+    a3-href: "#macaricos"
+    a3-title: Contando maçaricos de dentro de um caiaque
+    a3-argues: Um inverno inteiro de contagens ao amanhecer mostra que as aves subiram o rio, longe da trilha nova, em vez de abandonar o estuário de vez.
+    a3-date: "2026-10-12"
+    a3-day: 12 de outubro de 2026
+    a3-minutes: Leitura de 6 minutos
+    a3-topic: Vida selvagem
+    a4-href: "#dragagem"
+    a4-title: Quanto uma dragagem do porto custa à cidade, linha por linha
+    a4-argues: A maior parte da conta de R$ 7 milhões paga para mover a mesma lama duas vezes; espalhá-la sobre o mangue reduziria o custo pela metade e ainda alimentaria o mangue.
+    a4-date: "2026-09-28"
+    a4-day: 28 de setembro de 2026
+    a4-minutes: Leitura de 11 minutos
+    a4-topic: Dinheiro
+    a5-href: "#balsa"
+    a5-title: A tabela da balsa é uma tábua de marés disfarçada
+    a5-argues: A balsa não consegue atravessar na maré baixa, então os horários estranhos seguem a lua, e imprimir a maré ao lado deles acabaria com quase todas as reclamações.
+    a5-date: "2026-09-03"
+    a5-day: 3 de setembro de 2026
+    a5-minutes: Leitura de 5 minutos
+    a5-topic: Cidade
+    empty: Ainda não publicamos nada. A primeira reportagem sai no dia 1º de dezembro, e quem assina recebe por e-mail no mesmo dia.
+    archive-href: "#arquivo"
+    archive: Todas as reportagens publicadas desde 2019
+article:
+  en:
+    headline: The sea wall was never meant to last this long
+    standfirst: Every winter the council prices a higher wall, and every winter the wall holds. We walked its length at three low tides with the engineer who inspects it, and found the reason a few metres out from the stones.
+    author: Ines Calloway
+    author-role: writes on the coast for the Almanac
+    date: "2026-11-14"
+    day: 14 November 2026
+    minutes: 14-minute read
+    toc-label: In this piece
+    part-1: A wall built for thirty years
+    part-2: What the engineer found
+    part-3: The marsh as a breakwater
+    part-4: What a higher wall would cost
+    part-5: Letting the marsh grow
+    text-1: The sea wall at Hale was finished in the spring of 1953, three months after the January surge that flooded the lower town. Its drawings, kept in the county archive, give it a design life of thirty years. It has now stood for seventy-three, through every winter storm since, and the council's own inspection last March graded it fair, the second-best mark on its scale.
+    text-2: Each autumn the coast committee is shown a price for raising it by a metre, and each autumn the price goes up and the vote is put off. The wall, meanwhile, holds. We wanted to know why a structure built for one generation has lasted nearly three, and whether that luck can be counted on for a fourth.
+    text-3: Ruth Adeyemi has inspected the wall for eleven years. She walks it at the lowest spring tides, when the toe of the stones is uncovered, and photographs the same forty points each time. In all that time, she told us, the face of the wall has barely moved; what has changed is everything in front of it.
+    text-4: In 1953 the tide reached the stones twice a day. Today, at an ordinary high water, it stops about twenty metres short, at the edge of a saltmarsh that was a strip of bare mud in the photographs of the 1960s. The marsh has risen by roughly four millimetres a year, trapping silt in its grasses, and it now stands higher than the mud it grew on by the length of a forearm.
+    fig-src: catalog/art-survey.svg
+    fig-alt: Cross-section of the wall and the marsh in front of it, with the high water line of 1953 reaching the stones and the line of today stopping at the edge of the marsh
+    fig-caption: High water against the wall in 1953 and today, drawn from the engineer's survey.
+    fig-credit: Drawing by the Almanac
+    text-5: A marsh slows water the way a crowd slows someone running through it. Waves that cross a hundred metres of grass lose most of their height before they reach whatever stands behind it; field studies on the Essex coast measured a loss of about two thirds over a marsh of that width. At Hale, the waves that reach the wall on a winter storm tide are smaller than the ones it was built to stop.
+    quote: If the marsh goes, the wall has about ten winters left in it, and nobody has priced that.
+    quote-name: Ruth Adeyemi
+    quote-role: coastal engineer, Merrow District Council
+    text-6: That is why the wall has outlived its drawings. It was designed to take the full force of the sea, and for most of its life it has taken a fraction of it. The marsh has been doing the heavy work, unpaid and largely unnoticed, and it will keep doing it only for as long as it can keep up with the rising sea.
+    text-7: The scheme the committee will see again in January raises the wall by a metre along its whole length of 1.4 kilometres, at an estimated £9.6 million. The estimate assumes the marsh stays as it is. If the marsh were lost, Adeyemi's view is that a higher wall would face waves it was never shaped for, and the bill would not stop at the first nine million.
+    text-8: There is a cheaper path, and it uses the mud the town already pays to move. Each dredge of the harbour lifts around forty thousand tonnes of silt, which is now carried out past the bar and dumped at sea. Spread thinly on the marsh instead, as has been done on the Blackwater since 2012, it would help the grasses stay ahead of the water.
+    text-9: None of this means the wall can be forgotten. It means the wall and the marsh are one defence, and only one of them is in the budget. The committee meets on 14 January to decide which scheme goes to the full council, and it reads every letter it is sent before that meeting.
+    write-lead: The committee takes letters until 10 January.
+    write-href: "#write-to-the-committee"
+    write: Write to the coast committee
+    notes-title: Notes
+    note-1: Inspection reports of the Hale sea wall, Merrow District Council, 2015 to 2026, read at the council offices.
+    back: Back to the line
+    note-2: Wave loss over saltmarsh from field measurements on the Essex coast; the figure for Hale is the engineer's estimate, not a measurement.
+    note-3: Use of dredged silt on the Blackwater estuary in Essex, spread on the marsh each winter since 2012.
+    sources-title: Sources
+    source-1: Drawings of the Hale sea wall, 1952, in the county archive.
+    source-2: Papers of the Merrow District Council coast committee, November 2026.
+    source-3: Three walks along the wall with Ruth Adeyemi, on 3, 17 and 31 October 2026.
+  pt-BR:
+    headline: O quebra-mar de Hale nunca foi feito para durar tanto tempo assim
+    standfirst: Todo inverno a prefeitura pede o orçamento de um muro mais alto, e todo inverno o muro velho aguenta firme. Percorremos toda a sua extensão em três marés baixas com a engenheira que o inspeciona, e encontramos o motivo a poucos metros das pedras.
+    author: Ines Calloway
+    author-role: escreve sobre o litoral para o Almanaque
+    date: "2026-11-14"
+    day: 14 de novembro de 2026
+    minutes: Leitura de 14 minutos
+    toc-label: Nesta reportagem
+    part-1: Um muro construído para durar trinta anos
+    part-2: O que a engenheira encontrou nas inspeções
+    part-3: O mangue funcionando como quebra-mar
+    part-4: Quanto custaria um muro mais alto
+    part-5: Deixar o mangue crescer por conta própria
+    text-1: O quebra-mar de Hale ficou pronto na primavera de 1953, três meses depois da ressaca de janeiro que inundou a parte baixa da cidade. Os desenhos do projeto, guardados no arquivo do condado, dão a ele uma vida útil de trinta anos. Ele já está de pé há setenta e três, atravessou todas as tempestades de inverno desde então, e a última inspeção da própria prefeitura, em março, deu a ele a nota regular, a segunda melhor da escala que os técnicos usam.
+    text-2: Todo outono a comissão do litoral recebe um orçamento para levantar o muro em um metro, e todo outono o preço sobe e a votação é adiada para o ano seguinte. Enquanto isso, o muro aguenta. Quisemos entender por que uma estrutura feita para uma geração já durou quase três, e se dá para contar com essa sorte para uma quarta geração de moradores da parte baixa.
+    text-3: A engenheira Ruth Adeyemi inspeciona o muro há onze anos seguidos. Ela o percorre nas marés de sizígia mais baixas, quando a base das pedras fica descoberta, e fotografa os mesmos quarenta pontos a cada visita, sempre do mesmo ângulo, para comparar uma foto com a outra. Em todo esse tempo, ela nos contou, a face do muro quase não se mexeu; o que mudou foi tudo o que está na frente dele, do lado do mar.
+    text-4: Em 1953 a maré chegava às pedras duas vezes por dia. Hoje, numa preamar comum, ela para a uns vinte metros de distância, na borda de um mangue salgado que nas fotografias dos anos 1960 era só uma faixa de lama nua. O mangue subiu cerca de quatro milímetros por ano, prendendo sedimento entre as gramíneas, e hoje está mais alto do que a lama onde nasceu pelo comprimento de um antebraço inteiro, o que dá para ver a olho nu de cima do muro.
+    fig-src: catalog/art-survey.svg
+    fig-alt: Corte transversal do muro e do mangue à frente dele, com a linha da preamar de 1953 chegando às pedras e a linha de hoje parando na borda do mangue
+    fig-caption: A preamar contra o muro em 1953 e nos dias de hoje, desenhada a partir do levantamento da engenheira.
+    fig-credit: Desenho do Almanaque
+    text-5: Um mangue freia a água do jeito que uma multidão freia alguém que tenta atravessá-la correndo. As ondas que cruzam cem metros de capim perdem quase toda a altura antes de chegar ao que estiver atrás; estudos de campo no litoral de Essex mediram uma perda de cerca de dois terços num mangue dessa largura. Em Hale, as ondas que chegam ao muro numa maré de tempestade de inverno são bem menores do que aquelas que ele foi construído para segurar quando o projeto foi desenhado.
+    quote: Se o mangue for embora, o muro tem mais uns dez invernos de vida, e ninguém fez o orçamento disso até agora.
+    quote-name: Ruth Adeyemi
+    quote-role: engenheira costeira da Prefeitura do Distrito de Merrow
+    text-6: É por isso que o muro durou mais do que os seus desenhos previam. Ele foi projetado para receber toda a força do mar, e durante quase toda a sua vida recebeu só uma fração dela. O mangue tem feito o trabalho pesado, sem receber nada por isso e quase sem que ninguém perceba, e só vai continuar fazendo isso enquanto conseguir acompanhar, ano após ano, a subida do nível do mar.
+    text-7: O projeto que a comissão vai rever em janeiro levanta o muro em um metro ao longo de toda a sua extensão de 1,4 quilômetro, a um custo estimado de R$ 60 milhões. A estimativa parte do princípio de que o mangue continua como está. Se o mangue se perdesse, na opinião de Adeyemi, um muro mais alto enfrentaria ondas para as quais nunca foi desenhado, e a conta certamente não pararia nos primeiros sessenta milhões de reais.
+    text-8: Existe um caminho mais barato, e ele usa a lama que a cidade já paga para tirar do lugar. Cada dragagem do porto retira umas quarenta mil toneladas de sedimento, que hoje são levadas para além da barra e despejadas no mar aberto. Se fossem espalhadas em camadas finas sobre o mangue, como se faz no estuário do Blackwater desde 2012, ajudariam o capim a ficar sempre um passo à frente da água, por uma fração do que custa levar a lama para longe.
+    text-9: Nada disso quer dizer que o muro pode ser esquecido. Quer dizer que o muro e o mangue são uma única defesa, e só um dos dois está no orçamento da prefeitura. A comissão se reúne no dia 14 de janeiro para decidir qual projeto vai para a câmara, e os seus membros leem todas as cartas que receberem dos moradores antes dessa reunião.
+    write-lead: A comissão recebe cartas dos moradores até o dia 10 de janeiro.
+    write-href: "#escreva-para-a-comissao"
+    write: Escrever para a comissão do litoral
+    notes-title: Notas
+    note-1: Relatórios de inspeção do quebra-mar de Hale, Prefeitura do Distrito de Merrow, de 2015 a 2026, consultados na sede da prefeitura.
+    back: Voltar ao trecho
+    note-2: Perda de altura das ondas sobre mangue segundo medições de campo no litoral de Essex; o número para Hale é uma estimativa da engenheira, não uma medição feita no local.
+    note-3: Uso de sedimento dragado no estuário do Blackwater, em Essex, espalhado sobre o mangue todo inverno desde 2012.
+    sources-title: Fontes consultadas
+    source-1: Desenhos do quebra-mar de Hale, de 1952, guardados no arquivo do condado.
+    source-2: Documentos da comissão do litoral da Prefeitura do Distrito de Merrow, novembro de 2026.
+    source-3: Três caminhadas ao longo do muro com Ruth Adeyemi, nos dias 3, 17 e 31 de outubro de 2026.
+portfolio-index:
+  en:
+    headline: Work we can show you the results of
+    lede: Signs, names and timetables for public places, each with what the brief was and what changed once it was in use.
+    p-1-src: catalog/pfx-hospital.svg
+    p-1-alt: Drawing of a hospital corridor with a large wall sign naming three wards, each with its own colour band and an arrow
+    p-1-href: "#brackenridge"
+    p-1-name: Signs for a hospital that grew wing by wing
+    p-1-client: Brackenridge Health Trust
+    p-1-year: "2026"
+    p-1-discipline: Wayfinding
+    brief-term: The brief
+    p-1-brief: A hospital built in five stages over forty years, with four names for the same corridor and no sign that agreed with another.
+    changed-term: What changed
+    p-1-changed: Questions at the main desk about where to go fell from about 410 a day to 260 in the first three months.
+    p-2-src: catalog/pfx-railway.svg
+    p-2-alt: Drawing of a station poster with a timetable laid out as a line diagram, the connecting trains marked at each stop
+    p-2-href: "#calder-valley"
+    p-2-name: Timetables for the Calder Valley line
+    p-2-client: Calder Valley Railway
+    p-2-year: "2025"
+    p-2-discipline: Timetables and maps
+    p-2-brief: Printed timetables that listed every train on the line but not which one you could still catch to make a connection.
+    p-2-changed: Station staff answered half as many questions about connections, by their own count over six weeks.
+    p-3-src: catalog/pfx-library.svg
+    p-3-alt: Drawing of the library entrance with its new name in large letters over the door and a reading-room sign beside it
+    p-3-href: "#orme-library"
+    p-3-name: A name and signs for the merged Orme library
+    p-3-client: Orme Public Library
+    p-3-year: "2025"
+    p-3-discipline: Identity
+    p-3-brief: Two libraries merged into one new building, while the old signs across town still pointed at a branch that had closed.
+    p-3-changed: New members signing up at the new building rose by 22% in its first year, against the two branches the year before.
+    p-4-src: catalog/pfx-market.svg
+    p-4-alt: Drawing of the market hall's front with a long painted sign over three arched doorways and stall awnings inside
+    p-4-href: "#saltmarket"
+    p-4-name: One name for a covered market of forty-one stalls
+    p-4-client: Saltmarket Traders' Association
+    p-4-year: "2024"
+    p-4-discipline: Identity
+    p-4-brief: Forty-one stalls under one roof with no shared name that visitors could find online or on the street.
+    p-4-changed: Saturday visitors counted at the doors went from 3,100 to 4,400 over two summers.
+    empty: There is no finished project to show yet. The first one opens to the public in March.
+    all-href: "#all-work"
+    all: All 38 projects since 2014
+  pt-BR:
+    headline: Trabalhos dos quais podemos mostrar o resultado
+    lede: Placas, nomes e quadros de horários para lugares públicos, cada um com o que pedia o briefing e o que mudou depois que entrou em uso de verdade.
+    p-1-src: catalog/pfx-hospital.svg
+    p-1-alt: Desenho de um corredor de hospital com uma grande placa de parede indicando três alas, cada uma com sua faixa de cor e uma seta
+    p-1-href: "#brackenridge"
+    p-1-name: Placas para um hospital que foi crescendo ala por ala
+    p-1-client: Fundação de Saúde Brackenridge
+    p-1-year: "2026"
+    p-1-discipline: Sinalização
+    brief-term: O briefing
+    p-1-brief: Um hospital construído em cinco etapas ao longo de quarenta anos, com quatro nomes para o mesmo corredor e nenhuma placa que concordasse com a outra ao lado.
+    changed-term: O que mudou depois
+    p-1-changed: As perguntas no balcão principal sobre para onde ir caíram de cerca de 410 por dia para 260 nos três primeiros meses depois da troca.
+    p-2-src: catalog/pfx-railway.svg
+    p-2-alt: Desenho de um cartaz de estação com o quadro de horários feito como um diagrama da linha, com os trens de conexão marcados em cada parada
+    p-2-href: "#vale-do-calder"
+    p-2-name: Quadros de horários para a linha do Vale do Calder
+    p-2-client: Ferrovia do Vale do Calder
+    p-2-year: "2025"
+    p-2-discipline: Horários e mapas
+    p-2-brief: Quadros impressos que listavam todos os trens da linha, mas não diziam qual deles ainda dava para pegar a tempo de fazer a conexão com outra linha.
+    p-2-changed: Os funcionários das estações responderam metade das perguntas sobre conexões, pela contagem deles mesmos ao longo de seis semanas.
+    p-3-src: catalog/pfx-library.svg
+    p-3-alt: Desenho da entrada da biblioteca com o nome novo em letras grandes sobre a porta e a placa da sala de leitura ao lado
+    p-3-href: "#biblioteca-orme"
+    p-3-name: Um nome e placas para a biblioteca Orme depois da fusão
+    p-3-client: Biblioteca Pública Orme
+    p-3-year: "2025"
+    p-3-discipline: Identidade
+    p-3-brief: Duas bibliotecas se juntaram num prédio novo, enquanto as placas antigas espalhadas pela cidade ainda apontavam para uma unidade que já tinha fechado.
+    p-3-changed: As inscrições de novos sócios no prédio novo subiram 22% no primeiro ano, em comparação com as duas unidades antigas somadas no ano anterior.
+    p-4-src: catalog/pfx-market.svg
+    p-4-alt: Desenho da fachada do mercado com uma placa pintada comprida sobre três portas em arco e os toldos das bancas lá dentro
+    p-4-href: "#mercado-do-sal"
+    p-4-name: Um nome só para um mercado coberto de quarenta e uma bancas
+    p-4-client: Associação dos Comerciantes do Mercado do Sal
+    p-4-year: "2024"
+    p-4-discipline: Identidade
+    p-4-brief: Quarenta e uma bancas sob o mesmo teto, sem um nome em comum que os visitantes conseguissem achar na internet ou na rua.
+    p-4-changed: Os visitantes contados nas portas aos sábados passaram de 3.100 para 4.400 ao longo de dois verões.
+    empty: Ainda não há nenhum projeto terminado para mostrar. O primeiro abre ao público em março, e ele aparece aqui no mesmo dia.
+    all-href: "#todos-os-trabalhos"
+    all: Todos os 38 projetos que fizemos desde 2014
+episodes:
+  en:
+    headline: The Kiln Hours, a potter at the wheel every week
+    lede: One working potter a week on what they make, what it sells for, and what went wrong in the last firing.
+    latest-label: Newest episode
+    e-1-number: "43"
+    e-1-title: Throwing for a restaurant that breaks forty plates a month
+    e-1-guest: With Mara Ostrowski, Ostrowski Clay, Leith
+    e-1-about: Mara makes every plate for one kitchen. She talks through the order that nearly closed her studio, the glaze she changed so chefs stop chipping rims, and why she now charges for breakage up front.
+    e-1-href: "#episode-43"
+    e-1-play: Play episode 43
+    e-1-duration: PT52M
+    e-1-length: 52 minutes
+    e-1-date: "2026-11-27"
+    e-1-day: 27 November 2026
+    earlier-title: Earlier episodes
+    e-2-number: "42"
+    e-2-title: A wood kiln, four neighbours and one very long weekend
+    e-2-guest: With Tomasz Reyes, Hill Barn Pottery
+    e-2-date: "2026-11-20"
+    e-2-day: 20 November 2026
+    e-2-duration: PT47M
+    e-2-length: 47 minutes
+    e-2-href: "#episode-42"
+    e-2-play: Play episode 42
+    e-3-number: "41"
+    e-3-title: Pricing a mug when the clay went up a third
+    e-3-guest: With Aisha Barnard, Barnard Stoneware
+    e-3-date: "2026-11-13"
+    e-3-day: 13 November 2026
+    e-3-duration: PT38M
+    e-3-length: 38 minutes
+    e-3-href: "#episode-41"
+    e-3-play: Play episode 41
+    e-4-number: "40"
+    e-4-title: Teaching evening classes without losing the studio days
+    e-4-guest: With Fenella Okafor, Northgate Clay Works
+    e-4-date: "2026-11-06"
+    e-4-day: 6 November 2026
+    e-4-duration: PT44M
+    e-4-length: 44 minutes
+    e-4-href: "#episode-40"
+    e-4-play: Play episode 40
+    e-5-number: "39"
+    e-5-title: What a crawled glaze taught me about my own kiln
+    e-5-guest: With Joon Park, Ember Lane Ceramics
+    e-5-date: "2026-10-30"
+    e-5-day: 30 October 2026
+    e-5-duration: PT56M
+    e-5-length: 56 minutes
+    e-5-href: "#episode-39"
+    e-5-play: Play episode 39
+    e-6-number: "38"
+    e-6-title: Selling at markets for twenty years, and the year it stopped working
+    e-6-guest: With Bridget Lomax, Lomax Pots
+    e-6-date: "2026-10-23"
+    e-6-day: 23 October 2026
+    e-6-duration: PT1H3M
+    e-6-length: 1 hour 3 minutes
+    e-6-href: "#episode-38"
+    e-6-play: Play episode 38
+    empty: The first episode comes out on Thursday 8 January. Follow the feed to get it the day it does.
+    feed-href: "#feed"
+    feed: Follow the show in your podcast app
+  pt-BR:
+    headline: Horas de Forno, um ceramista diferente no torno toda semana
+    lede: Um ceramista que vive do ofício por semana, falando do que faz, por quanto vende e do que deu errado na última queima do forno.
+    latest-label: Episódio mais recente
+    e-1-number: "43"
+    e-1-title: Tornear pratos para um restaurante que quebra quarenta deles por mês
+    e-1-guest: Com Mara Ostrowski, do ateliê Ostrowski Barro, em Leith
+    e-1-about: Mara faz todos os pratos de uma única cozinha. Ela conta da encomenda que quase fechou o ateliê, do esmalte que trocou para os chefs pararem de lascar as bordas e de por que agora cobra a quebra adiantado, antes de ligar o forno.
+    e-1-href: "#episodio-43"
+    e-1-play: Ouvir o episódio 43
+    e-1-duration: PT52M
+    e-1-length: 52 minutos
+    e-1-date: "2026-11-27"
+    e-1-day: 27 de novembro de 2026
+    earlier-title: Episódios anteriores
+    e-2-number: "42"
+    e-2-title: Um forno a lenha, quatro vizinhos e um fim de semana muito comprido
+    e-2-guest: Com Tomasz Reyes, da Cerâmica Celeiro do Morro
+    e-2-date: "2026-11-20"
+    e-2-day: 20 de novembro de 2026
+    e-2-duration: PT47M
+    e-2-length: 47 minutos
+    e-2-href: "#episodio-42"
+    e-2-play: Ouvir o episódio 42
+    e-3-number: "41"
+    e-3-title: Como dar preço a uma caneca quando o barro subiu um terço
+    e-3-guest: Com Aisha Barnard, do ateliê Barnard Grés
+    e-3-date: "2026-11-13"
+    e-3-day: 13 de novembro de 2026
+    e-3-duration: PT38M
+    e-3-length: 38 minutos
+    e-3-href: "#episodio-41"
+    e-3-play: Ouvir o episódio 41
+    e-4-number: "40"
+    e-4-title: Dar aulas à noite sem perder os dias de trabalho no ateliê
+    e-4-guest: Com Fenella Okafor, da Cerâmica Northgate
+    e-4-date: "2026-11-06"
+    e-4-day: 6 de novembro de 2026
+    e-4-duration: PT44M
+    e-4-length: 44 minutos
+    e-4-href: "#episodio-40"
+    e-4-play: Ouvir o episódio 40
+    e-5-number: "39"
+    e-5-title: O que um esmalte encolhido me ensinou sobre o meu próprio forno
+    e-5-guest: Com Joon Park, da Cerâmica Travessa da Brasa
+    e-5-date: "2026-10-30"
+    e-5-day: 30 de outubro de 2026
+    e-5-duration: PT56M
+    e-5-length: 56 minutos
+    e-5-href: "#episodio-39"
+    e-5-play: Ouvir o episódio 39
+    e-6-number: "38"
+    e-6-title: Vinte anos vendendo em feiras de rua, e o ano em que isso parou de funcionar
+    e-6-guest: Com Bridget Lomax, do ateliê Potes Lomax
+    e-6-date: "2026-10-23"
+    e-6-day: 23 de outubro de 2026
+    e-6-duration: PT1H3M
+    e-6-length: 1 hora e 3 minutos
+    e-6-href: "#episodio-38"
+    e-6-play: Ouvir o episódio 38
+    empty: O primeiro episódio sai na quinta-feira, 8 de janeiro. Siga o programa no seu aplicativo de podcast para recebê-lo no mesmo dia em que for ao ar.
+    feed-href: "#feed"
+    feed: Seguir o programa no seu aplicativo de podcast
+
+# Long copy for the layouts of articles, article, portfolio-index and episodes, over their catalog copy: each layout
+# must hold it at 390 px with nothing running off the side.
+articles-layouts:
+  en:
+    headline: What we wrote about the estuary, the sea wall and the town that lives off the river this autumn
+    a1-title: The sea wall at Hale was never meant to last this long, and the saltmarsh in front of it is the reason it has
+    a2-argues: Nobody reseeded them. Cleaner water after the sewage works upgrade did, and the beds will hold only while that money keeps flowing from the water company to the works.
+    a4-short: 28 September
+    a6-line: Everyone owns the foreshore until something on it needs mending, and then nobody does, and the tide takes it.
+    archive: Every piece the Almanac has published since its first issue in the spring of 2019
+    index-title: Everything we have published, under the year it came out
+    featured-title: Read this one first, then the rest of the autumn
+    archive-caption: Pieces in the Tidewater Almanac, newest first, with what each one argues and how long it takes to read
+    lines-title: Six pieces from this autumn, and one sentence from each of them
+    a10-title: Why the fishing boats left the town quay for the deeper water downriver at Hale
+article-layouts:
+  en:
+    headline: The sea wall at Hale was never meant to last this long, and the saltmarsh in front of it is the reason it has
+    part-2: What the engineer found in eleven years of walking the wall at low tide
+    part-4: What a wall one metre higher would cost the town, and what that price leaves out
+    toc-label: The five parts of this piece
+    quote: If the marsh goes, the wall has about ten winters left in it, and nobody on the committee has priced that yet.
+    quote-role: coastal engineer, Merrow District Council, who has inspected the wall since 2015
+    fig-caption: High water against the wall in 1953 and today, drawn from the engineer's survey of forty points along its face.
+    open-caption: The wall at Hale at low water in October, the marsh in front of it running out toward the channel.
+    write: Write to the coast committee before it meets on 14 January
+    note-2: Wave loss over saltmarsh from field measurements on the Essex coast; the figure for Hale is the engineer's estimate, not a measurement, and the committee has not commissioned one.
+portfolio-index-layouts:
+  en:
+    headline: Work we can show you the results of, with where each result comes from
+    p-1-name: Signs for a hospital that grew wing by wing over forty years
+    p-1-client: Brackenridge Health Trust, Royal Brackenridge Infirmary
+    p-2-discipline: Timetables, maps and station posters
+    p-3-changed: New members signing up at the new building rose by 22% in its first year, against the two branches together the year before, by the library's own membership records.
+    p-4-name: One name for a covered market of forty-one stalls and two cafés
+    all: See all 38 projects since 2014, with the brief and the result of each one
+    kind-title: Our work, grouped by what we do for the people who use a place
+    group-3: Timetables, maps and route boards
+    filter-legend: Show the work we did in
+    outcomes-title: What changed after our work, as the clients counted it
+    lead-title: Our newest work told in full, then every other project
+episodes-layouts:
+  en:
+    headline: The Kiln Hours, a working potter at the wheel every week of the year
+    e-1-title: Throwing for a restaurant that breaks forty plates a month, and charging for it up front
+    e-1-guest: With Mara Ostrowski, who runs Ostrowski Clay in Leith on her own
+    e-2-play: Play episode 42 of The Kiln Hours
+    e-6-length: 1 hour and 3 minutes
+    earlier-title: Every earlier episode, newest first
+    season-1: Season 2, The cost of a pot, from the clay to the kiln to the shelf
+    seasons-title: The Kiln Hours, season by season, with every guest
+    video-title: The Kiln Hours, filmed at the wheel in each guest's own studio
+    fallback: Download episode 43 as a WebM file (52 minutes, 410 MB)
+    feed: Follow the show in your podcast app and get each episode on the day it comes out
+
+# Contact, locations and booking: the default markup's slots, in English and in Brazilian Portuguese.
+contact:
+  en:
+    headline: Tell us about the chair or sofa you want recovered
+    lede: Ines reads every message herself. A photo of the piece and the fabric you have in mind is enough to start.
+    action: "#send"
+    name-label: Your name
+    name-error: Enter your name, so Ines knows who to write back to.
+    name-help: So Ines knows who to write back to.
+    email-label: Email address
+    email-error: Enter your email address in the form name@example.com.
+    email-help: The reply comes to this address.
+    phone-label: Phone number (optional)
+    phone-error: Enter a phone number with its area code, like 01632 960734.
+    phone-help: Only if you would rather be rung than written to.
+    message-label: About the piece
+    message-error: Tell us a little about the piece, at least a sentence, so we can give you a rough price.
+    message-help: What it is, roughly how big, and what you would like done. You can send photos with the reply.
+    submit: Send to Ines
+    promise: Ines replies within one working day, usually the same afternoon.
+    next-title: After you send
+    step-1-when: Today
+    step-1: Ines reads your message and checks the workshop diary.
+    step-2-when: Within a working day
+    step-2: She writes back with a rough price and how soon we could start.
+    step-3-when: If it needs seeing
+    step-3: We book a visit, or you bring the piece in, and the price is fixed before any work starts.
+    direct-title: Or reach us directly
+    phone-way: Ring the workshop
+    phone-href: tel:+441632960734
+    phone: 01632 960734
+    phone-note: Answered 8:30 to 17:30 on weekdays.
+    email-way: Email
+    email-href: mailto:workshop@ostlerpike.example
+    email-address: workshop@ostlerpike.example
+    email-note: Read by Ines, the same as the form.
+    visit-way: Visit the workshop
+    street: Unit 4, Mill Yard, Tanner Street
+    town: Bradwell BR4 7QT
+    visit-note: Open to visitors Saturday mornings, 9:00 to 13:00.
+  pt-BR:
+    headline: Conte para nós sobre a cadeira ou o sofá que você quer reformar e estofar de novo
+    lede: A Inês lê pessoalmente cada mensagem que chega. Uma foto da peça e do tecido que você tem em mente já bastam para a gente começar a conversar.
+    action: "#enviar"
+    name-label: Seu nome completo
+    name-error: Digite o seu nome, para a Inês saber a quem responder quando escrever de volta.
+    name-help: Para a Inês saber a quem responder quando escrever de volta.
+    email-label: Endereço de e-mail
+    email-error: Digite o seu endereço de e-mail no formato nome@empresa.example.
+    email-help: A resposta do ateliê chega neste endereço de e-mail.
+    phone-label: Número de telefone (opcional)
+    phone-error: Digite um número de telefone com o DDD, como (31) 3824-0734.
+    phone-help: Só se você preferir receber uma ligação em vez de uma resposta por escrito.
+    message-label: Sobre a peça que você quer reformar
+    message-error: Conte um pouco sobre a peça, pelo menos uma frase, para a gente poder passar um preço aproximado.
+    message-help: O que é, mais ou menos de que tamanho e o que você gostaria que fosse feito. Você pode mandar fotos junto com a resposta.
+    submit: Enviar para a Inês
+    promise: A Inês responde em até um dia útil, quase sempre na mesma tarde em que a mensagem chega.
+    next-title: Depois que você enviar a mensagem
+    step-1-when: Ainda hoje
+    step-1: A Inês lê a sua mensagem com atenção e confere a agenda do ateliê para as próximas semanas.
+    step-2-when: Em até um dia útil
+    step-2: Ela escreve de volta com um preço aproximado e com a data em que a gente conseguiria começar o trabalho.
+    step-3-when: Se for preciso ver a peça
+    step-3: Marcamos uma visita, ou você traz a peça até o ateliê, e o preço fica fechado antes de qualquer trabalho começar.
+    direct-title: Ou fale com a gente diretamente, do jeito que preferir
+    phone-way: Ligue para o ateliê
+    phone-href: tel:+553138240734
+    phone: (31) 3824-0734
+    phone-note: Atendemos de segunda a sexta, das 8h30 às 17h30, sem precisar marcar.
+    email-way: Mande um e-mail
+    email-href: mailto:atelie@ostlerpike.example
+    email-address: atelie@ostlerpike.example
+    email-note: Lido pela Inês, do mesmo jeito que as mensagens enviadas pelo formulário.
+    visit-way: Visite o ateliê
+    street: Galpão 4, Pátio do Moinho, Rua dos Curtidores
+    town: Bradwell, CEP 35160-047
+    visit-note: Aberta para visitas aos sábados de manhã, das 9h00 às 13h00, sem hora marcada.
+locations:
+  en:
+    headline: Three practices in Bradwell, each a short walk from a bus stop
+    lede: Book an eye test at any of them; your records follow you, so you can collect glasses at whichever is nearest.
+    map-a: "A: Market Square, by the market"
+    map-b: "B: Linden Park, beside the park gates"
+    map-c: "C: Weir Lane, on the river"
+    place-1-name: Market Square
+    place-1-street: 12 Market Square
+    place-1-town: Bradwell BR1 2AX
+    place-1-days: Monday to Saturday,
+    place-1-opens-iso: 09:00
+    place-1-opens: 9:00
+    to: to
+    place-1-closes-iso: 17:30
+    place-1-closes: 17:30
+    place-1-note: Ground floor, step-free from the square. Eye tests and children's frames.
+    place-1-phone-href: tel:+441632960512
+    place-1-phone: 01632 960512
+    place-1-map-href: https://www.openstreetmap.org/search?query=12%20Market%20Square%2C%20Bradwell
+    open-map: Open in a map
+    place-2-name: Linden Park
+    place-2-street: 3 Park Parade
+    place-2-town: Bradwell BR2 6LP
+    place-2-days: Tuesday to Saturday,
+    place-2-opens-iso: 10:00
+    place-2-opens: 10:00
+    place-2-closes-iso: 18:00
+    place-2-closes: 18:00
+    place-2-note: Free parking behind the parade. Contact lens fittings by appointment.
+    place-2-phone-href: tel:+441632960513
+    place-2-phone: 01632 960513
+    place-2-map-href: https://www.openstreetmap.org/search?query=3%20Park%20Parade%2C%20Bradwell
+    place-3-name: Weir Lane
+    place-3-street: 41 Weir Lane
+    place-3-town: Bradwell BR3 9WL
+    place-3-days: Monday to Friday,
+    place-3-opens-iso: 08:30
+    place-3-opens: 8:30
+    place-3-closes-iso: 16:30
+    place-3-closes: 16:30
+    place-3-note: First floor with a lift. Home visits for anyone who cannot come in are arranged from here.
+    place-3-phone-href: tel:+441632960514
+    place-3-phone: 01632 960514
+    place-3-map-href: https://www.openstreetmap.org/search?query=41%20Weir%20Lane%2C%20Bradwell
+    empty-note: Our practices are closed for now. Ring 01632 960512 and we will see you at home or tell you when we reopen.
+  pt-BR:
+    headline: Três óticas em Bradwell, cada uma a poucos passos de um ponto de ônibus
+    lede: Marque o exame de vista em qualquer uma delas; a sua ficha acompanha você, então dá para buscar os óculos na loja que estiver mais perto de casa.
+    map-a: "A: ótica da Praça do Mercado, junto ao mercado"
+    map-b: "B: ótica do Parque das Tílias, ao lado dos portões do parque"
+    map-c: "C: ótica da Rua da Represa, na beira do rio"
+    place-1-name: Praça do Mercado
+    place-1-street: Praça do Mercado, 12, Centro
+    place-1-town: Bradwell, CEP 35160-012
+    place-1-days: De segunda a sábado, das
+    place-1-opens-iso: 09:00
+    place-1-opens: 9h00
+    to: às
+    place-1-closes-iso: 17:30
+    place-1-closes: 17h30
+    place-1-note: No térreo, sem degraus desde a praça. Exames de vista e armações infantis com prova na hora.
+    place-1-phone-href: tel:+553138240512
+    place-1-phone: (31) 3824-0512
+    place-1-map-href: https://www.openstreetmap.org/search?query=Pra%C3%A7a%20do%20Mercado%2012%2C%20Bradwell
+    open-map: Abrir no mapa
+    place-2-name: Parque das Tílias
+    place-2-street: Avenida do Parque, 3, Jardim das Tílias
+    place-2-town: Bradwell, CEP 35162-006
+    place-2-days: De terça a sábado, das
+    place-2-opens-iso: 10:00
+    place-2-opens: 10h00
+    place-2-closes-iso: 18:00
+    place-2-closes: 18h00
+    place-2-note: Estacionamento gratuito atrás da galeria de lojas. Adaptação de lentes de contato só com horário marcado.
+    place-2-phone-href: tel:+553138240513
+    place-2-phone: (31) 3824-0513
+    place-2-map-href: https://www.openstreetmap.org/search?query=Avenida%20do%20Parque%203%2C%20Bradwell
+    place-3-name: Rua da Represa
+    place-3-street: Rua da Represa, 41, Beira-Rio
+    place-3-town: Bradwell, CEP 35163-041
+    place-3-days: De segunda a sexta, das
+    place-3-opens-iso: 08:30
+    place-3-opens: 8h30
+    place-3-closes-iso: 16:30
+    place-3-closes: 16h30
+    place-3-note: No primeiro andar, com elevador. As visitas em casa, para quem não consegue vir até a loja, são marcadas por aqui.
+    place-3-phone-href: tel:+553138240514
+    place-3-phone: (31) 3824-0514
+    place-3-map-href: https://www.openstreetmap.org/search?query=Rua%20da%20Represa%2041%2C%20Bradwell
+    empty-note: As nossas óticas estão fechadas por enquanto. Ligue para (31) 3824-0512 e a gente atende você em casa ou avisa quando reabrirmos.
+booking:
+  en:
+    headline: Book a groom at Brackenfold
+    lede: Choose what your dog needs, then a day and a time. You pay at the salon when you collect, and you can cancel free until the day before.
+    action: "#book"
+    service-legend: What does your dog need?
+    s1: Bath and tidy
+    s1-detail: Wash, dry, brush out and a tidy round the eyes and paws.
+    s1-price: £34
+    s1-time: About 1 hour
+    s2: Full groom
+    s2-detail: Bath and tidy, then a full clip or hand strip to the style you want.
+    s2-price: £52
+    s2-time: About 2 hours
+    s3: Nail clip
+    s3-detail: Nails clipped and filed. No need to book a bath with it.
+    s3-price: £10
+    s3-time: About 15 minutes
+    service-error: Choose what your dog needs, so we book enough time.
+    service-help: Prices are for a medium dog. We tell you at drop-off if a large coat takes longer.
+    day-legend: Which day?
+    mon: Mon
+    mon-date: 8 Dec
+    mon-long: Monday 8 December
+    tue: Tue
+    tue-date: 9 Dec
+    tue-long: Tuesday 9 December
+    wed: Wed
+    wed-date: 10 Dec
+    wed-long: Wednesday 10 December
+    thu: Thu
+    thu-date: 11 Dec
+    thu-long: Thursday 11 December
+    fri: Fri
+    fri-date: 12 Dec
+    fri-long: Friday 12 December
+    sat: Sat
+    sat-date: 13 Dec
+    sat-long: Saturday 13 December
+    sunday: We are closed on Sundays.
+    time-legend: What time will you drop your dog off?
+    t1: 9:00
+    t2: 10:30
+    t3: 12:00
+    taken: taken
+    t4: 13:30
+    t5: 15:00
+    who-legend: Who is coming
+    dog-label: What is your dog called?
+    dog-error: Enter your dog's name, so we know who we are expecting.
+    dog-help: So the groomer can greet them by name.
+    name-label: Your name
+    name-error: Enter your name, so the booking is under someone.
+    name-help: The name the booking is under.
+    phone-label: Mobile number
+    phone-error: Enter a mobile number with its area code, like 07700 900461, so we can text you.
+    phone-help: We text you when your dog is ready to collect.
+    summary-title: Your booking
+    summary-note: This is the booking the form starts on; we book whatever you choose in the form.
+    sum-service: Service
+    sum-day: Day
+    chosen-day: Thursday 11 December
+    sum-time: Time
+    to: to
+    chosen-end: about 12:30
+    sum-price: To pay at the salon
+    pay-note: You pay when you collect, by card or cash. Nothing is taken now.
+    cancel-note: Cancel or move it free until 17:00 the day before, by phone or from the link in your confirmation.
+    confirm: Confirm the booking
+  pt-BR:
+    headline: Marque um banho e tosa no Brackenfold para o seu cachorro
+    lede: Escolha o que o seu cachorro precisa, depois um dia e um horário. Você paga no salão quando buscar o cachorro, e pode cancelar sem custo até a véspera.
+    action: "#marcar"
+    service-legend: Do que o seu cachorro precisa desta vez?
+    s1: Banho e acabamento
+    s1-detail: Banho, secagem, escovação completa e um acabamento em volta dos olhos e das patas.
+    s1-price: R$ 90
+    s1-time: Cerca de 1 hora
+    s2: Banho e tosa completa
+    s2-detail: Banho e acabamento, e depois uma tosa completa na máquina ou na tesoura, no estilo que você quiser.
+    s2-price: R$ 140
+    s2-time: Cerca de 2 horas
+    s3: Corte de unhas
+    s3-detail: Unhas cortadas e lixadas com cuidado. Não é preciso marcar um banho junto com o corte.
+    s3-price: R$ 30
+    s3-time: Cerca de 15 minutos
+    service-error: Escolha do que o seu cachorro precisa, para a gente reservar o tempo certo na agenda.
+    service-help: Os preços valem para um cachorro de porte médio. Avisamos na entrega se uma pelagem grande for levar mais tempo.
+    day-legend: Em qual dia da semana?
+    mon: Seg
+    mon-date: 8 dez
+    mon-long: Segunda-feira, 8 de dezembro
+    tue: Ter
+    tue-date: 9 dez
+    tue-long: Terça-feira, 9 de dezembro
+    wed: Qua
+    wed-date: 10 dez
+    wed-long: Quarta-feira, 10 de dezembro
+    thu: Qui
+    thu-date: 11 dez
+    thu-long: Quinta-feira, 11 de dezembro
+    fri: Sex
+    fri-date: 12 dez
+    fri-long: Sexta-feira, 12 de dezembro
+    sat: Sáb
+    sat-date: 13 dez
+    sat-long: Sábado, 13 de dezembro
+    sunday: Não abrimos aos domingos nem nos feriados nacionais.
+    time-legend: Em que horário você vai deixar o seu cachorro no salão?
+    t1: 9h00
+    t2: 10h30
+    t3: 12h00
+    taken: ocupado
+    t4: 13h30
+    t5: 15h00
+    who-legend: Quem vem para o banho e quem marcou
+    dog-label: Como o seu cachorro se chama?
+    dog-error: Digite o nome do seu cachorro, para a gente saber quem está esperando no salão.
+    dog-help: Para quem cuidar dele poder chamar o cachorro pelo nome.
+    name-label: Seu nome completo
+    name-error: Digite o seu nome, para a reserva ficar registrada no nome de alguém.
+    name-help: O nome em que a reserva vai ficar registrada.
+    phone-label: Número do celular
+    phone-error: Digite um número de celular com o DDD, como (31) 99876-0461, para a gente poder avisar você.
+    phone-help: Mandamos uma mensagem quando o seu cachorro estiver pronto para ser buscado.
+    summary-title: A sua reserva até agora
+    summary-note: Esta é a reserva com que o formulário começa; reservamos exatamente o que você escolher no formulário.
+    sum-service: Serviço
+    sum-day: Dia
+    chosen-day: Quinta-feira, 11 de dezembro
+    sum-time: Horário
+    to: até
+    chosen-end: cerca de 12h30
+    sum-price: A pagar no salão
+    pay-note: Você paga quando buscar o cachorro, no cartão ou em dinheiro. Nada é cobrado agora.
+    cancel-note: Cancele ou mude a reserva sem custo até as 17h00 da véspera, por telefone ou pelo link da sua confirmação.
+    confirm: Confirmar a reserva
+contact-layouts:
+  en:
+    headline: Tell us about the chair, the sofa or the old family armchair you would like recovered in a new fabric
+    promise: Ines replies within one working day, usually the same afternoon, and always before the workshop closes on Friday.
+    email-address: front-desk-and-quotes@ostlerpike-upholstery.example
+    street: Unit 4, Mill Yard, behind the old Tanner Street tannery
+    ways-title: Ring the workshop, write to us, or bring the piece in to show us, whichever suits you best
+    come-who: Tomasz, our foreman, looks at it with you on Saturday mornings from 9:00 to 13:00, and tells you there and then what it needs.
+    days-1: Monday, Tuesday, Wednesday, Thursday and Friday
+    line-title: Leave your number and Ines rings you back before 17:30 today, or first thing tomorrow if it is already late
+    line-submit: Ring me back today
+    reason-2-detail: Tomasz, the foreman who has your piece on his bench, replies the same day with where it has got to.
+    who-title: Write to Ines Varga, who runs the front desk and the diary of the workshop
+    who-submit: Send my message to Ines
+locations-layouts:
+  en:
+    headline: Three practices across Bradwell, each a short walk from a bus stop and one with its own car park
+    place-1-name: Market Square, beside the bank
+    place-2-street: 3 Park Parade, opposite the main gates of Linden Park
+    place-3-note: First floor with a lift big enough for a wheelchair. Home visits for anyone who cannot come in are arranged from this practice.
+    open-map: Open this address in a map
+    one-title: Linden Opticians on Market Square, the practice with Thursday late opening
+    days-2: Thursday, with late opening for appointments after work
+    by-car-text: Park in the Corn Street multi-storey car park, three minutes' walk away. We have no parking spaces of our own at this practice.
+    way-title: Walking to the Market Square practice from the main entrance of Bradwell station
+    walk-2: At the pedestrian lights, cross to the bakery on the corner and follow Market Street west past the library.
+booking-layouts:
+  en:
+    headline: Book a bath, a full groom or a nail clip for your dog at Brackenfold
+    s2: Full groom with hand stripping
+    s2-detail: Bath and tidy, then a full clip or a hand strip to the style you want, with a photo sent before we start.
+    day-legend: Which day of the coming week would suit you?
+    time-legend: What time would you like to drop your dog off at the salon?
+    summary-title: Your booking so far, before you confirm
+    cancel-note: Cancel or move the booking free of charge until 17:00 the day before, by phone or from the link in your confirmation email.
+    confirm: Confirm the grooming booking
+    s2-option: Full groom with hand stripping, about 2 hours, £52
+    week-slide: Slide the table sideways to see every day of the week, from Monday to Saturday.
+    check-sentence: A full groom with hand stripping for your dog at Brackenfold, 7 Kiln Row, on the corner of Mill Lane, Bradwell, on
+    change-time: Change the day or the time of the booking
+services:
+  en:
+    headline: What we do to a chair, how long it takes and what it costs
+    lede: Every job starts with a free visit to measure. These are the prices most jobs come to; the exact figure is on your written quote before we take the chair away.
+    service-1-name: Re-cover a drop-in seat
+    service-1-gets: New foam and your fabric on the seat pad, with black cotton stapled underneath.
+    service-1-time: 3 to 5 days
+    service-1-from: From
+    currency: £
+    service-1-amount: "45"
+    service-1-unit: a seat
+    service-2-name: Re-upholster a sprung dining chair
+    service-2-gets: The seat stripped to the frame, re-webbed, the springs re-tied by hand, new filling and a piped edge.
+    service-2-time: 2 weeks
+    service-2-from: From
+    service-2-amount: "180"
+    service-2-unit: a chair
+    service-3-name: Re-upholster an armchair
+    service-3-gets: A full strip, loose joints glued, springs, webbing and fillings renewed, and the new fabric fitted and piped.
+    service-3-time: 3 to 4 weeks
+    service-3-from: From
+    service-3-amount: "620"
+    service-3-unit: a chair
+    service-4-name: New foam for sofa cushions
+    service-4-gets: High-density foam cut to your cushions and wrapped in feather, back in your own covers or new ones.
+    service-4-time: 1 week
+    service-4-from: From
+    service-4-amount: "95"
+    service-4-unit: a cushion
+    service-5-name: Repair a loose frame
+    service-5-gets: The loose joints opened, cleaned, glued and clamped, with corner blocks added where the frame needs them.
+    service-5-time: Most frames take 2 hours
+    service-5-from: Charged at
+    service-5-amount: "60"
+    service-5-unit: an hour
+    terms: Prices include collection and delivery within 15 miles of the workshop. Fabric is extra unless you bring your own; we keep about 400 samples to look through at the visit.
+    book-href: "#book-a-visit"
+    book: Book a free measuring visit
+    call-lead: Rather talk it through first? Ring the workshop on
+    phone-href: tel:+441142960418
+    phone: 0114 296 0418
+  pt-BR:
+    headline: O que fazemos numa cadeira, quanto tempo leva e quanto custa cada serviço
+    lede: Todo serviço começa com uma visita gratuita para medir. Estes são os valores a que a maioria dos serviços chega; o valor exato vem no seu orçamento por escrito antes de levarmos a cadeira para o ateliê.
+    service-1-name: Trocar o forro de um assento solto
+    service-1-gets: Espuma nova e o tecido que você escolher no assento, com algodão preto grampeado por baixo para dar acabamento.
+    service-1-time: De 3 a 5 dias úteis
+    service-1-from: A partir de
+    currency: R$
+    service-1-amount: "250"
+    service-1-unit: por assento
+    service-2-name: Reestofar uma cadeira de jantar com molas
+    service-2-gets: O assento desmontado até a estrutura, cintas novas, as molas amarradas de novo à mão, enchimento novo e um vivo na borda.
+    service-2-time: 2 semanas no ateliê
+    service-2-from: A partir de
+    service-2-amount: "990"
+    service-2-unit: por cadeira
+    service-3-name: Reestofar uma poltrona inteira
+    service-3-gets: A poltrona desmontada por completo, as juntas soltas coladas, molas, cintas e enchimentos renovados, e o tecido novo aplicado com vivo.
+    service-3-time: De 3 a 4 semanas no ateliê
+    service-3-from: A partir de
+    service-3-amount: "3.400"
+    service-3-unit: por poltrona
+    service-4-name: Espuma nova para as almofadas do sofá
+    service-4-gets: Espuma de alta densidade cortada na medida das suas almofadas e envolta em pluma, de volta nas suas próprias capas ou em capas novas.
+    service-4-time: 1 semana no ateliê
+    service-4-from: A partir de
+    service-4-amount: "480"
+    service-4-unit: por almofada
+    service-5-name: Consertar uma estrutura solta
+    service-5-gets: As juntas soltas abertas, limpas, coladas e prensadas, com tacos de reforço nos cantos onde a estrutura precisar deles.
+    service-5-time: A maioria das estruturas leva 2 horas
+    service-5-from: Cobrado a
+    service-5-amount: "180"
+    service-5-unit: por hora de trabalho
+    terms: Os valores incluem a retirada e a entrega num raio de 25 km do ateliê. O tecido é cobrado à parte, a não ser que você traga o seu; temos cerca de 400 amostras para você olhar com calma durante a visita.
+    book-href: "#agendar-visita"
+    book: Agendar visita gratuita para medir
+    call-lead: Prefere conversar antes de agendar? Ligue para o ateliê no número
+    phone-href: tel:+553132960418
+    phone: (31) 3296-0418
+catalog:
+  en:
+    headline: What we cook at Fernhill, Tuesday to Sunday
+    lede: Bread from our own oven, eggs from Low Sizergh Farm and coffee roasted in the back room. Prices include VAT, and we add no service charge.
+    key-label: "The marks:"
+    mark-1: V
+    mark-1-says: vegetarian
+    mark-2: VG
+    mark-2-says: vegan
+    mark-3: GF
+    mark-3-says: made without gluten
+    part-1: Breakfast
+    part-1-when: Served from 8 to 11:30
+    dish-1-name: Rye toast and marmalade
+    currency: £
+    dish-1-price: "4.50"
+    dish-1-desc: Two slices of our dark rye with salted butter and Seville orange marmalade.
+    dish-1-marks: V
+    dish-2-name: Baked eggs with tomato and fennel
+    dish-2-price: "9.00"
+    dish-2-desc: Two eggs baked in a spiced tomato sauce, with yoghurt and sourdough to dip.
+    dish-2-marks: V
+    dish-3-name: Oat porridge with rhubarb
+    dish-3-price: "6.50"
+    dish-3-desc: Gluten-free oats cooked in oat milk, with poached rhubarb and toasted seeds.
+    dish-3-marks: VG, GF
+    dish-4-name: Bacon roll
+    dish-4-price: "7.00"
+    dish-4-desc: Dry-cured bacon from Bowness on a soft white bap, brown sauce on the side.
+    dish-4-marks: ""
+    empty-part: Nothing from this part of the menu today.
+    part-2: Lunch
+    part-2-when: Served from 12 to 3
+    dish-5-name: Leek and potato soup
+    dish-5-price: "7.50"
+    dish-5-desc: With a rye roll and butter; ask for it without the butter and it is vegan.
+    dish-5-marks: V
+    dish-6-name: Smoked mackerel on rye
+    dish-6-price: "11.00"
+    dish-6-desc: Beetroot, horseradish cream and watercress on toasted rye.
+    dish-6-marks: ""
+    dish-7-name: Roast squash and lentils
+    dish-7-price: "10.50"
+    dish-7-desc: Puy lentils, chicory, toasted hazelnuts and a mustard dressing.
+    dish-7-marks: VG, GF
+    dish-8-name: Cheese and onion pie
+    dish-8-price: "9.50"
+    dish-8-desc: Lancashire cheese in shortcrust, with pickled red cabbage.
+    dish-8-marks: V
+    part-3: Cakes
+    part-3-when: All day, until they run out
+    dish-9-name: Ginger parkin
+    dish-9-price: "3.50"
+    dish-9-desc: Oats and black treacle, baked the day before so it turns sticky.
+    dish-9-marks: V
+    dish-10-name: Lemon polenta cake
+    dish-10-price: "4.00"
+    dish-10-desc: Almond and polenta, soaked in lemon syrup while it is warm.
+    dish-10-marks: V, GF
+    dish-11-name: Chocolate rye cookie
+    dish-11-price: "2.80"
+    dish-11-desc: Dark chocolate, rye flour and flaky salt.
+    dish-11-marks: V
+    allergens: Our kitchen handles nuts, sesame and gluten, so any dish can carry traces, and the counter can tell you what is in each one.
+    allergens-href: "#allergens"
+    allergens-link: Read the allergen sheet for every dish
+  pt-BR:
+    headline: O que cozinhamos no Fernhill, de terça a domingo, do café da manhã ao fim da tarde
+    lede: Pão do nosso próprio forno, ovos do Sítio Baixa Serra e café torrado nos fundos da casa toda semana. Os preços já incluem os impostos, e não cobramos taxa de serviço em nenhuma mesa.
+    key-label: "As marcas:"
+    mark-1: V
+    mark-1-says: vegetariano
+    mark-2: VG
+    mark-2-says: vegano
+    mark-3: SG
+    mark-3-says: feito sem glúten
+    part-1: Café da manhã
+    part-1-when: Servido das 8h às 11h30
+    part-2: Almoço
+    part-2-when: Servido do meio-dia às 15h
+    part-3: Bolos e doces
+    part-3-when: O dia todo, enquanto durarem
+    dish-1-name: Torrada de centeio com geleia de laranja
+    dish-1-desc: Duas fatias do nosso pão escuro de centeio com manteiga com sal e geleia de laranja-azeda feita aqui.
+    dish-1-marks: V
+    currency: R$
+    dish-1-price: 18,00
+    dish-2-name: Ovos assados com tomate e erva-doce
+    dish-2-desc: Dois ovos assados num molho de tomate temperado, com iogurte e pão de fermentação natural para molhar.
+    dish-2-marks: V
+    dish-2-price: 36,00
+    dish-3-name: Mingau de aveia com ruibarbo
+    dish-3-desc: Aveia sem glúten cozida em leite de aveia, com ruibarbo pochê e sementes tostadas por cima.
+    dish-3-marks: VG, SG
+    dish-3-price: 26,00
+    dish-4-name: Pão com bacon
+    dish-4-desc: Bacon curado a seco, de um produtor da serra, num pão branco macio, com molho escuro à parte.
+    dish-4-marks: ""
+    dish-4-price: 28,00
+    dish-5-name: Sopa de alho-poró e batata
+    dish-5-desc: Com um pãozinho de centeio e manteiga; peça sem a manteiga e o prato fica vegano.
+    dish-5-marks: V
+    dish-5-price: 30,00
+    dish-6-name: Cavala defumada no pão de centeio
+    dish-6-desc: Beterraba, creme de raiz-forte e agrião sobre centeio tostado na hora.
+    dish-6-marks: ""
+    dish-6-price: 44,00
+    dish-7-name: Abóbora assada com lentilhas
+    dish-7-desc: Lentilhas verdes, endívia, avelãs tostadas e um molho de mostarda feito na casa.
+    dish-7-marks: VG, SG
+    dish-7-price: 42,00
+    dish-8-name: Torta de queijo e cebola
+    dish-8-desc: Queijo curado em massa podre amanteigada, com repolho roxo em conserva para acompanhar.
+    dish-8-marks: V
+    dish-8-price: 38,00
+    dish-9-name: Bolo de gengibre com melado
+    dish-9-desc: Aveia e melado de cana, assado na véspera para ficar úmido e grudento como deve ser.
+    dish-9-marks: V
+    dish-9-price: 14,00
+    dish-10-name: Bolo de limão com polenta
+    dish-10-desc: Amêndoa e polenta, regado com calda de limão enquanto ainda está morno.
+    dish-10-marks: V, SG
+    dish-10-price: 16,00
+    dish-11-name: Cookie de chocolate com centeio
+    dish-11-desc: Chocolate amargo, farinha de centeio e flor de sal por cima.
+    dish-11-marks: V
+    dish-11-price: 11,50
+    empty-part: Hoje não estamos servindo nada desta parte do cardápio.
+    allergens: Nossa cozinha trabalha com castanhas, gergelim e glúten, então qualquer prato pode conter traços, e o balcão pode dizer o que vai em cada um.
+    allergens-href: "#alergenicos"
+    allergens-link: Ler a ficha de alergênicos de cada prato
+product-detail:
+  en:
+    whole-src: catalog/pd-whole.svg
+    whole-alt: Drawing of a squat green teapot seen from the side, with a short spout and a round handle
+    lid-src: catalog/pd-lid.svg
+    lid-alt: Drawing of the teapot lid seen from above beside the steel infuser that sits in the neck
+    pour-src: catalog/pd-pour.svg
+    pour-alt: Drawing of the green teapot tipped to pour tea into a white cup on a wooden table
+    name: The Saltmarsh teapot, in stoneware
+    about: A squat pot that keeps tea hot for a second cup, thrown and glazed by hand in our workshop on the Dengie coast.
+    currency: £
+    amount: "68"
+    period: for the 0.6 litre pot, VAT included
+    rating: Rated 4.8 out of 5 by 136 buyers.
+    rating-source: Reviews left on our own shop after delivery, May 2024 to May 2026.
+    reviews-href: "#reviews"
+    reviews-link: Read the reviews
+    basket-href: "#basket"
+    glaze-legend: Glaze
+    glaze-1-value: samphire
+    glaze-1: Samphire green
+    glaze-1-detail: A soft green that pools darker where the glaze runs thick.
+    glaze-2-value: oyster
+    glaze-2: Oyster white
+    glaze-2-detail: A warm white with flecks of iron showing through.
+    glaze-3-value: tide
+    glaze-3: Tide black
+    glaze-3-detail: A deep satin black that goes brown at the edges.
+    glaze-error: Choose a glaze for the teapot.
+    glaze-help: Each pot is glazed by hand, so no two are quite the same.
+    size-label: Size
+    size-1-value: "0.6"
+    size-1: 0.6 litre, 2 to 3 cups, £68
+    size-2-value: "1"
+    size-2: 1 litre, 4 to 5 cups, £82
+    size-error: Choose the size of the teapot.
+    size-help: The price of the larger pot is shown beside it.
+    qty-label: Quantity
+    qty-less: One fewer teapot
+    qty-max: "6"
+    qty-more: One more teapot
+    qty-error: Choose a quantity from 1 to 6.
+    qty-help: Up to 6 in one order.
+    add: Add to basket
+    stock: In stock. Ordered by 2 pm on a working day, it is packed and posted the same day.
+    included-label: In the box
+    included-1: The teapot and its lid
+    included-2: A stainless steel infuser that sits in the neck
+    included-3: A card on caring for the glaze
+    included-4: Packing of paper and card only, all of it recyclable
+    delivery-term: Delivery
+    delivery: Tracked courier in 2 to 3 working days, £5.50 in the UK, free on orders over £100.
+    returns-term: Returns
+    returns: Send it back unused within 30 days for a full refund. If it arrives broken, we send a new one and pay the return.
+    made-term: Made
+    made: Thrown, trimmed and glazed by hand in Bradwell-on-Sea, Essex.
+  pt-BR:
+    whole-src: catalog/pd-whole.svg
+    whole-alt: Desenho de um bule verde e baixo visto de lado, com um bico curto e uma alça redonda
+    lid-src: catalog/pd-lid.svg
+    lid-alt: Desenho da tampa do bule vista de cima, ao lado do infusor de aço que se encaixa no gargalo
+    pour-src: catalog/pd-pour.svg
+    pour-alt: Desenho do bule verde inclinado servindo chá numa xícara branca sobre uma mesa de madeira
+    name: O bule Salina, em cerâmica de alta temperatura
+    about: Um bule baixo e largo que mantém o chá quente até a segunda xícara, torneado e esmaltado à mão, uma peça de cada vez, no nosso ateliê no litoral de Ubatuba.
+    currency: R$
+    amount: "390"
+    period: pelo bule de 0,6 litro, impostos incluídos
+    rating: Nota 4,8 de 5, dada por 136 compradores.
+    rating-source: Avaliações deixadas na nossa própria loja on-line por quem recebeu o bule, de maio de 2024 a maio de 2026.
+    reviews-href: "#avaliacoes"
+    reviews-link: Ler as avaliações
+    basket-href: "#sacola"
+    glaze-legend: Esmalte
+    glaze-1-value: salina
+    glaze-1: Verde salina
+    glaze-1-detail: Um verde suave que escurece onde o esmalte escorre mais grosso na queima.
+    glaze-2-value: ostra
+    glaze-2: Branco ostra
+    glaze-2-detail: Um branco quente com pintas de ferro aparecendo por baixo do esmalte.
+    glaze-3-value: mare
+    glaze-3: Preto maré
+    glaze-3-detail: Um preto acetinado e profundo que fica marrom nas bordas.
+    glaze-error: Escolha um esmalte para o bule.
+    glaze-help: Cada bule é esmaltado à mão, então não há dois exatamente iguais, nem na cor nem no brilho.
+    size-label: Tamanho
+    size-1-value: "0.6"
+    size-1: 0,6 litro, de 2 a 3 xícaras, R$ 390
+    size-2-value: "1"
+    size-2: 1 litro, de 4 a 5 xícaras, R$ 470
+    size-error: Escolha o tamanho do bule antes de pôr na sacola.
+    size-help: O preço do bule maior aparece ao lado dele, já com os impostos.
+    qty-label: Quantidade
+    qty-less: Um bule a menos
+    qty-max: "6"
+    qty-more: Um bule a mais
+    qty-error: Escolha uma quantidade de 1 a 6.
+    qty-help: Até 6 bules num mesmo pedido; para mais, fale com o ateliê.
+    add: Pôr na sacola
+    stock: Em estoque. Se o pedido for feito até as 14h de um dia útil, ele sai embalado e postado no mesmo dia.
+    included-label: Na caixa
+    included-1: O bule e a sua tampa, feitos juntos para encaixar bem
+    included-2: Um infusor de aço inoxidável que se encaixa no gargalo
+    included-3: Um cartão explicando como lavar o bule e cuidar do esmalte
+    included-4: Embalagem só de papel e papelão, toda ela reciclável
+    delivery-term: Entrega
+    delivery: Transportadora com rastreio em 3 a 5 dias úteis, R$ 29,90 para todo o Brasil, grátis em pedidos acima de R$ 500.
+    returns-term: Devolução
+    returns: Devolva sem uso em até 30 dias e receba o valor inteiro de volta. Se chegar quebrado, mandamos outro e pagamos a devolução.
+    made-term: Feito em
+    made: Torneado, acabado e esmaltado à mão no nosso ateliê em Ubatuba, no litoral norte de São Paulo.
+
+# Long copy for the layouts of services, catalog and product-detail, over their catalog copy: each layout must hold it
+# at 390 px with nothing running off the side.
+services-layouts:
+  en:
+    headline: What we do to a dining chair, an armchair or a sofa, how long each job takes and what it costs at least
+    service-3-name: Re-upholster an armchair or a wing chair, inside and out
+    service-2-gets: The seat stripped back to the bare frame, re-webbed in jute, the springs re-tied by hand in eight directions, new filling and a piped edge in your fabric.
+    service-5-time: Most frames take about 2 hours at the bench
+    service-5-unit: an hour, charged in quarter hours
+    book: Book a free measuring visit at your home or office
+    need-3: The whole armchair is tired, sags in the seat and the back, and the fabric has faded
+    step-3-how: The job depends on what the chair needs once we open it up. These are the jobs we do most often, with what they usually come to in the end.
+    table-caption: Every upholstery job at the Larch Street workshop, with the time it spends at the bench and the price from which
+    lead-title: Most chairs that come through the workshop door are armchairs that need everything renewed
+    lead-include-2: Every spring, web, layer of hair and filling renewed, never patched over the old ones
+catalog-layouts:
+  en:
+    headline: What we cook at Fernhill from Tuesday to Sunday, from the first breakfast to the last slice of cake
+    dish-2-name: Baked eggs with tomato, fennel and a spoon of spiced yoghurt
+    dish-7-desc: Puy lentils, chicory, toasted hazelnuts and a sharp mustard dressing, with roast squash from the farm on the hill above the town.
+    allergens-link: Read the allergen sheet that lists every dish and drink on the menu
+    card-title: The full menu at Fernhill, breakfast, lunch and the cakes
+    size-caption: Drinks at Fernhill, with what is in each and the price of a small and a large cup
+    drink-2-desc: This week's single origin, brewed by the cup on the bar while you wait
+    product-4-name: Daterra Reserve Sweet Yellow Bourbon
+    product-4-origin: Pulped natural, from the Cerrado Mineiro in Minas Gerais, Brazil
+    product-3-stock: Sold out until the roast of 12 June, when it comes back on sale
+    list-caption: Coffees from Fernhill, with origin, process, roast, the price of each bag size and how many are in stock
+    shelf-count: Showing 6 of 23 coffees for sale, the newest roast first, across four pages.
+    empty-coffees: There is no coffee for sale right now. The next roast goes on sale here on Tuesday at nine in the morning.
+product-detail-layouts:
+  en:
+    name: The Saltmarsh teapot, in hand-thrown and hand-glazed stoneware
+    about: A squat pot that keeps tea hot for a second and a third cup, thrown and glazed by hand in our workshop on the Dengie coast of Essex.
+    rating-source: Reviews left on our own shop after delivery, by buyers who confirmed their order, from May 2024 to May 2026.
+    glaze-2-detail: A warm white with small flecks of iron showing through where the clay is thinnest.
+    size-1: 0.6 litre teapot, for 2 to 3 cups, £68 with VAT
+    add: Add the teapot to the basket
+    included-2: A stainless steel infuser that sits in the neck of the pot and lifts out by its rim
+    delivery: Tracked courier in 2 to 3 working days, £5.50 anywhere in the UK, free on orders over £100, posted from the workshop.
+    returns: Send it back unused within 30 days for a full refund, with the label in the box. If it arrives broken, we send a new one the same day and pay the return.
+    spec-2: 13 cm high, 18 cm from the tip of the spout to the back of the handle (0.6 litre)
+    size-1-time: Posted from the workshop in 2 working days
+
+newsletter:
+  en:
+    title: Low tides for the next fortnight, and one walk to use them on
+    lede: The Low Tide Letter comes every other Friday at seven in the morning, short enough to read before you put your boots on.
+    action: "#subscribe"
+    email-id: tide-email
+    email-label: Your email address
+    email-help: We send the letter to this address and to nowhere else.
+    email-error: Enter an email address like name@example.com, so the letter can reach you.
+    email-success: That address looks right. Press the button to get the next letter.
+    send: Send me the letter
+    term-1: What arrives
+    detail-1: Low water times for six beaches between Wrayhaven and Cold Point, and one walk of three to eight miles with a drawn map.
+    term-2: How often
+    detail-2: Every other Friday, twenty-six letters a year, and nothing in between.
+    term-3: What it costs
+    detail-3: Nothing. The guided walks we sell pay for it, and the letter mentions one at most once a month.
+    term-4: Stopping
+    detail-4: One link at the foot of every letter takes you off the list the same day.
+    sample: Low water at Cold Point is 11:42 on Sunday, so the causeway to Gull Island stays dry from half past ten until two. Go early; the oystercatchers leave by noon.
+    sample-from: The Low Tide Letter, number 112
+    sample-iso: "2027-02-19"
+    sample-date: Friday 19 February 2027
+  pt-BR:
+    title: As marés baixas das próximas duas semanas, e uma caminhada para aproveitar cada uma delas
+    lede: A Carta da Maré Baixa chega a cada duas sextas-feiras, às sete da manhã, curta o bastante para ler antes de calçar as botas e sair de casa.
+    action: "#assinar"
+    email-id: tide-email
+    email-label: Seu endereço de e-mail
+    email-help: Mandamos a carta para este endereço e para nenhum outro lugar, nunca.
+    email-error: Digite um endereço de e-mail como nome@empresa.example, para que a carta consiga chegar até você.
+    email-success: Esse endereço parece certo. Aperte o botão para receber a próxima carta na sua caixa de entrada.
+    send: Quero receber a carta
+    term-1: O que chega
+    detail-1: Os horários de maré baixa de seis praias entre Wrayhaven e Cold Point, e uma caminhada de cinco a treze quilômetros com um mapa desenhado à mão.
+    term-2: Com que frequência
+    detail-2: A cada duas sextas-feiras, vinte e seis cartas por ano, e nada no meio do caminho entre uma e outra.
+    term-3: Quanto custa
+    detail-3: Nada. As caminhadas guiadas que vendemos pagam por ela, e a carta fala de uma delas no máximo uma vez por mês.
+    term-4: Para sair da lista
+    detail-4: Um link no pé de cada carta tira você da lista no mesmo dia, sem perguntas e sem nenhuma outra mensagem.
+    sample: A maré baixa em Cold Point é às 11h42 de domingo, então o caminho de pedra até a Ilha das Gaivotas fica seco das dez e meia até as duas da tarde. Vá cedo; os ostraceiros vão embora antes do meio-dia.
+    sample-from: A Carta da Maré Baixa, número 112, enviada para todos os assinantes
+    sample-iso: "2027-02-19"
+    sample-date: Sexta-feira, 19 de fevereiro de 2027
+event:
+  en:
+    title: Quire, a day of talks on making small books
+    lede: Four people who bind, print, publish and keep books talk about the work, then take your questions. Lunch and tea are included, and the bookshop stays open until six.
+    when-term: When
+    when-iso: "2027-05-15T10:00+01:00"
+    when: Saturday 15 May 2027, 10:00 to 17:00
+    zone: British Summer Time
+    where-term: Where
+    where: The Old Drill Hall, 14 Mill Lane, Sheffield, step-free from the street
+    cost-term: Tickets
+    cost: £28, or £12 for students, lunch included
+    book-href: "#book"
+    book: Book a place
+    book-note: Booking closes on 8 May, or sooner once the hall's 180 seats are taken.
+    order-title: The running order
+    talk-1-iso: "2027-05-15T10:00+01:00"
+    talk-1-at: "10:00"
+    talk-1-title: Why the first book you sew is always the worst
+    talk-1-speaker: Hester Vane
+    talk-1-role: Bookbinder at Vane and Daughter
+    talk-2-iso: "2027-05-15T11:15+01:00"
+    talk-2-at: "11:15"
+    talk-2-title: Printing two hundred copies on a press older than your grandmother
+    talk-2-speaker: Kofi Asante
+    talk-2-role: Letterpress printer
+    talk-3-iso: "2027-05-15T13:30+01:00"
+    talk-3-at: "13:30"
+    talk-3-title: Paying the writers first, and the sums behind a small press
+    talk-3-speaker: Ilse Marchetti
+    talk-3-role: Publisher at Low Shelf Books
+    talk-4-iso: "2027-05-15T14:45+01:00"
+    talk-4-at: "14:45"
+    talk-4-title: Paper that will outlast us, and how to tell it apart
+    talk-4-speaker: Dr Ruth Oyelaran
+    talk-4-role: Paper conservator
+    talk-5-iso: "2027-05-15T16:00+01:00"
+    talk-5-at: "16:00"
+    talk-5-title: Your questions to all four, then the bookshop opens
+    talk-5-speaker: Sam Petrie
+    talk-5-role: Chairs the day
+  pt-BR:
+    title: Quire, um dia inteiro de palestras sobre como fazer livros pequenos à mão
+    lede: Quatro pessoas que encadernam, imprimem, publicam e conservam livros contam como é o trabalho e depois respondem às suas perguntas. Almoço e chá estão incluídos, e a livraria fica aberta até as seis da tarde.
+    when-term: Quando
+    when-iso: "2027-05-15T10:00+01:00"
+    when: Sábado, 15 de maio de 2027, das 10h às 17h
+    zone: horário de verão britânico, quatro horas à frente de Brasília
+    where-term: Onde
+    where: The Old Drill Hall, 14 Mill Lane, Sheffield, com acesso sem degraus desde a calçada
+    cost-term: Ingressos
+    cost: £28, ou £12 para estudantes, com o almoço incluído no preço
+    book-href: "#reservar"
+    book: Reservar um lugar
+    book-note: As reservas fecham em 8 de maio, ou antes disso se os 180 lugares do salão acabarem primeiro; avisamos aqui quando isso acontecer.
+    order-title: A programação do dia
+    talk-1-iso: "2027-05-15T10:00+01:00"
+    talk-1-at: "10h00"
+    talk-1-title: Por que o primeiro livro que você costura é sempre o pior de todos
+    talk-1-speaker: Hester Vane
+    talk-1-role: Encadernadora no ateliê Vane and Daughter
+    talk-2-iso: "2027-05-15T11:15+01:00"
+    talk-2-at: "11h15"
+    talk-2-title: Imprimir duzentos exemplares numa prensa mais velha que a sua avó
+    talk-2-speaker: Kofi Asante
+    talk-2-role: Impressor de tipografia em prensa manual
+    talk-3-iso: "2027-05-15T13:30+01:00"
+    talk-3-at: "13h30"
+    talk-3-title: Pagar primeiro quem escreve, e as contas por trás de uma editora pequena
+    talk-3-speaker: Ilse Marchetti
+    talk-3-role: Editora na Low Shelf Books
+    talk-4-iso: "2027-05-15T14:45+01:00"
+    talk-4-at: "14h45"
+    talk-4-title: O papel que vai durar mais do que nós, e como reconhecer cada um
+    talk-4-speaker: Dra. Ruth Oyelaran
+    talk-4-role: Conservadora de papel e de documentos antigos
+    talk-5-iso: "2027-05-15T16:00+01:00"
+    talk-5-at: "16h00"
+    talk-5-title: As suas perguntas para os quatro, e depois a livraria abre as portas
+    talk-5-speaker: Sam Petrie
+    talk-5-role: Conduz o dia do começo ao fim
+app-download:
+  en:
+    phone-src: img/crossing-today.svg
+    phone-alt: "The Crossing app on a phone: today's sailings from Skerry Holm, each with its time, its boat and a mark saying it runs."
+    title: Know before you leave the house whether the 7:40 is sailing
+    lede: Crossing is the app of the Skerry Ferry Co-operative, for everyone who lives on the islands or comes to visit them.
+    does-1: Every sailing for today and tomorrow
+    does-1-text: Each with the boat that runs it and the room left for cars, so you know whether to queue early.
+    does-2: A message the moment a sailing changes
+    does-2-text: Late, cancelled for weather or moved to the other pier, sent to your phone before you reach the ramp.
+    does-3: Your ticket on the phone
+    does-3-text: Show the code at the ramp and drive on. No printing, and a lost ticket is never lost.
+    ios-href: "#app-store"
+    ios-store: App Store
+    ios-for: for iPhone and iPad
+    android-href: "#google-play"
+    android-store: Google Play
+    android-for: for Android phones
+    note: Free to download. The timetable works with no signal once it has loaded.
+  pt-BR:
+    phone-src: img/crossing-today.svg
+    phone-alt: "O aplicativo Crossing num celular: as travessias de hoje saindo de Skerry Holm, cada uma com o horário, o barco e um sinal dizendo que ela vai sair."
+    title: Saiba antes de sair de casa se a balsa das 7h40 vai mesmo fazer a travessia hoje
+    lede: O Crossing é o aplicativo da Cooperativa das Balsas de Skerry, feito para quem mora nas ilhas e para quem vem visitar as ilhas de vez em quando.
+    does-1: Todas as travessias de hoje e de amanhã, de todos os cais
+    does-1-text: Cada uma com o barco que faz a viagem e o espaço que ainda sobra para carros, para você saber se precisa chegar cedo para a fila.
+    does-2: Um aviso no instante em que uma travessia muda
+    does-2-text: Atrasada, cancelada por causa do tempo ou transferida para o outro cais, o aviso chega ao seu celular antes de você chegar à rampa.
+    does-3: A sua passagem no celular
+    does-3-text: Mostre o código na rampa e entre com o carro. Nada para imprimir, e uma passagem perdida nunca fica perdida de verdade.
+    ios-href: "#app-store"
+    ios-store: App Store
+    ios-for: para iPhone e iPad
+    android-href: "#google-play"
+    android-store: Google Play
+    android-for: para celulares Android
+    note: Grátis para baixar e sem anúncios. A tabela de horários funciona mesmo sem sinal de celular, depois que carrega uma vez com internet.
+newsletter-layouts:
+  en:
+    title: Low tides for the next fortnight at six beaches on the Saltings coast, and one walk to use them on
+    detail-1: Low water times for six beaches between Wrayhaven and Cold Point, morning and afternoon, and one walk of three to eight miles with a drawn map and where to park.
+    issue-title: Read the letter that went out last time, then get the next one in your own inbox
+    issue-walk: From Cold Point across the causeway to Gull Island and back along the shingle beach, five miles, about three hours with stops. Leave the point by eleven to be back on the causeway by half past one, before the water turns.
+    line-title: Get the low tides for six beaches every other Friday morning
+    line-send: Send me the Low Tide Letter
+    email-label: Your email address, where the letter will arrive
+    email-error: Enter an email address like name@example.com, with the at sign and the part after it, so the letter can reach you.
+    wait-title: Walk the sands of Merrow Bay by moonlight this spring, with a guide
+    wait-step-2-text: At nine in the morning on 3 March the whole list gets the same letter at the same minute, with the six dates, what to bring and a link to book. Nobody on the list is ahead of anyone else.
+    wait-opens: Wednesday 3 March 2027, at nine in the morning, UK time
+    archive-title: Every letter we have sent since the first one is here for you to read
+    letter-2-title: Seals hauled out on Hollins Scar, and where to stand to watch them
+event-layouts:
+  en:
+    title: Quire, a whole day of talks on making small books by hand, with lunch, tea and a bookshop
+    where: The Old Drill Hall, 14 Mill Lane, Sheffield, step-free from the street, ten minutes' walk from the station
+    zone: British Summer Time, one hour ahead of Greenwich
+    talk-2-title: Printing two hundred copies of a book of poems on a press older than your grandmother
+    talk-4-speaker: Dr Ruth Oyelaran-Whitcombe
+    count-title: Quire, a day of talks on making small books, in the Old Drill Hall in Sheffield
+    left-asof: On 23 April, 23 days to go until the doors of the Old Drill Hall open
+    left-now: Under way now in the Old Drill Hall, until 17:00 British Summer Time
+    left-passed: Quire took place in the Old Drill Hall on Saturday 16 May 2099
+    who: Hester Vane, Kofi Asante, Ilse Marchetti and Dr Ruth Oyelaran-Whitcombe, with Sam Petrie in the chair
+    ticket-title: Quire 2099, a whole day of talks on making small books by hand
+    book: Book a place at Quire
+  pt-BR:
+    left-asof: Em 23 de abril, faltam 23 dias para as portas do Old Drill Hall se abrirem
+    left-days: "Faltam {n} dias"
+    left-day: "Falta {n} dia"
+    left-hours: "Faltam {n} horas"
+    left-hour: "Falta {n} hora"
+    left-minutes: "Faltam {n} minutos"
+    left-minute: "Falta {n} minuto"
+    left-now: Acontecendo agora no Old Drill Hall, até as 17h no horário de verão britânico
+    left-passed: O Quire aconteceu no Old Drill Hall no sábado, 16 de maio de 2099
+app-download-layouts:
+  en:
+    title: Know before you leave the house whether the 7:40 from Skerry Holm is sailing this morning
+    does-2: A message on your phone the moment a sailing changes
+    does-2-text: Late, cancelled for weather or moved to the other pier at short notice, sent to your phone before you reach the ramp and join the queue.
+    ios-for: for iPhone and iPad, iOS 16 and later
+    android-for: for Android phones, Android 10 and later
+    code-title: Put Crossing on your phone before you travel to the islands
+    code-how: Scan this with your phone's camera, or type this address into its browser
+    trip-title: One crossing with Crossing, from your kitchen table to the ramp

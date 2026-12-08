@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Hannah Achebe, a nature writer, with short curly hair and an olive waxed jacket</title>
+<rect width="480" height="480" fill="#d4dccb"/>
+<ellipse cx="240" cy="176" rx="112" ry="100" fill="#120d0b"/>
+<path d="M58 480 C66 384 136 332 240 330 C344 332 414 384 422 480 Z" fill="#5f6b3a"/>
+<path d="M198 334 L240 392 L282 334 Z" fill="#e9e2cf"/>
+<rect x="212" y="268" width="56" height="78" rx="22" fill="#6e4530"/>
+<circle cx="164" cy="226" r="15" fill="#6e4530"/><circle cx="316" cy="226" r="15" fill="#6e4530"/>
+<ellipse cx="240" cy="212" rx="78" ry="92" fill="#6e4530"/>
+<path d="M152 214 Q148 120 240 116 Q332 120 328 214 Q312 160 240 158 Q168 160 152 214 Z" fill="#120d0b"/>
+</svg>

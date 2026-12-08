@@ -1,0 +1,126 @@
+/*
+  catalog, by size: the heading over the lede on the first five columns, the drinks table on the last seven, so the
+  band reads as a menu board with its title beside it. Each row head holds the drink's name at a heavier weight with
+  what is in it under it in the quiet ink; the two size columns hold the prices in lining tabular figures, set right
+  so each column lines up; the marks column holds the letters in the label voice. The key of the marks and the note
+  on milk follow under the table. On a tablet and a phone the heading stands over the table.
+*/
+[data-layout="by-size"] .cat-size__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cat-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="by-size"] .cat-size__head {
+  grid-column: 1 / 5;
+  grid-row: 1 / 4;
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="by-size"] .cat-size__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cat-t2), 3vw, var(--cat-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="by-size"] .cat-size__lede {
+  max-width: 40ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="by-size"] .cat-size__table,
+[data-layout="by-size"] .cat-size__empty,
+[data-layout="by-size"] .cat-size__foot {
+  grid-column: 6 / -1;
+}
+
+[data-layout="by-size"] .cat-size__table {
+  inline-size: 100%;
+}
+
+[data-layout="by-size"] .cat-size__table tbody th {
+  min-inline-size: 14rem;
+}
+
+[data-layout="by-size"] .cat-size__drink {
+  display: block;
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+}
+
+[data-layout="by-size"] .cat-size__what {
+  display: block;
+  color: var(--cat-quiet);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="by-size"] .cat-size__table td[data-type="number"] {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+[data-layout="by-size"] .cat-size__table tbody td:last-child {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+}
+
+[data-layout="by-size"] .cat-size__foot {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  font-size: 0.9375rem;
+}
+
+[data-layout="by-size"] .cat-size__key-label {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="by-size"] .cat-size__key {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+}
+
+[data-layout="by-size"] .cat-size__key-pair {
+  display: flex;
+  column-gap: 0.4em;
+}
+
+[data-layout="by-size"] .cat-size__key dt {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+}
+
+[data-layout="by-size"] .cat-size__key dd {
+  margin: 0;
+}
+
+[data-layout="by-size"] .cat-size__milk {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--cat-quiet);
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="by-size"] .cat-size__head,
+  [data-layout="by-size"] .cat-size__table,
+  [data-layout="by-size"] .cat-size__empty,
+  [data-layout="by-size"] .cat-size__foot {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<title>Drawing of an unglazed Brewer in raw clay on a wooden bench, its spout being trimmed to a sharp lip with a small knife</title>
+<rect width="600" height="600" fill="#e6e0d2"/>
+<rect y="450" width="600" height="150" fill="#8c6a4c"/>
+<g stroke="#7d5d41" stroke-width="6"><line x1="0" y1="510" x2="600" y2="510"/><line x1="0" y1="566" x2="600" y2="566"/></g>
+<ellipse cx="270" cy="456" rx="160" ry="14" fill="#6f533b"/>
+<g transform="translate(270 330)"><path d="M-140 -50 Q-240 -60 -232 20 Q-224 92 -128 64" fill="none" stroke="#c9a77f" stroke-width="26" stroke-linecap="round"/><path d="M118 -20 Q190 -36 214 -112 L238 -118 Q232 -14 142 44 Z" fill="#c9a77f"/><ellipse rx="152" ry="122" fill="#c9a77f"/><path d="M-148 30 Q0 140 148 30 Q120 122 0 122 Q-120 122 -148 30 Z" fill="#b08d66"/><ellipse cy="-110" rx="82" ry="18" fill="#b08d66"/><circle cy="-136" r="18" fill="#c9a77f"/></g>
+<line x1="484" y1="218" x2="508" y2="212" stroke="#7d5d41" stroke-width="5" stroke-linecap="round"/>
+<path d="M500 210 L566 150 L578 164 Q544 198 500 210 Z" fill="#c7cdd2"/>
+<path d="M566 150 L590 124 Q602 118 598 132 L578 164 Z" fill="#4a3a2c"/>
+<g fill="none" stroke="#b08d66" stroke-width="6" stroke-linecap="round"><path d="M512 240 q14 6 8 20 q-10 4 -12 -6"/><path d="M530 300 q14 4 10 18 q-10 2 -10 -8"/><path d="M500 420 q16 2 14 16 q-10 4 -12 -6"/></g>
+</svg>

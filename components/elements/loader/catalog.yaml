@@ -1,0 +1,5 @@
+# Synthetic copy for the slots of the loader, shown by lazuli show-catalog. label says in a few words what is being
+# loaded; it is shown beside the figure and read out (the loader is a status), so the figure is never the only sign.
+# Its script arms the loaders on the page when it loads: to show one later, keep it in the page with the hidden
+# attribute and remove the attribute (a loader inserted afterwards stands still); new words run one more cycle.
+label: Loading your repair history

@@ -1,0 +1,17 @@
+id: studio
+name: Studio or agency
+matches: [studio, agency, branding, creative studio, consultancy, consulting, design studio, estudio, agencia, consultoria, criativa]
+sections:
+  - { id: header, optional: false }
+  - { id: hero, optional: false }
+  - { id: proof, optional: true }
+  - { id: services, optional: false }
+  - { id: case-study, optional: false }
+  - { id: portfolio-index, optional: true }
+  - { id: how-it-works, optional: true }
+  - { id: team, optional: false }
+  - { id: testimonial, optional: true }
+  - { id: about, optional: true }
+  - { id: cta, optional: false }
+  - { id: contact, optional: false }
+  - { id: footer, optional: false }

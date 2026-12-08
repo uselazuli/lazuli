@@ -1,0 +1,19 @@
+kind: element
+id: divider
+name: Divider
+family: display
+rules: [RV2]
+tokens: [action, border-w, case-label, font-text, ink, line, numerals, paper, space, track-label, weight-display]
+slots: [label]
+forms: [rule, ornament, labeled]
+sizes: []
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one divider alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one divider alone has no composition to measure (empty space is all leftover around one line)" }
+    - { rule: PA11, reason: "a divider separates parts of a page and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a divider separates parts of a page and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

@@ -1,0 +1,19 @@
+kind: element
+id: video-frame
+name: Video frame
+family: media
+rules: [AP1, AO1, AO3, AR1, RV2, RV3, US3, UR9, UR10, MT5, MR1, MR10, MR13]
+tokens: [action, action-ink, border-w, control-h, corner, cut, dur-1, dur-2, ease-out, ease-spring, elev-1, elev-2, font-text, ink, line, measure, numerals, paper, radius-l, radius-pill, space, surface-1, surface-2, surface-3, weight-display, weight-text]
+slots: [poster-src, video-url, video-type, captions-url, captions-lang, captions-label, play, length, caption-id, caption, fallback]
+forms: [poster]
+sizes: []
+states: [default, hover, focus-visible, pressed, poster, playing]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a frame shows a picture, a film or a screen and is not the page's main action, so a page holding only a frame shows no main action; the main action of a page is its solid button" }
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the scale contrast of the first view as a page; a page that holds one frame alone has one block and at most one small text, so no text or block can stand far above the rest" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one video frame alone has its poster and its caption as the only blocks, and the caption is not meant to lead" }
+    - { rule: UR4, reason: "UR4 is a page rule: it reads the pace of the sections down a page; a page that stacks frames alone (as the family page does) repeats one block of close height and density, which a real page breaks with its own sections" }

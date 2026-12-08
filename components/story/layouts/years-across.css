@@ -1,0 +1,103 @@
+/*
+  story, years across: the heading and the lede over one row of years. On a wide screen the ordered list is seven
+  equal columns, the last the moment planned next on a dashed spine, and each timeline item lays its spine flat
+  across the top of its column, so the seven join into one line read from left to right; the tick stands upright at the start of each year, the year sits under it in the
+  display face, then what happened and a few words. From a tablet down the item keeps its own upright spine and
+  the years run down the page.
+*/
+[data-layout="years-across"] .story-x__frame {
+  display: grid;
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="years-across"] .story-x__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--story-gap);
+  row-gap: var(--lz-space);
+  align-items: end;
+}
+
+[data-layout="years-across"] .story-x__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--story-t3), 3vw, var(--story-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="years-across"] .story-x__lede {
+  grid-column: 8 / -1;
+  max-width: 40ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="years-across"] .story-x__line {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="years-across"] .story-x__moment > [data-element="timeline-item"] > [data-part="when"] {
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--story-t2);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  text-transform: none;
+}
+
+@media (min-width: 64rem) {
+  [data-layout="years-across"] .story-x__line {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  [data-layout="years-across"] .story-x__moment > [data-element="timeline-item"] {
+    inline-size: 100%;
+    block-size: 100%;
+    align-content: start;
+    padding-block: calc(var(--tl-tick) + var(--lz-space)) 0;
+    padding-inline: 0 var(--story-gap);
+  }
+
+  /* The spine laid flat along the top of the column. */
+  [data-layout="years-across"] .story-x__moment > [data-element="timeline-item"]::before {
+    inset-block: calc(var(--tl-tick) / 2 - var(--tl-spine) / 2) auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: var(--tl-spine);
+  }
+
+  [data-layout="years-across"] .story-x__moment > [data-element="timeline-item"][data-state="upcoming"]::before {
+    background-image: repeating-linear-gradient(to right, var(--lz-line) 0 0.3em, transparent 0.3em 0.6em);
+  }
+
+  /* The tick stands upright where the year starts. */
+  [data-layout="years-across"] .story-x__moment > [data-element="timeline-item"]::after {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--tl-tick-h);
+    block-size: var(--tl-tick);
+  }
+
+  [data-layout="years-across"] .story-x__moment > [data-element="timeline-item"][data-state="current"]::after {
+    inline-size: var(--tl-tick-h);
+    block-size: calc(var(--tl-tick) * 1.35);
+  }
+}
+
+@media (max-width: 64rem) {
+  [data-layout="years-across"] .story-x__title,
+  [data-layout="years-across"] .story-x__lede {
+    grid-column: 1 / -1;
+  }
+}

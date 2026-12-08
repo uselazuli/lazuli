@@ -1,0 +1,61 @@
+id: portfolio-index
+name: Portfolio index
+effect: The visitor can say, for the work that matches their need, what each project was, who it was for and what changed after it, before looking at a single picture closely.
+hypothesis: CH29
+rules: [AO1, AO3, AP1, AP4, RV2, TR1, US3, UR9, UR10, CR9, CR10, CR11]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, brief-term, changed-term, p-1-src, p-1-alt, p-1-href, p-1-name, p-1-client, p-1-year, p-1-discipline, p-1-brief, p-1-changed, p-2-src, p-2-alt, p-2-href, p-2-name, p-2-client, p-2-year, p-2-discipline, p-2-brief, p-2-changed, p-3-src, p-3-alt, p-3-href, p-3-name, p-3-client, p-3-year, p-3-discipline, p-3-brief, p-3-changed, p-4-src, p-4-alt, p-4-href, p-4-name, p-4-client, p-4-year, p-4-discipline, p-4-brief, p-4-changed, empty, all-href, all]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a portfolio-index rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a portfolio-index rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column (350 px) holds 45.6 to 46.8 characters, and in Portuguese the brief and the change wrap ragged to 41.7 to 44.3 characters per line over 4 lines and the lede to 43, its last line left out, under the 45-character floor; at 768 and 1440 they keep to 45 to 90, and the English copy is not under the floor" }
+    - { rule: UR3, reason: "UR3 is not a portfolio-index rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Brief and what changed
+    elements: [image-frame, link]
+    variants: []
+  - id: index
+    name: Text index
+    elements: [table, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, widths: [1440, 768], reason: "the text index alone ends inside the first view at 1440 and 768: the table's box holds about six rows, so the band stops above the foot of the view and its bottom row reads 100% empty, against 59 to 75% in the fullest area of the rows above; the spread runs 25 to 41%, under the 50% cutoff; at 390 the band runs past the view and the spread keeps over the cutoff" }
+  - id: lead-case
+    name: The large case first
+    elements: [image-frame, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, widths: [390], reason: "the large-case layout alone fills the phone column with the lead case, its picture and its words: the middle third of the first view reads 20 to 35% empty in every row and the outer thirds 29 to 62%, so the emptiest and fullest areas differ by 39 to 42%, under the 50% cutoff; at 768 and 1440 the spread keeps over the cutoff" }
+  - id: by-discipline
+    name: By discipline
+    elements: [image-frame, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, widths: [768], reason: "the by-discipline layout alone, in the Brut look at 768: the projects fill the middle row of the first view (35 to 50% empty) while its bottom row reads 54 to 70% empty, so the emptiest and fullest areas differ by 42%, under the 50% cutoff; at 390 and 1440, and in the Atelier look, the spread keeps over the cutoff" }
+  - id: filter
+    name: Filter by discipline
+    elements: [filter-chip, image-frame, link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, widths: [390], reason: "the filter layout alone, in the Atelier look at 390: the chips and the first project fill the phone column (27 to 49% empty in the middle third) while the outer thirds keep the ragged ends of the chip row and the lines (41 to 76%), so the emptiest and fullest areas differ by 49%, under the 50% cutoff; at 768 and 1440, and in the Brut look, the spread keeps over the cutoff" }
+  - id: outcomes
+    name: What changed first
+    elements: [link]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: TC5, reason: "the outcomes layout alone sets what changed after each project as the row's lead sentence in the display face, a step over the text, up to the look's measure on the first eight columns: the sentences carry the most characters, so TC5 reads them as the body text, 28.43px in the Atelier look, over the 25px ceiling, at 1440, 768 and 390; the Brut look keeps them at 25px or under" }
+        - { rule: UR2, widths: [1440, 768], reason: "the outcomes layout alone fills the first view with even rows: each lead sentence runs across the first eight columns and its project sits against it on the last four, so at 1440 the rows of the list read 52 to 76% empty and the heading's row 73 to 90%, a spread of 32 to 37%, and in the Brut look at 768 the rows read 37 to 86% empty, a spread of 49%, under the 50% cutoff; at 390, and in the Atelier look at 768, the spread keeps over the cutoff" }

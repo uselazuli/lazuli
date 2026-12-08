@@ -1,0 +1,69 @@
+/* Quote. The words in the display face, one step up the scale, with the opening mark of the page's language hung in
+   the margin so the text keeps its edge, the mark in the action pulled toward the ink. The source sits under a rule
+   of the border weight that runs only as wide as the name: the name in weight, the role under it in a quieter ink.
+   Sizes s, m, l step the words along the type scale of the look. */
+[data-element="quote"] {
+  --quote-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  display: grid;
+  row-gap: calc(var(--lz-space) * 1);
+  box-sizing: border-box;
+  max-inline-size: calc(var(--lz-measure) + var(--quote-size) * 0.45);
+  margin: 0;
+  padding-inline-start: calc(var(--quote-size) * 0.45);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="quote"][data-size="s"] {
+  --quote-size: calc(1rem * var(--lz-scale));
+}
+[data-element="quote"][data-size="l"] {
+  --quote-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+}
+[data-element="quote"] > [data-part="text"] {
+  margin: 0;
+  quotes: auto;
+}
+[data-element="quote"] > [data-part="text"] > p {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--quote-size);
+  font-weight: clamp(300, var(--lz-weight-display), 500);
+  line-height: 1.35;
+  letter-spacing: var(--lz-track-display);
+  text-indent: -0.45em;
+  text-wrap: pretty;
+}
+/* The pull form: the opening mark hung in the margin. */
+[data-element="quote"][data-form="pull"] > [data-part="text"] > p::before {
+  content: open-quote;
+  display: inline-block;
+  inline-size: 0.45em;
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+  text-indent: 0;
+}
+[data-element="quote"] > [data-part="text"] > p::after {
+  content: close-quote;
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+}
+[data-element="quote"] > [data-part="source"] {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.15);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+[data-element="quote"] [data-part="name"] {
+  padding-block-start: calc(var(--lz-space) * 0.6);
+  border-block-start: max(2px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="quote"] [data-part="role"] {
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+}

@@ -1,0 +1,168 @@
+/*
+  team, lead: the heading and the lede across the top; under them the lead's tall portrait in the first four of
+  twelve columns, her own words beside it as the pull quote (one line in the display face a step under the heading,
+  the reason under it at the text size, her name and role as its source) and what she does under it; and in the last
+  four columns, under a label on a heavy rule, the people she works with, each a small portrait, the name, the role
+  and one line. On a tablet the people run under the lead in two
+  columns; on a phone everything is one column, the portrait at the width of the text.
+*/
+[data-layout="lead"] .team-lead__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--team-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="lead"] .team-lead__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="lead"] .team-lead__title {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--team-t3), 3vw, var(--team-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="lead"] .team-lead__lede {
+  max-width: 52ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="lead"] .team-lead__portrait {
+  grid-column: 1 / 5;
+  align-self: start;
+  min-width: 0;
+}
+
+[data-layout="lead"] .team-lead__card {
+  grid-column: 5 / 9;
+  display: grid;
+  align-content: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+/* The reason behind her words, the quote's second paragraph, in the text face at the text size under the line it
+   explains; the quote marks stay with her line. */
+[data-layout="lead"] [data-element="quote"] > [data-part="text"] > .team-lead__why {
+  margin-block-start: calc(0.75 * var(--lz-space));
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-indent: 0;
+}
+
+[data-layout="lead"] [data-element="quote"] > [data-part="text"] > .team-lead__why::before,
+[data-layout="lead"] [data-element="quote"] > [data-part="text"] > .team-lead__why::after {
+  content: none;
+}
+
+[data-layout="lead"] .team-lead__pname {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="lead"] .team-lead__prole {
+  color: var(--team-quiet);
+}
+
+[data-layout="lead"] .team-lead__does {
+  max-width: 44ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="lead"] .team-lead__with {
+  grid-column: 9 / -1;
+  min-width: 0;
+}
+
+[data-layout="lead"] .team-lead__label {
+  margin: 0 0 var(--lz-space);
+  padding-bottom: calc(0.5 * var(--lz-space));
+  border-bottom: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  color: var(--team-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="lead"] .team-lead__people {
+  display: grid;
+  row-gap: var(--lz-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="lead"] .team-lead__person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(0.75 * var(--lz-space));
+  align-items: start;
+}
+
+[data-layout="lead"] .team-lead__person > [data-element="avatar"] {
+  grid-row: 1 / span 2;
+}
+
+[data-layout="lead"] .team-lead__pid {
+  margin: 0;
+}
+
+[data-layout="lead"] .team-lead__pdoes {
+  grid-column: 2;
+  margin: calc(0.125 * var(--lz-space)) 0 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="lead"] .team-lead__head {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="lead"] .team-lead__portrait {
+    grid-column: 1 / 6;
+  }
+
+  [data-layout="lead"] .team-lead__card {
+    grid-column: 6 / -1;
+  }
+
+  [data-layout="lead"] .team-lead__with {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="lead"] .team-lead__people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--team-gap);
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="lead"] .team-lead__portrait,
+  [data-layout="lead"] .team-lead__card {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="lead"] .team-lead__portrait {
+    max-inline-size: 20rem;
+  }
+
+  [data-layout="lead"] .team-lead__people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>Drawing of the Weir Lane room in the evening, with laid tables in front of a long window onto the river</title>
+<rect width="1200" height="900" fill="#3b3a46"/>
+<rect x="80" y="120" width="1040" height="420" fill="#25365a"/>
+<rect x="80" y="400" width="1040" height="140" fill="#3a6f86"/>
+<path d="M80 420 Q300 400 520 430 T1120 420" fill="none" stroke="#8cc3cf" stroke-width="6"/>
+<path d="M80 470 Q360 450 640 480 T1120 470" fill="none" stroke="#8cc3cf" stroke-width="4"/>
+<path d="M80 400 L240 330 L400 380 L560 300 L760 370 L940 320 L1120 380 V400 Z" fill="#1e2a40"/>
+<circle cx="900" cy="210" r="34" fill="#f3e2a8"/>
+<g fill="#4a4856"><rect x="420" y="120" width="20" height="420"/><rect x="760" y="120" width="20" height="420"/></g>
+<rect y="540" width="1200" height="360" fill="#6b4a36"/>
+<g fill="#f3b04a"><circle cx="300" cy="60" r="20"/><circle cx="600" cy="60" r="20"/><circle cx="900" cy="60" r="20"/></g>
+<g stroke="#2a2a32" stroke-width="4"><line x1="300" y1="0" x2="300" y2="40"/><line x1="600" y1="0" x2="600" y2="40"/><line x1="900" y1="0" x2="900" y2="40"/></g>
+<g fill="#f2ede4"><rect x="140" y="600" width="300" height="40" rx="6"/><rect x="760" y="600" width="300" height="40" rx="6"/><rect x="420" y="700" width="360" height="44" rx="6"/></g>
+<g fill="#4b3326"><rect x="160" y="640" width="16" height="150"/><rect x="404" y="640" width="16" height="150"/><rect x="780" y="640" width="16" height="150"/><rect x="1024" y="640" width="16" height="150"/><rect x="440" y="744" width="16" height="156"/><rect x="744" y="744" width="16" height="156"/></g>
+<g fill="#f3b04a"><rect x="284" y="572" width="12" height="28"/><rect x="904" y="572" width="12" height="28"/><rect x="594" y="670" width="12" height="30"/></g>
+<g fill="#2f6f68"><ellipse cx="210" cy="600" rx="34" ry="8"/><ellipse cx="370" cy="600" rx="34" ry="8"/><ellipse cx="830" cy="600" rx="34" ry="8"/><ellipse cx="990" cy="600" rx="34" ry="8"/><ellipse cx="500" cy="700" rx="36" ry="8"/><ellipse cx="700" cy="700" rx="36" ry="8"/></g>
+</svg>

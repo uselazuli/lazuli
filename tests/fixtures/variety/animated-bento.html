@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bento page</title>
+<style>
+  body { margin: 0; background: #ffffff; color: #1c1c1c; font-family: Arial, sans-serif; }
+  section { padding: 64px 80px; }
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 160px; gap: 16px; }
+  .cell { padding: 16px; background: #f2f2f2; }
+  .cell.big { grid-column: span 2; grid-row: span 2; }
+  .orb { width: 24px; height: 24px; background: #23399a; }
+  .spin { animation: spin 3s linear infinite; }
+  .pulse { animation: pulse 2s ease-in-out infinite; }
+  .float { animation: float 4s ease-in-out infinite; }
+  .blink { animation: blink 1.5s steps(2) infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 50% { transform: scale(1.2); } }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  @keyframes blink { 50% { opacity: 0.4; } }
+</style>
+</head>
+<body>
+  <section>
+    <h1>One app for the allotment</h1>
+    <div class="bento">
+      <div class="cell big"><div class="orb spin"></div><p>Plots</p></div>
+      <div class="cell"><div class="orb pulse"></div><p>Water</p></div>
+      <div class="cell"><div class="orb float"></div><p>Seeds</p></div>
+      <div class="cell"><div class="orb blink"></div><p>Tools</p></div>
+      <div class="cell"><p>Notes</p></div>
+    </div>
+  </section>
+</body>
+</html>

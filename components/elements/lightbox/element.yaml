@@ -1,0 +1,20 @@
+kind: element
+id: lightbox
+name: Lightbox
+family: overlays
+rules: [AO1, AO2, AO3, RV2, US3, UR9, UR10, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, font-text, ink, inset, line, measure, numerals, paper, radius-m, radius-s, space, surface-1, surface-2, surface-3, track-label, weight-display, weight-text]
+slots: [label, viewer, dialog-id, src-1, alt-1, caption-1, src-2, alt-2, caption-2, src-3, alt-3, caption-3, counter, previous, next, close]
+forms: [grid]
+sizes: []
+states: [default, hover, focus-visible, pressed, open, closed, current]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "One set of thumbnails shows content and opens an overlay, it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "One set of thumbnails shows content and opens an overlay, it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: CR2, reason: "each thumbnail is a link named by its picture's text alternative, which says what the photo shows (WCAG 1.1.1); cutting it to five words would leave the picture undescribed" }
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one set of thumbnails alone has no composition to measure (scale contrast)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one set of thumbnails alone has no composition to measure (no block can lead when its own parts are the only blocks)" }

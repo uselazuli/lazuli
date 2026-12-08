@@ -1,0 +1,125 @@
+/*
+  proof, numbers row: the headline over the left half, then four figures across the whole frame, each on the stat
+  element's ruler, so the row reads as one measured line; under each figure its source, in the quieter ink, set
+  close so the two read as one entry. A thick rule of the line closes the row and the method sits under it on the
+  right. Two by two on a tablet, one under the other on a phone. Type steps on the look's scale.
+*/
+section[data-piece="proof"][data-layout="numbers-row"] {
+  --num-t1: calc(1rem * var(--lz-scale));
+  --num-t2: calc(var(--num-t1) * var(--lz-scale));
+  --num-t3: calc(var(--num-t2) * var(--lz-scale));
+  --num-t4: calc(var(--num-t3) * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="numbers-row"] .proof-numbers__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="numbers-row"] .proof-numbers__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--num-t3), 4vw, var(--num-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="numbers-row"] .proof-numbers__row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  column-gap: inherit;
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: calc(2 * var(--lz-border-w)) solid var(--lz-line);
+}
+
+/* Each entry takes four rows of the row (label, figure, change, source) through subgrids, so the parts of all four
+   figures line up across the row whatever wraps. */
+[data-layout="numbers-row"] .proof-numbers__item {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  padding-bottom: calc(2 * var(--lz-space));
+}
+
+[data-layout="numbers-row"] .proof-numbers__item [data-element="stat"] {
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: end;
+  max-width: none;
+}
+
+[data-layout="numbers-row"] .proof-numbers__item [data-element="stat"] > [data-part="label"] {
+  align-self: start;
+}
+
+[data-layout="numbers-row"] .proof-numbers__source {
+  align-self: start;
+  max-width: 32ch;
+  margin: 0;
+  padding-top: calc(0.625 * var(--lz-space));
+  border-top: var(--lz-border-w) dotted var(--lz-line);
+  color: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="numbers-row"] .proof-numbers__method {
+  grid-column: 7 / -1;
+  max-width: 50ch;
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="numbers-row"] .proof-numbers__title,
+  [data-layout="numbers-row"] .proof-numbers__method {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="numbers-row"] .proof-numbers__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-layout="numbers-row"] .proof-numbers__item:nth-child(-n + 2) {
+    border-bottom: var(--lz-border-w) solid var(--lz-line);
+  }
+
+  [data-layout="numbers-row"] .proof-numbers__item:nth-child(n + 3) {
+    padding-top: calc(1.5 * var(--lz-space));
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="numbers-row"] .proof-numbers__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="numbers-row"] .proof-numbers__item,
+  [data-layout="numbers-row"] .proof-numbers__item:nth-child(-n + 2),
+  [data-layout="numbers-row"] .proof-numbers__item:nth-child(n + 3) {
+    padding-top: 0;
+    border-bottom: 0;
+  }
+}

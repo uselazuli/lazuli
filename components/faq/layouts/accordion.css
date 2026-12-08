@@ -1,0 +1,73 @@
+/*
+  faq, accordion: the heading and the lede stand on the first four of twelve columns, at the top; the ruled
+  accordion takes the last seven, its questions in the display face, the first open at rest, each answer hanging off
+  the thick ink guide at the look's measure. Under the group, the way to the front desk in one sentence, with its
+  number and the written question as links. On a tablet and a phone the heading stands over the questions.
+*/
+[data-layout="accordion"] .faq-acc__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--faq-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="accordion"] .faq-acc__head {
+  grid-column: 1 / 5;
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="accordion"] .faq-acc__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--faq-t2), 2.6vw, var(--faq-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="accordion"] .faq-acc__lede {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+[data-layout="accordion"] .faq-acc__body {
+  grid-column: 6 / -1;
+  display: grid;
+  row-gap: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="accordion"] .faq-acc__body [data-element="accordion"] {
+  max-inline-size: none;
+}
+
+[data-layout="accordion"] .faq-acc__ask {
+  max-width: 56ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="accordion"] .faq-acc__ask-lead {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="accordion"] .faq-acc__head,
+  [data-layout="accordion"] .faq-acc__body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="accordion"] .faq-acc__lede {
+    font-size: 1rem;
+  }
+}

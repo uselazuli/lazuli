@@ -1,0 +1,118 @@
+# Synthetic copy for every slot of the comparison section, shown by lazuli show-catalog: a workshop that draught-proofs
+# old sash windows, against the usual way of replacing them. ours and usual name the two sides; each question qN has an
+# answer for both, says which comes out ahead in words (qN-verdict) and names the same side for the CSS (qN-ahead:
+# ours, usual or even). own-cost names what the brand's option costs the buyer; source says where the figures come
+# from.
+headline: Keep your sash windows and stop the draught
+lede: Most people are told to replace old sashes. Here is how draught-proofing the ones you have compares, including where it loses.
+ours: Draught-proofing
+usual: New double glazing
+q1: What it costs
+q1-ours: £240 a window, fitted in a day with no plaster dust.
+q1-usual: £1,100 to £1,600 a window, with new frames and sills.
+q1-verdict: Draught-proofing costs a fifth as much
+q1-ahead: ours
+q2: How warm the room gets
+q2-ours: The draught stops, but the single glass still lets heat out.
+q2-usual: Warmer. Two panes keep in about twice the heat of one.
+q2-verdict: New double glazing is warmer
+q2-ahead: usual
+q3: What you keep
+q3-ours: Your own frames and the old glass, ripples and all.
+q3-usual: New frames made to look like the old ones.
+q3-verdict: Draught-proofing keeps the house as built
+q3-ahead: ours
+q4: How long it lasts
+q4-ours: The brushes and beads last 15 to 20 years.
+q4-usual: The sealed panes last 20 to 25 years before they mist.
+q4-verdict: New double glazing lasts a little longer
+q4-ahead: usual
+q5: In a conservation area
+q5-ours: No planning permission needed.
+q5-usual: Permission is often needed and sometimes refused.
+q5-verdict: Draught-proofing needs no permission
+q5-ahead: ours
+own-cost-label: "Where we lose:"
+own-cost: if the warmest room you can get matters most, new double glazing beats us, and we will say so at the survey.
+action: Book a free survey
+action-href: "#survey"
+source: Prices from our 2027 list for a standard sash 1.2 metres tall; heat and life figures from the makers' data sheets.
+# The feature table: three options in columns and seven questions in rows, read as a table, and table-cost names
+# what the brand's options cost the buyer.
+table-title: Three ways to a warmer sash window
+table-lede: We fit the first two. The third is what most window firms will sell you, so it is here as well.
+caption: Draught-proofing, secondary glazing and new double glazing for one sash window
+col-question: For one window
+opt-1: Draught-proofing
+opt-2: Secondary glazing
+opt-3: New double glazing
+row-1: Cost
+row-1-a: £240
+row-1-b: £520
+row-1-c: £1,100 to £1,600
+row-2: Heat kept in
+row-2-a: Draughts stop
+row-2-b: About twice as much
+row-2-c: About twice as much
+row-3: Street noise
+row-3-a: A little quieter
+row-3-b: Much quieter
+row-3-c: Quieter
+row-4: Your old glass
+row-4-a: Kept
+row-4-b: Kept, a pane behind it
+row-4-c: Replaced
+row-5: Fitting time
+row-5-a: Half a day
+row-5-b: One day
+row-5-c: Two days and making good
+row-6: Lasts
+row-6-a: 15 to 20 years
+row-6-b: 20 years or more
+row-6-c: 20 to 25 years
+row-7: Planning permission
+row-7-a: Not needed
+row-7-b: Not needed
+row-7-c: Often needed
+table-cost: draught-proofing alone leaves single glass in the frame, and secondary glazing adds a second pane to open each time you open the window.
+# Before and after: two heat-camera drawings of one window (synthetic, drawn for the kit), the compare slider's words
+# (pair-value is where the seam starts, from 0 to 100; pair-format is how its script says it), three readings with
+# how each changed, their source, and what the work does not change.
+pair-title: The same window, the winter before and after
+pair-lede: We filmed this sash with a heat camera in January, before the work and a year later on a night as cold.
+pair-label: Heat lost through the sash, before and after draught-proofing
+before: Before
+after: After
+before-src: catalog/cmp-before.svg
+before-alt: A heat picture of a sash window with bright orange streaks of warm air leaking at the meeting rail and along both sides of the frame
+after-src: catalog/cmp-after.svg
+after-alt: The same window after draught-proofing, the frame an even cool blue with only the glass itself a little warmer
+pair-value: "50"
+pair-value-text: "50% before, 50% after"
+pair-format: "{before}% before, {after}% after"
+reading-1: Air through the gaps
+reading-1-change: down from 14 to 2 litres a second
+reading-2: Room at seven in the morning
+reading-2-change: up from 14 to 17 degrees
+reading-3: Heating on each day
+reading-3-change: down from 9 to 7 hours
+pair-source: Readings taken by us in a terraced house in Bath, January 2026 and January 2027, on nights of minus two degrees.
+pair-cost-label: "What it does not change:"
+pair-cost: the glass is still single, so the pane itself stays cold to the touch.
+# Two options side by side: two of the brand's services, each with its price, what it does, what it costs the buyer
+# beyond the price (cost-term) and who it suits (suits-term).
+options-title: Two ways to keep your sashes
+options-lede: Both keep the windows you have. They differ in what they cost and in what they ask of you after.
+option-1: Draught-proofing
+option-1-price: £240 a window
+option-1-does: Brushes and beads routed into the sashes stop the draught, and the windows slide freely again.
+option-1-cost: The glass stays single, so the room is cooler than with a second pane.
+option-1-suits: Rooms you heat now and then, and anyone who wants the old glass untouched.
+option-2: Secondary glazing
+option-2-price: £520 a window
+option-2-does: A slim second window fitted inside the old one keeps in heat and most of the street noise.
+option-2-cost: A second pane to slide open each time you open the window, and a frame you can see from inside.
+option-2-suits: Bedrooms on a busy road, and rooms you heat all day.
+cost-term: What it costs you
+suits-term: Who it suits
+options-note: At the survey we look at each window and tell you which one it needs. Many houses have some of each.

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Lucia in a garden cardigan pouring tea from a moss green Brewer at her kitchen table, with the garden in the window behind her</title>
+<rect width="480" height="600" fill="#ece5d6"/>
+<rect x="40" y="50" width="400" height="230" fill="#9fc28a"/>
+<path d="M40 210 Q140 170 240 200 T440 190 V280 H40 Z" fill="#6f9a5a"/>
+<rect x="232" y="50" width="16" height="230" fill="#ece5d6"/>
+<path d="M90 600 L102 420 Q114 340 190 330 L272 330 Q346 340 356 420 L368 600 Z" fill="#a0583c"/>
+<rect x="212" y="276" width="38" height="64" rx="12" fill="#d6a184"/>
+<ellipse cx="231" cy="226" rx="62" ry="72" fill="#d6a184"/>
+<path d="M166 240 Q152 140 232 136 Q314 138 298 236 Q290 186 234 178 Q182 182 174 250 Z" fill="#c9c6c2"/>
+<rect y="490" width="480" height="110" fill="#a77b4f"/>
+<g transform="translate(170 450) rotate(22) scale(0.4)"><path d="M-140 -50 Q-240 -60 -232 20 Q-224 92 -128 64" fill="none" stroke="#5f7d4a" stroke-width="26" stroke-linecap="round"/><path d="M118 -20 Q190 -36 214 -112 L238 -118 Q232 -14 142 44 Z" fill="#5f7d4a"/><ellipse rx="152" ry="122" fill="#5f7d4a"/><path d="M-148 30 Q0 140 148 30 Q120 122 0 122 Q-120 122 -148 30 Z" fill="#4b6639"/><ellipse cy="-110" rx="82" ry="18" fill="#4b6639"/><circle cy="-136" r="18" fill="#5f7d4a"/></g>
+<path d="M260 432 Q276 460 278 496" fill="none" stroke="#b5722f" stroke-width="6" stroke-linecap="round"/>
+<path d="M244 496 H320 L312 540 Q282 552 252 540 Z" fill="#f8f5ee"/>
+</svg>

@@ -1,0 +1,137 @@
+/* Icon button. A square from the control height, the corner of the look, an icon drawn for the kit. Its name is
+   aria-label, and the same name shows as a small tip under it on hover and on keyboard focus, so nobody has to
+   guess the icon. Press and release move like the button: quick down, a spring back. */
+[data-element="icon-button"] {
+  --icon-button-h: var(--lz-control-h);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--icon-button-h);
+  block-size: var(--icon-button-h);
+  margin: 0;
+  padding: 0;
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="icon-button"] > [data-part="icon"] {
+  inline-size: calc(var(--icon-button-h) * 0.5);
+  block-size: calc(var(--icon-button-h) * 0.5);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="icon-button"][data-size="s"] {
+  --icon-button-h: calc(var(--lz-control-h) * 0.8);
+}
+[data-element="icon-button"][data-size="l"] {
+  --icon-button-h: calc(var(--lz-control-h) * 1.2);
+}
+
+/* The tip: the accessible name, shown after a short wait on hover, at once on keyboard focus (WCAG 1.4.13). It is
+   hoverable: its clear top border bridges the gap to the button, so the pointer can move onto it and it stays.
+   It is dismissible: Escape hides it (icon-button.js sets data-tip="hidden" until the pointer leaves or focus
+   moves). It is persistent: it stays while hover or focus does. */
+[data-element="icon-button"]::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.5);
+  border-block-start: calc(var(--lz-space) * 0.375) solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--lz-radius-s);
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  /* Hidden, not only clear, so the unseen tip never takes the pointer while a hover waits to show it. */
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    visibility var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="icon-button"]:hover:not(:disabled, [aria-disabled="true"])::after {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: var(--lz-dur-2);
+}
+[data-element="icon-button"]:focus-visible::after {
+  visibility: visible;
+  opacity: 1;
+}
+[data-element="icon-button"][data-tip="hidden"]:is(:hover, :focus-visible)::after {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* soft: a surface step from the ground. */
+[data-element="icon-button"][data-form="soft"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+}
+[data-element="icon-button"][data-form="soft"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 8%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="icon-button"]:active:not(:disabled, [aria-disabled="true"]) > [data-part="icon"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="icon-button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* Disabled: no surface, a dashed line, the icon at 45%. */
+[data-element="icon-button"]:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel, and the clip runs on below the
+   button so the tip still shows; the focus ring is drawn just inside the edge, where the clip keeps it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="icon-button"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, calc(100% + 100vw) 100%, calc(100% + 100vw) calc(100% + 100vh), -100vw calc(100% + 100vh), -100vw 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="icon-button"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the icon and the tip snap; nothing slides. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="icon-button"],
+  [data-element="icon-button"]::after,
+  [data-element="icon-button"] > [data-part="icon"] {
+    transition: none !important;
+  }
+}

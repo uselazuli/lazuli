@@ -1,0 +1,27 @@
+# STUB RULES for scripts/run-measurer.mjs and tests/measure-piece.test.mjs. Not kit data: they point at the
+# four piece measure ids without the kit (the kit's GR6 to GR9 rules carry the
+# hypothesis ids). The piece checks compare by exact match, so no rule carries a threshold.
+- id: STUB-P1
+  name: Stub piece fits its canvas
+  area: graphic
+  measure: piece.fit
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-P2
+  name: Stub Brand colors only
+  area: graphic
+  measure: piece.palette
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-P3
+  name: Stub Brand fonts only
+  area: graphic
+  measure: piece.fonts
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-P4
+  name: Stub Brand symbol shown
+  area: graphic
+  measure: piece.symbol
+  origin: hypothesis
+  status: hypothesis

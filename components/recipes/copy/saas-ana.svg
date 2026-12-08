@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Ana, a plumber in navy overalls, holding a length of copper pipe and her phone beside the open door of her van</title>
+<rect width="480" height="600" fill="#cdd8de"/>
+<rect x="300" y="90" width="180" height="420" fill="#f4f4f0"/>
+<rect x="318" y="120" width="140" height="110" rx="8" fill="#7d93a8"/>
+<rect x="300" y="300" width="180" height="22" fill="#23395b"/>
+<rect y="500" width="480" height="100" fill="#8d969c"/>
+<path d="M80 600 L92 420 Q104 340 180 330 L262 330 Q336 340 346 420 L358 600 Z" fill="#23395b"/>
+<rect x="160" y="330" width="22" height="140" fill="#1a2c47"/><rect x="258" y="330" width="22" height="140" fill="#1a2c47"/>
+<rect x="196" y="380" width="48" height="36" rx="4" fill="#1a2c47"/>
+<rect x="202" y="276" width="36" height="62" rx="12" fill="#a86b4b"/>
+<ellipse cx="220" cy="226" rx="60" ry="70" fill="#a86b4b"/>
+<path d="M158 230 Q150 142 222 140 Q292 142 284 226 Q276 180 222 176 Q172 180 166 236 Z" fill="#2a1a14"/>
+<circle cx="222" cy="134" r="26" fill="#2a1a14"/>
+<rect x="40" y="250" width="22" height="300" rx="10" fill="#c77b3f" transform="rotate(-18 51 400)"/>
+<rect x="326" y="400" width="40" height="70" rx="8" fill="#1d1f24"/>
+<rect x="332" y="408" width="28" height="50" rx="3" fill="#9ed1c4"/>
+</svg>

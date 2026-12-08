@@ -1,0 +1,12 @@
+# Synthetic copy for the slots of the tool call, shown by lazuli show-catalog. action says in plain words what the
+# assistant did, and tool is the name of the tool it used; tone is the badge tone of the status (success when done,
+# note while running, alert when it failed) and status says the same in a word, so the state never rests on the mark.
+# input-label and input are what was asked of the tool; output-label and output are what came back.
+action: Checked stock for your brake pads
+tool: parts.lookup
+tone: success
+status: Done
+input-label: Asked for
+input: Disc brake pads for a 2021 gravel bike with 160 mm rotors
+output-label: Found
+output: 4 sets in stock at the workshop, $34 a set, fitted the same day

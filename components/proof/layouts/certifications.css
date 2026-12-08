@@ -1,0 +1,141 @@
+/*
+  proof, certifications: the headline and its note on one line, then the certificates side by side as sheets of the
+  first surface step, each with its short code stamped in a ring of the line in its top corner, the way a seal sits
+  on paper. The details are the definition list (number, valid until, scope), the last line the link to the issuer's
+  register, so every claim can be checked where it was made. One under the other on a phone. Type steps on the
+  look's scale.
+*/
+section[data-piece="proof"][data-layout="certifications"] {
+  --cert-t1: calc(1rem * var(--lz-scale));
+  --cert-t2: calc(var(--cert-t1) * var(--lz-scale));
+  --cert-t3: calc(var(--cert-t2) * var(--lz-scale));
+  --cert-t4: calc(var(--cert-t3) * var(--lz-scale));
+  --cert-stamp: calc(4.5 * var(--lz-space));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="certifications"] .proof-certs__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="certifications"] .proof-certs__title {
+  grid-column: 1 / 7;
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cert-t3), 4vw, var(--cert-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="certifications"] .proof-certs__note {
+  grid-column: 8 / -1;
+  align-self: end;
+  max-width: 42ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="certifications"] .proof-certs__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: inherit;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="certifications"] .proof-certs__cert {
+  line-height: 1.5;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding: calc(2 * var(--lz-space)) clamp(var(--lz-space), 2vw, calc(1.75 * var(--lz-space))) calc(1.75 * var(--lz-space));
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-1);
+}
+
+/* The stamp: the short code in a ring, set over the top corner of the sheet. */
+[data-layout="certifications"] .proof-certs__stamp {
+  position: absolute;
+  top: calc(-0.5 * var(--cert-stamp));
+  inset-inline-end: var(--lz-space);
+  display: grid;
+  place-items: center;
+  width: var(--cert-stamp);
+  height: var(--cert-stamp);
+  margin: 0;
+  border: max(3px, calc(3 * var(--lz-border-w))) double var(--lz-ink);
+  border-radius: 50%;
+  background: var(--lz-paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-label);
+  text-align: center;
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="certifications"] .proof-certs__name {
+  max-width: calc(100% - var(--cert-stamp));
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cert-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="certifications"] .proof-certs__issuer {
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-surface-1));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="certifications"] .proof-certs__cert [data-element="definition-list"] {
+  align-self: start;
+  width: 100%;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="certifications"] .proof-certs__title,
+  [data-layout="certifications"] .proof-certs__note {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="certifications"] .proof-certs__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: calc(3.5 * var(--lz-space));
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="certifications"] .proof-certs__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

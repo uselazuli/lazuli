@@ -1,0 +1,136 @@
+/*
+  features, ruled list: the headline over the left half and the lede beside it, then one full-width line per feature
+  between rules of the line: the name in the display face on the left third, what it does in the middle, and the
+  moment a person meets it on the right in the quieter ink. The first line, the lead feature, sits under a thick ink
+  rule and its name one step larger, so the list opens on it. Two columns on a tablet (the moment under what it
+  does), one on a phone.
+*/
+[data-layout="ruled-list"] .features-rules__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="ruled-list"] .features-rules__title {
+  color: var(--ft-head);
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ft-t3), 4.6vw, var(--ft-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="ruled-list"] .features-rules__lede {
+  grid-column: 9 / -1;
+  align-self: end;
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--ft-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="ruled-list"] .features-rules__list {
+  grid-column: 1 / -1;
+  margin: clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space))) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(3 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="ruled-list"] .features-rules__row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  column-gap: var(--ft-gap);
+  align-items: baseline;
+  padding-block: clamp(var(--lz-space), 2vw, calc(1.75 * var(--lz-space)));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="ruled-list"] .features-rules__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ft-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="ruled-list"] .features-rules__row:first-child .features-rules__name {
+  font-size: var(--ft-t3);
+}
+
+[data-layout="ruled-list"] .features-rules__does {
+  max-width: var(--lz-measure);
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="ruled-list"] .features-rules__when {
+  margin: 0;
+  color: var(--ft-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="ruled-list"] .features-rules__title,
+  [data-layout="ruled-list"] .features-rules__lede {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="ruled-list"] .features-rules__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: calc(0.5 * var(--lz-space));
+  }
+
+  [data-layout="ruled-list"] .features-rules__when {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="ruled-list"] .features-rules__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="ruled-list"] .features-rules__when {
+    grid-column: 1;
+  }
+}
+
+/* The one action of the band is a control at its own size; the headline leads the band by its type size. */
+[data-layout="ruled-list"] .features-rules__act {
+  grid-column: 9 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="ruled-list"] .features-rules__act {
+    grid-column: 1 / -1;
+  }
+}
+
+/* On a phone the headline holds a step over the rows, so the band keeps its scale contrast on a narrow screen. */
+@media (max-width: 40rem) {
+  [data-layout="ruled-list"] .features-rules__title {
+    font-size: clamp(var(--ft-t3), 9vw, var(--ft-t4));
+  }
+}

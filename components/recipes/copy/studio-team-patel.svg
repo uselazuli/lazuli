@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Dev Patel, the studio manager, with black hair and glasses, in a white shirt</title>
+<rect width="480" height="480" fill="#e6e1ec"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#f4f4f0"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#a86b4b"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#a86b4b"/>
+<path d="M160 196 Q158 108 240 106 Q322 108 320 196 Q300 140 240 140 Q180 140 160 196 Z" fill="#1d1a1a"/><g fill="none" stroke="#22262b" stroke-width="6"><rect x="186" y="198" width="44" height="30" rx="8"/><rect x="250" y="198" width="44" height="30" rx="8"/><line x1="230" y1="210" x2="250" y2="210"/></g><path d="M210 312 L240 350 L270 312 Z" fill="#d9dde2"/>
+</svg>

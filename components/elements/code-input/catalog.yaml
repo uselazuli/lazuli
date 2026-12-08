@@ -1,0 +1,10 @@
+# Synthetic copy for the slots of the code input, shown by lazuli show-catalog. label names the field; field-id and
+# message-id are the ids of the input and of its field message, one pair per field on a page; help says where the
+# code was sent; error replaces help when the code is short, and names the fix; length is the number of digits of the
+# code, from 4 to 8 (it sets the cells shown, the input's maxlength and its pattern).
+label: Confirmation code
+field-id: booking-code
+message-id: booking-code-message
+help: Enter the 6-digit code we texted to your phone.
+error: Enter all 6 digits of the code we texted you.
+length: "6"

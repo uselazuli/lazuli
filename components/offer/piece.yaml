@@ -1,0 +1,66 @@
+id: offer
+name: Offer
+effect: The visitor sees what they pay, what they get and which option the brand recommends, without hunting.
+hypothesis: CH3
+rules: [RV9, UR3, TC3, CR13, XF4, CR1, CR2, AO3, RV2]
+tokens: [ink, paper, action, action-ink, font-display, font-text, border-w, line, numerals, radius-s, space, track-display, weight-display, weight-text, scale, surface-1, surface-2, radius-m, elev-1]
+slots: [eyebrow, headline, plan-2-why, plan-2-name, plan-2-price, plan-2-old-price, was-label, plan-2-discount, plan-2-item-1, plan-2-item-2, plan-2-item-3, plan-2-item-4, plan-2-action-label, plan-2-action-href, plan-1-name, plan-1-price, plan-1-covers, plan-1-action-label, plan-1-action-href, plan-3-name, plan-3-price, plan-3-covers, plan-3-action-label, plan-3-action-href, tiers-eyebrow, tiers-headline, tier-1-name, currency, tier-1-price, per-visit, tier-1-adds, tier-1-action-href, tier-1-action-label, tier-2-name, tier-2-price, tier-2-plus, tier-2-adds, tier-2-action-href, tier-2-action-label, tier-lead, tier-3-name, tier-3-price, tier-3-plus, tier-3-adds, tier-3-action-href, tier-3-action-label, tier-4-name, tier-4-price, tier-4-plus, tier-4-adds, tier-4-action-href, tier-4-action-label, year-eyebrow, year-headline, year-price, per-year, year-terms, year-action-href, year-action-label, year-visits-label, visit-1-month, visit-1-what, visit-2-month, visit-2-what, visit-3-month, visit-3-what, visit-4-month, visit-4-what, compare-eyebrow, compare-headline, compare-caption-id, compare-caption, compare-col-work, compare-lead, compare-row-1, included, compare-row-2, compare-row-3, not-included, compare-row-4, compare-row-5, compare-row-6, compare-price-row, usage-eyebrow, usage-headline, usage-rate, usage-rate-amount, usage-total-label, usage-format, usage-unit, usage-min, usage-max, usage-value, usage-field-id, usage-label, usage-value-text, usage-name, usage-step, usage-tick-1, usage-tick-2, usage-tick-3, usage-tick-4, usage-tick-5, usage-covers-1, usage-covers-2, usage-covers-3, usage-action-href, usage-action-label, period-eyebrow, period-headline, period-legend, period-name, period-monthly, period-yearly, period-note, period-lead, plan-a-name, plan-a-covers, plan-a-monthly, per-month, plan-a-yearly, plan-a-action-href, plan-a-action-label, plan-b-name, plan-b-covers, plan-b-monthly, plan-b-yearly, plan-b-action-href, plan-b-action-label, request-eyebrow, request-headline, request-lede, request-action-href, request-action-label, request-call-href, request-call, request-steps-label, request-step-1, request-step-2, request-step-3, request-recent-label, request-build-1, request-cost-1, request-build-2, request-cost-2, request-build-3, request-cost-3, request-build-4, request-cost-4, request-build-5, request-cost-5, request-source, bundle-eyebrow, bundle-headline, bundle-lede, bundle-items-label, bundle-item-1, bundle-cost-1, bundle-item-2, bundle-cost-2, bundle-item-3, bundle-cost-3, bundle-item-4, bundle-cost-4, bundle-item-5, bundle-cost-5, bundle-price, bundle-period, bundle-saving, bundle-action-href, bundle-action-label]
+defaults:
+  scale-ratio: { value: 1.333, source: "(our claim)" }
+expected:
+  fail: []
+  hint: []
+variants:
+  - id: offer-equals
+    breaks: RV9
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (RV9 at level break: no plan carries data-primary and no action leads), plus a separate reviewer: can a visitor still tell what each plan costs and covers?"
+    measured_by: [RV9]
+layouts:
+  - id: default
+    name: Default
+    elements: []
+    variants: [offer-equals]
+  - id: tiers
+    name: Tiers
+    elements: [price, button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, reason: "the four levels stand side by side as the steps of one staircase, set to be compared, so the empty space falls between and above the steps along the band instead of gathering in one part of the view" }
+  - id: single-plan
+    name: Single plan
+    elements: [price, button]
+    variants: []
+  - id: comparison-table
+    name: Comparison table
+    elements: [table, button]
+    variants: [offer-equals]
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, reason: "the services are compared column by column in one table across the band; its equal columns and rows are what make reading across fair, so the empty space falls evenly between them" }
+  - id: usage-slider
+    name: Usage slider
+    elements: [range, button]
+    variants: []
+  - id: monthly-yearly
+    name: Monthly or yearly
+    elements: [segmented, price, button]
+    # offer-equals is left out here: its effect is a fair choice between equal plans, but these two plans are not
+    # equals (one bike against up to four at one address), and the one choice between equals in this band, a month
+    # or a year, is the switch, which already pushes neither.
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR2, reason: "the two plans are set to be compared as ruled rows of one account book at one measure, so the empty space falls evenly along the rows instead of gathering in one part of the view" }
+  - id: on-request
+    name: On request
+    elements: [definition-list, button]
+    variants: []
+  - id: service-bundle
+    name: Service bundle
+    elements: [definition-list, price, button]
+    variants: []

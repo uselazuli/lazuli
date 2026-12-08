@@ -1,0 +1,109 @@
+/*
+  case-study, quote-led: a small heading names whose words these are, then the client's quote across ten of twelve
+  columns at the large size of the quote element, with the name and role under it. Under the quote, on a rule of the
+  ink two lines thick, the story in three short paragraphs on the first seven columns, each opening on the name of
+  its part at the display weight, and the three results stacked on the last four, each figure in lining tabular
+  figures with what it measures and its source. The link to the work closes the band. On a tablet and a phone the
+  results fall under the story.
+*/
+[data-layout="quote-led"] .cs-said__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cs-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="quote-led"] .cs-said__title {
+  grid-column: 1 / 9;
+  max-width: 30ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cs-t3), 3vw, var(--cs-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="quote-led"] .cs-said__quote {
+  grid-column: 1 / 11;
+  max-inline-size: 52rem;
+  margin: 0;
+}
+
+[data-layout="quote-led"] .cs-said__story {
+  grid-column: 1 / 8;
+  display: grid;
+  align-content: start;
+  row-gap: var(--lz-space);
+  padding-top: var(--lz-space);
+  border-top: calc(2 * var(--cs-rule)) solid var(--lz-ink);
+}
+
+[data-layout="quote-led"] .cs-said__part {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+[data-layout="quote-led"] .cs-said__part-title {
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="quote-led"] .cs-said__results {
+  grid-column: 8 / -1;
+  display: grid;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--cs-rule)) solid var(--lz-ink);
+}
+
+[data-layout="quote-led"] .cs-said__result {
+  display: grid;
+  row-gap: calc(0.3 * var(--lz-space));
+  padding-block: var(--lz-space);
+  border-bottom: var(--cs-rule) solid var(--lz-line);
+}
+
+[data-layout="quote-led"] .cs-said__figure {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t2);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="quote-led"] :is(.cs-said__what, .cs-said__source) {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="quote-led"] .cs-said__source {
+  color: var(--cs-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="quote-led"] .cs-said__next {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="quote-led"] .cs-said__title,
+  [data-layout="quote-led"] .cs-said__quote,
+  [data-layout="quote-led"] .cs-said__story,
+  [data-layout="quote-led"] .cs-said__results {
+    grid-column: 1 / -1;
+  }
+}

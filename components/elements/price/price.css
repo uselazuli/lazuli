@@ -1,0 +1,49 @@
+/* Price. The amount in the display face with the look's numerals; the currency sign at half its size, hung from the
+   top of the figures as a price is lettered on a shop card; what it buys or how often, in the text face after it on
+   the same baseline. A screen reader reads it in order: sign, amount, period. Sizes s, m, l step the amount along
+   the type scale of the look. */
+[data-element="price"] {
+  --price-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.12em;
+  row-gap: calc(var(--lz-space) * 0.25);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.2;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="price"][data-size="s"] {
+  --price-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 0.875rem;
+}
+[data-element="price"][data-size="l"] {
+  --price-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 1.125rem;
+}
+/* The inline form: the sign hung from the top of the figures. */
+[data-element="price"][data-form="inline"] > [data-part="currency"] {
+  align-self: flex-start;
+  margin-block-start: calc(var(--price-figure) * 0.12);
+  font-family: var(--lz-font-display);
+  font-size: calc(var(--price-figure) * 0.48);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+}
+[data-element="price"] > [data-part="amount"] {
+  font-family: var(--lz-font-display);
+  font-size: var(--price-figure);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+[data-element="price"] > [data-part="period"] {
+  min-inline-size: 0;
+  margin-inline-start: 0.35em;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.3;
+}

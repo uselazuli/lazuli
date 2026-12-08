@@ -1,0 +1,21 @@
+# The stat has one state, default. Its trend is data, not a state: data-trend="up", "down" or "flat" (the trend
+# slot, from the figures it reports) picks the mark beside the change, which only repeats the words.
+kind: element
+id: stat
+name: Stat
+family: display
+rules: [RV2, RV3, TR1]
+tokens: [border-w, case-label, font-display, font-text, ink, line, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [label-id, label, value, unit, change, trend]
+forms: [figure]
+sizes: [s, m, l]
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one stat alone has no composition to measure (empty space is all leftover around one figure)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one stat alone has no composition to measure (the figure, its label and its change are the only blocks)" }
+    - { rule: PA11, reason: "a stat reports and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a stat reports and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

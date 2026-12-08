@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 548" width="530" height="548" role="img" aria-labelledby="t">
+<title id="t">Output of lazuli check-design on a test page: 5 fail, 9 hint, 22 pass, with each finding named by its rule and the hints labeled as hypotheses.</title>
+<rect width="530" height="548" rx="14" fill="#0A1636"/>
+<path d="M0 14a14 14 0 0 1 14-14h502a14 14 0 0 1 14 14v18H0z" fill="#13234F"/>
+<circle cx="20" cy="16" r="5" fill="#2E3E6E"/><circle cx="38" cy="16" r="5" fill="#2E3E6E"/><circle cx="56" cy="16" r="5" fill="#2E3E6E"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="15" fill="#DDE3F2">
+<text x="24" y="62" xml:space="preserve"><tspan fill="#D4B072">$</tspan> <tspan fill="#F4EFE3">lazuli check-design \</tspan></text>
+<text x="24" y="84" xml:space="preserve"><tspan fill="#F4EFE3">    tests/fixtures/pages/a11y-defects.html \</tspan></text>
+<text x="24" y="106" xml:space="preserve"><tspan fill="#F4EFE3">    --width 1440</tspan></text>
+<text x="24" y="128" xml:space="preserve"><tspan fill="#F4EFE3" font-weight="700">Lazuli design check: 5 fail, 9 hint, 22 pass (rules)</tspan></text>
+<text x="24" y="150" xml:space="preserve"><tspan fill="#9AA6C8">…</tspan></text>
+<text x="24" y="172" xml:space="preserve"><tspan fill="#F4EFE3" font-weight="700">Accessibility: 5 fail, 2 hint, 5 pass (13 of 13</tspan></text>
+<text x="24" y="194" xml:space="preserve"><tspan fill="#F4EFE3" font-weight="700">  rules measured here; the others are checked by</tspan></text>
+<text x="24" y="216" xml:space="preserve"><tspan fill="#F4EFE3" font-weight="700">  your agent or by people)</tspan></text>
+<text x="24" y="238" xml:space="preserve">  <tspan fill="#F2867E" font-weight="700">fail</tspan>  AO3  Targets are at least 24 px: 2 targets</text>
+<text x="24" y="260" xml:space="preserve">             smaller than 24 by 24 px without enough</text>
+<text x="24" y="282" xml:space="preserve">             space around. (at 1440 px)</text>
+<text x="24" y="304" xml:space="preserve"><tspan fill="#9AA6C8">          button#close &quot;Close&quot;: 16 by 16 px</tspan></text>
+<text x="24" y="326" xml:space="preserve"><tspan fill="#9AA6C8">          button#open &quot;Open&quot;: 16 by 16 px</tspan></text>
+<text x="24" y="348" xml:space="preserve">  <tspan fill="#F2867E" font-weight="700">fail</tspan>  AO4  The page has a title: The page title is</text>
+<text x="24" y="370" xml:space="preserve">             empty. (at 1440 px)</text>
+<text x="24" y="392" xml:space="preserve"><tspan fill="#9AA6C8">…</tspan></text>
+<text x="24" y="414" xml:space="preserve">  <tspan fill="#D4B072" font-weight="700">hint</tspan>  AU2  Link text says where it goes: 1 link</text>
+<text x="24" y="436" xml:space="preserve">             named only by a generic phrase.</text>
+<text x="24" y="458" xml:space="preserve">             <tspan fill="#D4B072">(hypothesis H1, accessibility)</tspan></text>
+<text x="24" y="480" xml:space="preserve">             (at 1440 px)</text>
+<text x="24" y="502" xml:space="preserve"><tspan fill="#9AA6C8">          a#generic: &quot;Click here »&quot;</tspan></text>
+<text x="24" y="524" xml:space="preserve">  <tspan fill="#9DB0EE" font-weight="700">pass</tspan>  AO1, AO2, AP3, AP5 (at 1440 px)</text>
+</g>
+</svg>

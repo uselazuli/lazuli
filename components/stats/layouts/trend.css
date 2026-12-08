@@ -1,0 +1,94 @@
+/*
+  stats, the run of the year: two columns. On the start side, on four of twelve columns, the heading, the lede and
+  how the figures were counted, standing at the top while the list beside it is read. On the other eight, the
+  figures in a list, one row each on the look's line: the sparkline element (what is counted, the latest figure, the
+  line of twelve months and the summary in words) and, under it, its source in the quiet ink. On a tablet and a
+  phone the column of words stands over the list.
+*/
+[data-layout="trend"] .sts-run__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--sts-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="trend"] .sts-run__head {
+  grid-column: 1 / 5;
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="trend"] .sts-run__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--sts-t3), 3vw, var(--sts-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="trend"] .sts-run__lede {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+[data-layout="trend"] .sts-run__foot {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="trend"] .sts-run__foot [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+[data-layout="trend"] .sts-run__list {
+  grid-column: 6 / -1;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--sts-rule)) solid var(--lz-ink);
+}
+
+[data-layout="trend"] .sts-run__item {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: calc(1.25 * var(--lz-space));
+  border-bottom: var(--sts-rule) solid var(--lz-line);
+}
+
+[data-layout="trend"] .sts-run__item [data-element="sparkline"] {
+  max-inline-size: 100%;
+}
+
+[data-layout="trend"] .sts-run__source {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="trend"] .sts-run__head,
+  [data-layout="trend"] .sts-run__list {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="trend"] .sts-run__lede {
+    font-size: 1rem;
+  }
+}

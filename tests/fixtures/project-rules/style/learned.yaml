@@ -1,0 +1,16 @@
+- id: LR1
+  name: No pure black text
+  area: project
+  moment: check
+  skill: lazuli
+  rule: Never set text in pure black.
+  why: The person said pure black text feels harsh.
+  origin: project
+  source: "2026-11-26: person said no pure black text"
+  when_to_break: When the person asks for pure black.
+  break_effect: The page reads harsher than the person wants.
+  test: No paragraph computes to rgb(0, 0, 0).
+  example: Text in #222222.
+  counterexample: Text in #000000.
+  measure: style.value
+  threshold: { selector: "p", property: "color", forbid: ["#000000"] }

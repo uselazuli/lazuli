@@ -1,0 +1,22 @@
+kind: element
+id: choice-cards
+name: Choice cards
+family: selection
+rules: [AO1, AO3, AR1, RV2, XR1, XR5, US3, UR9, UR10, UR11, UR12, CR4, MR1, MR10]
+tokens: [action, action-ink, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, ease-spring, elev-1, font-display, font-text, ink, line, numerals, paper, radius-m, radius-s, scale, space, surface-1, surface-2, track-display, track-label, weight-display, weight-text]
+uses: [field-message]
+slots: [legend, name, first, first-detail, first-price, first-time, first-value, second, second-detail, second-price, second-time, second-value, third, third-detail, third-price, third-time, third-value, message-id, help, error]
+forms: [single, multiple]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, selected, disabled, invalid]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one set of choice cards alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one set of choice cards alone has no composition to measure (empty space is all leftover around one set of choice cards)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one set of choice cards alone has no composition to measure (no block can lead when it is the only block)" }
+    - { rule: PA11, reason: "choice cards are a choice between options, not an action, so a page holding only it shows no main action; the main action of a form is its solid submit button" }
+    - { rule: RV9, reason: "choice cards are a choice between options, not an action, so a page holding only it shows no main action; the main action of a form is its solid submit button" }
+    - { rule: TC5, reason: "the only paragraph on a page holding this element alone is its field message, which check-design reads as body text; it is supporting text set a step under body text on purpose so it ranks under the choices it explains, and the choices themselves are at body size or larger" }

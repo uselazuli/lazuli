@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Tension flat</title>
+<!-- Four images of near-equal area at fixed positions in a view of at least 1300 by 900 px, none
+     overlapping. Areas: 400 x 300 = 120000, 390 x 300 = 117000, 380 x 300 = 114000, 370 x 300 = 111000.
+     Dominance is 120000 / 117000 = 1.03 and the second over the third is 117000 / 114000 = 1.03. The two
+     largest are 80 px apart across. The page does not scroll. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  img { position: absolute; display: block; height: 300px; }
+  .one { left: 80px; top: 80px; width: 400px; }
+  .two { left: 560px; top: 80px; width: 390px; }
+  .three { left: 80px; top: 480px; width: 380px; }
+  .four { left: 560px; top: 480px; width: 370px; }
+</style></head>
+<body>
+<img class="one" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23888'/%3E%3C/svg%3E">
+<img class="two" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23888'/%3E%3C/svg%3E">
+<img class="three" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23888'/%3E%3C/svg%3E">
+<img class="four" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23888'/%3E%3C/svg%3E">
+</body></html>

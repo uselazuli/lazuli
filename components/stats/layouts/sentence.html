@@ -1,0 +1,17 @@
+<!-- stats, in a sentence: the figures are read as one plain paragraph, the way a person would say them, each figure set heavier and followed by the number of its note; the notes under the paragraph give the source of each figure in order. Nothing stands alone as a big number, so every figure is read with what it counts. -->
+<section data-piece="stats" data-layout="sentence" class="sts-say" aria-labelledby="stats-sentence-title">
+  <div class="sts-say__frame">
+    <h2 class="sts-say__title" id="stats-sentence-title">{{sentence-title}}</h2>
+    <p class="sts-say__text">{{say-1}} <strong class="sts-say__figure"><data value="{{lead-value}}">{{lead-figure}}</data></strong> {{say-2}}<sup class="sts-say__ref"><a href="#stats-note-1" aria-describedby="stats-notes-title">1</a></sup> {{say-3}} <strong class="sts-say__figure"><data value="{{stat-1-value}}">{{stat-1-figure}}</data></strong> {{say-4}}<sup class="sts-say__ref"><a href="#stats-note-2" aria-describedby="stats-notes-title">2</a></sup> {{say-5}} <strong class="sts-say__figure"><data value="{{stat-2-value}}">{{stat-2-figure}}</data></strong> {{say-6}}<sup class="sts-say__ref"><a href="#stats-note-3" aria-describedby="stats-notes-title">3</a></sup> {{say-7}} <strong class="sts-say__figure"><data value="{{stat-3-value}}">{{stat-3-figure}}</data></strong> {{say-8}}<sup class="sts-say__ref"><a href="#stats-note-4" aria-describedby="stats-notes-title">4</a></sup></p>
+    <div class="sts-say__notes">
+      <p class="sts-say__notes-title" id="stats-notes-title">{{notes-title}}</p>
+      <ol class="sts-say__list">
+        <li id="stats-note-1">{{lead-source}}</li>
+        <li id="stats-note-2">{{stat-1-source}}</li>
+        <li id="stats-note-3">{{stat-2-source}}</li>
+        <li id="stats-note-4">{{stat-3-source}}</li>
+      </ol>
+      <p class="sts-say__foot">{{method}} <a data-element="link" data-form="underline" href="{{report-href}}">{{report}}</a></p>
+    </div>
+  </div>
+</section>

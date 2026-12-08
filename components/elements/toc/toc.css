@@ -1,0 +1,157 @@
+/* Table of contents. A nav named by its visible label, an ordered list of links to the page's sections, sub-sections
+   one step in and a step quieter. Every link stands on one thin rail in the look's line, on the reading edge. The
+   script follows the reading: the link of the section being read takes aria-current="location" and full ink, and
+   the family's thick ink rule rides the rail to it (it slides, so the eye follows one mark instead of seeing two
+   blink). Hover draws a thin line on the rail at its row over a first ground; pressed takes the line near the ink on
+   a deeper ground. With no script it is a plain list of links on the rail, with no mark and no current claim. */
+[data-element="toc"][data-form="rail"] {
+  --toc-h: max(1.5rem, calc(var(--lz-control-h) * 0.66));
+  --toc-rule: max(1px, var(--lz-border-w));
+  --toc-pad: calc(var(--lz-space) * 0.75);
+  --toc-quiet: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-surface-1));
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(100%, 16rem);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[data-element="toc"][data-size="s"] {
+  --toc-h: max(1.5rem, calc(var(--lz-control-h) * 0.6));
+  --toc-pad: calc(var(--lz-space) * 0.6);
+  font-size: 0.8125rem;
+}
+[data-element="toc"][data-size="l"] {
+  --toc-h: max(1.5rem, calc(var(--lz-control-h) * 0.8));
+  --toc-pad: calc(var(--lz-space) * 0.9);
+  font-size: 1.0625rem;
+}
+[data-element="toc"] > [data-part="label"] {
+  margin: 0;
+  padding-block-end: calc(var(--lz-space) * 0.5);
+  padding-inline-start: var(--toc-pad);
+  color: var(--lz-ink);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="toc"] ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The rail: one thin rule on the reading edge that every link stands on. */
+[data-element="toc"] > [data-part="rail"] {
+  border-inline-start: var(--toc-rule) solid var(--lz-line);
+}
+[data-element="toc"] a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--toc-h);
+  padding-block: calc(var(--lz-space) * 0.15);
+  padding-inline: var(--toc-pad);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--toc-quiet);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* A sub-section: one step in from the rail, a step smaller. */
+[data-element="toc"] ol ol a {
+  padding-inline-start: calc(var(--toc-pad) * 2);
+  font-size: 0.9em;
+}
+[data-element="toc"] a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="toc"] a:active {
+  background-color: var(--lz-surface-3);
+  color: var(--lz-ink);
+}
+[data-element="toc"] a[aria-current="location"] {
+  color: var(--lz-ink);
+}
+[data-element="toc"] a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+/* The thin line on the rail at a row: drawn in on hover, near the ink when pressed. It straddles the rail. */
+[data-element="toc"] a::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--lz-space) * 0.2);
+  inset-inline-start: calc(var(--toc-rule) * -2);
+  inline-size: calc(var(--toc-rule) * 3);
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+  scale: 0.34 0;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="toc"] a:hover::before {
+  scale: 0.34 1;
+}
+[data-element="toc"] a:active::before {
+  background-color: color-mix(in oklab, var(--lz-ink) 80%, transparent);
+  scale: 0.34 1;
+}
+
+/* The mark: the thick ink rule on the rail at the current link, placed by the script (--toc-mark-y, --toc-mark-h); it slides
+   from link to link. It shows once a link is current. */
+[data-element="toc"] > [data-part="mark"] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--toc-rule) * -1);
+  inline-size: calc(var(--toc-rule) * 3);
+  block-size: var(--toc-mark-h, 0px);
+  border-radius: var(--lz-radius-s);
+  background-color: var(--lz-ink);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 var(--toc-mark-y, 0px);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="toc"] > [data-part="mark"][data-on] {
+  opacity: 1;
+}
+
+/* The cut shape where corner-shape is missing: the rows are squared (their focus rings would be clipped). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="toc"] a {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Forced colors drop the mark's ink ground: it takes the system Highlight, as does the current link. */
+@media (forced-colors: active) {
+  [data-element="toc"] a[aria-current="location"] {
+    color: Highlight;
+  }
+  [data-element="toc"] > [data-part="mark"] {
+    background-color: Highlight;
+  }
+}
+
+/* Reduced motion: the mark jumps to the current link; lines and grounds change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="toc"] a,
+  [data-element="toc"] a::before,
+  [data-element="toc"] > [data-part="mark"] {
+    transition: none !important;
+  }
+}

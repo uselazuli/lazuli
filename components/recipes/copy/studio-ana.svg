@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Ana in a striped apron behind the counter of the Linden Park cafe, with the coffee machine at her side</title>
+<rect width="480" height="600" fill="#e6dccb"/>
+<rect x="300" y="200" width="160" height="150" rx="10" fill="#b7bcc1"/>
+<rect x="320" y="220" width="120" height="40" rx="6" fill="#8f979e"/>
+<g fill="#4a4f55"><rect x="340" y="270" width="20" height="40"/><rect x="400" y="270" width="20" height="40"/></g>
+<path d="M80 600 L92 420 Q104 340 180 330 L262 330 Q336 340 346 420 L358 600 Z" fill="#f1e6cf"/>
+<path d="M146 600 L152 380 L290 380 L296 600 Z" fill="#2f6f68"/>
+<g fill="#f1e6cf"><rect x="152" y="420" width="138" height="12"/><rect x="152" y="470" width="138" height="12"/><rect x="152" y="520" width="138" height="12"/></g>
+<rect x="202" y="276" width="36" height="64" rx="12" fill="#b9785a"/>
+<ellipse cx="220" cy="226" rx="60" ry="72" fill="#b9785a"/>
+<path d="M156 250 Q142 146 222 142 Q298 144 290 236 Q276 186 228 182 Q184 184 172 260 Q166 300 158 318 Q140 290 156 250 Z" fill="#3a2418"/>
+<rect y="500" width="480" height="100" fill="#8a5a33"/>
+</svg>

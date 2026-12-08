@@ -1,0 +1,113 @@
+/*
+  about: who the company is, in facts and on the map. The heading runs across the first eight of twelve columns. Under
+  it the band splits: the lede, a paragraph and the facts read down the first six columns, the facts on the
+  definition list's leaders with the way to every farm under them; the map of the place takes the last five columns,
+  level with the text, its caption saying what the marks are. The facts are words a person can check, not counters.
+  Type steps on the look's scale (t1 to t4 from 1rem). On a tablet the map runs under the text at full width.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="about"] {
+  --about-t1: calc(1rem * var(--lz-scale));
+  --about-t2: calc(var(--about-t1) * var(--lz-scale));
+  --about-t3: calc(var(--about-t2) * var(--lz-scale));
+  --about-t4: calc(var(--about-t3) * var(--lz-scale));
+  --about-t5: calc(var(--about-t4) * var(--lz-scale));
+  --about-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --about-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --about-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--about-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="about"] *,
+section[data-piece="about"] *::before,
+section[data-piece="about"] *::after {
+  box-sizing: border-box;
+}
+
+.about__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--about-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.about__title {
+  grid-column: 1 / 9;
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--about-t3), 3vw, var(--about-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.about__text {
+  grid-column: 1 / 7;
+  display: grid;
+  row-gap: var(--lz-space);
+  align-content: start;
+  min-width: 0;
+}
+
+.about__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: var(--about-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.about__body {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--about-quiet);
+  text-wrap: pretty;
+}
+
+.about__facts {
+  grid-column: 1 / 7;
+  display: grid;
+  row-gap: var(--lz-space);
+  align-content: start;
+  min-width: 0;
+}
+
+.about__farms {
+  margin: 0;
+}
+
+.about__place {
+  grid-column: 8 / -1;
+  grid-row: 2 / span 2;
+  align-self: start;
+  min-width: 0;
+}
+
+@media (max-width: 64rem) {
+  .about__frame {
+    grid-template-rows: auto;
+  }
+
+  .about__title,
+  .about__text,
+  .about__facts,
+  .about__place {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}

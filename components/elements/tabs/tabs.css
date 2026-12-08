@@ -1,0 +1,469 @@
+/* Tabs. A row of role=tab buttons over their panels (the WAI-ARIA tabs pattern, automatic activation, in tabs.js).
+   The family's voice: the tabs stand on the look's rule, and the selected tab is that rule drawn thick in ink. Hover
+   draws a thin line in from the reading edge, pressed darkens it, and the mark of a newly chosen tab draws in from
+   the reading edge. With no script the row is not drawn (a tab that cannot switch would mislead) and every panel
+   shows under its own caption.
+   Forms: underline (the default), pill (separate capsules, the selected one filled with ink, as round as the look's
+   shape), sliding-indicator (an index tab: the panel is a sheet and the selected tab is a plate of that sheet that
+   opens into it; the plate slides through lazuliMotion.flip) and vertical (a list on the reading edge, its rule
+   facing the panel; under 34rem it sits above the panel). */
+[data-element="tabs"] {
+  --tab-h: var(--lz-control-h);
+  --tab-rule: max(1px, var(--lz-border-w));
+  --tab-pad: calc(var(--lz-space) * 0.9);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--lz-measure) + var(--lz-space) * 4);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  container: tabs / inline-size;
+}
+[data-element="tabs"][data-size="s"] {
+  --tab-h: calc(var(--lz-control-h) * 0.8);
+  --tab-pad: calc(var(--lz-space) * 0.7);
+  font-size: 0.875rem;
+}
+[data-element="tabs"][data-size="l"] {
+  --tab-h: calc(var(--lz-control-h) * 1.15);
+  --tab-pad: calc(var(--lz-space) * 1.1);
+  font-size: 1.125rem;
+}
+
+/* The row. A long row scrolls on its own, the page does not. */
+[data-element="tabs"] > [role="tablist"] {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+[data-element="tabs"]:not([data-lz-ready]) > [role="tablist"] {
+  display: none;
+}
+/* A row wider than its box fades out at the end that has more tabs (data-more, set by the script), so a cut label
+   reads as "scroll for more". The mask only needs an opaque color; the ink is one. */
+[data-element="tabs"] > [role="tablist"][data-more] {
+  --tab-fade: calc(var(--lz-space) * 2.5);
+}
+[data-element="tabs"] > [role="tablist"][data-more="end"] {
+  mask-image: linear-gradient(to right, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"] > [role="tablist"][data-more="start"] {
+  mask-image: linear-gradient(to left, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"] > [role="tablist"][data-more="start end"] {
+  mask-image: linear-gradient(to right, transparent, var(--lz-ink) var(--tab-fade) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"]:dir(rtl) > [role="tablist"][data-more="end"] {
+  mask-image: linear-gradient(to left, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+[data-element="tabs"]:dir(rtl) > [role="tablist"][data-more="start"] {
+  mask-image: linear-gradient(to right, var(--lz-ink) calc(100% - var(--tab-fade)), transparent);
+}
+
+/* A tab: the label at the label weight in a quieter ink, the full ink once selected. The weight stays the same in
+   every state, so choosing a tab never moves its neighbors. */
+[data-element="tabs"] [role="tab"] {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-block-size: var(--tab-h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--tab-pad);
+  border: 0;
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tabs"] [role="tab"]:hover {
+  color: var(--lz-ink);
+}
+[data-element="tabs"] [role="tab"][aria-selected="true"] {
+  color: var(--lz-ink);
+  cursor: default;
+}
+[data-element="tabs"] [role="tab"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+  z-index: 2;
+}
+/* A tab that cannot be chosen now: dashed mark, the label at 45%, and the arrows pass over it. */
+[data-element="tabs"] [role="tab"][aria-disabled="true"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  text-decoration-line: line-through;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  cursor: not-allowed;
+}
+
+/* The panel: reading text at the look's measure. Its caption shows only with no script; with the tabs drawn, the tab
+   names the panel. */
+[data-element="tabs"] > [role="tabpanel"] {
+  min-inline-size: 0;
+  padding-block: calc(var(--lz-space) * 1.25) 0;
+}
+[data-element="tabs"] > [role="tabpanel"][hidden] {
+  display: none;
+}
+[data-element="tabs"] > [role="tabpanel"] > p {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  font-weight: var(--lz-weight-text);
+  overflow-wrap: anywhere;
+}
+[data-element="tabs"] > [role="tabpanel"] > p + p {
+  margin-block-start: calc(var(--lz-space) * 0.5);
+}
+[data-element="tabs"] > [role="tabpanel"] > [data-part="caption"] {
+  padding-block-end: calc(var(--lz-space) * 0.4);
+  border-block-end: var(--tab-rule) solid var(--lz-line);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="tabs"][data-lz-ready] > [role="tabpanel"] > [data-part="caption"] {
+  display: none;
+}
+[data-element="tabs"] > [role="tabpanel"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* underline: the row stands on the rule; the mark is a bar on that rule as wide as the label. */
+[data-element="tabs"][data-form="underline"] > [role="tablist"] {
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="underline"] [role="tab"]::after,
+[data-element="tabs"][data-form="vertical"] [role="tab"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--tab-pad);
+  inset-block-end: 0;
+  block-size: calc(var(--tab-rule) * 3);
+  background-color: var(--lz-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tabs"]:dir(rtl) [role="tab"]::after {
+  transform-origin: right center;
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:hover {
+  background-color: var(--lz-surface-1);
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:hover::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  transform: none;
+}
+/* Pressed is a full step past hover, on light and dark grounds alike: the third surface and the line near the ink. */
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"])::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 80%, transparent);
+  transform: none;
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-selected="true"]::after {
+  background-color: var(--lz-ink);
+  transform: none;
+}
+/* The selected tab answers the pointer too: a ground on hover, the third surface when pressed. */
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-selected="true"]:active {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-disabled="true"]:hover {
+  background-color: transparent;
+}
+[data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-disabled="true"]::after {
+  transform: scaleX(0);
+}
+
+/* pill: separate capsules with a gap, no channel; the selected one is filled with ink. */
+[data-element="tabs"][data-form="pill"] > [role="tablist"] {
+  gap: calc(var(--lz-space) * 0.4);
+  padding: calc(var(--lz-space) * 0.15);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"] {
+  --pill-edge: var(--lz-line);
+  min-block-size: calc(var(--tab-h) * 0.85);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"]) {
+  --pill-edge: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 14%);
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-ink);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"] {
+  --pill-edge: var(--lz-ink);
+  background-color: var(--lz-ink);
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-ink);
+  color: var(--lz-paper);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"]:hover {
+  background-color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+}
+/* Pressed on the filled capsule is a full step lighter; on a dark ground the ink is light, so it reads darker. */
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"]:active {
+  background-color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+}
+[data-element="tabs"][data-form="pill"] [role="tab"][aria-disabled="true"] {
+  --pill-edge: var(--lz-line);
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+}
+[data-element="tabs"][data-form="pill"] [role="tab"]:focus-visible {
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* sliding-indicator: the panel is a sheet; the row sits in from its corners, the plate rises from the sheet under
+   the selected tab and opens into it, covering the sheet's top edge. */
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] {
+  padding-inline: max(var(--lz-radius-m), var(--lz-cut), calc(var(--lz-space) * 0.5));
+  padding-block-start: calc(var(--lz-space) * 0.25);
+  margin-block-end: calc(var(--tab-rule) * -1);
+}
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+  padding: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 1.5);
+  border: var(--tab-rule) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+}
+[data-element="tabs"][data-form="sliding-indicator"][data-lz-ready] [role="tab"]:hover:not([aria-selected="true"], [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-surface-1) 60%, transparent);
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"]:hover:not([aria-selected="true"], [aria-disabled="true"]) {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--tab-rule);
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+}
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"]:active:not([aria-selected="true"], [aria-disabled="true"]) {
+  background-color: var(--lz-surface-2);
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(var(--tab-rule) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--lz-ink);
+}
+/* The selected tab on its plate: a thin line under the label on hover, a thicker one when pressed. */
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"][aria-selected="true"]:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--tab-rule);
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+}
+[data-element="tabs"][data-form="sliding-indicator"] [role="tab"][aria-selected="true"]:active {
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(var(--tab-rule) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--lz-ink);
+}
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"] {
+  position: absolute;
+  z-index: 0;
+  inset-block: calc(var(--lz-space) * 0.25) 0;
+  /* The script measures the tab from the left edge in either direction. */
+  left: 0;
+  inline-size: var(--tab-w);
+  translate: var(--tab-x) 0;
+  box-sizing: border-box;
+  border: var(--tab-rule) solid var(--lz-line);
+  border-block-end: 0;
+  border-start-start-radius: max(var(--lz-radius-m), var(--lz-cut));
+  border-start-end-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  pointer-events: none;
+}
+/* The family's mark: the thick ink rule, here on the plate's top edge, inside its corners. */
+[data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--tab-rule) * -1);
+  inset-inline: max(var(--lz-radius-m), var(--lz-cut), calc(var(--lz-space) * 0.5));
+  block-size: calc(var(--tab-rule) * 3);
+  background-color: var(--lz-ink);
+}
+
+/* vertical: the list on the reading edge, its rule facing the panel; the mark sits on that rule. */
+[data-element="tabs"][data-form="vertical"][data-lz-ready] {
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  column-gap: calc(var(--lz-space) * 2);
+  max-inline-size: calc(var(--lz-measure) + var(--lz-space) * 16);
+}
+[data-element="tabs"][data-form="vertical"] > [role="tablist"] {
+  grid-row: 1 / span 3;
+  flex-direction: column;
+  align-self: start;
+  overflow: visible;
+  box-shadow: inset calc(var(--lz-border-w) * -1) 0 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="vertical"]:dir(rtl) > [role="tablist"] {
+  box-shadow: inset var(--lz-border-w) 0 0 var(--lz-line);
+}
+[data-element="tabs"][data-form="vertical"] [role="tab"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+  padding-inline: var(--tab-pad) calc(var(--tab-pad) * 1.5);
+  text-align: start;
+}
+[data-element="tabs"][data-form="vertical"] [role="tab"]::after {
+  inset-inline: auto 0;
+  inset-block: calc(var(--tab-h) * 0.18);
+  block-size: auto;
+  inline-size: calc(var(--tab-rule) * 3);
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+[data-element="tabs"][data-form="vertical"]:dir(rtl) [role="tab"]::after {
+  inset-inline: 0 auto;
+}
+[data-element="tabs"][data-form="vertical"] [role="tab"][aria-disabled="true"]::after {
+  transform: scaleY(0);
+}
+[data-element="tabs"][data-form="vertical"] > [role="tabpanel"] {
+  grid-column: 2;
+  grid-row: 1;
+  padding-block-start: calc((var(--tab-h) - 1.5em) / 2);
+}
+[data-element="tabs"][data-form="vertical"]:not([data-lz-ready]) > [role="tabpanel"] {
+  grid-column: 1;
+  grid-row: auto;
+}
+/* Narrow: the root is its own container, so its children change place: the list and the panel each span both
+   columns, the list on top, its rule and marks moved to the reading edge where the panel text starts. */
+@container tabs (inline-size < 34rem) {
+  [data-element="tabs"][data-form="vertical"] > [role="tablist"] {
+    box-shadow: inset var(--lz-border-w) 0 0 var(--lz-line);
+  }
+  [data-element="tabs"][data-form="vertical"]:dir(rtl) > [role="tablist"] {
+    box-shadow: inset calc(var(--lz-border-w) * -1) 0 0 var(--lz-line);
+  }
+  [data-element="tabs"][data-form="vertical"] [role="tab"]::after {
+    inset-inline: 0 auto;
+  }
+  [data-element="tabs"][data-form="vertical"]:dir(rtl) [role="tab"]::after {
+    inset-inline: auto 0;
+  }
+  [data-element="tabs"][data-form="vertical"] > [role="tablist"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: stretch;
+  }
+  [data-element="tabs"][data-form="vertical"] > [role="tabpanel"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-block-start: calc(var(--lz-space) * 1.25);
+  }
+}
+
+/* Narrow: the tabs sit closer and the sheet's sides are thinner, so more of the row and of the line of text fits. */
+@container tabs (inline-size < 30rem) {
+  [data-element="tabs"] > [role="tablist"] {
+    --tab-pad: calc(var(--lz-space) * 0.6);
+  }
+  [data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+    padding-inline: calc(var(--lz-space) * 0.9);
+  }
+}
+
+/* The cut shape where corner-shape is missing: the capsules, the sheet and the plate are clipped to the bevel, and
+   each cut corner draws its edge inside the clip (a diagonal stroke in the edge color of the state), so the frame
+   stays closed; the focus ring of a capsule sits inside it on the tab. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tabs"][data-form="pill"] [role="tab"],
+    [data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="tabs"][data-form="pill"] [role="tab"] {
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--pill-edge) 50%, var(--pill-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+    }
+    [data-element="tabs"][data-form="sliding-indicator"] > [role="tabpanel"] {
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule)));
+    }
+    [data-element="tabs"][data-form="pill"] [role="tab"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+    }
+    [data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% 100%, 0 100%, 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule))),
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 50%, var(--lz-line) calc(50% + var(--tab-rule)), transparent calc(50% + var(--tab-rule)));
+      background-position: left top, right top;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+/* Reduced motion: the mark appears at once and the colors change at once; the plate's move is a short fade, made
+   by the runtime. */
+/* Forced colors drop the grounds the marks are drawn with: the selected tab, its bar and the plate's rule take the
+   system Highlight; the selected capsule is filled with it. */
+@media (forced-colors: active) {
+  [data-element="tabs"] [role="tab"][aria-selected="true"] {
+    color: Highlight;
+  }
+  [data-element="tabs"]:is([data-form="underline"], [data-form="vertical"]) [role="tab"][aria-selected="true"]::after,
+  [data-element="tabs"][data-form="sliding-indicator"] > [role="tablist"] > [data-part="plate"]::before {
+    background-color: Highlight;
+  }
+  [data-element="tabs"][data-form="pill"] [role="tab"][aria-selected="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="tabs"] [role="tab"],
+  [data-element="tabs"] [role="tab"]::after {
+    transition: none !important;
+  }
+}

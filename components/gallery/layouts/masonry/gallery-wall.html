@@ -1,0 +1,23 @@
+<!-- gallery, masonry, gallery-wall: the columns packed edge to edge across the whole screen and over the first view, on purpose a wall with no clearing; the heading comes first in the markup and is set under the wall. Pictures are shown as drawn, at the shape of each drawing. -->
+<section data-piece="gallery" data-layout="masonry" class="gallery gallery-mason gallery--wall" aria-labelledby="gallery-mason-title">
+  <div class="gallery-mason__frame">
+    <div class="gallery-mason__head">
+      <p class="gallery-mason__eyebrow">{{eyebrow}}</p>
+      <h2 class="gallery-mason__title" id="gallery-mason-title">{{headline}}</h2>
+      <p class="gallery-mason__lede">{{lede}}</p>
+      <p class="gallery-mason__count">{{count}}</p>
+    </div>
+    <ul class="gallery-mason__works">
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="3:2"><div data-part="picture"><img src="{{work-1-src}}" alt="{{work-1-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-1-name}}</p><p class="gallery-mason__done">{{work-1-done}}</p></li>
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="4:5"><div data-part="picture"><img src="{{work-2-src}}" alt="{{work-2-alt}}" width="480" height="600" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-2-name}}</p><p class="gallery-mason__done">{{work-2-done}}</p></li>
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="1:1"><div data-part="picture"><img src="{{work-3-src}}" alt="{{work-3-alt}}" width="600" height="600" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-3-name}}</p><p class="gallery-mason__done">{{work-3-done}}</p></li>
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="4:3"><div data-part="picture"><img src="{{work-4-src}}" alt="{{work-4-alt}}" width="1200" height="900" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-4-name}}</p><p class="gallery-mason__done">{{work-4-done}}</p></li>
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="12:5"><div data-part="picture"><img src="{{work-5-src}}" alt="{{work-5-alt}}" width="1200" height="500" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-5-name}}</p><p class="gallery-mason__done">{{work-5-done}}</p></li>
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="3:2"><div data-part="picture"><img src="{{work-6-src}}" alt="{{work-6-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-6-name}}</p><p class="gallery-mason__done">{{work-6-done}}</p></li>
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="4:3"><div data-part="picture"><img src="{{work-7-src}}" alt="{{work-7-alt}}" width="1200" height="900" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-7-name}}</p><p class="gallery-mason__done">{{work-7-done}}</p></li>
+      <li class="gallery-mason__work"><figure data-element="image-frame" data-form="ratios" data-ratio="1:1"><div data-part="picture"><img src="{{work-8-src}}" alt="{{work-8-alt}}" width="800" height="800" loading="lazy" decoding="async"></div></figure><p class="gallery-mason__name">{{work-8-name}}</p><p class="gallery-mason__done">{{work-8-done}}</p></li>
+    </ul>
+    <p class="gallery-mason__empty">{{empty-note}}</p>
+    <p class="gallery-mason__foot">{{foot}}</p>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<title>A brake caliper on the fork, its pads close to the rim</title>
+<rect width="800" height="800" fill="#d7dee0"/>
+<path d="M400 0v260" stroke="#2c6a6e" stroke-width="60"/>
+<path d="M220 300 q180 -120 360 0 l-40 220 h-60 l20 -170 q-80 -50 -160 0 l20 170 h-60z" fill="#24303a"/>
+<rect x="250" y="500" width="70" height="120" fill="#b08a34"/><rect x="480" y="500" width="70" height="120" fill="#b08a34"/><circle cx="400" cy="300" r="26" fill="#6b7a84"/>
+<path d="M0 700 q400 -60 800 0" fill="none" stroke="#6b7a84" stroke-width="30"/>
+</svg>

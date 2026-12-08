@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A huge chart</title>
+<style>body { margin: 0; font-family: Arial, sans-serif; background: #fff; } figure { margin: 40px; }</style>
+</head>
+<body>
+<!-- One svg chart: a use chain nested four levels of ten (10 000 rendered copies), a 5000-point
+     line (one polyline and a marker per point) and 10 000 tick texts. Built by the script below. -->
+<figure>
+  <svg class="chart" id="huge" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Readings">
+    <defs id="levels"></defs>
+    <g id="uses"></g>
+    <g id="line" fill="#0040a0"></g>
+    <g id="ticks" font-size="6" fill="#333333"></g>
+  </svg>
+</figure>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const make = (tag, attrs, parent) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    parent.appendChild(el);
+    return el;
+  };
+  const defs = document.getElementById("levels");
+  const l0 = make("g", { id: "l0" }, defs);
+  make("circle", { cx: 2, cy: 2, r: 2, fill: "#d26c3c" }, l0);
+  for (let level = 1; level <= 3; level++) {
+    const g = make("g", { id: `l${level}` }, defs);
+    for (let i = 0; i < 10; i++) make("use", { href: `#l${level - 1}`, x: i * 5 ** level, y: level * 3 }, g);
+  }
+  const uses = document.getElementById("uses");
+  for (let i = 0; i < 10; i++) make("use", { href: "#l3", x: 20 + i * 90, y: 20 }, uses);
+  const line = document.getElementById("line");
+  const pts = [];
+  for (let i = 0; i < 5000; i++) {
+    const x = 20 + (i * 960) / 5000;
+    const y = 300 + Math.round(120 * Math.sin(i / 200));
+    pts.push(`${x},${y}`);
+    make("circle", { cx: x, cy: y, r: 1 }, line);
+  }
+  make("polyline", { points: pts.join(" "), fill: "none", stroke: "#0040a0" }, document.getElementById("huge"));
+  const ticks = document.getElementById("ticks");
+  for (let i = 0; i < 10000; i++) {
+    const t = make("text", { x: 10 + (i % 100) * 9.8, y: 440 + Math.floor(i / 100) * 1.5 }, ticks);
+    t.textContent = String(i % 10);
+  }
+</script>
+</body>
+</html>

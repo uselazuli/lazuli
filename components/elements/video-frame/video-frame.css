@@ -1,0 +1,234 @@
+/* Video frame. A poster and an honest play control. The film sits on a 16:9 stage with the large radius and the
+   corner shape of the look; the poster fills it. The play control is a plate at the lower start corner of the poster
+   (never a large disc in the middle): a disc of the action color holding the triangle, then the words that say what
+   plays and the length in the numerals of the look, so the control's name says what it starts and how long it runs.
+   The whole poster is the control's target, and keyboard focus rings the whole poster in the action color. Hover
+   lifts the plate and grows the disc a little along the spring curve; a press lowers the plate by the border weight
+   and steps its ground again.
+   It never plays by itself and never plays sound by itself: there is no autoplay, the film loads nothing until it is
+   asked to play, and it plays only when a person presses play. With no script the browser's own controls show and
+   work, and the plate stays hidden; the script shows the plate in place of the native controls on the poster
+   (data-state="poster"), and on play hands over to the native controls, where the captions track can be turned on
+   (data-state="playing"). The caption under the stage names the film, and the video takes its name from it.
+   Under a narrow frame the plate shows the disc alone; its words stay in the button's name, only out of sight.
+   Reduced motion: the plate's lift, press and disc change show at once. */
+[data-element="video-frame"] {
+  container: video-frame / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "caption";
+  row-gap: calc(var(--lz-space) * 0.875);
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 48rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+[data-element="video-frame"] > [data-part="stage"] {
+  grid-area: stage;
+  align-self: start;
+  position: relative;
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+/* poster: the film is 16:9. */
+[data-element="video-frame"][data-form="poster"] > [data-part="stage"] {
+  aspect-ratio: 16 / 9;
+}
+[data-element="video-frame"] [data-part="video"] {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  background-color: transparent;
+}
+/* The keyline over the film, inside the stage, so a pale poster keeps its edge. */
+[data-element="video-frame"] > [data-part="stage"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+[data-element="video-frame"][data-state="playing"] > [data-part="stage"]::after {
+  content: none;
+}
+
+/* The control shares the stage's cell and covers the poster; the plate sits at its lower start corner. A plate taller
+   than a narrow poster (long words) grows the cell downward, so no word is ever cut. */
+[data-element="video-frame"] > [data-part="play"] {
+  grid-area: stage;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  min-block-size: 100%;
+  align-content: end;
+  justify-items: start;
+  margin: 0;
+  padding: clamp(var(--lz-space), 3%, calc(var(--lz-space) * 2));
+  border: 0;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: none;
+  color: var(--lz-ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="video-frame"] [data-part="play"][hidden] {
+  display: none;
+}
+/* Positioned, so the words it hides under a narrow frame hang on it. */
+[data-element="video-frame"] [data-part="plate"] {
+  --plate-ground: var(--lz-paper);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.75);
+  min-block-size: var(--lz-control-h);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-block: calc(var(--lz-space) * 0.375);
+  padding-inline: calc(var(--lz-space) * 0.375) calc(var(--lz-space) * 1.25);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--plate-ground);
+  box-shadow: var(--lz-elev-1);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  text-align: start;
+  overflow-wrap: break-word;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="video-frame"] [data-part="disc"] {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: calc(var(--lz-control-h) - var(--lz-space) * 0.75);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  transition: scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="video-frame"] [data-part="disc"] svg {
+  inline-size: 45%;
+  block-size: 45%;
+  fill: currentColor;
+  translate: 6% 0;
+}
+[data-element="video-frame"] [data-part="length"] {
+  padding-inline-start: calc(var(--lz-space) * 0.75);
+  border-inline-start: var(--lz-border-w) solid var(--lz-line);
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--plate-ground));
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  white-space: nowrap;
+}
+[data-element="video-frame"] [data-part="label"] {
+  min-inline-size: 0;
+}
+/* A narrow frame: the disc alone on a round plate; the words leave the view but stay the button's name. */
+@container video-frame (inline-size < 24rem) {
+  [data-element="video-frame"] [data-part="plate"] {
+    gap: 0;
+    padding-inline: calc(var(--lz-space) * 0.375);
+  }
+  [data-element="video-frame"] [data-part="plate"] > :is([data-part="label"], [data-part="length"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+[data-element="video-frame"] [data-part="play"]:hover [data-part="plate"] {
+  --plate-ground: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+  translate: 0 calc(var(--lz-border-w) * -2);
+}
+[data-element="video-frame"] [data-part="play"]:hover [data-part="disc"] {
+  scale: 1.08;
+}
+[data-element="video-frame"] [data-part="play"]:active [data-part="plate"] {
+  --plate-ground: var(--lz-surface-3);
+  box-shadow: none;
+  translate: 0 var(--lz-border-w);
+}
+[data-element="video-frame"] [data-part="play"]:active [data-part="disc"] {
+  scale: 0.94;
+}
+[data-element="video-frame"] [data-part="play"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+[data-element="video-frame"] [data-part="play"]:focus-visible [data-part="plate"] {
+  border-color: var(--lz-action);
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* A film that cannot load: its download link under the caption, so the frame is never a dead player. */
+[data-element="video-frame"] > [data-part="fallback"] {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+[data-element="video-frame"] > [data-part="fallback"] a {
+  color: var(--lz-action);
+}
+[data-element="video-frame"] > [data-part="caption"] {
+  grid-area: caption;
+  max-inline-size: var(--lz-measure);
+  color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+/* The cut shape where corner-shape is missing: the stage is clipped to the bevel, its keyline drawn inside the clip
+   with a line of the same weight across each cut corner; the small plate is squared instead, so its edge and its
+   focus ring are never cut away. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="video-frame"] > [data-part="stage"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="video-frame"] > [data-part="stage"]::after {
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 100% / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 100% / var(--lz-cut) var(--lz-cut) no-repeat;
+    }
+    [data-element="video-frame"] [data-part="plate"] {
+      border-radius: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="video-frame"] [data-part="plate"],
+  [data-element="video-frame"] [data-part="disc"] {
+    transition: none;
+  }
+}

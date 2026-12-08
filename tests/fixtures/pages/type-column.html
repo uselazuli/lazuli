@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading column</title>
+<style>
+  body { margin: 0; font: 15px/1.5 sans-serif; color: #111; background: #fff; }
+  .page { display: grid; grid-template-columns: 700px 260px; gap: 40px; justify-content: center; padding: 32px 64px; }
+  .main p { max-width: 60ch; margin: 0 0 1em; }
+  .aside p { margin: 0; }
+  .main p.mono { font-family: monospace; width: 20ch; max-width: none; }
+  @media (max-width: 48rem) { .page { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="main">
+    <h1>Notes on the river walk</h1>
+    <p class="main">The path follows the water for most of the morning, past the old mill and the reed beds where the herons stand still for minutes at a time. Walkers who start early find the light low and gold on the far bank, and the café at the second bridge opens at nine for anyone who wants a seat and a warm drink before the climb.</p>
+    <p class="mono">walk past reed bank mill weir gate dusk till dawn</p>
+  </main>
+  <aside class="aside">
+    <p class="aside">The side note sits in a narrow column beside the walk. It tells how long each stretch takes, where the benches are, which gates close at dusk and where a dog can run free on the meadow by the weir.</p>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+kind: element
+id: device-frame
+name: Device frame
+family: media
+rules: [AP1, RV2, MT5, UV3]
+tokens: [border-w, corner, cut, elev-2, font-text, ink, line, numerals, paper, radius-l, radius-pill, radius-s, space, surface-1, surface-2, weight-text]
+slots: [address, screen-src, screen-alt, phone-src, phone-alt]
+forms: [browser, phone, minimal]
+sizes: []
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a frame shows a picture, a film or a screen and is not the page's main action, so a page holding only a frame shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a frame shows a picture, a film or a screen and is not the page's main action, so a page holding only a frame shows no main action; the main action of a page is its solid button" }
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the scale contrast of the first view as a page; a page that holds one frame alone has one block and at most one small text, so no text or block can stand far above the rest" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one device frame alone has no composition to measure (the empty space is all leftover around one device)" }
+    - { rule: UR4, reason: "UR4 is a page rule: it reads the pace of the sections down a page; a page that stacks frames alone (as the family page does) repeats one block of close height and density, which a real page breaks with its own sections" }

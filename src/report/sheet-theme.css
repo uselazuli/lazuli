@@ -1,0 +1,84 @@
+/* The look of the options page that render-options writes (index.html). Every color, font and size of that page
+   lives here; restyle the page by editing this file only.
+   No font files are bundled: each family names Schibsted Grotesk or JetBrains Mono first, so an installed copy is
+   used, and falls back to the system-ui and ui-monospace stacks otherwise. */
+
+:root {
+  color-scheme: light dark;
+  --lzo-navy: #23399A;
+  --lzo-gold: #8A6516;
+  --lzo-ground: #F2F4F8;
+  --lzo-frame: #FFFFFF;
+  --lzo-ink: #161B33;
+  --lzo-muted: #4B5270;
+  --lzo-line: #CDD3E0;
+  --lzo-link: var(--lzo-navy);
+  --lzo-focus: var(--lzo-gold);
+  --lzo-font-ui: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --lzo-font-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --lzo-text: 0.9375rem;
+  --lzo-small: 0.8125rem;
+  --lzo-title: 1.75rem;
+  --lzo-name: 1.0625rem;
+  --lzo-space: 1rem;
+  --lzo-measure: 64ch;
+  --lzo-page: 90rem;
+  --lzo-reading: 22rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lzo-gold: #D9AE55;
+    --lzo-ground: #0F1430;
+    --lzo-frame: #171E40;
+    --lzo-ink: #E6E9F4;
+    --lzo-muted: #A6AEC9;
+    --lzo-line: #2E3866;
+    --lzo-link: #A9B8FF;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--lzo-ground); color: var(--lzo-ink); }
+body { margin: 0; font-family: var(--lzo-font-ui); font-size: var(--lzo-text); line-height: 1.5; }
+code, .lzo-code { font-family: var(--lzo-font-code); font-size: 0.92em; }
+
+a { color: var(--lzo-link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--lzo-focus); outline-offset: 3px; border-radius: 2px; }
+
+.lzo-page { max-width: var(--lzo-page); margin: 0 auto; padding: calc(var(--lzo-space) * 3) clamp(var(--lzo-space), 4vw, calc(var(--lzo-space) * 3)) calc(var(--lzo-space) * 5); }
+
+.lzo-head { padding-bottom: calc(var(--lzo-space) * 1.75); border-bottom: 2px solid var(--lzo-ink); }
+.lzo-head h1 { margin: 0; font-size: var(--lzo-title); font-weight: 650; line-height: 1.15; letter-spacing: -0.01em; }
+.lzo-head h1 .lzo-code { font-weight: 500; }
+.lzo-head p { margin: calc(var(--lzo-space) * 0.5) 0 0; max-width: var(--lzo-measure); color: var(--lzo-muted); }
+
+.lzo-option { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, var(--lzo-reading)); gap: calc(var(--lzo-space) * 1.25) calc(var(--lzo-space) * 2.5); padding: calc(var(--lzo-space) * 2) 0 calc(var(--lzo-space) * 2.5); border-bottom: 1px solid var(--lzo-line); }
+.lzo-option > header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--lzo-space) * 0.5) calc(var(--lzo-space) * 1.5); }
+.lzo-option h2 { margin: 0; font-family: var(--lzo-font-code); font-size: var(--lzo-name); font-weight: 600; overflow-wrap: anywhere; }
+.lzo-option h2 a { color: var(--lzo-ink); }
+.lzo-links { display: flex; flex-wrap: wrap; gap: calc(var(--lzo-space) * 1.25); margin: 0; padding: 0; list-style: none; font-size: var(--lzo-small); }
+
+.lzo-views { display: grid; grid-template-columns: var(--lzo-cols, 1fr); gap: var(--lzo-space); align-items: start; margin: 0; }
+.lzo-views figure { margin: 0; min-width: 0; }
+.lzo-views a { display: block; border-radius: 2px; }
+.lzo-views img { display: block; width: 100%; height: auto; background: var(--lzo-frame); border: 1px solid var(--lzo-line); }
+.lzo-views figcaption, .lzo-missing { margin-top: calc(var(--lzo-space) * 0.375); color: var(--lzo-muted); font-size: var(--lzo-small); }
+.lzo-missing { padding: calc(var(--lzo-space) * 2) var(--lzo-space); border: 1px dashed var(--lzo-line); }
+
+.lzo-reading { min-width: 0; }
+.lzo-reading h3 { margin: 0 0 calc(var(--lzo-space) * 0.25); font-size: var(--lzo-small); font-weight: 600; }
+.lzo-reading h3 ~ h3 { margin-top: var(--lzo-space); }
+.lzo-reading ul { margin: 0; padding: 0; list-style: none; font-family: var(--lzo-font-code); font-size: var(--lzo-small); line-height: 1.55; color: var(--lzo-muted); }
+.lzo-reading li { overflow-wrap: anywhere; }
+.lzo-reading li + li { margin-top: calc(var(--lzo-space) * 0.25); }
+.lzo-check { margin: var(--lzo-space) 0 0; padding-left: calc(var(--lzo-space) * 0.75); border-left: 2px solid var(--lzo-gold); font-size: var(--lzo-small); }
+
+@media (max-width: 60rem) {
+  .lzo-option { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .lzo-views { grid-template-columns: minmax(0, 1fr); }
+  .lzo-views figure + figure { max-width: 14rem; }
+}

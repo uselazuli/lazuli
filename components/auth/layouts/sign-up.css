@@ -1,0 +1,89 @@
+/*
+  auth, sign-up: the heading and the line on what the account gives sit over a thick ink rule. Under it each field is
+  a ruled row of two columns: the field at its own width, and beside it, in the quieter ink at the field's label
+  height, why we ask for it and what we do with it. The letter choice has a row of its own with no note, and the
+  button that sends the form leads the last line, with the way to sign in instead after it.
+  Below 48rem each note goes under its field, before the next rule.
+*/
+[data-layout="sign-up"] .auth-join__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(1.5 * var(--lz-space));
+  max-width: 60rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sign-up"] .auth-join__head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: end;
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(4 * var(--lz-space)));
+  row-gap: calc(0.75 * var(--lz-space));
+  padding-block-end: calc(1.25 * var(--lz-space));
+  border-block-end: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-ink);
+}
+
+[data-layout="sign-up"] .auth-join__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 3vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sign-up"] .auth-join__lede {
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="sign-up"] .auth-join__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-layout="sign-up"] .auth-join__row {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(4 * var(--lz-space)));
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: calc(1.25 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="sign-up"] .auth-join__why {
+  max-width: 28em;
+  margin: 0;
+  padding-block-start: 0.125rem;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sign-up"] .auth-join__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+  padding-block-start: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="sign-up"] .auth-join__instead {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  [data-layout="sign-up"] .auth-join__head,
+  [data-layout="sign-up"] .auth-join__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

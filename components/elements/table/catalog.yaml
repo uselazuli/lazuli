@@ -1,0 +1,65 @@
+# Synthetic copy for the slots of the table, shown by lazuli show-catalog. caption names the table and caption-id is
+# the id of the caption's words (the scrolling box is a region named by them alone, one per table on a page);
+# sort-note is read out after the caption once the script has made the column heads into sort buttons (with no script
+# the heads are plain text and the note is left out). sort-rising and sort-falling are the words for the two orders:
+# the script adds the one in force to the name of the button that orders the rows, and fills the table's status line
+# from sort-status after each sort, {column} becoming the head's words and {order} the order's word.
+# col-1 to col-4 head the columns, and col-1-sort to col-4-sort say how each orders the rows as the markup gives them
+# (ascending, descending, or none for a column that does not; one column at most is not none). The cells are named by
+# row and column: row-N-col-1 is the row's head, row-N-col-2 a plain cell, row-N-col-3 a day in words with
+# row-N-col-3-value the same day as an ISO date (the cell's datetime, which also orders the column), and row-N-col-4
+# a number in words with row-N-col-4-value the same number as a plain figure (it orders the column). Here each row
+# has a bike, a service, the day it was booked and its price; the rows are written newest booking first, so
+# col-3-sort is descending. The plain form shows the same caption, heads and cells and leaves out the sort words and
+# the col-N-sort values, since it never orders the rows; it needs no script, and its scrolling box is a tab stop in
+# the markup, so a keyboard reaches a table wider than its box with no script.
+caption: Repairs booked this month
+caption-id: repairs-booked
+sort-note: "Column heads are buttons: choose one to sort by it, again to reverse."
+sort-rising: ascending
+sort-falling: descending
+sort-status: "Sorted by {column}, {order}"
+col-1: Bike
+col-1-sort: none
+col-2: Service
+col-2-sort: none
+col-3: Booked
+col-3-sort: descending
+col-4: Price
+col-4-sort: none
+row-1-col-1: Cargo bike
+row-1-col-2: Full service
+row-1-col-3: 10 Dec
+row-1-col-3-value: "2026-12-10"
+row-1-col-4: "$140"
+row-1-col-4-value: "140"
+row-2-col-1: Gravel bike
+row-2-col-2: Tune-up
+row-2-col-3: 9 Dec
+row-2-col-3-value: "2026-12-09"
+row-2-col-4: "$65"
+row-2-col-4-value: "65"
+row-3-col-1: Steel tourer
+row-3-col-2: Brake service
+row-3-col-3: 8 Dec
+row-3-col-3-value: "2026-12-08"
+row-3-col-4: "$48"
+row-3-col-4-value: "48"
+row-4-col-1: Road bike
+row-4-col-2: Wheel true
+row-4-col-3: 4 Dec
+row-4-col-3-value: "2026-12-04"
+row-4-col-4: "$30"
+row-4-col-4-value: "30"
+row-5-col-1: "Kids' bike"
+row-5-col-2: Chain and gears
+row-5-col-3: 3 Dec
+row-5-col-3-value: "2026-12-03"
+row-5-col-4: "$35"
+row-5-col-4-value: "35"
+row-6-col-1: Folding bike
+row-6-col-2: Puncture repair
+row-6-col-3: 2 Dec
+row-6-col-3-value: "2026-12-02"
+row-6-col-4: "$15"
+row-6-col-4-value: "15"

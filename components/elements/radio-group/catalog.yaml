@@ -1,0 +1,20 @@
+# Synthetic copy for the slots of the radio group, shown by lazuli show-catalog. legend names the question; name is the
+# name the radios share, one per group on a page; each option has its text, a detail line and the value it sends;
+# message-id is the id of the group's field message; help shows under the group; error replaces it when the page
+# makes the group required and it is sent with no choice, and says how to fix it. The first option starts chosen (a
+# free, safe default); a page that needs a deliberate answer removes that checked attribute, or the error can never
+# show.
+legend: Getting the bike back
+name: pick-up
+first: Collect it from the shop
+first-detail: Free. We are open until 6 pm on weekdays.
+first-value: collect
+second: Deliver it to my door
+second-detail: $12 within 5 km, the evening it is ready.
+second-value: deliver
+third: Keep it until the weekend
+third-detail: Stored free until Monday morning.
+third-value: store
+message-id: pick-up-message
+help: We text you the moment the bike is ready.
+error: Choose how you want to get the bike back.

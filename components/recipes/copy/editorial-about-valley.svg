@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Map of the Wray valley from the hills down to the sea at Wrayhaven, the river winding through four towns, a dot for every place we have reported from and our office in the town at the middle</title>
+<rect width="1200" height="800" fill="#ebe7d8"/>
+<path d="M600 0 C700 80 860 40 960 110 C1060 180 1140 140 1200 200 V0 Z" fill="#c9c2a4"/>
+<path d="M760 0 C840 40 960 20 1040 70 C1110 110 1160 90 1200 110 V0 Z" fill="#aaa283"/>
+<path d="M0 520 C80 560 120 640 100 700 C90 740 120 780 140 800 H0 Z" fill="#a9c8d6"/>
+<path d="M1120 40 C1000 140 940 160 860 240 C780 320 700 280 620 360 C540 440 440 400 360 480 C280 560 200 560 120 640" fill="none" stroke="#7fa8bc" stroke-width="22" stroke-linecap="round"/>
+<g fill="#3f5f4a"><circle cx="880" cy="130" r="9"/><circle cx="960" cy="210" r="9"/><circle cx="820" cy="220" r="9"/><circle cx="1040" cy="150" r="9"/><circle cx="760" cy="160" r="9"/><circle cx="700" cy="260" r="9"/><circle cx="900" cy="300" r="9"/><circle cx="640" cy="200" r="9"/><circle cx="600" cy="330" r="9"/><circle cx="760" cy="360" r="9"/><circle cx="520" cy="280" r="9"/><circle cx="470" cy="400" r="9"/><circle cx="560" cy="440" r="9"/><circle cx="680" cy="430" r="9"/><circle cx="400" cy="330" r="9"/><circle cx="360" cy="470" r="9"/><circle cx="300" cy="400" r="9"/><circle cx="460" cy="520" r="9"/><circle cx="260" cy="520" r="9"/><circle cx="380" cy="580" r="9"/><circle cx="200" cy="460" r="9"/><circle cx="520" cy="600" r="9"/><circle cx="160" cy="600" r="9"/><circle cx="620" cy="540" r="9"/><circle cx="300" cy="640" r="9"/><circle cx="440" cy="660" r="9"/><circle cx="820" cy="460" r="9"/><circle cx="940" cy="400" r="9"/><circle cx="1060" cy="300" r="9"/><circle cx="1000" cy="500" r="9"/></g>
+<g fill="#5d564c"><rect x="884" y="232" width="30" height="30"/><rect x="384" y="434" width="30" height="30"/><rect x="120" y="596" width="30" height="30"/></g>
+<path d="M96 650 L130 620 M130 690 L150 650" stroke="#5d564c" stroke-width="8" stroke-linecap="round"/>
+<rect x="616" y="318" width="44" height="44" fill="#b5452f"/><path d="M606 322 L638 292 L670 322 Z" fill="#2f2b24"/>
+</svg>

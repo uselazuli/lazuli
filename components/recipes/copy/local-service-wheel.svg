@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<title>A front wheel turning in the truing stand, the gauge set close to its rim</title>
+<rect width="600" height="600" fill="#ece3cf"/>
+<path d="M60 560 H540 M120 560 L150 140 M480 560 L450 140" stroke="#3a3e45" stroke-width="20" stroke-linecap="round"/>
+<circle cx="300" cy="320" r="210" fill="none" stroke="#24282e" stroke-width="26"/>
+<circle cx="300" cy="320" r="190" fill="none" stroke="#a7adb3" stroke-width="10"/>
+<g stroke="#6d747c" stroke-width="4"><line x1="320" y1="320" x2="463" y2="409"/><line x1="319" y1="327" x2="423" y2="460"/><line x1="315" y1="333" x2="368" y2="493"/><line x1="310" y1="337" x2="304" y2="506"/><line x1="303" y1="340" x2="241" y2="496"/><line x1="297" y1="340" x2="184" y2="465"/><line x1="290" y1="337" x2="141" y2="417"/><line x1="285" y1="333" x2="118" y2="357"/><line x1="281" y1="327" x2="116" y2="292"/><line x1="280" y1="320" x2="137" y2="231"/><line x1="281" y1="313" x2="177" y2="180"/><line x1="285" y1="307" x2="232" y2="147"/><line x1="290" y1="303" x2="296" y2="134"/><line x1="297" y1="300" x2="359" y2="144"/><line x1="303" y1="300" x2="416" y2="175"/><line x1="310" y1="303" x2="459" y2="223"/><line x1="315" y1="307" x2="482" y2="283"/><line x1="319" y1="313" x2="484" y2="348"/></g>
+<circle cx="300" cy="320" r="24" fill="#3a3e45"/>
+<path d="M150 320 H276 M324 320 H450" stroke="#3a3e45" stroke-width="12"/>
+<rect x="282" y="76" width="36" height="40" rx="6" fill="#c4532f"/>
+<path d="M300 116 V128" stroke="#c4532f" stroke-width="6"/>
+</svg>

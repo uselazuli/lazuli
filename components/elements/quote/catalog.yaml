@@ -1,0 +1,6 @@
+# Synthetic copy for the slots of the quote, shown by lazuli show-catalog. quote is the words as the person said
+# them, with no quote marks (the element draws them in the marks of the page's language); name and role say who
+# said it.
+quote: My chain had slipped for a month. They found a bent hanger, fixed it the same day and showed me how to check it myself.
+name: Marta Ruiz
+role: Rides to work every day, 14 km each way

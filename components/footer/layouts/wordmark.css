@@ -1,0 +1,175 @@
+/*
+  footer, wordmark: the destinations in three short columns and the ways to reach a person in a wider one, then the
+  name of the place set as wide as the band (the size reads the band's own width, so the name fills it in any
+  column it sits in), tight and on one line while it fits, and the legal line under it. The name is real text and a
+  link home. The page ends on it.
+*/
+[data-layout="wordmark"] .footer-mark__sheet {
+  display: grid;
+  row-gap: calc(2 * var(--lz-space));
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 6vw, calc(5 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space))) calc(1.5 * var(--lz-space));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  container-type: inline-size;
+}
+
+[data-layout="wordmark"] .footer-mark__top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  column-gap: calc(3 * var(--lz-space));
+  row-gap: calc(2 * var(--lz-space));
+}
+
+[data-layout="wordmark"] .footer-mark__groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="wordmark"] .footer-mark__group-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="wordmark"] .footer-mark__group-title {
+  margin-block-end: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="wordmark"] .footer-mark__group ul {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="wordmark"] .footer-mark__group a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: max(1.5rem, calc(0.75 * var(--lz-control-h)));
+  color: var(--lz-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="wordmark"] .footer-mark__group a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+
+[data-layout="wordmark"] .footer-mark__group a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+[data-layout="wordmark"] .footer-mark__group a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="wordmark"] .footer-mark__contact {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.375 * var(--lz-space));
+  min-width: 0;
+  font-style: normal;
+}
+
+[data-layout="wordmark"] .footer-mark__contact > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="wordmark"] .footer-mark__contact-title {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="wordmark"] .footer-mark__contact-note {
+  max-width: 34ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="wordmark"] .footer-mark__word {
+  margin: calc(2 * var(--lz-space)) 0 0;
+  font-family: var(--lz-font-display);
+  font-size: 13cqi;
+  font-weight: var(--lz-weight-display);
+  line-height: 0.88;
+  letter-spacing: min(var(--lz-track-display), -0.02em);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="wordmark"] .footer-mark__word a {
+  color: var(--lz-ink);
+  text-decoration: none;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="wordmark"] .footer-mark__word a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.03em;
+  text-underline-offset: 0.08em;
+}
+
+[data-layout="wordmark"] .footer-mark__word a:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+[data-layout="wordmark"] .footer-mark__word a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="wordmark"] .footer-mark__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  font-size: 1rem;
+}
+
+[data-layout="wordmark"] .footer-mark__company {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="wordmark"] .footer-mark__policies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  row-gap: calc(0.125 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="wordmark"] .footer-mark__legal {
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+@media (max-width: 48rem) {
+  [data-layout="wordmark"] .footer-mark__top,
+  [data-layout="wordmark"] .footer-mark__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

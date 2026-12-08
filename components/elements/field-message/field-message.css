@@ -1,0 +1,100 @@
+/* Field message. The line under a field: help, invalid or success, in data-state. The field's control points at it
+   with aria-describedby, so it is read with the field, and it is a polite live region, so a change to invalid or
+   success is announced once without moving focus. Help is quiet text with no mark; invalid adds a mark (a diamond
+   holding an exclamation stroke) in the action color pulled toward the ink and sets the words in the ink, so only the
+   mark (and the field's margin bar) carry the color; success adds a check and keeps the ink. The state never rests
+   on color alone: the mark and the words carry it. Sizes follow the field around it (em), so the message has no
+   sizes of its own. field-message.js sets the state from the control's validity. */
+[data-element="field-message"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45em;
+  box-sizing: border-box;
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-family: var(--lz-font-text);
+  font-size: 0.875em;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="field-message"][data-form="under"] {
+  margin-block-start: calc(var(--lz-space) * 0.4);
+}
+[data-element="field-message"] > [data-part="text"] {
+  min-inline-size: 0;
+}
+
+/* The mark: one glyph box the height of a line, so it sits on the first line of a message that wraps. */
+[data-element="field-message"] > [data-part="icon"] {
+  display: none;
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  margin-block-start: 0.125em;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    scale var(--lz-dur-2) var(--lz-ease-spring),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="field-message"]:is([data-state="invalid"], [data-state="success"]) > [data-part="icon"] {
+  display: block;
+  scale: 1;
+  opacity: 1;
+}
+/* The mark springs in from 60% the moment the state changes (it had no box before, so it starts from here). */
+@starting-style {
+  [data-element="field-message"]:is([data-state="invalid"], [data-state="success"]) > [data-part="icon"] {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+[data-element="field-message"] [data-part="invalid-mark"],
+[data-element="field-message"] [data-part="invalid-stroke"],
+[data-element="field-message"] [data-part="success-mark"] {
+  display: none;
+}
+
+/* Invalid: the words in the ink, at full strength over the quiet help; the mark in the action color pulled toward the
+   ink, so it reads on both grounds. */
+[data-element="field-message"][data-state="invalid"] {
+  color: var(--lz-ink);
+}
+[data-element="field-message"][data-state="invalid"] > [data-part="icon"] {
+  color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+}
+[data-element="field-message"][data-state="invalid"] [data-part="invalid-mark"] {
+  display: inline;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+[data-element="field-message"][data-state="invalid"] [data-part="invalid-stroke"] {
+  display: inline;
+  stroke: var(--lz-paper);
+  stroke-width: 1.9;
+}
+
+/* Success: the ink, and a check drawn with the border weight of the look. */
+[data-element="field-message"][data-state="success"] {
+  color: var(--lz-ink);
+}
+[data-element="field-message"][data-state="success"] [data-part="success-mark"] {
+  display: inline;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* Reduced motion: the mark and the color change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="field-message"],
+  [data-element="field-message"] > [data-part="icon"] {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,32 @@
+id: story
+name: Story
+effect: The visitor can tell how the company came to be what it is, in order and by date, and where it is going next.
+hypothesis: CH26
+rules: [AP1, AP4, RV2, TR1, TR4, CR12]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [title, lede, done, e1-iso, e1-year, e1-title, e1-detail, first-src, first-alt, e2-iso, e2-year, e2-title, e2-detail, shed-src, shed-alt, e3-iso, e3-year, e3-title, e3-detail, e4-iso, e4-year, e4-title, e4-detail, e5-iso, e5-year, e5-title, e5-detail, now, e6-iso, e6-year, e6-title, e6-detail, next, e7-iso, e7-year, e7-title, e7-detail]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a story rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Spine
+    elements: [timeline-item, image-frame]
+    variants: []
+  - id: years-across
+    name: Years across
+    elements: [timeline-item]
+    variants: []
+  - id: chapters
+    name: Chapters
+    elements: [timeline-item, image-frame]
+    variants: []
+  - id: keyed-drawing
+    name: Keyed drawing
+    elements: [image-frame]
+    variants: []

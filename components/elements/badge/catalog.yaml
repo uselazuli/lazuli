@@ -1,0 +1,9 @@
+# Synthetic copy for the slots of the badge, shown by lazuli show-catalog. status: tone is note, success, warning or
+# alert (the mark changes its shape with it), text says the state in two or three words. count: count is the number
+# shown, count-label says the number with its unit, read in its place. dot: dot-label names what the dot means, read in
+# its place.
+tone: success
+text: Ready for pick-up
+count: "12"
+count-label: 12 new bookings
+dot-label: New messages from the workshop

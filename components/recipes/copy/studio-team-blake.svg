@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Euan Blake, a developer, with red hair, in a grey hoodie with the hood down</title>
+<rect width="480" height="480" fill="#dde6dc"/>
+<path d="M146 340 Q138 244 240 240 Q342 244 334 340 Z" fill="#545b63"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#6b737c"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#f0c6a6"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#f0c6a6"/>
+<path d="M158 210 Q150 110 240 106 Q330 110 322 210 Q312 150 240 146 Q170 150 158 210 Z" fill="#c4622d"/><path d="M178 312 Q240 360 302 312" fill="none" stroke="#545b63" stroke-width="14"/>
+<g stroke="#e8ebee" stroke-width="6" stroke-linecap="round"><line x1="222" y1="340" x2="218" y2="404"/><line x1="258" y1="340" x2="262" y2="404"/></g>
+<path d="M166 480 L178 432 Q182 420 196 420 L284 420 Q298 420 302 432 L314 480" fill="none" stroke="#545b63" stroke-width="8"/>
+</svg>

@@ -1,0 +1,15 @@
+<!-- comparison, feature table: three ways to a warmer sash window, the brand's two and the usual one, as a real table: a caption, the options as column heads and the questions as row heads. The table scrolls sideways inside its own region on a narrow screen, a region named by the caption that the keyboard can reach, so the page itself never scrolls sideways. What the brand's options cost the buyer, the source and the action follow the table. -->
+<section data-piece="comparison" data-layout="feature-table" class="cmp-table" aria-labelledby="comparison-table-title">
+  <div class="cmp-table__frame">
+    <div class="cmp-table__head">
+      <h2 class="cmp-table__title" id="comparison-table-title">{{table-title}}</h2>
+      <p class="cmp-table__lede">{{table-lede}}</p>
+    </div>
+    <div data-element="table" data-form="sort" data-size="m" class="cmp-table__table"><div data-part="scroll" role="region" aria-labelledby="comparison-table-caption" tabindex="0"><table><caption><span id="comparison-table-caption">{{caption}}</span></caption><thead><tr><th scope="col">{{col-question}}</th><th scope="col">{{opt-1}}</th><th scope="col">{{opt-2}}</th><th scope="col">{{opt-3}}</th></tr></thead><tbody><tr><th scope="row">{{row-1}}</th><td>{{row-1-a}}</td><td>{{row-1-b}}</td><td>{{row-1-c}}</td></tr><tr><th scope="row">{{row-2}}</th><td>{{row-2-a}}</td><td>{{row-2-b}}</td><td>{{row-2-c}}</td></tr><tr><th scope="row">{{row-3}}</th><td>{{row-3-a}}</td><td>{{row-3-b}}</td><td>{{row-3-c}}</td></tr><tr><th scope="row">{{row-4}}</th><td>{{row-4-a}}</td><td>{{row-4-b}}</td><td>{{row-4-c}}</td></tr><tr><th scope="row">{{row-5}}</th><td>{{row-5-a}}</td><td>{{row-5-b}}</td><td>{{row-5-c}}</td></tr><tr><th scope="row">{{row-6}}</th><td>{{row-6-a}}</td><td>{{row-6-b}}</td><td>{{row-6-c}}</td></tr><tr><th scope="row">{{row-7}}</th><td>{{row-7-a}}</td><td>{{row-7-b}}</td><td>{{row-7-c}}</td></tr></tbody></table></div></div>
+    <div class="cmp-table__foot">
+      <p class="cmp-table__cost"><strong class="cmp-table__cost-label">{{own-cost-label}}</strong> {{table-cost}}</p>
+      <p class="cmp-table__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="cmp-table__source">{{source}}</p>
+    </div>
+  </div>
+</section>

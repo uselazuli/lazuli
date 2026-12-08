@@ -1,0 +1,4 @@
+# Synthetic copy for the slots of the keyboard keys, shown by lazuli show-catalog. key-1 and key-2 are the keys of a
+# combination pressed together, each as printed on the key; for one key, keep one kbd part and remove the joiner.
+key-1: Ctrl
+key-2: Enter

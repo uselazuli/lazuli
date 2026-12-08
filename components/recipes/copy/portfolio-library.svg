@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>The front of Kelham Library, a new name board painted in cream on deep red over its door, with a lamp above</title>
+<rect width="1200" height="800" fill="#dfe5e8"/>
+<rect x="150" y="160" width="900" height="560" fill="#b8a48a"/>
+<g stroke="#a3907a" stroke-width="4"><path d="M150 220 H1050"/><path d="M150 280 H1050"/><path d="M150 340 H1050"/><path d="M150 400 H1050"/><path d="M150 460 H1050"/><path d="M150 520 H1050"/><path d="M150 580 H1050"/><path d="M150 640 H1050"/><path d="M150 700 H1050"/></g>
+<path d="M120 160 L600 60 L1080 160 Z" fill="#6b5a4a"/>
+<rect x="260" y="230" width="680" height="120" fill="#7a2a2a"/>
+<rect x="276" y="246" width="648" height="88" fill="none" stroke="#e7c98a" stroke-width="4"/>
+<g fill="#f3ead6"><rect x="310" y="266" width="52" height="50"/><rect x="380" y="276" width="46" height="40"/><rect x="450" y="276" width="52" height="40"/><rect x="520" y="266" width="46" height="50"/><rect x="590" y="276" width="52" height="40"/><rect x="660" y="276" width="46" height="40"/><rect x="730" y="266" width="52" height="50"/><rect x="800" y="276" width="46" height="40"/></g>
+<rect x="490" y="420" width="220" height="300" fill="#2f4f3a"/>
+<path d="M600 420 V720" stroke="#1f3a2a" stroke-width="6"/>
+<circle cx="600" cy="390" r="16" fill="#e7c98a"/>
+<rect x="220" y="440" width="180" height="180" fill="#c8d8dc"/><rect x="800" y="440" width="180" height="180" fill="#c8d8dc"/>
+<path d="M310 440 V620 M890 440 V620" stroke="#b8a48a" stroke-width="8"/>
+<rect y="720" width="1200" height="80" fill="#8f8a80"/>
+</svg>

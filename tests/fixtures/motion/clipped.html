@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clipped</title>
+<style>
+  body { margin: 0; padding: 32px; font: 18px/1.5 system-ui, sans-serif; background: #fff; min-height: 3400px; position: relative; }
+  @keyframes pulse { from { opacity: 0.2; } to { opacity: 1; } }
+  .shut { height: 0; overflow: hidden; }
+  /* Planted: one animated element clipped by a closed parent, one far below the first screen. */
+  .hidden-pulse { width: 200px; height: 80px; background: #c33; animation: pulse 600ms ease-out infinite alternate; }
+  .far-pulse { position: absolute; top: 3000px; left: 32px; width: 200px; height: 80px; background: #33c; animation: pulse 600ms ease-out infinite alternate; }
+</style>
+</head>
+<body>
+<p>Two animations run where nobody sees them.</p>
+<div class="shut"><div class="hidden-pulse" id="clipped"></div></div>
+<div class="far-pulse" id="far"></div>
+</body>
+</html>

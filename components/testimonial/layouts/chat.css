@@ -1,0 +1,100 @@
+/*
+  testimonial, chat: the repair as the messages went, so the praise at the end arrives with the work that earned it.
+  The heading and the note that the thread is shared with her permission stand on the start side and stay in view
+  while the thread is read (sticky on wide screens); the thread runs down the end side in the chat-bubble element:
+  the workshop's turns as notes behind a rule, hers as blocks of the second surface toward the end edge, each naming
+  its sender and time in words. Her last message, the thanks after the ride, is set apart by more room above it and
+  its words one step up the scale. Sizes step on the look's scale (--lz-scale) from 1rem.
+*/
+.testimonial.testimonial--chat {
+  --chat-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --chat-t1: calc(1rem * var(--lz-scale));
+  --chat-t2: calc(var(--chat-t1) * var(--lz-scale));
+  --chat-t3: calc(var(--chat-t2) * var(--lz-scale));
+  --chat-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--chat-gutter);
+}
+
+.testimonial-chat {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  align-items: start;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.testimonial-chat__head {
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+  grid-column: 1 / 5;
+  display: grid;
+  gap: var(--lz-space);
+  min-width: 0;
+}
+
+.testimonial-chat__label,
+.testimonial-chat__title,
+.testimonial-chat__consent {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-chat__label,
+.testimonial-chat__consent {
+  color: var(--chat-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.testimonial-chat__title {
+  font-family: var(--lz-font-display);
+  font-size: var(--chat-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.testimonial-chat__thread {
+  grid-column: 6 / -1;
+  display: grid;
+  gap: calc(1.5 * var(--lz-space));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.testimonial-chat__turn {
+  display: flex;
+  min-width: 0;
+}
+
+.testimonial-chat__turn--rider {
+  justify-content: flex-end;
+}
+
+.testimonial-chat__turn > [data-element="chat-bubble"] {
+  inline-size: min(100%, 34em);
+}
+
+.testimonial-chat__turn--last {
+  margin-top: calc(2 * var(--lz-space));
+}
+
+.testimonial-chat__turn--last [data-part="body"] {
+  font-size: var(--chat-t1);
+}
+
+@media (max-width: 64rem) {
+  .testimonial-chat__head,
+  .testimonial-chat__thread {
+    grid-column: 1 / -1;
+  }
+
+  .testimonial-chat__head {
+    position: static;
+  }
+}

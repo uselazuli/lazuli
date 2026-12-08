@@ -1,0 +1,140 @@
+/*
+  portfolio-index, what changed first: the heading and the lede, then one project a row under an ink rule two lines
+  thick. What changed leads each row on the first eight of twelve columns, a sentence in the display face a step
+  under the heading that fills them up to the look's measure; the project is named on the last four, against it, its
+  first line on the sentence's first line: the name as the link, then client, year and discipline in the quiet ink.
+  On a phone the name falls under the sentence.
+*/
+[data-layout="outcomes"] .pfx-out__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pfx-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="outcomes"] .pfx-out__head,
+[data-layout="outcomes"] .pfx-out__body,
+[data-layout="outcomes"] .pfx-out__list,
+[data-layout="outcomes"] .pfx-out__item,
+[data-layout="outcomes"] .pfx-out__project {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+[data-layout="outcomes"] .pfx-out__head {
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+[data-layout="outcomes"] .pfx-out__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pfx-t3), 3vw, var(--pfx-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="outcomes"] .pfx-out__lede {
+  grid-column: 8 / -1;
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="outcomes"] .pfx-out__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+}
+
+[data-layout="outcomes"] .pfx-out__item {
+  border-bottom: var(--pfx-rule) solid var(--lz-line);
+}
+
+[data-layout="outcomes"] .pfx-out__project {
+  align-items: baseline;
+  row-gap: calc(0.75 * var(--lz-space));
+  padding-block: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="outcomes"] .pfx-out__changed {
+  grid-column: 1 / 9;
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--pfx-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.22;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+[data-layout="outcomes"] .pfx-out__meta {
+  grid-column: 9 / -1;
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+}
+
+[data-layout="outcomes"] .pfx-out__name {
+  margin: 0;
+  font-size: var(--pfx-t1);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+[data-layout="outcomes"] .pfx-out__meta .pfx-out__for {
+  row-gap: calc(0.125 * var(--lz-space));
+}
+
+[data-layout="outcomes"] .pfx-out__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="outcomes"] .pfx-out__list:not(:has(> li)) {
+  display: none;
+}
+
+[data-layout="outcomes"] .pfx-out__list:not(:has(> li)) ~ .pfx-out__empty {
+  display: block;
+}
+
+[data-layout="outcomes"] .pfx-out__foot {
+  grid-column: 1 / -1;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="outcomes"] .pfx-out__title,
+  [data-layout="outcomes"] .pfx-out__lede,
+  [data-layout="outcomes"] .pfx-out__empty {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="outcomes"] .pfx-out__lede {
+    font-size: 1rem;
+  }
+
+  [data-layout="outcomes"] .pfx-out__changed,
+  [data-layout="outcomes"] .pfx-out__meta {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,271 @@
+/*
+  gallery, grid with lightbox: the heading across the top, with the line on what the band holds and how to open a
+  piece at its end side. Under it the work as the lightbox element's thumbnails: the first piece on a large tile two
+  columns wide and two rows tall, the rest in an even run beside and under it, each with its name and what was done.
+  The last piece widens to close the last row, at the height of one tile.
+  With no script a thumbnail is a link to its picture; with it, a press opens the picture whole over the page (the
+  element's viewer). Pictures are shown as drawn, cropped to their tiles.
+*/
+section[data-piece="gallery"][data-layout="grid-lightbox"] {
+  --view-t1: calc(1rem * var(--lz-scale));
+  --view-t2: calc(var(--view-t1) * var(--lz-scale));
+  --view-t3: calc(var(--view-t2) * var(--lz-scale));
+  --view-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="grid-lightbox"] .gallery-view__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  padding-bottom: clamp(var(--lz-space), 2vw, calc(1.5 * var(--lz-space)));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="grid-lightbox"] .gallery-view__eyebrow {
+  grid-column: 1 / 8;
+  margin: 0;
+  color: var(--view-quiet);
+  font-size: 0.9375rem;
+  letter-spacing: var(--lz-track-label);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__title {
+  grid-column: 1 / 8;
+  grid-row: 2 / span 2;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--view-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__lede,
+[data-layout="grid-lightbox"] .gallery-view__hint {
+  grid-column: 9 / -1;
+  max-width: 36ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__lede {
+  grid-row: 2;
+  font-size: var(--view-t1);
+  line-height: 1.45;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__hint {
+  grid-row: 3;
+  color: var(--view-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* The thumbnails: four columns, the first piece on a tile of two by two. */
+[data-layout="grid-lightbox"] [data-element="lightbox"] {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+[data-layout="grid-lightbox"] [data-element="lightbox"][data-form="grid"] > [data-part="grid"] {
+  --view-columns: 4;
+  --view-gap: clamp(var(--lz-space), 2vw, calc(1.5 * var(--lz-space)));
+  container-type: inline-size;
+  grid-template-columns: repeat(var(--view-columns), minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  column-gap: var(--view-gap);
+  row-gap: calc(1.75 * var(--lz-space));
+}
+
+[data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* The last piece closes the last row: past the run beside the large tile, it takes the cells the row has left. Its
+   picture keeps the height of one tile. */
+@media (min-width: 64.0625rem) {
+  [data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:last-child:nth-child(n + 6):nth-child(4n) {
+    grid-column: span 2;
+  }
+
+  [data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:last-child:nth-child(n + 6):nth-child(4n + 3) {
+    grid-column: span 3;
+  }
+
+  [data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:last-child:nth-child(n + 6):nth-child(4n + 2) {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  [data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:last-child:nth-child(n + 4):nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+
+  [data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:last-child:nth-child(n + 4):nth-child(3n + 1) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:last-child:nth-child(n + 2):nth-child(2n) {
+    grid-column: span 2;
+  }
+}
+
+[data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:last-child:not(:first-child) [data-part="thumb"] > img {
+  aspect-ratio: auto;
+  /* The height of a one-column picture: the column less the thumb's two edge lines, at 4 to 3. */
+  block-size: calc(((100cqi - (var(--view-columns) - 1) * var(--view-gap)) / var(--view-columns) - 2 * var(--lz-border-w)) * 0.75);
+}
+
+[data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="caption"] {
+  display: grid;
+  row-gap: calc(0.125 * var(--lz-space));
+  max-width: 40ch;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__name {
+  color: var(--lz-ink);
+  font-size: 1rem;
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+  line-height: 1.35;
+}
+
+[data-layout="grid-lightbox"] [data-part="grid"] > li:first-child .gallery-view__name {
+  font-family: var(--lz-font-display);
+  font-size: var(--view-t1);
+  font-weight: var(--lz-weight-display);
+}
+
+[data-layout="grid-lightbox"] .gallery-view__empty {
+  display: none;
+  grid-column: 1 / 8;
+  max-width: 34rem;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--view-t1);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="grid-lightbox"] [data-element="lightbox"]:not(:has([data-part="thumb"])) {
+  display: none;
+}
+
+[data-layout="grid-lightbox"] [data-element="lightbox"]:not(:has([data-part="thumb"])) ~ .gallery-view__empty {
+  display: block;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__frame:not(:has([data-part="thumb"])) :is(.gallery-view__hint, .gallery-view__foot) {
+  display: none;
+}
+
+[data-layout="grid-lightbox"] .gallery-view__foot {
+  grid-column: 1 / 8;
+  margin: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space))) 0 0;
+  color: var(--view-quiet);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="grid-lightbox"] [data-element="lightbox"][data-form="grid"] > [data-part="grid"] {
+    --view-columns: 3;
+  }
+
+  [data-layout="grid-lightbox"] .gallery-view__eyebrow,
+  [data-layout="grid-lightbox"] .gallery-view__title,
+  [data-layout="grid-lightbox"] .gallery-view__lede,
+  [data-layout="grid-lightbox"] .gallery-view__hint {
+    grid-column: 1 / 11;
+    grid-row: auto;
+  }
+
+  [data-layout="grid-lightbox"] .gallery-view__title {
+    font-size: var(--view-t2);
+  }
+
+  [data-layout="grid-lightbox"] .gallery-view__empty,
+  [data-layout="grid-lightbox"] .gallery-view__foot {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A phone: two columns, the first piece across both. */
+@media (max-width: 40rem) {
+  [data-layout="grid-lightbox"] [data-element="lightbox"][data-form="grid"] > [data-part="grid"] {
+    --view-columns: 2;
+    --view-gap: var(--lz-space);
+  }
+
+  [data-layout="grid-lightbox"] [data-element="lightbox"] [data-part="grid"] > li:first-child {
+    grid-row: auto;
+  }
+
+  [data-layout="grid-lightbox"] .gallery-view__eyebrow,
+  [data-layout="grid-lightbox"] .gallery-view__title,
+  [data-layout="grid-lightbox"] .gallery-view__lede,
+  [data-layout="grid-lightbox"] .gallery-view__hint {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="grid-lightbox"] .gallery-view__done {
+    font-size: 0.875rem;
+  }
+}
+
+/* With gallery-wall (breaks UR2): the thumbnails run edge to edge across the screen with hairline gaps and fill the
+   first view, each caption on its tile's foot; the heading row moves under the wall. */
+[data-layout="grid-lightbox"].gallery--wall .gallery-view__frame {
+  max-width: none;
+}
+
+[data-layout="grid-lightbox"].gallery--wall [data-element="lightbox"] {
+  grid-row: 1;
+  inline-size: auto;
+  margin-inline: calc(0.25 * var(--lz-space) - var(--gallery-gutter));
+}
+
+[data-layout="grid-lightbox"].gallery--wall [data-element="lightbox"][data-form="grid"] > [data-part="grid"] {
+  --view-gap: calc(0.25 * var(--lz-space));
+  gap: var(--view-gap);
+}
+
+[data-layout="grid-lightbox"].gallery--wall [data-element="lightbox"] [data-part="item"] {
+  gap: 0;
+}
+
+[data-layout="grid-lightbox"].gallery--wall [data-element="lightbox"] [data-part="thumb"] {
+  border-radius: 0;
+}
+
+[data-layout="grid-lightbox"].gallery--wall [data-element="lightbox"] [data-part="caption"] {
+  max-width: none;
+  padding: calc(0.375 * var(--lz-space)) calc(0.5 * var(--lz-space)) calc(0.5 * var(--lz-space));
+}
+
+[data-layout="grid-lightbox"].gallery--wall .gallery-view__head {
+  grid-row: 2;
+  margin: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space))) 0 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}

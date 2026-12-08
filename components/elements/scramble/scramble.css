@@ -1,0 +1,64 @@
+/* Scramble. A display line whose letters shuffle among themselves for a moment and settle into the words, from the
+   start of the line to its end, the first time it comes into view from below (data-state="resolving", under a
+   second). It never invents a glyph: a letter still settling shows another letter of the same line of about its own
+   width, so the line keeps its own voice and no stand-in covers its neighbours. The real letters stay in place, only out of
+   sight while their stand-in shows over them, so the line keeps its width, its breaks and its kerning through every
+   frame and nothing shifts when it settles. At rest, with no script, under reduced motion and in print it is plain
+   text; assistive technology reads the line once, from a hidden-but-read copy while it moves. Sizes s, m and l step
+   along the look's scale. */
+[data-element="scramble"] {
+  --scramble-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 22ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: min(var(--scramble-size), calc(1rem + 6vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="scramble"][data-size="s"] {
+  --scramble-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 26ch);
+}
+[data-element="scramble"][data-size="l"] {
+  --scramble-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 18ch);
+}
+/* Read by assistive technology, out of sight: the line while it settles. */
+[data-element="scramble"] [data-part="spoken"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A letter still settling: the real letter keeps its place unseen, its stand-in is drawn over it, centered. */
+[data-element="scramble"][data-form="resolve"] [data-glyph] {
+  position: relative;
+  color: transparent;
+}
+[data-element="scramble"][data-form="resolve"] [data-glyph]::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  color: var(--lz-ink);
+  translate: -50% 0;
+}
+[data-element="scramble"][data-form="resolve"] [data-glyph]:dir(rtl)::after {
+  translate: 50% 0;
+}
+/* Print shows the line, never a stand-in, even when it is printed mid-move. */
+@media print {
+  [data-element="scramble"][data-form="resolve"] [data-glyph] {
+    color: inherit;
+  }
+  [data-element="scramble"][data-form="resolve"] [data-glyph]::after {
+    content: none;
+  }
+}

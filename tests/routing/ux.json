@@ -1,0 +1,10 @@
+[
+  { "prompt": "Review the labels and error messages of this signup form", "expect": "lazuli-ux-flows-and-forms", "audience": "designer" },
+  { "prompt": "Cut the steps of our booking flow, it has too many screens", "expect": "lazuli-ux-flows-and-forms", "audience": "designer" },
+  { "prompt": "Which fields of this checkout form need autocomplete?", "expect": "lazuli-ux-flows-and-forms", "audience": "developer" },
+  { "prompt": "Should the required fields of our contact form have an asterisk or mark the optional ones?", "expect": "lazuli-ux-flows-and-forms", "audience": "designer" },
+  { "prompt": "Run a simulated task on the home page as someone from our audience trying to book a visit", "expect": "lazuli-ux-task-test", "audience": "designer" },
+  { "prompt": "Where would a first-time visitor get stuck trying to request a quote on this site?", "expect": "lazuli-ux-task-test", "audience": "designer" },
+  { "prompt": "Test the main task of this page step by step with our audience profile", "expect": "lazuli-ux-task-test", "audience": "designer" },
+  { "prompt": "My signup form has eight fields and people give up halfway. Which fields can I remove?", "expect": "lazuli-ux-flows-and-forms", "audience": "developer" }
+]

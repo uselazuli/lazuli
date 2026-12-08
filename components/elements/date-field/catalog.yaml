@@ -1,0 +1,17 @@
+# Synthetic copy for the slots of the date field, shown by lazuli show-catalog. label names the field; field-id and
+# message-id are the ids of the input and of its field message, one pair per field on a page; help says which days
+# can be picked; error replaces it when the date is outside them, and names the fix; min and max are the first and
+# last day that can be picked (YYYY-MM-DD); closed lists the weekdays that cannot be picked, by number (0 Sunday to 6
+# Saturday, comma separated, empty for none); choose names the key that opens the calendar; previous and next name
+# its month keys. Month and weekday names come from the page language.
+label: Drop-off day
+field-id: booking-day
+message-id: booking-day-message
+help: Any day from Monday to Saturday. We open at 8.
+error: Pick a day from Monday to Saturday before the end of March. We are closed on Sundays.
+min: "2026-12-07"
+max: "2027-03-31"
+closed: "0"
+choose: Choose a drop-off day
+previous: Previous month
+next: Next month

@@ -1,0 +1,124 @@
+/* Sparkline. A figure with the short run of readings that led to it: the label first (the look's label case and
+   tracking), then the latest figure in the display face with its unit beside it, and to its end a small line of the
+   readings, standing on a baseline of the look's line, with a light wash of the action color under it and a dot on
+   the last reading, the one the figure states. The line has no axis and no scale: it only shows the shape of the
+   run, and the summary under it says in words how it moved and where it peaked, so nothing rests on the line or its
+   color (the line is hidden from assistive tech). The line keeps its stroke width however wide the chart is drawn.
+   Sizes s, m, l set the figure and the chart. */
+[data-element="sparkline"] {
+  --spark-w: calc(var(--lz-control-h) * 3.4);
+  --spark-h: calc(var(--lz-control-h) * 0.95);
+  --spark-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.4);
+  box-sizing: border-box;
+  max-inline-size: min(100%, 24rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="sparkline"][data-size="s"] {
+  --spark-w: calc(var(--lz-control-h) * 2.6);
+  --spark-h: calc(var(--lz-control-h) * 0.7);
+  --spark-figure: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-size: 0.875rem;
+}
+[data-element="sparkline"][data-size="l"] {
+  --spark-w: calc(var(--lz-control-h) * 4.4);
+  --spark-h: calc(var(--lz-control-h) * 1.25);
+  --spark-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 1.125rem;
+}
+[data-element="sparkline"] p {
+  margin: 0;
+}
+[data-element="sparkline"] > [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-element="sparkline"] > [data-part="reading"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: calc(var(--lz-space) * 1.25);
+  row-gap: calc(var(--lz-space) * 0.5);
+}
+[data-element="sparkline"] [data-part="value"] {
+  display: flex;
+  align-items: baseline;
+  column-gap: 0.3em;
+  line-height: 1.2;
+}
+[data-element="sparkline"] [data-part="number"] {
+  font-family: var(--lz-font-display);
+  font-size: var(--spark-figure);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+[data-element="sparkline"] [data-part="unit"] {
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 1em;
+}
+[data-element="sparkline"][data-form="line"] [data-part="chart"] {
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: var(--spark-w);
+  block-size: var(--spark-h);
+  margin-block-end: 0.3em;
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="sparkline"] [data-part="chart"] > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+[data-element="sparkline"]:dir(rtl) [data-part="chart"] > svg {
+  scale: -1 1;
+}
+[data-element="sparkline"] [data-part="area"] {
+  fill: color-mix(in oklab, var(--lz-action) 16%, transparent);
+  stroke: none;
+}
+[data-element="sparkline"] [data-part="line"] {
+  fill: none;
+  stroke: color-mix(in oklab, var(--lz-ink) 88%, var(--lz-paper));
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* The last reading: a dot of the action color ringed with the paper, so it stands clear of the line. */
+[data-element="sparkline"] [data-part="end"] {
+  position: absolute;
+  inset-block-start: calc(var(--end-y, 0) / 32 * 100%);
+  inset-inline-start: calc(var(--end-x, 100) * 1%);
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-radius: 50%;
+  background-color: var(--lz-action);
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-paper);
+  translate: -50% -50%;
+}
+[data-element="sparkline"]:dir(rtl) [data-part="end"] {
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--end-x, 100) * 1%);
+  translate: 50% -50%;
+}
+[data-element="sparkline"] > [data-part="summary"] {
+  max-inline-size: 30em;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}

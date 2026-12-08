@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lazy pictures far from the first view</title>
+<style>
+body{margin:0;background:#fff;font-family:system-ui,sans-serif}
+.track{display:flex;gap:24px;overflow-x:auto;width:800px;margin:0 auto}
+.track img{flex:none;width:400px;height:300px;display:block}
+.spacer{height:60000px}
+.far{display:block;width:400px;height:300px;margin:0 auto}
+iframe{display:block;width:400px;height:120px;margin:0 auto;border:0}
+</style></head><body>
+<h1>Pictures out of view</h1>
+<div class="track" id="track">
+<img alt="" loading="lazy" src="lazy/track-1.svg"><img alt="" loading="lazy" src="lazy/track-2.svg"><img alt="" loading="lazy" src="lazy/track-3.svg"><img alt="" loading="lazy" src="lazy/track-4.svg"><img alt="" loading="lazy" src="lazy/track-5.svg"><img alt="" loading="lazy" src="lazy/track-6.svg"><img alt="" loading="lazy" src="lazy/track-7.svg"><img alt="" loading="lazy" src="lazy/track-8.svg">
+</div>
+<div class="spacer"></div>
+<img class="far" id="far" alt="" loading="lazy" src="lazy/far.svg">
+<iframe title="Framed page" loading="lazy" src="lazy/frame.html"></iframe>
+</body></html>

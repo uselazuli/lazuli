@@ -1,0 +1,117 @@
+/*
+  case-study, before and after: the client's name, the heading and the lede over the start of the band. The compare
+  slider takes the first seven of twelve columns; the three things that changed stand beside it on the last five,
+  on a rule of the ink two lines thick, each on the look's line: what changed as an h3 in the display face, how it
+  was in the quiet ink, how it is now in the full ink at the display weight, then the source of both readings. The
+  words before and after name each line, so the change never rests on the weight alone. The link to the work closes
+  the band. On a tablet and a phone the changes fall under the picture.
+*/
+[data-layout="before-after"] .cs-pair__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cs-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="before-after"] .cs-pair__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="before-after"] .cs-pair__client {
+  margin: 0;
+  color: var(--cs-quiet);
+  font-size: 1.0625rem;
+}
+
+[data-layout="before-after"] .cs-pair__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cs-t3), 3vw, var(--cs-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="before-after"] .cs-pair__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+[data-layout="before-after"] .cs-pair__slider {
+  grid-column: 1 / 8;
+  align-self: start;
+  max-inline-size: none;
+}
+
+[data-layout="before-after"] .cs-pair__changes {
+  grid-column: 8 / -1;
+  display: grid;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--cs-rule)) solid var(--lz-ink);
+}
+
+[data-layout="before-after"] .cs-pair__change {
+  display: grid;
+  row-gap: calc(0.3 * var(--lz-space));
+  padding-block: calc(0.75 * var(--lz-space)) var(--lz-space);
+  border-bottom: var(--cs-rule) solid var(--lz-line);
+}
+
+[data-layout="before-after"] .cs-pair__aspect {
+  margin: 0 0 calc(0.2 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="before-after"] :is(.cs-pair__was, .cs-pair__now, .cs-pair__source) {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="before-after"] .cs-pair__was {
+  color: var(--cs-quiet);
+}
+
+[data-layout="before-after"] .cs-pair__now {
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 150), 650);
+}
+
+[data-layout="before-after"] .cs-pair__when {
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="before-after"] .cs-pair__source {
+  color: var(--cs-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="before-after"] .cs-pair__next {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="before-after"] .cs-pair__head,
+  [data-layout="before-after"] .cs-pair__slider,
+  [data-layout="before-after"] .cs-pair__changes {
+    grid-column: 1 / -1;
+  }
+}

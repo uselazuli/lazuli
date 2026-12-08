@@ -1,0 +1,15 @@
+<!-- app-download, one trip: what the app does told as one trip, in the order it happens, each step with the drawn phone screen of that moment, upright and flat, and a line on what it saves the person. The two stores, plain links styled as buttons, close the trip. -->
+<section data-piece="app-download" data-layout="one-trip" class="app-download ad-trip" aria-labelledby="ad-trip-title">
+  <div class="ad-trip__frame">
+    <div class="ad-trip__head">
+      <h2 class="ad-trip__title" id="ad-trip-title">{{trip-title}}</h2>
+      <p class="ad-trip__lede">{{trip-lede}}</p>
+    </div>
+    <ol class="ad-trip__steps">
+      <li class="ad-trip__step"><figure data-element="device-frame" data-form="phone"><span data-part="speaker" aria-hidden="true"></span><div data-part="screen"><img src="{{phone-src}}" alt="{{phone-alt}}" width="390" height="844" loading="lazy" decoding="async"></div></figure><p class="ad-trip__step-title">{{does-1}}</p><p class="ad-trip__step-text">{{does-1-text}}</p></li>
+      <li class="ad-trip__step"><figure data-element="device-frame" data-form="phone"><span data-part="speaker" aria-hidden="true"></span><div data-part="screen"><img src="{{alert-src}}" alt="{{alert-alt}}" width="390" height="844" loading="lazy" decoding="async"></div></figure><p class="ad-trip__step-title">{{does-2}}</p><p class="ad-trip__step-text">{{does-2-text}}</p></li>
+      <li class="ad-trip__step"><figure data-element="device-frame" data-form="phone"><span data-part="speaker" aria-hidden="true"></span><div data-part="screen"><img src="{{ticket-src}}" alt="{{ticket-alt}}" width="390" height="844" loading="lazy" decoding="async"></div></figure><p class="ad-trip__step-title">{{does-3}}</p><p class="ad-trip__step-text">{{does-3-text}}</p></li>
+    </ol>
+    <div class="ad-trip__get"><p class="app-download__stores"><span class="app-download__store"><a data-element="button" data-form="solid" data-size="l" href="{{ios-href}}" aria-describedby="app-download-ios-for" data-primary><span data-part="label">{{ios-store}}</span><span data-part="busy" aria-hidden="true"></span></a><span class="app-download__for" id="app-download-ios-for">{{ios-for}}</span></span><span class="app-download__store"><a data-element="button" data-form="solid" data-size="l" href="{{android-href}}" aria-describedby="app-download-android-for"><span data-part="label">{{android-store}}</span><span data-part="busy" aria-hidden="true"></span></a><span class="app-download__for" id="app-download-android-for">{{android-for}}</span></span></p><p class="app-download__note">{{note}}</p></div>
+  </div>
+</section>

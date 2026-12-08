@@ -1,0 +1,30 @@
+<!-- articles, featured and list: the newest piece leads with its picture, its title, the paragraph that opens it and who wrote it; the other pieces stand in a narrow list on the end side, each a title with its date and reading time. The lead is the one piece the writers want read first; the list stays short and ends on the link to every piece. When the list is empty a line says so in its place. -->
+<section data-piece="articles" data-layout="featured" class="arts-feat" aria-labelledby="articles-featured-title">
+  <div class="arts-feat__frame">
+    <div class="arts-feat__head">
+      <h2 class="arts-feat__title" id="articles-featured-title">{{featured-title}}</h2>
+    </div>
+    <div class="arts-feat__body">
+      <article class="arts-feat__lead" aria-labelledby="arts-feat-lead">
+        <figure data-element="image-frame" data-form="caption" data-ratio="3:2" class="arts-feat__picture"><div data-part="picture"><img src="{{a1-src}}" alt="{{a1-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{a1-caption}}</span> <span data-part="credit">{{a1-credit}}</span></figcaption></figure>
+        <div class="arts-feat__words">
+          <h3 class="arts-feat__lead-name" id="arts-feat-lead"><a data-element="link" data-form="underline" href="{{a1-href}}">{{a1-title}}</a></h3>
+          <p class="arts-feat__standfirst">{{a1-standfirst}}</p>
+          <p class="arts-feat__byline"><span class="arts-feat__author">{{a1-author}}</span> <time datetime="{{a1-date}}">{{a1-day}}</time> <span class="arts-feat__time">{{a1-minutes}}</span></p>
+        </div>
+      </article>
+      <div class="arts-feat__side">
+        <h3 class="arts-feat__also">{{also-title}}</h3>
+        <ol class="arts-feat__list" role="list">
+          <li class="arts-feat__item"><h4 class="arts-feat__name"><a data-element="link" data-form="underline" href="{{a2-href}}">{{a2-title}}</a></h4><p class="arts-feat__when"><time datetime="{{a2-date}}">{{a2-day}}</time> <span class="arts-feat__time">{{a2-minutes}}</span></p></li>
+          <li class="arts-feat__item"><h4 class="arts-feat__name"><a data-element="link" data-form="underline" href="{{a3-href}}">{{a3-title}}</a></h4><p class="arts-feat__when"><time datetime="{{a3-date}}">{{a3-day}}</time> <span class="arts-feat__time">{{a3-minutes}}</span></p></li>
+          <li class="arts-feat__item"><h4 class="arts-feat__name"><a data-element="link" data-form="underline" href="{{a4-href}}">{{a4-title}}</a></h4><p class="arts-feat__when"><time datetime="{{a4-date}}">{{a4-day}}</time> <span class="arts-feat__time">{{a4-minutes}}</span></p></li>
+          <li class="arts-feat__item"><h4 class="arts-feat__name"><a data-element="link" data-form="underline" href="{{a5-href}}">{{a5-title}}</a></h4><p class="arts-feat__when"><time datetime="{{a5-date}}">{{a5-day}}</time> <span class="arts-feat__time">{{a5-minutes}}</span></p></li>
+          <li class="arts-feat__item"><h4 class="arts-feat__name"><a data-element="link" data-form="underline" href="{{a6-href}}">{{a6-title}}</a></h4><p class="arts-feat__when"><time datetime="{{a6-date}}">{{a6-day}}</time> <span class="arts-feat__time">{{a6-minutes}}</span></p></li>
+        </ol>
+        <p class="arts-feat__empty">{{also-empty}}</p>
+        <p class="arts-feat__foot"><a data-element="link" data-form="underline" href="{{archive-href}}">{{archive}}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

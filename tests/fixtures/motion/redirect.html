@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirect</title>
+</head>
+<body>
+<p>This page sends itself to another local file 2 s after load.</p>
+<script>
+  addEventListener("load", () => setTimeout(() => { location.href = "still.html"; }, 2000));
+</script>
+</body>
+</html>

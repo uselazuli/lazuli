@@ -1,0 +1,49 @@
+<!-- changelog: dated releases. Each release is a row of a register: its date set large in the gutter, where the eye runs down the page, then its version and what it brings in one line, then each change said as what the driver can now do, marked new, better or fixed. The heading and the way to follow new releases sit above. -->
+<section data-piece="changelog" class="changelog" aria-labelledby="{{title-id}}">
+  <div class="changelog__sheet">
+    <div class="changelog__head">
+      <h2 class="changelog__title" id="{{title-id}}">{{title}}</h2>
+      <p class="changelog__lede">{{lede}}</p>
+      <p class="changelog__follow"><a data-element="link" data-form="underline" href="{{feed-href}}">{{feed-text}}</a></p>
+    </div>
+    <ol class="changelog__releases" role="list">
+      <li>
+        <article class="changelog__release" aria-labelledby="{{r1-id}}">
+          <p class="changelog__when"><time datetime="{{r1-iso}}">{{r1-date}}</time></p>
+          <div class="changelog__body">
+            <h3 class="changelog__name" id="{{r1-id}}"><span class="changelog__version">{{r1-version}}</span> {{r1-title}}</h3>
+            <ul class="changelog__changes" role="list">
+              <li class="changelog__change"><span data-element="tag" data-form="punched">{{kind-new}}</span> <p class="changelog__what">{{r1-change-1}}</p></li>
+              <li class="changelog__change"><span data-element="tag" data-form="punched">{{kind-better}}</span> <p class="changelog__what">{{r1-change-2}}</p></li>
+              <li class="changelog__change"><span data-element="tag" data-form="punched">{{kind-fixed}}</span> <p class="changelog__what">{{r1-change-3}}</p></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="changelog__release" aria-labelledby="{{r2-id}}">
+          <p class="changelog__when"><time datetime="{{r2-iso}}">{{r2-date}}</time></p>
+          <div class="changelog__body">
+            <h3 class="changelog__name" id="{{r2-id}}"><span class="changelog__version">{{r2-version}}</span> {{r2-title}}</h3>
+            <ul class="changelog__changes" role="list">
+              <li class="changelog__change"><span data-element="tag" data-form="punched">{{kind-new}}</span> <p class="changelog__what">{{r2-change-1}}</p></li>
+              <li class="changelog__change"><span data-element="tag" data-form="punched">{{kind-better}}</span> <p class="changelog__what">{{r2-change-2}}</p></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="changelog__release" aria-labelledby="{{r3-id}}">
+          <p class="changelog__when"><time datetime="{{r3-iso}}">{{r3-date}}</time></p>
+          <div class="changelog__body">
+            <h3 class="changelog__name" id="{{r3-id}}"><span class="changelog__version">{{r3-version}}</span> {{r3-title}}</h3>
+            <ul class="changelog__changes" role="list">
+              <li class="changelog__change"><span data-element="tag" data-form="punched">{{kind-better}}</span> <p class="changelog__what">{{r3-change-1}}</p></li>
+              <li class="changelog__change"><span data-element="tag" data-form="punched">{{kind-fixed}}</span> <p class="changelog__what">{{r3-change-2}}</p></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>

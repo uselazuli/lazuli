@@ -1,0 +1,224 @@
+/* Copy button. A value shown in a quiet well (a booking code, a coupon, a command) joined in one frame to the
+   button that copies it, in the bar voice of the button group. A copy swaps the button's icon for a check and its
+   label for the done text for a moment (copy-button.js sets data-state="copied" on the root); the first label stays
+   in the accessibility tree at opacity 0, so the button keeps its name, and a hidden polite live region says what
+   happened. When the browser refuses, the value is selected and the live region says how to copy it by hand
+   (data-state="failed"). Both labels share one cell, so the button never changes width. */
+[data-element="copy-button"] {
+  --copy-h: var(--lz-control-h);
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--copy-h);
+  overflow: clip;
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="copy-button"][data-size="s"] {
+  --copy-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="copy-button"][data-size="l"] {
+  --copy-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* The value: the numerals of the type axis, slightly tracked so a code reads character by character. It keeps its
+   line: when the value and the button (wrapped word by word) do not fit side by side, the button moves under the
+   value, and the value wraps (anywhere) only when it alone is wider than the frame. */
+[data-element="copy-button"][data-form="value"] > [data-part="value"] {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  padding-block: calc(var(--copy-h) * 0.12);
+  padding-inline: calc(var(--copy-h) * 0.36);
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+[data-element="copy-button"] > [data-part="value"]::selection {
+  background-color: color-mix(in oklab, var(--lz-action) 30%, var(--lz-paper));
+  color: var(--lz-ink);
+}
+
+/* The button: the end of the frame, a surface step darker, divided by the frame's line. Its basis is its full label,
+   so where the label does not fit beside the value it moves under it (a two-word label never breaks beside the value),
+   grows to the frame's width, and wraps only where the frame is narrower than the label. It
+   draws a line at its start and at its top, each pulled under the frame's own border: beside the value the start
+   line divides them and the top one hides under the frame; under the value the top line divides them. The frame
+   clips its corners. */
+[data-element="copy-button"] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--copy-h) * 0.18);
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-block-size: calc(var(--copy-h) - var(--lz-border-w) * 2);
+  margin: calc(var(--lz-border-w) * -1) 0 0 calc(var(--lz-border-w) * -1);
+  padding-block: calc(var(--copy-h) * 0.12);
+  text-align: start;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  padding-inline: calc(var(--copy-h) * 0.3) calc(var(--copy-h) * 0.38);
+  border: 0;
+  border-inline-start: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  border-block-start: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 30%);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="copy-button"] [data-part="icon"] {
+  flex: none;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="copy-button"] [data-part="copy-mark"] {
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="copy-button"] [data-part="done-mark"] {
+  stroke: var(--lz-action);
+  stroke-width: 2.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="copy-button"] [data-part="labels"] {
+  display: inline-grid;
+}
+[data-element="copy-button"] [data-part="labels"] > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+/* The done text waits in place, unseen, and rises only as it comes in (a keyframe, not a resting offset): an
+   offset at rest would reach past the frame's clip and read as cut text once a reader's spacing makes the line
+   taller. */
+[data-element="copy-button"] [data-part="done"] {
+  opacity: 0;
+}
+
+/* Hover: a surface step with a touch of ink and the divider in the ink, so it shows on a dark ground too; pressed:
+   a full step past it, the icon down. On a dark ground the ink is light, so pressed reads lighter than hover: a full
+   step apart all the same, as in the button (left as designed). */
+[data-element="copy-button"] > button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 6%);
+  border-inline-start-color: var(--lz-ink);
+  border-block-start-color: var(--lz-ink);
+}
+[data-element="copy-button"] > button:active:not(:disabled, [aria-disabled="true"]) {
+  border-inline-start-color: var(--lz-ink);
+  border-block-start-color: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 20%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="copy-button"] > button:active:not(:disabled, [aria-disabled="true"]) [data-part="icon"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+/* Focus: the ring inside the button (the frame would cut one outside it on its outer corners). */
+[data-element="copy-button"] > button:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+
+/* Copied: the check draws in, the done text rises into place, the label leaves (still read as the name). */
+[data-element="copy-button"][data-state="copied"] [data-part="copy-mark"] {
+  opacity: 0;
+}
+[data-element="copy-button"][data-state="copied"] [data-part="done-mark"] {
+  stroke-dashoffset: 0;
+}
+[data-element="copy-button"][data-state="copied"] [data-part="label"] {
+  opacity: 0;
+  translate: 0 -0.5em;
+}
+[data-element="copy-button"][data-state="copied"] [data-part="done"] {
+  opacity: 1;
+  animation: copy-button-rise var(--lz-dur-2) var(--lz-ease-spring);
+}
+@keyframes copy-button-rise {
+  from {
+    translate: 0 0.5em;
+  }
+}
+[data-element="copy-button"][data-state="copied"] {
+  border-color: color-mix(in oklab, var(--lz-action) 60%, var(--lz-ink));
+}
+/* Failed: the frame takes the action line and the selected value shows what to copy. */
+[data-element="copy-button"][data-state="failed"] {
+  border-color: color-mix(in oklab, var(--lz-action) 60%, var(--lz-ink));
+  border-style: dashed;
+}
+
+/* The live region: read, not shown (the button shows the same news). */
+[data-element="copy-button"] > [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Disabled: a dashed frame, the text at 45%. */
+[data-element="copy-button"]:has(> button:is(:disabled, [aria-disabled="true"])) {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+}
+[data-element="copy-button"] > button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the frame and the button's end are clipped to the bevel; the focus
+   ring is already inside. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="copy-button"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Reduced motion: the labels and marks swap at once; nothing rises or draws. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="copy-button"] > button,
+  [data-element="copy-button"] [data-part="icon"],
+  [data-element="copy-button"] [data-part="icon"] > path,
+  [data-element="copy-button"] [data-part="labels"] > span {
+    transition: none !important;
+    animation: none !important;
+  }
+}

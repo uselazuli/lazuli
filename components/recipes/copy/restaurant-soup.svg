@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<title>Drawing of a bowl of celeriac and apple soup seen from above, with a sourdough roll and a spoon beside it</title>
+<rect width="600" height="600" fill="#8c6a4c"/>
+<g stroke="#7d5d41" stroke-width="6"><line x1="0" y1="120" x2="600" y2="120"/><line x1="0" y1="260" x2="600" y2="260"/><line x1="0" y1="400" x2="600" y2="400"/><line x1="0" y1="540" x2="600" y2="540"/></g>
+<circle cx="260" cy="300" r="190" fill="#2f6f68"/>
+<circle cx="260" cy="300" r="150" fill="#f2ede4"/>
+<circle cx="260" cy="300" r="128" fill="#e9d8a8"/>
+<path d="M200 280 Q260 240 320 290 Q270 270 230 300 Z" fill="#f6eedc"/>
+<g fill="#5f8a3e"><circle cx="300" cy="330" r="8"/><circle cx="320" cy="312" r="6"/><circle cx="286" cy="350" r="6"/></g>
+<ellipse cx="500" cy="140" rx="74" ry="60" fill="#c88a45"/>
+<path d="M452 124 Q500 96 548 126" fill="none" stroke="#f1dcb8" stroke-width="8" stroke-linecap="round"/>
+<rect x="470" y="300" width="22" height="200" rx="11" fill="#c7cdd2" transform="rotate(-12 481 400)"/>
+<ellipse cx="462" cy="288" rx="34" ry="48" fill="#c7cdd2" transform="rotate(-12 462 288)"/>
+</svg>

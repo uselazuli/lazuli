@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Ana holding a moss green Brewer in both hands, in the kitchen of her office</title>
+<rect width="480" height="600" fill="#dfe3e6"/>
+<g fill="#c3cbd1"><rect x="20" y="60" width="160" height="100" rx="6"/><rect x="300" y="60" width="160" height="100" rx="6"/></g>
+<path d="M80 600 L92 420 Q104 340 180 330 L262 330 Q336 340 346 420 L358 600 Z" fill="#d9a441"/>
+<path d="M180 330 L220 396 L262 330 Z" fill="#f1e6cf"/>
+<rect x="202" y="276" width="36" height="64" rx="12" fill="#b9785a"/>
+<ellipse cx="220" cy="226" rx="60" ry="72" fill="#b9785a"/>
+<path d="M156 250 Q142 146 222 142 Q298 144 290 236 Q276 186 228 182 Q184 184 172 260 Q166 300 158 318 Q140 290 156 250 Z" fill="#3a2418"/>
+<g transform="translate(236 480) scale(0.52)"><path d="M-140 -50 Q-240 -60 -232 20 Q-224 92 -128 64" fill="none" stroke="#5f7d4a" stroke-width="26" stroke-linecap="round"/><path d="M118 -20 Q190 -36 214 -112 L238 -118 Q232 -14 142 44 Z" fill="#5f7d4a"/><ellipse rx="152" ry="122" fill="#5f7d4a"/><path d="M-148 30 Q0 140 148 30 Q120 122 0 122 Q-120 122 -148 30 Z" fill="#4b6639"/><ellipse cy="-110" rx="82" ry="18" fill="#4b6639"/><circle cy="-136" r="18" fill="#5f7d4a"/></g>
+<g fill="#b9785a"><ellipse cx="140" cy="500" rx="30" ry="22"/><ellipse cx="318" cy="500" rx="30" ry="22"/></g>
+</svg>

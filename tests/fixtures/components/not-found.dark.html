@@ -1,0 +1,1778 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found, dark</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; }</style>
+</head>
+<body>
+<main>
+<section data-piece="not-found" class="not-found" aria-labelledby="not-found-title">
+<style>
+section[data-piece="not-found"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="not-found"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="not-found"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/* Field message. The line under a field: help, invalid or success, in data-state. The field's control points at it
+   with aria-describedby, so it is read with the field, and it is a polite live region, so a change to invalid or
+   success is announced once without moving focus. Help is quiet text with no mark; invalid adds a mark (a diamond
+   holding an exclamation stroke) in the action color pulled toward the ink and sets the words in the ink, so only the
+   mark (and the field's margin bar) carry the color; success adds a check and keeps the ink. The state never rests
+   on color alone: the mark and the words carry it. Sizes follow the field around it (em), so the message has no
+   sizes of its own. field-message.js sets the state from the control's validity. */
+[data-element="field-message"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45em;
+  box-sizing: border-box;
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-family: var(--lz-font-text);
+  font-size: 0.875em;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="field-message"][data-form="under"] {
+  margin-block-start: calc(var(--lz-space) * 0.4);
+}
+[data-element="field-message"] > [data-part="text"] {
+  min-inline-size: 0;
+}
+
+/* The mark: one glyph box the height of a line, so it sits on the first line of a message that wraps. */
+[data-element="field-message"] > [data-part="icon"] {
+  display: none;
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  margin-block-start: 0.125em;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    scale var(--lz-dur-2) var(--lz-ease-spring),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="field-message"]:is([data-state="invalid"], [data-state="success"]) > [data-part="icon"] {
+  display: block;
+  scale: 1;
+  opacity: 1;
+}
+/* The mark springs in from 60% the moment the state changes (it had no box before, so it starts from here). */
+@starting-style {
+  [data-element="field-message"]:is([data-state="invalid"], [data-state="success"]) > [data-part="icon"] {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+[data-element="field-message"] [data-part="invalid-mark"],
+[data-element="field-message"] [data-part="invalid-stroke"],
+[data-element="field-message"] [data-part="success-mark"] {
+  display: none;
+}
+
+/* Invalid: the words in the ink, at full strength over the quiet help; the mark in the action color pulled toward the
+   ink, so it reads on both grounds. */
+[data-element="field-message"][data-state="invalid"] {
+  color: var(--lz-ink);
+}
+[data-element="field-message"][data-state="invalid"] > [data-part="icon"] {
+  color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+}
+[data-element="field-message"][data-state="invalid"] [data-part="invalid-mark"] {
+  display: inline;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+[data-element="field-message"][data-state="invalid"] [data-part="invalid-stroke"] {
+  display: inline;
+  stroke: var(--lz-paper);
+  stroke-width: 1.9;
+}
+
+/* Success: the ink, and a check drawn with the border weight of the look. */
+[data-element="field-message"][data-state="success"] {
+  color: var(--lz-ink);
+}
+[data-element="field-message"][data-state="success"] [data-part="success-mark"] {
+  display: inline;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* Reduced motion: the mark and the color change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="field-message"],
+  [data-element="field-message"] > [data-part="icon"] {
+    transition: none !important;
+  }
+}
+
+/* Search field. The well of the inputs family (see text-field.css) inside the native <search> landmark, with a
+   magnifier drawn in the stroke of the look at its start and a key cap at its end that names the shortcut ("/").
+   The input carries aria-keyshortcuts; search-field.js moves focus to it when the key is pressed outside another
+   field. The key cap steps back (fades and shrinks a little) while the field has focus or a value, and the magnifier
+   goes to the ink. Form: shortcut. */
+[data-element="search-field"] {
+  --field-h: var(--lz-control-h);
+  --field-pad: calc(var(--field-h) * 0.3);
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="search-field"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="search-field"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="search-field"] [data-part="label"] {
+  display: block;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The well. Its edges read --field-edge and --field-rule, so a state changes the frame by changing those two. */
+[data-element="search-field"] [data-part="box"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--field-h);
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--field-rule);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  cursor: text;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="search-field"] [data-part="box"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--field-h) / 2));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="search-field"]:dir(rtl) [data-part="box"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="search-field"] [data-part="input"] {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+  margin: 0;
+  padding: 0 var(--field-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration-line: none;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
+  outline: none;
+}
+[data-element="search-field"] [data-part="input"]::placeholder {
+  color: transparent;
+}
+
+/* Hover: the frame steps toward the ink (not on an invalid field: its alert frame stays). */
+[data-element="search-field"] [data-part="box"]:hover:not(:has(> [data-part="input"]:is(:focus, :disabled, [readonly]))):not(:has(> [aria-invalid="true"])) {
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --field-rule: var(--lz-ink);
+}
+/* Focus: the well lifts to the paper, the frame goes to the ink, the writing line is drawn. */
+[data-element="search-field"] [data-part="box"]:has(> [data-part="input"]:focus) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --field-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="search-field"] [data-part="box"]:has(> [data-part="input"]:focus)::after,
+[data-element="search-field"] [data-part="box"]:has(> [aria-invalid="true"])::after {
+  scale: 1 1;
+}
+
+/* Invalid: a heavy start edge (the padding gives back what the edge takes), the frame in the action color, a faint
+   wash, and a wavy line under the value. The words are the field message's. */
+[data-element="search-field"] [data-part="box"]:has(> [aria-invalid="true"]) {
+  --field-edge: var(--field-alert);
+  --field-rule: var(--field-alert);
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+[data-element="search-field"] [data-part="box"]:has(> [aria-invalid="true"]) > :is([data-part="input"], [data-part="label"]) {
+  padding-inline-start: calc(var(--field-pad) - var(--lz-border-w) * 3);
+}
+[data-element="search-field"] [data-part="input"][aria-invalid="true"] {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--lz-action);
+}
+
+/* Disabled: a dashed frame with no well, the label and the value at 45%. */
+[data-element="search-field"]:has([data-part="input"]:disabled) [data-part="label"],
+[data-element="search-field"] [data-part="input"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="search-field"] [data-part="box"]:has(> [data-part="input"]:disabled) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-element="search-field"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+/* Read-only: no frame and no well, only the writing line, dotted: the value reads as printed. A lone line has no
+   corner to round or cut. */
+[data-element="search-field"] [data-part="box"]:has(> [data-part="input"][readonly]) {
+  --field-edge: transparent;
+  --field-rule: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+  border-block-end-style: dotted;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* The label over the well, a short step apart. */
+[data-element="search-field"] > [data-part="label"] {
+  margin-block-end: calc(var(--lz-space) * 0.4);
+}
+[data-element="search-field"] [data-part="glass"] {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  margin-inline-start: var(--field-pad);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="search-field"] [data-part="input"] {
+  padding-inline-start: calc(var(--field-pad) * 0.5);
+  appearance: none;
+}
+[data-element="search-field"] [data-part="input"]::-webkit-search-decoration,
+[data-element="search-field"] [data-part="input"]::-webkit-search-cancel-button {
+  appearance: none;
+}
+/* Invalid takes its heavy start edge from the magnifier's margin; the value keeps its place. */
+[data-element="search-field"] [data-part="box"]:has(> [aria-invalid="true"]) > [data-part="glass"] {
+  margin-inline-start: calc(var(--field-pad) - var(--lz-border-w) * 3);
+}
+[data-element="search-field"] [data-part="box"]:has(> [aria-invalid="true"]) > [data-part="input"] {
+  padding-inline-start: calc(var(--field-pad) * 0.5);
+}
+[data-element="search-field"] [data-part="box"]:has(> [data-part="input"]:focus) > [data-part="glass"] {
+  color: var(--lz-ink);
+}
+
+/* shortcut: a key cap with the writing line's heavy bottom edge, a key you could press. */
+[data-element="search-field"][data-form="shortcut"] [data-part="shortcut"] {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-inline-size: 1.75em;
+  max-inline-size: 45%;
+  margin-inline-end: calc(var(--field-pad) * 0.5);
+  padding: 0.05em 0.45em;
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end-width: calc(var(--lz-border-w) * 2);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-family: var(--lz-font-text);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="search-field"] [data-part="box"]:has(> [data-part="input"]:is(:focus, :not(:placeholder-shown))) > [data-part="shortcut"] {
+  opacity: 0;
+  scale: 0.85;
+}
+[data-element="search-field"]:has([data-part="input"]:disabled) [data-part="glass"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the well is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="search-field"] [data-part="box"]:not(:has(> [data-part="input"][readonly])) {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    /* The key cap is too small to bevel without clipping its own edge: it goes square, never round, on the cut look. */
+    [data-element="search-field"][data-form="shortcut"] [data-part="shortcut"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the line, the label and the colors change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="search-field"] [data-part="box"],
+  [data-element="search-field"] [data-part="box"]::after,
+  [data-element="search-field"] [data-part="label"],
+  [data-element="search-field"] [data-part="glass"],
+  [data-element="search-field"] [data-part="shortcut"] {
+    transition: none !important;
+  }
+}
+
+/* Button. The height is the control height of the look (s and l step from it), the corner is the small radius with
+   the corner shape of the look, the label takes the label tracking, case and numerals of the type axis.
+   A press is quick (--lz-dur-1, ease-out) and the release springs back (--lz-dur-2, ease-spring); the label travels
+   down, the box never scales. Loading is aria-busy="true": the label keeps its width and a busy mark turns. */
+[data-element="button"] {
+  --button-h: var(--lz-control-h);
+  --button-travel: var(--lz-border-w);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-areas: "stack";
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--button-h);
+  min-inline-size: calc(var(--button-h) * 2);
+  margin: 0;
+  padding-inline: calc(var(--button-h) * 0.5);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: transparent;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-decoration: none;
+  max-inline-size: 100%;
+  padding-block: calc(var(--button-h) * 0.14);
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"] > [data-part="label"] {
+  grid-area: stack;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="button"] > [data-part="busy"] {
+  grid-area: stack;
+  display: none;
+  box-sizing: border-box;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border: max(2px, var(--lz-border-w)) solid color-mix(in oklab, currentColor 28%, transparent);
+  border-block-start-color: currentColor;
+  border-inline-end-color: currentColor;
+  border-radius: var(--lz-radius-s);
+  corner-shape: var(--lz-corner);
+  /* linear on purpose: a turn that never ends must keep one constant speed, or it pulses at each lap. Every other
+     motion of the kit eases (--lz-ease-*); do not copy linear for a move that starts and stops. */
+  animation: lz-button-turn calc(var(--lz-dur-3) * 2) linear infinite;
+}
+@keyframes lz-button-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+/* Still (reduced motion, or the still motion of the look): a mark that stands still must not look like a control,
+   so it becomes three dots in a row on every shape (an outlined square would read as an empty checkbox). */
+:root[data-lz-motion="still"] [data-element="button"] > [data-part="busy"] {
+  inline-size: 1.375em;
+  block-size: 0.375em;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+  animation: none;
+}
+
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="button"][data-size="s"] {
+  --button-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="button"][data-size="l"] {
+  --button-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* Pressed: the label travels by the depth of the control. */
+[data-element="button"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: 0 var(--button-travel);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+
+/* Focus: a ring in the action color with a gap of the ground, following the corner. */
+[data-element="button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* solid: the action color. */
+[data-element="button"][data-form="solid"] {
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button"][data-form="solid"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+  box-shadow: var(--lz-elev-2);
+}
+/* Pressed is a full step past hover (the flat looks have no inset shadow to tell them apart). */
+[data-element="button"][data-form="solid"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* soft: a tint of the action, the label in the action pulled toward the ink so it reads on both grounds. */
+[data-element="button"][data-form="soft"] {
+  background-color: color-mix(in oklab, var(--lz-action) 14%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 55%, var(--lz-ink));
+}
+[data-element="button"][data-form="soft"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 22%, var(--lz-paper));
+}
+[data-element="button"][data-form="soft"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 30%, var(--lz-paper));
+  box-shadow: var(--lz-inset);
+}
+
+/* outline: the line of the look, pulled toward the ink. */
+[data-element="button"][data-form="outline"] {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="outline"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="button"][data-form="outline"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+
+/* ghost: no box until the pointer is on it. */
+[data-element="button"][data-form="ghost"] {
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="ghost"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="button"][data-form="ghost"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-3);
+}
+
+/* link: the lowest emphasis, still a 28 px target. The underline is drawn from the border width. */
+[data-element="button"][data-form="link"] {
+  --button-h: 1.75rem;
+  min-inline-size: 0;
+  padding-inline: 0;
+  border-width: 0;
+  color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="link"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: var(--lz-ink);
+  text-decoration-color: currentColor;
+}
+[data-element="button"][data-form="link"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: color-mix(in oklab, var(--lz-action) 50%, var(--lz-ink));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+
+/* glow-edge (asked for, never the default): an edge lit where the pointer is. At rest and with no script the light
+   sits at the upper middle. button.js feeds --lz-px and --lz-py through lazuliMotion.pointer. */
+[data-element="button"][data-form="glow-edge"] {
+  --button-glow-x: 50%;
+  --button-glow-y: 0%;
+  border-color: var(--lz-line);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="glow-edge"][style*="--lz-px"] {
+  --button-glow-x: calc(var(--lz-px) * 100%);
+  --button-glow-y: calc(var(--lz-py) * 100%);
+}
+[data-element="button"][data-form="glow-edge"]::before,
+[data-element="button"][data-form="glow-edge"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"][data-form="glow-edge"]::before {
+  inset: calc(var(--lz-border-w) * -1);
+  padding: calc(var(--lz-border-w) * 2);
+  background: radial-gradient(circle calc(var(--button-h) * 2.25) at var(--button-glow-x) var(--button-glow-y), var(--lz-action), color-mix(in oklab, var(--lz-action) 40%, transparent) 45%, transparent);
+  mask: linear-gradient(var(--lz-ink) 0 0) content-box exclude, linear-gradient(var(--lz-ink) 0 0);
+  opacity: 0.7;
+}
+[data-element="button"][data-form="glow-edge"]::after {
+  inset: 0;
+  background: radial-gradient(circle calc(var(--button-h) * 1.5) at var(--button-glow-x) var(--button-glow-y), color-mix(in oklab, var(--lz-action) 24%, transparent), transparent);
+  opacity: 0;
+}
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::before,
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  opacity: 1;
+}
+[data-element="button"][data-form="glow-edge"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+
+/* offset (asked for): a hard block of ink behind the face. Hover lifts the face away, a press lands it on the block. */
+[data-element="button"][data-form="offset"],
+[data-element="button"][data-form="pressable"] {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--lz-action-ink);
+}
+[data-element="button"][data-form="offset"] {
+  --button-shift: calc(var(--lz-space) * 0.25);
+  --button-lift: 0px;
+  margin-inline-end: var(--button-shift);
+  margin-block-end: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::before,
+[data-element="button"][data-form="offset"]::after,
+[data-element="button"][data-form="pressable"]::before,
+[data-element="button"][data-form="pressable"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--lz-border-w) * -1);
+  box-sizing: border-box;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+}
+[data-element="button"][data-form="offset"]::before {
+  background-color: var(--lz-ink);
+  translate: var(--button-shift) var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::after {
+  border: max(2px, var(--lz-border-w)) solid var(--lz-ink);
+  background-color: var(--lz-action);
+  translate: var(--button-lift) var(--button-lift);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"] > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: calc(var(--lz-border-w) * -1);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  background-color: color-mix(in oklab, var(--lz-action) 90%, var(--lz-ink));
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after,
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+
+/* pressable (asked for): a face on a ledge of the same color, darker. A press closes the ledge. */
+[data-element="button"][data-form="pressable"] {
+  --button-ledge: calc(var(--lz-space) * 0.3);
+  --button-travel: var(--button-ledge);
+  padding-block-end: var(--button-ledge);
+}
+[data-element="button"][data-form="pressable"]::before {
+  inset-block-start: var(--button-ledge);
+  background-color: var(--lz-action);
+  filter: brightness(0.7);
+}
+[data-element="button"][data-form="pressable"]::after {
+  inset-block-end: calc(var(--button-ledge) - var(--lz-border-w));
+  background-color: var(--lz-action);
+  box-shadow: var(--lz-inset);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    filter var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="pressable"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  filter: brightness(1.08);
+}
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  translate: 0 var(--button-ledge);
+}
+
+/* Disabled is drawn, not faded: filled forms drop to a surface, line forms get a dashed line. */
+[data-element="button"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  box-shadow: none;
+}
+[data-element="button"]:is([data-form="solid"], [data-form="soft"], [data-form="glow-edge"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  background-color: var(--lz-surface-2);
+  border-color: transparent;
+}
+[data-element="button"]:is([data-form="outline"], [data-form="ghost"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+}
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before,
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  opacity: 0;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before {
+  background-color: var(--lz-surface-3);
+  filter: none;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  border-color: transparent;
+  background-color: var(--lz-surface-2);
+  box-shadow: none;
+}
+
+/* Loading: write aria-busy="true" together with aria-disabled="true", so the busy button cannot be pressed again
+   (button.js stops the click; the CSS drops hover and press). The label stays in the accessibility tree and keeps
+   its width, at opacity 0, so the button keeps its name; the busy mark turns at a pace set by the motion axis. */
+[data-element="button"][aria-busy="true"] {
+  cursor: progress;
+}
+[data-element="button"][aria-busy="true"] > [data-part="label"] {
+  opacity: 0;
+}
+[data-element="button"][aria-busy="true"] > [data-part="busy"] {
+  display: block;
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel. The clip would hide a focus
+   ring drawn outside, so there the ring is drawn just inside the edge, as the group form draws it. offset and
+   pressable clip their face and base instead, since their base sits outside the box. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]),
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::before,
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::after {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]):focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: nothing slides or turns. Every state still shows, at once (the press, the lift and the colors
+   snap), and the busy mark stands still as three dots, as on the still motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="button"],
+  [data-element="button"]::before,
+  [data-element="button"]::after,
+  [data-element="button"] > [data-part="label"] {
+    transition: none !important;
+  }
+  [data-element="button"] > [data-part="busy"] {
+    inline-size: 1.375em;
+    block-size: 0.375em;
+    border: 0;
+    border-radius: 0;
+    background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+    animation: none !important;
+  }
+}
+
+/* Feature icon. A glyph the kit draws itself (no icon set), set on a plate beside a feature's title. Each glyph is
+   printed in two passes, like a two-color stamp visibly out of register: a filled facet in a tint of the action
+   color, then the ink outline over it, the facet slipped down and to the end so it stands partly outside the line.
+   The markup holds three workshop glyphs (clock, shield, route) and data-glyph on the root picks one, as the badge
+   picks its tone mark; a missing or unknown glyph shows the clock. The plate follows the look's depth: the paper
+   edged in the look's line where the look has shadows, a label the stamp is printed on, flush with the page (raised,
+   it would read as a key or a button, and it is no control; never a tile tinted with the action color); a ruled plate, like an index card, where the look draws hairlines or rules; no plate at all
+   on a flat look, where the stamp stands on the paper alone. It
+   is decoration (the title says the feature), so it is hidden from assistive technology. Sizes s, m, l follow the
+   control height. */
+[data-element="feature-icon"] {
+  --fi: calc(var(--lz-control-h) * 1.15);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--fi);
+  block-size: var(--fi);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--lz-ink);
+}
+[data-element="feature-icon"][data-form="plate"] {
+  background-color: var(--lz-paper);
+  border: var(--lz-border-w) solid var(--lz-line);
+}
+/* Hairline and ruled looks (no small shadow): the plate is ruled across in the look's line, like an index card. */
+@container style(--lz-elev-1: none) {
+  [data-element="feature-icon"][data-form="plate"] {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--fi) / 5 - var(--lz-border-w)), color-mix(in oklab, var(--lz-line) 70%, transparent) calc(var(--fi) / 5 - var(--lz-border-w)), color-mix(in oklab, var(--lz-line) 70%, transparent) calc(var(--fi) / 5));
+    border-color: var(--lz-line);
+  }
+}
+/* Flat looks (no shadow and a single-pixel line): no plate; the stamp stands on the paper. */
+@container style(--lz-elev-2: none) and style(--lz-border-w: 1px) {
+  [data-element="feature-icon"][data-form="plate"] {
+    background-image: none;
+    border-color: transparent;
+  }
+}
+[data-element="feature-icon"][data-size="s"] {
+  --fi: calc(var(--lz-control-h) * 0.9);
+}
+[data-element="feature-icon"][data-size="l"] {
+  --fi: calc(var(--lz-control-h) * 1.6);
+}
+[data-element="feature-icon"] > svg {
+  inline-size: 66%;
+  block-size: 66%;
+  overflow: visible;
+}
+[data-element="feature-icon"] [data-part$="-glyph"] {
+  display: none;
+}
+[data-element="feature-icon"]:not([data-glyph="shield"], [data-glyph="route"]) [data-part="clock-glyph"],
+[data-element="feature-icon"][data-glyph="shield"] [data-part="shield-glyph"],
+[data-element="feature-icon"][data-glyph="route"] [data-part="route-glyph"] {
+  display: inline;
+}
+/* The first pass: the facet, a tint of the action color, out of register by about an eighth of the glyph. */
+[data-element="feature-icon"] [data-part="facet"] {
+  fill: color-mix(in oklab, var(--lz-action) 78%, var(--lz-paper));
+  stroke: none;
+  translate: 2.75px 2.75px;
+}
+/* The second pass: the ink outline. */
+[data-element="feature-icon"] [data-part="line"] {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="feature-icon"]:dir(rtl) [data-part="facet"] {
+  translate: -2.75px 2.75px;
+}
+
+/* The cut shape where corner-shape is missing: the plate is a small part, so it squares to the look's medium radius
+   instead of being clipped (a clip would cut its edge line on the bevels). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="feature-icon"] {
+      border-radius: var(--lz-radius-m);
+    }
+  }
+}
+
+/* List item. One row of a list (it goes inside the li of a project's own list): a feature icon at its start (size
+   s), a title and one supporting line, and a short value at its end in the look's numerals (a time, a price). Rows
+   are parted by the look's line under each, not boxed, so a list reads as one list and not a stack of cards.
+   link: the title is a link whose hit area stretches over the whole row; the row takes a surface step on hover, a
+   full step past it when pressed, the focus ring around the whole row, and a drawn chevron at its end that moves a
+   little toward the end on hover. The supporting line and the value stay above the hit area, so their text can be
+   selected. */
+[data-element="list-item"] {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 3));
+  container-type: inline-size;
+  padding: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.75);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* The grid lives on the body inside the row, because a row cannot answer a query about its own width: the row is the
+   size container and the body reads it. */
+[data-element="list-item"] > [data-part="body"] {
+  display: grid;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.875);
+  min-block-size: calc(var(--lz-control-h) * 1.5);
+}
+[data-element="list-item"][data-form="row"] > [data-part="body"] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+[data-element="list-item"] [data-part="body"] > [data-part="text"] {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+}
+[data-element="list-item"] [data-part="title"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  overflow-wrap: anywhere;
+}
+[data-element="list-item"] [data-part="detail"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+[data-element="list-item"] [data-part="body"] > [data-part="meta"] {
+  justify-self: end;
+  max-inline-size: 12ch;
+  color: var(--lz-ink);
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* link: the row is the hit area. */
+[data-element="list-item"][data-form="link"] > [data-part="body"] {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+[data-element="list-item"][data-form="link"] {
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Narrow (a phone, or a narrow column): the value moves under the text, so the title keeps its width. This sits after the
+   base rules so the narrow columns win at equal weight. */
+@container (max-width: 24rem) {
+  [data-element="list-item"][data-form="row"] > [data-part="body"] {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  [data-element="list-item"][data-form="link"] > [data-part="body"] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  [data-element="list-item"][data-form="link"] [data-part="body"] > [data-part="chevron"] {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  [data-element="list-item"] [data-part="body"] > [data-part="meta"] {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    max-inline-size: none;
+    margin-block-start: calc(var(--lz-space) * 0.25);
+    text-align: start;
+  }
+}
+[data-element="list-item"][data-form="link"] [data-part="title"] {
+  text-decoration: none;
+  outline: none;
+}
+[data-element="list-item"][data-form="link"] [data-part="title"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* The supporting line and the value sit over the hit area, so their text can be selected and copied. */
+[data-element="list-item"][data-form="link"] [data-part="detail"],
+[data-element="list-item"][data-form="link"] [data-part="body"] > [data-part="meta"] {
+  position: relative;
+  z-index: 1;
+}
+[data-element="list-item"] [data-part="body"] > [data-part="chevron"] {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="list-item"]:dir(rtl) [data-part="body"] > [data-part="chevron"] {
+  scale: -1 1;
+}
+/* Hover: a surface step, the title underlined in the action color, the chevron a little toward the end. */
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:hover) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:hover) [data-part="title"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.22em;
+}
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:hover) [data-part="body"] > [data-part="chevron"] {
+  translate: calc(var(--lz-space) * 0.25) 0;
+}
+[data-element="list-item"][data-form="link"]:dir(rtl):has([data-part="title"]:hover) [data-part="body"] > [data-part="chevron"] {
+  translate: calc(var(--lz-space) * -0.25) 0;
+}
+/* Pressed: a full step past hover. */
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:active) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 10%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="list-item"][data-form="link"] [data-part="title"]:active {
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: max(2px, calc(var(--lz-border-w) * 2));
+  text-underline-offset: 0.22em;
+}
+/* Focus: the ring around the whole row. */
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The cut shape where corner-shape is missing: the row's hover surface squares (a clip would cut the focus ring and
+   the line under the row). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="list-item"][data-form="link"] {
+      border-radius: var(--lz-radius-s);
+    }
+  }
+}
+
+/* Reduced motion: the surface changes at once and the chevron stays put. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="list-item"][data-form="link"],
+  [data-element="list-item"] [data-part="body"] > [data-part="chevron"] {
+    transition: none !important;
+  }
+  [data-element="list-item"] [data-part="body"] > [data-part="chevron"] {
+    translate: none !important;
+  }
+}
+
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/*
+  not-found: search and paths. The heading says what happened in plain words, set large in the display face at the
+  reading edge, with one sentence under it on why and a search of the whole site, the first thing a person can do
+  about it. Beside them, on the first surface step, the few places most people were looking for: one ruled row each,
+  the place and what is there. A rule runs above the foot, where the error code sits in small text with the way to
+  report the broken link, for the few who need it. Nothing moves, nothing is drawn for fun.
+  Below 52rem the places go under the search.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="not-found"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="not-found"] *,
+section[data-piece="not-found"] *::before,
+section[data-piece="not-found"] *::after {
+  box-sizing: border-box;
+}
+
+/* No heading of any layout ends on one word alone. */
+section[data-piece="not-found"] :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.not-found__sheet {
+  --not-found-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "what paths"
+    "code code";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.not-found__what {
+  grid-area: what;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.not-found__title {
+  max-width: 14em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 5vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.not-found__why {
+  max-width: min(var(--lz-measure), 36em);
+  margin: 0;
+  color: var(--not-found-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.not-found__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: calc(0.75 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  margin-block-start: calc(0.5 * var(--lz-space));
+}
+
+.not-found__search [data-element="search-field"] {
+  flex: 1 1 18rem;
+  min-width: 0;
+  max-inline-size: 30rem;
+}
+
+/* The button stands beside the search box, under the label line. */
+.not-found__search > [data-element="button"] {
+  margin-block-start: calc(1.5em + 0.375rem);
+}
+
+.not-found__paths {
+  grid-area: paths;
+  align-self: start;
+  min-width: 0;
+  padding: calc(1.25 * var(--lz-space)) calc(1.25 * var(--lz-space)) calc(0.75 * var(--lz-space));
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+.not-found__paths-title {
+  margin: 0;
+  padding-block-end: calc(0.5 * var(--lz-space));
+  padding-inline: calc(0.75 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.not-found__paths ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found__paths [data-element="list-item"] {
+  inline-size: 100%;
+}
+
+.not-found__paths li:last-child [data-element="list-item"] {
+  border-block-end: 0;
+}
+
+.not-found__code {
+  grid-area: code;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  color: var(--not-found-quiet);
+  font-size: 1rem;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 52rem) {
+  .not-found__sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "what"
+      "paths"
+      "code";
+  }
+}
+</style>
+  <div class="not-found__sheet">
+    <div class="not-found__what">
+      <h1 class="not-found__title" id="not-found-title">We could not find a page at this address</h1>
+      <p class="not-found__why">It may have moved when the catalogue changed in May, or the link that brought you here has a typing mistake in it.</p>
+      <form class="not-found__search" action="#search" method="get"><search data-element="search-field" data-form="shortcut" data-size="l"><label data-part="label" for="not-found-search">Search books, events and branches</label><span data-part="box"><svg data-part="glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input data-part="input" id="not-found-search" name="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" minlength="2" placeholder=" " aria-keyshortcuts="/" aria-describedby="not-found-search-message"><kbd data-part="shortcut" aria-hidden="true">/</kbd></span><p data-element="field-message" data-form="under" data-state="help" id="not-found-search-message" data-error="Type 2 or more letters to search books, events and branches." aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">Try a title, an author or the name of a branch.</span></p></search><button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">Search</span><span data-part="busy" aria-hidden="true"></span></button></form>
+    </div>
+    <nav class="not-found__paths" aria-labelledby="not-found-paths">
+      <h2 class="not-found__paths-title" id="not-found-paths">Most people were looking for</h2>
+      <ul role="list">
+        <li><div data-element="list-item" data-form="link"><span data-part="body"><span data-part="text"><a data-part="title" href="#catalogue">Find a book in the catalogue</a><span data-part="detail">Reserve it online and collect it at any branch</span></span><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></div></li>
+        <li><div data-element="list-item" data-form="link"><span data-part="body"><span data-part="text"><a data-part="title" href="#hours">Opening hours of every branch</a><span data-part="detail">Six branches, with late evenings on Thursdays</span></span><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></div></li>
+        <li><div data-element="list-item" data-form="link"><span data-part="body"><span data-part="text"><a data-part="title" href="#account">Your loans and renewals</a><span data-part="detail">Renew up to three times with your card number</span></span><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></div></li>
+        <li><div data-element="list-item" data-form="link"><span data-part="body"><span data-part="text"><a data-part="title" href="#events">Events this month</a><span data-part="detail">Story times, homework club and talks</span></span><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></div></li>
+      </ul>
+    </nav>
+    <p class="not-found__code">Error 404, page not found. <a data-element="link" data-form="underline" href="#report">Tell us about the broken link</a></p>
+  </div>
+</section>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// A field message follows the control that points at it with aria-describedby. Once the person has changed the value
+// and left the control (or a form submit fires "invalid"), the browser's own validity decides: invalid writes
+// aria-invalid="true" on the control, data-state="invalid" on the message and the text of data-error (or the
+// browser's message when there is none); valid again removes aria-invalid and brings back the help text, or the text
+// of data-success when the message has one and the control holds a value (the help text is data-help when a script
+// has set it, else the words the message started with). While invalid, every keystroke checks
+// again, so the message clears the moment the value is right. The message is a polite live region, so each change of
+// its words is read once. A project may set data-state and the text itself; this script only reacts to the control.
+// The control may be a fieldset (a radio group, choice cards, a rating): then the group is valid when every control
+// in it is, a change inside it counts, focus leaving the whole group counts as leaving (moving between its own
+// controls does not), aria-invalid goes on the fieldset and on each of its controls, and success needs one control
+// checked or filled (a checked control whose value is empty, such as a rating's "no rating", does not count).
+{
+  const controlOf = (message) =>
+    [...document.querySelectorAll("[aria-describedby]")].find((c) => c.getAttribute("aria-describedby").split(/\s+/).includes(message.id));
+  for (const message of document.querySelectorAll('[data-element="field-message"]')) {
+    const text = message.querySelector(':scope > [data-part="text"]');
+    const control = message.id ? controlOf(message) : null;
+    if (message.hasAttribute("data-lz-ready") || !text || !control || !("validity" in control)) continue;
+    message.setAttribute("data-lz-ready", "");
+    const help = text.textContent;
+    const group = control instanceof HTMLFieldSetElement;
+    const members = () => (group ? [...control.elements].filter((m) => m.willValidate) : [control]);
+    const filled = () =>
+      group ? members().some((m) => (m.type === "radio" || m.type === "checkbox" ? m.checked && m.value !== "" : m.value !== "")) : control.value !== "";
+    let changed = false;
+    const show = (state, words) => {
+      message.setAttribute("data-state", state);
+      if (text.textContent !== words) text.textContent = words;
+      // In a group every control carries it too (a screen reader reads it on the radio, not on the group); the
+      // fieldset keeps it as the hook for the group's look.
+      for (const c of group ? [control, ...members()] : [control]) {
+        if (state === "invalid") c.setAttribute("aria-invalid", "true");
+        else c.removeAttribute("aria-invalid");
+      }
+    };
+    const check = () => {
+      const bad = members().find((m) => !m.validity.valid);
+      if (bad) return show("invalid", message.dataset.error || bad.validationMessage);
+      const done = message.dataset.success && filled();
+      show(done ? "success" : "help", done ? message.dataset.success : (message.dataset.help ?? help));
+    };
+    control.addEventListener("input", () => {
+      changed = true;
+      if (message.dataset.state !== "help") check();
+    });
+    control.addEventListener(group ? "focusout" : "blur", (e) => {
+      if (group && control.contains(e.relatedTarget)) return;
+      if (changed) check();
+    });
+    // invalid does not bubble: a group hears it from its controls on the way down.
+    control.addEventListener(
+      "invalid",
+      () => {
+        changed = true;
+        check();
+      },
+      group,
+    );
+  }
+}
+</script>
+<script>
+// The search field's shortcut: the key named in the input's aria-keyshortcuts (one character, "/" in the catalog)
+// moves focus to the search and selects what it holds, unless the person is typing already (in a field, an editable
+// region, a textbox, combobox or listbox that takes type-ahead, or composing text with an input method), holds a
+// modifier key, or the search is disabled. The attribute is read at each key press, so removing aria-keyshortcuts
+// from the input turns the shortcut off (WCAG 2.1.4: a single-key shortcut can be turned off); setting it again
+// turns it back on. The first search field on the page with that key takes it.
+{
+  const typing = (el) =>
+    el instanceof Element &&
+    el.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"], [role="searchbox"], [role="listbox"], [role="spinbutton"]');
+  const searches = [...document.querySelectorAll('[data-element="search-field"]:not([data-lz-ready])')];
+  const inputs = [];
+  for (const root of searches) {
+    root.setAttribute("data-lz-ready", "");
+    const input = root.querySelector('input[data-part="input"]');
+    if (input) inputs.push(input);
+  }
+  if (inputs.length > 0) {
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
+      const hit = inputs.find((input) => {
+        const key = input.getAttribute("aria-keyshortcuts");
+        return key !== null && key.length === 1 && key === e.key && !input.disabled && input.isConnected;
+      });
+      if (!hit) return;
+      e.preventDefault();
+      hit.focus();
+      hit.select();
+    });
+  }
+}
+</script>
+<script>
+// The glow-edge form lights its edge where the pointer is: lazuliMotion.pointer writes --lz-px and --lz-py, which
+// the CSS reads. On touch, on coarse pointers and under reduced motion the light stays where the CSS puts it.
+// A button with aria-disabled="true" (a busy one carries it with aria-busy) stays in the tab order but does not act:
+// its click is stopped before any other listener on it, and a form is not sent.
+for (const el of document.querySelectorAll('[data-element="button"]')) {
+  if (el.hasAttribute("data-lz-ready")) continue;
+  el.setAttribute("data-lz-ready", "");
+  el.addEventListener(
+    "click",
+    (e) => {
+      if (el.getAttribute("aria-disabled") !== "true") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    { capture: true },
+  );
+  // With no runtime the light simply stays where the CSS puts it.
+  if (el.getAttribute("data-form") === "glow-edge") window.lazuliMotion?.pointer(el);
+}
+</script>
+</main>
+</body>
+</html>

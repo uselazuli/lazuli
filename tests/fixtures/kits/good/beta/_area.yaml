@@ -1,0 +1,7 @@
+area: beta
+title: Beta
+summary: Fixture area beta.
+order: 20
+prefixes: [BB]
+skills:
+  - fixture-skill

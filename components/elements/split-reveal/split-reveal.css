@@ -1,0 +1,38 @@
+/* Split reveal. A display heading that rises into place by line (lines, the default) or by word (words) the first
+   time it comes into view from below; the words are never split into letters. It is the type that carries it: the
+   display face at the look's weight and tracking, set tight and balanced so each line holds a phrase, sizes s, m and
+   l stepping along the look's scale. At rest, with no script, under reduced motion and in print the heading stands
+   whole: the runtime hides only the text of a heading below the view (its box stays shown), and only once it watches
+   for it. The rise is the runtime's entrance (--lz-dur-3 along --lz-ease-out, lines a --lz-stagger apart). */
+[data-element="split-reveal"] {
+  --split-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 22ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: min(var(--split-size), calc(1rem + 6vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+[data-element="split-reveal"][data-size="s"] {
+  --split-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 26ch);
+  line-height: 1.12;
+}
+[data-element="split-reveal"][data-size="l"] {
+  --split-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 18ch);
+  line-height: 1.02;
+}
+/* The lines form rises line by line, so its lines are balanced to hold a phrase each. */
+[data-element="split-reveal"][data-form="lines"] {
+  text-wrap: balance;
+}
+/* The words form rises word by word, so its words get a touch more air between them and its last line no orphan. */
+[data-element="split-reveal"][data-form="words"] {
+  text-wrap: pretty;
+  word-spacing: 0.04em;
+}

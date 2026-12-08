@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<title>Drawing of the long bread shelf behind the counter, lined with loaves of every shape</title>
+<rect width="1200" height="500" fill="#dfe6e2"/>
+<g fill="#a77b4f"><rect y="190" width="1200" height="18"/><rect y="370" width="1200" height="18"/></g>
+<g fill="#c88a45"><ellipse cx="90" cy="150" rx="66" ry="42"/><rect x="190" y="118" width="170" height="72" rx="30"/><ellipse cx="470" cy="160" rx="80" ry="30"/><ellipse cx="660" cy="146" rx="66" ry="46"/><rect x="760" y="126" width="150" height="64" rx="16"/><ellipse cx="1040" cy="150" rx="100" ry="40"/></g>
+<g fill="#9b6431"><ellipse cx="120" cy="330" rx="90" ry="40"/><rect x="250" y="300" width="140" height="70" rx="14"/><ellipse cx="520" cy="324" rx="70" ry="48"/><ellipse cx="720" cy="340" rx="110" ry="30"/><ellipse cx="930" cy="326" rx="70" ry="46"/><rect x="1040" y="306" width="130" height="64" rx="28"/></g>
+<g fill="none" stroke="#f1dcb8" stroke-width="6" stroke-linecap="round"><path d="M60 140 Q90 126 120 140"/><path d="M220 140 L330 140"/><path d="M420 156 L520 156"/><path d="M630 134 Q660 120 690 134"/><path d="M1000 140 Q1040 126 1080 140"/><path d="M80 318 Q120 304 160 318"/><path d="M490 312 Q520 298 550 312"/><path d="M660 336 L780 336"/><path d="M900 314 Q930 300 960 314"/></g>
+<rect y="440" width="1200" height="60" fill="#2f6f68"/>
+</svg>

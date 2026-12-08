@@ -1,0 +1,18 @@
+# Synthetic copy for the slots of the tag input, shown by lazuli show-catalog. label names the field; field-id and
+# message-id are the ids of the text input and of its field message, one pair per field on a page; help says how to
+# add and remove; error replaces help when every tag was removed, and names the fix; name is the form name each tag
+# is posted under (one value per tag); tag-1 and tag-2 are the tags the field starts with; remove starts the name of
+# each tag's remove key ("Remove Squeaky brakes"); added, removed and again start what the status says when a tag is
+# added, removed, or typed a second time.
+label: What needs fixing
+field-id: repair-problems
+message-id: repair-problems-message
+help: Press Enter after each one. Backspace steps back to the last.
+error: Add at least one thing that needs fixing, like squeaky brakes.
+name: problems
+tag-1: Squeaky brakes
+tag-2: Slipping chain
+remove: Remove
+added: Added
+removed: Removed
+again: "Already added:"

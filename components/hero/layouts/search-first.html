@@ -1,0 +1,17 @@
+<!-- hero, search first: the field is the way in. The headline sits above it, the field spans the column at full weight, a few common searches follow as links, and the booking action waits at the foot. -->
+<section data-piece="hero" class="hero hero--search-first" aria-labelledby="hero-title">
+  <div class="hero-search">
+    <p class="hero__eyebrow">{{eyebrow}}</p>
+    <h1 class="hero-search__title" id="hero-title">{{headline}}</h1>
+    <search data-element="search-field" data-form="shortcut" data-size="l" class="hero-search__field"><label data-part="label" for="{{search-id}}">{{search-label}}</label><span data-part="box"><svg data-part="glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input data-part="input" id="{{search-id}}" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" minlength="{{search-minlength}}" placeholder=" " aria-keyshortcuts="{{search-key}}" aria-describedby="{{search-message-id}}"><kbd data-part="shortcut" aria-hidden="true">{{search-key}}</kbd></span><p data-element="field-message" data-form="under" data-state="help" id="{{search-message-id}}" data-error="{{search-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{search-help}}</span></p></search>
+    <ul class="hero-search__often">
+      <li><a data-element="link" data-form="underline" href="{{suggest-1-href}}">{{suggest-1-text}}</a></li>
+      <li><a data-element="link" data-form="underline" href="{{suggest-2-href}}">{{suggest-2-text}}</a></li>
+      <li><a data-element="link" data-form="underline" href="{{suggest-3-href}}">{{suggest-3-text}}</a></li>
+    </ul>
+    <div class="hero-search__foot">
+      <p class="hero-search__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+  </div>
+</section>

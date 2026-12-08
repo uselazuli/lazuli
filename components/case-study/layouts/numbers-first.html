@@ -1,0 +1,15 @@
+<!-- case-study, results first: the band opens on what changed for the client, the first result large and the other two beside it smaller, each with what it measures and its source in words, so a visitor who reads nothing else still leaves with the outcome and where it comes from. The problem and the work follow in two short columns under the results, then a link to the work. -->
+<section data-piece="case-study" data-layout="numbers-first" class="cs-num" aria-labelledby="case-study-numbers-title">
+  <div class="cs-num__frame">
+    <div class="cs-num__head">
+      <p class="cs-num__client">{{client-line}}</p>
+      <h2 class="cs-num__title" id="case-study-numbers-title">{{headline}}</h2>
+    </div>
+    <ul class="cs-num__results" role="list"><li class="cs-num__result"><p class="cs-num__figure"><data value="{{result-1-value}}">{{result-1-figure}}</data></p><p class="cs-num__what">{{result-1-what}}</p><p class="cs-num__source"><span class="cs__source-label">{{source-label}}</span> {{result-1-source}}</p></li><li class="cs-num__result"><p class="cs-num__figure"><data value="{{result-2-value}}">{{result-2-figure}}</data></p><p class="cs-num__what">{{result-2-what}}</p><p class="cs-num__source"><span class="cs__source-label">{{source-label}}</span> {{result-2-source}}</p></li><li class="cs-num__result"><p class="cs-num__figure"><data value="{{result-3-value}}">{{result-3-figure}}</data></p><p class="cs-num__what">{{result-3-what}}</p><p class="cs-num__source"><span class="cs__source-label">{{source-label}}</span> {{result-3-source}}</p></li></ul>
+    <div class="cs-num__story">
+      <div class="cs-num__part"><h3 class="cs-num__part-title">{{problem-title}}</h3><p>{{problem-1}}</p></div>
+      <div class="cs-num__part"><h3 class="cs-num__part-title">{{work-title}}</h3><p>{{work-1}}</p></div>
+    </div>
+    <p class="cs-num__next"><a data-element="link" data-form="underline" href="{{work-href}}">{{work-link}}</a></p>
+  </div>
+</section>

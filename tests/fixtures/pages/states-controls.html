@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>States controls</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 24px; }
+  button { font: inherit; padding: 8px 16px; margin: 4px; }
+  /* Hover with a 300 ms transition: read at its end value because the measurer freezes transitions. */
+  .go { color: #fff; background: #1a5; border: 1px solid #1a5; transition: background-color 300ms; }
+  .go:hover { background: #083; }
+  .go:active { background: #052; }
+  .go:disabled { opacity: 0.5; }
+  /* Chrome's own stylesheet greys a native disabled button. .dead sets its own color, background and
+     border, so the author values override the browser's disabled look: a disabled .dead looks exactly
+     like an enabled one. */
+  .dead { color: #222; background: #ddd; border: 1px solid #999; }
+  a.more { color: #04c; text-decoration: none; position: relative; }
+  a.more::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: transparent; }
+  a.more:hover::after { background: #04c; }
+  .iconbtn { color: #333; background: #fff; border: 1px solid #333; }
+  .iconbtn .icon { color: #333; }
+  .iconbtn:hover .icon { color: #c00; }
+  .scripted { color: #fff; background: #555; border: 1px solid #555; }
+  .scripted.is-hover { background: #000; }
+  .card { padding: 16px; border: 1px solid #ccc; }
+  .inner { color: #fff; background: #069; border: 1px solid #069; }
+  .card:hover .inner { background: #036; }
+  .grow { color: #000; background: #fc0; border: 1px solid #fc0; }
+  .grow:hover { scale: 1.05; }
+  .big { color: #000; background: #9cf; border: 1px solid #9cf; }
+  /* An endless animation and no hover rule: paused by the freeze, so hover reads as unchanged. */
+  .pulse { color: #fff; background: #a3c; border: 1px solid #a3c; animation: pulse 0.6s linear infinite alternate; }
+  @keyframes pulse { from { scale: 1; opacity: 1; } to { scale: 1.1; opacity: 0.6; } }
+  .menu { display: none; }
+  .collapsed { height: 0; overflow: hidden; }
+  input { font: inherit; border: 1px solid #888; padding: 6px; margin: 4px; }
+  input.loud[aria-invalid="true"] { border-color: #c00; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Controls</h1>
+    <button class="go">Go</button>
+    <button class="dead">Stop</button>
+    <p><a class="more" href="#more">Read more</a></p>
+    <button class="iconbtn"><span class="icon">*</span> Save</button>
+    <button class="scripted">Scripted</button>
+    <div class="card"><button class="inner">Inside</button></div>
+    <button class="grow">Grow</button>
+    <!-- 25 descendants: read with parts, so the descendant cut is noted for it. -->
+    <button class="big">Big<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+    <!-- Same look as the first .grow and 30 descendants: not read with parts, so not counted in the cut. -->
+    <button class="grow" id="grow-two">Grow more<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+    <button class="pulse">Pulse</button>
+    <button id="off-go" class="go" disabled>Go</button>
+    <button id="off-dead" class="dead" disabled>Stop</button>
+    <form>
+      <input id="email" class="quiet" name="email" type="text">
+      <input id="phone" class="quiet" name="phone" type="text" aria-invalid="true">
+      <input id="zip" class="loud" name="zip" type="text" aria-invalid="true">
+    </form>
+    <div class="menu"><button class="inmenu">In menu</button></div>
+    <div class="collapsed"><button class="tucked">Tucked</button></div>
+  </main>
+  <script>
+    const s = document.querySelector(".scripted");
+    s.addEventListener("mouseenter", () => s.classList.add("is-hover"));
+    s.addEventListener("mouseleave", () => s.classList.remove("is-hover"));
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+- id: CX1
+  name: Know where each color meaning comes from
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    Classify the origin of every color association before trusting it, on four levels. (1) Physical basis, which travels well: red as fire and blood, blue as sky, distance and cold, green as vegetation, black as night, white as light and visible cleanliness, brown as earth and roast. (2) International convention, which travels well: traffic lights, prohibition signs with a red border, black on yellow for danger, green for emergency exit, the white flag of surrender. (3) European or German, a hypothesis elsewhere: blue as fidelity, yellow as betrayal and envy, green as hope, violet as penance, gray as boredom and cruelty. (4) German idiom, which does not travel: avoid it.
+  why: >-
+    Associations have different origins, and only those tied to physical experience or to international convention tend to hold in another country.
+  origin: hypothesis
+  source: >-
+    Heller, Psychology of Color, introduction (German sample, associations lived and rooted in language); ch. Red s.2; ch. Green s.13; ch. Blue s.25. The four-level classification is our own.
+  when_to_break: >-
+    If local research on the audience exists (yours or someone else's), it outweighs this classification.
+  break_effect: >-
+    The viewer meets an association grounded in their own local evidence, so it feels natural to them instead of imported.
+  test: >-
+    The palette document lists each association with its level from 1 to 4. Fail if a level 3 association is presented as fact for a non-European audience, or if any level 4 appears.
+  example: >-
+    Blue conveys trust (level 3, strong hypothesis; illustrative example of a logged check, not real data: tested with 6 people, 5 said "bank or insurance").
+  counterexample: >-
+    Yellow conveys betrayal, so avoid it, said about a brand in a non-European market.
+
+- id: CX2
+  name: Check mourning, celebration and sacred colors
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    For a specific audience or market, check death, celebration and sacred colors against this list. White is mourning in part of Asia (tied to rebirth), so a plain matte white can read as a funeral. Red is happiness, marriage and money in China and India. Yellow is majesty and wisdom in China (the imperial color) and divine worth in India. Green is sacred in Islam, so linking it to something bad is unthinkable there. Orange or saffron is enlightenment in Buddhism. Orange and green carry sectarian weight in Ireland. Violet is penance and liturgical mourning in Catholicism. In translation, English "purple" is violet and German "pink" is magenta.
+  why: >-
+    The colors of death, celebration and religion are among those that change most between cultures.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. White s.9 and s.10; ch. Red s.6; ch. Yellow s.14; ch. Green s.10; ch. Orange s.10 and s.12; ch. Violet s.3 and s.6; ch. Pink s.9
+  when_to_break: >-
+    A global product with no dominant audience: prefer level 1 and 2 associations (see CX1).
+  break_effect: >-
+    The viewer meets a neutral, broadly safe palette that offends no one and also belongs to no one in particular.
+  test: >-
+    For each target market in the briefing, the palette was checked against this list and the result is written down. Fail if any Asian or Islamic market has no check.
+  example: >-
+    A Lunar New Year campaign in red and gold.
+  counterexample: >-
+    Gift packaging in white and matte gray for the Chinese market.
+
+- id: CX3
+  name: Climate changes warm and cool
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    Let climate change the value of warm and cool. In cold countries warm colors sound good. In a hot climate the coolness of blue becomes pleasant freshness and red can sound threatening. Treat blue, aqua green and white as reading as freshness and relief in a hot country, as a favorable hypothesis. Test seasonal palettes (winter, Christmas, summer) against the audience's real climate on that date.
+  why: >-
+    The felt temperature of a color depends on the weather of the viewer. A European winter and Christmas palette of white, silver, ice blue and snow does not match a December that is summer in the southern hemisphere.
+  origin: hypothesis
+  source: >-
+    Heller, Psychology of Color, ch. Red s.4 (red evil in ancient Egypt, beautiful in Russia); ch. Blue s.7 (in hot countries the cold of blue is welcome); ch. White s.13 (the winter chord holds for Germany, the author warns). Applying this to a specific country is our own hypothesis.
+  when_to_break: >-
+    A brand that sells exactly the European or Nordic imaginary.
+  break_effect: >-
+    The viewer feels a deliberate escape to another climate, a fantasy of winter that reads as exotic rather than local.
+  test: >-
+    If the piece is seasonal, the palette was compared with the audience's real climate on the date. For freshness, ask 5 people "warm, neutral or cool?".
+  example: >-
+    A summer campaign with pool blue, white and sun yellow in a hot country.
+  counterexample: >-
+    A Christmas store in a tropical city with ice-blue snow and silver.
+
+- id: CX4
+  name: Match the palette to the audience age
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    Match the palette to the audience age. Up to about 25, black and intense colors work and pink infantilizes. For 50 and older, avoid a palette dominated by black, gray and brown. Light, luminous colors and adult pink are accepted. Do not use lilac as "the color of the mature woman", because it is a stereotype.
+  why: >-
+    Taste in color shifts with age. Black is strongly preferred by the young and rejected by the old, pink is rejected by the young and accepted by older people, brown and gray are rejected more with age, and luminous colors gain appeal.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Black (age preference data) and s.17 (black flatters a young face and hardens a mature one); ch. Pink (age preference) and s.4; ch. Brown s.1; ch. Gray s.1; ch. Yellow (luminous colors and age); ch. Violet s.18
+  when_to_break: >-
+    A brand that deliberately breaks the age stereotype (for example, a 60+ product with a young, dark look). Test it with the audience.
+  break_effect: >-
+    The viewer feels addressed as someone ageless, with a bolder, more modern identity than their age group is expected to like.
+  test: >-
+    Cross the briefing audience with the palette. Fail if the audience is 50 and older and black, gray or brown dominate the screen. Fail if the audience is teenage and the main color is light pink with no declared intent.
+  example: >-
+    A health app for people over 60 with a light background, blue and coral.
+  counterexample: >-
+    A portal for retirees on a black and gray background.
+
+- id: CX5
+  name: Do not code gender by color alone
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    Do not use color as the only code for gender in a product, form or chart. In data, mark gender with a label and a shape, and avoid pink and blue by default.
+  why: >-
+    Pink for girls and blue for boys is about a century old, settled internationally only around 1970 and already losing force. Before that, pink was at times a boy's color.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Pink s.5; ch. Blue s.10 and s.11; ch. Red s.5
+  when_to_break: >-
+    A client explicitly asks for the convention for a traditional children's product. Record that it is a commercial choice.
+  break_effect: >-
+    The viewer reads an immediate, traditional shorthand for a gendered product, which feels familiar and conventional rather than neutral.
+  test: >-
+    In charts and gender selectors, a text label exists, and color alone does not tell the categories apart.
+  example: >-
+    An audience chart with orange and teal and a written legend.
+  counterexample: >-
+    A form that switches its theme to pink when "female" is selected.
+
+- id: CX6
+  name: Check the palette against the sector
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    Check the palette against the sector's expected chord and its trap. If the palette leaves what the sector expects, write down the reason (differentiation) and the risk.
+  why: >-
+    The same chord pleases in one sector and fails in another, because color is judged by the function of the product.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, synthesis of several chapters (cited line by line in the sector reference)
+  when_to_break: >-
+    When every competitor uses the same chord and differentiating is worth the risk (see PA8).
+  break_effect: >-
+    The viewer notices a brand that stands apart from its category, which feels fresh and memorable, with the risk of seeming off for the product.
+  test: >-
+    The palette was compared with the sector line and each deviation has a written reason. Fail if it lands in a sector "trap" without a reason.
+  example: >-
+    A fintech in blue and white with a green accent for gains.
+  counterexample: >-
+    A natural food brand in silver, violet and black.
+
+- id: CX7
+  name: Check the political history of the colors
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    Check the political and persecution history of the palette in the destination country. From the source material, brown is tied to Nazism in Germany, yellow was a mark of exclusion (the yellow star imposed on Jews, which is why liturgies use gold), pink was the triangle of the Nazi camps, and red belongs to left-wing movements. For Brazil the source says nothing, so treat as a hypothesis to check the recent political use of national and party colors and the colors of regional football clubs, by asking the client.
+  why: >-
+    Colors carry political and persecution uses that weigh heavily in certain countries.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Brown s.11; ch. Yellow s.12 and s.13; ch. Pink s.5; ch. Red s.15. The items on Brazil are our own hypothesis.
+  when_to_break: >-
+    It is never broken; it is only decided with information.
+  break_effect: >-
+    Choosing against a known political reading makes the viewer feel a deliberate and informed stance, which reads as either bold or tone deaf depending on the audience.
+  test: >-
+    For a public campaign, government or social cause, there is a line stating the political weight of the palette in the country and who it was checked with.
+  example: >-
+    A city hall that avoids the mayor's party color in its institutional identity.
+  counterexample: >-
+    A German clothing brand with brown uniforms for its staff.
+
+- id: CX8
+  name: Name colors by role in tokens, by value in copy
+  area: color
+  moment: adapt
+  skill: lazuli-color-context-and-culture
+  rule: >-
+    In copy, product names and public token names, use the name that carries the wanted value. In a technical token, use a role name (action-primary), not a color name, so the color can change without lying.
+  why: >-
+    The same tone gains or loses value with its name: a handsome yellow becomes "golden" or "honey", and gray becomes "silvery" or "graphite". Advertising knows this.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Yellow s.4; ch. Silver s.13; ch. Gold s.15. The token rule is our own hypothesis.
+  when_to_break: >-
+    When the valued name promises something the color does not deliver (calling flat yellow "gold" makes it worse, see PA7).
+  break_effect: >-
+    The viewer reads the plain color name as honest and literal, which feels modest, with no borrowed prestige.
+  test: >-
+    Product copy and color variants use value names, and tokens use role names.
+  example: >-
+    A "graphite" variant of a headset.
+  counterexample: >-
+    A "gray" variant on a premium product page.

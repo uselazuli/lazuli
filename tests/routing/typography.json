@@ -1,0 +1,13 @@
+[
+  { "prompt": "Which fonts should this law firm website use?", "expect": "lazuli-typography-choose-and-pair", "audience": "designer" },
+  { "prompt": "Pick a heading font and a body font that pair well for a bakery brand", "expect": "lazuli-typography-choose-and-pair", "audience": "designer" },
+  { "prompt": "I need a type scale and font choices for a new editorial magazine site", "expect": "lazuli-typography-choose-and-pair", "audience": "designer" },
+  { "prompt": "Choose typefaces from the brief, the voice is calm, precise and a little literary", "expect": "lazuli-typography-choose-and-pair", "audience": "designer" },
+  { "prompt": "Which font pairing gives this fintech product a confident voice?", "expect": "lazuli-typography-choose-and-pair", "audience": "designer" },
+  { "prompt": "The paragraphs feel hard to read on desktop, check the type", "expect": "lazuli-typography-screen-review", "audience": "designer" },
+  { "prompt": "Review the typography of this finished page, line length and line height included", "expect": "lazuli-typography-screen-review", "audience": "designer" },
+  { "prompt": "Is the font I declared the one actually rendered, or is it falling back?", "expect": "lazuli-typography-screen-review", "audience": "developer" },
+  { "prompt": "The headline wraps with one lonely word on its last line, fix the type", "expect": "lazuli-typography-screen-review", "audience": "designer" },
+  { "prompt": "Check the text on this Portuguese version, the labels run longer and the accents look wrong", "expect": "lazuli-typography-screen-review", "audience": "designer" },
+  { "prompt": "I'm a developer with no design background. Which two fonts should my blog use, and at what sizes?", "expect": "lazuli-typography-choose-and-pair", "audience": "developer" }
+]

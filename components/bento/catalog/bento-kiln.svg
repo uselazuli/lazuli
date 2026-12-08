@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>Drawing of the studio's big gas kiln with its door swung open and three shelves of glazed bowls inside</title>
+<rect width="1200" height="900" fill="#e9dccb"/>
+<rect y="720" width="1200" height="180" fill="#b79a7c"/>
+<g stroke="#a3876a" stroke-width="3"><path d="M0 760 H1200M0 810 H1200M0 860 H1200"/></g>
+<rect x="300" y="120" width="560" height="620" fill="#6e6a66"/>
+<rect x="300" y="120" width="560" height="40" fill="#5a5652"/>
+<rect x="350" y="190" width="460" height="510" fill="#3a2c24"/>
+<g fill="#8c7a6c"><rect x="350" y="340" width="460" height="14"/><rect x="350" y="500" width="460" height="14"/><rect x="350" y="660" width="460" height="14"/></g>
+<g><path d="M380 340 q35 -70 70 0z" fill="#2f6f73"/><path d="M470 340 q40 -80 80 0z" fill="#c9a24a"/><path d="M570 340 q35 -60 70 0z" fill="#2f6f73"/><path d="M660 340 q45 -85 90 0z" fill="#d8d2c4"/>
+<path d="M390 500 q40 -75 80 0z" fill="#9c3d2a"/><path d="M490 500 q35 -65 70 0z" fill="#d8d2c4"/><path d="M580 500 q45 -80 90 0z" fill="#2f6f73"/><path d="M690 500 q35 -60 70 0z" fill="#c9a24a"/>
+<path d="M380 660 q45 -80 90 0z" fill="#c9a24a"/><path d="M490 660 q40 -75 80 0z" fill="#2f6f73"/><path d="M590 660 q35 -65 70 0z" fill="#9c3d2a"/><path d="M680 660 q45 -80 90 0z" fill="#d8d2c4"/></g>
+<path d="M860 140 L1060 220 V780 L860 740Z" fill="#7d7975"/>
+<circle cx="1020" cy="470" r="18" fill="#3d3a37"/>
+<rect x="560" y="40" width="40" height="80" fill="#5a5652"/>
+</svg>

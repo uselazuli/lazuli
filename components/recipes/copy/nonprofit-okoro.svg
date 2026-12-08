@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Sam Okoro, who looks after the members, with a short beard and an orange jumper</title>
+<rect width="480" height="480" fill="#e9dfcf"/>
+
+<path d="M58 480 C66 384 136 332 240 330 C344 332 414 384 422 480 Z" fill="#c8642e"/>
+<rect x="212" y="268" width="56" height="78" rx="22" fill="#4e3224"/>
+<circle cx="164" cy="226" r="15" fill="#4e3224"/><circle cx="316" cy="226" r="15" fill="#4e3224"/>
+<ellipse cx="240" cy="212" rx="78" ry="92" fill="#4e3224"/>
+<path d="M160 206 Q154 112 240 106 Q326 112 320 206 Q306 154 240 150 Q174 154 160 206 Z" fill="#0f0b09"/>
+<path d="M166 236 Q170 318 240 324 Q310 318 314 236 Q300 284 240 286 Q180 284 166 236 Z" fill="#0f0b09"/>
+</svg>

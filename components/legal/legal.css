@@ -1,0 +1,178 @@
+/*
+  legal: summary first. The name of the terms in the display face across the top; under it a reading column at the
+  measure of the look and, beside it, a margin with the dates as a ticket (in effect from, last changed, what
+  changed) and the way to ask a question. The reading column opens with the short version: a few plain lines on the
+  first surface step, under a thick rule in the action color, so it reads as the part to act on; the full terms
+  follow, each clause a heading in the display face with its text under it.
+  Below 52rem the margin goes above the reading column, so the dates come before the terms.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="legal"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="legal"] *,
+section[data-piece="legal"] *::before,
+section[data-piece="legal"] *::after {
+  box-sizing: border-box;
+}
+
+/* No heading of any layout ends on one word alone. */
+section[data-piece="legal"] :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.legal__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, min(var(--lz-measure), 40em)) minmax(0, 22rem);
+  grid-template-areas:
+    "title title"
+    "read margin";
+  justify-content: space-between;
+  column-gap: clamp(calc(2 * var(--lz-space)), 6vw, calc(6 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 72rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.legal__title {
+  grid-area: title;
+  max-width: 18em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.legal__margin {
+  grid-area: margin;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+.legal__margin [data-element="definition-list"] {
+  inline-size: 100%;
+}
+
+.legal__ask {
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.legal__read {
+  grid-area: read;
+  min-width: 0;
+}
+
+.legal__read > p {
+  margin: 0;
+  margin-block-end: var(--lz-space);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.legal__summary {
+  margin-block-end: calc(2.5 * var(--lz-space));
+  padding: calc(1.25 * var(--lz-space)) clamp(var(--lz-space), 3vw, calc(1.75 * var(--lz-space)));
+  border-block-start: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-action);
+  background: var(--lz-surface-1);
+}
+
+.legal__summary-title {
+  margin: 0;
+  margin-block-end: calc(0.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: calc(1em * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+.legal__summary ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 1.25em;
+  font-size: calc(1em * var(--lz-scale));
+  line-height: 1.45;
+}
+
+.legal__summary li::marker {
+  color: var(--lz-action);
+}
+
+.legal__full-title {
+  margin: 0;
+  margin-block-end: calc(0.5 * var(--lz-space));
+  padding-block-end: calc(0.5 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-family: var(--lz-font-display);
+  font-size: calc(1em * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+.legal__clause,
+.legal__sub {
+  margin: 0;
+  margin-block: calc(1.5 * var(--lz-space)) calc(0.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+.legal__clause {
+  font-size: calc(1em * var(--lz-scale));
+}
+
+.legal__sub {
+  font-family: var(--lz-font-text);
+  font-size: 1em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+@media (max-width: 40rem) {
+  section[data-piece="legal"] {
+    padding-inline: calc(0.75 * var(--lz-space));
+    font-size: calc(0.9375 * 1rem);
+  }
+}
+
+@media (max-width: 52rem) {
+  .legal__read,
+  .legal__ask {
+    max-width: min(var(--lz-measure), 32em);
+  }
+
+  .legal__sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "margin"
+      "read";
+  }
+}

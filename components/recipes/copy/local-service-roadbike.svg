@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>A deep blue steel road bike from 1984, side on, clamped in the workshop stand</title>
+<rect width="1200" height="800" fill="#e6e0d2"/>
+<rect y="660" width="1200" height="140" fill="#8a8173"/>
+<path d="M560 660 L600 330 M520 660 H680" stroke="#3a3e45" stroke-width="18" stroke-linecap="round"/>
+<rect x="566" y="300" width="70" height="44" rx="8" fill="#3a3e45"/>
+<circle cx="300" cy="520" r="190" fill="none" stroke="#24282e" stroke-width="22.8"/>
+<g stroke="#6d747c" stroke-width="4.8"><line x1="125.2" y1="520" x2="474.8" y2="520"/><line x1="148.6" y1="432.6" x2="451.4" y2="607.4"/><line x1="212.6" y1="368.6" x2="387.4" y2="671.4"/><line x1="300" y1="345.2" x2="300" y2="694.8"/><line x1="387.4" y1="368.6" x2="212.6" y2="671.4"/><line x1="451.4" y1="432.6" x2="148.6" y2="607.4"/></g>
+<circle cx="300" cy="520" r="19" fill="#24282e"/>
+<circle cx="920" cy="520" r="190" fill="none" stroke="#24282e" stroke-width="22.8"/>
+<g stroke="#6d747c" stroke-width="4.8"><line x1="745.2" y1="520" x2="1094.8" y2="520"/><line x1="768.6" y1="432.6" x2="1071.4" y2="607.4"/><line x1="832.6" y1="368.6" x2="1007.4" y2="671.4"/><line x1="920" y1="345.2" x2="920" y2="694.8"/><line x1="1007.4" y1="368.6" x2="832.6" y2="671.4"/><line x1="1071.4" y1="432.6" x2="768.6" y2="607.4"/></g>
+<circle cx="920" cy="520" r="19" fill="#24282e"/>
+<circle cx="560.4" cy="542.8" r="38" fill="none" stroke="#9aa3ab" stroke-width="9.5"/><path d="M300 501 L560.4 504.8 M300 539 L560.4 580.8" stroke="#c2c8ce" stroke-width="7.6"/>
+<path d="M300 520 L560.4 542.8 L510.8 292 Z M560.4 542.8 L839.4 371.8 L820.8 311 L510.8 292 M839.4 371.8 L920 520" fill="none" stroke="#1f3a6b" stroke-width="17.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M510.8 292 L503.2 254" stroke="#8a9096" stroke-width="12"/>
+<rect x="461.4" y="235" width="87.4" height="22.8" rx="11.4" fill="#2b2622"/>
+<path d="M820.8 311 L843.6 288.2 Q885.4 292 877.8 333.8 Q866.4 368 839.8 356.6" fill="none" stroke="#24282e" stroke-width="13.7" stroke-linecap="round"/>
+</svg>

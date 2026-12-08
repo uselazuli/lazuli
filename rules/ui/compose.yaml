@@ -1,0 +1,246 @@
+# Composition moves. A move is a way to set elements against the page and each other,
+# never a layout to copy. Each move names what it is (rule), the effect it causes (why),
+# when it works (works_when), when it becomes excess (excess_when), and how to push it on purpose.
+
+- id: UC1
+  name: A huge number that leaves the edge of the screen
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Set one number or short word so large that part of it runs past the edge of the viewport, and let the cut be visible. The figure is the subject of the view, not a label on it.
+  why: >-
+    Scale beyond the frame makes the element feel bigger than the screen can hold, so it becomes the focal point at once and the page reads as confident and physical rather than polite.
+  works_when: >-
+    The number or word carries the message on its own (a year, a price, a count, a name), and enough of it stays inside the frame to be read without effort.
+  excess_when: >-
+    The cut removes the part that makes it legible, more than one element in the same view bleeds this way, or the figure only decorates and says nothing the visitor needs.
+  origin: hypothesis
+  source: >-
+    Example move listed in the kit author's internal product plan (not public), award level section; the effect is our claim. Context only: the data.europa.eu guide page https://data.europa.eu/apps/data-visualisation-guide/breaking-the-grid (section "Breaking the grid", opened 2026-11-25) describes chart peaks that run off the image edge to stand out.
+  when_to_break: >-
+    Push it further (a figure that fills the view and is cropped hard) only for a single statement moment such as an opening or a launch, declared with break-a-rule first.
+  break_effect: >-
+    The viewer feels the page shout one fact, so the number becomes the memory of the page and everything else reads as its footnote.
+  test: >-
+    The longer-text cases (CR7, CR8) read the move: a text element whose box crosses the viewport edge at rest, decorative ones included. The reviewer checks that the bleeding text is the subject of the view and still readable at every width. Choosing the move is logged with record-decision as followed; pushing it past its excess is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    An architecture studio opens with the year it was founded set so large that the last digit is sliced by the right edge, with one line of text below.
+  counterexample: >-
+    A statistic set at the same size as the headline beside it, centered in a box with padding on all sides.
+
+- id: UC2
+  name: The text column on the side opposite the image
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Move the text column away from the center to the side opposite the main image, so the two weigh against each other across the page instead of stacking on one axis.
+  why: >-
+    The eye travels between the two masses, which gives the view tension and direction; a centered stack gives the eye nothing to cross.
+  works_when: >-
+    The image has its own weight and a direction (a gaze, a line, an open area) that points toward the text, and the column keeps a comfortable line length.
+  excess_when: >-
+    The column is pushed so far that it reads as a margin note, the gap between text and image is so wide that they look unrelated, or every section repeats the same swap until it becomes a pattern.
+  origin: hypothesis
+  source: >-
+    Example move listed in the kit author's internal product plan (not public), award level section; the effect is our claim.
+  when_to_break: >-
+    Put the text over the image itself, on its quiet area, when the image and the words must be read as one statement; declare it with break-a-rule first.
+  break_effect: >-
+    Text and image fuse into a single poster-like unit, so the view feels bolder and more editorial, at the cost of some reading comfort.
+  test: >-
+    The layout report shows the text block and the main media block on opposite sides of the center of the view, with no overlap. The reviewer checks the text is still the reading path. Choosing the move is logged with record-decision as followed; pushing it is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    A portrait over most of the left of the view, looking right, and a narrow text column on the far right where the gaze lands.
+  counterexample: >-
+    The image centered on top and the text centered under it, on every section of the page.
+
+- id: UC3
+  name: An image that invades the next section
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Let one image cross the boundary between two sections, so part of it sits in the section below and the edge between them is no longer a straight line.
+  why: >-
+    A crossing ties the two sections into one surface and tells the visitor that the page continues, so the end of a section stops looking like the end of the page.
+  works_when: >-
+    The two sections belong to the same thought, and the crossing image is the one element that connects them.
+  excess_when: >-
+    Several images cross at once, the crossing covers text, or it happens at every boundary so the page has no edges left to cross.
+  origin: hypothesis
+  source: >-
+    Example move listed in the kit author's internal product plan (not public), award level section. The effect in why follows Nielsen Norman Group, "The Illusion of Completeness", https://www.nngroup.com/articles/illusion-of-completeness/ (section "Ensure Your Pages Communicate Continuation Versus Completeness", opened 2026-11-25), which advises letting content peek past the fold or bleed off screen so people see there is more; applying it to a section boundary is our claim.
+  when_to_break: >-
+    Let the image take over most of the next section for a turning point in the story, declared with break-a-rule first.
+  break_effect: >-
+    The visitor feels carried across the boundary, so the next section reads as a consequence of the image instead of a new topic.
+  test: >-
+    The layout report counts a crossing: a media block whose box spans two sections. The reviewer checks it covers no text. Choosing the move is logged with record-decision as followed; pushing it is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    A product photo that starts in the opening section and ends halfway into the section on how it is made.
+  counterexample: >-
+    Each section a closed band with its own background and a straight edge, so the page looks like stacked strips.
+
+- id: UC4
+  name: The rhythm changes in the middle of the scroll
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Change the tempo of the page once, on purpose, somewhere in the middle of the scroll: from dense to open, from short sections to one long one, from many small elements to one large one.
+  why: >-
+    A change of pace marks a turn in the story and keeps attention from settling into a pattern, so the visitor feels a sequence with a shape instead of a list.
+  works_when: >-
+    The change sits where the content itself turns (from the problem to the answer, from the offer to the proof), and it is written in the rhythm map before the page is built.
+  excess_when: >-
+    The tempo changes at every section, so there is no rhythm left to break, or the change has no reason in the content.
+  origin: hypothesis
+  source: >-
+    Example move listed in the kit author's internal product plan (not public), award level section; a single change placed where the content turns is our claim. Support for varying the pace comes from Designer Daily, "The Architecture of Reading: Designing Magazine Layouts for Different Paces", https://www.designer-daily.com/the-architecture-of-reading-designing-magazine-layouts-for-different-paces-211795 (section "The Feature Well: Designing for the Sink-In", part "Pacing Through the Spread", opened 2026-11-25; the page shows no publication date): within a feature the pace should vary from spread to spread, a text-heavy spread followed by a quiet image or a burst of pictures.
+  when_to_break: >-
+    Make the change abrupt (a sudden full-view silence after a dense run) when the story has a real rupture, declared with break-a-rule first.
+  break_effect: >-
+    The visitor feels a jolt, so the moment after the change is remembered as the point of the page.
+  test: >-
+    The rhythm report shows section heights or densities that change once in the middle of the scroll, and the change matches the declared rhythm map. Choosing the move is logged with record-decision as followed; pushing it is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    A service page that moves quickly through short dense sections, then slows to one long open section with a single image and one paragraph where the method is told.
+  counterexample: >-
+    Every section the same height, the same density and the same title size from top to bottom.
+
+- id: UC5
+  name: Empty space as the main element
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Make the empty area the largest thing in a view and place the content against it, so the space is composed rather than left over.
+  why: >-
+    Generous empty space can make a layout read as classic, elegant or rich, while a crowded view reads as cluttered; an element isolated in the space becomes the one thing to look at.
+  works_when: >-
+    The view has one message, the content placed against the space is the one thing to see, and something still signals that the page continues.
+  excess_when: >-
+    The space sits at the top of the page and hides what the page offers, it separates items that belong together so they look unrelated, or it makes the view look finished so people stop scrolling (a false floor).
+  origin: hypothesis
+  source: >-
+    Example move listed in the kit author's internal product plan (not public), award level section; the weight of an isolated element is our claim. The elegance effect follows Wikipedia, "White space (visual arts)", https://en.wikipedia.org/wiki/White_space_(visual_arts) (introductory section, opened 2026-11-25): extensive white space can give a classic, elegant or rich appearance, and little of it can look cluttered. The false floor in excess_when follows Nielsen Norman Group, "The Illusion of Completeness", https://www.nngroup.com/articles/illusion-of-completeness/ (section "Illusion of Completeness on the Vertical Dimension", opened 2026-11-25), which lists wide white space between elements as a cause. Space at the top hiding the offer and related items looking unrelated follow Portent, "Less Is Not Always More: How Too Much White Space Can Harm User Experience", https://portent.com/blog/content/less-is-not-always-more-how-too-much-white-space-can-harm-user-experience.htm (opened 2026-11-25).
+  when_to_break: >-
+    Leave a whole view almost empty for a pause or a single line of text, declared with break-a-rule first.
+  break_effect: >-
+    The visitor slows down and reads the one line as a statement, so the page feels confident enough to say nothing for a moment.
+  test: >-
+    The layout report shows which cells of the first view are empty and where the focal point sits; the reviewer checks the view still signals that the page continues. Choosing the move is logged with record-decision as followed; pushing it is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    A jeweler's page where a small photo of one ring sits low on the right of a wide empty view, with the next section's edge visible at the bottom.
+  counterexample: >-
+    Space spread evenly as padding around every element, so no area is empty enough to be seen.
+
+- id: UC6
+  name: One element crosses the gutter and ties two halves
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    In a view split into two halves or columns, let one element (usually the title) run across the gutter between them, off the alignment the rest keeps.
+  why: >-
+    An element that leaves the alignment of the grid creates tension and dynamism, and a title that crosses a split joins the two halves into one statement.
+  works_when: >-
+    The rest of the view keeps the grid, so the one crossing is visible, and the two halves really belong to the same idea.
+  excess_when: >-
+    Several elements cross, so the split no longer reads, or the crossing title lands on an image where it cannot be read.
+  origin: source
+  source: >-
+    data.europa.eu data visualisation guide, "Breaking the grid", https://data.europa.eu/apps/data-visualisation-guide/breaking-the-grid (section "Breaking the grid", opened 2026-11-25): an element not aligned to the grid of a publication creates tension and dynamism, with an example of a title crossing a split layout.
+  when_to_break: >-
+    Let the crossing element dominate both halves (a title larger than either column) when the two halves are a comparison, declared with break-a-rule first.
+  break_effect: >-
+    The view reads as a confrontation framed by one word, so the comparison feels charged instead of neutral.
+  test: >-
+    The layout report shows a text block whose box spans both columns of a split section while the other blocks stay inside their column. Choosing the move is logged with record-decision as followed; pushing it is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    A before and after of a renovation, a photo in each half, and the project name set across the seam between them.
+  counterexample: >-
+    Two halves with their own centered titles, so the view reads as two unrelated panels side by side.
+
+- id: UC7
+  name: An opening that sets the tone with one full-bleed image
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Open the page (or a long story inside it) with one dominant image that runs to the edges of the view, and keep the words to the minimum that names what follows.
+  why: >-
+    A bold full-bleed opening works like a curtain raiser: it sets the emotional tone before the visitor reads anything, so the rest of the page is read in that mood.
+  works_when: >-
+    The image carries the mood the goals ask for, and the opening still shows what the page offers and that it continues.
+  excess_when: >-
+    The image fills the whole first view with no sign of more below, so people take it for the whole page, or it is a generic photo that sets no tone at all.
+  origin: source
+  source: >-
+    Designer Daily, "The Architecture of Reading: Designing Magazine Layouts for Different Paces", https://www.designer-daily.com/the-architecture-of-reading-designing-magazine-layouts-for-different-paces-211795 (section "The Feature Well: Designing for the Sink-In", part "Pacing Through the Spread", opened 2026-11-25; the page shows no publication date): the opening spread of a feature should be bold and atmospheric and set the tone, often with a dominant full-bleed image; applying it from a magazine spread to a web page is our claim. Excess from Nielsen Norman Group, "The Illusion of Completeness", https://www.nngroup.com/articles/illusion-of-completeness/ (section "Illusion of Completeness on the Vertical Dimension", opened 2026-11-25), which names large hero images as a cause of the false floor.
+  when_to_break: >-
+    Let the image take the whole first view with no text when the brand is known and the mood is the message, declared with break-a-rule first.
+  break_effect: >-
+    The visitor enters a place before reading a pitch, so the page feels like an experience rather than an offer.
+  test: >-
+    The layout report shows one media block covering most of the first view and touching its side edges, and the reviewer checks there is a sign that the page continues. Choosing the move is logged with record-decision as followed; pushing it is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    A mountain hotel opening with a wide photo of the valley at dawn, its name small in a corner, and the top of the next section visible at the bottom.
+  counterexample: >-
+    A stock photo of people shaking hands behind a centered headline and two buttons.
+
+- id: UC8
+  name: A breather after a dense stretch
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    After a run of dense sections, place one open section with little content and wide margins before the next dense part.
+  why: >-
+    Open areas give the eye somewhere to rest and let what was just read settle, so the dense parts feel lighter and the page has a pulse.
+  works_when: >-
+    The dense part before it asked for real effort, and the breather holds one small thing worth a pause (a quote, a figure, an image).
+  excess_when: >-
+    Breathers come after every section, so the page feels empty, or the open section is so tall that it looks like the end of the page.
+  origin: source
+  source: >-
+    Designer Daily, "The Architecture of Reading: Designing Magazine Layouts for Different Paces", https://www.designer-daily.com/the-architecture-of-reading-designing-magazine-layouts-for-different-paces-211795 (section "The Feature Well: Designing for the Sink-In", part "The Breather", opened 2026-11-25; the page shows no publication date): generous margins and deliberately empty areas give the eye a place to rest so complex ideas settle; applying it from a magazine feature to the scroll of a web page, and that the dense parts feel lighter and the page has a pulse, are our claim.
+  when_to_break: >-
+    Make the breather a full view with nothing but color or texture, declared with break-a-rule first.
+  break_effect: >-
+    The visitor feels a deliberate silence, so the section after it lands with more force.
+  test: >-
+    The rhythm report shows a low-density section between denser ones. Choosing the move is logged with record-decision as followed; pushing it is a break, declared with break-a-rule, and its broken decision is logged only after the break is kept after review.
+  example: >-
+    A long technical page that, after the specifications, gives one open view to a single sentence from a customer.
+  counterexample: >-
+    Specifications, pricing, questions and contact packed one after another with the same tight spacing.
+
+- id: UC9
+  name: Two blocks in deliberate tension
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Give the first view two protagonists of near-equal weight, set so they press on each other (they touch, overlap or face each other across a narrow gap), with everything else clearly smaller.
+  why: >-
+    Two masses that neither wins keep the eye moving between them, so the view reads as a contest or a dialogue instead of a single statement.
+  works_when: >-
+    The two blocks carry two halves of one message (a claim and its proof, a product and its price, a before and an after), and together they clearly outweigh the rest of the view.
+  excess_when: >-
+    A third block of similar weight joins them, so the view has no pair and no lead, or the two blocks say the same thing, so the tension has no meaning.
+  origin: hypothesis
+  source: >-
+    Our claim, grown from the when_to_break of UR3 (a deliberate standoff between two equal halves); the effect is our claim.
+  when_to_break: >-
+    Let the two blocks collide so hard that one partly hides the other, for a single statement moment such as an opening, declared with break-a-rule first.
+  break_effect: >-
+    The viewer feels a clash rather than a dialogue, so the view reads as loud and physical, at the cost of reading one of the two in full.
+  test: >-
+    UR3 reads the pair: the layout report names the two largest blocks of the first view, gives the second as a multiple of the third (the pair leads when it reaches the UR3 cutoff) and says whether their boxes overlap or how far apart they are. The move is declared with record-decision --rule "UC9 followed"; then a UR3 hint where the pair leads reads as the declared move, and one where it does not stays a hint that says the move reads as its excess.
+  example: >-
+    A giant headline and a giant product photo that overlap at the center of the view, with one small line of text in a corner.
+  counterexample: >-
+    Four cards of the same size across the first view, with the headline as large as each of them.

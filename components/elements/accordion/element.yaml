@@ -1,0 +1,25 @@
+# The accordion is a group of native disclosures (details and summary): the browser gives each its expanded state,
+# Enter and Space, and the open answer with no script. Each summary holds a real heading (h3 by default; a layout that
+# nests it at another depth changes the tag, the styles hang on data-part), so the questions outline the page. WebKit
+# exposes a summary as a button, so there the heading inside may not appear in heading navigation. The
+# single form names the group on every details (the name attribute), so opening one closes the others with no script;
+# a browser that does not know the attribute opens them one by one and loses nothing.
+kind: element
+id: accordion
+name: Accordion
+family: navigation
+rules: [AO1, AO3, RV2, US3, UR9, UR10, MR1, MR10]
+tokens: [action, border-w, control-h, corner, cut, dur-1, dur-2, ease-out, ease-spring, font-display, font-text, ink, line, measure, radius-s, scale, space, surface-1, surface-3, track-display, weight-display, weight-text]
+slots: [item-1, answer-1, item-2, answer-2, item-3, answer-3, group]
+forms: [ruled, plain, single]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, open, closed]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: AP4, reason: "each question is an h3, since an accordion sits under a section's h2; a page that holds the accordion alone under its h1 has no h2 between them, so the outline skips a level there and nowhere in a real page" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one accordion alone has no composition to measure (empty space is all leftover around one group of questions)" }
+    - { rule: PA11, reason: "Opening a question is a way into the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is the solid button of its own section" }
+    - { rule: RV9, reason: "Opening a question is a way into the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is the solid button of its own section" }

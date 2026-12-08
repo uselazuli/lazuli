@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type hidden by clip only</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: monospace; font-size: 16px; }
+  .clip { position: absolute; clip: rect(0 0 0 0); width: 300px; }
+  .clip-path { clip-path: inset(50% 50%); width: 300px; }
+</style></head>
+<body>
+<p class="clip">Text hidden only by the clip property, in a box that is not one pixel wide, long enough to wrap over several lines and to be the largest block if it were counted.</p>
+<p class="clip-path">Text hidden only by clip-path inset, in a box that is not one pixel wide, long enough to wrap over several lines and to be the largest block if it were counted.</p>
+<p>Visible short copy.</p>
+</body></html>

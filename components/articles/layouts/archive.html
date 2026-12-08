@@ -1,0 +1,20 @@
+<!-- articles, archive: every piece as a row of a real table, so a long archive is sorted by the reader instead of scrolled: the title as the row head and the link, what it argues, the day it came out and the minutes it takes to read. With the script each column head becomes a button that sorts by it; with none the rows keep the newest first. The table scrolls sideways in its own named region on a narrow screen, never the page. When nothing is published a line says so in place of the table. -->
+<section data-piece="articles" data-layout="archive" class="arts-arch" aria-labelledby="articles-archive-title">
+  <div class="arts-arch__frame">
+    <div class="arts-arch__head">
+      <h2 class="arts-arch__title" id="articles-archive-title">{{archive-title}}</h2>
+      <p class="arts-arch__lede">{{archive-lede}}</p>
+    </div>
+    <div class="arts-arch__body">
+      <div data-element="table" data-form="sort" data-size="m" class="arts-arch__table" data-sort-rising="{{sort-rising}}" data-sort-falling="{{sort-falling}}" data-sort-status="{{sort-status}}"><div data-part="scroll" role="region" aria-labelledby="arts-arch-caption"><table><caption data-sort-note="{{sort-note}}"><span id="arts-arch-caption">{{archive-caption}}</span></caption><thead><tr><th scope="col" data-sort aria-sort="none">{{col-piece}}</th><th scope="col">{{col-argues}}</th><th scope="col" data-sort aria-sort="descending">{{col-date}}</th><th scope="col" data-sort aria-sort="none" data-type="number">{{col-minutes}}</th></tr></thead><tbody>
+          <tr class="arts-arch__item"><th scope="row"><a data-element="link" data-form="underline" href="{{a1-href}}">{{a1-title}}</a></th><td>{{a1-argues}}</td><td data-value="{{a1-date}}"><time datetime="{{a1-date}}">{{a1-day}}</time></td><td data-type="number" data-value="{{a1-mins}}">{{a1-mins}}</td></tr>
+          <tr class="arts-arch__item"><th scope="row"><a data-element="link" data-form="underline" href="{{a2-href}}">{{a2-title}}</a></th><td>{{a2-argues}}</td><td data-value="{{a2-date}}"><time datetime="{{a2-date}}">{{a2-day}}</time></td><td data-type="number" data-value="{{a2-mins}}">{{a2-mins}}</td></tr>
+          <tr class="arts-arch__item"><th scope="row"><a data-element="link" data-form="underline" href="{{a3-href}}">{{a3-title}}</a></th><td>{{a3-argues}}</td><td data-value="{{a3-date}}"><time datetime="{{a3-date}}">{{a3-day}}</time></td><td data-type="number" data-value="{{a3-mins}}">{{a3-mins}}</td></tr>
+          <tr class="arts-arch__item"><th scope="row"><a data-element="link" data-form="underline" href="{{a4-href}}">{{a4-title}}</a></th><td>{{a4-argues}}</td><td data-value="{{a4-date}}"><time datetime="{{a4-date}}">{{a4-day}}</time></td><td data-type="number" data-value="{{a4-mins}}">{{a4-mins}}</td></tr>
+          <tr class="arts-arch__item"><th scope="row"><a data-element="link" data-form="underline" href="{{a5-href}}">{{a5-title}}</a></th><td>{{a5-argues}}</td><td data-value="{{a5-date}}"><time datetime="{{a5-date}}">{{a5-day}}</time></td><td data-type="number" data-value="{{a5-mins}}">{{a5-mins}}</td></tr>
+          <tr class="arts-arch__item"><th scope="row"><a data-element="link" data-form="underline" href="{{a6-href}}">{{a6-title}}</a></th><td>{{a6-argues}}</td><td data-value="{{a6-date}}"><time datetime="{{a6-date}}">{{a6-day}}</time></td><td data-type="number" data-value="{{a6-mins}}">{{a6-mins}}</td></tr>
+        </tbody></table></div></div>
+      <p class="arts-arch__empty">{{empty}}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+<!-- hero-bleed: the headline is one short word or number, set so large that it runs past the right edge. -->
+<section data-piece="hero" class="hero hero--bleed" aria-labelledby="hero-title">
+  <!-- This variant sets overflow-x: clip on the page root (html), so the word can run past the right edge without a sideways scroll. Sideways overflow elsewhere on the page is hidden too. -->
+  <div class="hero__frame">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero__title" id="hero-title">{{headline}}</h1>
+      <p class="hero__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+  </div>
+</section>

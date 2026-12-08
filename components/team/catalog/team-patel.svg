@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Rina Patel, a practice nurse, in a navy tunic</title>
+<rect width="480" height="480" fill="#d8d4e6"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#24345a"/>
+<path d="M200 312 L240 372 L280 312 Z" fill="#c9d2e6"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#b07a55"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#b07a55"/>
+<path d="M144 230 Q132 110 240 108 Q350 110 338 232 Q344 330 360 380 L316 380 Q326 300 318 232 Q306 172 240 166 Q176 170 164 236 Q156 300 166 380 L122 380 Q140 320 144 230 Z" fill="#151012"/>
+
+</svg>

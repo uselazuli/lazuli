@@ -1,0 +1,88 @@
+/*
+  hero, product in use: the copy stands at the top left in five of twelve columns; the product's screen, in the
+  device frame (flat, facing the reader, never tilted), takes the other seven, stands on the foot of the band and
+  runs a little past it, where the band crops it, so the screen reads as something in use rather than a framed
+  picture. Under 64rem the screen follows the copy at full width and is cropped by the band in the same way; under
+  40rem it stands whole and smaller under the copy.
+*/
+section[data-piece="hero"].hero--product-in-use {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s5: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  padding-bottom: 0;
+  overflow: clip;
+}
+
+.hero--product-in-use .hero-product {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--product-in-use .hero-product__copy {
+  min-width: 0;
+  padding-bottom: calc(4 * var(--lz-space));
+}
+
+.hero--product-in-use .hero-product__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(max(var(--hero-s5), 4.5vw), 5vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--product-in-use .hero-product__lede {
+  max-width: var(--lz-measure);
+  margin: calc(2 * var(--lz-space)) 0 calc(2.5 * var(--lz-space));
+  font-size: var(--hero-s1);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The screen stands on the foot of the band and sinks 12% of its own height past it, cropped there, whatever
+   the look's spacing; it leads the view and the copy reads first. */
+.hero--product-in-use .hero-product__screen {
+  align-self: end;
+  max-inline-size: none;
+  margin: calc(6 * var(--lz-space)) 0 0;
+  translate: 0 12%;
+}
+
+@media (max-width: 64rem) {
+  .hero--product-in-use .hero-product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero--product-in-use .hero-product__title {
+    font-size: min(var(--hero-s5), 7vw);
+  }
+
+  .hero--product-in-use .hero-product__screen {
+    margin-top: 0;
+    margin-bottom: calc(-6 * var(--lz-space));
+    translate: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero--product-in-use .hero-product__title {
+    font-size: min(var(--hero-s5), 13vw);
+  }
+
+  .hero--product-in-use .hero-product__lede {
+    font-size: 1rem;
+  }
+
+  /* On a phone the copy leads the view and the screen stands whole and smaller at the foot, on the right. */
+  .hero--product-in-use .hero-product__screen {
+    justify-self: end;
+    width: 60%;
+    margin-bottom: 0;
+  }
+}

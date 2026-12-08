@@ -1,0 +1,109 @@
+# Synthetic copy for every slot of the integrations section, shown by lazuli show-catalog: an appointment book for
+# physiotherapy clinics and the tools it connects to. Every tool is an invented name with a mark drawn for the kit
+# (partner-N-mark, a small black shape on a clear ground, printed in the look's ink by the logo tile). Each tool says
+# what it does in one line (partner-N-does), when (partner-N-when), what moves between it and the book in words that
+# also give the way it goes (partner-N-moves, partner-N-way: out, in or both), and links to its setup guide
+# (partner-N-href).
+brand: Plinth
+headline: Plinth works with the tools your clinic already pays for
+lede: Bookings, payments and notes go where they belong without anyone typing them twice.
+action: Connect your tools
+action-href: "#connect"
+ask-lead: Missing one you use?
+ask: Ask us to build it
+ask-href: "#ask"
+job-1: Get paid
+job-2: Keep the books
+job-3: Fill the diary and keep in touch
+job-4: Keep records
+partner-1: Pennant Pay
+partner-1-does: Takes the deposit when a patient books, and pays it into your account the next working day.
+partner-1-when: As each booking is made
+partner-1-moves: Plinth sends each deposit as it is taken
+partner-1-way: out
+partner-1-href: "#pennant-pay"
+partner-2: Tallyhouse
+partner-2-does: Sends every paid invoice to your books with the VAT split out.
+partner-2-when: Every night
+partner-2-moves: Plinth sends paid invoices every night
+partner-2-way: out
+partner-2-href: "#tallyhouse"
+partner-3: Quaycal
+partner-3-does: Puts each appointment in the physio's own calendar and blocks the time.
+partner-3-when: Both ways, within a minute
+partner-3-moves: Appointments and busy times go both ways
+partner-3-way: both
+partner-3-href: "#quaycal"
+partner-4: Lanternmail
+partner-4-does: Adds the patients who said yes to news to your mailing list, and nobody else.
+partner-4-when: Once a week
+partner-4-moves: Plinth sends new subscribers once a week
+partner-4-way: out
+partner-4-href: "#lanternmail"
+partner-5: Wrenchat
+partner-5-does: Tells the front desk in its team channel when a patient cancels on the day.
+partner-5-when: As it happens
+partner-5-moves: Plinth sends same-day cancellations
+partner-5-way: out
+partner-5-href: "#wrenchat"
+partner-6: Holloway Payroll
+partner-6-does: Counts each physio's sessions for the month and hands the count to payroll.
+partner-6-when: On the last day of the month
+partner-6-moves: Plinth sends session counts each month
+partner-6-way: out
+partner-6-href: "#holloway-payroll"
+partner-7: Ferrybox
+partner-7-does: Files each signed consent form in the patient's folder.
+partner-7-when: When the form is signed
+partner-7-moves: Plinth files signed forms as they come in
+partner-7-way: out
+partner-7-href: "#ferrybox"
+partner-8: Claimline
+partner-8-does: Sends the session codes to the patient's insurer after each visit, so the claim starts without paper.
+partner-8-when: After each visit
+partner-8-moves: Session codes go out and claim answers come back
+partner-8-way: both
+partner-8-href: "#claimline"
+# The directory: the filter chips, one per kind, with how many tools each would show; filter-none shows when no
+# kind is ticked.
+directory-title: Every tool Plinth connects to
+filter-legend: Show tools for
+kind-1: Payments
+kind-1-value: payments
+kind-1-count: "2"
+kind-2: Accounts
+kind-2-value: accounts
+kind-2-count: "2"
+kind-3: Diary and messages
+kind-3-value: diary
+kind-3-count: "3"
+kind-4: Records
+kind-4-value: records
+kind-4-count: "1"
+filter-none: Tick a kind to see its tools.
+# The flow: what moves between the book and each tool.
+flow-title: What goes where once you connect
+flow-lede: Each line is something Plinth sends or takes in, so you know what leaves the book before you switch it on.
+# The spotlight: the tool most clinics connect first, what moves between it and the book, and how to connect it.
+spot-title: Take deposits with Pennant Pay
+spot-move-1: Deposits
+spot-move-1-when: taken at booking
+spot-move-2: Refunds
+spot-move-2-when: sent when you cancel
+spot-move-3: Payouts
+spot-move-3-when: the next working day
+spot-connect-title: Connect it in three moves
+spot-step-1: Open Settings, then Payments, in Plinth.
+spot-step-2: Sign in to Pennant Pay and allow Plinth to take deposits.
+spot-step-3: Set the deposit for each kind of appointment.
+spot-action: Connect Pennant Pay
+spot-rest-title: Plinth also connects with
+partner-1-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect x='8' y='4' width='4' height='40'/%3E%3Cpath d='M12 6 L42 15 L12 24 Z'/%3E%3C/svg%3E"
+partner-2-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect x='6' y='8' width='4' height='32'/%3E%3Crect x='15' y='8' width='4' height='32'/%3E%3Crect x='24' y='8' width='4' height='32'/%3E%3Crect x='33' y='8' width='4' height='32'/%3E%3Cpath d='M2 34 L44 12 L46 16 L4 38 Z'/%3E%3C/svg%3E"
+partner-3-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 6 H44 V42 H4 Z M8 18 V38 H40 V18 Z' fill-rule='evenodd'/%3E%3Cpath d='M8 28 C14 22 18 34 24 28 S34 22 40 28 V38 H8 Z'/%3E%3C/svg%3E"
+partner-4-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M18 4 H30 V8 H18 Z M14 10 H34 L38 38 H10 Z M20 16 V32 H28 V16 Z' fill-rule='evenodd'/%3E%3Crect x='8' y='40' width='32' height='4'/%3E%3C/svg%3E"
+partner-5-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 6 H44 V32 H20 L10 42 V32 H4 Z'/%3E%3C/svg%3E"
+partner-6-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 A20 20 0 1 1 23.9 4 Z M24 12 A12 12 0 1 0 24.1 12 Z' fill-rule='evenodd'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/svg%3E"
+partner-7-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 8 H42 V26 H6 Z'/%3E%3Cpath d='M2 30 H46 L38 42 H10 Z'/%3E%3C/svg%3E"
+partner-8-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 2 L42 8 V22 C42 34 34 42 24 46 C14 42 6 34 6 22 V8 Z M14 22 H34 V27 H14 Z' fill-rule='evenodd'/%3E%3C/svg%3E"
+brand-mark: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 30 H44 V36 H4 Z'/%3E%3Cpath d='M10 12 H38 V26 H10 Z'/%3E%3Crect x='10' y='38' width='4' height='8'/%3E%3Crect x='34' y='38' width='4' height='8'/%3E%3C/svg%3E"

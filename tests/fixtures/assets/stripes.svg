@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Horizontal bars 2 units tall every 32 units: 1/16 of a pixel tall at 16 px. -->
+  <rect x="0" y="0" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="32" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="64" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="96" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="128" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="160" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="192" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="224" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="256" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="288" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="320" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="352" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="384" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="416" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="448" width="512" height="2" fill="#23399a"/>
+  <rect x="0" y="480" width="512" height="2" fill="#23399a"/>
+</svg>

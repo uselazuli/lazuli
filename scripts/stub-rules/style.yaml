@@ -1,0 +1,14 @@
+# STUB RULES for scripts/run-measurer.mjs. Not kit data: two example learned rules so the style
+# measurer has something to check on a real site. They say nothing about good design.
+- id: LR1
+  name: Stub no pure black on body
+  area: project
+  origin: project
+  measure: style.value
+  threshold: { selector: "body", property: "color", forbid: ["#000000"] }
+- id: LR2
+  name: Stub paragraph size
+  area: project
+  origin: project
+  measure: style.value
+  threshold: { selector: "p", property: "font-size", min: 1 }

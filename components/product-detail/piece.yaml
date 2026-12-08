@@ -1,0 +1,32 @@
+id: product-detail
+name: Product detail
+effect: The visitor can decide on one product from the page alone, knowing what it is, what it costs with the option they choose, what comes in the box, when it arrives and how to send it back, with nothing pushing them to hurry.
+hypothesis: CH33
+rules: [AP1, AP5, AR1, RV2, TR1, XR1, XR5, XF4, CR1, CR13]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [whole-src, whole-alt, lid-src, lid-alt, pour-src, pour-alt, name, about, currency, amount, period, rating, rating-source, reviews-href, reviews-link, basket-href, glaze-legend, glaze-1-value, glaze-1, glaze-1-detail, glaze-2-value, glaze-2, glaze-2-detail, glaze-3-value, glaze-3, glaze-3-detail, glaze-error, glaze-help, size-label, size-1-value, size-1, size-2-value, size-2, size-error, size-help, qty-label, qty-less, qty-max, qty-more, qty-error, qty-help, add, stock, included-label, included-1, included-2, included-3, included-4, delivery-term, delivery, returns-term, returns, made-term, made]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a product-detail rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a product-detail rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a product-detail rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a product-detail rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Pictures and the buying column
+    elements: [image-frame, price, link, radio-group, select, number-field, button, definition-list]
+    variants: []
+  - id: story
+    name: The story
+    elements: [price, link, image-frame, definition-list, segmented, select, number-field, button]
+    variants: []
+  - id: spec-sheet
+    name: The spec sheet
+    elements: [link, image-frame, definition-list, choice-cards, select, number-field, button]
+    variants: []
+  - id: compact
+    name: Compact
+    elements: [image-frame, price, link, select, number-field, button]
+    variants: []

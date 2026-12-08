@@ -1,0 +1,202 @@
+/*
+  offer, monthly or yearly: two care plans as ruled rows, read like an account book, with one switch above them that sets
+  every price to a month or a year. The heading (small and quiet), the switch and the note on what yearly means stand
+  on the left; the plans run down the right, each row holding the name, what it covers, the price and its action. The
+  switch is the segmented element, a native radio group, and the price shown follows the checked radio by CSS alone
+  (:has), so it works with no script; the other price is not displayed, so it is not read either. The first plan is
+  the one most riders choose: it says so in words above its name, its price is the largest type of the band and it
+  holds the one filled button; the second row keeps a smaller price and an outlined button. Sizes step on the look's
+  scale (--lz-scale) from 1rem.
+*/
+.offer.offer--period {
+  --period-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --period-t1: calc(1rem * var(--lz-scale));
+  --period-t2: calc(var(--period-t1) * var(--lz-scale));
+  --period-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  --period-heading: color-mix(in oklab, var(--lz-ink) 85%, var(--lz-paper));
+  display: block;
+  min-height: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--period-gutter);
+}
+
+.offer-period {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.offer-period__head {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lz-space);
+  min-width: 0;
+}
+
+.offer-period__eyebrow,
+.offer-period__title,
+.offer-period__note {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.offer-period__eyebrow {
+  color: var(--period-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.offer-period__title {
+  max-width: 24ch;
+  color: var(--period-heading);
+  font-family: var(--lz-font-display);
+  font-size: var(--period-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.offer-period__head > [data-element="segmented"] {
+  margin-top: calc(0.5 * var(--lz-space));
+}
+
+.offer-period__note {
+  max-width: 36ch;
+  color: var(--period-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* The account book: one row a plan, the price set at the end of the row. */
+.offer-period__plans {
+  grid-column: 6 / -1;
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.offer-period__plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  line-height: 1.5;
+  grid-template-areas: "name price" "covers price" "action action";
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(0.75 * var(--lz-space));
+  padding: calc(1.75 * var(--lz-space)) 0 calc(2 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+/* The plan most riders choose: said in words, then its name, its price at the largest size, what it covers and the
+   one filled button. */
+.offer-period__plan--lead {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "lead lead" "name name" "price price" "covers action";
+  align-items: end;
+  padding-top: calc(1.25 * var(--lz-space));
+}
+
+.offer-period__lead {
+  grid-area: lead;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.offer-period__plan--lead .offer-period__price {
+  justify-self: start;
+}
+
+.offer-period__plan--lead [data-element="price"] {
+  --price-figure: clamp(12rem, 18vw, 14rem);
+}
+
+.offer-period__plan--lead > [data-element="button"] {
+  justify-self: end;
+  margin-top: 0;
+}
+
+.offer-period__name {
+  grid-area: name;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--period-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.offer-period__covers {
+  grid-area: covers;
+  max-width: 38ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer-period__price {
+  grid-area: price;
+  align-self: start;
+  justify-self: end;
+}
+
+.offer-period__plan > [data-element="button"] {
+  grid-area: action;
+  justify-self: start;
+  max-width: 100%;
+  margin-top: calc(0.5 * var(--lz-space));
+}
+
+/* One price a plan: the one of the checked period. Monthly shows until yearly is checked. */
+.offer--period [data-period="yearly"],
+.offer--period:has(input[value="yearly"]:checked) [data-period="monthly"] {
+  display: none;
+}
+
+.offer--period:has(input[value="yearly"]:checked) [data-period="yearly"] {
+  display: flex;
+}
+
+@media (max-width: 64rem) {
+  .offer-period__head,
+  .offer-period__plans {
+    grid-column: 1 / -1;
+  }
+
+  .offer-period__head {
+    max-width: 30rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .offer-period__plan,
+  .offer-period__plan--lead {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "covers" "price" "action";
+  }
+
+  .offer-period__plan--lead {
+    grid-template-areas: "lead" "name" "price" "action" "covers";
+  }
+
+  .offer-period__price,
+  .offer-period__plan--lead > [data-element="button"] {
+    justify-self: start;
+  }
+
+  /* The words keep to a short measure on the start side, so the end side of the phone stays clear. */
+  .offer-period__note,
+  .offer-period__covers {
+    max-width: 15rem;
+  }
+}

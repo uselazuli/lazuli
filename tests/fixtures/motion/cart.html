@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cart</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .summary { padding: 24px; background: #eef2f6; animation: rise 400ms ease-out both; }
+</style>
+</head>
+<body>
+<!-- A cart page: served from a host that is not local, the recorder loads it (the person asked for it),
+     records its load motion and runs no step. -->
+<div class="summary" id="summary">Your cart</div>
+<button type="button" aria-expanded="false">Show items</button>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/*
+  hero, big number: the figure is the number ticker, sized by the view (the smaller of its height and its width), so
+  it fills the band and still stays inside the frame at every width (no bleed); it holds the left of the band with
+  what it counts under it. Its line box is trimmed to the figure's own height and it hangs from the top of the band,
+  while the headline, the lede and the action stand at the foot of the right column: the view reads on a diagonal,
+  figure first, then the sentence that explains it, with no empty field over either.
+  The figure is already in view when the page opens, so it never counts there.
+*/
+section[data-piece="hero"].hero--big-number {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s3: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale));
+  display: flex;
+}
+
+.hero--big-number .hero-number {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(6 * var(--lz-space)));
+  align-items: end;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--big-number .hero-number__figure {
+  align-self: start;
+  max-inline-size: none;
+}
+
+.hero--big-number .hero-number__figure > [data-part="value"] {
+  font-size: min(72svh, 44vw);
+  /* The line box is trimmed to the figure where the browser has text-box; where it does not, this tight line height
+     stands in for the trim, close to the figure's own height. */
+  line-height: 0.8;
+  text-box: trim-both cap alphabetic;
+}
+
+.hero--big-number .hero-number__figure > [data-part="label"] {
+  max-inline-size: 18em;
+  margin-top: calc(2 * var(--lz-space));
+  font-size: var(--hero-s1);
+}
+
+.hero--big-number .hero-number__copy {
+  min-width: 0;
+  padding-bottom: calc(2 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  padding-top: calc(2 * var(--lz-space));
+}
+
+.hero--big-number .hero-number__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(var(--hero-s3), 6vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--big-number .hero-number__lede {
+  max-width: var(--lz-measure);
+  margin: calc(1.5 * var(--lz-space)) 0 calc(2 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  .hero--big-number .hero-number {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    row-gap: calc(3 * var(--lz-space));
+  }
+
+  .hero--big-number .hero-number__figure > [data-part="value"] {
+    font-size: min(42svh, 80vw);
+  }
+
+  .hero--big-number .hero-number__title {
+    font-size: min(var(--hero-s3), 8vw);
+  }
+}

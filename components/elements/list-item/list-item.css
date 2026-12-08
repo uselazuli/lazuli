@@ -1,0 +1,169 @@
+/* List item. One row of a list (it goes inside the li of a project's own list): a feature icon at its start (size
+   s), a title and one supporting line, and a short value at its end in the look's numerals (a time, a price). Rows
+   are parted by the look's line under each, not boxed, so a list reads as one list and not a stack of cards.
+   link: the title is a link whose hit area stretches over the whole row; the row takes a surface step on hover, a
+   full step past it when pressed, the focus ring around the whole row, and a drawn chevron at its end that moves a
+   little toward the end on hover. The supporting line and the value stay above the hit area, so their text can be
+   selected. */
+[data-element="list-item"] {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 3));
+  container-type: inline-size;
+  padding: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.75);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* The grid lives on the body inside the row, because a row cannot answer a query about its own width: the row is the
+   size container and the body reads it. */
+[data-element="list-item"] > [data-part="body"] {
+  display: grid;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.875);
+  min-block-size: calc(var(--lz-control-h) * 1.5);
+}
+[data-element="list-item"][data-form="row"] > [data-part="body"] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+[data-element="list-item"] [data-part="body"] > [data-part="text"] {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+}
+[data-element="list-item"] [data-part="title"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  overflow-wrap: anywhere;
+}
+[data-element="list-item"] [data-part="detail"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+[data-element="list-item"] [data-part="body"] > [data-part="meta"] {
+  justify-self: end;
+  max-inline-size: 12ch;
+  color: var(--lz-ink);
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* link: the row is the hit area. */
+[data-element="list-item"][data-form="link"] > [data-part="body"] {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+[data-element="list-item"][data-form="link"] {
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Narrow (a phone, or a narrow column): the value moves under the text, so the title keeps its width. This sits after the
+   base rules so the narrow columns win at equal weight. */
+@container (max-width: 24rem) {
+  [data-element="list-item"][data-form="row"] > [data-part="body"] {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  [data-element="list-item"][data-form="link"] > [data-part="body"] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  [data-element="list-item"][data-form="link"] [data-part="body"] > [data-part="chevron"] {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  [data-element="list-item"] [data-part="body"] > [data-part="meta"] {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    max-inline-size: none;
+    margin-block-start: calc(var(--lz-space) * 0.25);
+    text-align: start;
+  }
+}
+[data-element="list-item"][data-form="link"] [data-part="title"] {
+  text-decoration: none;
+  outline: none;
+}
+[data-element="list-item"][data-form="link"] [data-part="title"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* The supporting line and the value sit over the hit area, so their text can be selected and copied. */
+[data-element="list-item"][data-form="link"] [data-part="detail"],
+[data-element="list-item"][data-form="link"] [data-part="body"] > [data-part="meta"] {
+  position: relative;
+  z-index: 1;
+}
+[data-element="list-item"] [data-part="body"] > [data-part="chevron"] {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="list-item"]:dir(rtl) [data-part="body"] > [data-part="chevron"] {
+  scale: -1 1;
+}
+/* Hover: a surface step, the title underlined in the action color, the chevron a little toward the end. */
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:hover) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:hover) [data-part="title"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.22em;
+}
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:hover) [data-part="body"] > [data-part="chevron"] {
+  translate: calc(var(--lz-space) * 0.25) 0;
+}
+[data-element="list-item"][data-form="link"]:dir(rtl):has([data-part="title"]:hover) [data-part="body"] > [data-part="chevron"] {
+  translate: calc(var(--lz-space) * -0.25) 0;
+}
+/* Pressed: a full step past hover. */
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:active) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 10%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="list-item"][data-form="link"] [data-part="title"]:active {
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: max(2px, calc(var(--lz-border-w) * 2));
+  text-underline-offset: 0.22em;
+}
+/* Focus: the ring around the whole row. */
+[data-element="list-item"][data-form="link"]:has([data-part="title"]:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The cut shape where corner-shape is missing: the row's hover surface squares (a clip would cut the focus ring and
+   the line under the row). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="list-item"][data-form="link"] {
+      border-radius: var(--lz-radius-s);
+    }
+  }
+}
+
+/* Reduced motion: the surface changes at once and the chevron stays put. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="list-item"][data-form="link"],
+  [data-element="list-item"] [data-part="body"] > [data-part="chevron"] {
+    transition: none !important;
+  }
+  [data-element="list-item"] [data-part="body"] > [data-part="chevron"] {
+    translate: none !important;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of a pot being thrown on the wheel, with two clay-covered hands around it</title>
+<rect width="480" height="600" fill="#cfd6d2"/>
+<rect y="430" width="480" height="170" fill="#6f7f86"/>
+<ellipse cx="240" cy="430" rx="200" ry="40" fill="#5a6970"/>
+<ellipse cx="240" cy="416" rx="150" ry="26" fill="#8c9aa0"/>
+<path d="M170 410 Q150 320 186 250 Q200 220 196 190 H284 Q280 220 294 250 Q330 320 310 410 Z" fill="#b98c66"/>
+<ellipse cx="240" cy="190" rx="44" ry="10" fill="#9b7050"/>
+<path d="M60 360 Q120 300 176 300 Q200 304 196 330 Q150 340 120 380 Q80 420 50 400 Z" fill="#c69a74"/>
+<path d="M420 300 Q360 250 304 262 Q282 270 290 294 Q336 298 366 334 Q404 372 432 350 Z" fill="#c69a74"/>
+<g fill="#a87a56"><circle cx="150" cy="330" r="6"/><circle cx="330" cy="290" r="6"/></g>
+</svg>

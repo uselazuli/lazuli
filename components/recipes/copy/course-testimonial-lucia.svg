@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Lucia, gray-haired and in glasses, holding up her framed watercolour of a path between green fields</title>
+<rect width="480" height="600" fill="#efe6d6"/>
+<rect x="0" y="520" width="480" height="80" fill="#c9b79a"/>
+<path d="M60 600 L72 430 Q84 340 170 330 L310 330 Q396 340 408 430 L420 600 Z" fill="#3f6286"/>
+<rect x="222" y="276" width="36" height="62" rx="12" fill="#e3b48f"/>
+<path d="M174 226 Q166 140 240 136 Q314 140 306 226 L312 280 Q290 290 284 262 L196 262 Q190 290 168 280 Z" fill="#c9c7c2"/>
+<ellipse cx="240" cy="222" rx="58" ry="68" fill="#e3b48f"/>
+<path d="M180 214 Q176 150 240 148 Q304 150 300 214 Q284 176 240 174 Q196 176 180 214 Z" fill="#c9c7c2"/>
+<g fill="none" stroke="#3b3f45" stroke-width="4"><circle cx="218" cy="230" r="14"/><circle cx="262" cy="230" r="14"/><line x1="232" y1="230" x2="248" y2="230"/></g>
+<rect x="96" y="356" width="288" height="216" fill="#8c6444"/>
+<rect x="112" y="372" width="256" height="184" fill="#f7f3ea"/>
+<rect x="136" y="392" width="208" height="144" fill="#cfe1ea"/>
+<path d="M136 470 Q190 446 240 462 T344 452 V536 H136 Z" fill="#9cc08a"/>
+<path d="M136 500 Q200 486 260 500 T344 494 V536 H136 Z" fill="#6f9a5e"/>
+<path d="M230 536 Q238 500 262 478 Q276 466 270 456 L276 456 Q284 470 270 486 Q250 508 250 536 Z" fill="#ead9b4"/>
+<circle cx="176" cy="456" r="18" fill="#4f7a3a"/><rect x="173" y="470" width="6" height="16" fill="#6b4a2e"/>
+<circle cx="312" cy="444" r="14" fill="#4f7a3a"/><rect x="309" y="456" width="6" height="14" fill="#6b4a2e"/>
+<ellipse cx="96" cy="452" rx="18" ry="24" fill="#e3b48f"/>
+<ellipse cx="384" cy="452" rx="18" ry="24" fill="#e3b48f"/>
+</svg>

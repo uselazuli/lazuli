@@ -1,0 +1,8 @@
+# Synthetic copy for the slots of the copy button, shown by lazuli show-catalog. value is shown and copied; label
+# names the button; done shows on it for a moment after a copy; copied is read out after a copy, failed when the
+# browser refuses to copy (the value is then selected for the person to copy).
+value: BK-4821-QT
+label: Copy code
+done: Copied
+copied: Booking code copied
+failed: Could not copy. The code is selected, so press Ctrl+C or Cmd+C.

@@ -1,0 +1,463 @@
+/* Card. A sheet laid on the page: the first surface step with the line of the look as its edge and the first
+   elevation, the large radius with the corner shape of the look. The title is set in the display face one step of the
+   scale up, the body in the text face, and the foot (meta) sits under a dashed rule of the border weight, the tear
+   line of a repair ticket. When the card leads somewhere, its title link is stretched over the sheet and the name read
+   for it is the title alone. The body and the foot stand above the stretched link, so their text can be selected and
+   copied; the rest of the sheet (title, pad, picture) is the target. Over the target, hover steps the surface and
+   firms the edge toward the ink while the title's underline comes in, and a press steps the surface again and lowers
+   the sheet by the border weight; over the body and the foot the sheet does not react. Keyboard focus rings the whole
+   sheet in the action color.
+   The title is an h3: cards sit in a group under a section's h2. A layout that nests cards at another depth changes
+   the tag of the title to keep the outline (the styles hang on data-part, never on the tag).
+   Forms: plain; media (a picture mounted inside the sheet, inset from its edge like a print on card stock, never
+   bled to the edge); spotlight (a soft light of the action color on the sheet and its edge, where the pointer is);
+   tilt (the sheet leans toward the pointer by at most 3.5 degrees a side and settles flat with a spring when it
+   leaves; it holds no picture, so it never reads as a product shown in 3D); flip (the sheet turns over inside its
+   frame to a back, by a button that stays put; with no script both faces show, front then back); expand (a native
+   disclosure in the sheet that grows open in place). Spotlight and tilt read --lz-px and --lz-py from
+   lazuliMotion.pointer, which is off on touch, coarse pointers and reduced motion: the light then rests at the top. */
+[data-element="card"] {
+  --card-pad: calc(var(--lz-space) * 1.25);
+  --card-edge: var(--lz-line);
+  --card-ground: var(--lz-surface-1);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 24rem;
+  margin: 0;
+  padding: var(--card-pad);
+  border: var(--lz-border-w) solid var(--card-edge);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--card-ground);
+  box-shadow: var(--lz-elev-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-element="card"] :is([data-part="title"], [data-part="body"], [data-part="meta"], [data-part="back-title"], [data-part="list"], [data-part="detail"]) {
+  margin: 0;
+}
+[data-element="card"] [data-part="title"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+[data-element="card"] [data-part="body"] {
+  max-inline-size: var(--lz-measure);
+  color: color-mix(in oklab, var(--lz-ink) 84%, var(--card-ground));
+  text-wrap: pretty;
+}
+/* The foot: under a rule, set as a label (the tracking and case of the look). */
+[data-element="card"] [data-part="meta"] {
+  margin-block-start: calc(var(--lz-space) * 0.5);
+  padding-block-start: calc(var(--lz-space) * 0.75);
+  border-block-start: var(--lz-border-w) dashed var(--lz-line);
+  color: color-mix(in oklab, var(--lz-ink) 78%, var(--card-ground));
+  font-size: 0.875rem;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+/* The title link covers the sheet; its underline comes in on hover and focus. */
+[data-element="card"] [data-part="link"] {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Where :has() works the ring is drawn on the whole sheet (below), so the link draws none; elsewhere the link keeps a
+   ring of its own. */
+@supports selector(:has(*)) {
+  [data-element="card"] [data-part="link"] {
+    outline: none;
+  }
+}
+@supports not selector(:has(*)) {
+  [data-element="card"] [data-part="link"]:focus-visible {
+    outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+    outline-offset: 2px;
+  }
+}
+/* The forms that lead somewhere: the title link stretches over the sheet. */
+[data-element="card"]:is(:not([data-form]), [data-form="plain"], [data-form="media"], [data-form="spotlight"], [data-form="tilt"]) [data-part="link"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--lz-border-w) * -1);
+}
+/* The body and the foot stand above the stretched link: their text stays selectable, and they are not the target. */
+[data-element="card"]:is(:not([data-form]), [data-form="plain"], [data-form="media"], [data-form="spotlight"], [data-form="tilt"]) > :is([data-part="body"], [data-part="meta"]) {
+  position: relative;
+  z-index: 2;
+}
+[data-element="card"]:has([data-part="link"]:hover) {
+  --card-ground: var(--lz-surface-2);
+  --card-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  box-shadow: var(--lz-elev-2);
+}
+[data-element="card"] [data-part="link"]:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+/* A press shows on the link itself too: its underline doubles and it takes the action pulled toward the ink. */
+[data-element="card"] [data-part="link"]:active {
+  color: color-mix(in oklab, var(--lz-action) 55%, var(--lz-ink));
+  text-decoration-color: currentColor;
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="card"]:has([data-part="link"]:active) {
+  --card-ground: var(--lz-surface-3);
+  --card-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 60%);
+  box-shadow: var(--lz-elev-1);
+  translate: 0 var(--lz-border-w);
+}
+[data-element="card"]:has([data-part="link"]:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 3px;
+}
+
+/* media: the picture mounted inside the sheet, a half pad from its edge, with a line of the look inside its frame. */
+[data-element="card"][data-form="media"] > [data-part="media"] {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin: calc(var(--card-pad) * -0.5) calc(var(--card-pad) * -0.5) calc(var(--lz-space) * 0.5);
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-3);
+}
+[data-element="card"][data-form="media"] > [data-part="media"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+[data-element="card"][data-form="media"] > [data-part="media"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+
+/* spotlight: at rest and with no pointer the light rests near the top start; the pointer moves it. */
+[data-element="card"][data-form="spotlight"] {
+  --card-x: 18%;
+  --card-y: 0%;
+}
+[data-element="card"][data-form="spotlight"][style*="--lz-px"] {
+  --card-x: calc(var(--lz-px) * 100%);
+  --card-y: calc(var(--lz-py) * 100%);
+}
+[data-element="card"][data-form="spotlight"]::before,
+[data-element="card"][data-form="spotlight"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="card"][data-form="spotlight"]::before {
+  inset: 0;
+  background: radial-gradient(circle calc(var(--lz-space) * 14) at var(--card-x) var(--card-y), color-mix(in oklab, var(--lz-action) 16%, transparent), transparent 72%);
+  opacity: 0.55;
+}
+[data-element="card"][data-form="spotlight"]::after {
+  inset: calc(var(--lz-border-w) * -1);
+  padding: max(1px, var(--lz-border-w));
+  background: radial-gradient(circle calc(var(--lz-space) * 9) at var(--card-x) var(--card-y), var(--lz-action), transparent 75%);
+  mask: linear-gradient(var(--lz-ink) 0 0) content-box exclude, linear-gradient(var(--lz-ink) 0 0);
+  opacity: 0.4;
+}
+[data-element="card"][data-form="spotlight"]:hover::before,
+[data-element="card"][data-form="spotlight"]:hover::after,
+[data-element="card"][data-form="spotlight"]:has([data-part="link"]:focus-visible)::before {
+  opacity: 1;
+}
+
+/* tilt: flat at rest; with the pointer on it, a lean of at most 3.5 degrees a side toward the pointer and a faint
+   shade of the ink on the side that sinks away from it. It follows the pointer quickly and settles back with the
+   spring of the look. */
+[data-element="card"][data-form="tilt"] {
+  --card-x: 50%;
+  --card-y: 0%;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-1) var(--lz-ease-out),
+    transform var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="card"][data-form="tilt"][style*="--lz-px"] {
+  --card-x: calc(var(--lz-px) * 100%);
+  --card-y: calc(var(--lz-py) * 100%);
+  transform: perspective(calc(var(--lz-space) * 80)) rotateX(calc((0.5 - var(--lz-py)) * 7deg)) rotateY(calc((var(--lz-px) - 0.5) * 7deg));
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-1) var(--lz-ease-out),
+    transform var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="card"][data-form="tilt"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: radial-gradient(circle calc(var(--lz-space) * 18) at calc(100% - var(--card-x)) calc(100% - var(--card-y)), color-mix(in oklab, var(--lz-ink) 9%, transparent), transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="card"][data-form="tilt"][style*="--lz-px"]::before {
+  opacity: 1;
+}
+
+/* flip: with no script the faces stand one after the other, the back under a rule. card.js marks the card
+   data-lz-ready, shows the turn button and makes the face out of sight inert; the faces then share one cell (the
+   sheet takes the taller one's height) and the back turns over to the front. */
+[data-element="card"][data-form="flip"] > [data-part="faces"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 1.25);
+}
+[data-element="card"][data-form="flip"] :is([data-part="front"], [data-part="back"]) {
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.5);
+  min-inline-size: 0;
+}
+[data-element="card"][data-form="flip"] [data-part="back"] {
+  padding-block-start: calc(var(--lz-space) * 1.25);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="card"][data-form="flip"][data-lz-ready] > [data-part="faces"] {
+  grid-template-areas: "face";
+  transform: perspective(calc(var(--lz-space) * 80)) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform var(--lz-dur-3) var(--lz-ease-in-out);
+}
+[data-element="card"][data-form="flip"][data-lz-ready][data-state="back"] > [data-part="faces"] {
+  transform: perspective(calc(var(--lz-space) * 80)) rotateY(180deg);
+}
+[data-element="card"][data-form="flip"][data-lz-ready] :is([data-part="front"], [data-part="back"]) {
+  grid-area: face;
+  backface-visibility: hidden;
+}
+[data-element="card"][data-form="flip"][data-lz-ready] [data-part="back"] {
+  padding-block-start: 0;
+  border-block-start: 0;
+  transform: rotateY(180deg);
+}
+[data-element="card"] [data-part="back-title"] {
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="card"] :is([data-part="list"], [data-part="detail"]) {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.35);
+  padding-inline-start: 1.1em;
+  color: color-mix(in oklab, var(--lz-ink) 84%, var(--card-ground));
+}
+[data-element="card"] :is([data-part="list"], [data-part="detail"]) > li::marker {
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+}
+[data-element="card"] [data-part="back-link"] {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: 1.5rem;
+  color: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out), color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="card"] [data-part="back-link"]:hover {
+  color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+}
+[data-element="card"] [data-part="back-link"]:active {
+  color: color-mix(in oklab, var(--lz-action) 45%, var(--lz-ink));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+
+/* The turn button: a quiet control at the foot of the sheet, outside the faces, so it never turns. */
+[data-element="card"] [data-part="turn"]:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  column-gap: 0.5em;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  margin: calc(var(--lz-space) * 0.75) 0 0;
+  padding-inline: calc(var(--lz-control-h) * 0.4);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out), border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="card"] [data-part="turn"]:hover {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 50%);
+  background-color: var(--lz-surface-2);
+}
+[data-element="card"] [data-part="turn"]:active {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 70%);
+  background-color: var(--lz-surface-3);
+}
+[data-element="card"] :is([data-part="turn"], [data-part="toggle"], [data-part="back-link"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+[data-element="card"] :is([data-part="turn-mark"], [data-part="toggle-mark"]) {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="card"][data-state="back"] > [data-part="turn"] [data-part="turn-mark"] {
+  rotate: 180deg;
+}
+
+/* expand: a native disclosure under a rule; the summary is a full-width row with a plus that loses its upright when
+   open. Where ::details-content can be sized, the detail grows open from no height. */
+[data-element="card"] [data-part="more"] {
+  margin-block-start: calc(var(--lz-space) * 0.25);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  interpolate-size: allow-keywords;
+}
+[data-element="card"] [data-part="more"]::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--lz-dur-2) var(--lz-ease-out),
+    content-visibility var(--lz-dur-2) allow-discrete;
+}
+[data-element="card"] [data-part="more"][open]::details-content {
+  block-size: auto;
+}
+[data-element="card"] [data-part="toggle"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: calc(var(--lz-space) * 0.75);
+  min-block-size: var(--lz-control-h);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="card"] [data-part="toggle"]::-webkit-details-marker {
+  display: none;
+}
+[data-element="card"] [data-part="toggle-label"] {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="card"] [data-part="toggle"]:hover [data-part="toggle-label"] {
+  text-decoration-color: currentColor;
+}
+[data-element="card"] [data-part="toggle"]:hover [data-part="toggle-mark"] {
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+}
+[data-element="card"] [data-part="toggle"]:active {
+  color: color-mix(in oklab, var(--lz-action) 55%, var(--lz-ink));
+}
+[data-element="card"] [data-part="toggle-mark"] [data-part="down"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale var(--lz-dur-2) var(--lz-ease-spring), opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="card"] [data-part="more"][open] [data-part="down"] {
+  scale: 1 0;
+  opacity: 0;
+}
+[data-element="card"] [data-part="detail"] {
+  padding-block-end: calc(var(--lz-space) * 0.5);
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the edge and the focus
+   ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="card"],
+    [data-element="card"][data-form] :is([data-part="media"], [data-part="turn"]:not([hidden]), [data-part="toggle"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: nothing moves. The flip becomes a quick fade between the faces, the face leaving first and the face
+   coming in after it, so the two are never half shown together; nothing turns or leans. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="card"],
+  [data-element="card"] *,
+  [data-element="card"]::before,
+  [data-element="card"]::after,
+  [data-element="card"] [data-part="more"]::details-content {
+    transition: none !important;
+  }
+  [data-element="card"][data-form="tilt"] {
+    transform: none !important;
+  }
+  [data-element="card"][data-form="flip"][data-lz-ready] > [data-part="faces"] {
+    transform: none !important;
+  }
+  [data-element="card"][data-form="flip"][data-lz-ready] :is([data-part="front"], [data-part="back"]) {
+    transform: none;
+    backface-visibility: visible;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out) !important;
+  }
+  [data-element="card"][data-form="flip"][data-lz-ready][data-state="front"] [data-part="front"],
+  [data-element="card"][data-form="flip"][data-lz-ready][data-state="back"] [data-part="back"] {
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out) var(--lz-dur-1) !important;
+  }
+  [data-element="card"][data-form="flip"][data-lz-ready][data-state="front"] [data-part="back"],
+  [data-element="card"][data-form="flip"][data-lz-ready][data-state="back"] [data-part="front"] {
+    opacity: 0;
+  }
+}

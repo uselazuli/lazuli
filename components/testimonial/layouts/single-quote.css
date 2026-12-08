@@ -1,0 +1,79 @@
+/*
+  testimonial, single large quote: one short line of hers, and nothing else in the band but who said it. The quote
+  element carries it at the top of the look's scale (its --quote-size set five steps up from 1rem), its marks hung in
+  the margin so the words keep their edge, and its source under a short rule. The line runs to about twenty words,
+  so at this size it fills the band in four or five lines: the words are the picture. A small heading above names
+  what the band is. No portrait, no card, no background. Sizes step on the look's scale (--lz-scale) from 1rem.
+*/
+.testimonial.testimonial--single {
+  --single-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --single-t1: calc(1rem * var(--lz-scale));
+  --single-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  padding: clamp(calc(4 * var(--lz-space)), 9vw, calc(9 * var(--lz-space))) var(--single-gutter);
+}
+
+.testimonial-single {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.testimonial-single__label {
+  grid-column: 2 / -1;
+  margin: 0;
+  color: var(--single-quiet);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-single > [data-element="quote"] {
+  --quote-size: clamp(calc(var(--single-t1) * var(--lz-scale) * var(--lz-scale)), 4.6vw, calc(var(--single-t1) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  grid-column: 2 / -2;
+  max-inline-size: calc(var(--quote-size) * 20);
+  font-size: 1rem;
+}
+
+.testimonial-single > [data-element="quote"] [data-part="text"] p {
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.testimonial-single > [data-element="quote"] [data-part="source"] {
+  font-size: var(--single-t1);
+}
+
+@media (max-width: 64rem) {
+  .testimonial-single__label,
+  .testimonial-single > [data-element="quote"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .testimonial-single > [data-element="quote"] [data-part="text"] p {
+    line-height: 1.25;
+  }
+}
+
+/* With testimonial-punch, the layout's markup for it: her line about the wheel is the heading at the quote's size,
+   and her full words follow at a reading size, so the band still reads them to the end. */
+.testimonial--single .testimonial__punch {
+  margin: 0 0 calc(2 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--quote-size);
+  font-weight: clamp(300, var(--lz-weight-display), 500);
+  line-height: 1.1;
+}
+
+.testimonial--single.testimonial--punch > .testimonial-single > [data-element="quote"] [data-part="text"] > p {
+  max-inline-size: var(--lz-measure);
+  font-size: calc(var(--single-t1) * var(--lz-scale));
+  line-height: 1.45;
+}

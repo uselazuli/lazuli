@@ -1,0 +1,245 @@
+/*
+  services, along the way: a side column of four columns holds the heading, the lede and the one action, and from a
+  laptop up it stays in sight under the top edge while the steps scroll beside it on the last seven columns. Each
+  step hangs its number in the display face, in the quiet ink, in a gutter of its own, with the step's name, what
+  happens and how long, on a rule of the line that runs down the gutter from step to step, so the five read as one
+  path. The third step opens into the services: a ruled list set in from the step's text, each service with its
+  name and what the person gets on the left, the time and the price from which on the right, the prices lining up.
+  What the prices cover closes the band under the steps. On a tablet and a phone the side stands over the steps.
+*/
+[data-layout="along-the-way"] .svc-way__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--svc-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="along-the-way"] .svc-way__side {
+  grid-column: 1 / 5;
+  grid-row: 1 / 3;
+  align-self: start;
+  display: grid;
+  justify-items: start;
+  row-gap: calc(1.5 * var(--lz-space));
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+[data-layout="along-the-way"] .svc-way__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--svc-t2), 3vw, var(--svc-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="along-the-way"] .svc-way__lede {
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--svc-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="along-the-way"] .svc-way__steps {
+  grid-column: 6 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="along-the-way"] .svc-way__step {
+  --way-num: calc(3 * var(--lz-space));
+  display: grid;
+  grid-template-columns: var(--way-num) minmax(0, 1fr);
+  column-gap: var(--lz-space);
+  row-gap: calc(0.375 * var(--lz-space));
+  padding-block-end: calc(2 * var(--lz-space));
+}
+
+/* The path: a rule of the line down the gutter, from under one number to the next step. */
+[data-layout="along-the-way"] .svc-way__step:not(:last-child) {
+  background: linear-gradient(var(--lz-line), var(--lz-line)) no-repeat calc(var(--way-num) / 2) calc(var(--svc-t2) * 1.25) / var(--svc-rule) calc(100% - var(--svc-t2) * 1.5);
+}
+
+[data-layout="along-the-way"] .svc-way__num {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  margin: 0;
+  color: var(--svc-quiet);
+  font-family: var(--lz-font-display);
+  font-size: var(--svc-t2);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+[data-layout="along-the-way"] .svc-way__step > :not(.svc-way__num) {
+  grid-column: 2;
+}
+
+[data-layout="along-the-way"] .svc-way__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--svc-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="along-the-way"] .svc-way__how {
+  max-width: 56ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="along-the-way"] .svc-way__long {
+  margin: 0;
+  color: var(--svc-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="along-the-way"] .svc-way__jobs-label {
+  margin: var(--lz-space) 0 0;
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="along-the-way"] .svc-way__jobs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: calc(1.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--svc-rule)) solid var(--lz-ink);
+}
+
+[data-layout="along-the-way"] .svc-way__job {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block: var(--lz-space);
+  border-bottom: var(--svc-rule) solid var(--lz-line);
+}
+
+[data-layout="along-the-way"] .svc-way__job-name {
+  grid-column: 1;
+  margin: 0;
+  font-size: var(--svc-t1);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+[data-layout="along-the-way"] .svc-way__job-gets {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 48ch;
+  margin: 0;
+  color: var(--svc-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="along-the-way"] .svc-way__job-time {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  color: var(--svc-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="along-the-way"] .svc-way__job-cost {
+  grid-column: 3;
+  grid-row: 1;
+  justify-content: end;
+}
+
+[data-layout="along-the-way"] .svc-way__terms {
+  grid-column: 6 / -1;
+  max-width: 58ch;
+  margin: 0;
+  color: var(--svc-quiet);
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="along-the-way"] .svc-way__side {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    position: static;
+  }
+
+  [data-layout="along-the-way"] .svc-way__steps,
+  [data-layout="along-the-way"] .svc-way__terms {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="along-the-way"] .svc-way__step {
+    --way-num: calc(2 * var(--lz-space));
+    column-gap: calc(0.75 * var(--lz-space));
+  }
+
+  [data-layout="along-the-way"] .svc-way__jobs {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  [data-layout="along-the-way"] .svc-way__job-name,
+  [data-layout="along-the-way"] .svc-way__job-gets {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="along-the-way"] .svc-way__job-gets {
+    grid-row: auto;
+  }
+
+  [data-layout="along-the-way"] .svc-way__job-time {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  [data-layout="along-the-way"] .svc-way__job-cost {
+    grid-column: 2;
+    grid-row: auto;
+  }
+}
+
+/* A price with its "from" word before it, on the baseline of the figures. */
+[data-layout="along-the-way"] .svc-way__job-cost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4em;
+  margin: 0;
+}
+
+[data-layout="along-the-way"] .svc-way__job-from {
+  color: var(--svc-quiet);
+  font-size: 0.875rem;
+}
+
+/* What the prices cover lines up with the text of the steps, past the gutter of the numbers. */
+[data-layout="along-the-way"] .svc-way__terms {
+  padding-inline-start: calc(4 * var(--lz-space));
+}
+
+/* On a phone the numbers' gutter is narrow and the note would lose a sixth of the column to it: it takes the full width. */
+@media (max-width: 40rem) {
+  [data-layout="along-the-way"] .svc-way__terms {
+    padding-inline-start: 0rem;
+  }
+}

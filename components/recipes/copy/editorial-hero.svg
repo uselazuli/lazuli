@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>A folded magazine lying on a harbour wall, with a mug of tea beside it and the sea behind</title>
+<rect x="0" y="0" width="640" height="300" fill="#dcebf2"/>
+<path d="M0 260 Q80 245 160 260 T320 260 T480 260 T640 260 V340 H0 Z" fill="#5f97b3"/>
+<path d="M0 290 Q80 278 160 290 T320 290 T480 290 T640 290" fill="none" stroke="#9cc3d9" stroke-width="4"/>
+<rect x="0" y="330" width="640" height="310" fill="#b8ab98"/>
+<g stroke="#9a8d7a" stroke-width="4">
+<path d="M0 420 H640 M0 520 H640"/>
+<path d="M120 330 V420 M300 330 V420 M480 330 V420 M60 420 V520 M220 420 V520 M400 420 V520 M560 420 V520 M140 520 V640 M320 520 V640 M500 520 V640"/>
+</g>
+<path d="M110 380 L380 350 L420 520 L150 560 Z" fill="#f6f1e6" stroke="#3c4248" stroke-width="3"/>
+<path d="M245 365 L285 540" stroke="#d8cfc2" stroke-width="3"/>
+<path d="M135 400 L230 390 L240 440 L145 450 Z" fill="#2f6f68"/>
+<g stroke="#9aa3ad" stroke-width="3">
+<path d="M150 470 L235 462 M154 490 L240 482 M158 510 L244 502"/>
+<path d="M268 380 L360 370 M272 400 L364 390 M276 420 L368 410 M280 440 L372 430 M284 460 L376 450"/>
+</g>
+<path d="M150 380 L220 372" stroke="#3c4248" stroke-width="6"/>
+<rect x="460" y="400" width="90" height="100" rx="10" fill="#c4532f"/>
+<path d="M550 420 Q590 425 585 455 Q580 482 550 478" fill="none" stroke="#c4532f" stroke-width="12"/>
+<ellipse cx="505" cy="402" rx="45" ry="10" fill="#7a4a2a"/>
+<path d="M490 380 Q480 360 495 345 M515 380 Q505 360 520 345" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,230 @@
+/*
+  portfolio-index: work a client can judge. The heading on the start side with the lede beside it, then the projects
+  under an ink rule two lines thick, one per row: the picture takes the first five of twelve columns in one ratio, and
+  the words the last six, from the seventh. The project's name is the link, in the display face; who it was for, the
+  year and the discipline follow in one line in the quiet ink; then the brief and what changed, each under a small
+  label, the change set a step larger in the ink, since it is what a client weighs. Pictures never zoom or move: the
+  words carry the difference between projects. On a tablet each row stacks, the picture over the words at half the
+  band, so the brief and the change keep a full line; on a phone the picture takes the whole width.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="portfolio-index"] {
+  --pfx-t1: calc(1rem * var(--lz-scale));
+  --pfx-t2: calc(var(--pfx-t1) * var(--lz-scale));
+  --pfx-t3: calc(var(--pfx-t2) * var(--lz-scale));
+  --pfx-t4: calc(var(--pfx-t3) * var(--lz-scale));
+  --pfx-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --pfx-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --pfx-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --pfx-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--pfx-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="portfolio-index"] *,
+section[data-piece="portfolio-index"] *::before,
+section[data-piece="portfolio-index"] *::after {
+  box-sizing: border-box;
+}
+
+/* The line of who it was for: client, year and discipline in a row, the year in lining tabular figures. */
+section[data-piece="portfolio-index"] :is([class$="__for"]) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  margin: 0;
+  color: var(--pfx-quiet);
+  font-size: 0.9375rem;
+}
+
+section[data-piece="portfolio-index"] [class$="__year"] {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+section[data-piece="portfolio-index"] [class$="__name"] [data-element="link"],
+section[data-piece="portfolio-index"] [class$="__case-name"] [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+.pfx__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pfx-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.pfx__head,
+.pfx__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.pfx__head {
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+}
+
+.pfx__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pfx-t3), 3vw, var(--pfx-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.pfx__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+.pfx__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+}
+
+.pfx__item {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-bottom: var(--pfx-rule) solid var(--lz-line);
+}
+
+.pfx__project {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding-block: calc(1.5 * var(--lz-space));
+}
+
+.pfx__picture {
+  grid-column: 1 / 6;
+  max-inline-size: none;
+}
+
+.pfx__words {
+  grid-column: 7 / -1;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+  align-content: start;
+  max-width: 44rem;
+}
+
+.pfx__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--pfx-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.pfx__facts {
+  display: grid;
+  row-gap: var(--lz-space);
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+.pfx__fact {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+}
+
+.pfx__fact dt {
+  color: var(--pfx-quiet);
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.pfx__fact dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.pfx__fact--changed dd {
+  font-size: var(--pfx-t1);
+  line-height: 1.35;
+}
+
+/* The line that stands in for an empty list shows only when there is no project. */
+.pfx__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+.pfx__list:not(:has(> li)) {
+  display: none;
+}
+
+.pfx__list:not(:has(> li)) ~ .pfx__empty {
+  display: block;
+}
+
+.pfx__foot {
+  grid-column: 7 / -1;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+}
+
+@media (max-width: 64rem) {
+  .pfx__title,
+  .pfx__lede,
+  .pfx__empty {
+    grid-column: 1 / -1;
+  }
+
+  .pfx__picture {
+    grid-column: 1 / 7;
+  }
+
+  .pfx__words,
+  .pfx__foot {
+    grid-column: 1 / -1;
+  }
+
+  .pfx__words {
+    margin-top: var(--lz-space);
+  }
+}
+
+@media (max-width: 40rem) {
+  .pfx__lede {
+    font-size: 1rem;
+  }
+
+  .pfx__picture {
+    grid-column: 1 / -1;
+  }
+}

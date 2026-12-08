@@ -1,0 +1,10 @@
+[
+  { "prompt": "Review this bar chart, the axis does not start at zero", "expect": "lazuli-data-charts-and-dashboards", "audience": "designer" },
+  { "prompt": "Make our revenue dashboard readable at first look", "expect": "lazuli-data-charts-and-dashboards", "audience": "designer" },
+  { "prompt": "Are the colors of our line chart fine for color blind people?", "expect": "lazuli-data-charts-and-dashboards", "audience": "designer" },
+  { "prompt": "Should this chart use a legend or label the lines directly?", "expect": "lazuli-data-charts-and-dashboards", "audience": "designer" },
+  { "prompt": "Pick a chart type to compare sales by region", "expect": "lazuli-data-charts-and-dashboards", "audience": "designer" },
+  { "prompt": "Will color blind users understand this chart legend and heatmap?", "expect": "lazuli-data-charts-and-dashboards", "audience": "designer" },
+  { "prompt": "Lay out the panels and key numbers of our sales dashboard", "expect": "lazuli-data-charts-and-dashboards", "audience": "designer" },
+  { "prompt": "I'm adding charts with a chart library and the defaults show a rainbow of colors with a legend. Is that okay?", "expect": "lazuli-data-charts-and-dashboards", "audience": "developer" }
+]

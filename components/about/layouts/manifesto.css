@@ -1,0 +1,109 @@
+/*
+  about, manifesto: the heading small, in the ink at t2, in the first three of twelve columns, level with the
+  first statement, so the list itself leads. The statements run down the other nine columns, each on a rule: its
+  number in the look's numerals at the text size, the statement in the display face set large, at the look's t5 on a
+  wide screen and its t4 from a tablet down, so the statements lead at every width, and under it one line at the
+  text size on what it means in practice. The type does the work; nothing turns, moves or waits to show. On a phone
+  the heading sits over the list.
+*/
+[data-layout="manifesto"] .about-mf__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--about-gap);
+  row-gap: calc(1.5 * var(--lz-space));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="manifesto"] .about-mf__title {
+  grid-column: 1 / 4;
+  align-self: start;
+  margin: 0;
+  padding-block-start: calc(1.25 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--about-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="manifesto"] .about-mf__list {
+  grid-column: 4 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: about-mf;
+}
+
+[data-layout="manifesto"] .about-mf__statement {
+  counter-increment: about-mf;
+  display: grid;
+  grid-template-columns: calc(2.5 * var(--lz-space)) minmax(0, 1fr);
+  column-gap: var(--about-gap);
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: calc(1.25 * var(--lz-space)) calc(1.75 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="manifesto"] .about-mf__statement::before {
+  content: counter(about-mf);
+  grid-row: 1;
+  padding-block-start: 0.35em;
+  color: var(--about-quiet);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="manifesto"] .about-mf__words {
+  grid-column: 2;
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--about-t5);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="manifesto"] .about-mf__why {
+  grid-column: 2;
+  max-width: 52ch;
+  margin: 0;
+  color: var(--about-quiet);
+  text-wrap: pretty;
+}
+
+@media (max-width: 52rem) {
+  [data-layout="manifesto"] .about-mf__title,
+  [data-layout="manifesto"] .about-mf__list {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="manifesto"] .about-mf__title {
+    padding-block-start: 0;
+  }
+
+  [data-layout="manifesto"] .about-mf__statement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="manifesto"] .about-mf__statement::before,
+  [data-layout="manifesto"] .about-mf__words,
+  [data-layout="manifesto"] .about-mf__why {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  [data-layout="manifesto"] .about-mf__statement::before {
+    padding-block-start: 0;
+  }
+}
+
+@media (max-width: 64rem) {
+  [data-layout="manifesto"] .about-mf__words {
+    font-size: var(--about-t4);
+  }
+}

@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surfaces, Swiss</title>
+<style>
+@font-face { font-family: "Lora"; src: url("../components/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+:root {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+html { background: var(--lz-paper); }
+body { margin: 0; font-family: var(--lz-font-text); color: var(--lz-ink); }
+.fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.fixture-family { display: grid; gap: calc(var(--lz-space) * 3); justify-items: start; padding: calc(var(--lz-space) * 4); }
+</style>
+<style>
+/* Aurora. A surface with three tall curtains of light at the end side, leaning like the bands of a night sky: each
+   curtain is a band of the action mixed into the first surface step (one lifted toward the paper), brightest near
+   its lower edge, with a long fade below it and a longer one above, soft at its sides; each leans and reaches its
+   own way, as real curtains do. Linear bands, never a radial glow. The share of the action is bounded, so text keeps
+   its contrast where a curtain crosses it (narrow surfaces), even for a Brand whose action sits close to its ink.
+   The layer is decoration (aria-hidden, no pointer, no selection) and mirrors in right-to-left pages. The surface is
+   a size container: the title and the inset follow its width.
+   still (the default): the curtains rest. drift: when the surface rises past the bottom fifth of the view the
+   curtains drift in from the start side and rise to full height, one after the other (one --lz-dur-3 each, a
+   --lz-stagger apart, so the move ends within 1000 ms on every motion value), then rest; nothing loops. The script
+   holds a surface below the view at the first pose (drawn, never hidden) until then; with no script the curtains
+   rest. Reduced motion and the still motion look: no drift, the curtains rest. Print and forced colors drop the layer.
+   The kit never picks the aurora on its own: a person asks for it. */
+[data-element="aurora"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+
+[data-element="aurora"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="aurora"] [data-part="curtain"] {
+  position: absolute;
+  inset-block: -40% 10%;
+  inline-size: 13%;
+  background-image: linear-gradient(to top, transparent, color-mix(in oklab, var(--curtain) 35%, transparent) 12%, var(--curtain) 26%, color-mix(in oklab, var(--curtain) 40%, transparent) 55%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--lz-ink) 42% 58%, transparent);
+  transform: skewX(var(--lean));
+  transform-origin: 50% 100%;
+}
+[data-element="aurora"] [data-part="curtain"]:nth-child(1) {
+  --curtain: color-mix(in oklab, var(--lz-action) 34%, var(--lz-surface-1));
+  --lean: -16deg;
+  inset-inline-start: 56%;
+}
+[data-element="aurora"] [data-part="curtain"]:nth-child(2) {
+  --curtain: color-mix(in oklab, var(--lz-action) 24%, var(--lz-surface-1));
+  --lean: -26deg;
+  inset-block: -20% 0%;
+  inset-inline-start: 67%;
+  inline-size: 17%;
+}
+[data-element="aurora"] [data-part="curtain"]:nth-child(3) {
+  --curtain: color-mix(in oklab, color-mix(in oklab, var(--lz-action) 55%, var(--lz-paper)) 40%, var(--lz-surface-1));
+  --lean: -9deg;
+  inset-block: -60% 24%;
+  inset-inline-start: 83%;
+  inline-size: 9%;
+}
+[data-element="aurora"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+[data-element="aurora"][data-form="still"] [data-part="curtain"] {
+  animation: none;
+}
+/* The script sets data-state: waiting below the view (held at the first pose), shown once in view (plays). */
+[data-element="aurora"][data-form="drift"]:is([data-state="waiting"], [data-state="shown"]) [data-part="curtain"] {
+  animation: aurora-drift var(--lz-dur-3) var(--lz-ease-out) both;
+}
+[data-element="aurora"][data-form="drift"][data-state="waiting"] [data-part="curtain"] {
+  animation-play-state: paused;
+}
+[data-element="aurora"][data-form="drift"] [data-part="curtain"]:nth-child(2) {
+  animation-delay: var(--lz-stagger);
+}
+[data-element="aurora"][data-form="drift"] [data-part="curtain"]:nth-child(3) {
+  animation-delay: calc(var(--lz-stagger) * 2);
+}
+@keyframes aurora-drift {
+  from {
+    translate: -40% 0;
+    scale: 1 0.85;
+    opacity: 0.35;
+  }
+  to {
+    translate: 0 0;
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+
+[data-element="aurora"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 4);
+}
+[data-element="aurora"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="aurora"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the curtains at the edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="aurora"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="aurora"] [data-part="curtain"] {
+    animation: none !important;
+  }
+}
+:root[data-lz-motion="still"] [data-element="aurora"] [data-part="curtain"] {
+  animation: none !important;
+}
+@media print {
+  [data-element="aurora"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="aurora"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="aurora"] > [data-part="layer"] {
+    display: none;
+  }
+}
+
+/* Beam lines. A surface with a bank of fine rails across its foot, below the words, and three short beams of the
+   action resting on them, each a light with a tail, like signals on a line diagram. The rails are fine rules of the
+   ink; the bank has room of its own (the content's foot padding), so no beam ever sits under text. Beams on rails,
+   never a beam running round a card's border. The layer is decoration (aria-hidden, no pointer, no selection) and
+   mirrors in right-to-left pages. The surface is a size container: the title and the inset follow its width.
+   rest (the default): the beams rest. run: when the surface rises past the bottom fifth of the view each beam runs
+   in from the start side along its rail and stops at its place (one --lz-dur-3 each, a --lz-stagger apart, so the
+   move ends within 1000 ms on every motion value); nothing loops. The script holds a surface below the view at the
+   first pose (drawn, never hidden) until then; with no script the beams rest. Reduced motion and the still motion
+   look: no run, the beams rest. Print and forced colors drop the layer. The kit never picks the beam lines on its
+   own: a person asks for them. */
+[data-element="beam-lines"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  --rail: calc(var(--lz-space) * 1.25);
+  --rail-w: max(1px, var(--lz-border-w));
+}
+
+[data-element="beam-lines"] > [data-part="layer"] {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  block-size: calc(var(--rail) * 5);
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--lz-ink) 18%, transparent) var(--rail-w), transparent 0);
+  background-size: 100% var(--rail);
+}
+[data-element="beam-lines"] [data-part="beam"] {
+  position: absolute;
+  inline-size: 22%;
+  block-size: calc(var(--rail-w) * 3);
+  margin-block-start: calc(var(--rail-w) * -1);
+  background-image: linear-gradient(to right, transparent, color-mix(in oklab, var(--lz-action) 50%, transparent) 70%, var(--lz-action));
+}
+[data-element="beam-lines"] [data-part="beam"]:nth-child(1) {
+  inset-block-start: var(--rail);
+  inset-inline-start: 58%;
+}
+[data-element="beam-lines"] [data-part="beam"]:nth-child(2) {
+  inset-block-start: calc(var(--rail) * 2);
+  inset-inline-start: 30%;
+  inline-size: 30%;
+}
+[data-element="beam-lines"] [data-part="beam"]:nth-child(3) {
+  inset-block-start: calc(var(--rail) * 4);
+  inset-inline-start: 72%;
+  inline-size: 16%;
+}
+[data-element="beam-lines"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+[data-element="beam-lines"][data-form="rest"] [data-part="beam"] {
+  animation: none;
+}
+/* The script sets data-state: waiting below the view (held at the first pose), shown once in view (plays). */
+[data-element="beam-lines"][data-form="run"]:is([data-state="waiting"], [data-state="shown"]) [data-part="beam"] {
+  animation: beam-lines-run var(--lz-dur-3) var(--lz-ease-out) both;
+}
+[data-element="beam-lines"][data-form="run"][data-state="waiting"] [data-part="beam"] {
+  animation-play-state: paused;
+}
+[data-element="beam-lines"][data-form="run"] [data-part="beam"]:nth-child(2) {
+  animation-delay: var(--lz-stagger);
+}
+[data-element="beam-lines"][data-form="run"] [data-part="beam"]:nth-child(3) {
+  animation-delay: calc(var(--lz-stagger) * 2);
+}
+@keyframes beam-lines-run {
+  from {
+    translate: -420% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+[data-element="beam-lines"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 2 + var(--rail) * 6);
+}
+[data-element="beam-lines"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="beam-lines"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the rails at the edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="beam-lines"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="beam-lines"] [data-part="beam"] {
+    animation: none !important;
+  }
+}
+:root[data-lz-motion="still"] [data-element="beam-lines"] [data-part="beam"] {
+  animation: none !important;
+}
+@media print {
+  [data-element="beam-lines"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="beam-lines"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="beam-lines"] > [data-part="layer"] {
+    display: none;
+  }
+}
+
+/* Grain. A surface with the tooth of film or uncoated stock. The grain is the kit's own grain texture
+   (src/look/texture.mjs): the same fractal noise (frequency, octaves, stitching) drawn once into a tile of the kit's
+   size and repeated, never a filter over the whole area, so a full-bleed panel costs one small tile. Only its color
+   and strength are the element's: the noise is flooded with the ink and laid over the first surface step at a low
+   strength, so it darkens light paper and lifts dark paper by the same few points and text keeps its contrast on
+   every speck. The layer is decoration (aria-hidden, no pointer, no selection); the content sits above it.
+   film: an even grain. wash: the same grain over a slow wash from the surface toward the action, as a print pulled
+   in two inks. The surface is a size container: the title and the inset follow its width, not the screen's. Print
+   and forced colors drop the layer. Nothing moves. */
+[data-element="grain"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+[data-element="grain"]:is([data-form="film"], [data-form="wash"]) {
+  background-color: var(--lz-surface-1);
+}
+[data-element="grain"][data-form="wash"] {
+  background-image: linear-gradient(165deg, var(--lz-surface-1) 25%, color-mix(in oklab, var(--lz-surface-1) 82%, var(--lz-action)));
+}
+
+[data-element="grain"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="grain"] [data-part="ink"] {
+  flood-color: var(--lz-ink);
+}
+
+[data-element="grain"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 4);
+}
+[data-element="grain"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="grain"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the grain's edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="grain"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="grain"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="grain"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="grain"] > [data-part="layer"] {
+    display: none;
+  }
+}
+
+/* Halftone. A surface printed through a screen. The screen is the kit's own halftone texture (src/look/texture.mjs):
+   the same tile and dot places (two dots a tile, each row offset by half a step, so a screen at 45 degrees), repeated
+   at its own size and never scaled. What the element adds is tone: a ramp is summed with soft dots and an alpha
+   threshold cuts each dot clean, so the dots grow from nothing in the light corner to touching in the dense one, as
+   a press lays tone, then the ink floods them. The cut is a per-pixel step, no noise is drawn over the area. The
+   layer sits at a low strength over the first surface step, so even a solid run of dots keeps the text's contrast;
+   the words sit at the light start top corner and the tone gathers at the end bottom, toward the foot. On a narrow
+   surface, where the words fill the width, the tone is lighter. The layer is decoration (aria-hidden, no pointer, no
+   selection) and mirrors in right-to-left pages.
+   ramp: the tone runs from the start top to the end bottom. The surface is a size container: the title and the
+   inset follow its width. Print and forced colors drop the layer. Nothing moves. */
+[data-element="halftone"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+[data-element="halftone"][data-form="ramp"] {
+  min-block-size: calc(var(--lz-space) * 16);
+}
+
+[data-element="halftone"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.3;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="halftone"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+[data-element="halftone"] [data-part="ink"] {
+  flood-color: var(--lz-ink);
+}
+[data-element="halftone"] [data-part="dense"] {
+  stop-opacity: 0.5;
+}
+@container (inline-size < 36rem) {
+  [data-element="halftone"] [data-part="dense"] {
+    stop-opacity: 0.3;
+  }
+}
+
+[data-element="halftone"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 5);
+}
+[data-element="halftone"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="halftone"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the screen's edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="halftone"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="halftone"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="halftone"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="halftone"] > [data-part="layer"] {
+    display: none;
+  }
+}
+
+/* Mesh. A surface where color pools in from one corner: three soft fields of the action, strongest at the corner,
+   overlap at the end top corner and thin out toward the words at the start, as light gathers in a corner of
+   a room. Only the Brand's action is used, so the mesh is the Brand's own and never a stock violet glow. Each field
+   is the action mixed into the first surface step, never toward transparent, and its share is bounded so that text
+   keeps its contrast where the fields reach it, even for a Brand whose action sits close to its ink. The layer is
+   decoration (aria-hidden, no pointer, no selection) and mirrors in right-to-left pages. The surface is a size
+   container: the title and the inset follow its width.
+   corner: the pool at the end top. Print and forced colors drop the layer. Nothing moves. */
+[data-element="mesh"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+
+[data-element="mesh"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="mesh"][data-form="corner"] > [data-part="layer"] {
+  background-image:
+    radial-gradient(55% 80% at 100% 0%, color-mix(in oklab, var(--lz-action) 36%, var(--lz-surface-1)), transparent 72%),
+    radial-gradient(50% 70% at 70% 30%, color-mix(in oklab, var(--lz-action) 22%, var(--lz-surface-1)), transparent 70%),
+    radial-gradient(60% 55% at 92% 100%, color-mix(in oklab, var(--lz-action) 20%, var(--lz-surface-1)), transparent 72%);
+}
+[data-element="mesh"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+
+[data-element="mesh"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 4);
+}
+[data-element="mesh"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="mesh"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the fields at the edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="mesh"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="mesh"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="mesh"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="mesh"] > [data-part="layer"] {
+    display: none;
+  }
+}
+
+/* Paper grid. A surface ruled like drafting paper, drawn with gradients only: graph is a square grid printed in a
+   thin wash of the action color, a stronger line every fifth square, as the colored ink of engineering paper; ruled
+   is a writing sheet, fine rules of the ink across and one margin rule in the action color, with the words starting
+   past the margin. The unit is one and a half spacing steps, so the squares follow the look's density, and the text
+   starts on a grid line. Lines stay faint enough that the text keeps its contrast where it crosses them. The layer
+   is decoration (aria-hidden, no pointer, no selection); the content sits above it. Sizes s, m, l set the unit.
+   Nothing is masked or faded: the grid runs edge to edge. The surface is a size container: the title, the inset
+   and the margin follow its width. Print and forced colors drop the layer. Nothing moves. */
+[data-element="paper-grid"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  --grid-unit: calc(var(--lz-space) * 1.5);
+  --grid-w: max(1px, var(--lz-border-w));
+}
+[data-element="paper-grid"][data-size="s"] {
+  --grid-unit: calc(var(--lz-space) * 1.125);
+}
+[data-element="paper-grid"][data-size="l"] {
+  --grid-unit: calc(var(--lz-space) * 2);
+}
+
+[data-element="paper-grid"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="paper-grid"][data-form="graph"] > [data-part="layer"] {
+  --grid-major: color-mix(in oklab, var(--lz-action) 18%, var(--lz-surface-1));
+  --grid-minor: color-mix(in oklab, var(--lz-action) 10%, var(--lz-surface-1));
+  background-image:
+    linear-gradient(to right, var(--grid-major) var(--grid-w), transparent 0),
+    linear-gradient(to bottom, var(--grid-major) var(--grid-w), transparent 0),
+    linear-gradient(to right, var(--grid-minor) var(--grid-w), transparent 0),
+    linear-gradient(to bottom, var(--grid-minor) var(--grid-w), transparent 0);
+  background-size:
+    calc(var(--grid-unit) * 5) calc(var(--grid-unit) * 5),
+    calc(var(--grid-unit) * 5) calc(var(--grid-unit) * 5),
+    var(--grid-unit) var(--grid-unit),
+    var(--grid-unit) var(--grid-unit);
+  background-position: calc(var(--grid-unit) * -3) calc(var(--grid-unit) * -3);
+}
+/* ruled: the margin rule sits two units in (less on a narrow surface) and the words start one unit past it. */
+[data-element="paper-grid"][data-form="ruled"] {
+  --grid-margin: min(calc(var(--grid-unit) * 2), 8cqi);
+}
+[data-element="paper-grid"][data-form="ruled"] > [data-part="layer"] {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--lz-ink) 16%, transparent) var(--grid-w), transparent 0);
+  background-size: 100% var(--grid-unit);
+  background-position: 0 calc(var(--grid-unit) - var(--grid-w));
+}
+[data-element="paper-grid"][data-form="ruled"] > [data-part="layer"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--grid-margin);
+  inline-size: var(--grid-w);
+  background-color: color-mix(in oklab, var(--lz-action) 60%, transparent);
+}
+
+[data-element="paper-grid"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--grid-unit) * 2) min(calc(var(--grid-unit) * 2), 7cqi);
+}
+[data-element="paper-grid"][data-form="ruled"] > [data-part="content"] {
+  padding-inline-start: calc(var(--grid-margin) + var(--grid-unit));
+}
+[data-element="paper-grid"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="paper-grid"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the grid's edge line). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="paper-grid"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="paper-grid"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="paper-grid"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="paper-grid"] > [data-part="layer"] {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<main class="fixture-family">
+<h1 class="fixture-title">Surfaces</h1>
+<div data-element="aurora" data-form="still">
+  <div data-part="layer" aria-hidden="true">
+    <span data-part="curtain"></span>
+    <span data-part="curtain"></span>
+    <span data-part="curtain"></span>
+  </div>
+  <div data-part="content">
+    <h2 data-part="title">Night rides start here</h2>
+    <p data-part="text">Lights fitted while you wait, and a free check of the wiring before the clocks go back.</p>
+  </div>
+</div>
+<div data-element="beam-lines" data-form="rest">
+  <div data-part="layer" aria-hidden="true">
+    <span data-part="beam"></span>
+    <span data-part="beam"></span>
+    <span data-part="beam"></span>
+  </div>
+  <div data-part="content">
+    <h2 data-part="title">Same-day repairs</h2>
+    <p data-part="text">Flat tyres and snapped cables fixed before closing time when the bike is in by noon.</p>
+  </div>
+</div>
+<div data-element="grain" data-form="film">
+  <svg data-part="layer" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="grain-film" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="noise"/>
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="grain"/>
+        <feFlood data-part="ink" result="ink"/>
+        <feComposite in="ink" in2="grain" operator="in"/>
+      </filter>
+      <pattern id="grain-film-tile" width="160" height="160" patternUnits="userSpaceOnUse">
+        <rect width="160" height="160" filter="url(#grain-film)"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#grain-film-tile)"/>
+  </svg>
+  <div data-part="content">
+    <h2 data-part="title">Built by hand, one wheel at a time</h2>
+    <p data-part="text">Every wheel is trued on the stand and spun again after a test ride. Bring it in on Monday and ride it home on Wednesday.</p>
+  </div>
+</div>
+<div data-element="halftone" data-form="ramp">
+  <svg data-part="layer" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="halftone-dot">
+        <stop offset="0" stop-opacity="0.45"/>
+        <stop offset="1" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="halftone-screen" width="8" height="8" patternUnits="userSpaceOnUse">
+        <g fill="url(#halftone-dot)">
+          <circle cx="2" cy="2" r="2.83"/>
+          <circle cx="6" cy="6" r="2.83"/>
+          <circle cx="10" cy="2" r="2.83"/>
+          <circle cx="2" cy="10" r="2.83"/>
+          <circle cx="10" cy="10" r="2.83"/>
+          <circle cx="-2" cy="6" r="2.83"/>
+          <circle cx="6" cy="-2" r="2.83"/>
+          <circle cx="-2" cy="-2" r="2.83"/>
+        </g>
+      </pattern>
+      <linearGradient id="halftone-ramp" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-opacity="0"/>
+        <stop offset="0.5" stop-opacity="0"/>
+        <stop data-part="dense" offset="1"/>
+      </linearGradient>
+      <filter id="halftone-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feComponentTransfer in="SourceGraphic" result="dots">
+          <feFuncA type="linear" slope="30" intercept="-15"/>
+        </feComponentTransfer>
+        <feFlood data-part="ink" result="ink"/>
+        <feComposite in="ink" in2="dots" operator="in"/>
+      </filter>
+    </defs>
+    <g filter="url(#halftone-ink)">
+      <rect width="100%" height="100%" fill="url(#halftone-screen)"/>
+      <rect width="100%" height="100%" fill="url(#halftone-ramp)"/>
+    </g>
+  </svg>
+  <div data-part="content">
+    <h2 data-part="title">Spring tune-ups</h2>
+    <p data-part="text">Brakes, gears and chain checked in one visit, with a written note of what we changed and what can wait until autumn.</p>
+  </div>
+</div>
+<div data-element="mesh" data-form="corner">
+  <div data-part="layer" aria-hidden="true"></div>
+  <div data-part="content">
+    <h2 data-part="title">Winter storage</h2>
+    <p data-part="text">Leave your bike with us from November to March. It comes back cleaned, oiled and with fresh air in both tyres.</p>
+  </div>
+</div>
+<div data-element="paper-grid" data-form="graph" data-size="m">
+  <div data-part="layer" aria-hidden="true"></div>
+  <div data-part="content">
+    <h2 data-part="title">Fitted on paper first</h2>
+    <p data-part="text">We set your saddle height and reach to the millimetre on paper, then on the bike, and keep the numbers on file for your next fitting.</p>
+  </div>
+</div>
+</main>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// The aurora. Its moving form plays when the surface comes into view, never on load below the fold. A surface that
+// touches the view when the script runs takes data-state="shown" at once (the CSS plays the move); one below the
+// view takes data-state="waiting" (held at the first pose, drawn) once its observer exists, and "shown" when it rises
+// past the bottom fifth of the view, read on the view rather than on the surface, so a surface many views tall starts
+// too. The state is set whatever the form, so a surface switched to the moving form later moves
+// then. With no script or no IntersectionObserver there is no state and the drift never starts: the surface rests.
+{
+  for (const el of document.querySelectorAll('[data-element="aurora"]')) {
+    if (el.hasAttribute("data-lz-ready")) continue;
+    el.setAttribute("data-lz-ready", "");
+    if (!("IntersectionObserver" in window)) continue;
+    if (el.getBoundingClientRect().top < innerHeight) {
+      el.setAttribute("data-state", "shown");
+      continue;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        el.setAttribute("data-state", "shown");
+      },
+      { rootMargin: "0px 0px -20% 0px" },
+    );
+    io.observe(el);
+    el.setAttribute("data-state", "waiting");
+  }
+}
+</script>
+<script>
+// The beam-lines. Its moving form plays when the surface comes into view, never on load below the fold. A surface that
+// touches the view when the script runs takes data-state="shown" at once (the CSS plays the move); one below the
+// view takes data-state="waiting" (held at the first pose, drawn) once its observer exists, and "shown" when it rises
+// past the bottom fifth of the view, read on the view rather than on the surface, so a surface many views tall starts
+// too. The state is set whatever the form, so a surface switched to the moving form later moves
+// then. With no script or no IntersectionObserver there is no state and the run never starts: the surface rests.
+{
+  for (const el of document.querySelectorAll('[data-element="beam-lines"]')) {
+    if (el.hasAttribute("data-lz-ready")) continue;
+    el.setAttribute("data-lz-ready", "");
+    if (!("IntersectionObserver" in window)) continue;
+    if (el.getBoundingClientRect().top < innerHeight) {
+      el.setAttribute("data-state", "shown");
+      continue;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        el.setAttribute("data-state", "shown");
+      },
+      { rootMargin: "0px 0px -20% 0px" },
+    );
+    io.observe(el);
+    el.setAttribute("data-state", "waiting");
+  }
+}
+</script>
+</body>
+</html>

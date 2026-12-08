@@ -1,0 +1,19 @@
+# Synthetic copy for the slots of the context menu, shown by lazuli show-catalog. The row is one booking: day and
+# time on the start side, title (the service) and detail (the bike and the mechanic). title-id names the row and its
+# menu; hint-id is the id of the line under the row; menu-id is the id of the menu, one set per row on a page. hint
+# tells how to open the menu by pointer and keys (the script shows it, since it is only true with the script); more
+# names the visible button that opens the same menu. item-1 to item-3 are the everyday actions; item-4, set apart
+# by a line, is the one that undoes the booking.
+day: Thu 4 Dec
+time: "10:00"
+title: Tune-up and brake bleed
+title-id: booking-2041-title
+detail: Steel commuter, with Marta Ruiz
+hint-id: booking-2041-hint
+hint: Right-click the booking or press Shift+F10 for its actions.
+more: Actions for this booking
+menu-id: booking-2041-actions
+item-1: Open booking
+item-2: Message the mechanic
+item-3: Copy booking link
+item-4: Cancel booking

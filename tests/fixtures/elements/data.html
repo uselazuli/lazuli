@@ -1,0 +1,1964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, Swiss</title>
+<style>
+@font-face { font-family: "Lora"; src: url("../components/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+:root {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+html { background: var(--lz-paper); }
+body { margin: 0; font-family: var(--lz-font-text); color: var(--lz-ink); }
+.fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.fixture-family { display: grid; gap: calc(var(--lz-space) * 3); justify-items: start; padding: calc(var(--lz-space) * 4); }
+</style>
+<style>
+/* Definition list. The details of one thing read as a ticket: each term (in the quieter ink, with the look's label
+   case and tracking) runs into a dotted leader of the look's line that carries the eye across to what it stands
+   for, in the full ink. Every term column has the same width, so the details start on one edge and the list reads
+   down that edge as well as across; the list sits between two rules of the line, top and bottom, and the pairs are
+   not boxed. Under 24rem of width each term sits over its detail and the leader goes. Sizes s, m, l set the text. */
+[data-element="definition-list"] {
+  --dl-term: minmax(6em, 11em);
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 2));
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.5);
+  border-block: var(--lz-border-w) solid var(--lz-line);
+  container-type: inline-size;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="definition-list"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="definition-list"][data-size="l"] {
+  font-size: 1.125rem;
+}
+[data-element="definition-list"] > [data-part="pair"] {
+  display: grid;
+  grid-template-columns: var(--dl-term) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: calc(var(--lz-space) * 0.45);
+}
+[data-element="definition-list"] dt {
+  display: flex;
+  align-items: flex-end;
+  min-inline-size: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+/* The leader: from the end of the term to the detail's edge, the line pulled toward the ink so its dots hold on a
+   dark ground as on a light one. */
+[data-element="definition-list"][data-form="leaders"] dt::after {
+  content: "";
+  flex: 1 0 1.5em;
+  margin-block-end: 0.35em;
+  margin-inline: 0.5em 0.75em;
+  border-block-end: calc(max(1px, var(--lz-border-w)) * 1.5) dotted color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+}
+[data-element="definition-list"] dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+/* Narrow: the term over its detail, no leader. */
+@container (max-width: 24rem) {
+  [data-element="definition-list"] > [data-part="pair"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--lz-space) * 0.15);
+  }
+  [data-element="definition-list"][data-form="leaders"] dt::after {
+    content: none;
+  }
+}
+
+/* Filter list. A short record a person narrows by typing: the well of the inputs family (see text-field.css) with a
+   magnifier at its start, a count line in the label voice and the look's numerals, then the items under a rule of the
+   ink two lines thick (the rule a table's heads stand on), each item on the look's line with its name in the heavier
+   weight and its detail at the end in the numerals, so a column of prices lines up by its last digit.
+   With the script, typing hides the items that do not hold every word typed (case and accents folded), the count line
+   says how many show, the words found are marked with a wash of the action color where the browser can mark text,
+   and an item that comes back fades in over --lz-dur-1. No match leaves the rule with one muted line under it that
+   says so. With no script the field is left out (it could not filter) and the whole list shows under its count.
+   Form: list. Sizes s, m, l set the text, the field's height and the room of each item. */
+[data-element="filter-list"] {
+  --field-h: var(--lz-control-h);
+  --field-pad: calc(var(--field-h) * 0.3);
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  --filter-row: calc(var(--lz-space) * 0.6);
+  --filter-edge: calc(var(--lz-space) * 0.4);
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="filter-list"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  --filter-row: calc(var(--lz-space) * 0.4);
+  font-size: 0.875rem;
+}
+[data-element="filter-list"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  --filter-row: calc(var(--lz-space) * 0.8);
+  font-size: 1.125rem;
+}
+
+/* The field, shown by the script. */
+[data-element="filter-list"] > [data-part="field"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.4);
+}
+[data-element="filter-list"] > [data-part="field"][hidden] {
+  display: none;
+}
+[data-element="filter-list"] [data-part="label"] {
+  display: block;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+/* The well. Its edges read --field-edge and --field-rule, so a state changes the frame by changing those two. */
+[data-element="filter-list"] [data-part="box"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--field-h);
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--field-rule);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  cursor: text;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="filter-list"] [data-part="box"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--field-h) / 2));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="filter-list"]:dir(rtl) [data-part="box"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="filter-list"] [data-part="glass"] {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  margin-inline-start: var(--field-pad);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="filter-list"] [data-part="input"] {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+  margin: 0;
+  padding: 0 var(--field-pad) 0 calc(var(--field-pad) * 0.5);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  outline: none;
+  appearance: none;
+}
+[data-element="filter-list"] [data-part="input"]::placeholder {
+  color: transparent;
+}
+/* The browser's own clear button is left out (its color is no token): Escape clears, and the text can be selected. */
+[data-element="filter-list"] [data-part="input"]::-webkit-search-decoration,
+[data-element="filter-list"] [data-part="input"]::-webkit-search-cancel-button {
+  appearance: none;
+}
+/* Hover: the frame steps toward the ink. */
+[data-element="filter-list"] [data-part="box"]:hover:not(:has(> [data-part="input"]:focus)) {
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --field-rule: var(--lz-ink);
+}
+/* Focus: the well lifts to the paper, the frame goes to the ink, the writing line is drawn, the magnifier inks. */
+[data-element="filter-list"] [data-part="box"]:has(> [data-part="input"]:focus) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --field-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="filter-list"] [data-part="box"]:has(> [data-part="input"]:focus)::after {
+  scale: 1 1;
+}
+[data-element="filter-list"] [data-part="box"]:has(> [data-part="input"]:is(:focus, :not(:placeholder-shown))) > [data-part="glass"] {
+  color: var(--lz-ink);
+}
+
+/* The count line: the label voice, quieter, in the numerals, between the field and the rule. */
+[data-element="filter-list"] > [data-part="count"] {
+  margin: calc(var(--lz-space) * 0.75) 0 calc(var(--lz-space) * 0.4);
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  line-height: 1.3;
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+/* The status line is for assistive tech only: off screen, still read (never visibility hidden). */
+[data-element="filter-list"] > [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* list: the items under the ink's double rule, each on the look's line. */
+[data-element="filter-list"][data-form="list"] > [data-part="list"] {
+  margin: 0;
+  padding: 0;
+  border-block-start: calc(max(1px, var(--lz-border-w)) * 2) solid var(--lz-ink);
+  list-style: none;
+}
+[data-element="filter-list"] [data-part="list"] > li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--lz-space);
+  padding: var(--filter-row) var(--filter-edge);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="filter-list"] [data-part="list"] > li[hidden] {
+  display: none;
+}
+[data-element="filter-list"] [data-part="name"] {
+  min-inline-size: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  overflow-wrap: anywhere;
+}
+/* A short detail keeps to one line; a long one wraps within half the row rather than pushing the row wide. */
+[data-element="filter-list"] [data-part="detail"] {
+  flex: 0 1 auto;
+  max-inline-size: 50%;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-variant-numeric: var(--lz-numerals);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+/* The words found, marked where the browser can mark text (the CSS highlight API). */
+[data-element="filter-list"] [data-part="list"] ::highlight(lz-filter) {
+  background-color: color-mix(in oklab, var(--lz-action) 22%, transparent);
+  color: var(--lz-ink);
+}
+/* No match: one muted line where the items were, on the look's line. */
+[data-element="filter-list"] > [data-part="empty"] {
+  margin: 0;
+  padding: var(--filter-row) var(--filter-edge);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the well is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="filter-list"] [data-part="box"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+/* Reduced motion: the frame, the line and the magnifier change at once (the items' fade is the script's, which lands
+   them at once too). */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="filter-list"] [data-part="box"],
+  [data-element="filter-list"] [data-part="box"]::after,
+  [data-element="filter-list"] [data-part="glass"] {
+    transition: none !important;
+  }
+}
+
+/* Ring stat. A share read as a figure: the figure sits in the middle of a dial, in the display face with the look's
+   numerals, and the words beside it say what is counted (the label, in the look's label case and tracking) and the
+   share in full with what it is out of (the detail). The dial is the stat's ruler bent round: an arc of the action
+   color fills clockwise from the top over a track of the third surface step, and outside it ten graduations of the
+   line color mark every tenth, so the eye can read the share against a scale and not only as an amount of color.
+   The arc only repeats the figure and the words. The share drawn is --share on the root (value / max, written in the
+   markup), so it is complete with no script; a project that changes it changes --share, the figure and the detail
+   together, and the arc follows over the transition duration. It is not a progress bar: it reports a measured share,
+   and the figure in the middle tells it from a radio or a spinner. Sizes s, m, l set the dial and the text. */
+[data-element="ring-stat"] {
+  --ring: calc(var(--lz-control-h) * 2.6);
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 1.1);
+  box-sizing: border-box;
+  max-inline-size: min(100%, 30rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+[data-element="ring-stat"][data-size="s"] {
+  --ring: calc(var(--lz-control-h) * 2);
+  font-size: 0.875rem;
+}
+[data-element="ring-stat"][data-size="l"] {
+  --ring: calc(var(--lz-control-h) * 3.3);
+  font-size: 1.125rem;
+}
+[data-element="ring-stat"] p {
+  margin: 0;
+}
+[data-element="ring-stat"] > [data-part="dial"] {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ring);
+  min-block-size: var(--ring);
+}
+[data-element="ring-stat"] > [data-part="dial"] > svg {
+  grid-area: 1 / 1;
+  inline-size: var(--ring);
+  block-size: var(--ring);
+  overflow: visible;
+  rotate: -0.25turn;
+}
+[data-element="ring-stat"]:dir(rtl) > [data-part="dial"] > svg {
+  scale: 1 -1;
+}
+[data-element="ring-stat"] :is([data-part="ring-track"], [data-part="ring-fill"], [data-part="ring-ticks"]) {
+  fill: none;
+}
+[data-element="ring-stat"] :is([data-part="ring-track"], [data-part="ring-fill"]) {
+  stroke-width: 3.5;
+}
+[data-element="ring-stat"] [data-part="ring-track"] {
+  stroke: var(--lz-surface-3);
+}
+/* Ten graduations, one every tenth, the first at the top. */
+[data-element="ring-stat"][data-form="dial"] [data-part="ring-ticks"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 55%, var(--lz-paper));
+  stroke-width: 1.5;
+  stroke-dasharray: 0.006 0.094;
+  /* Turned back by half a graduation, so the first sits across the top in one piece (a dash offset would split it at
+     the seam of the circle). */
+  transform-box: fill-box;
+  transform-origin: center;
+  rotate: -0.003turn;
+}
+[data-element="ring-stat"] [data-part="ring-fill"] {
+  stroke: var(--lz-action);
+  stroke-linecap: butt;
+  /* The dash is the share (a butt end draws nothing at 0); a hair over 1 when full, so no seam shows at the top. */
+  stroke-dasharray: calc(var(--share, 0) * 1.004) 2;
+  transition: stroke-dasharray var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="ring-stat"] [data-part="value"] {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  max-inline-size: calc(var(--ring) * 0.74);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+[data-element="ring-stat"] [data-part="number"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(var(--ring) * 0.28);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-display);
+}
+[data-element="ring-stat"] [data-part="unit"] {
+  margin-inline-start: 0.08em;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: calc(var(--ring) * 0.13);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="ring-stat"] > [data-part="text"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.35);
+  min-inline-size: 0;
+}
+[data-element="ring-stat"] [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-element="ring-stat"] [data-part="detail"] {
+  max-inline-size: 26em;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375em;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Reduced motion: the arc jumps to the new share. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="ring-stat"] [data-part="ring-fill"] {
+    transition: none !important;
+  }
+}
+
+/* Sparkline. A figure with the short run of readings that led to it: the label first (the look's label case and
+   tracking), then the latest figure in the display face with its unit beside it, and to its end a small line of the
+   readings, standing on a baseline of the look's line, with a light wash of the action color under it and a dot on
+   the last reading, the one the figure states. The line has no axis and no scale: it only shows the shape of the
+   run, and the summary under it says in words how it moved and where it peaked, so nothing rests on the line or its
+   color (the line is hidden from assistive tech). The line keeps its stroke width however wide the chart is drawn.
+   Sizes s, m, l set the figure and the chart. */
+[data-element="sparkline"] {
+  --spark-w: calc(var(--lz-control-h) * 3.4);
+  --spark-h: calc(var(--lz-control-h) * 0.95);
+  --spark-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.4);
+  box-sizing: border-box;
+  max-inline-size: min(100%, 24rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="sparkline"][data-size="s"] {
+  --spark-w: calc(var(--lz-control-h) * 2.6);
+  --spark-h: calc(var(--lz-control-h) * 0.7);
+  --spark-figure: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-size: 0.875rem;
+}
+[data-element="sparkline"][data-size="l"] {
+  --spark-w: calc(var(--lz-control-h) * 4.4);
+  --spark-h: calc(var(--lz-control-h) * 1.25);
+  --spark-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 1.125rem;
+}
+[data-element="sparkline"] p {
+  margin: 0;
+}
+[data-element="sparkline"] > [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-element="sparkline"] > [data-part="reading"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: calc(var(--lz-space) * 1.25);
+  row-gap: calc(var(--lz-space) * 0.5);
+}
+[data-element="sparkline"] [data-part="value"] {
+  display: flex;
+  align-items: baseline;
+  column-gap: 0.3em;
+  line-height: 1.2;
+}
+[data-element="sparkline"] [data-part="number"] {
+  font-family: var(--lz-font-display);
+  font-size: var(--spark-figure);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+[data-element="sparkline"] [data-part="unit"] {
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 1em;
+}
+[data-element="sparkline"][data-form="line"] [data-part="chart"] {
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: var(--spark-w);
+  block-size: var(--spark-h);
+  margin-block-end: 0.3em;
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="sparkline"] [data-part="chart"] > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+[data-element="sparkline"]:dir(rtl) [data-part="chart"] > svg {
+  scale: -1 1;
+}
+[data-element="sparkline"] [data-part="area"] {
+  fill: color-mix(in oklab, var(--lz-action) 16%, transparent);
+  stroke: none;
+}
+[data-element="sparkline"] [data-part="line"] {
+  fill: none;
+  stroke: color-mix(in oklab, var(--lz-ink) 88%, var(--lz-paper));
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* The last reading: a dot of the action color ringed with the paper, so it stands clear of the line. */
+[data-element="sparkline"] [data-part="end"] {
+  position: absolute;
+  inset-block-start: calc(var(--end-y, 0) / 32 * 100%);
+  inset-inline-start: calc(var(--end-x, 100) * 1%);
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-radius: 50%;
+  background-color: var(--lz-action);
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-paper);
+  translate: -50% -50%;
+}
+[data-element="sparkline"]:dir(rtl) [data-part="end"] {
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--end-x, 100) * 1%);
+  translate: 50% -50%;
+}
+[data-element="sparkline"] > [data-part="summary"] {
+  max-inline-size: 30em;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Table. A record of rows read across: the caption is a small title in the display face; the column heads are labels
+   in the look's case and tracking standing on a rule of the ink two lines thick, and each row stands on the look's
+   line, never boxed and never striped. The row head (the first cell) is in the heavier weight; figures sit at the
+   end of their column in the look's numerals, so a column of prices lines up by its last digit.
+   sort: with the script every head is a button; its mark is a pair of small strokes, both quiet while the column
+   does not order the rows, one of them in full ink once it does (up rising, down falling). The column that orders
+   the rows (data-sorted on its cells) takes the first surface step, so the eye finds it before reading the mark.
+   A row under the pointer takes a surface step too, so a long row can be followed across.
+   plain: the same table with no script and no sort controls, a table that only shows; its box is a tab stop in the
+   markup, so a keyboard reaches what it scrolls on a narrow screen.
+   sticky-header: the same table, its heads still sort buttons, in a box of about six rows that scrolls; the heads stay on top on the paper with
+   their thick rule, which is the edge between them and the rows passing under, in a flat look as in a deep one.
+   In a box narrower than the table (a phone) the cells close up and the table scrolls inside its box with words kept
+   whole; each end with columns out of view fades into whatever ground the table sits on, below the caption.
+   Sizes s, m, l set the text and the room in each cell; a head button is never under 24 px high. */
+/* The fade at an end with columns out of view, read by the box below and by a layout that sizes its columns around it.
+   It is registered as a length, so it is worked out once on the table, at the table's text size, and every cell
+   inside reads the same width whatever its own text size. */
+@property --table-fade {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+[data-element="table"] {
+  --table-pad-block: calc(var(--lz-space) * 0.6);
+  --table-pad-inline: calc(var(--lz-space) * 0.75);
+  --table-rule: calc(max(1px, var(--lz-border-w)) * 2);
+  --table-edge: calc(var(--lz-space) * 0.4);
+  --table-fade: 2.5em;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 4));
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+[data-element="table"][data-size="s"] {
+  --table-pad-block: calc(var(--lz-space) * 0.4);
+  --table-pad-inline: calc(var(--lz-space) * 0.5);
+  font-size: 0.875rem;
+}
+[data-element="table"][data-size="l"] {
+  --table-pad-block: calc(var(--lz-space) * 0.8);
+  --table-pad-inline: var(--lz-space);
+  font-size: 1.0625rem;
+}
+[data-element="table"]:is([data-form="sort"], [data-form="sticky-header"], [data-form="plain"]) > [data-part="scroll"] {
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  /* The box takes the width it is given, never its table's: a table wider than that scrolls inside it, words kept
+     whole. It is also the size container the cells read. */
+  container-type: inline-size;
+}
+[data-element="table"] > [data-part="scroll"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="table"] table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="table"] caption {
+  /* The containing block of the off-screen note, so the note stays inside the scrolling box. */
+  position: relative;
+  padding-block-end: calc(var(--lz-space) * 0.75);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1em * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.25;
+  text-align: start;
+  text-wrap: balance;
+}
+/* The note, the order's word in a head button and the status line are for assistive tech only: off screen, still read
+   (never visibility hidden). */
+[data-element="table"] caption > [data-part="sort-note"],
+[data-element="table"] [data-part="sort-state"],
+[data-element="table"] > [data-part="sort-status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-element="table"] :is(th, td) {
+  padding: var(--table-pad-block) var(--table-pad-inline);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  text-align: start;
+  vertical-align: baseline;
+  overflow-wrap: break-word;
+}
+[data-element="table"] :is(th, td):first-child {
+  padding-inline-start: var(--table-edge);
+}
+[data-element="table"] :is(th, td):last-child {
+  padding-inline-end: var(--table-edge);
+}
+[data-element="table"] :is(th, td)[data-type="number"] {
+  text-align: end;
+  white-space: nowrap;
+}
+[data-element="table"] thead th {
+  padding-block: calc(var(--table-pad-block) * 0.6);
+  border-block-end: var(--table-rule) solid var(--lz-ink);
+  color: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  vertical-align: bottom;
+}
+[data-element="table"] thead th:is([aria-sort="ascending"], [aria-sort="descending"]) {
+  color: var(--lz-ink);
+}
+[data-element="table"] tbody th {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="table"] tbody tr:last-child > * {
+  border-block-end-color: transparent;
+}
+[data-element="table"] tbody :is(th, td) {
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="table"] tbody :is(th, td)[data-sorted] {
+  background-color: var(--lz-surface-1);
+}
+[data-element="table"] tbody tr:hover > :is(th, td) {
+  background-color: var(--lz-surface-2);
+}
+/* While the rows slide (data-moving, from the script) the cells are opaque and change color at once, and the rows
+   that rise (data-front) pass in front of the ones that sink, so a row in front hides the one behind. */
+[data-element="table"][data-moving] tbody tr {
+  position: relative;
+}
+[data-element="table"][data-moving] tbody tr[data-front] {
+  z-index: 1;
+}
+[data-element="table"][data-moving] tbody :is(th, td) {
+  transition: none;
+}
+[data-element="table"][data-moving] tbody :is(th, td):not([data-sorted]) {
+  background-color: var(--lz-paper);
+}
+
+/* The head button: the words and the mark, flush with the column's edge. */
+[data-element="table"] thead th > button {
+  /* The containing block of the off-screen order word, so it stays inside the scrolling box. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.4em;
+  box-sizing: border-box;
+  min-block-size: max(1.5rem, calc(var(--lz-control-h) * 0.66));
+  margin: 0;
+  margin-inline-start: calc(var(--table-edge) * -1);
+  padding: 0.15em var(--table-edge);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="table"] thead th[data-type="number"] > button {
+  flex-direction: row-reverse;
+  margin-inline: 0 calc(var(--table-edge) * -1);
+}
+[data-element="table"] thead th > button:hover {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="table"] thead th > button:active {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="table"] thead th > button:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(1px, var(--lz-border-w));
+}
+[data-element="table"] [data-part="sort-mark"] {
+  flex: none;
+  inline-size: 0.75em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="table"] [data-part="sort-mark"] > path {
+  opacity: 0.42;
+}
+[data-element="table"] thead th > button:hover [data-part="sort-mark"] > path {
+  opacity: 0.7;
+}
+[data-element="table"] th[aria-sort="ascending"] [data-part="rise"],
+[data-element="table"] th[aria-sort="descending"] [data-part="fall"] {
+  opacity: 1;
+}
+[data-element="table"] th[aria-sort="ascending"] [data-part="fall"],
+[data-element="table"] th[aria-sort="descending"] [data-part="rise"] {
+  opacity: 0;
+}
+
+/* Columns out of view at an inline end (data-more, from the script): that end of the box fades out, so the table
+   reads as going on. The fade is a mask, so it shows the ground the table sits on, whatever it is; the band at the top
+   that the caption still fills (--table-top, from the script) stays whole. A focused box, or a box holding the focus,
+   drops the fade, so no focus ring is faded. The mask only needs an opaque color; the ink is one. */
+[data-element="table"]:is([data-more~="start"], [data-more~="end"]) > [data-part="scroll"] {
+  --table-fade-start: 0px;
+  --table-fade-end: 0px;
+  --table-fade-to: to right;
+  mask-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--table-fade-to), transparent, var(--lz-ink) var(--table-fade-start), var(--lz-ink) calc(100% - var(--table-fade-end)), transparent);
+  mask-size: 100% var(--table-top, 0px), 100% 100%;
+  mask-repeat: no-repeat;
+}
+[data-element="table"][data-more~="start"] > [data-part="scroll"] {
+  --table-fade-start: var(--table-fade);
+}
+[data-element="table"][data-more~="end"] > [data-part="scroll"] {
+  --table-fade-end: var(--table-fade);
+}
+[data-element="table"]:dir(rtl) > [data-part="scroll"] {
+  --table-fade-to: to left;
+}
+[data-element="table"] > [data-part="scroll"]:is(:focus-visible, :has(:focus-visible)) {
+  mask-image: none;
+}
+
+/* sticky-header: a box of about six rows that scrolls under the heads. */
+[data-element="table"][data-form="sticky-header"] > [data-part="scroll"] {
+  max-block-size: calc(var(--lz-control-h) * 5.5);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="table"][data-form="sticky-header"] thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--lz-paper);
+}
+
+/* The cut look where corner-shape is missing: the head buttons are squared (a clip would cut their focus ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="table"] thead th > button {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the tints change at once (the rows' slide is the script's, which lands them at once too). */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="table"] tbody :is(th, td),
+  [data-element="table"] thead th > button {
+    transition: none !important;
+  }
+}
+
+/* A narrow box (a phone): the cells close up, so more of the table shows before it scrolls. */
+@container (max-width: 30rem) {
+  [data-element="table"] table {
+    font-size: 0.875em;
+  }
+  [data-element="table"] :is(th, td) {
+    padding-inline: calc(var(--table-pad-inline) * 0.55);
+  }
+  [data-element="table"] :is(th, td):first-child {
+    padding-inline-start: var(--table-edge);
+  }
+  [data-element="table"] :is(th, td):last-child {
+    padding-inline-end: var(--table-edge);
+  }
+}
+
+/* Timeline item. One entry of a timeline, hung on a spine: a vertical line of the look's line color on the reading
+   edge, running the full height of the entry, so entries placed one under another (each in the li of a project's own
+   ordered list) join into one line. Where the entry starts, a tick crosses the spine, the way a ruler marks a
+   reading; it is a short bar, never a dot or a ring, so it does not read as a control.
+   data-state: done, a tick of the ink; current, a longer and thicker tick of the action color, with the title in the
+   full ink; upcoming, a short tick of the line color, the spine dashed from it, and the title in the quieter ink.
+   The status word says the state for assistive tech (off screen, still read), so nothing rests on the mark.
+   The time leads in the look's label tracking and numerals, then the title, then the detail at the look's measure.
+   Sizes s, m, l set the text and the room between entries. */
+[data-element="timeline-item"] {
+  --tl-gutter: calc(var(--lz-space) * 1.75);
+  --tl-spine: max(1px, var(--lz-border-w));
+  --tl-tick: calc(var(--lz-space) * 0.9);
+  --tl-tick-h: calc(max(1px, var(--lz-border-w)) * 2);
+  --tl-mark: var(--lz-ink);
+  position: relative;
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.3);
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--tl-gutter)));
+  margin: 0;
+  padding-block-end: calc(var(--lz-space) * 1.5);
+  padding-inline-start: var(--tl-gutter);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+[data-element="timeline-item"][data-size="s"] {
+  --tl-gutter: calc(var(--lz-space) * 1.4);
+  font-size: 0.875rem;
+}
+[data-element="timeline-item"][data-size="l"] {
+  --tl-gutter: calc(var(--lz-space) * 2.1);
+  font-size: 1.125rem;
+}
+[data-element="timeline-item"] p {
+  margin: 0;
+}
+/* The spine. */
+[data-element="timeline-item"][data-form="spine"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--tl-tick) / 2 - var(--tl-spine) / 2);
+  inline-size: var(--tl-spine);
+  background-color: var(--lz-line);
+}
+/* The tick, level with the middle of the time's line. */
+[data-element="timeline-item"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(0.875em * 1.45 / 2 - var(--tl-tick-h) / 2);
+  inset-inline-start: 0;
+  inline-size: var(--tl-tick);
+  block-size: var(--tl-tick-h);
+  background-color: var(--tl-mark);
+}
+[data-element="timeline-item"][data-state="current"] {
+  --tl-mark: var(--lz-action);
+  --tl-tick-h: calc(max(1px, var(--lz-border-w)) * 4);
+}
+[data-element="timeline-item"][data-state="current"]::after {
+  inline-size: calc(var(--tl-tick) * 1.35);
+}
+[data-element="timeline-item"][data-state="upcoming"] {
+  --tl-mark: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="timeline-item"][data-state="upcoming"]::before {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(to bottom, var(--lz-line) 0 0.3em, transparent 0.3em 0.6em);
+}
+[data-element="timeline-item"] > [data-part="when"] {
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  line-height: 1.45;
+}
+/* The state in a word, for assistive tech only: off screen, still read (never visibility hidden). */
+[data-element="timeline-item"] [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-element="timeline-item"] > [data-part="title"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-element="timeline-item"][data-state="upcoming"] > [data-part="title"] {
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+}
+[data-element="timeline-item"] > [data-part="detail"] {
+  max-inline-size: var(--lz-measure);
+  color: color-mix(in oklab, var(--lz-ink) 84%, var(--lz-paper));
+  font-size: 0.9375em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Tree. A catalogue drawer read from the top: branches in the heavier weight with a small chevron that turns down
+   when they open, items in the reading weight. Each open branch drops a guide of the look's line under its chevron,
+   and a short tick runs from the guide to every child, so the depth reads as a drawing of the structure and not as
+   indentation alone. The chosen item (aria-selected) carries a short thick bar of the ink on its reading edge and the
+   second surface step, the family's way of saying "this one"; the pointer gives a row the first step and a press the
+   next with the look's pressed highlight; focus is the action-color ring round the row.
+   With no script every branch shows open and nothing can be closed, so the tree reads as a nested list. Sizes s, m,
+   l set the text; a row is never under 24 px high. */
+[data-element="tree"] {
+  --tree-chev: 1em;
+  --tree-gap: 0.4em;
+  --tree-pad: 0.4em;
+  --tree-edge: calc(max(1px, var(--lz-border-w)) * 3);
+  --tree-guide: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  inline-size: min(100%, 22rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+[data-element="tree"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="tree"][data-size="l"] {
+  font-size: 1.125rem;
+}
+[data-element="tree"] :is([data-part="tree"], [data-part="group"]) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="tree"][data-form="guides"] [data-part="group"] {
+  margin-inline-start: calc(var(--tree-edge) + var(--tree-pad) + var(--tree-chev) / 2);
+  padding-inline-start: calc(var(--tree-chev) / 2 + var(--tree-gap));
+  border-inline-start: var(--tree-guide) solid var(--lz-line);
+}
+[data-element="tree"] [data-part="group"][hidden] {
+  display: none;
+}
+[data-element="tree"] [data-part="item"] {
+  outline: none;
+}
+[data-element="tree"] [data-part="row"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  column-gap: var(--tree-gap);
+  box-sizing: border-box;
+  min-block-size: max(1.5rem, calc(var(--lz-control-h) * 0.72));
+  padding-block: calc(var(--lz-space) * 0.2);
+  padding-inline: calc(var(--tree-edge) + var(--tree-pad)) calc(var(--tree-pad) * 1.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  cursor: default;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Items with no chevron keep their label in line with the branches' labels. */
+[data-element="tree"] [data-part="item"]:not(:has(> [data-part="group"])) > [data-part="row"] {
+  padding-inline-start: calc(var(--tree-edge) + var(--tree-pad) + var(--tree-chev) + var(--tree-gap));
+}
+/* The tick from the guide to a child. */
+[data-element="tree"] [data-part="group"] > [data-part="item"] > [data-part="row"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 100%;
+  inline-size: calc(var(--tree-chev) / 2 + var(--tree-gap) * 0.6);
+  block-size: var(--tree-guide);
+  background-color: var(--lz-line);
+}
+[data-element="tree"] [data-part="item"]:has(> [data-part="group"]) > [data-part="row"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="tree"] [data-part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="tree"] [data-part="chevron"] {
+  flex: none;
+  inline-size: var(--tree-chev);
+  block-size: var(--tree-chev);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tree"] [data-part="item"]:not([aria-expanded="false"]) > [data-part="row"] > [data-part="chevron"] {
+  rotate: 0.25turn;
+}
+[data-element="tree"]:dir(rtl) [data-part="chevron"] {
+  scale: -1 1;
+}
+[data-element="tree"]:dir(rtl) [data-part="item"]:not([aria-expanded="false"]) > [data-part="row"] > [data-part="chevron"] {
+  rotate: -0.25turn;
+}
+
+/* States: the pointer, a press, the chosen item, focus. */
+[data-element="tree"] [data-part="row"]:hover {
+  background-color: var(--lz-surface-1);
+}
+[data-element="tree"] [data-part="row"]:active {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="tree"] [aria-selected="true"] > [data-part="row"] {
+  background-color: var(--lz-surface-2);
+}
+/* The rule of the chosen item: a straight bar on the reading edge inside the row, whatever the corners. */
+[data-element="tree"] [aria-selected="true"] > [data-part="row"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.3em;
+  inset-inline-start: calc(var(--tree-pad) * 0.4);
+  inline-size: var(--tree-edge);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: var(--lz-ink);
+}
+[data-element="tree"] [aria-selected="true"] > [data-part="row"]:hover {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tree"] [data-part="item"]:focus-visible > [data-part="row"] {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The cut look where corner-shape is missing: rows are squared (a clip would cut the rule and the ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tree"] [data-part="row"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the chevron turns and the rows change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="tree"] [data-part="row"],
+  [data-element="tree"] [data-part="chevron"] {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="fixture-family">
+<h1 class="fixture-title">Data</h1>
+<dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>Bike</dt><dd>Steel tourer, 2019, 56 cm frame</dd></div><div data-part="pair"><dt>Service</dt><dd>Brake service with new disc pads</dd></div><div data-part="pair"><dt>Drop-off</dt><dd>Tuesday 8 December, before 10 am</dd></div><div data-part="pair"><dt>Ready</dt><dd>The same day, after 4 pm. We text you when it is.</dd></div><div data-part="pair"><dt>Quote</dt><dd>$48, pads extra</dd></div></dl>
+<div data-element="filter-list" data-form="list" data-size="m" data-count="{n} of {total} parts"><div data-part="field" hidden><label data-part="label" for="parts-filter">Filter parts</label><span data-part="box"><svg data-part="glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input data-part="input" id="parts-filter" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder=" " aria-controls="parts-filter-list"></span></div><p data-part="count">All 8 parts</p><p data-part="status" role="status"></p><ul data-part="list" id="parts-filter-list"><li data-part="item"><span data-part="name">Brake pads, disc</span><span data-part="detail">$34</span></li><li data-part="item"><span data-part="name">Brake pads, rim</span><span data-part="detail">$22</span></li><li data-part="item"><span data-part="name">Brake cable</span><span data-part="detail">$9</span></li><li data-part="item"><span data-part="name">Chain, 12-speed</span><span data-part="detail">$48</span></li><li data-part="item"><span data-part="name">Inner tube, 700c</span><span data-part="detail">$8</span></li><li data-part="item"><span data-part="name">Tubeless sealant</span><span data-part="detail">$14</span></li><li data-part="item"><span data-part="name">Café racer bar tape</span><span data-part="detail">$19</span></li><li data-part="item"><span data-part="name">Saddle, touring</span><span data-part="detail">$55</span></li></ul><p data-part="empty" hidden>No part matches. Clear the field to see every part.</p></div>
+<div data-element="ring-stat" data-form="dial" data-size="m" role="group" aria-labelledby="on-time-repairs" style="--share: calc(46 / 50)"><div data-part="dial"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle data-part="ring-track" cx="24" cy="24" r="20" pathLength="1"/><circle data-part="ring-ticks" cx="24" cy="24" r="23.25" pathLength="1"/><circle data-part="ring-fill" cx="24" cy="24" r="20" pathLength="1"/></svg><p data-part="value"><span data-part="number">92</span><span data-part="unit">%</span></p></div><div data-part="text"><p data-part="label" id="on-time-repairs">Repairs ready on the promised day</p><p data-part="detail">46 of 50 bikes this month, three more than in November.</p></div></div>
+<div data-element="sparkline" data-form="line" data-size="m" role="group" aria-labelledby="bookings-week"><p data-part="label" id="bookings-week">Bookings this week</p><div data-part="reading"><p data-part="value"><span data-part="number">38</span> <span data-part="unit">bookings</span></p><span data-part="chart" style="--end-x: 100; --end-y: 9"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon data-part="area" points="0,32 0,22 16.7,24 33.3,17 50,19 66.7,12 83.3,4 100,9 100,32"/><polyline data-part="line" points="0,22 16.7,24 33.3,17 50,19 66.7,12 83.3,4 100,9"/></svg><span data-part="end"></span></span></div><p data-part="summary">Up from 29 last week. Saturday was the busiest day, with 9.</p></div>
+<div data-element="table" data-form="sort" data-size="m" data-sort-rising="ascending" data-sort-falling="descending" data-sort-status="Sorted by {column}, {order}"><div data-part="scroll" role="region" aria-labelledby="repairs-booked"><table><caption data-sort-note="Column heads are buttons: choose one to sort by it, again to reverse."><span id="repairs-booked">Repairs booked this month</span></caption><thead><tr><th scope="col" data-sort aria-sort="none">Bike</th><th scope="col" data-sort aria-sort="none">Service</th><th scope="col" data-sort aria-sort="descending">Booked</th><th scope="col" data-sort aria-sort="none" data-type="number">Price</th></tr></thead><tbody><tr><th scope="row">Cargo bike</th><td>Full service</td><td data-value="2026-12-10"><time datetime="2026-12-10">10 Dec</time></td><td data-type="number" data-value="140">$140</td></tr><tr><th scope="row">Gravel bike</th><td>Tune-up</td><td data-value="2026-12-09"><time datetime="2026-12-09">9 Dec</time></td><td data-type="number" data-value="65">$65</td></tr><tr><th scope="row">Steel tourer</th><td>Brake service</td><td data-value="2026-12-08"><time datetime="2026-12-08">8 Dec</time></td><td data-type="number" data-value="48">$48</td></tr><tr><th scope="row">Road bike</th><td>Wheel true</td><td data-value="2026-12-04"><time datetime="2026-12-04">4 Dec</time></td><td data-type="number" data-value="30">$30</td></tr><tr><th scope="row">Kids' bike</th><td>Chain and gears</td><td data-value="2026-12-03"><time datetime="2026-12-03">3 Dec</time></td><td data-type="number" data-value="35">$35</td></tr><tr><th scope="row">Folding bike</th><td>Puncture repair</td><td data-value="2026-12-02"><time datetime="2026-12-02">2 Dec</time></td><td data-type="number" data-value="15">$15</td></tr></tbody></table></div></div>
+<div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">Done:</span> <time datetime="2026-12-08T09:40">8 Dec, 9:40</time></p><p data-part="title">Brakes bled and new pads fitted</p><p data-part="detail">Front and rear. The lever now bites at half its travel, and we rode the bike round the yard twice to bed the pads in.</p></div>
+<div data-element="tree" data-form="guides" data-size="m"><ul data-part="tree" aria-label="Parts we stock"><li data-part="item"><span data-part="row"><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5L10.5 8L6 12.5"/></svg><span data-part="label">Brakes</span></span><ul data-part="group"><li data-part="item"><span data-part="row"><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5L10.5 8L6 12.5"/></svg><span data-part="label">Disc brakes</span></span><ul data-part="group"><li data-part="item" data-chosen><span data-part="row"><span data-part="label">Disc pads</span></span></li><li data-part="item"><span data-part="row"><span data-part="label">Rotors</span></span></li><li data-part="item"><span data-part="row"><span data-part="label">Hoses and fluid</span></span></li></ul></li><li data-part="item" data-closed><span data-part="row"><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5L10.5 8L6 12.5"/></svg><span data-part="label">Rim brakes</span></span><ul data-part="group"><li data-part="item"><span data-part="row"><span data-part="label">Rim pads</span></span></li><li data-part="item"><span data-part="row"><span data-part="label">Brake cables</span></span></li></ul></li></ul></li><li data-part="item" data-closed><span data-part="row"><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5L10.5 8L6 12.5"/></svg><span data-part="label">Drivetrain</span></span><ul data-part="group"><li data-part="item"><span data-part="row"><span data-part="label">Chains</span></span></li><li data-part="item"><span data-part="row"><span data-part="label">Cassettes</span></span></li><li data-part="item"><span data-part="row"><span data-part="label">Chainrings</span></span></li></ul></li><li data-part="item" data-closed><span data-part="row"><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5L10.5 8L6 12.5"/></svg><span data-part="label">Wheels and tyres</span></span><ul data-part="group"><li data-part="item"><span data-part="row"><span data-part="label">Inner tubes</span></span></li><li data-part="item"><span data-part="row"><span data-part="label">Tyres</span></span></li></ul></li><li data-part="item"><span data-part="row"><span data-part="label">Lights and locks</span></span></li></ul></div>
+</main>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// Filter list: a list a person narrows by typing. The script shows the field (the markup keeps it hidden, since with
+// no script it could not filter and the whole list shows); each input hides the items that do not hold every word
+// typed, read from the item's visible text with case and accents folded (so "cafe" finds "Café" and "RACÉR" finds
+// "racer"). The count line says at once how many show, from the root's data-count ({n} the items shown, {total} all
+// of them); with the field empty it goes back to the words the markup gave it. A polite status line says the same a
+// moment after the last key, so a screen reader hears the count once rather than for every letter; with no match it
+// says the empty line's words, and the root carries data-state="empty" while the empty line shows.
+// Escape in a field that holds text clears it and keeps the focus there; in an empty field it is left to the page.
+// The words found are marked through the CSS highlight API (the "lz-filter" highlight) where the browser has it.
+// An item that comes back fades in over --lz-dur-1 with --lz-ease-out; under reduced motion or the still look it is
+// whole at once.
+{
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (matchMedia(REDUCE).matches || document.documentElement.getAttribute("data-lz-motion") === "still");
+  const ms = (el, name) => {
+    const m = /^(-?[\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+  };
+  const curve = (el, name) => getComputedStyle(el).getPropertyValue(name).trim() || "ease-out";
+  const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  // How long the status waits after the last key before it says the count (our claim: long enough not to read each
+  // letter's count, short enough to follow the typing).
+  const SETTLE = 400;
+  const marks = typeof Highlight === "function" && typeof CSS !== "undefined" && CSS.highlights ? new Highlight() : null;
+  if (marks && !CSS.highlights.has("lz-filter")) CSS.highlights.set("lz-filter", marks);
+  const shared = marks ? CSS.highlights.get("lz-filter") : null;
+
+  // The text nodes of an item, each with its folded text and, per folded character, where it starts and ends in the
+  // node's own text, so a word found in the folded text maps back to a range of what shows.
+  const read = (li) => {
+    const nodes = [];
+    const walk = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      let folded = "";
+      const from = [];
+      const to = [];
+      let i = 0;
+      for (const ch of node.data) {
+        const f = fold(ch);
+        for (let k = 0; k < f.length; k += 1) {
+          from.push(i);
+          to.push(i + ch.length);
+        }
+        folded += f;
+        i += ch.length;
+      }
+      nodes.push({ node, folded, from, to });
+    }
+    return { li, nodes, text: nodes.map((n) => n.folded).join(" ") };
+  };
+
+  for (const root of document.querySelectorAll('[data-element="filter-list"]:not([data-lz-ready])')) {
+    const field = root.querySelector(':scope > [data-part="field"]');
+    const input = field?.querySelector('input[data-part="input"]');
+    const list = root.querySelector(':scope > [data-part="list"]');
+    if (!input || !list) continue;
+    const count = root.querySelector(':scope > [data-part="count"]');
+    const status = root.querySelector(':scope > [data-part="status"]');
+    const empty = root.querySelector(':scope > [data-part="empty"]');
+    const items = [...list.children].filter((el) => el.tagName === "LI").map(read);
+    const all = count?.textContent ?? "";
+    let ranges = [];
+    let timer = 0;
+
+    const apply = () => {
+      const words = fold(input.value).split(/\s+/).filter(Boolean);
+      for (const r of ranges) shared?.delete(r);
+      ranges = [];
+      let n = 0;
+      for (const item of items) {
+        const hit = words.every((w) => item.text.includes(w));
+        if (hit) n += 1;
+        if (hit && item.li.hidden && !still()) {
+          item.li.animate({ opacity: [0, 1] }, { duration: ms(root, "--lz-dur-1"), easing: curve(root, "--lz-ease-out") });
+        }
+        item.li.hidden = !hit;
+        if (!hit || !shared) continue;
+        for (const { node, folded, from, to } of item.nodes) {
+          for (const w of words) {
+            for (let at = folded.indexOf(w); at !== -1; at = folded.indexOf(w, at + w.length)) {
+              const r = new Range();
+              r.setStart(node, from[at]);
+              r.setEnd(node, to[at + w.length - 1]);
+              ranges.push(r);
+              shared.add(r);
+            }
+          }
+        }
+      }
+      const none = n === 0;
+      if (empty) empty.hidden = !none;
+      if (none) root.setAttribute("data-state", "empty");
+      else root.removeAttribute("data-state");
+      const said = words.length === 0 ? all : (root.dataset.count ?? "").replace(/\{(n|total)\}/g, (m, k) => String(k === "n" ? n : items.length));
+      if (count) count.textContent = said;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (status) status.textContent = none && empty ? empty.textContent : said;
+      }, SETTLE);
+    };
+
+    input.addEventListener("input", apply);
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || e.isComposing || input.value === "") return;
+      e.preventDefault();
+      input.value = "";
+      apply();
+    });
+    field.hidden = false;
+    if (input.value !== "") apply();
+    root.setAttribute("data-lz-ready", "");
+  }
+}
+</script>
+<script>
+// Table: the sortable table of the WAI-ARIA practices. Each column head marked data-sort gets a button holding its
+// words and a sort mark; a click (or Enter or Space on the focused button) orders the rows by that column, rising the
+// first time and reversing on each choice after. The head that orders the rows carries aria-sort (ascending or
+// descending) and no other head does (a head the markup marks aria-sort="none" loses it); the cells of that column get
+// data-sorted, which the CSS reads. The button of that head ends its name with the order's word (the root's
+// data-sort-rising or data-sort-falling, in a part read only by assistive tech), and after each sort a polite status
+// line in the root says what happened, from the root's data-sort-status ({column} and {order} filled in).
+// A cell sorts by its data-value when it has one (an ISO date, a plain amount), otherwise by its words; two numbers
+// compare as numbers, words by the page's language with digits read as numbers. Rows that tie keep their order.
+// The rows slide from where they were to where they land, timed by --lz-dur-2 and --lz-ease-in-out (the runtime's
+// flip would lift them into a view transition, drawn above the scrolling box's clip); under reduced motion or the
+// still look they land at once and the body fades back from half opacity over --lz-dur-1. While they slide the root
+// carries data-moving and the rows that rise carry data-front: the CSS makes the cells opaque and lifts those rows,
+// so a row in front hides the one it passes.
+// The caption's data-sort-note is read out after the caption once the heads are buttons. With no script the heads
+// stay words and the rows keep the order the markup gives them.
+// The plain form is a table that only shows, and add writes no script for it; on a page that loads this script for
+// another table, the script leaves it as the markup gives it (no buttons, no status, no note). Its box is a tab stop
+// in the markup, so a keyboard reaches what it scrolls with no script at all.
+// The scrolling box of the other forms is a named region; it stays in the tab order only while it has something to
+// scroll. Its --table-top says how much of the caption shows at its top, so the fade of a cut-off end starts below
+// the caption.
+{
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (matchMedia(REDUCE).matches || document.documentElement.getAttribute("data-lz-motion") === "still");
+  const ms = (el, name) => {
+    const m = /^(-?[\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+  };
+  const curve = (el, name) => getComputedStyle(el).getPropertyValue(name).trim() || "ease-in-out";
+  const NS = "http://www.w3.org/2000/svg";
+
+  // The region is a tab stop only while it scrolls, so a keyboard can reach the rows out of view. data-more on the
+  // root names the inline end (start, end or both) with columns out of view, and the CSS fades that end. Every table
+  // gets it, sortable or not.
+  const fit = (root, table) => {
+    const scroll = root.querySelector(':scope > [data-part="scroll"]');
+    if (!scroll) return;
+    const reach = () => {
+      const scrolls = scroll.scrollWidth > scroll.clientWidth + 1 || scroll.scrollHeight > scroll.clientHeight + 1;
+      if (scrolls) scroll.tabIndex = 0;
+      else scroll.removeAttribute("tabindex");
+      const left = Math.abs(scroll.scrollLeft);
+      const ends = [];
+      if (left > 1) ends.push("start");
+      if (left + scroll.clientWidth < scroll.scrollWidth - 1) ends.push("end");
+      root.setAttribute("data-more", ends.join(" "));
+      scroll.style.setProperty("--table-top", `${Math.max(0, (table.caption?.offsetHeight ?? 0) - scroll.scrollTop)}px`);
+    };
+    scroll.addEventListener("scroll", reach, { passive: true });
+    new ResizeObserver(reach).observe(scroll);
+    new ResizeObserver(reach).observe(table);
+    reach();
+  };
+
+  for (const root of document.querySelectorAll('[data-element="table"]')) {
+    if (root.hasAttribute("data-lz-ready") || root.dataset.form === "plain") continue;
+    const table = root.querySelector("table");
+    const body = table?.tBodies[0];
+    const heads = table ? [...table.querySelectorAll("thead th[data-sort]")] : [];
+    if (!table) continue;
+    if (!body || heads.length === 0) {
+      fit(root, table);
+      root.setAttribute("data-lz-ready", "");
+      continue;
+    }
+    const collator = new Intl.Collator(document.documentElement.lang || undefined, { numeric: true, sensitivity: "base" });
+    const key = (cell) => (cell?.dataset.value ?? cell?.textContent ?? "").trim();
+    const compare = (a, b) => {
+      const x = Number(a);
+      const y = Number(b);
+      return a !== "" && b !== "" && Number.isFinite(x) && Number.isFinite(y) ? x - y : collator.compare(a, b);
+    };
+
+    const sorted = (h) => /^(ascending|descending)$/.test(h.getAttribute("aria-sort") ?? "");
+    for (const h of heads) if (!sorted(h)) h.removeAttribute("aria-sort");
+    const word = (dir) => root.dataset[dir === "ascending" ? "sortRising" : "sortFalling"] ?? "";
+    const status = document.createElement("p");
+    status.setAttribute("data-part", "sort-status");
+    status.setAttribute("role", "status");
+    root.append(status);
+
+    const caption = table.caption;
+    if (caption?.dataset.sortNote) {
+      const note = document.createElement("span");
+      note.setAttribute("data-part", "sort-note");
+      note.textContent = ` ${caption.dataset.sortNote}`;
+      caption.append(note);
+    }
+
+    const mark = () => {
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("data-part", "sort-mark");
+      svg.setAttribute("viewBox", "0 0 12 16");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      for (const [part, d] of [["rise", "M3 6.5L6 3.5L9 6.5"], ["fall", "M3 9.5L6 12.5L9 9.5"]]) {
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("data-part", part);
+        p.setAttribute("d", d);
+        svg.append(p);
+      }
+      return svg;
+    };
+
+    // Puts the order's word in the button of the ordering head, and marks the cells of its column for the CSS to tint.
+    const markColumn = () => {
+      for (const h of heads) {
+        const state = h.querySelector('[data-part="sort-state"]');
+        const w = sorted(h) ? word(h.getAttribute("aria-sort")) : "";
+        if (state) state.textContent = w ? ` ${w}` : "";
+      }
+      const on = heads.find(sorted);
+      for (const row of table.rows) {
+        for (const cell of row.cells) cell.toggleAttribute("data-sorted", !!on && cell.cellIndex === on.cellIndex);
+      }
+    };
+
+    const order = (th, dir) => {
+      const i = th.cellIndex;
+      const rows = [...body.rows].map((row, n) => ({ row, n, k: key(row.cells[i]) }));
+      rows.sort((a, b) => (dir === "ascending" ? 1 : -1) * compare(a.k, b.k) || a.n - b.n);
+      return rows.map((r) => r.row);
+    };
+
+    let moving = 0;
+    const sort = (th) => {
+      const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      const before = new Map([...body.rows].map((r) => [r, r.getBoundingClientRect().top]));
+      for (const r of body.rows) for (const a of r.getAnimations()) if (a.id === "lz-sort") a.cancel();
+      for (const h of heads) if (h !== th) h.removeAttribute("aria-sort");
+      th.setAttribute("aria-sort", dir);
+      body.append(...order(th, dir));
+      markColumn();
+      const column = (th.querySelector('[data-part="head-label"]')?.textContent ?? "").trim();
+      status.textContent = (root.dataset.sortStatus ?? "").replace(/\{(column|order)\}/g, (m, k) => (k === "column" ? column : word(dir)));
+      if (still()) {
+        const a = body.animate?.({ opacity: [0.5, 1] }, { duration: ms(root, "--lz-dur-1"), easing: curve(root, "--lz-ease-out") });
+        if (a) a.id = "lz-sort";
+        return;
+      }
+      const duration = ms(root, "--lz-dur-2");
+      if (duration === 0) return;
+      const easing = curve(root, "--lz-ease-in-out");
+      const moves = [];
+      for (const r of body.rows) {
+        const dy = before.get(r) - r.getBoundingClientRect().top;
+        r.toggleAttribute("data-front", dy > 0);
+        if (Math.abs(dy) < 0.5) continue;
+        const a = r.animate({ translate: [`0 ${dy}px`, "0 0"] }, { duration, easing });
+        a.id = "lz-sort";
+        moves.push(a.finished.catch(() => {}));
+      }
+      // While rows pass over each other their cells are opaque, so the one in front hides the one behind.
+      const run = ++moving;
+      root.setAttribute("data-moving", "");
+      Promise.all(moves).then(() => {
+        if (run !== moving) return;
+        root.removeAttribute("data-moving");
+        for (const r of body.rows) r.removeAttribute("data-front");
+      });
+    };
+
+    for (const th of heads) {
+      const button = document.createElement("button");
+      button.type = "button";
+      const label = document.createElement("span");
+      label.setAttribute("data-part", "head-label");
+      label.append(...th.childNodes);
+      const state = document.createElement("span");
+      state.setAttribute("data-part", "sort-state");
+      button.append(label, state, mark());
+      th.append(button);
+      button.addEventListener("click", () => sort(th));
+    }
+    markColumn();
+
+    fit(root, table);
+    root.setAttribute("data-lz-ready", "");
+  }
+}
+</script>
+<script>
+// Tree: the tree view of the WAI-ARIA practices, single select, selection apart from focus. One item is in the tab
+// order (the chosen one, or the first); the keys move among the items that show:
+//   Down and Up: the next and the previous item that shows, opening and closing nothing.
+//   Right: on a closed branch opens it; on an open branch goes to its first child; on an item does nothing.
+//   Left: on an open branch closes it; elsewhere goes to the parent branch.
+//   Home and End: the first and the last item that shows.
+//   Enter and Space: choose the item (aria-selected="true", on it alone); on a branch also open or close it.
+//   * opens every branch beside the one in focus; a letter goes to the next item that starts with it.
+// Right and Left swap in a right-to-left page. A click chooses the item, and opens or closes a branch.
+// The markup is plain nested lists (data-part tree, group and item; an item holding a group is a branch); the script
+// gives them the roles tree, group and treeitem, aria-expanded on each branch and the roving tabindex. A branch
+// marked data-closed starts closed; the item marked data-chosen is the chosen one (aria-selected="true"). With no
+// script every branch shows open and the tree reads as a nested list. Closing a branch that holds the tab stop gives
+// the stop to the branch. The chevron turns over --lz-dur-1 in
+// the CSS; the group of a branch that opens fades in over --lz-dur-1, and under reduced motion or the still look it
+// shows at once.
+{
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (matchMedia(REDUCE).matches || document.documentElement.getAttribute("data-lz-motion") === "still");
+  const ms = (el, name) => {
+    const m = /^(-?[\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+  };
+
+  for (const root of document.querySelectorAll('[data-element="tree"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    const tree = root.querySelector('[data-part="tree"]');
+    if (!tree) continue;
+    const all = [...tree.querySelectorAll('[data-part="item"]')];
+    if (all.length === 0) continue;
+    tree.setAttribute("role", "tree");
+    for (const g of tree.querySelectorAll('[data-part="group"]')) g.setAttribute("role", "group");
+    for (const item of all) {
+      item.setAttribute("role", "treeitem");
+      if (item.querySelector(':scope > [data-part="group"]')) item.setAttribute("aria-expanded", "true");
+      if (item.hasAttribute("data-chosen")) item.setAttribute("aria-selected", "true");
+    }
+    const group = (item) => item.querySelector(':scope > [role="group"]');
+    const branch = (item) => item.hasAttribute("aria-expanded");
+    const open = (item) => item.getAttribute("aria-expanded") === "true";
+    const parent = (item) => item.parentElement?.closest('[role="treeitem"]');
+    const label = (item) => (item.querySelector(':scope > [data-part="row"] [data-part="label"]')?.textContent ?? "").trim().toLowerCase();
+    // An item shows when every branch above it is open.
+    const shows = (item) => {
+      for (let p = parent(item); p; p = parent(p)) if (!open(p)) return false;
+      return true;
+    };
+    const visible = () => all.filter(shows);
+
+    const setOpen = (item, on, animate) => {
+      if (!branch(item) || open(item) === on) return;
+      item.setAttribute("aria-expanded", String(on));
+      const g = group(item);
+      if (g) g.hidden = !on;
+      if (on && animate && g && !still()) {
+        g.animate?.({ opacity: [0, 1] }, { duration: ms(root, "--lz-dur-1"), easing: getComputedStyle(root).getPropertyValue("--lz-ease-out").trim() || "ease-out" });
+      }
+      // The tab stop never stays inside a closed branch.
+      const stop = all.find((i) => i.tabIndex === 0);
+      if (!on && stop && !shows(stop)) setStop(item);
+    };
+    const setStop = (item) => {
+      for (const i of all) i.tabIndex = i === item ? 0 : -1;
+    };
+    const go = (item) => {
+      if (!item) return;
+      setStop(item);
+      item.focus();
+    };
+    const choose = (item) => {
+      for (const i of all) if (i !== item) i.removeAttribute("aria-selected");
+      item.setAttribute("aria-selected", "true");
+    };
+
+    for (const item of all) {
+      if (branch(item) && item.hasAttribute("data-closed")) setOpen(item, false, false);
+    }
+    const chosen = all.find((i) => i.getAttribute("aria-selected") === "true" && shows(i));
+    setStop(chosen ?? visible()[0]);
+
+    tree.addEventListener("click", (e) => {
+      const row = e.target.closest('[data-part="row"]');
+      const item = row?.parentElement;
+      if (!item || item.getAttribute("role") !== "treeitem" || !tree.contains(item)) return;
+      choose(item);
+      if (branch(item)) setOpen(item, !open(item), true);
+      go(item);
+    });
+
+    tree.addEventListener("keydown", (e) => {
+      const item = e.target.closest('[role="treeitem"]');
+      if (!item || e.altKey || e.ctrlKey || e.metaKey) return;
+      const shown = visible();
+      const at = shown.indexOf(item);
+      const rtl = getComputedStyle(root).direction === "rtl";
+      let key = e.key;
+      if (rtl && key === "ArrowRight") key = "ArrowLeft";
+      else if (rtl && key === "ArrowLeft") key = "ArrowRight";
+      if (key === "ArrowDown") go(shown[at + 1]);
+      else if (key === "ArrowUp") go(shown[at - 1]);
+      else if (key === "Home") go(shown[0]);
+      else if (key === "End") go(shown[shown.length - 1]);
+      else if (key === "ArrowRight") {
+        if (branch(item) && !open(item)) setOpen(item, true, true);
+        else if (branch(item)) go(group(item)?.querySelector(':scope > [role="treeitem"]'));
+      } else if (key === "ArrowLeft") {
+        if (branch(item) && open(item)) setOpen(item, false, true);
+        else go(parent(item));
+      } else if (key === "Enter" || key === " ") {
+        choose(item);
+        if (branch(item)) setOpen(item, !open(item), true);
+      } else if (key === "*") {
+        const siblings = item.parentElement ? [...item.parentElement.children] : [];
+        for (const s of siblings) setOpen(s, true, true);
+      } else if (key.length === 1 && /\S/.test(key)) {
+        const ch = key.toLowerCase();
+        const next = [...shown.slice(at + 1), ...shown.slice(0, at)].find((i) => label(i).startsWith(ch));
+        if (next) go(next);
+      } else return;
+      e.preventDefault();
+    });
+    root.setAttribute("data-lz-ready", "");
+  }
+}
+</script>
+</body>
+</html>

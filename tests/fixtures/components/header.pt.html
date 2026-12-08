@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header, pt-BR</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Header</h1>
+<section data-piece="header" class="header">
+<style>
+section[data-piece="header"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="header"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="header"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/* Skip link. The first stop on the page, out of sight above the top edge until it takes focus; then it drops in at
+   the top corner of the screen as a solid tab in the action color with a downward stroke, so it never reads as a
+   stray link, and it stays there while it has focus (WCAG 1.4.13: it leaves only when focus does). Taken, the browser
+   moves to the main content and the next Tab goes on from there; no script is needed. Under reduced motion it does
+   not travel: it fades in where it stands. */
+[data-element="skip-link"] {
+  position: fixed;
+  inset-block-start: var(--lz-space);
+  inset-inline-start: var(--lz-space);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline: calc(var(--lz-space) * 0.875) calc(var(--lz-space) * 1.125);
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-action), var(--lz-ink) 35%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  box-shadow: var(--lz-elev-2);
+  color: var(--lz-action-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  translate: 0 calc(-100% - var(--lz-space) * 2);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="skip-link"][data-form="on-focus"]:focus {
+  translate: none;
+}
+[data-element="skip-link"] > svg {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="skip-link"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="skip-link"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="skip-link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-ink);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="skip-link"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: no travel. Out of sight at rest, it fades in over the shortest duration where it stands. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="skip-link"] {
+    opacity: 0;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out) !important;
+  }
+  [data-element="skip-link"]:focus {
+    opacity: 1;
+  }
+}
+
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/* Button. The height is the control height of the look (s and l step from it), the corner is the small radius with
+   the corner shape of the look, the label takes the label tracking, case and numerals of the type axis.
+   A press is quick (--lz-dur-1, ease-out) and the release springs back (--lz-dur-2, ease-spring); the label travels
+   down, the box never scales. Loading is aria-busy="true": the label keeps its width and a busy mark turns. */
+[data-element="button"] {
+  --button-h: var(--lz-control-h);
+  --button-travel: var(--lz-border-w);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-areas: "stack";
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--button-h);
+  min-inline-size: calc(var(--button-h) * 2);
+  margin: 0;
+  padding-inline: calc(var(--button-h) * 0.5);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: transparent;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-decoration: none;
+  max-inline-size: 100%;
+  padding-block: calc(var(--button-h) * 0.14);
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"] > [data-part="label"] {
+  grid-area: stack;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="button"] > [data-part="busy"] {
+  grid-area: stack;
+  display: none;
+  box-sizing: border-box;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border: max(2px, var(--lz-border-w)) solid color-mix(in oklab, currentColor 28%, transparent);
+  border-block-start-color: currentColor;
+  border-inline-end-color: currentColor;
+  border-radius: var(--lz-radius-s);
+  corner-shape: var(--lz-corner);
+  /* linear on purpose: a turn that never ends must keep one constant speed, or it pulses at each lap. Every other
+     motion of the kit eases (--lz-ease-*); do not copy linear for a move that starts and stops. */
+  animation: lz-button-turn calc(var(--lz-dur-3) * 2) linear infinite;
+}
+@keyframes lz-button-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+/* Still (reduced motion, or the still motion of the look): a mark that stands still must not look like a control,
+   so it becomes three dots in a row on every shape (an outlined square would read as an empty checkbox). */
+:root[data-lz-motion="still"] [data-element="button"] > [data-part="busy"] {
+  inline-size: 1.375em;
+  block-size: 0.375em;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+  animation: none;
+}
+
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="button"][data-size="s"] {
+  --button-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="button"][data-size="l"] {
+  --button-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* Pressed: the label travels by the depth of the control. */
+[data-element="button"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: 0 var(--button-travel);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+
+/* Focus: a ring in the action color with a gap of the ground, following the corner. */
+[data-element="button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* solid: the action color. */
+[data-element="button"][data-form="solid"] {
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="button"][data-form="solid"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+  box-shadow: var(--lz-elev-2);
+}
+/* Pressed is a full step past hover (the flat looks have no inset shadow to tell them apart). */
+[data-element="button"][data-form="solid"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* soft: a tint of the action, the label in the action pulled toward the ink so it reads on both grounds. */
+[data-element="button"][data-form="soft"] {
+  background-color: color-mix(in oklab, var(--lz-action) 14%, var(--lz-paper));
+  color: color-mix(in oklab, var(--lz-action) 55%, var(--lz-ink));
+}
+[data-element="button"][data-form="soft"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 22%, var(--lz-paper));
+}
+[data-element="button"][data-form="soft"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 30%, var(--lz-paper));
+  box-shadow: var(--lz-inset);
+}
+
+/* outline: the line of the look, pulled toward the ink. */
+[data-element="button"][data-form="outline"] {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="outline"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="button"][data-form="outline"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+
+/* ghost: no box until the pointer is on it. */
+[data-element="button"][data-form="ghost"] {
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="ghost"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="button"][data-form="ghost"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-3);
+}
+
+/* link: the lowest emphasis, still a 28 px target. The underline is drawn from the border width. */
+[data-element="button"][data-form="link"] {
+  --button-h: 1.75rem;
+  min-inline-size: 0;
+  padding-inline: 0;
+  border-width: 0;
+  color: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="link"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: var(--lz-ink);
+  text-decoration-color: currentColor;
+}
+[data-element="button"][data-form="link"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  color: color-mix(in oklab, var(--lz-action) 50%, var(--lz-ink));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+
+/* glow-edge (asked for, never the default): an edge lit where the pointer is. At rest and with no script the light
+   sits at the upper middle. button.js feeds --lz-px and --lz-py through lazuliMotion.pointer. */
+[data-element="button"][data-form="glow-edge"] {
+  --button-glow-x: 50%;
+  --button-glow-y: 0%;
+  border-color: var(--lz-line);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="button"][data-form="glow-edge"][style*="--lz-px"] {
+  --button-glow-x: calc(var(--lz-px) * 100%);
+  --button-glow-y: calc(var(--lz-py) * 100%);
+}
+[data-element="button"][data-form="glow-edge"]::before,
+[data-element="button"][data-form="glow-edge"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="button"][data-form="glow-edge"]::before {
+  inset: calc(var(--lz-border-w) * -1);
+  padding: calc(var(--lz-border-w) * 2);
+  background: radial-gradient(circle calc(var(--button-h) * 2.25) at var(--button-glow-x) var(--button-glow-y), var(--lz-action), color-mix(in oklab, var(--lz-action) 40%, transparent) 45%, transparent);
+  mask: linear-gradient(var(--lz-ink) 0 0) content-box exclude, linear-gradient(var(--lz-ink) 0 0);
+  opacity: 0.7;
+}
+[data-element="button"][data-form="glow-edge"]::after {
+  inset: 0;
+  background: radial-gradient(circle calc(var(--button-h) * 1.5) at var(--button-glow-x) var(--button-glow-y), color-mix(in oklab, var(--lz-action) 24%, transparent), transparent);
+  opacity: 0;
+}
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::before,
+[data-element="button"][data-form="glow-edge"]:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  opacity: 1;
+}
+[data-element="button"][data-form="glow-edge"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-color: var(--lz-surface-2);
+}
+
+/* offset (asked for): a hard block of ink behind the face. Hover lifts the face away, a press lands it on the block. */
+[data-element="button"][data-form="offset"],
+[data-element="button"][data-form="pressable"] {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--lz-action-ink);
+}
+[data-element="button"][data-form="offset"] {
+  --button-shift: calc(var(--lz-space) * 0.25);
+  --button-lift: 0px;
+  margin-inline-end: var(--button-shift);
+  margin-block-end: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::before,
+[data-element="button"][data-form="offset"]::after,
+[data-element="button"][data-form="pressable"]::before,
+[data-element="button"][data-form="pressable"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--lz-border-w) * -1);
+  box-sizing: border-box;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+}
+[data-element="button"][data-form="offset"]::before {
+  background-color: var(--lz-ink);
+  translate: var(--button-shift) var(--button-shift);
+}
+[data-element="button"][data-form="offset"]::after {
+  border: max(2px, var(--lz-border-w)) solid var(--lz-ink);
+  background-color: var(--lz-action);
+  translate: var(--button-lift) var(--button-lift);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"] > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: calc(var(--lz-border-w) * -1);
+}
+[data-element="button"][data-form="offset"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  background-color: color-mix(in oklab, var(--lz-action) 90%, var(--lz-ink));
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  --button-lift: var(--button-shift);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after,
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="button"][data-form="offset"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > [data-part="label"] {
+  translate: var(--button-lift) var(--button-lift);
+}
+
+/* pressable (asked for): a face on a ledge of the same color, darker. A press closes the ledge. */
+[data-element="button"][data-form="pressable"] {
+  --button-ledge: calc(var(--lz-space) * 0.3);
+  --button-travel: var(--button-ledge);
+  padding-block-end: var(--button-ledge);
+}
+[data-element="button"][data-form="pressable"]::before {
+  inset-block-start: var(--button-ledge);
+  background-color: var(--lz-action);
+  filter: brightness(0.7);
+}
+[data-element="button"][data-form="pressable"]::after {
+  inset-block-end: calc(var(--button-ledge) - var(--lz-border-w));
+  background-color: var(--lz-action);
+  box-shadow: var(--lz-inset);
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    filter var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="button"][data-form="pressable"]:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  filter: brightness(1.08);
+}
+[data-element="button"][data-form="pressable"]:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])::after {
+  translate: 0 var(--button-ledge);
+}
+
+/* Disabled is drawn, not faded: filled forms drop to a surface, line forms get a dashed line. */
+[data-element="button"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  cursor: not-allowed;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  box-shadow: none;
+}
+[data-element="button"]:is([data-form="solid"], [data-form="soft"], [data-form="glow-edge"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  background-color: var(--lz-surface-2);
+  border-color: transparent;
+}
+[data-element="button"]:is([data-form="outline"], [data-form="ghost"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+}
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before,
+[data-element="button"][data-form="glow-edge"]:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  opacity: 0;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::before {
+  background-color: var(--lz-surface-3);
+  filter: none;
+}
+[data-element="button"]:is([data-form="offset"], [data-form="pressable"]):is(:disabled, [aria-disabled="true"]:not([aria-busy="true"]))::after {
+  border-color: transparent;
+  background-color: var(--lz-surface-2);
+  box-shadow: none;
+}
+
+/* Loading: write aria-busy="true" together with aria-disabled="true", so the busy button cannot be pressed again
+   (button.js stops the click; the CSS drops hover and press). The label stays in the accessibility tree and keeps
+   its width, at opacity 0, so the button keeps its name; the busy mark turns at a pace set by the motion axis. */
+[data-element="button"][aria-busy="true"] {
+  cursor: progress;
+}
+[data-element="button"][aria-busy="true"] > [data-part="label"] {
+  opacity: 0;
+}
+[data-element="button"][aria-busy="true"] > [data-part="busy"] {
+  display: block;
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel. The clip would hide a focus
+   ring drawn outside, so there the ring is drawn just inside the edge, as the group form draws it. offset and
+   pressable clip their face and base instead, since their base sits outside the box. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]),
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::before,
+    [data-element="button"]:is([data-form="offset"], [data-form="pressable"])::after {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="button"]:not([data-form="offset"], [data-form="pressable"]):focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: nothing slides or turns. Every state still shows, at once (the press, the lift and the colors
+   snap), and the busy mark stands still as three dots, as on the still motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="button"],
+  [data-element="button"]::before,
+  [data-element="button"]::after,
+  [data-element="button"] > [data-part="label"] {
+    transition: none !important;
+  }
+  [data-element="button"] > [data-part="busy"] {
+    inline-size: 1.375em;
+    block-size: 0.375em;
+    border: 0;
+    border-radius: 0;
+    background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50% / 0.375em 0.375em space no-repeat;
+    animation: none !important;
+  }
+}
+
+/* Mobile menu. A "Menu" button (two strokes of unequal length and the word, so it never relies on the icon alone)
+   that opens the site's navigation as a modal dialog: the page behind is inert, focus stays inside (Tab and
+   Shift+Tab wrap), Escape, the close button or a click on the backdrop close it, and focus goes back to the button.
+   It opens with no script through the invoker commands (commandfor, command="show-modal"); mobile-menu.js falls back
+   to showModal() where those are missing, keeps aria-expanded and data-state in step, and closes the menu when one of
+   its links is taken. The current page is marked by the family's thick rule on the reading edge of its row.
+   Forms: sheet (the default: a sheet from the bottom edge, on the thumb's side of a phone, large rows and the main
+   action at its foot) and fullscreen (the menu takes the whole screen, the links in the display face at a large step,
+   entering one after another by the look's stagger). */
+[data-element="mobile-menu"] {
+  display: inline-block;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+}
+
+/* The button that opens it. */
+[data-element="mobile-menu"] > [data-part="open"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75) var(--lz-space);
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] > [data-part="open"] > svg,
+[data-element="mobile-menu"] [data-part="close"] > svg {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="mobile-menu"] > [data-part="open"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="mobile-menu"] > [data-part="open"]:active,
+[data-element="mobile-menu"] > [data-part="open"][aria-expanded="true"] {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="mobile-menu"] :is(a, button):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The panel: a modal dialog. sheet rises from the bottom edge, as wide as a phone at most, its top corners as round
+   as the look's large radius, a token edge on top and the look's top elevation. */
+[data-element="mobile-menu"] > [data-part="panel"] {
+  position: fixed;
+  inset: auto 0 0 0;
+  box-sizing: border-box;
+  inline-size: min(100%, 34rem);
+  max-inline-size: 100%;
+  max-block-size: 88dvh;
+  margin: 0 auto;
+  /* Clear of a phone's rounded corners and home bar: the safe-area insets (0 where there are none). */
+  padding-block: calc(var(--lz-space) * 0.5) calc(var(--lz-space) * 1.5 + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--lz-space) * 1.25 + env(safe-area-inset-left, 0px)) calc(var(--lz-space) * 1.25 + env(safe-area-inset-right, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  border-block-end: 0;
+  border-start-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  border-start-end-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  box-shadow: var(--lz-elev-3);
+  color: var(--lz-ink);
+  opacity: 0;
+  translate: 0 100%;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="mobile-menu"] > [data-part="panel"][open] {
+  display: grid;
+  gap: var(--lz-space);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="mobile-menu"] > [data-part="panel"][open] {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+[data-element="mobile-menu"] > [data-part="panel"]::backdrop {
+  background-color: color-mix(in oklab, var(--lz-ink) 40%, transparent);
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="mobile-menu"] > [data-part="panel"][open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="mobile-menu"] > [data-part="panel"][open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The head: a grip that says the sheet came up from the edge, the site's name, the close button. */
+[data-element="mobile-menu"] [data-part="head"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-block-start: calc(var(--lz-space) * 0.75);
+}
+[data-element="mobile-menu"][data-form="sheet"] [data-part="head"] {
+  position: relative;
+}
+[data-element="mobile-menu"][data-form="sheet"] [data-part="head"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: calc(var(--lz-space) * 2.5);
+  block-size: calc(max(1px, var(--lz-border-w)) * 3);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: var(--lz-line);
+  translate: -50% 0;
+}
+[data-element="mobile-menu"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="mobile-menu"] [data-part="close"] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--lz-control-h);
+  block-size: var(--lz-control-h);
+  margin: 0;
+  margin-inline-end: calc(var(--lz-space) * -0.5);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="mobile-menu"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The rows: as tall as a control, divided by the look's line; the current page in full ink with the thick rule on
+   its reading edge. */
+[data-element="mobile-menu"] nav > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="mobile-menu"] nav > ul > li + li {
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="mobile-menu"] nav a {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) + var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] nav a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a:active {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  box-shadow: inset calc(var(--lz-border-w) * 3) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a[aria-current="page"]:dir(rtl) {
+  box-shadow: inset calc(var(--lz-border-w) * -3) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"] nav a:focus-visible {
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The main action at the foot: a full-width solid button. */
+[data-element="mobile-menu"] [data-part="action"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline: var(--lz-space);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration: none;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="mobile-menu"] [data-part="action"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="mobile-menu"] [data-part="action"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* fullscreen: the whole screen, the links large in the display face, entering one after another. */
+[data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"] {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.75 + env(safe-area-inset-top, 0px)) calc(var(--lz-space) * 2 + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--lz-space) * 1.5 + env(safe-area-inset-left, 0px)) calc(var(--lz-space) * 1.5 + env(safe-area-inset-right, 0px));
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"][open] {
+    translate: 0 0;
+  }
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav {
+  align-self: center;
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav > ul > li + li {
+  border-block-start: 0;
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a {
+  min-block-size: calc(var(--lz-control-h) * 1.5);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.15;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a[aria-current="page"] {
+  box-shadow: inset calc(var(--lz-border-w) * 4) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav a[aria-current="page"]:dir(rtl) {
+  box-shadow: inset calc(var(--lz-border-w) * -4) 0 0 var(--lz-ink);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(2) > a {
+  transition-delay: 0s, 0s, var(--lz-stagger), var(--lz-stagger);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(3) > a {
+  transition-delay: 0s, 0s, calc(var(--lz-stagger) * 2), calc(var(--lz-stagger) * 2);
+}
+[data-element="mobile-menu"][data-form="fullscreen"] nav li:nth-child(n + 4) > a {
+  transition-delay: 0s, 0s, calc(var(--lz-stagger) * 3), calc(var(--lz-stagger) * 3);
+}
+@starting-style {
+  [data-element="mobile-menu"][data-form="fullscreen"] > [data-part="panel"][open] nav a {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+[data-element="mobile-menu"][data-form="fullscreen"] [data-part="action"] {
+  justify-self: start;
+  min-inline-size: min(100%, 16rem);
+}
+
+/* The cut look where corner-shape is missing: the small parts are squared, the sheet's top corners too. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="mobile-menu"] :is([data-part="open"], [data-part="close"], [data-part="action"], [data-part="panel"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the menu fades in and out over the shortest duration, nothing slides, the rows come together. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="mobile-menu"] > [data-part="panel"],
+  [data-element="mobile-menu"] > [data-part="panel"][open] {
+    translate: none !important;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete !important;
+  }
+  [data-element="mobile-menu"] > [data-part="panel"] nav a {
+    translate: none !important;
+    transition: none !important;
+  }
+  [data-element="mobile-menu"] > [data-part="open"],
+  [data-element="mobile-menu"] [data-part="close"],
+  [data-element="mobile-menu"] [data-part="action"] {
+    transition: none !important;
+  }
+}
+
+/*
+  header: a letterhead. The name of the place is set large in the display face at the reading edge, with one line
+  under it saying what the place is, and a rule stands between it and the two lines beside it: the hours of today
+  with the way to reach a person, then the top destinations and the one action of the site. The page you are on is
+  the thick ink rule under its link. The skip link comes first and stays out of sight until it takes focus.
+  Below 48rem the name keeps the first line with the menu button beside it, the hours go under it, and the
+  destinations and the action move into the menu (a modal sheet that keeps focus inside). With no script the
+  destinations stay on the page under the hours, wrapping as they need.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="header"] {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+
+section[data-piece="header"] *,
+section[data-piece="header"] *::before,
+section[data-piece="header"] *::after {
+  box-sizing: border-box;
+}
+
+.header__sheet {
+  --header-gutter: clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space)));
+  --header-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas:
+    "mark day"
+    "mark way";
+  margin: 0;
+  padding-inline: var(--header-gutter);
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.header__mark {
+  grid-area: mark;
+  display: grid;
+  align-content: center;
+  row-gap: calc(0.25 * var(--lz-space));
+  max-width: 22rem;
+  padding-block: calc(1.25 * var(--lz-space));
+  padding-inline-end: calc(2 * var(--lz-space));
+  margin: 0;
+  border-inline-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.header__name {
+  justify-self: start;
+  color: var(--lz-ink);
+  text-decoration: none;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale)), 2.6vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+.header__what {
+  color: var(--header-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.header__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+.header__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+.header__day {
+  grid-area: day;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block: calc(0.5 * var(--lz-space));
+  padding-inline-start: calc(2 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-size: 0.9375rem;
+}
+
+.header__hours {
+  margin: 0;
+  color: var(--header-quiet);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+.header__way {
+  grid-area: way;
+  display: flex;
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  padding-block: calc(0.5 * var(--lz-space));
+  padding-inline-start: calc(2 * var(--lz-space));
+}
+
+.header__nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--lz-control-h);
+  color: var(--lz-ink);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+/* Hover draws a thin line under the word; the page you are on is the same line drawn thick in ink. */
+.header__nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(50% - 0.95em);
+  block-size: max(1px, var(--lz-border-w));
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+
+.header__nav a:hover::after {
+  opacity: 1;
+}
+
+.header__nav a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+.header__nav a[aria-current="page"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+/* The page you are on keeps its thick line; hover then lightens its words. */
+.header__nav a[aria-current="page"]:hover {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+
+.header__nav a[aria-current="page"]::after {
+  block-size: calc(3 * max(1px, var(--lz-border-w)));
+  opacity: 1;
+}
+
+.header__name:focus-visible,
+.header__nav a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+.header__sheet > [data-element="mobile-menu"] {
+  grid-area: menu;
+  display: none;
+  align-self: center;
+}
+
+@media (max-width: 48rem) {
+  .header__sheet {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "mark menu"
+      "day day"
+      "way way";
+    column-gap: var(--lz-space);
+  }
+
+  .header__mark {
+    padding-block: var(--lz-space);
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+
+  .header__day,
+  .header__way {
+    padding-inline-start: 0;
+  }
+
+  .header__day {
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+    border-block-end: 0;
+  }
+
+  .header__way {
+    flex-wrap: wrap;
+    row-gap: calc(0.5 * var(--lz-space));
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  }
+}
+
+/* With a script the menu holds the destinations on a phone; with none they stay on the page above. */
+@media (max-width: 48rem) and (scripting: enabled) {
+  .header__sheet > [data-element="mobile-menu"] {
+    display: block;
+  }
+
+  .header__way {
+    display: none;
+  }
+}
+</style>
+  <a data-element="skip-link" data-form="on-focus" href="#principal"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.75 8.5 8 12.75l4.25-4.25"/></svg>Pular para o conteúdo principal da página</a>
+  <header class="header__sheet" role="banner">
+    <p class="header__mark"><a class="header__name" href="#inicio">Ateliê Orla Kiln</a><span class="header__what">Ateliê e escola de cerâmica na Rua do Porto, número 14</span></p>
+    <div class="header__day">
+      <p class="header__hours">Aberto hoje das 10h às 18h, com aulas à noite até as 21h</p>
+      <a data-element="link" data-form="underline" href="tel:+441632960418">Ligar 01632 960418</a>
+    </div>
+    <div class="header__way">
+      <nav class="header__nav" aria-label="Principal">
+        <ul>
+          <li><a href="#aulas" aria-current="page">Aulas e cursos</a></li>
+          <li><a href="#aluguel">Aluguel do ateliê</a></li>
+          <li><a href="#loja">Loja</a></li>
+          <li><a href="#diario">Diário do ateliê</a></li>
+        </ul>
+      </nav>
+      <a data-element="button" data-form="solid" data-size="m" href="#reservar"><span data-part="label">Reservar um torno</span><span data-part="busy" aria-hidden="true"></span></a>
+    </div>
+    <div data-element="mobile-menu" data-form="sheet"><button type="button" data-part="open" aria-haspopup="dialog" aria-expanded="false" aria-controls="header-menu" commandfor="header-menu" command="show-modal"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5.5h11M2.5 10.5h7"/></svg>Menu</button><dialog id="header-menu" data-part="panel" aria-labelledby="header-menu-title" closedby="any"><div data-part="head"><p id="header-menu-title" data-part="title">Ateliê Orla Kiln</p><button type="button" data-part="close" commandfor="header-menu" command="close" aria-label="Fechar o menu"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><nav aria-label="Principal"><ul><li><a href="#aulas" aria-current="page">Aulas e cursos</a></li><li><a href="#aluguel">Aluguel do ateliê</a></li><li><a href="#loja">Loja</a></li><li><a href="#diario">Diário do ateliê</a></li></ul></nav><a data-part="action" href="#reservar">Reservar um torno</a></dialog></div>
+  </header>
+</section>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// The glow-edge form lights its edge where the pointer is: lazuliMotion.pointer writes --lz-px and --lz-py, which
+// the CSS reads. On touch, on coarse pointers and under reduced motion the light stays where the CSS puts it.
+// A button with aria-disabled="true" (a busy one carries it with aria-busy) stays in the tab order but does not act:
+// its click is stopped before any other listener on it, and a form is not sent.
+for (const el of document.querySelectorAll('[data-element="button"]')) {
+  if (el.hasAttribute("data-lz-ready")) continue;
+  el.setAttribute("data-lz-ready", "");
+  el.addEventListener(
+    "click",
+    (e) => {
+      if (el.getAttribute("aria-disabled") !== "true") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    { capture: true },
+  );
+  // With no runtime the light simply stays where the CSS puts it.
+  if (el.getAttribute("data-form") === "glow-edge") window.lazuliMotion?.pointer(el);
+}
+</script>
+<script>
+// The mobile menu: a modal dialog opened by its button. With no script the invoker commands (commandfor and command)
+// open and close it, and closedby="any" closes it on Escape and on a click on the backdrop. This keeps aria-expanded
+// on the button and data-state ("open" or "closed") on the root in step with the dialog however it opens or closes,
+// wraps Tab and Shift+Tab inside the open menu, closes it when one of its links is taken, gives focus back to the
+// button when it closes, and stands in for the invoker commands and closedby where a browser lacks them.
+{
+  const commands = typeof HTMLButtonElement !== "undefined" && "command" in HTMLButtonElement.prototype;
+  const closedBy = typeof HTMLDialogElement !== "undefined" && "closedBy" in HTMLDialogElement.prototype;
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled], [type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  for (const root of document.querySelectorAll('[data-element="mobile-menu"]')) {
+    const button = root.querySelector('[data-part="open"]');
+    const panel = root.querySelector('[data-part="panel"]');
+    const close = root.querySelector('[data-part="close"]');
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (!button || !panel || typeof panel.showModal !== "function") continue;
+    root.setAttribute("data-state", panel.open ? "open" : "closed");
+
+    if (!commands) {
+      button.addEventListener("click", () => {
+        if (!panel.open) panel.showModal();
+      });
+      close?.addEventListener("click", () => panel.close());
+    }
+    if (!closedBy) {
+      // A click that lands on the dialog box itself, outside its content, is a click on the backdrop.
+      panel.addEventListener("click", (e) => {
+        if (e.target !== panel) return;
+        const r = panel.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) panel.close();
+      });
+    }
+
+    const sync = () => {
+      button.setAttribute("aria-expanded", String(panel.open));
+      root.setAttribute("data-state", panel.open ? "open" : "closed");
+    };
+    new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ["open"] });
+    panel.addEventListener("close", () => {
+      sync();
+      if (!document.activeElement || document.activeElement === document.body || panel.contains(document.activeElement)) button.focus();
+    });
+
+    panel.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a[href]")) panel.close();
+    });
+    panel.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const stops = [...panel.querySelectorAll(FOCUSABLE)].filter((el) => el.checkVisibility());
+      if (stops.length === 0) return;
+      const at = stops.indexOf(document.activeElement);
+      if (e.shiftKey && at <= 0) {
+        e.preventDefault();
+        stops.at(-1).focus();
+      } else if (!e.shiftKey && at === stops.length - 1) {
+        e.preventDefault();
+        stops[0].focus();
+      }
+    });
+  }
+}
+</script>
+</main>
+</body>
+</html>

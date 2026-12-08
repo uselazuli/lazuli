@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Ana at a school gate with her bike and a trailer carrying a drawer of seed</title>
+<rect width="480" height="600" fill="#dfe6d6"/>
+<rect x="290" y="120" width="190" height="380" fill="#b8a48a"/>
+<path d="M310 500 V200 M350 500 V200 M390 500 V200 M430 500 V200 M470 500 V200 M300 230 H480" stroke="#2f4f3a" stroke-width="8"/>
+<rect y="500" width="480" height="100" fill="#9b968c"/>
+<path d="M45.5 513.5 L56.9 361.5 Q68.3 291.2 121.5 283.6 L178.5 283.6 Q231.7 291.2 243.1 361.5 L254.5 513.5 Z" fill="#c99a32"/>
+<rect x="131" y="238" width="38" height="55.1" rx="13.3" fill="#c08a66"/>
+<ellipse cx="150" cy="200" rx="51.3" ry="62.7" fill="#c08a66"/>
+<path d="M91.1 285.5 L93 192.4 Q93 127.8 150 125.9 Q207 127.8 207 192.4 L208.9 285.5 L188 285.5 L188 181 Q159.5 158.2 112 181 L112 285.5 Z" fill="#3a2418"/>
+<circle cx="50" cy="520" r="62" fill="none" stroke="#24282e" stroke-width="7.4"/>
+<g stroke="#6d747c" stroke-width="2"><line x1="-7" y1="520" x2="107" y2="520"/><line x1="0.6" y1="491.5" x2="99.4" y2="548.5"/><line x1="21.5" y1="470.6" x2="78.5" y2="569.4"/><line x1="50" y1="463" x2="50" y2="577"/><line x1="78.5" y1="470.6" x2="21.5" y2="569.4"/><line x1="99.4" y1="491.5" x2="0.6" y2="548.5"/></g>
+<circle cx="50" cy="520" r="6.2" fill="#24282e"/>
+<circle cx="260" cy="520" r="62" fill="none" stroke="#24282e" stroke-width="7.4"/>
+<g stroke="#6d747c" stroke-width="2"><line x1="203" y1="520" x2="317" y2="520"/><line x1="210.6" y1="491.5" x2="309.4" y2="548.5"/><line x1="231.5" y1="470.6" x2="288.5" y2="569.4"/><line x1="260" y1="463" x2="260" y2="577"/><line x1="288.5" y1="470.6" x2="231.5" y2="569.4"/><line x1="309.4" y1="491.5" x2="210.6" y2="548.5"/></g>
+<circle cx="260" cy="520" r="6.2" fill="#24282e"/>
+
+<path d="M50 520 L138.2 527.4 L121.4 445.6 Z M138.2 527.4 L232.7 471.6 L226.4 451.8 L121.4 445.6 M232.7 471.6 L260 520" fill="none" stroke="#2f6f68" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121.4 445.6 L118.9 433.2" stroke="#8a9096" stroke-width="3.9"/>
+<rect x="105.3" y="427" width="28.5" height="7.4" rx="3.7" fill="#2b2622"/>
+<path d="M226.4 451.8 L223.3 433.2 L206.6 429.5" fill="none" stroke="#24282e" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M50 520 L-10 500" stroke="#3a3e45" stroke-width="8"/>
+<rect x="290" y="420" width="170" height="70" fill="#7d5a3e"/>
+<rect x="300" y="430" width="70" height="50" fill="#a8774f"/><rect x="380" y="430" width="70" height="50" fill="#a8774f"/>
+<circle cx="335" cy="455" r="6" fill="#e8d9b0"/><circle cx="415" cy="455" r="6" fill="#e8d9b0"/>
+<circle cx="375" cy="520" r="34" fill="none" stroke="#24282e" stroke-width="10"/>
+<path d="M260 500 L300 470" stroke="#3a3e45" stroke-width="8"/>
+</svg>

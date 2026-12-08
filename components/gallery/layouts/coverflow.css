@@ -1,0 +1,242 @@
+/*
+  gallery, coverflow: one piece at a time in the middle of a stage that runs the width of the band. The piece in the
+  middle stands at full size on the card shadow of the look; the pictures before and after it are stepped back, smaller,
+  at its sides, flat on the page (no turn, no perspective), standing on the same floor as the middle one. Only the
+  picture steps back: every caption keeps the text size and sits centered under its picture, as wide as a picture
+  at the side, so a caption at the side is as easy to read as the middle one and no caption changes its lines when
+  its piece reaches the middle. The stage is the carousel element: its slides snap to the
+  middle (scroll-snap-align: center), so a swipe, the scroll bar, the arrow keys on the focused track and the previous
+  and next buttons all land a piece in the middle. The first piece rests at the start edge, so the stage opens full. The heading
+  sits over the stage on the start side, the line on what it holds at the end side. Pictures are shown as drawn,
+  cropped to one 4 to 3 card. A picture's step back to a smaller size takes --lz-dur-2; under reduced motion or the still look
+  it changes at once.
+*/
+section[data-piece="gallery"][data-layout="coverflow"] {
+  --flow-t1: calc(1rem * var(--lz-scale));
+  --flow-t2: calc(var(--flow-t1) * var(--lz-scale));
+  --flow-t3: calc(var(--flow-t2) * var(--lz-scale));
+  --flow-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="coverflow"] .gallery-flow__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="coverflow"] .gallery-flow__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+}
+
+[data-layout="coverflow"] .gallery-flow__eyebrow {
+  grid-column: 1 / 8;
+  margin: 0;
+  color: var(--flow-quiet);
+  font-size: 0.9375rem;
+  letter-spacing: var(--lz-track-label);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="coverflow"] .gallery-flow__title {
+  grid-column: 1 / 8;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--flow-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="coverflow"] .gallery-flow__lede {
+  grid-column: 9 / -1;
+  grid-row: 2;
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--flow-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The stage: a slide is 48 parts of the stage's width in a hundred; the first rests at the start edge, and the end
+   side leaves room for the last to reach the middle. */
+[data-layout="coverflow"] [data-element="carousel"] {
+  --slide: 48cqi;
+  --gap: var(--lz-space);
+  grid-column: 1 / -1;
+  max-inline-size: none;
+}
+
+[data-layout="coverflow"] [data-element="carousel"] [data-part="track"] {
+  padding-inline: 0 calc((100cqi - var(--slide)) / 2);
+  padding-block: calc(0.5 * var(--lz-space)) calc(1.25 * var(--lz-space));
+}
+
+/* A picture at the side is stepped back to about two thirds of the middle one (--flow-side), small enough that the
+   middle piece leads the band (UR3) and large enough to read as the next piece, not a thumbnail. It shrinks toward
+   its bottom edge, so every picture stands on one floor line with its caption under it. */
+[data-layout="coverflow"] [data-element="carousel"] [data-part="slide"] {
+  --flow-side: 0.68;
+  scroll-snap-align: center;
+}
+
+[data-layout="coverflow"] [data-element="carousel"] [data-part="picture"] {
+  aspect-ratio: 4 / 3;
+  border: var(--lz-border-w) solid var(--lz-line);
+  scale: var(--flow-side);
+  transform-origin: 50% 100%;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+
+[data-layout="coverflow"] [data-element="carousel"] [data-part="slide"][data-current] [data-part="picture"],
+[data-layout="coverflow"] [data-element="carousel"] [data-part="track"]:not(:has(> [data-current])) > [data-part="slide"]:first-child [data-part="picture"] {
+  scale: 1;
+}
+
+[data-layout="coverflow"] [data-element="carousel"] :is([data-part="title"], [data-part="text"]) {
+  justify-self: center;
+  max-inline-size: calc(100% * var(--flow-side));
+  text-align: center;
+}
+
+[data-layout="coverflow"] [data-element="carousel"] [data-part="slide"][data-current] [data-part="picture"],
+[data-layout="coverflow"] [data-element="carousel"] [data-part="track"]:not(:has(> [data-current])) > [data-part="slide"]:first-child [data-part="picture"] {
+  box-shadow: var(--lz-elev-2);
+}
+
+[data-layout="coverflow"] [data-element="carousel"] [data-part="text"] {
+  color: var(--flow-quiet);
+}
+
+/* The place in the set and the buttons sit under the middle piece, as wide as it is. */
+[data-layout="coverflow"] [data-element="carousel"] [data-part="controls"] {
+  justify-self: center;
+  inline-size: min(100%, 48cqi);
+}
+
+/* A long set: the rail shrinks inside its own room instead of pushing the band sideways; the place in the set stays
+   in words beside it. */
+[data-layout="coverflow"] [data-element="carousel"] [data-part="rail"] {
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+[data-layout="coverflow"] [data-element="carousel"] [data-part="tick"] {
+  min-inline-size: 0;
+}
+
+[data-layout="coverflow"] .gallery-flow__empty {
+  display: none;
+  grid-column: 1 / 8;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--flow-t1);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="coverflow"] [data-element="carousel"]:not(:has([data-part="slide"])) {
+  display: none;
+}
+
+[data-layout="coverflow"] [data-element="carousel"]:not(:has([data-part="slide"])) ~ .gallery-flow__empty {
+  display: block;
+}
+
+[data-layout="coverflow"] .gallery-flow__foot {
+  grid-column: 4 / 10;
+  margin: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space))) 0 0;
+  color: var(--flow-quiet);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-layout="coverflow"] .gallery-flow__frame:not(:has([data-part="slide"])) .gallery-flow__foot {
+  display: none;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="coverflow"] [data-element="carousel"] {
+    --slide: 60cqi;
+  }
+
+  [data-layout="coverflow"] .gallery-flow__eyebrow,
+  [data-layout="coverflow"] .gallery-flow__title {
+    grid-column: 1 / 10;
+  }
+
+  [data-layout="coverflow"] .gallery-flow__lede {
+    grid-column: 1 / 10;
+    grid-row: auto;
+  }
+
+  [data-layout="coverflow"] .gallery-flow__title {
+    font-size: var(--flow-t2);
+  }
+
+  [data-layout="coverflow"] .gallery-flow__foot {
+    grid-column: 2 / 12;
+  }
+
+  [data-layout="coverflow"] [data-element="carousel"] [data-part="controls"] {
+    inline-size: min(100%, 60cqi);
+  }
+}
+
+/* A phone: the middle piece takes most of the width, its neighbors' edges show at both sides. */
+@media (max-width: 40rem) {
+  [data-layout="coverflow"] [data-element="carousel"] {
+    --slide: 72cqi;
+    --gap: calc(0.5 * var(--lz-space));
+  }
+
+  [data-layout="coverflow"] .gallery-flow__eyebrow,
+  [data-layout="coverflow"] .gallery-flow__title,
+  [data-layout="coverflow"] .gallery-flow__lede,
+  [data-layout="coverflow"] .gallery-flow__empty,
+  [data-layout="coverflow"] .gallery-flow__foot {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="coverflow"] .gallery-flow__head {
+    padding-right: 18%;
+  }
+
+  [data-layout="coverflow"] .gallery-flow__lede {
+    font-size: 1rem;
+  }
+
+  [data-layout="coverflow"] [data-element="carousel"] [data-part="slide"] {
+    --flow-side: 0.8;
+  }
+
+  /* The pieces at the sides only show an edge here, so each caption takes its whole slide. */
+  [data-layout="coverflow"] [data-element="carousel"] :is([data-part="title"], [data-part="text"]) {
+    max-inline-size: 100%;
+  }
+
+  [data-layout="coverflow"] [data-element="carousel"] [data-part="controls"] {
+    inline-size: min(100%, 72cqi);
+  }
+}
+
+:root[data-lz-motion="still"] [data-layout="coverflow"] [data-element="carousel"] [data-part="picture"] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-layout="coverflow"] [data-element="carousel"] [data-part="picture"] {
+    transition: none;
+  }
+}

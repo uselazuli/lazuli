@@ -1,0 +1,19 @@
+kind: element
+id: hover-card
+name: Hover card
+family: display
+rules: [AO1, AO3, RV2, US3, UR9, UR10, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, dur-3, ease-out, elev-3, font-display, font-text, ink, line, numerals, paper, radius-l, radius-m, radius-s, space, track-display, track-label, weight-display, weight-text]
+slots: [name, href, card-id, initials, src, role, term-1, value-1, term-2, value-2]
+forms: [person]
+sizes: []
+states: [default, hover, focus-visible, pressed, shown, hidden]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one hover card alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one hover card alone has no composition to measure (empty space is all leftover around a link in a line)" }
+    - { rule: PA11, reason: "a hover card previews a person behind a link and holds no main action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a hover card previews a person behind a link and holds no main action, so a page holding only it shows no main action; the main action of a page is its solid button" }

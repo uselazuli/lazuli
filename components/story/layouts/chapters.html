@@ -1,0 +1,55 @@
+<!-- story, chapters: the history told in three parts, each a band of its own. A part opens in the margin with its label, its years and its title, over a drawing of the time; beside it a paragraph tells the part as a story, and its moments follow on a short spine of timeline items. The heading and the lede open the section. -->
+<section data-piece="story" data-layout="chapters" class="story-ch" aria-labelledby="story-chapters-title">
+  <div class="story-ch__frame">
+    <div class="story-ch__head">
+      <h2 class="story-ch__title" id="story-chapters-title">{{title}}</h2>
+      <p class="story-ch__lede">{{lede}}</p>
+    </div>
+    <article class="story-ch__part" aria-labelledby="story-chapter-1">
+      <div class="story-ch__side">
+        <p class="story-ch__label">{{chapter-label-1}}</p>
+        <p class="story-ch__years"><time datetime="{{e1-iso}}">{{e1-year}}</time> {{to}} <time datetime="{{e2-iso}}">{{e2-year}}</time></p>
+        <h3 class="story-ch__name" id="story-chapter-1">{{chapter-1-title}}</h3>
+        <figure data-element="image-frame" data-form="ratios" data-ratio="3:2" class="story-ch__picture"><div data-part="picture"><img src="{{first-src}}" alt="{{first-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      </div>
+      <div class="story-ch__body">
+        <p class="story-ch__text">{{chapter-1-text}}</p>
+        <ol class="story-ch__moments">
+          <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e1-iso}}">{{e1-year}}</time></p><p data-part="title">{{e1-title}}</p><p data-part="detail">{{e1-detail}}</p></div></li>
+          <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e2-iso}}">{{e2-year}}</time></p><p data-part="title">{{e2-title}}</p><p data-part="detail">{{e2-detail}}</p></div></li>
+        </ol>
+      </div>
+    </article>
+    <article class="story-ch__part" aria-labelledby="story-chapter-2">
+      <div class="story-ch__side">
+        <p class="story-ch__label">{{chapter-label-2}}</p>
+        <p class="story-ch__years"><time datetime="{{e3-iso}}">{{e3-year}}</time> {{to}} <time datetime="{{e4-iso}}">{{e4-year}}</time></p>
+        <h3 class="story-ch__name" id="story-chapter-2">{{chapter-2-title}}</h3>
+        <figure data-element="image-frame" data-form="ratios" data-ratio="3:2" class="story-ch__picture"><div data-part="picture"><img src="{{engine-src}}" alt="{{engine-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      </div>
+      <div class="story-ch__body">
+        <p class="story-ch__text">{{chapter-2-text}}</p>
+        <ol class="story-ch__moments">
+          <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e3-iso}}">{{e3-year}}</time></p><p data-part="title">{{e3-title}}</p><p data-part="detail">{{e3-detail}}</p></div></li>
+          <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e4-iso}}">{{e4-year}}</time></p><p data-part="title">{{e4-title}}</p><p data-part="detail">{{e4-detail}}</p></div></li>
+        </ol>
+      </div>
+    </article>
+    <article class="story-ch__part" aria-labelledby="story-chapter-3">
+      <div class="story-ch__side">
+        <p class="story-ch__label">{{chapter-label-3}}</p>
+        <p class="story-ch__years"><time datetime="{{e5-iso}}">{{e5-year}}</time> {{to}} <time datetime="{{e7-iso}}">{{e7-year}}</time></p>
+        <h3 class="story-ch__name" id="story-chapter-3">{{chapter-3-title}}</h3>
+        <figure data-element="image-frame" data-form="ratios" data-ratio="3:2" class="story-ch__picture"><div data-part="picture"><img src="{{shed-src}}" alt="{{shed-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      </div>
+      <div class="story-ch__body">
+        <p class="story-ch__text">{{chapter-3-text}}</p>
+        <ol class="story-ch__moments">
+          <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e5-iso}}">{{e5-year}}</time></p><p data-part="title">{{e5-title}}</p><p data-part="detail">{{e5-detail}}</p></div></li>
+          <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="current"><p data-part="when"><span data-part="status">{{now}}</span> <time datetime="{{e6-iso}}">{{e6-year}}</time></p><p data-part="title">{{e6-title}}</p><p data-part="detail">{{e6-detail}}</p></div></li>
+          <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="upcoming"><p data-part="when"><span data-part="status">{{next}}</span> <time datetime="{{e7-iso}}">{{e7-year}}</time></p><p data-part="title">{{e7-title}}</p><p data-part="detail">{{e7-detail}}</p></div></li>
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>

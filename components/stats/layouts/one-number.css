@@ -1,0 +1,113 @@
+/*
+  stats, one number: the heading over the start of the band, then the figure across it, the largest type the band
+  holds, in the display face with the look's numerals and its line height closed to the figure. Under the figure,
+  what it counts at the second step of the scale on seven columns and its source beside it on the last four. Under a
+  rule of the ink, the other figures as plain sentences in one column at the measure, each figure set at the display
+  weight in the line of its sentence and its source in brackets after it, so they read as context to the one figure.
+  On a phone the source falls under what it counts.
+*/
+[data-layout="one-number"] .sts-one__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--sts-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="one-number"] .sts-one__title {
+  grid-column: 1 / 8;
+  max-width: 24ch;
+  margin: 0 0 calc(0.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--sts-t2), 2.6vw, var(--sts-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="one-number"] .sts-one__figure {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--sts-t4), 16vw, calc(var(--sts-t6) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 0.9;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="one-number"] .sts-one__what {
+  grid-column: 1 / 8;
+  max-width: 32ch;
+  margin: var(--lz-space) 0 0;
+  font-size: var(--sts-t2);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+[data-layout="one-number"] .sts-one__source {
+  grid-column: 9 / -1;
+  align-self: end;
+  max-width: 40ch;
+  margin: var(--lz-space) 0 0;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="one-number"] .sts-one__more {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+  max-width: var(--lz-measure);
+  margin: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space))) 0 0;
+  padding: var(--lz-space) 0 0;
+  list-style: none;
+  border-top: calc(2 * var(--sts-rule)) solid var(--lz-ink);
+  font-size: 1.0625rem;
+}
+
+[data-layout="one-number"] .sts-one__more li {
+  text-wrap: pretty;
+}
+
+[data-layout="one-number"] .sts-one__also {
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="one-number"] .sts-one__cite {
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="one-number"] .sts-one__foot {
+  grid-column: 1 / 9;
+  max-width: 64ch;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="one-number"] .sts-one__foot [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="one-number"] .sts-one__title,
+  [data-layout="one-number"] .sts-one__what,
+  [data-layout="one-number"] .sts-one__source,
+  [data-layout="one-number"] .sts-one__more,
+  [data-layout="one-number"] .sts-one__foot {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="one-number"] .sts-one__what {
+    font-size: var(--sts-t1);
+  }
+}

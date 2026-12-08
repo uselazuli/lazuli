@@ -1,0 +1,183 @@
+/*
+  case-study, results first: the client's name and the heading over the start of the band. The results follow on a
+  rule of the ink two lines thick: the first takes the first six of twelve columns with its figure two steps over the
+  band's largest, the other two share the last six, one over the other, at the third step, each figure in lining
+  tabular figures with what it measures under it and its source in words in the quiet ink. The problem and the work
+  follow as two columns on the look's line, then the link to the work. On a tablet the two smaller results stand
+  side by side under the first and the problem stands over the work; on a phone every result stacks.
+*/
+[data-layout="numbers-first"] .cs-num__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cs-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="numbers-first"] .cs-num__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="numbers-first"] .cs-num__client {
+  margin: 0;
+  color: var(--cs-quiet);
+  font-size: 1.0625rem;
+}
+
+[data-layout="numbers-first"] .cs-num__title {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cs-t2), 2.6vw, var(--cs-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="numbers-first"] .cs-num__results {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--cs-rule)) solid var(--lz-ink);
+}
+
+[data-layout="numbers-first"] .cs-num__result {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.4 * var(--lz-space));
+  padding-block: var(--lz-space);
+}
+
+[data-layout="numbers-first"] .cs-num__result:first-child {
+  grid-column: 1 / 7;
+  grid-row: 1 / 3;
+  padding-inline-end: var(--cs-gap);
+  border-inline-end: var(--cs-rule) solid var(--lz-line);
+}
+
+[data-layout="numbers-first"] .cs-num__result:nth-child(n + 2) {
+  grid-column: 7 / -1;
+}
+
+[data-layout="numbers-first"] .cs-num__result:nth-child(3) {
+  border-top: var(--cs-rule) solid var(--lz-line);
+}
+
+[data-layout="numbers-first"] .cs-num__figure {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t3);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+/* The lead result climbs two steps over the largest step of the band, so it holds its half of the band on every look.
+   It grows with the view at 9vw from the fourth step up to that size, 9vw being a design choice (our claim), not a
+   measured value. */
+[data-layout="numbers-first"] .cs-num__result:first-child .cs-num__figure {
+  font-size: clamp(var(--cs-t4), 9vw, calc(var(--cs-t5) * var(--lz-scale) * var(--lz-scale)));
+  line-height: 0.95;
+}
+
+[data-layout="numbers-first"] .cs-num__what {
+  max-width: 36ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+[data-layout="numbers-first"] .cs-num__result:first-child .cs-num__what {
+  font-size: var(--cs-t1);
+  line-height: 1.35;
+}
+
+[data-layout="numbers-first"] .cs-num__source {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--cs-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="numbers-first"] .cs-num__story {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="numbers-first"] .cs-num__part {
+  grid-column: span 6;
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  max-width: var(--lz-measure);
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: var(--cs-rule) solid var(--lz-line);
+}
+
+[data-layout="numbers-first"] .cs-num__part p {
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+[data-layout="numbers-first"] .cs-num__part-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--cs-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="numbers-first"] .cs-num__next {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="numbers-first"] .cs-num__head,
+  [data-layout="numbers-first"] .cs-num__part {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="numbers-first"] .cs-num__result:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+
+  [data-layout="numbers-first"] .cs-num__result:nth-child(n + 2) {
+    grid-column: span 6;
+    border-top: var(--cs-rule) solid var(--lz-line);
+  }
+
+  [data-layout="numbers-first"] .cs-num__result:nth-child(3) {
+    padding-inline-start: var(--cs-gap);
+    border-inline-start: var(--cs-rule) solid var(--lz-line);
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="numbers-first"] .cs-num__result:nth-child(n + 2) {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="numbers-first"] .cs-num__result:nth-child(3) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}

@@ -1,0 +1,172 @@
+/* Device frame. A screen shown flat, facing the reader: never tilted, turned or put in perspective, in any form (a
+   product shown in 3D is a cliche the kit does not pick). The device carries the second elevation of the look where
+   the look has one, and always the line of the look as a keyline drawn inside its edge, so on flat looks it still
+   stands clear of what lies under it. Corners come from the shape axis, so a straight look shows a straight window
+   and a soft look a soft device; a phone body is rounded on every look (the shape axis sets how round, from a floor of
+   two spaces), since a square phone reads as no phone.
+   Forms: browser (a window: a slim bar of the second surface step with three neutral marks, never traffic-light
+   colors, and an address field in the numerals of the look, above the screen); phone (a body of the ink color with even
+   bezels, a speaker slot in the top bezel, and the screen inset by the bezel with the matching inner radius and a
+   keyline of the paper inside its edge, so the screen's edge reads on a pale body in the dark theme); minimal
+   (the screen alone on a thin mat of the second surface step). The screen's picture is cropped from its top. */
+[data-element="device-frame"] {
+  container: device-frame / inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 52rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* The keyline, over everything inside the device, so no part and no clip hides it. */
+[data-element="device-frame"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+[data-element="device-frame"] [data-part="screen"] {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--lz-surface-2);
+}
+/* The wide screen of the browser and minimal forms is 16:10. */
+[data-element="device-frame"]:is([data-form="browser"], [data-form="minimal"]) [data-part="screen"] {
+  aspect-ratio: 16 / 10;
+}
+[data-element="device-frame"] [data-part="screen"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* browser: the bar. The address stays real text (not hidden from assistive technology): it names the page shown. */
+[data-element="device-frame"] [data-part="bar"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 1.5);
+  min-inline-size: 0;
+  padding: calc(var(--lz-space) * 0.625) calc(var(--lz-space) * 1);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  background-color: var(--lz-surface-2);
+}
+[data-element="device-frame"] [data-part="marks"] {
+  display: flex;
+  flex: none;
+  gap: calc(var(--lz-space) * 0.5);
+}
+[data-element="device-frame"] [data-part="mark"] {
+  inline-size: calc(var(--lz-space) * 0.75);
+  aspect-ratio: 1;
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: color-mix(in oklab, var(--lz-ink) 30%, var(--lz-surface-2));
+}
+[data-element="device-frame"] [data-part="address"] {
+  flex: 0 1 28rem;
+  min-inline-size: 0;
+  padding: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.875);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+/* A narrow window: the marks leave and the bar and the address take less room at their sides, so the address keeps
+   one line. It is never cut with an ellipsis (text spaced wider for reading would lose its end); an address longer
+   than the bar breaks onto a second line, at any character, only when the line is full. */
+@container device-frame (inline-size < 24rem) {
+  [data-element="device-frame"] [data-part="bar"] {
+    padding-inline: calc(var(--lz-space) * 0.5);
+  }
+  [data-element="device-frame"] [data-part="marks"] {
+    display: none;
+  }
+  [data-element="device-frame"] [data-part="address"] {
+    flex: 1 1 auto;
+    padding-inline: calc(var(--lz-space) * 0.5);
+  }
+}
+
+/* phone: the body is the bezel; the screen's radius is the body's less the bezel. */
+[data-element="device-frame"][data-form="phone"] {
+  --device-bezel: calc(var(--lz-space) * 0.75);
+  max-inline-size: 18rem;
+  border-radius: max(calc(var(--lz-radius-l) * 1.75), calc(var(--lz-space) * 2), var(--lz-cut));
+  padding: calc(var(--device-bezel) * 2.5) var(--device-bezel) calc(var(--device-bezel) * 2.5);
+  background-color: color-mix(in oklab, var(--lz-ink) 92%, var(--lz-paper));
+}
+[data-element="device-frame"][data-form="phone"] [data-part="speaker"] {
+  position: absolute;
+  inset-block-start: calc(var(--device-bezel) * 1.0625);
+  inset-inline-start: 50%;
+  inline-size: calc(var(--lz-space) * 4);
+  block-size: calc(var(--lz-space) * 0.375);
+  translate: -50% 0;
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: color-mix(in oklab, var(--lz-paper) 30%, var(--lz-ink));
+}
+[data-element="device-frame"][data-form="phone"] [data-part="screen"] {
+  aspect-ratio: 390 / 844;
+  border-radius: max(calc(var(--lz-radius-l) * 1.75 - var(--lz-space) * 0.75), calc(var(--lz-space) * 1.25), var(--lz-cut), 0rem);
+  corner-shape: var(--lz-corner);
+}
+[data-element="device-frame"][data-form="phone"] [data-part="screen"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-paper);
+  pointer-events: none;
+}
+
+/* minimal: the screen on a thin mat. */
+[data-element="device-frame"][data-form="minimal"] {
+  padding: calc(var(--lz-space) * 0.5);
+  background-color: var(--lz-surface-2);
+}
+[data-element="device-frame"][data-form="minimal"] [data-part="screen"] {
+  border-radius: max(calc(var(--lz-radius-l) - var(--lz-space) * 0.5), var(--lz-cut), 0rem);
+  corner-shape: var(--lz-corner);
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-line);
+}
+
+/* The cut shape where corner-shape is missing: the device and its screen are clipped to the bevel. The keyline is
+   drawn inside the clip, and across each cut corner a line of the same weight closes the edge. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="device-frame"],
+    [data-element="device-frame"]::after,
+    [data-element="device-frame"]:is([data-form="phone"], [data-form="minimal"]) [data-part="screen"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="device-frame"]::after {
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 100% / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 100% / var(--lz-cut) var(--lz-cut) no-repeat;
+    }
+  }
+}

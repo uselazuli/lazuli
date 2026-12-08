@@ -1,0 +1,28 @@
+# Synthetic copy for the slots of the filter list, shown by lazuli show-catalog. label names the field a person types
+# in and field-id is its id; list-id is the id of the list the field narrows. all is the count line at rest, true with
+# no script (write the number of items in it); count is the line while a filter holds, {n} becoming the items shown
+# and {total} all of them; empty is shown, and said, when no item matches. item-N is an item's name and detail-N a
+# short detail at its end (a price, a size); both are read when matching. Here a workshop's parts, one with an accent
+# so a person who types without it still finds it.
+label: Filter parts
+field-id: parts-filter
+list-id: parts-filter-list
+all: All 8 parts
+count: "{n} of {total} parts"
+empty: No part matches. Clear the field to see every part.
+item-1: "Brake pads, disc"
+detail-1: "$34"
+item-2: "Brake pads, rim"
+detail-2: "$22"
+item-3: Brake cable
+detail-3: "$9"
+item-4: "Chain, 12-speed"
+detail-4: "$48"
+item-5: "Inner tube, 700c"
+detail-5: "$8"
+item-6: Tubeless sealant
+detail-6: "$14"
+item-7: Café racer bar tape
+detail-7: "$19"
+item-8: "Saddle, touring"
+detail-8: "$55"

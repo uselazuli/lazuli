@@ -1,0 +1,14 @@
+# Synthetic copy for the slots of the hover card, shown by lazuli show-catalog. name is the person the link goes to
+# (href) and the card shows; the card is the link's description and card-id its id (one per card on a page);
+# initials and src are the face (src a drawn stand-in photo); role says what the person does; term-1/value-1 and
+# term-2/value-2 are two short facts.
+name: Marta Ruiz
+href: "#marta"
+card-id: marta-card
+initials: MR
+src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23c8bba8'/%3E%3Cpath d='M14 96c2-19 16-29 34-29s32 10 34 29z' fill='%232f4a5c'/%3E%3Cpath d='M40 58h16v12a8 8 0 0 1-16 0z' fill='%23a8775a'/%3E%3Cellipse cx='48' cy='42' rx='15' ry='18' fill='%23b98566'/%3E%3Cpath d='M32 40c0-14 7-20 17-20 11 0 16 7 16 18-4-6-11-9-19-9-6 0-10 4-14 11z' fill='%233b2a22'/%3E%3C/svg%3E"
+role: Wheel builder at the bench since 2017
+term-1: Works on
+value-1: Wheels, hubs and tubeless setups
+term-2: Next free slot
+value-2: Thursday at 10:00

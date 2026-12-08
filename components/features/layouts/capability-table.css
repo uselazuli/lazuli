@@ -1,0 +1,90 @@
+/*
+  features, capability table: the headline and a note on what the columns mean over the left seven columns, and under them
+  the sortable table in the full row, its first column the capability in the reading weight and each device a column of short
+  words. The headline is set two steps over any cell in the quieter headline ink, so the band opens on it. On a tablet and a phone the head takes
+  the full width, and the table scrolls sideways inside its own box when it must.
+*/
+[data-layout="capability-table"] .features-grid__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="capability-table"] .features-grid__head {
+  grid-column: 1 / 8;
+  align-self: start;
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="capability-table"] .features-grid__title {
+  color: var(--ft-head);
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--ft-t6);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="capability-table"] .features-grid__lede {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ft-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="capability-table"] [data-element="table"] {
+  grid-column: 1 / -1;
+  min-width: 0;
+  max-width: none;
+}
+
+[data-layout="capability-table"] [data-element="table"] tbody th {
+  font-weight: clamp(550, calc(var(--lz-weight-text) + 200), 750);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="capability-table"] .features-grid__head,
+  [data-layout="capability-table"] [data-element="table"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The one action of the band is a control at its own size; the headline leads the band by its type size. */
+[data-layout="capability-table"] .features-grid__act {
+  margin: 0;
+}
+
+/* The headline takes the top step of the scale over the table, and the step under it on a phone. */
+@media (max-width: 40rem) {
+  [data-layout="capability-table"] .features-grid__title {
+    font-size: var(--ft-t5);
+  }
+}
+
+/* A steep scale (the look's --lz-scale-steep, set per type in the look data) reaches at step 4 the size the other scales
+   reach at step 6, and its step 6 holds one word a line in this column. There the headline climbs two steps fewer,
+   at every width, so it keeps the look's own steps and whole words on its lines. */
+@container style(--lz-scale-steep: yes) {
+  [data-layout="capability-table"] .features-grid__title {
+    font-size: var(--ft-t4);
+  }
+}
+
+@media (max-width: 40rem) {
+  @container style(--lz-scale-steep: yes) {
+    [data-layout="capability-table"] .features-grid__title {
+      font-size: var(--ft-t3);
+    }
+  }
+}

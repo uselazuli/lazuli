@@ -1,0 +1,27 @@
+<!-- services, along the way: the services are shown where they happen in a job, from the first visit to the chair coming home. A short column holds the heading, the lede and the one action and stays in sight; beside it the steps run in order, each with what happens and how long it takes. The third step, the work in the workshop, opens into the list of services, each with what the person gets, how long and the price from which, so a price is read with the visit, the quote and the delivery around it. -->
+<section data-piece="services" data-layout="along-the-way" class="svc-way" aria-labelledby="services-way-title">
+  <div class="svc-way__frame">
+    <div class="svc-way__side">
+      <h2 class="svc-way__title" id="services-way-title">{{way-title}}</h2>
+      <p class="svc-way__lede">{{way-lede}}</p>
+      <a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book}}</span><span data-part="busy" aria-hidden="true"></span></a>
+    </div>
+    <ol class="svc-way__steps" role="list">
+        <li class="svc-way__step"><p class="svc-way__num" aria-hidden="true">1</p><h3 class="svc-way__name">{{step-1}}</h3><p class="svc-way__how">{{step-1-how}}</p><p class="svc-way__long">{{step-1-long}}</p></li>
+        <li class="svc-way__step"><p class="svc-way__num" aria-hidden="true">2</p><h3 class="svc-way__name">{{step-2}}</h3><p class="svc-way__how">{{step-2-how}}</p><p class="svc-way__long">{{step-2-long}}</p></li>
+        <li class="svc-way__step"><p class="svc-way__num" aria-hidden="true">3</p><h3 class="svc-way__name">{{step-3}}</h3><p class="svc-way__how">{{step-3-how}}</p><p class="svc-way__long">{{step-3-long}}</p>
+          <p class="svc-way__jobs-label" id="services-way-jobs">{{jobs-label}}</p>
+          <ul class="svc-way__jobs" role="list" aria-labelledby="services-way-jobs">
+            <li class="svc-way__job"><h4 class="svc-way__job-name">{{service-1-name}}</h4><p class="svc-way__job-gets">{{service-1-gets}}</p><p class="svc-way__job-time">{{service-1-time}}</p><p class="svc-way__job-cost"><span class="svc-way__job-from">{{service-1-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-1-amount}}</span> <span data-part="period">{{service-1-unit}}</span></span></p></li>
+            <li class="svc-way__job"><h4 class="svc-way__job-name">{{service-2-name}}</h4><p class="svc-way__job-gets">{{service-2-gets}}</p><p class="svc-way__job-time">{{service-2-time}}</p><p class="svc-way__job-cost"><span class="svc-way__job-from">{{service-2-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-2-amount}}</span> <span data-part="period">{{service-2-unit}}</span></span></p></li>
+            <li class="svc-way__job"><h4 class="svc-way__job-name">{{service-3-name}}</h4><p class="svc-way__job-gets">{{service-3-gets}}</p><p class="svc-way__job-time">{{service-3-time}}</p><p class="svc-way__job-cost"><span class="svc-way__job-from">{{service-3-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-3-amount}}</span> <span data-part="period">{{service-3-unit}}</span></span></p></li>
+            <li class="svc-way__job"><h4 class="svc-way__job-name">{{service-4-name}}</h4><p class="svc-way__job-gets">{{service-4-gets}}</p><p class="svc-way__job-time">{{service-4-time}}</p><p class="svc-way__job-cost"><span class="svc-way__job-from">{{service-4-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-4-amount}}</span> <span data-part="period">{{service-4-unit}}</span></span></p></li>
+            <li class="svc-way__job"><h4 class="svc-way__job-name">{{service-5-name}}</h4><p class="svc-way__job-gets">{{service-5-gets}}</p><p class="svc-way__job-time">{{service-5-time}}</p><p class="svc-way__job-cost"><span class="svc-way__job-from">{{service-5-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-5-amount}}</span> <span data-part="period">{{service-5-unit}}</span></span></p></li>
+          </ul>
+        </li>
+        <li class="svc-way__step"><p class="svc-way__num" aria-hidden="true">4</p><h3 class="svc-way__name">{{step-4}}</h3><p class="svc-way__how">{{step-4-how}}</p><p class="svc-way__long">{{step-4-long}}</p></li>
+        <li class="svc-way__step"><p class="svc-way__num" aria-hidden="true">5</p><h3 class="svc-way__name">{{step-5}}</h3><p class="svc-way__how">{{step-5-how}}</p><p class="svc-way__long">{{step-5-long}}</p></li>
+    </ol>
+    <p class="svc-way__terms">{{terms}}</p>
+  </div>
+</section>

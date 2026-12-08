@@ -1,0 +1,23 @@
+# With no script the items wrap in rows and nothing moves.
+kind: element
+id: marquee
+name: Marquee
+family: media
+rules: [AO1, AO3, AR1, RV2, MR1, MR10, MR12, MR13]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-3, ease-out, font-display, font-text, ink, inset, line, paper, radius-s, scale, space, surface-2, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [title, title-id, pause, play, name-1, logo-1, name-2, logo-2, name-3, logo-3, name-4, logo-4, name-5, logo-5, news, news-id, line-1, line-2, line-3, line-4, line-5]
+forms: [logos, text]
+sizes: []
+states: [default, hover, focus-visible, pressed, paused, playing]
+script: true
+motion: true
+uses: [logo-tile]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "one marquee runs a band of logos or lines; it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "one marquee runs a band of logos or lines; it is not the page's main action, so a page holding only it shows none; the main action of a page is its solid button" }
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one band alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one band alone has no composition to measure (empty space is all leftover around one element)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one band alone has no composition to measure (no block can lead when its own parts are the only blocks)" }
+    - { rule: MR10, reason: "the band starts paused under reduced motion, with its items wrapping in rows; the motion check then presses its Play control (a button with aria-controls, read as a disclosure), and the band runs because the person asked for it, which WCAG 2.2.2 and reduced motion both leave to the person" }

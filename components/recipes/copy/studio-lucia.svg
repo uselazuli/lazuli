@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Lucia at the counter of her bike workshop, holding a tablet that shows her booking page, with bikes hung on the wall behind her</title>
+<rect width="480" height="600" fill="#dfe4e8"/>
+<g fill="none" stroke="#3a4250" stroke-width="8"><circle cx="70" cy="140" r="50"/><circle cx="190" cy="140" r="50"/><circle cx="330" cy="120" r="50"/><circle cx="450" cy="120" r="50"/></g>
+<g stroke="#3a4250" stroke-width="8"><line x1="70" y1="140" x2="190" y2="140"/><line x1="330" y1="120" x2="450" y2="120"/></g>
+<path d="M80 600 L92 420 Q104 340 180 330 L262 330 Q336 340 346 420 L358 600 Z" fill="#5a6f86"/>
+<path d="M146 600 L152 372 L290 372 L296 600 Z" fill="#2e2c2a"/>
+<rect x="202" y="276" width="38" height="64" rx="12" fill="#e3b796"/>
+<ellipse cx="221" cy="226" rx="60" ry="70" fill="#e3b796"/>
+<path d="M158 236 Q150 144 222 140 Q296 142 286 236 Q278 186 224 180 Q172 186 166 260 Q162 300 152 320 Q138 280 158 236 Z" fill="#8f8a84"/>
+<rect y="500" width="480" height="100" fill="#8a5a33"/>
+<rect x="170" y="400" width="140" height="100" rx="10" fill="#1d1f24"/>
+<rect x="180" y="410" width="120" height="80" rx="4" fill="#f4f4f0"/>
+<g fill="#2f6f68"><rect x="190" y="420" width="50" height="10"/><rect x="190" y="440" width="24" height="18"/><rect x="220" y="440" width="24" height="18"/><rect x="250" y="440" width="24" height="18"/></g>
+<rect x="240" y="470" width="50" height="12" rx="4" fill="#e07a2f"/>
+</svg>

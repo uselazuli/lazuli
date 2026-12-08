@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Map of a valley with a river running through it, the Market Square kitchen marked by a red square in the town at its middle, and eleven farms marked as dots around it</title>
+<rect width="1200" height="800" fill="#e8e6d4"/>
+<path d="M0 0 H1200 V140 Q900 220 600 170 Q300 120 0 210 Z" fill="#c9cfae"/>
+<path d="M0 800 H1200 V650 Q900 580 600 640 Q300 700 0 610 Z" fill="#c9cfae"/>
+<path d="M-20 520 Q220 420 420 440 Q600 460 720 380 Q880 270 1220 300" fill="none" stroke="#7fa9bd" stroke-width="34" stroke-linecap="round"/>
+<circle cx="600" cy="420" r="300" fill="none" stroke="#9c9a86" stroke-width="4" stroke-dasharray="14 14"/>
+<g fill="#c9c3ad"><rect x="540" y="380" width="40" height="30"/><rect x="590" y="370" width="30" height="40"/><rect x="630" y="390" width="40" height="26"/><rect x="560" y="420" width="50" height="30"/></g>
+<rect x="584" y="402" width="34" height="34" fill="#c8462c"/>
+<g fill="#4f6b3a"><circle cx="420" cy="260" r="14"/><circle cx="520" cy="190" r="14"/><circle cx="700" cy="210" r="14"/><circle cx="820" cy="300" r="14"/><circle cx="860" cy="470" r="14"/><circle cx="780" cy="600" r="14"/><circle cx="620" cy="650" r="14"/><circle cx="460" cy="610" r="14"/><circle cx="350" cy="520" r="14"/><circle cx="330" cy="380" r="14"/><circle cx="720" cy="520" r="14"/></g>
+</svg>

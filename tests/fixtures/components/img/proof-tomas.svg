@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of a customer in a navy jersey and an orange helmet beside his road bike</title>
+<rect width="480" height="600" fill="#e3b98a"/>
+<rect x="40" y="56" width="18" height="380" fill="#cf9e6c"/>
+<rect x="70" y="56" width="18" height="380" fill="#cf9e6c"/>
+<rect y="452" width="480" height="148" fill="#a97b52"/>
+<circle cx="118" cy="500" r="96" fill="none" stroke="#24282d" stroke-width="10"/>
+<circle cx="118" cy="500" r="80" fill="none" stroke="#5b636c" stroke-width="3"/>
+<circle cx="118" cy="500" r="10" fill="#24282d"/>
+<path d="M118 500 L196 404 L150 404" fill="none" stroke="#3f8f8a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 404 Q138 376 166 372" fill="none" stroke="#24282d" stroke-width="10" stroke-linecap="round"/>
+<path d="M150 600 L164 440 Q176 360 248 350 L310 350 Q382 360 392 440 L404 600 Z" fill="#2c3e6b"/>
+<path d="M172 470 L388 430 L392 466 L176 506 Z" fill="#e7e2d6"/>
+<rect x="258" y="294" width="36" height="66" rx="12" fill="#f0c8a6"/>
+<ellipse cx="276" cy="250" rx="58" ry="68" fill="#f0c8a6"/>
+<path d="M212 236 Q214 166 278 164 Q344 166 344 236 Q344 248 336 250 L220 250 Q212 248 212 236 Z" fill="#f08c2e"/>
+<path d="M232 186 L248 214 M268 176 L276 210 M306 182 L300 214" stroke="#c96b17" stroke-width="8" stroke-linecap="round"/>
+<path d="M216 250 L340 250 L336 262 L220 262 Z" fill="#24282d"/>
+</svg>

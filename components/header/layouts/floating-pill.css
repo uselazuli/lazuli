@@ -1,0 +1,35 @@
+/*
+  header, floating-pill: the navbar's floating-pill form, lifted off the page with a band of the page's ground around it, so the pill reads as one object and not as the top edge of the screen.
+  At 48rem and below, with a script, the destinations and the action leave the bar and the menu button stands at its
+  end (a modal sheet that keeps focus inside); with no script the bar keeps them, wrapping onto rows.
+*/
+[data-layout="floating-pill"] .header-pill__bar {
+  position: relative;
+}
+
+[data-layout="floating-pill"] .header-pill__bar > [data-element="mobile-menu"] {
+  display: none;
+}
+
+[data-layout="floating-pill"] .header-pill__bar {
+  padding-inline: clamp(calc(0.5 * var(--lz-space)), 3vw, calc(2 * var(--lz-space)));
+  padding-block-end: var(--lz-space);
+}
+
+@media (max-width: 48rem) and (scripting: enabled) {
+  [data-layout="floating-pill"] [data-element="navbar"] > :is([data-part="links"], [data-part="action"]) {
+    display: none;
+  }
+
+  [data-layout="floating-pill"] [data-element="navbar"] {
+    padding-inline-end: calc(1.5 * var(--lz-space) + 6.5rem);
+  }
+
+  [data-layout="floating-pill"] .header-pill__bar > [data-element="mobile-menu"] {
+    position: absolute;
+    inset-block: var(--lz-space);
+    inset-inline-end: calc(clamp(calc(0.5 * var(--lz-space)), 3vw, calc(2 * var(--lz-space))) + 0.375 * var(--lz-space));
+    display: flex;
+    align-items: center;
+  }
+}

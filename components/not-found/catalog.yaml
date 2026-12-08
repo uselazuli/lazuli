@@ -1,0 +1,68 @@
+# Synthetic copy for every slot of the not-found section, shown by lazuli show-catalog: a town's public libraries.
+# Every id is a slot, so each layout names its own heading, search and list ids and they can share one page.
+title-id: not-found-title
+title: We could not find a page at this address
+why: It may have moved when the catalogue changed in May, or the link that brought you here has a typing mistake in it.
+search-action: "#search"
+search-id: not-found-search
+search-label: Search books, events and branches
+search-help: Try a title, an author or the name of a branch.
+search-error: Type 2 or more letters to search books, events and branches.
+search-min: "2"
+search-key: /
+search-submit: Search
+paths-id: not-found-paths
+paths-title: Most people were looking for
+path-1: Find a book in the catalogue
+path-href-1: "#catalogue"
+path-detail-1: Reserve it online and collect it at any branch
+path-2: Opening hours of every branch
+path-href-2: "#hours"
+path-detail-2: Six branches, with late evenings on Thursdays
+path-3: Your loans and renewals
+path-href-3: "#account"
+path-detail-3: Renew up to three times with your card number
+path-4: Events this month
+path-href-4: "#events"
+path-detail-4: Story times, homework club and talks
+code: "Error 404, page not found."
+report: Tell us about the broken link
+report-href: "#report"
+guess-title-id: not-found-guess-title
+guess-title: This address has no page any more
+guess-why: The summer pages moved when the new catalogue went live. The page below is the closest match to the address you followed.
+guess-lead: You were most likely looking for
+guess-id: not-found-guess
+guess-name: Summer reading challenge 2027
+guess-href: "#summer-reading"
+guess-body: Read six books between June and August, collect a stamp for each at any branch, and get a medal at the end.
+guess-meta: Moved here on 2 May 2027
+guess-search-id: not-found-guess-search
+others-id: not-found-guess-others
+others-title: Or go to
+index-title-id: not-found-index-title
+index-search-id: not-found-index-search
+index-id: not-found-index
+index-title: Everything on the site
+# The index groups: the first link of each group is one of the path-1 to path-4 destinations above (shared with
+# the default's list), so the numbering of each group's own links (g1-link-2 to g4-link-3) starts at 2.
+group-1: Borrow
+g1-link-2: Ebooks and audiobooks
+g1-href-2: "#ebooks"
+g1-link-3: Join the library
+g1-href-3: "#join"
+group-2: Visit
+g2-link-2: Find a branch near you
+g2-href-2: "#branches"
+g2-link-3: Study rooms and computers
+g2-href-3: "#rooms"
+group-3: Take part
+g3-link-2: Homework club
+g3-href-2: "#homework"
+g3-link-3: Volunteer with us
+g3-href-3: "#volunteer"
+group-4: Your account
+g4-link-2: Pay a fine or a fee
+g4-href-2: "#fees"
+g4-link-3: Change your PIN
+g4-href-3: "#pin"

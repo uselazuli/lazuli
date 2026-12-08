@@ -1,0 +1,215 @@
+- id: RV1
+  name: Judge the rendered screen with measurements
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    Judge the rendered screen, with measurements. Every opinion about color cites a measurement from the render: area, WCAG contrast ratio, hue, saturation and lightness, taken on desktop and on mobile. If the screen cannot be rendered, mark the review "unverified" and state no contrast ratios.
+  why: >-
+    The effect of a color exists only on the assembled screen, with its neighbors, its area and its light. The code does not show that.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Green s.1 (green changes with light, so test under the light of use); ch. Gray s.1 (gray changes with its surroundings). The demand to measure is our own method built on this.
+  when_to_break: >-
+    Never for approval. A first opinion without an environment may exist, labeled as a guess.
+  break_effect: >-
+    The viewer of the review receives an early hunch rather than a verdict, which feels quick and provisional, never settled.
+  test: >-
+    Each problem in the report has a measurement taken from the render. Fail if any comes with only an adjective ("feels heavy") or with a contrast ratio calculated in the head.
+  example: >-
+    On the mobile viewport the blue background takes the largest area after white and is the most saturated color on screen (PA4).
+  counterexample: >-
+    The colors are a bit strong.
+
+- id: RV2
+  name: Text contrast on its real background
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    Measure text contrast against the real background where the text appears (card, image, band), never against the page body. Test gray text, borders and placeholders on every surface they sit on. WCAG minimums are 4.5:1 for normal text and 3:1 for large text (24 px, or 18.66 px bold) and for interface components.
+  why: >-
+    The same color looks lighter or darker depending on its surroundings, and grays are the most affected.
+  origin: norm
+  source: >-
+    WCAG 2.2, success criteria 1.4.3 and 1.4.11; Heller, Psychology of Color, ch. Gray s.1 and s.11 (gray adapts to its surroundings)
+  measure: color.contrast
+  threshold: { normal: 4.5, large: 3 }
+  when_to_break: >-
+    Decorative or disabled text is outside the minimum under the norm. Even so, keep it recognizable.
+  break_effect: >-
+    The viewer reads the element as inactive or secondary, which is the intent, as long as it is still recognizable.
+  test: >-
+    The list of elements below the contrast minimum is empty in the measurer. For text on an image, sample the lightest pixel under the text in the render and compute the ratio with it.
+  example: >-
+    Gray #6B7280 passes on white (4.83:1) and fails on a #F3F4F6 card (4.39:1), so swap to #4B5563 (6.87:1).
+  counterexample: >-
+    A #9CA3AF placeholder approved because it looked legible in the design tool (2.54:1 on white).
+
+- id: RV3
+  name: Dark text for reading, color for small accents
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    Set running text in a dark neutral (graphite carrying the palette undertone). Chromatic color belongs only to a link (on the clickable span), a short label, a highlighted number or an icon. Never an entire paragraph in red, orange or yellow.
+  why: >-
+    At close range and in long text, any chromatic color gets in the way of reading. Dark text on light is the most credible, and text in a vivid color looks like an ad and gets ignored.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Yellow s.8 (far and near call for different colors; up close color tires); ch. Red s.19 (red text draws attention but looks like advertising and goes unread); ch. Black s.24 (black on white looks more truthful)
+  measure: color.text-chroma
+  threshold: { maxChromaticPct: 10 }
+  status: hypothesis
+  hypothesis: H10
+  when_to_break: >-
+    A short brand title may use the brand color if it passes WCAG.
+  break_effect: >-
+    The viewer treats the colored line as a brand voice or a call to attention, so it feels loud and promotional rather than informative.
+  test: >-
+    Is any paragraph or block of running text in a chromatic color? Fail if yes. The measured share of chromatic text helps find it, but the criterion is the block, not the percentage.
+  example: >-
+    An article in #1F2937 with underlined blue links.
+  counterexample: >-
+    A whole legal notice in red "to draw attention".
+
+- id: RV4
+  name: Light background to use, dark to display
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    Use a light background for use and a dark one for display. Reading screens and long work sit on a light background. Dark backgrounds suit a product hero, portfolio, gallery, player, or an optional dark mode (very dark gray instead of pure black, with less saturated accents).
+  why: >-
+    For reading, light background with dark text is easier, and the reverse tires. Colors glow more on black, so a dark background works to show, but it smothers color on large surfaces meant for use.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Yellow s.8 (light background, dark letters); ch. White s.14 (colors on white glow less than on black, but black does not suit large surfaces). The dark-mode rules are our own hypothesis.
+  when_to_break: >-
+    An audience that spends hours in dark environments (video editing, an IDE). There dark is the default, and RV2 applies even more strictly.
+  break_effect: >-
+    The viewer feels immersion and focus in a dim, cinematic space, with colors that seem to glow.
+  test: >-
+    Is the screen for reading or a long form, with a dark dominant background and no audience justification? Fail if yes.
+  example: >-
+    Documentation on white, with a dark hero on the product landing page.
+  counterexample: >-
+    A long form on black with electric blue fields.
+
+- id: RV5
+  name: Neighbor colors need a lightness gap
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    Between two neighboring chromatic colors, create a clear difference in lightness (one much darker) or separate them with white, black or a neutral. Classic cases are saturated blue with red, red with green, and light blue with light green.
+  why: >-
+    Two saturated chromatic colors of similar lightness side by side fight each other and shimmer, worst among light colors.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Blue s.12 (luminous blue and luminous red together flicker); ch. Yellow s.8 (chromatic colors should come with white or black; equal intensity makes it worse)
+  when_to_break: >-
+    A pop or festival look in a short piece, accepting the discomfort.
+  break_effect: >-
+    The viewer feels buzz and visual excitement, which suits a party and tires anyone who has to read.
+  test: >-
+    In a grayscale render, do two touching chromatic colors turn into nearly the same gray? If yes and there is no neutral between them, fail.
+  example: >-
+    A red seal with a white border on a blue band.
+  counterexample: >-
+    Text #E11D48 on a #2563EB background (1.10:1).
+
+- id: RV6
+  name: Color must fit what the person is doing
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    Ask whether the color fits what the person will do here. Never put a filter or overlay that changes the color of the food on food photos. Keep waiting, health and public service environments free of a dominant red.
+  why: >-
+    A color irritates when it does not match the function of the place, and food is the context where color perception is most critical.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Red s.20 to s.22 (a red canteen alters the food; an all-red public office shocks); ch. Blue s.1
+  when_to_break: >-
+    A brand that builds identity on strangeness, outside food and health.
+  break_effect: >-
+    The viewer feels a deliberate, slightly unsettling strangeness, which can be memorable where the setting is not about eating or care.
+  test: >-
+    Is there a colored overlay or filter on a food photo? Is red the dominant color on a health or public service screen? Any yes fails.
+  example: >-
+    A menu with a warm neutral background and unfiltered photos.
+  counterexample: >-
+    A menu with a red overlay on every photo.
+
+- id: RV7
+  name: Finish makes gray and brown feel premium
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    On screen, "material" means texture, image, shadow, type and spacing. A premium gray needs finish, because flat generic gray reads as cheap. Brown enters as a photo or texture of a natural material, not as a solid hex on a button or large background.
+  why: >-
+    The same color looks costly or cheap depending on the material. Gray and green are the most sensitive, and brown is accepted as a material (wood, leather) but rejected as a flat color.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. Gray s.12 to s.14; ch. Green s.17; ch. Brown s.1 and s.7; ch. Yellow s.12. The translation to screens is our own.
+  when_to_break: >-
+    A utilitarian interface, where flat gray is expected and no premium is promised.
+  break_effect: >-
+    The viewer feels plain function with no pretense, so the interface reads as honest and practical rather than luxurious.
+  test: >-
+    Does a brand that calls itself premium put most of the screen in one flat gray with no image or texture? Is a solid dark brown the background of a large block? Any yes fails.
+  example: >-
+    A furniture store with wood photos and a cream background.
+  counterexample: >-
+    A cafe with a flat brown background across the whole page.
+
+- id: RV8
+  name: Warm the white for long use and care
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    In a product for long use, emotional health, education or citizen service, warm the white: a slightly warm background, illustrations, photos of people, a warm accent. Pure white is right for hygiene products and laboratories.
+  why: >-
+    Absolute white says cleanliness, but in excess it turns cold and recalls a hospital. Very white spaces welcome people only with some touch of warmth.
+  origin: source
+  source: >-
+    Heller, Psychology of Color, ch. White s.7 (negative association with hospital white; hospitals soften with light yellow and pink; an all-white room welcomes only with small colored objects)
+  when_to_break: >-
+    When the message is asepsis or precision.
+  break_effect: >-
+    The viewer feels clinical cleanliness and exactness, so the screen reads as precise and trustworthy in a technical way.
+  test: >-
+    Does the intent include welcome while the screen is almost all pure white, with no image or warm accent? Fail if yes.
+  example: >-
+    A therapy app with a cream background and peach illustrations.
+  counterexample: >-
+    A psychological care portal all in white, gray and cold blue.
+
+- id: RV9
+  name: One protagonist per screen
+  area: color
+  moment: review
+  skill: lazuli-color-screen-review
+  rule: >-
+    Give one protagonist per screen. Whatever must be noticed gets the strongest treatment and the rest do not compete with it. One primary action carries the pure action color. Secondary actions use an outline, a neutral or a broken version of the same color. Nothing decorative has the same saturation as the primary button.
+  why: >-
+    Attention goes to the one element treated most strongly, and any rival with equal strength splits it.
+  origin: hypothesis
+  source: >-
+    Heller, Psychology of Color, ch. White s.19 and s.20 (etiquette: only the bride wears white, guests do not compete). Translating this to interfaces is our own hypothesis.
+  measure: weight.order
+  status: hypothesis
+  hypothesis: H9
+  when_to_break: >-
+    Screens that choose among equivalent options (plans side by side).
+  break_effect: >-
+    The viewer feels a fair choice between equals, with nothing pushing them toward one option.
+  test: >-
+    In the blurred render, is the primary action what stands out most? Is there more than one solid button in the action color in the same viewport without justification? Fail if it does not stand out or if there is a contest.
+  example: >-
+    A checkout with a solid "Pay" and "Back" as plain text.
+  counterexample: >-
+    Four colored buttons of equal intensity at the top.

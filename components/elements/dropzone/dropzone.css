@@ -1,0 +1,324 @@
+/* Dropzone. A viewfinder for photos: a well on the first surface (the inset of the look where the depth axis has one)
+   framed by a quiet line, with four crop marks in the ink at its corners, a heading in the display voice and the
+   words that open the chooser, underlined by the writing line in the action color. Files dragged over close the crop
+   marks in toward the middle and wash the well in the action tint (data-state="over"); keyboard focus on the file
+   input rings the zone; a refused file gives the zone the family's invalid mark (a heavy start edge in the alert
+   color) and field-message the words. The files taken are listed under it, one ruled row each: a preview, the name
+   (it wraps, never cut), the size in the look's numerals, and a remove key. dropzone.js springs a new row in and
+   slides the others when one leaves. With no script only the browser's own file input takes files (a drop on the
+   rest of the zone would open the file in the tab), so the heading and the choose words give way to title-plain,
+   which asks to choose, over the native input. Form: viewfinder. */
+[data-element="dropzone"] {
+  --field-h: var(--lz-control-h);
+  --zone-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 24%);
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  --mark: var(--lz-ink);
+  --mark-len: calc(var(--field-h) * 0.4);
+  --mark-w: calc(var(--lz-border-w) * 2);
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height. */
+[data-element="dropzone"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="dropzone"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+/* The zone. */
+[data-element="dropzone"] [data-part="zone"] {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: calc(var(--lz-space) * 0.3);
+  box-sizing: border-box;
+  min-block-size: calc(var(--field-h) * 3.6);
+  padding: calc(var(--field-h) * 0.6) calc(var(--field-h) * 0.5);
+  border: var(--lz-border-w) solid var(--zone-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The crop marks: two short strokes at each corner, set in from the curve of the corner. */
+[data-element="dropzone"][data-form="viewfinder"] [data-part="zone"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--lz-space) * 0.5 + min(max(var(--lz-radius-m), var(--lz-cut)), 2rem) * 0.3);
+  background-image:
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark));
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-size:
+    var(--mark-len) var(--mark-w), var(--mark-w) var(--mark-len),
+    var(--mark-len) var(--mark-w), var(--mark-w) var(--mark-len),
+    var(--mark-len) var(--mark-w), var(--mark-w) var(--mark-len),
+    var(--mark-len) var(--mark-w), var(--mark-w) var(--mark-len);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="dropzone"] [data-part="icon"] {
+  inline-size: 2em;
+  block-size: 2em;
+  margin-block-end: calc(var(--lz-space) * 0.2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--lz-border-w) * 1.5 + 0.75px);
+  stroke-linejoin: round;
+}
+[data-element="dropzone"] [data-part="title"] {
+  font-family: var(--lz-font-display);
+  font-size: 1.125em;
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+[data-element="dropzone"] [data-part="choose"] {
+  font-size: 0.9375em;
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: calc(var(--lz-border-w) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+  overflow-wrap: anywhere;
+}
+/* With the script the native input covers the zone, unseen but focusable; with none it shows in the zone. */
+[data-element="dropzone"][data-lz-ready] [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+[data-element="dropzone"]:not([data-lz-ready]) :is([data-part="title"], [data-part="choose"]),
+[data-element="dropzone"][data-lz-ready] [data-part="title-plain"] {
+  display: none;
+}
+[data-element="dropzone"] [data-part="title-plain"] {
+  font-family: var(--lz-font-display);
+  font-size: 1.125em;
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+[data-element="dropzone"]:not([data-lz-ready]) [data-part="input"] {
+  max-inline-size: 100%;
+  margin-block-start: calc(var(--lz-space) * 0.5);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875em;
+}
+
+/* Hover: the frame and the well step toward the ink. */
+[data-element="dropzone"] [data-part="zone"]:hover:not(:has(> [data-part="input"]:disabled)):not(:has(> [aria-invalid="true"])) {
+  --zone-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  background-color: color-mix(in oklab, var(--lz-surface-1), var(--lz-surface-2));
+}
+/* Pressed: a full step past hover (the same specificity as the hover rule, after it, so it wins), the well a step
+   toward the ink and the marks close in a little. */
+[data-element="dropzone"] [data-part="zone"]:active:not(:has(> [data-part="input"]:disabled)):not(:has(> [aria-invalid="true"])) {
+  --zone-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  background-color: color-mix(in oklab, var(--lz-surface-2), var(--lz-ink) 10%);
+}
+[data-element="dropzone"] [data-part="zone"]:active:not(:has(> [data-part="input"]:disabled))::before {
+  scale: 0.96;
+}
+/* Keyboard focus on the file input rings the zone. */
+[data-element="dropzone"] [data-part="zone"]:has(> [data-part="input"]:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* Files over the zone: the marks close in, in the action color pulled toward the ink, on the action tint. */
+[data-element="dropzone"][data-state="over"] [data-part="zone"] {
+  --zone-edge: var(--field-alert);
+  --mark: var(--field-alert);
+  background-color: color-mix(in oklab, var(--lz-action) 12%, var(--lz-surface-1));
+}
+[data-element="dropzone"][data-state="over"] [data-part="zone"]::before {
+  scale: 0.9;
+}
+/* Invalid: the family's mark, a heavy start edge and the frame in the alert color on a faint wash. */
+[data-element="dropzone"] [data-part="zone"]:has(> [aria-invalid="true"]) {
+  --zone-edge: var(--field-alert);
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+/* Pressed while invalid: the same wash a surface step deeper (the marks close in as on any press). */
+[data-element="dropzone"] [data-part="zone"]:active:not(:has(> [data-part="input"]:disabled)):has(> [aria-invalid="true"]) {
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-2));
+}
+/* Disabled: a dashed frame with no well, the words and marks at 45%. */
+[data-element="dropzone"] [data-part="zone"]:has(> [data-part="input"]:disabled) {
+  --zone-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --mark: color-mix(in oklab, var(--lz-ink) 30%, var(--lz-paper));
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  cursor: not-allowed;
+}
+[data-element="dropzone"] [data-part="zone"]:has(> [data-part="input"]:disabled) > [data-part="choose"] {
+  text-decoration-color: currentColor;
+}
+[data-element="dropzone"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+
+/* The files taken: ruled rows under the zone. */
+[data-element="dropzone"] [data-part="files"] {
+  display: grid;
+  margin: calc(var(--lz-space) * 0.5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="dropzone"] [data-part="files"]:empty {
+  display: none;
+}
+[data-element="dropzone"] [data-part="file"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.75);
+  padding-block: calc(var(--lz-space) * 0.4);
+  border-block-end: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 12%);
+}
+[data-element="dropzone"] [data-part="preview"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--field-h) * 0.9);
+  block-size: calc(var(--field-h) * 0.9);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  object-fit: cover;
+}
+[data-element="dropzone"] [data-part="preview"] > svg {
+  inline-size: 55%;
+  block-size: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--lz-border-w) * 1.5 + 0.75px);
+  stroke-linejoin: round;
+}
+[data-element="dropzone"] [data-part="file-name"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="dropzone"] [data-part="file-size"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.875em;
+  font-variant-numeric: var(--lz-numerals);
+  white-space: nowrap;
+}
+[data-element="dropzone"] [data-part="remove"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: max(1.5rem, calc(var(--field-h) * 0.72));
+  block-size: max(1.5rem, calc(var(--field-h) * 0.72));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  cursor: pointer;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="dropzone"] [data-part="remove"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--lz-border-w) * 1.5 + 0.75px);
+  stroke-linecap: square;
+}
+[data-element="dropzone"] [data-part="remove"]:hover:not(:disabled) {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="dropzone"] [data-part="remove"]:active:not(:disabled) {
+  background-color: color-mix(in oklab, var(--lz-surface-2), var(--lz-ink) 22%);
+  color: var(--lz-ink);
+}
+[data-element="dropzone"] [data-part="remove"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+[data-element="dropzone"] [data-part="remove"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 40%, var(--lz-paper));
+  cursor: not-allowed;
+}
+/* The status is read, not seen. */
+[data-element="dropzone"] > [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The cut shape where corner-shape is missing: the zone and the previews are clipped to the bevel, and each cut
+   corner of the zone draws its edge inside the clip, so the frame stays closed; the focus ring moves inside too. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="dropzone"] [data-part="zone"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--zone-edge) 50%, var(--zone-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--zone-edge) 50%, var(--zone-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--zone-edge) 50%, var(--zone-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--zone-edge) 50%, var(--zone-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    /* The clip would cut the focus ring off: it is drawn inside the frame. */
+    [data-element="dropzone"] [data-part="zone"]:has(> [data-part="input"]:focus-visible) {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+    [data-element="dropzone"] [data-part="preview"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Reduced motion: the marks, the well and the keys change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="dropzone"] [data-part="zone"],
+  [data-element="dropzone"] [data-part="zone"]::before,
+  [data-element="dropzone"] [data-part="remove"] {
+    transition: none !important;
+  }
+}

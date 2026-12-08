@@ -1,0 +1,82 @@
+/*
+  hero, split media: the picture fills the left half of the band from edge to edge, cropped by the image frame; the
+  copy fills the right half with the headline at the top and the lede and the action at the foot, so the half reads
+  as a column with two ends. Under 64rem the picture becomes a band across the top that takes the height the copy
+  leaves, and the copy follows it at the foot of the view, set close.
+*/
+section[data-piece="hero"].hero--split-media {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s5: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  padding: 0;
+}
+
+.hero--split-media .hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+/* The crop keeps the right of the drawing, where the bike stands; a project sets its own focus on the frame. */
+.hero--split-media .hero-split__media {
+  --image-frame-focus: 75% 50%;
+  margin: 0;
+  max-inline-size: none;
+}
+
+.hero--split-media .hero-split__media > [data-part="picture"] {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.hero--split-media .hero-split__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(4 * var(--lz-space));
+  min-width: 0;
+  padding: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+}
+
+.hero--split-media .hero-split__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(var(--hero-s5), 6vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--split-media .hero-split__lede {
+  max-width: var(--lz-measure);
+  margin: 0 0 calc(2 * var(--lz-space));
+  font-size: var(--hero-s1);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  .hero--split-media .hero-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(min(40svh, 66vw), 1fr) auto;
+    min-height: 0;
+  }
+
+  .hero--split-media .hero-split__copy {
+    justify-content: flex-start;
+    gap: calc(3 * var(--lz-space));
+  }
+
+  .hero--split-media .hero-split__title {
+    font-size: min(var(--hero-s5), 9vw);
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero--split-media .hero-split__lede {
+    font-size: 1rem;
+  }
+}

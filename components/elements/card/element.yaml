@@ -1,0 +1,20 @@
+kind: element
+id: card
+name: Card
+family: display
+rules: [AO1, AO3, RV2, RV3, TR1, US3, UR9, UR10, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, dur-3, ease-in-out, ease-out, ease-spring, elev-1, elev-2, font-display, font-text, ink, line, measure, numerals, paper, radius-l, radius-m, radius-s, scale, space, surface-1, surface-2, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [title-id, title, href, body, meta, media-src, media-alt, back-title, item-1, item-2, item-3, back-link, turn, turn-back, more]
+forms: [plain, media, spotlight, tilt, flip, expand]
+sizes: []
+states: [default, hover, focus-visible, pressed, front, back, open, closed]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one card alone has no composition to measure (empty space is all leftover around one card)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one card alone has no composition to measure (in the media and flip forms the picture or the body and the title are the only blocks, so none can lead by twice)" }
+    - { rule: PA11, reason: "a card leads to a page through its title and is not the page's main action, so a page holding only a card shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a card leads to a page through its title and is not the page's main action, so a page holding only a card shows no main action; the main action of a page is its solid button" }
+    - { rule: AP4, reason: "the card title is an h3, since cards sit in a group under a section's h2; a page that holds cards alone under its h1 has no h2 between them, so the outline skips a level there and nowhere in a real page" }

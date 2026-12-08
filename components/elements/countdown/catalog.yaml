@@ -1,0 +1,20 @@
+# Synthetic copy for the slots of the countdown, shown by lazuli show-catalog: a spring bike swap at a workshop, set in
+# 2099 so that a page rendered from it on any day before then reads "<n> days to go", the same form of words.
+# starts-iso is the start in ISO 8601 with its offset and ends-iso the end; date is the start as people read it and zone
+# names the time zone in words. left-asof is one phrase that says the day it was counted from and the time left, so it
+# is true with no script. The script writes the time left from the visitor's clock to starts-iso in the words of
+# left-days to left-minute ({n} stands for the number; the -day, -hour and -minute forms are the singular), left-now
+# from the start until ends-iso, and left-passed after it, when the page opens and when the person comes back to it.
+starts-iso: "2099-03-21T09:00-04:00"
+ends-iso: "2099-03-21T15:00-04:00"
+date: Saturday 21 March 2099, 9:00 to 15:00
+zone: Eastern Daylight Time
+left-asof: On 2 March, 19 days to go
+left-days: "{n} days to go"
+left-day: "{n} day to go"
+left-hours: "{n} hours to go"
+left-hour: "{n} hour to go"
+left-minutes: "{n} minutes to go"
+left-minute: "{n} minute to go"
+left-now: Under way now, until 15:00 Eastern Daylight Time
+left-passed: The bike swap took place on Saturday 21 March 2099

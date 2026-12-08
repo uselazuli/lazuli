@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<title>A blue tandem with two saddles and two new chains, side on</title>
+<rect width="1200" height="500" fill="#e8e1d3"/>
+<rect y="430" width="1200" height="70" fill="#a59c8e"/>
+<circle cx="200" cy="330" r="110" fill="none" stroke="#24282e" stroke-width="16"/>
+<circle cx="1000" cy="330" r="110" fill="none" stroke="#24282e" stroke-width="16"/>
+<g stroke="#6d747c" stroke-width="4"><path d="M100 330 H300 M200 230 V430 M130 260 L270 400 M130 400 L270 260 M900 330 H1100 M1000 230 V430 M930 260 L1070 400 M930 400 L1070 260"/></g>
+<g fill="none" stroke="#9aa3ab" stroke-width="5"><circle cx="380" cy="350" r="30"/><circle cx="700" cy="350" r="30"/></g>
+<path d="M200 330 L380 350 L700 350 M200 330 L330 150 L380 350 M330 150 L640 150 L700 350 L960 170 L640 150 M960 170 L980 230 L1000 330" fill="none" stroke="#2f4f73" stroke-width="16" stroke-linejoin="round"/>
+<path d="M200 318 L380 320 M380 324 L700 324" stroke="#c2c8ce" stroke-width="5"/>
+<rect x="282" y="110" width="96" height="22" rx="10" fill="#2b2622"/>
+<rect x="592" y="110" width="96" height="22" rx="10" fill="#2b2622"/>
+<path d="M640 150 L652 106 L700 98 M960 170 L956 120 L910 112" fill="none" stroke="#24282e" stroke-width="12" stroke-linecap="round"/>
+</svg>

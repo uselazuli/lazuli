@@ -1,0 +1,178 @@
+/*
+  offer, single plan: one yearly plan said as one statement across the band. The heading stays small and quiet at the
+  top on the start side, so the clearing beside it is the band's rest; the price runs under it at the largest size of
+  the band (it is what the visitor came to read), and the terms and the one filled button close the statement at its
+  end. Under it the year runs across as a strip: four visits side by side on one ink rule, the month in the display
+  face and what is done under it, so the eye reads the price once and then along the year. On a phone the statement
+  stacks (price, terms, button) and the strip turns down the page, one visit under the other. Sizes step on the look's
+  scale (--lz-scale) from 1rem.
+*/
+.offer.offer--year {
+  --year-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --year-t1: calc(1rem * var(--lz-scale));
+  --year-t2: calc(var(--year-t1) * var(--lz-scale));
+  --year-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  --year-heading: color-mix(in oklab, var(--lz-ink) 85%, var(--lz-paper));
+  display: block;
+  min-height: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--year-gutter);
+}
+
+.offer-year {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.offer-year__head {
+  grid-column: 1 / 6;
+  display: grid;
+  gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+}
+
+.offer-year__eyebrow,
+.offer-year__title,
+.offer-year__terms {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.offer-year__eyebrow {
+  color: var(--year-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.offer-year__title {
+  max-width: 24ch;
+  color: var(--year-heading);
+  font-family: var(--lz-font-display);
+  font-size: var(--year-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* The statement: the price on the start side, the terms and the action closing it at the end, on one floor. */
+.offer-year__statement {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: calc(1.5 * var(--lz-space));
+}
+
+.offer-year__statement > [data-element="price"] {
+  --price-figure: clamp(9rem, 27vw, 14rem);
+  grid-column: 1 / 9;
+}
+
+.offer-year__close {
+  grid-column: 9 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+  padding-bottom: calc(0.5 * var(--lz-space));
+}
+
+.offer-year__terms {
+  max-width: 30ch;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.offer-year__close > [data-element="button"] {
+  max-width: 100%;
+}
+
+/* The year: four visits across on one ink rule, each a column. */
+.offer-year__visits {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.offer-year__visit {
+  display: grid;
+  align-content: start;
+  gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  padding-top: var(--lz-space);
+}
+
+.offer-year__month {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--year-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.offer-year__what {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--year-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  .offer-year__head {
+    grid-column: 1 / 7;
+  }
+
+  .offer-year__statement > [data-element="price"] {
+    grid-column: 1 / -1;
+  }
+
+  .offer-year__close {
+    grid-column: 1 / 7;
+  }
+
+  .offer-year__visits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: calc(1.5 * var(--lz-space));
+  }
+}
+
+/* A phone: the strip turns down the page, each visit a row with its month on the start side. */
+@media (max-width: 40rem) {
+  .offer-year__head {
+    grid-column: 1 / 10;
+  }
+
+  .offer-year__close {
+    grid-column: 1 / -1;
+  }
+
+  /* The words keep to a short measure on the start side, so the end side of the phone stays clear. */
+  .offer-year__terms {
+    max-width: 15rem;
+  }
+
+  .offer-year__visits {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    max-width: 17rem;
+  }
+
+  .offer-year__visit {
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+    column-gap: var(--lz-space);
+    padding-block: calc(0.75 * var(--lz-space));
+    border-bottom: var(--lz-border-w) solid var(--lz-line);
+  }
+}

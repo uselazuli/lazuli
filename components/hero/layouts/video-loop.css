@@ -1,0 +1,72 @@
+/*
+  hero, video loop: a head row (the eyebrow over the headline in seven columns, the lede and the action in the other
+  five, standing on the headline's baseline) and the film across the full frame under it. The film is the video
+  frame: its poster is the first frame, with JavaScript off the native controls show on it, and it plays only when a
+  person presses play, then loops. Nothing in the layout moves by itself.
+*/
+section[data-piece="hero"].hero--video-loop {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s4: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+}
+
+.hero--video-loop .hero-film {
+  display: grid;
+  align-content: start;
+  row-gap: calc(3 * var(--lz-space));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--video-loop .hero-film__head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(6 * var(--lz-space)));
+  align-items: end;
+}
+
+.hero--video-loop .hero-film__eyebrow {
+  grid-column: 1 / -1;
+}
+
+.hero--video-loop .hero-film__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(var(--hero-s4), 6vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--video-loop .hero-film__lede {
+  max-width: var(--lz-measure);
+  margin: 0 0 calc(1.5 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hero--video-loop .hero-film__frame {
+  max-inline-size: none;
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .hero--video-loop .hero-film__head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(2 * var(--lz-space));
+  }
+
+  .hero--video-loop .hero-film__title {
+    font-size: min(var(--hero-s4), 10vw);
+  }
+}
+
+/* On a phone the film stands as a tall crop, so it fills the view under the copy instead of a thin strip. */
+@media (max-width: 40rem) {
+  .hero--video-loop .hero-film__frame > [data-part="stage"] {
+    aspect-ratio: 4 / 5;
+  }
+}

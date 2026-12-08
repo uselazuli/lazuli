@@ -1,0 +1,41 @@
+id: about
+name: About
+effect: The visitor knows who is behind the company, what it holds to and where it is, and can check what it says about itself.
+hypothesis: CH25
+rules: [AP1, AP4, RV2, TR1, TR4, TR5, CR12, CR13]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [title, lede, body, fact-1, fact-1-is, fact-2, fact-2-is, fact-3, fact-3-is, fact-4, fact-4-is, farms-href, farms-text, map-src, map-alt, map-caption, map-credit]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an about rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an about rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column (350 px) holds 46.4 to 49.2 characters, and in Portuguese the paragraph wraps ragged to 41.5 characters per line over 5 lines and the map's caption to 39.7 over 4, its last line left out, under the 45-character floor; at 768 and 1440 both keep to the reading measure" }
+    - { rule: UR2, reason: "UR2 is not an about rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an about rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Facts and place
+    elements: [image-frame, definition-list, link]
+    variants: []
+  - id: manifesto
+    name: Manifesto
+    elements: []
+    variants: []
+  - id: founder-note
+    name: Founder's note
+    elements: [avatar]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: TR1, widths: [390], reason: "at 390 the phone column (350 px on Brut) holds 45.4 characters at the letter's size, a step over the text, and a paragraph of the letter wraps ragged to 40.7 characters per line over 4 lines, its last line left out, under the 45-character floor; on Atelier's 340 px column it is not judged; at 768 and 1440 it keeps to the reading measure" }
+  - id: evidence
+    name: Values with evidence
+    elements: [link]
+    variants: []
+  - id: then-and-now
+    name: Then and now
+    elements: []
+    variants: []

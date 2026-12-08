@@ -1,0 +1,41 @@
+id: how-it-works
+name: How it works
+effect: The visitor knows, before starting, what they will do at each step, what they get from it and how long the whole takes.
+hypothesis: CH15
+rules: [AP4, RV2, TR1, TR4, CR12]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, action-href, action, price-note, step-1-iso, step-1-when, step-1-do, step-1-detail, get-label, step-1-get, step-2-iso, step-2-when, step-2-do, step-2-detail, step-2-get, step-3-iso, step-3-when, step-3-do, step-3-detail, step-3-get, step-4-iso, step-4-when, step-4-do, step-4-detail, step-4-get, total]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a how-it-works rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a how-it-works rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a how-it-works rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a how-it-works rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Do and get
+    elements: [button]
+    variants: []
+  - id: timeline
+    name: Timeline
+    elements: [timeline-item, button]
+    variants: []
+  - id: staircase
+    name: Staircase
+    elements: [image-frame, button]
+    variants: []
+  - id: sentence
+    name: One sentence
+    elements: [button]
+    variants: []
+  - id: route-map
+    name: Route map
+    elements: [image-frame, button]
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "the route map leads with the drawn map of the garment's journey, a picture that outweighs any button by its area; the action closes the keyed stops beside it, and on a tablet or a phone it falls under the map, below the first view" }
+      - { rule: PA11, reason: "PA11 reads the same weight order: the map comes before the action by area, and on a tablet or a phone the action sits under the map, below the first view" }
+    variants: []

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Type collapsed and off canvas</title>
+<style>
+  html, body { margin: 0; }
+  body { font-family: sans-serif; font-size: 16px; }
+  /* A collapsed menu: full width, clipped to zero height. */
+  .menu { max-height: 0; overflow: hidden; font-family: monospace; }
+  /* A closed drawer moved off the page by a transform. */
+  .drawer { position: absolute; top: 0; left: 0; width: 300px; transform: translateX(-200%); font-family: serif; }
+  /* A track scrolled so its second slide is out of view. */
+  .track { display: flex; width: 300px; overflow: hidden; }
+  .slide { flex: 0 0 300px; }
+  .slide + .slide { font-family: cursive; }
+</style></head>
+<body>
+<nav class="menu"><p>Menu item text in a collapsed menu that nobody sees until it opens.</p></nav>
+<aside class="drawer"><p>Drawer text in a closed drawer placed off the page.</p></aside>
+<div class="track"><p class="slide">The slide in view.</p><p class="slide">The slide out of view.</p></div>
+<h1>Visible heading</h1>
+<p>Visible copy in the page face.</p>
+</body></html>

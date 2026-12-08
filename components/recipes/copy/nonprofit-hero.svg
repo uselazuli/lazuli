@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>A wooden drawer of seed packets, with a bean pod split open in front of it and a pencil label</title>
+<rect x="0" y="0" width="640" height="640" fill="#f6f1e6"/>
+<path d="M70 200 L570 200 L570 420 L70 420 Z" fill="#a8774f"/>
+<path d="M90 220 L550 220 L550 400 L90 400 Z" fill="#7d5a3e"/>
+<g stroke="#3c2a1e" stroke-width="2">
+<rect x="104" y="150" width="70" height="230" fill="#fbf8f1"/>
+<rect x="184" y="140" width="70" height="240" fill="#e7d9b8"/>
+<rect x="264" y="155" width="70" height="225" fill="#fbf8f1"/>
+<rect x="344" y="145" width="70" height="235" fill="#d9e6d2"/>
+<rect x="424" y="160" width="70" height="220" fill="#fbf8f1"/>
+</g>
+<g fill="#2f6f68">
+<rect x="114" y="170" width="50" height="10"/><rect x="194" y="160" width="50" height="10"/><rect x="274" y="175" width="50" height="10"/><rect x="354" y="165" width="50" height="10"/><rect x="434" y="180" width="50" height="10"/>
+</g>
+<path d="M70 420 L570 420 L590 470 L50 470 Z" fill="#8c6444"/>
+<rect x="270" y="436" width="100" height="22" rx="4" fill="#d8cfc2"/>
+<path d="M120 560 Q260 500 420 540 Q300 600 120 560 Z" fill="#7fa65a"/>
+<path d="M140 556 Q270 520 400 540" fill="none" stroke="#5c7f3c" stroke-width="4"/>
+<g fill="#6b3f63">
+<ellipse cx="200" cy="548" rx="22" ry="14"/><ellipse cx="255" cy="540" rx="22" ry="14"/><ellipse cx="310" cy="538" rx="22" ry="14"/><ellipse cx="362" cy="542" rx="20" ry="13"/>
+</g>
+<path d="M440 600 L600 520" stroke="#e0a43a" stroke-width="12" stroke-linecap="round"/>
+<path d="M600 520 L614 513" stroke="#3c4248" stroke-width="8" stroke-linecap="round"/>
+<path d="M460 520 L560 520 L560 560 L460 560 Z" fill="#fbf8f1" stroke="#3c4248" stroke-width="2" transform="rotate(-8 510 540)"/>
+<path d="M475 535 L545 528 M477 548 L530 543" stroke="#9aa3ad" stroke-width="3"/>
+</svg>

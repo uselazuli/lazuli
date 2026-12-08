@@ -1,0 +1,313 @@
+/* Choice cards. Labelled native radios (form single) or checkboxes (form multiple) in a fieldset named by its legend,
+   each laid over a whole card, so the card is the target and the keys and the form value are the browser's. A card
+   holds a name, a detail line and a figure row: the price in the display face with the look's numerals, the time
+   beside it. Its corner is the medium radius of the look. The mark in the top end corner says what kind of choice it
+   is: a ring (a true circle) for one of many, a box (never round enough to be a circle) for several. Chosen draws a
+   second edge inside the card in the action color (an inner frame that fades in, so nothing moves), lays a faint
+   action wash and fills the mark (the dot springs out, the tick draws in). Hover takes the edge toward the ink with a
+   surface step; a press steps the surface again and sinks the card. Invalid (aria-invalid="true" on the fieldset,
+   written by field-message.js) frames every card in the action color pulled toward the ink, with the field message
+   under the cards. */
+[data-element="choice-cards"] {
+  --cc-h: var(--lz-control-h);
+  --cc-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --cc-mark: color-mix(in oklab, var(--lz-ink) 62%, var(--lz-paper));
+  --cc-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 52rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.35;
+}
+[data-element="choice-cards"][data-size="s"] {
+  --cc-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="choice-cards"][data-size="l"] {
+  --cc-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="choice-cards"] > legend {
+  margin-block-end: calc(var(--lz-space) * 0.6);
+  padding: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="choice-cards"]:is([data-form="single"], [data-form="multiple"]) > [data-part="cards"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5em), 1fr));
+  gap: calc(var(--lz-space) * 0.75);
+}
+
+/* A card: name and mark on the first row, the detail under, the figure row at the foot. */
+[data-element="choice-cards"] [data-part="card"] {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "label mark" "detail detail" "figure figure";
+  column-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: calc(var(--cc-h) * 0.36) calc(var(--cc-h) * 0.4);
+  border: var(--lz-border-w) solid var(--cc-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  box-shadow: var(--lz-elev-1);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    translate var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The inner edge of a chosen card, drawn inside the border so the card keeps its size. */
+[data-element="choice-cards"] [data-part="card"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--lz-border-w) * -1);
+  z-index: 0;
+  border: calc(var(--lz-border-w) + max(1px, var(--lz-border-w))) solid var(--lz-action);
+  border-radius: inherit;
+  corner-shape: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="choice-cards"] [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-element="choice-cards"] [data-part="label"] {
+  grid-area: label;
+  align-self: center;
+  min-inline-size: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1em * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-element="choice-cards"] [data-part="detail"] {
+  grid-area: detail;
+  margin-block-start: calc(var(--lz-space) * 0.35);
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.9375em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+[data-element="choice-cards"] [data-part="figure"] {
+  grid-area: figure;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.6em;
+  margin-block-start: calc(var(--lz-space) * 0.9);
+  padding-block-start: calc(var(--lz-space) * 0.6);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="choice-cards"] [data-part="price"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(1em * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+}
+[data-element="choice-cards"] [data-part="time"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875em;
+  letter-spacing: var(--lz-track-label);
+  overflow-wrap: anywhere;
+}
+
+/* The marks: the ring of one of many, the box of several, on the first line of the name. */
+[data-element="choice-cards"] :is([data-part="ring"], [data-part="box"]) {
+  grid-area: mark;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: 0.1em;
+  border: max(1.5px, var(--lz-border-w)) solid var(--cc-mark);
+  background-color: var(--lz-paper);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="choice-cards"] [data-part="ring"] {
+  border-radius: 50%;
+}
+[data-element="choice-cards"] [data-part="ring"]::after {
+  content: "";
+  position: absolute;
+  inset: 0.2em;
+  border-radius: 50%;
+  background-color: var(--lz-action);
+  scale: 0;
+  transition: scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="choice-cards"] [data-part="box"] {
+  border-radius: max(min(calc(var(--lz-radius-s) * 0.5), calc(var(--lz-control-h) * 0.1)), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  color: var(--lz-action-ink);
+}
+[data-element="choice-cards"] [data-part="box"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="choice-cards"] [data-part="tick"] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="choice-cards"] :is([data-part="dash"], [data-part="dash-track"]) {
+  display: none;
+}
+
+/* Hover: the edge toward the ink (never over the alert edge of an invalid group), one surface step. Pressed: a second
+   step, the card sinks. */
+[data-element="choice-cards"] [data-part="card"]:hover:not(:has(> input:disabled)) {
+  background-color: var(--lz-surface-1);
+}
+[data-element="choice-cards"]:not([aria-invalid="true"]) [data-part="card"]:hover:not(:has(> input:disabled)) {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 80%);
+}
+[data-element="choice-cards"]:not([aria-invalid="true"]) [data-part="card"]:hover:not(:has(> input:disabled)) > :is([data-part="ring"], [data-part="box"]) {
+  border-color: var(--lz-ink);
+}
+[data-element="choice-cards"] [data-part="card"]:active:not(:has(> input:disabled)) {
+  background-color: var(--lz-surface-2);
+  translate: 0 var(--lz-border-w);
+}
+[data-element="choice-cards"] [data-part="card"]:has(> input:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* Chosen: the inner edge, the wash, the mark filled. */
+[data-element="choice-cards"] [data-part="card"]:has(> input:checked) {
+  border-color: var(--lz-action);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-paper));
+}
+[data-element="choice-cards"] [data-part="card"]:has(> input:checked):hover:not(:has(> input:disabled)) {
+  background-color: color-mix(in oklab, var(--lz-action) 12%, var(--lz-paper));
+}
+[data-element="choice-cards"] [data-part="card"]:has(> input:checked):active:not(:has(> input:disabled)) {
+  background-color: color-mix(in oklab, var(--lz-action) 18%, var(--lz-paper));
+}
+[data-element="choice-cards"] [data-part="card"]:has(> input:checked)::after {
+  opacity: 1;
+}
+[data-element="choice-cards"] input:checked ~ [data-part="ring"],
+[data-element="choice-cards"] [data-part="card"]:hover:not(:has(> input:disabled)) > input:checked ~ [data-part="ring"] {
+  border-color: var(--lz-action);
+}
+[data-element="choice-cards"] input:checked ~ [data-part="ring"]::after {
+  scale: 1;
+}
+[data-element="choice-cards"] input:checked ~ [data-part="box"],
+[data-element="choice-cards"] [data-part="card"]:hover:not(:has(> input:disabled)) > input:checked ~ [data-part="box"] {
+  border-color: var(--lz-action);
+  background-color: var(--lz-action);
+}
+[data-element="choice-cards"] input:checked ~ [data-part="box"] [data-part="tick"] {
+  stroke-dashoffset: 0;
+}
+
+/* Invalid: every card framed in the alert color. */
+[data-element="choice-cards"][aria-invalid="true"] [data-part="card"] {
+  border-color: var(--cc-alert);
+}
+[data-element="choice-cards"][aria-invalid="true"] :is([data-part="ring"], [data-part="box"]) {
+  border-color: var(--cc-alert);
+  background-color: color-mix(in oklab, var(--lz-action) 9%, var(--lz-paper));
+}
+
+/* Disabled (the fieldset or one card): a dashed edge, no lift, the text at 45%; a chosen disabled card keeps its mark. */
+[data-element="choice-cards"] [data-part="card"]:has(> input:disabled) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  box-shadow: none;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="choice-cards"] [data-part="card"]:has(> input:disabled) :is([data-part="detail"], [data-part="time"]) {
+  color: inherit;
+}
+[data-element="choice-cards"] [data-part="card"]:has(> input:disabled)::after {
+  border-color: currentColor;
+}
+[data-element="choice-cards"] input:disabled ~ :is([data-part="ring"], [data-part="box"]) {
+  border-style: dashed;
+  border-color: currentColor;
+  background-color: var(--lz-surface-2);
+}
+[data-element="choice-cards"] input:disabled ~ [data-part="ring"]::after,
+[data-element="choice-cards"] input:disabled:checked ~ [data-part="box"] {
+  background-color: currentColor;
+}
+[data-element="choice-cards"] input:disabled:checked ~ [data-part="box"] {
+  color: var(--lz-paper);
+}
+
+[data-element="choice-cards"] > [data-element="field-message"] {
+  margin-block-start: calc(var(--lz-space) * 0.6);
+}
+
+/* The cut shape where corner-shape is missing: the cards and the box are squared instead of clipped, so their edges
+   and the inner edge of a chosen card stay whole at the corners. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="choice-cards"] [data-part="card"],
+    [data-element="choice-cards"] [data-part="box"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the inner edge, the dot and the tick show at once, nothing sinks. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="choice-cards"] [data-part="card"],
+  [data-element="choice-cards"] [data-part="card"]::after,
+  [data-element="choice-cards"] :is([data-part="ring"], [data-part="box"]),
+  [data-element="choice-cards"] [data-part="ring"]::after,
+  [data-element="choice-cards"] [data-part="tick"] {
+    transition: none !important;
+  }
+}

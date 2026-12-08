@@ -1,0 +1,111 @@
+/*
+  about, founder's note: the heading over a letter. The letter takes columns five to eleven of twelve at the look's
+  reading measure: the greeting, the paragraphs a little larger than the text, the sign-off, and the signature in
+  the display face. The margin, columns one to three, holds what a letter's head would: the founder's portrait,
+  name and role, and the date the letter was written, all on a rule level with the greeting. On a tablet and a
+  phone the margin runs over the letter as one line of face, name and date.
+*/
+[data-layout="founder-note"] .about-note__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--about-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="founder-note"] .about-note__title {
+  grid-column: 5 / -1;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--about-t3), 3vw, var(--about-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="founder-note"] .about-note__margin {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  padding-block-start: var(--lz-space);
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  min-width: 0;
+}
+
+[data-layout="founder-note"] .about-note__who {
+  display: grid;
+  margin: 0;
+}
+
+[data-layout="founder-note"] .about-note__name {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="founder-note"] .about-note__role,
+[data-layout="founder-note"] .about-note__date {
+  margin: 0;
+  color: var(--about-quiet);
+  font-size: 0.9375rem;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="founder-note"] .about-note__letter {
+  grid-column: 5 / 12;
+  grid-row: 2;
+  display: grid;
+  row-gap: var(--lz-space);
+  max-width: var(--lz-measure);
+  padding-block-start: var(--lz-space);
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+[data-layout="founder-note"] .about-note__letter p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="founder-note"] .about-note__off {
+  margin-block-start: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="founder-note"] .about-note__sign {
+  font-family: var(--lz-font-display);
+  font-size: var(--about-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="founder-note"] .about-note__title,
+  [data-layout="founder-note"] .about-note__margin,
+  [data-layout="founder-note"] .about-note__letter {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  [data-layout="founder-note"] .about-note__margin {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--lz-space);
+  }
+
+  [data-layout="founder-note"] .about-note__margin > [data-element="avatar"] {
+    grid-row: 1 / span 2;
+  }
+
+  [data-layout="founder-note"] .about-note__letter {
+    border-top: 0;
+    padding-block-start: 0;
+  }
+}

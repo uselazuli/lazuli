@@ -1,0 +1,288 @@
+/* Table. A record of rows read across: the caption is a small title in the display face; the column heads are labels
+   in the look's case and tracking standing on a rule of the ink two lines thick, and each row stands on the look's
+   line, never boxed and never striped. The row head (the first cell) is in the heavier weight; figures sit at the
+   end of their column in the look's numerals, so a column of prices lines up by its last digit.
+   sort: with the script every head is a button; its mark is a pair of small strokes, both quiet while the column
+   does not order the rows, one of them in full ink once it does (up rising, down falling). The column that orders
+   the rows (data-sorted on its cells) takes the first surface step, so the eye finds it before reading the mark.
+   A row under the pointer takes a surface step too, so a long row can be followed across.
+   plain: the same table with no script and no sort controls, a table that only shows; its box is a tab stop in the
+   markup, so a keyboard reaches what it scrolls on a narrow screen.
+   sticky-header: the same table, its heads still sort buttons, in a box of about six rows that scrolls; the heads stay on top on the paper with
+   their thick rule, which is the edge between them and the rows passing under, in a flat look as in a deep one.
+   In a box narrower than the table (a phone) the cells close up and the table scrolls inside its box with words kept
+   whole; each end with columns out of view fades into whatever ground the table sits on, below the caption.
+   Sizes s, m, l set the text and the room in each cell; a head button is never under 24 px high. */
+/* The fade at an end with columns out of view, read by the box below and by a layout that sizes its columns around it.
+   It is registered as a length, so it is worked out once on the table, at the table's text size, and every cell
+   inside reads the same width whatever its own text size. */
+@property --table-fade {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+[data-element="table"] {
+  --table-pad-block: calc(var(--lz-space) * 0.6);
+  --table-pad-inline: calc(var(--lz-space) * 0.75);
+  --table-rule: calc(max(1px, var(--lz-border-w)) * 2);
+  --table-edge: calc(var(--lz-space) * 0.4);
+  --table-fade: 2.5em;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + var(--lz-control-h) * 4));
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+[data-element="table"][data-size="s"] {
+  --table-pad-block: calc(var(--lz-space) * 0.4);
+  --table-pad-inline: calc(var(--lz-space) * 0.5);
+  font-size: 0.875rem;
+}
+[data-element="table"][data-size="l"] {
+  --table-pad-block: calc(var(--lz-space) * 0.8);
+  --table-pad-inline: var(--lz-space);
+  font-size: 1.0625rem;
+}
+[data-element="table"]:is([data-form="sort"], [data-form="sticky-header"], [data-form="plain"]) > [data-part="scroll"] {
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  /* The box takes the width it is given, never its table's: a table wider than that scrolls inside it, words kept
+     whole. It is also the size container the cells read. */
+  container-type: inline-size;
+}
+[data-element="table"] > [data-part="scroll"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="table"] table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="table"] caption {
+  /* The containing block of the off-screen note, so the note stays inside the scrolling box. */
+  position: relative;
+  padding-block-end: calc(var(--lz-space) * 0.75);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1em * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.25;
+  text-align: start;
+  text-wrap: balance;
+}
+/* The note, the order's word in a head button and the status line are for assistive tech only: off screen, still read
+   (never visibility hidden). */
+[data-element="table"] caption > [data-part="sort-note"],
+[data-element="table"] [data-part="sort-state"],
+[data-element="table"] > [data-part="sort-status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-element="table"] :is(th, td) {
+  padding: var(--table-pad-block) var(--table-pad-inline);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  text-align: start;
+  vertical-align: baseline;
+  overflow-wrap: break-word;
+}
+[data-element="table"] :is(th, td):first-child {
+  padding-inline-start: var(--table-edge);
+}
+[data-element="table"] :is(th, td):last-child {
+  padding-inline-end: var(--table-edge);
+}
+[data-element="table"] :is(th, td)[data-type="number"] {
+  text-align: end;
+  white-space: nowrap;
+}
+[data-element="table"] thead th {
+  padding-block: calc(var(--table-pad-block) * 0.6);
+  border-block-end: var(--table-rule) solid var(--lz-ink);
+  color: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  vertical-align: bottom;
+}
+[data-element="table"] thead th:is([aria-sort="ascending"], [aria-sort="descending"]) {
+  color: var(--lz-ink);
+}
+[data-element="table"] tbody th {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="table"] tbody tr:last-child > * {
+  border-block-end-color: transparent;
+}
+[data-element="table"] tbody :is(th, td) {
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="table"] tbody :is(th, td)[data-sorted] {
+  background-color: var(--lz-surface-1);
+}
+[data-element="table"] tbody tr:hover > :is(th, td) {
+  background-color: var(--lz-surface-2);
+}
+/* While the rows slide (data-moving, from the script) the cells are opaque and change color at once, and the rows
+   that rise (data-front) pass in front of the ones that sink, so a row in front hides the one behind. */
+[data-element="table"][data-moving] tbody tr {
+  position: relative;
+}
+[data-element="table"][data-moving] tbody tr[data-front] {
+  z-index: 1;
+}
+[data-element="table"][data-moving] tbody :is(th, td) {
+  transition: none;
+}
+[data-element="table"][data-moving] tbody :is(th, td):not([data-sorted]) {
+  background-color: var(--lz-paper);
+}
+
+/* The head button: the words and the mark, flush with the column's edge. */
+[data-element="table"] thead th > button {
+  /* The containing block of the off-screen order word, so it stays inside the scrolling box. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.4em;
+  box-sizing: border-box;
+  min-block-size: max(1.5rem, calc(var(--lz-control-h) * 0.66));
+  margin: 0;
+  margin-inline-start: calc(var(--table-edge) * -1);
+  padding: 0.15em var(--table-edge);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="table"] thead th[data-type="number"] > button {
+  flex-direction: row-reverse;
+  margin-inline: 0 calc(var(--table-edge) * -1);
+}
+[data-element="table"] thead th > button:hover {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="table"] thead th > button:active {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="table"] thead th > button:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(1px, var(--lz-border-w));
+}
+[data-element="table"] [data-part="sort-mark"] {
+  flex: none;
+  inline-size: 0.75em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="table"] [data-part="sort-mark"] > path {
+  opacity: 0.42;
+}
+[data-element="table"] thead th > button:hover [data-part="sort-mark"] > path {
+  opacity: 0.7;
+}
+[data-element="table"] th[aria-sort="ascending"] [data-part="rise"],
+[data-element="table"] th[aria-sort="descending"] [data-part="fall"] {
+  opacity: 1;
+}
+[data-element="table"] th[aria-sort="ascending"] [data-part="fall"],
+[data-element="table"] th[aria-sort="descending"] [data-part="rise"] {
+  opacity: 0;
+}
+
+/* Columns out of view at an inline end (data-more, from the script): that end of the box fades out, so the table
+   reads as going on. The fade is a mask, so it shows the ground the table sits on, whatever it is; the band at the top
+   that the caption still fills (--table-top, from the script) stays whole. A focused box, or a box holding the focus,
+   drops the fade, so no focus ring is faded. The mask only needs an opaque color; the ink is one. */
+[data-element="table"]:is([data-more~="start"], [data-more~="end"]) > [data-part="scroll"] {
+  --table-fade-start: 0px;
+  --table-fade-end: 0px;
+  --table-fade-to: to right;
+  mask-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--table-fade-to), transparent, var(--lz-ink) var(--table-fade-start), var(--lz-ink) calc(100% - var(--table-fade-end)), transparent);
+  mask-size: 100% var(--table-top, 0px), 100% 100%;
+  mask-repeat: no-repeat;
+}
+[data-element="table"][data-more~="start"] > [data-part="scroll"] {
+  --table-fade-start: var(--table-fade);
+}
+[data-element="table"][data-more~="end"] > [data-part="scroll"] {
+  --table-fade-end: var(--table-fade);
+}
+[data-element="table"]:dir(rtl) > [data-part="scroll"] {
+  --table-fade-to: to left;
+}
+[data-element="table"] > [data-part="scroll"]:is(:focus-visible, :has(:focus-visible)) {
+  mask-image: none;
+}
+
+/* sticky-header: a box of about six rows that scrolls under the heads. */
+[data-element="table"][data-form="sticky-header"] > [data-part="scroll"] {
+  max-block-size: calc(var(--lz-control-h) * 5.5);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="table"][data-form="sticky-header"] thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--lz-paper);
+}
+
+/* The cut look where corner-shape is missing: the head buttons are squared (a clip would cut their focus ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="table"] thead th > button {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the tints change at once (the rows' slide is the script's, which lands them at once too). */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="table"] tbody :is(th, td),
+  [data-element="table"] thead th > button {
+    transition: none !important;
+  }
+}
+
+/* A narrow box (a phone): the cells close up, so more of the table shows before it scrolls. */
+@container (max-width: 30rem) {
+  [data-element="table"] table {
+    font-size: 0.875em;
+  }
+  [data-element="table"] :is(th, td) {
+    padding-inline: calc(var(--table-pad-inline) * 0.55);
+  }
+  [data-element="table"] :is(th, td):first-child {
+    padding-inline-start: var(--table-edge);
+  }
+  [data-element="table"] :is(th, td):last-child {
+    padding-inline-end: var(--table-edge);
+  }
+}

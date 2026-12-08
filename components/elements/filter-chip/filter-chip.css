@@ -1,0 +1,217 @@
+/* Filter chips. Native checkboxes in a fieldset named by its legend, each laid over a whole chip, so the chip is the
+   target, Tab and Space are the browser's and the form sends every chosen value. A chip holds a mark, its name and
+   the count of what it would show, in the look's numerals. Off: an outlined chip whose mark is a plus (add this to
+   the filter). On: the chip fills with the action color, the plus turns away and a tick draws in its place
+   (--lz-dur-2), so on and off differ by fill and by mark. The corner is the round end of the look (square on a
+   straight look). Hover takes the edge to the ink with a surface step; a press steps again and sinks the label. */
+[data-element="filter-chip"] {
+  --fc-h: calc(var(--lz-control-h) * 0.82);
+  --fc-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.2;
+}
+[data-element="filter-chip"][data-size="s"] {
+  --fc-h: calc(var(--lz-control-h) * 0.7);
+  font-size: 0.8125rem;
+}
+[data-element="filter-chip"][data-size="l"] {
+  --fc-h: var(--lz-control-h);
+  font-size: 1.0625rem;
+}
+[data-element="filter-chip"] > legend {
+  margin-block-end: calc(var(--lz-space) * 0.5);
+  padding: 0;
+  color: var(--lz-ink);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="filter-chip"][data-form="set"] > [data-part="chips"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--lz-space) * 0.5);
+  max-inline-size: 100%;
+}
+
+/* A chip. */
+[data-element="filter-chip"] [data-part="chip"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: max(1.5rem, var(--fc-h));
+  padding: calc(var(--fc-h) * 0.12) calc(var(--fc-h) * 0.16) calc(var(--fc-h) * 0.12) calc(var(--fc-h) * 0.3);
+  border: var(--lz-border-w) solid var(--fc-edge);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  letter-spacing: var(--lz-track-label);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="filter-chip"] [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-element="filter-chip"] [data-part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="filter-chip"] [data-part="count"] {
+  /* The label wraps first: the count never breaks inside a word (a number stays on one line, its smallest width is
+     its whole width), and only an unusual count made of words may break between them. */
+  flex: 0 1 auto;
+  padding: 0.1em 0.4em;
+  overflow-wrap: normal;
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  text-align: center;
+  font-size: 0.875em;
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: 0;
+}
+
+/* The mark: a plus that turns away and a tick that draws in, in one glyph box. */
+[data-element="filter-chip"] [data-part="mark"] {
+  display: grid;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+}
+[data-element="filter-chip"] [data-part="mark"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="filter-chip"] [data-part="plus"] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    rotate var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="filter-chip"] [data-part="tick"] {
+  stroke-width: 2.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--lz-dur-2) var(--lz-ease-out);
+}
+
+/* Hover: the ink edge and a surface step. Pressed: a second step, the label sinks. */
+[data-element="filter-chip"] [data-part="chip"]:hover:not(:has(> input:disabled)) {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+}
+[data-element="filter-chip"] [data-part="chip"]:active:not(:has(> input:disabled)) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 12%);
+}
+[data-element="filter-chip"] [data-part="chip"]:active:not(:has(> input:disabled)) > [data-part="label"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="filter-chip"] [data-part="chip"]:has(> input:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* On: the action fill in the action ink, the tick in place of the plus. */
+[data-element="filter-chip"] [data-part="chip"]:has(> input:checked) {
+  border-color: var(--lz-action);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+}
+[data-element="filter-chip"] [data-part="chip"]:has(> input:checked):hover:not(:has(> input:disabled)) {
+  border-color: color-mix(in oklab, var(--lz-action) 80%, var(--lz-ink));
+  background-color: color-mix(in oklab, var(--lz-action) 80%, var(--lz-ink));
+}
+[data-element="filter-chip"] [data-part="chip"]:has(> input:checked):active:not(:has(> input:disabled)) {
+  background-color: color-mix(in oklab, var(--lz-action) 64%, var(--lz-ink));
+}
+[data-element="filter-chip"] input:checked ~ [data-part="mark"] [data-part="plus"] {
+  rotate: 90deg;
+  scale: 0.4;
+  opacity: 0;
+}
+[data-element="filter-chip"] input:checked ~ [data-part="mark"] [data-part="tick"] {
+  stroke-dashoffset: 0;
+}
+/* On a chosen chip the count keeps the chip's action ink and is outlined in it. */
+[data-element="filter-chip"] input:checked ~ [data-part="count"] {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--lz-border-w) currentColor;
+}
+[data-element="filter-chip"] input:disabled ~ [data-part="count"] {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Disabled (the fieldset or one chip): a dashed edge, the text at 45%; a disabled "on" keeps its tick on a surface. */
+[data-element="filter-chip"] [data-part="chip"]:has(> input:disabled) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="filter-chip"] [data-part="chip"]:has(> input:disabled:checked) {
+  background-color: var(--lz-surface-2);
+}
+
+/* The cut shape where corner-shape is missing: chips are small, so they are squared instead of clipped. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="filter-chip"] [data-part="chip"],
+    [data-element="filter-chip"] [data-part="count"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the tick shows whole and the plus goes at once, nothing turns or sinks. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="filter-chip"] [data-part="chip"],
+  [data-element="filter-chip"] [data-part="label"],
+  [data-element="filter-chip"] [data-part="plus"],
+  [data-element="filter-chip"] [data-part="tick"] {
+    transition: none !important;
+  }
+}

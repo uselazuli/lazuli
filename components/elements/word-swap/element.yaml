@@ -1,0 +1,22 @@
+kind: element
+id: word-swap
+name: Word swap
+family: kinetic-text
+rules: [RV2, MR1, MR2, MR3, MR4, MR10, MR12, MR13]
+tokens: [dur-2, ease-out, font-display, ink, scale, track-display, weight-display]
+slots: [lead, word-1, word-2, word-3]
+forms: [rise]
+sizes: [s, m, l]
+states: [default, swapping]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one display sentence alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one display sentence alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one display sentence alone has no composition to measure, and it reads the sentence as two blocks (the paragraph and its inline-block resting words, which overlap by a few px), so the lead sits just under the 2x cutoff (1.92x to 1.95x on the narrow dark pages, 2.1x on the rest, by the phase of the swap when the first view is read); a heading set alone, as in the split reveal, is one block with no part to measure beside it" }
+    - { rule: PA11, reason: "a word swap shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a word swap shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: TC5, reason: "TC5 reads the size most of a page's text is set in as its body text; a page that holds a word swap alone holds only display text, so the display size is read as the body size; on a page the paragraphs around it set the body size" }
+    - { rule: MR8, reason: "the word swap is content that changes on purpose: after the first frame has shown the whole sentence it shows its earlier words once and rests on the sentence within 4.5 s, stopping by itself before the five seconds of WCAG 2.2.2; a screen that settles within a second would leave it nothing to show" }

@@ -1,0 +1,17 @@
+<!-- story, keyed drawing: the history read off one boat. A large drawing of a boat from the side carries numbered marks on the parts that changed; beside it the key names each part by its number, the year it came to be the way it is, and why. -->
+<section data-piece="story" data-layout="keyed-drawing" class="story-key" aria-labelledby="story-keyed-title">
+  <div class="story-key__frame">
+    <div class="story-key__head">
+      <h2 class="story-key__title" id="story-keyed-title">{{keyed-title}}</h2>
+      <p class="story-key__lede">{{keyed-lede}}</p>
+    </div>
+    <figure data-element="image-frame" data-form="ratios" data-ratio="3:2" class="story-key__drawing"><div data-part="picture"><img src="{{keyed-src}}" alt="{{keyed-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+    <ol class="story-key__key">
+      <li class="story-key__part"><p class="story-key__name">{{part-1}} <time datetime="{{e1-iso}}">{{e1-year}}</time></p><p class="story-key__is">{{part-1-is}}</p></li>
+      <li class="story-key__part"><p class="story-key__name">{{part-2}} <time datetime="{{e2-iso}}">{{e2-year}}</time></p><p class="story-key__is">{{part-2-is}}</p></li>
+      <li class="story-key__part"><p class="story-key__name">{{part-3}} <time datetime="{{e3-iso}}">{{e3-year}}</time></p><p class="story-key__is">{{part-3-is}}</p></li>
+      <li class="story-key__part"><p class="story-key__name">{{part-4}} <time datetime="{{e3-iso}}">{{e3-year}}</time></p><p class="story-key__is">{{part-4-is}}</p></li>
+      <li class="story-key__part"><p class="story-key__name">{{part-5}} <time datetime="{{e5-iso}}">{{e5-year}}</time></p><p class="story-key__is">{{part-5-is}}</p></li>
+    </ol>
+  </div>
+</section>

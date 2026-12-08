@@ -1,0 +1,24 @@
+# Synthetic copy for the slots of the drawer, shown by lazuli show-catalog. open is the opener's label; title and
+# subtitle name what the drawer holds; term-1 to term-5 and value-1 to value-5 are the facts of a booking, read as
+# a ruled list; note is one sentence under them. reschedule is a link to the page that changes the booking (href);
+# done closes the drawer, and close names the close mark. drawer-id and title-id are ids, one set per drawer.
+open: Booking details
+drawer-id: booking-details
+title-id: booking-details-title
+title: Tune-up for your commuter
+subtitle: Booking 2041, made on 2 December
+term-1: Bike
+value-1: Steel commuter, 2019
+term-2: Service
+value-2: Tune-up and brake bleed
+term-3: Drop-off
+value-3: Thursday 4 December, 10:00
+term-4: Mechanic
+value-4: Marta Ruiz
+term-5: Quote
+value-5: "$113"
+note: We call you before any work that costs more than the quote.
+reschedule: Reschedule
+href: "#reschedule"
+done: Done
+close: Close

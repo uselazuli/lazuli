@@ -1,0 +1,150 @@
+/*
+  cta, card: the band turns to the second surface step and holds one card cut like a repair ticket: the paper card
+  on the look's large radius and second elevation, the statement and what to send on the ticket, and a tear-off stub
+  at its end edge behind a dashed rule, with two round notches cut into the card where the rule meets its edges.
+  The stub says what the visitor gets back and holds the one action. On a phone the stub goes under the ticket and
+  the tear runs across.
+*/
+section[data-piece="cta"][data-layout="card"] {
+  --ticket-t1: calc(1rem * var(--lz-scale));
+  --ticket-t2: calc(var(--ticket-t1) * var(--lz-scale));
+  --ticket-ground: var(--lz-surface-2);
+  --ticket-notch: calc(1.25 * var(--lz-space));
+  background: var(--ticket-ground);
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="card"] .cta-ticket__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: var(--lz-radius-l);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-paper);
+  box-shadow: var(--lz-elev-2);
+}
+
+/* The notches: two circles of the band's ground over the card's edges, where the tear runs. */
+[data-layout="card"] .cta-ticket__card::before,
+[data-layout="card"] .cta-ticket__card::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(700% / 11 - var(--ticket-notch));
+  width: calc(2 * var(--ticket-notch));
+  height: calc(2 * var(--ticket-notch));
+  border-radius: 50%;
+  background: var(--ticket-ground);
+}
+
+[data-layout="card"] .cta-ticket__card::before {
+  top: calc(-1 * var(--ticket-notch));
+}
+
+[data-layout="card"] .cta-ticket__card::after {
+  bottom: calc(-1 * var(--ticket-notch));
+}
+
+[data-layout="card"] .cta-ticket__main {
+  display: grid;
+  align-content: center;
+  row-gap: calc(1.5 * var(--lz-space));
+  min-width: 0;
+  padding: clamp(calc(2 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+}
+
+[data-layout="card"] .cta-ticket__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ticket-t1), 2.6vw, var(--ticket-t2));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="card"] .cta-ticket__note {
+  max-width: 40ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="card"] .cta-ticket__stub {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+  padding: clamp(calc(2 * var(--lz-space)), 3.5vw, calc(3.5 * var(--lz-space)));
+  border-inline-start: max(2px, var(--lz-border-w)) dashed var(--lz-line);
+}
+
+/* The stub is the part to keep: its button runs the stub's whole width, so the action leads the card. */
+[data-layout="card"] .cta-ticket__stub [data-element="button"] {
+  justify-self: stretch;
+}
+
+[data-layout="card"] .cta-ticket__label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="card"] .cta-ticket__list {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0 0 calc(0.75 * var(--lz-space));
+  padding: 0;
+  list-style: none;
+}
+
+/* Each line on the stub starts with a short tick of the line, as on a form filled by hand. */
+[data-layout="card"] .cta-ticket__list li {
+  position: relative;
+  padding-inline-start: calc(1.25 * var(--lz-space));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="card"] .cta-ticket__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  inset-inline-start: 0;
+  width: calc(0.625 * var(--lz-space));
+  height: max(2px, var(--lz-border-w));
+  background: var(--lz-ink);
+}
+
+[data-layout="card"].cta--quiet .cta__note {
+  max-width: 40ch;
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  [data-layout="card"] .cta-ticket__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="card"] .cta-ticket__card::before,
+  [data-layout="card"] .cta-ticket__card::after {
+    display: none;
+  }
+
+  [data-layout="card"] .cta-ticket__stub {
+    border-inline-start: 0;
+    border-top: max(2px, var(--lz-border-w)) dashed var(--lz-line);
+  }
+}

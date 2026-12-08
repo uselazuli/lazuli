@@ -1,0 +1,124 @@
+/* Approval card. The assistant asks for one decision before it acts. The card is a form (method post), so it works
+   with no script, named by its heading and described by the consequence. It reads top to bottom as a decision is
+   made: who asks, the question (the h2 is a choice for a card in a conversation; a layout may change the level), the
+   warning badge with the consequence in words under it, a short summary of what will be done, then the two real buttons of
+   the button element: the safe choice in the outline form first, the choice that acts in the solid form last.
+   Nothing takes focus when the card appears, and the first submit button of the form is the safe one.
+   The card stands on the first surface with the look's large radius, edge and second elevation; the summary sits
+   between two rules, its items side by side as far as they fit (one column when the card is narrow). */
+[data-element="approval-card"] {
+  container: lz-approval / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: min(100%, var(--lz-measure));
+  max-inline-size: 100%;
+  margin: 0;
+  padding: calc(var(--lz-space) * 1.25);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="approval-card"] > [data-part="asker"] {
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="approval-card"] > [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* The badge on its own line, the sentence under it on its own start edge (never wrapped under the badge). */
+[data-element="approval-card"] > [data-part="consequence"] {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.375);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="approval-card"] > [data-part="consequence"] > [data-part="words"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+/* A full stop after the badge's word, read by assistive technology, not drawn; it stays in the line of text (no
+   size), so no stray space is read before it. */
+[data-element="approval-card"] [data-part="stop"] {
+  font-size: 0;
+}
+[data-element="approval-card"][data-form="card"] > [data-part="summary"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: calc(var(--lz-space) * 0.5) var(--lz-space);
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.75);
+  border-block: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="approval-card"] [data-part="item"] {
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+}
+[data-element="approval-card"] [data-part="item"] > dt {
+  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="approval-card"] [data-part="item"] > dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+[data-element="approval-card"] > [data-part="actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--lz-space) * 0.5);
+  padding-block-start: calc(var(--lz-space) * 0.25);
+}
+@container lz-approval (inline-size < 26rem) {
+  [data-element="approval-card"] > [data-part="summary"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-element="approval-card"] > [data-part="actions"] > [data-element="button"] {
+    flex: 1 1 auto;
+  }
+}
+
+/* The cut look where corner-shape is missing: the card is clipped to the bevel, its edge drawn inside the clip; the
+   buttons' focus rings stay inside the padding, so the clip does not reach them. The clip would cut the elevation
+   off, so it is left out there. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="approval-card"] {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}

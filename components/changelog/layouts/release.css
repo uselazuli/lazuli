@@ -1,0 +1,208 @@
+/*
+  changelog, release: one release in depth. On the reading edge the version number, set very large in the display
+  face and the look's numerals, with its date under it; beside it the heading says what the driver can now do, with
+  a sentence on when it helps. Under the heading a drawing of a route of four stops, the third lifted and moved, in
+  the look's ink, line and action colors only. Under both, the changes grouped as new, better and fixed in three
+  columns, each ruled above, and a link to the earlier releases. Below 52rem everything stacks in reading order and the lede
+  comes down to the reading size.
+*/
+[data-layout="release"] .changelog-one__sheet {
+  --one-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-areas:
+    "mark head"
+    "mark figure"
+    "groups groups"
+    "earlier earlier";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 72rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="release"] .changelog-one__mark {
+  grid-area: mark;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  padding-block-start: var(--lz-space);
+  border-block-start: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-ink);
+}
+
+[data-layout="release"] .changelog-one__version {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 9vw, calc(4rem * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 0.9;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="release"] .changelog-one__date {
+  margin: 0;
+  color: var(--one-quiet);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="release"] .changelog-one__head {
+  grid-area: head;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--lz-space);
+  min-width: 0;
+  padding-block-start: var(--lz-space);
+}
+
+[data-layout="release"] .changelog-one__title {
+  max-width: 14em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="release"] .changelog-one__lede {
+  max-width: min(var(--lz-measure), 38em);
+  margin: 0;
+  color: var(--one-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="release"] .changelog-one__figure {
+  grid-area: figure;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  margin: 0;
+  padding: calc(1.25 * var(--lz-space));
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="release"] .changelog-one__drawing {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  block-size: auto;
+  overflow: visible;
+}
+
+[data-layout="release"] .changelog-one__road {
+  fill: none;
+  stroke: var(--lz-line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+[data-layout="release"] .changelog-one__road-done {
+  fill: none;
+  stroke: var(--lz-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+[data-layout="release"] .changelog-one__stop {
+  fill: var(--lz-paper);
+  stroke: var(--lz-ink);
+  stroke-width: 4;
+}
+
+[data-layout="release"] .changelog-one__move {
+  fill: none;
+  stroke: var(--lz-action);
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+[data-layout="release"] .changelog-one__lifted {
+  fill: var(--lz-action);
+}
+
+[data-layout="release"] .changelog-one__grip {
+  fill: none;
+  stroke: var(--lz-action-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+[data-layout="release"] .changelog-one__caption {
+  color: var(--one-quiet);
+  font-size: 1rem;
+}
+
+[data-layout="release"] .changelog-one__groups {
+  grid-area: groups;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  row-gap: calc(1.5 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="release"] .changelog-one__group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding-block-start: calc(0.75 * var(--lz-space));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="release"] .changelog-one__group-title {
+  margin: 0;
+  font-family: var(--lz-font-text);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1.25;
+}
+
+[data-layout="release"] .changelog-one__group ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.75 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="release"] .changelog-one__group li {
+  text-wrap: pretty;
+}
+
+[data-layout="release"] .changelog-one__earlier {
+  grid-area: earlier;
+  margin: 0;
+}
+
+@media (max-width: 52rem) {
+  [data-layout="release"] .changelog-one__sheet,
+  [data-layout="release"] .changelog-one__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="release"] .changelog-one__lede {
+    font-size: 1rem;
+  }
+
+  [data-layout="release"] .changelog-one__sheet {
+    grid-template-areas:
+      "mark"
+      "head"
+      "figure"
+      "groups"
+      "earlier";
+  }
+}

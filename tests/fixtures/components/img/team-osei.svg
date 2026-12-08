@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Dr Amara Osei, a GP, in a teal cardigan</title>
+<rect width="480" height="480" fill="#cfe0dc"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#2f6f68"/>
+<path d="M200 312 L240 372 L280 312 Z" fill="#f2ede4"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#7a4b32"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#7a4b32"/>
+<circle cx="240" cy="96" r="40" fill="#1d1512"/><path d="M152 222 Q150 126 240 124 Q330 126 328 222 Q316 170 240 166 Q166 170 152 222 Z" fill="#1d1512"/>
+
+</svg>

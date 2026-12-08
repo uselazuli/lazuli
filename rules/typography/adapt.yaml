@@ -1,0 +1,45 @@
+- id: TA1
+  name: Room for the longer language
+  area: typography
+  moment: adapt
+  skill: lazuli-typography-screen-review
+  rule: >-
+    When the page is translated, test the longest strings in the target language, not the source copy. Portuguese runs longer than English in labels, buttons and menus, so leave room instead of fitting the English length exactly.
+  why: >-
+    A fixed-width button or a one-line menu that fits English can clip, wrap badly or overflow in the longer language, and the layout then looks broken in the market it was adapted for.
+  origin: hypothesis
+  source: >-
+    Our claim, not verified yet. It comes from the common experience that Portuguese copy is longer than English, not from a measurement we made.
+  when_to_break: >-
+    A compact, fixed-width interface (a toolbar, a data table header) where the grid must stay exact, so long strings are abbreviated by design instead of given more room.
+  break_effect: >-
+    The viewer gets a grid that stays exact and dense in both languages, and accepts that some labels are shorter and a little less clear. Check that every abbreviation is still understood without a tooltip.
+  test: >-
+    Render the translated page at 390 px and 1440 px. Fail if any label is clipped, overflows its box or breaks a word in the middle.
+  example: >-
+    A button that grows with its text and wraps to two lines on the phone.
+  counterexample: >-
+    A 120 px wide button clipping "Solicitar orçamento".
+
+- id: TA2
+  name: The font covers the language
+  area: typography
+  moment: adapt
+  skill: lazuli-typography-screen-review
+  rule: >-
+    Check that the chosen font has every accent and symbol the language needs (for Portuguese: acute, grave, circumflex, tilde, cedilla, and the currency sign). Render real words with the accents, not only the alphabet.
+  why: >-
+    A font without a glyph borrows it from another font, and a borrowed accent has a different weight and height. The text looks wrong exactly where the language is most itself.
+  origin: hypothesis
+  source: >-
+    Our claim, not verified yet.
+  when_to_break: >-
+    The display face lacks a glyph the language needs (for example ç or ã) and a designed companion font supplies it on purpose.
+  break_effect: >-
+    The viewer sees an honest, intentional substitution: the display voice carries the title and the companion glyph reads as a chosen detail, not as an error. Check the title at 1440 and 390 px and confirm the substituted glyph matches in weight and height.
+  test: >-
+    Render a line such as "Ação, não, coração, à, é, ê, ç, R$ 1.299,90" in every family on the page. Fail if any glyph shows in another face.
+  example: >-
+    A family that ships a Latin Extended subset loaded for the Portuguese page.
+  counterexample: >-
+    A font subset limited to basic Latin, where "ç" and "ã" render in a fallback.

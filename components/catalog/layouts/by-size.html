@@ -1,0 +1,23 @@
+<!-- catalog, by size: the drinks of the menu as a table, since a coffee is chosen by what it is and then by its size. A caption names the table; each drink is a row head with what is in it, the two sizes are the columns of prices, set right in lining tabular figures so each column lines up, and the last column gives the dietary marks in letters that the key under the table spells out in words. The table scrolls sideways inside its own region on a narrow screen, a region named by the caption. -->
+<section data-piece="catalog" data-layout="by-size" class="cat-size" aria-labelledby="catalog-size-title">
+  <div class="cat-size__frame">
+    <div class="cat-size__head">
+      <h2 class="cat-size__title" id="catalog-size-title">{{size-title}}</h2>
+      <p class="cat-size__lede">{{size-lede}}</p>
+    </div>
+    <div data-element="table" data-form="sort" data-size="m" class="cat-size__table"><div data-part="scroll" role="region" aria-labelledby="catalog-size-caption" tabindex="0"><table><caption><span id="catalog-size-caption">{{size-caption}}</span></caption><thead><tr><th scope="col">{{col-drink}}</th><th scope="col" data-type="number">{{col-small}}</th><th scope="col" data-type="number">{{col-large}}</th><th scope="col">{{col-marks}}</th></tr></thead><tbody>
+<tr><th scope="row"><span class="cat-size__drink">{{drink-1-name}}</span> <span class="cat-size__what">{{drink-1-desc}}</span></th><td data-type="number">{{currency}}{{drink-1-small}}</td><td data-type="number">{{currency}}{{drink-1-large}}</td><td>{{drink-1-marks}}</td></tr>
+<tr><th scope="row"><span class="cat-size__drink">{{drink-2-name}}</span> <span class="cat-size__what">{{drink-2-desc}}</span></th><td data-type="number">{{currency}}{{drink-2-small}}</td><td data-type="number">{{currency}}{{drink-2-large}}</td><td>{{drink-2-marks}}</td></tr>
+<tr><th scope="row"><span class="cat-size__drink">{{drink-3-name}}</span> <span class="cat-size__what">{{drink-3-desc}}</span></th><td data-type="number">{{currency}}{{drink-3-small}}</td><td data-type="number">{{currency}}{{drink-3-large}}</td><td>{{drink-3-marks}}</td></tr>
+<tr><th scope="row"><span class="cat-size__drink">{{drink-4-name}}</span> <span class="cat-size__what">{{drink-4-desc}}</span></th><td data-type="number">{{currency}}{{drink-4-small}}</td><td data-type="number">{{currency}}{{drink-4-large}}</td><td>{{drink-4-marks}}</td></tr>
+<tr><th scope="row"><span class="cat-size__drink">{{drink-5-name}}</span> <span class="cat-size__what">{{drink-5-desc}}</span></th><td data-type="number">{{currency}}{{drink-5-small}}</td><td data-type="number">{{currency}}{{drink-5-large}}</td><td>{{drink-5-marks}}</td></tr>
+<tr><th scope="row"><span class="cat-size__drink">{{drink-6-name}}</span> <span class="cat-size__what">{{drink-6-desc}}</span></th><td data-type="number">{{currency}}{{drink-6-small}}</td><td data-type="number">{{currency}}{{drink-6-large}}</td><td>{{drink-6-marks}}</td></tr>
+</tbody></table></div></div>
+    <p class="cat-size__empty">{{empty-drinks}}</p>
+    <div class="cat-size__foot">
+      <p class="cat-size__key-label" id="catalog-size-key">{{key-label}}</p>
+      <dl class="cat-size__key" aria-labelledby="catalog-size-key"><div class="cat-size__key-pair"><dt>{{mark-1}}</dt><dd>{{mark-1-says}}</dd></div><div class="cat-size__key-pair"><dt>{{mark-2}}</dt><dd>{{mark-2-says}}</dd></div><div class="cat-size__key-pair"><dt>{{mark-3}}</dt><dd>{{mark-3-says}}</dd></div></dl>
+      <p class="cat-size__milk">{{milk-note}}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI demo, pt-BR</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">AI demo</h1>
+<section data-piece="ai-demo" class="ai-demo" aria-labelledby="ai-demo-title">
+<style>
+section[data-piece="ai-demo"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="ai-demo"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="ai-demo"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/* Chat bubble. One message of a conversation, with the sender's name shown above it in words, beside the time: the
+   side and the ground of a message are never the only sign of who wrote it.
+   received (the default): the other side's turn, set as text on the paper behind a rule at the start edge, like a
+   note written in the margin of a work order; no bubble.
+   sent: the person's own turn, a block of the second surface at the end edge. Its corner on the sender's side takes
+   a quarter of the medium radius while the others take the medium one, so the block leans toward where it came
+   from (the small radius is a full round on the pill look, so it is not used here).
+   A long unbroken word (a link, a code) wraps anywhere inside the message. The message is as wide as the measure. */
+[data-element="chat-bubble"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.375);
+  box-sizing: border-box;
+  inline-size: min(100%, var(--lz-measure));
+  max-inline-size: 100%;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="chat-bubble"] > [data-part="meta"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(var(--lz-space) * 0.5);
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[data-element="chat-bubble"] [data-part="from"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="chat-bubble"] [data-part="time"] {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+}
+[data-element="chat-bubble"] > [data-part="body"] {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+[data-element="chat-bubble"] > [data-part="body"] > * {
+  margin: 0;
+}
+[data-element="chat-bubble"] > [data-part="body"] > * + * {
+  margin-block-start: calc(var(--lz-space) * 0.75);
+}
+
+/* received: the margin rule. */
+[data-element="chat-bubble"][data-form="received"] > [data-part="meta"] {
+  padding-inline-start: calc(var(--lz-space) + var(--lz-border-w) * 2);
+}
+[data-element="chat-bubble"][data-form="received"] > [data-part="body"] {
+  padding-inline-start: var(--lz-space);
+  border-inline-start: calc(var(--lz-border-w) * 2) solid color-mix(in oklab, var(--lz-action) 55%, var(--lz-line));
+}
+
+/* sent: the block at the end edge. */
+[data-element="chat-bubble"][data-form="sent"] {
+  justify-items: end;
+  margin-inline-start: auto;
+}
+[data-element="chat-bubble"][data-form="sent"] > [data-part="meta"] {
+  justify-content: flex-end;
+}
+[data-element="chat-bubble"][data-form="sent"] > [data-part="body"] {
+  max-inline-size: min(100%, 34em);
+  padding-block: calc(var(--lz-space) * 0.625);
+  padding-inline: calc(var(--lz-space) * 0.875);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  border-start-end-radius: max(calc(var(--lz-radius-m) * 0.25), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+
+/* The cut look where corner-shape is missing: the block is clipped to the bevel, its edge drawn inside the clip. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="chat-bubble"][data-form="sent"] > [data-part="body"] {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Badge. A small mark of state set in the line of text it belongs to (em: it follows the text size around it).
+   status: a label with a mark whose shape tells the tone, the vocabulary the callout and the field message speak
+   (note: a disc; success: a check; warning: a triangle; alert: a diamond), so the tone never rests on color. The
+   words stay in the ink; warning and alert pull the mark toward the action color, alert also its edge and a faint
+   wash. data-tone on the root (a missing or empty tone is a note). The corners are the look's small radius.
+   count: the number in the look's numerals on the action fill with a round end; the number itself is hidden from
+   assistive technology and the label (the number with its unit) is read in its place.
+   dot: a dot of the action color with a paper halo, so it stays apart from what it sits on (an avatar, an icon), and
+   a hidden name read in its place. */
+[data-element="badge"] {
+  --badge-mark: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+/* Read by assistive technology, not drawn. */
+[data-element="badge"] > [data-part="label"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Status. */
+[data-element="badge"][data-form="status"] {
+  padding-block: 0.3em;
+  padding-inline: 0.5em 0.65em;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+}
+[data-element="badge"] > [data-part="mark"] {
+  flex: none;
+  inline-size: 0.85em;
+  block-size: 0.85em;
+  overflow: visible;
+  color: var(--badge-mark);
+  fill: currentColor;
+  stroke: none;
+}
+[data-element="badge"] [data-part$="-mark"] {
+  display: none;
+}
+[data-element="badge"]:is(:not([data-tone]), [data-tone=""], [data-tone="note"]) [data-part="note-mark"],
+[data-element="badge"][data-tone="success"] [data-part="success-mark"],
+[data-element="badge"][data-tone="warning"] [data-part="warning-mark"],
+[data-element="badge"][data-tone="alert"] [data-part="alert-mark"] {
+  display: inline;
+}
+[data-element="badge"] [data-part="success-mark"] {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="badge"] [data-part="warning-mark"] {
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+[data-element="badge"] > [data-part="text"] {
+  min-inline-size: 0;
+}
+[data-element="badge"]:is([data-tone="warning"], [data-tone="alert"]) {
+  --badge-mark: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+}
+[data-element="badge"][data-form="status"][data-tone="alert"] {
+  border-color: color-mix(in oklab, var(--badge-mark) 55%, transparent);
+  background-color: color-mix(in oklab, var(--lz-surface-1) 92%, var(--lz-action));
+}
+
+/* Count. */
+[data-element="badge"][data-form="count"] {
+  justify-content: center;
+  min-inline-size: 1.75em;
+  min-block-size: 1.75em;
+  padding-inline: 0.5em;
+  /* On the cut look a small part takes half the chamfer (as the fab's icon tile does), so a one-figure count stays a
+     square with cut corners instead of an octagon. */
+  border-radius: max(var(--lz-radius-pill), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Dot. */
+[data-element="badge"][data-form="dot"] {
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  /* No chamfer: on the cut look a bevelled dot would turn into the alert diamond, so it stays square. */
+  border-radius: var(--lz-radius-pill);
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  box-shadow: 0 0 0 calc(var(--lz-border-w) * 2) var(--lz-paper);
+}
+
+/* The cut look where corner-shape is missing: badges are small, so they are squared instead of clipped. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="badge"][data-form] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Tool call. One step the assistant took with a tool, as a native disclosure (details and summary): it opens and
+   closes with no script, by click, Enter or Space, and assistive technology hears it as expanded or collapsed.
+   The summary is one line of a log: an angle mark (never a box, which would read as a checkbox), what was done in
+   plain words, the tool's name in a quieter ink, then the status in words through the badge (Done, Running, Failed, each with its own mark), and a chevron that
+   turns a quarter when it is open (--lz-dur-2). Opened, the request and the result show as a short definition list,
+   ruled at the start edge like a received chat message, so the two read as one voice; they appear by a fade of
+   --lz-dur-2. The frame is the look's medium radius on the first surface. */
+[data-element="tool-call"] {
+  container: lz-tool-call / inline-size;
+  box-sizing: border-box;
+  inline-size: min(100%, var(--lz-measure));
+  max-inline-size: 100%;
+  margin: 0;
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  transition: border-color var(--lz-dur-1) var(--lz-ease-out), box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tool-call"] > [data-part="summary"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "mark what status chevron";
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.375) calc(var(--lz-space) * 0.625);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-block: calc(var(--lz-space) * 0.5);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="tool-call"] > [data-part="summary"]::-webkit-details-marker {
+  display: none;
+}
+[data-element="tool-call"][open] > [data-part="summary"] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+[data-element="tool-call"] > [data-part="summary"]:hover {
+  background-color: var(--lz-surface-2);
+}
+/* A second sign of hover, seen on dark grounds too where the two surfaces sit close: the frame's edge takes the action
+   color. */
+[data-element="tool-call"]:has(> [data-part="summary"]:hover) {
+  border-color: var(--lz-action);
+}
+[data-element="tool-call"] > [data-part="summary"]:active {
+  background-color: var(--lz-surface-3);
+}
+[data-element="tool-call"] > [data-part="summary"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="tool-call"] [data-part="summary"] > [data-part="mark"] {
+  grid-area: mark;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: var(--lz-action);
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+[data-element="tool-call"] [data-part="what"] {
+  grid-area: what;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="tool-call"] [data-part="action"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="tool-call"] [data-part="tool"] {
+  margin-inline-start: calc(var(--lz-space) * 0.25);
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-size: 0.875em;
+  letter-spacing: var(--lz-track-label);
+}
+[data-element="tool-call"] [data-part="summary"] > [data-element="badge"] {
+  grid-area: status;
+  justify-self: start;
+  min-inline-size: 0;
+}
+/* Narrow: the status goes under what was done, the mark and the chevron stay at the two ends of the first line. */
+@container lz-tool-call (inline-size < 28rem) {
+  [data-element="tool-call"] > [data-part="summary"] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "mark what chevron" ". status .";
+  }
+  [data-element="tool-call"] [data-part="summary"] > [data-part="mark"] {
+    align-self: start;
+    margin-block-start: 0.2em;
+  }
+}
+[data-element="tool-call"] [data-part="chevron"] {
+  grid-area: chevron;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="tool-call"]:dir(rtl) [data-part="chevron"] {
+  scale: -1 1;
+}
+[data-element="tool-call"][open] [data-part="chevron"] {
+  rotate: 90deg;
+}
+/* Right to left the chevron is mirrored first, so it turns the other way to point down. */
+[data-element="tool-call"][open]:dir(rtl) [data-part="chevron"] {
+  rotate: -90deg;
+}
+
+/* The request and the result. */
+[data-element="tool-call"][data-form="row"] > [data-part="detail"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.625);
+  margin: 0;
+  margin-inline: calc(var(--lz-space) * 0.75);
+  margin-block: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.875);
+  padding-inline-start: var(--lz-space);
+  border-inline-start: calc(var(--lz-border-w) * 2) solid color-mix(in oklab, var(--lz-action) 55%, var(--lz-line));
+  overflow-wrap: anywhere;
+}
+[data-element="tool-call"] [data-part="row"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.125);
+}
+[data-element="tool-call"] [data-part="row"] > dt {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="tool-call"] [data-part="row"] > dd {
+  margin: 0;
+}
+[data-element="tool-call"]::details-content {
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    content-visibility var(--lz-dur-2) allow-discrete;
+}
+[data-element="tool-call"][open]::details-content {
+  opacity: 1;
+}
+
+/* The cut look where corner-shape is missing: the frame is clipped to the bevel, its edge drawn inside the clip. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tool-call"] {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="tool-call"]:has(> [data-part="summary"]:hover) {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-action);
+    }
+    [data-element="tool-call"] > [data-part="summary"] {
+      border-radius: 0;
+    }
+    /* The ring goes inside the summary, where the clip cannot cut it. */
+    [data-element="tool-call"] > [data-part="summary"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+  }
+}
+
+/* Reduced motion: the chevron turns and the result shows at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="tool-call"],
+  [data-element="tool-call"] > [data-part="summary"],
+  [data-element="tool-call"] [data-part="chevron"] {
+    transition: none !important;
+  }
+  /* On its own: a browser that does not know ::details-content drops only this rule. */
+  [data-element="tool-call"]::details-content {
+    transition: none !important;
+  }
+}
+
+/* Source chip. A real link to a source the assistant used, named by its title and its host (a comma between them is
+   read by assistive technology, not drawn).
+   chip (the default): a small tile with the first letter of the source (drawn by the kit from an attribute, so it is
+   no word of the link; decorative, hidden from assistive technology; never the site's own icon), the title, and the
+   host in a quieter ink, on the first surface with the look's pill radius. Hover underlines the title and steps the ground; a press steps it again.
+   number: the citation numeral in a square tile set in the line of text; the numeral is the start of the link's name,
+   the title and the host are read after it and not drawn. */
+[data-element="source-chip"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: calc(var(--lz-control-h) * 0.72);
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.3) calc(var(--lz-space) * 0.75);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.875rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  font-variant-numeric: var(--lz-numerals);
+  text-decoration: none;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="source-chip"] > [data-part="mark"] {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-3);
+  color: var(--lz-ink);
+  font-size: 0.8125em;
+  font-weight: clamp(600, var(--lz-weight-display), 750);
+  line-height: 1;
+}
+/* The title and the host run as one line of text, so the host moves under the title whole when they do not fit. */
+[data-element="source-chip"] > [data-part="text"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="source-chip"] [data-part="title"] {
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="source-chip"][data-form="chip"] [data-part="host"] {
+  margin-inline-start: 0.2em;
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-size: 0.9285em;
+}
+/* The comma: read by assistive technology, not drawn, kept in the line of text (no size), so no stray space is read
+   before it. */
+[data-element="source-chip"] [data-part="stop"] {
+  font-size: 0;
+}
+/* number: the title and the host are read, not drawn. */
+[data-element="source-chip"][data-form="number"] > [data-part="text"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+[data-element="source-chip"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="source-chip"]:hover [data-part="title"] {
+  text-decoration-color: currentColor;
+}
+[data-element="source-chip"]:active {
+  background-color: var(--lz-surface-3);
+}
+/* The tile steps with the press, so it never sinks into the pressed ground. */
+[data-element="source-chip"][data-form="chip"]:active > [data-part="mark"] {
+  background-color: color-mix(in oklab, var(--lz-surface-3) 80%, var(--lz-ink));
+}
+[data-element="source-chip"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* number: the numeral tile alone, in the line of text. */
+[data-element="source-chip"][data-form="number"] {
+  justify-content: center;
+  min-inline-size: 1.75em;
+  min-block-size: 1.75em;
+  padding: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+}
+[data-element="source-chip"][data-form="chip"] > [data-part="mark"]::before {
+  content: attr(data-mark);
+}
+[data-element="source-chip"][data-form="number"] > [data-part="mark"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  inline-size: auto;
+  block-size: auto;
+  background: none;
+  font-size: 1em;
+}
+[data-element="source-chip"][data-form="number"]:hover {
+  border-color: var(--lz-action);
+}
+
+/* The cut look where corner-shape is missing: chips are small, so they are squared instead of clipped. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="source-chip"],
+    [data-element="source-chip"] > [data-part="mark"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the ground and the underline change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="source-chip"],
+  [data-element="source-chip"] [data-part="title"] {
+    transition: none !important;
+  }
+}
+
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}
+
+/*
+  ai-demo: answer with sources. The heading stands on the reading edge across the top, with what the assistant reads
+  from and the way to try it beside it. Under them the exchange, whole and still, at the full width: the question on the far side as the person's own bubble,
+  the check the assistant ran as one closed row, then the answer, each sentence that rests on a source ending with its
+  number, and the sources in the margin beside it under the same numbers, each a link with its site, the way a printed
+  answer carries its footnotes. A rule separates the answer from its margin. Below 64rem the margin goes under the answer, and below 52rem the heading's sentence goes under it.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="ai-demo"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="ai-demo"] *,
+section[data-piece="ai-demo"] *::before,
+section[data-piece="ai-demo"] *::after {
+  box-sizing: border-box;
+}
+
+section[data-piece="ai-demo"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+.ai-demo__sheet {
+  --ai-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.ai-demo__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "title lede"
+    "title try";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  align-items: end;
+  min-width: 0;
+}
+
+.ai-demo__title {
+  grid-area: title;
+  max-width: 11em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+}
+
+.ai-demo__lede {
+  grid-area: lede;
+  max-width: min(var(--lz-measure), 30em);
+  margin: 0;
+  color: var(--ai-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.ai-demo__try {
+  grid-area: try;
+  margin: 0;
+}
+
+.ai-demo__talk {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-areas:
+    "caption caption"
+    "question question"
+    "tool tool"
+    "answer sources";
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: var(--lz-space);
+  align-items: start;
+  min-width: 0;
+  margin: 0;
+}
+
+.ai-demo__caption {
+  grid-area: caption;
+  padding-block-end: calc(0.5 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  color: var(--ai-quiet);
+  font-size: 1rem;
+}
+
+.ai-demo__question {
+  grid-area: question;
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+}
+
+.ai-demo__tool {
+  grid-area: tool;
+  min-width: 0;
+}
+
+.ai-demo__tool [data-element="tool-call"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.ai-demo__answer {
+  grid-area: answer;
+  min-width: 0;
+}
+
+.ai-demo__answer [data-element="chat-bubble"] {
+  max-inline-size: none;
+}
+
+/* The margin of sources: a rule on its reading edge, the way a footnote column stands beside a page. */
+.ai-demo__sources {
+  grid-area: sources;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  padding-inline-start: var(--lz-space);
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.ai-demo__sources-title {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+}
+
+.ai-demo__sources ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each source under the number its sentence ends with. */
+.ai-demo__sources ol {
+  counter-reset: ai-source;
+}
+
+.ai-demo__sources li {
+  counter-increment: ai-source;
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr);
+  align-items: center;
+  max-inline-size: 100%;
+}
+
+.ai-demo__sources li::before {
+  content: counter(ai-source);
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+.ai-demo__sources li [data-element="source-chip"] {
+  justify-self: start;
+}
+
+/* Under the chip's short label, the full title of the page it links to. */
+.ai-demo__page {
+  grid-column: 2;
+  padding-block-start: calc(0.25 * var(--lz-space));
+  color: var(--ai-quiet);
+  font-size: calc(1rem / var(--lz-scale));
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  .ai-demo__talk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "caption"
+      "question"
+      "tool"
+      "answer"
+      "sources";
+  }
+
+  .ai-demo__sources {
+    padding-inline-start: 0;
+    padding-block-start: calc(0.75 * var(--lz-space));
+    border-inline-start: 0;
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  }
+}
+
+@media (max-width: 52rem) {
+  .ai-demo__head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "lede"
+      "try";
+    align-items: start;
+  }
+}
+
+/* A phone gives its width to the text: narrower gutters. */
+@media (max-width: 40rem) {
+  section[data-piece="ai-demo"] {
+    padding-inline: calc(0.75 * var(--lz-space));
+  }
+}
+</style>
+  <div class="ai-demo__sheet">
+    <div class="ai-demo__head">
+      <h2 class="ai-demo__title" id="ai-demo-title">Pergunte ao balcão de aluguel antes de sair de casa</h2>
+      <p class="ai-demo__lede">O assistente da Hirewell responde com base nos nossos próprios guias e no estoque da sua loja hoje, e mostra de onde veio cada parte da resposta.</p>
+      <p class="ai-demo__try"><a data-element="link" data-form="underline" href="#assistente">Fazer a sua própria pergunta ao assistente</a></p>
+    </div>
+    <figure class="ai-demo__talk">
+      <figcaption class="ai-demo__caption">A pergunta de um cliente, respondida numa quinta-feira à noite</figcaption>
+      <div class="ai-demo__question"><article data-element="chat-bubble" data-form="sent"><p data-part="meta"><span data-part="from">Você</span> <time data-part="time" datetime="2027-03-18T19:12">19:12</time></p><div data-part="body"><p>Vou lixar uns 30 metros quadrados de tábuas antigas de carvalho neste fim de semana. Qual lixadeira eu preciso, e posso retirar no sábado de manhã?</p></div></article></div>
+      <div class="ai-demo__tool"><details data-element="tool-call" data-form="row"><summary data-part="summary"><svg data-part="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 4 2.5 8 6 12M10 4l3.5 4-3.5 4"/></svg><span data-part="what"><span data-part="action">Consultou o estoque de sábado na loja Kingsway</span> <span data-part="tool">stock.lookup</span></span><span data-element="badge" data-form="status" data-tone="success"><svg data-part="mark" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle data-part="note-mark" cx="6" cy="6" r="3"/><path data-part="success-mark" d="M2.4 6.4l2.3 2.3 4.9-5.2"/><path data-part="warning-mark" d="M6 1.6 11 10.4H1z"/><path data-part="alert-mark" d="M6 1 11 6 6 11 1 6z"/></svg><span data-part="text">Feito</span></span><svg data-part="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></summary><dl data-part="detail"><div data-part="row"><dt>Pediu</dt><dd>Lixadeira de piso de tambor e lixadeira de borda, loja Kingsway, sábado 20 de março</dd></div><div data-part="row"><dt>Encontrou</dt><dd>2 lixadeiras de tambor e 3 lixadeiras de borda livres a partir das 8:00</dd></div></dl></details></div>
+      <div class="ai-demo__answer"><article data-element="chat-bubble" data-form="received"><p data-part="meta"><span data-part="from">Assistente da Hirewell</span> <time data-part="time" datetime="2027-03-18T19:12">19:12</time></p><div data-part="body"><p>Para 30 metros quadrados de carvalho antigo, alugue a lixadeira de tambor para o meio do piso e a lixadeira de borda para a faixa junto às paredes. <a data-element="source-chip" data-form="number" href="https://hirewell.example/guides/sanding-a-floor"><span data-part="mark">1</span> <span data-part="text"><span data-part="title">Guia de lixamento<span data-part="stop">,</span></span> <span data-part="host">hirewell.example</span></span></a></p><p>As duas estão livres na Kingsway a partir das 8:00 de sábado. <a data-element="source-chip" data-form="number" href="https://hirewell.example/branches/kingsway"><span data-part="mark">2</span> <span data-part="text"><span data-part="title">Estoque Kingsway<span data-part="stop">,</span></span> <span data-part="host">hirewell.example</span></span></a></p><p>O par custa £86 pelo fim de semana; as lixas são cobradas à parte, e a maioria dos pisos de carvalho usa umas doze. <a data-element="source-chip" data-form="number" href="https://hirewell.example/prices"><span data-part="mark">3</span> <span data-part="text"><span data-part="title">Preços de aluguel<span data-part="stop">,</span></span> <span data-part="host">hirewell.example</span></span></a></p></div></article></div>
+      <div class="ai-demo__sources">
+        <p class="ai-demo__sources-title" id="ai-demo-sources">Lido em</p>
+        <ol role="list" aria-labelledby="ai-demo-sources">
+          <li><a data-element="source-chip" data-form="chip" href="https://hirewell.example/guides/sanding-a-floor"><span data-part="mark" data-mark="G" aria-hidden="true"></span><span data-part="text"><span data-part="title">Guia de lixamento<span data-part="stop">,</span></span> <span data-part="host">hirewell.example</span></span></a><span class="ai-demo__page">Como lixar um piso de madeira antigo</span></li>
+          <li><a data-element="source-chip" data-form="chip" href="https://hirewell.example/branches/kingsway"><span data-part="mark" data-mark="K" aria-hidden="true"></span><span data-part="text"><span data-part="title">Estoque Kingsway<span data-part="stop">,</span></span> <span data-part="host">hirewell.example</span></span></a><span class="ai-demo__page">Estoque da loja Kingsway</span></li>
+          <li><a data-element="source-chip" data-form="chip" href="https://hirewell.example/prices"><span data-part="mark" data-mark="P" aria-hidden="true"></span><span data-part="text"><span data-part="title">Preços de aluguel<span data-part="stop">,</span></span> <span data-part="host">hirewell.example</span></span></a><span class="ai-demo__page">Preços de aluguel por dia e por fim de semana</span></li>
+        </ol>
+      </div>
+    </figure>
+  </div>
+</section>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+</main>
+</body>
+</html>

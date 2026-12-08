@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>Drawing of the moss green Brewer tipped to pour a clean stream of tea into a white cup on a wooden table</title>
+<rect width="1200" height="900" fill="#e6e0d2"/>
+<rect y="640" width="1200" height="260" fill="#a77b4f"/>
+<g stroke="#946a40" stroke-width="6"><line x1="0" y1="720" x2="1200" y2="720"/><line x1="0" y1="810" x2="1200" y2="810"/></g>
+<g transform="translate(470 330) rotate(28) scale(1.3)"><path d="M-140 -50 Q-240 -60 -232 20 Q-224 92 -128 64" fill="none" stroke="#5f7d4a" stroke-width="26" stroke-linecap="round"/><path d="M118 -20 Q190 -36 214 -112 L238 -118 Q232 -14 142 44 Z" fill="#5f7d4a"/><ellipse rx="152" ry="122" fill="#5f7d4a"/><path d="M-148 30 Q0 140 148 30 Q120 122 0 122 Q-120 122 -148 30 Z" fill="#4b6639"/><ellipse cy="-110" rx="82" ry="18" fill="#4b6639"/><circle cy="-136" r="18" fill="#5f7d4a"/></g>
+<path d="M738 380 Q776 470 782 560" fill="none" stroke="#b5722f" stroke-width="10" stroke-linecap="round"/>
+<path d="M700 560 H880 L860 660 Q790 690 720 660 Z" fill="#f8f5ee"/>
+<path d="M880 580 Q940 590 928 630 Q918 656 868 650" fill="none" stroke="#f8f5ee" stroke-width="16"/>
+<ellipse cx="790" cy="562" rx="88" ry="12" fill="#b5722f"/>
+<ellipse cx="790" cy="680" rx="130" ry="16" fill="#efe9dd"/>
+</svg>

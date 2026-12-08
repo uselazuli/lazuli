@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>A watercolour box open beside a jar of water and a brush resting on a half-painted sheet</title>
+<rect x="60" y="250" width="380" height="300" rx="4" fill="#fbf8f1" stroke="#d8cfc2" stroke-width="4"/>
+<path d="M60 250 H440 V360 Q330 330 250 372 Q160 410 60 380 Z" fill="#9cc3d9"/>
+<path d="M60 380 Q160 410 250 372 Q330 330 440 360 V430 Q320 410 210 448 Q130 470 60 450 Z" fill="#8fb37a"/>
+<path d="M60 450 Q130 470 210 448 Q320 410 440 430 V470 Q300 460 60 500 Z" fill="#c9d9b8" opacity="0.8"/>
+<rect x="300" y="80" width="300" height="150" rx="10" fill="#3c4248"/>
+<rect x="312" y="92" width="276" height="126" rx="6" fill="#f2ede4"/>
+<g>
+<rect x="326" y="106" width="44" height="34" rx="4" fill="#c4532f"/>
+<rect x="380" y="106" width="44" height="34" rx="4" fill="#e0a43a"/>
+<rect x="434" y="106" width="44" height="34" rx="4" fill="#2f6f68"/>
+<rect x="488" y="106" width="44" height="34" rx="4" fill="#23399a"/>
+<rect x="542" y="106" width="34" height="34" rx="4" fill="#5b3a24"/>
+<rect x="326" y="152" width="250" height="54" rx="4" fill="#e6ddd0"/>
+</g>
+<path d="M500 300 H600 L590 470 Q550 486 510 470 Z" fill="#cfe0ec" opacity="0.9"/>
+<path d="M506 360 H594 L590 470 Q550 486 510 470 Z" fill="#9cc3d9"/>
+<path d="M500 300 H600" stroke="#9aa3ab" stroke-width="6"/>
+<path d="M200 560 L460 420" stroke="#a77b4f" stroke-width="14" stroke-linecap="round"/>
+<path d="M460 420 L486 405" stroke="#9aa3ab" stroke-width="16" stroke-linecap="round"/>
+<path d="M486 405 Q512 388 528 396 Q512 410 490 412 Z" fill="#2b2420"/>
+</svg>

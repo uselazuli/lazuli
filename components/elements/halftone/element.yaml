@@ -1,0 +1,20 @@
+kind: element
+id: halftone
+name: Halftone
+family: surfaces
+rules: [RV2, TR1]
+tokens: [corner, cut, font-display, font-text, ink, measure, numerals, radius-l, scale, space, surface-1, track-display, weight-display, weight-text]
+slots: [dot-id, screen-id, ramp-id, filter-id, title, text]
+forms: [ramp]
+sizes: []
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one surface alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one surface alone has no composition to measure (empty space is all leftover around one panel)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a surface alone holds one heading and one paragraph, so no block leads by twice the next" }
+    - { rule: PA11, reason: "a surface is the ground under content and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a surface is the ground under content and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

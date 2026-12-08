@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<title>Drawing of a row of open boxes with teapots packed in straw, ready for the courier</title>
+<rect width="1200" height="500" fill="#e5e1d8"/>
+<rect y="420" width="1200" height="80" fill="#8a6a4a"/>
+<g fill="#c9a874"><rect x="40" y="220" width="250" height="200"/><rect x="330" y="220" width="250" height="200"/><rect x="620" y="220" width="250" height="200"/><rect x="910" y="220" width="250" height="200"/></g>
+<g fill="#5f7d4a"><ellipse cx="165" cy="210" rx="80" ry="56"/></g><g fill="#34495e"><ellipse cx="455" cy="210" rx="80" ry="56"/></g><g fill="#ece8df"><ellipse cx="745" cy="210" rx="80" ry="56"/></g><g fill="#5f7d4a"><ellipse cx="1035" cy="210" rx="80" ry="56"/></g>
+<g fill="none" stroke="#e2c46a" stroke-width="6" stroke-linecap="round"><path d="M50 230 l40 -30 M100 226 l30 -36 M200 228 l40 -40 M250 230 l30 -30 M340 230 l40 -30 M390 226 l30 -36 M490 228 l40 -40 M540 230 l30 -30 M630 230 l40 -30 M680 226 l30 -36 M780 228 l40 -40 M830 230 l30 -30 M920 230 l40 -30 M970 226 l30 -36 M1070 228 l40 -40 M1120 230 l30 -30"/></g>
+<g fill="#3c5230"><circle cx="165" cy="150" r="12"/><circle cx="1035" cy="150" r="12"/></g><g fill="#26384a"><circle cx="455" cy="150" r="12"/></g><g fill="#c9c2b4"><circle cx="745" cy="150" r="12"/></g>
+<g fill="#b08f5c"><rect x="40" y="220" width="250" height="16"/><rect x="330" y="220" width="250" height="16"/><rect x="620" y="220" width="250" height="16"/><rect x="910" y="220" width="250" height="16"/></g>
+<g fill="#f4efe4"><rect x="120" y="320" width="90" height="50"/><rect x="410" y="320" width="90" height="50"/><rect x="700" y="320" width="90" height="50"/><rect x="990" y="320" width="90" height="50"/></g>
+</svg>

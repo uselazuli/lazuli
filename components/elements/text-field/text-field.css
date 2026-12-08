@@ -1,0 +1,266 @@
+/* Text field. A field is a line you write on: a well (the first surface, with the inset of the look where the depth
+   axis has one) framed by the line of the look pulled toward the ink, and a bottom edge twice as heavy, the writing
+   line. On focus the well lifts to the paper, the frame goes to the ink, and the writing line is drawn again in the
+   action color from the start edge (--lz-dur-2, ease-out). Invalid (aria-invalid="true" on the input, written by
+   field-message.js or by the page) is a proofreader's mark: a heavy start edge, the frame and the drawn line in the
+   action color, a faint action wash and a wavy underline under the value, with the field message's mark and words
+   under the field. The label takes the weight, tracking and case of the label voice of the type axis.
+   Forms: above (the label over the well), floating (the label inside the well: on the writing row when empty, in
+   its own row above the value at 78% once there is focus or a value), inline (the label at the start of the row; the
+   well wraps under it when the row is narrow). */
+[data-element="text-field"] {
+  --field-h: var(--lz-control-h);
+  --field-pad: calc(var(--field-h) * 0.3);
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="text-field"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="text-field"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="text-field"] [data-part="label"] {
+  display: block;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* above: the label over the well, a short step apart. */
+[data-element="text-field"][data-form="above"] > [data-part="label"] {
+  margin-block-end: calc(var(--lz-space) * 0.4);
+}
+
+/* The well. Its edges read --field-edge and --field-rule, so a state changes the frame by changing those two. */
+[data-element="text-field"] [data-part="box"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--field-h);
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--field-rule);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  cursor: text;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="text-field"] [data-part="box"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--field-h) / 2));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="text-field"]:dir(rtl) [data-part="box"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="text-field"] [data-part="input"] {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+  margin: 0;
+  padding: 0 var(--field-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration-line: none;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
+  outline: none;
+}
+[data-element="text-field"] [data-part="input"]::placeholder {
+  color: transparent;
+}
+
+/* Hover: the frame steps toward the ink (not on an invalid field: its alert frame stays). */
+[data-element="text-field"] [data-part="box"]:hover:not(:has(> [data-part="input"]:is(:focus, :disabled, [readonly]))):not(:has(> [aria-invalid="true"])) {
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --field-rule: var(--lz-ink);
+}
+/* Focus: the well lifts to the paper, the frame goes to the ink, the writing line is drawn. */
+[data-element="text-field"] [data-part="box"]:has(> [data-part="input"]:focus) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --field-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="text-field"] [data-part="box"]:has(> [data-part="input"]:focus)::after,
+[data-element="text-field"] [data-part="box"]:has(> [aria-invalid="true"])::after {
+  scale: 1 1;
+}
+
+/* Invalid: a heavy start edge (the padding gives back what the edge takes), the frame in the action color, a faint
+   wash, and a wavy line under the value. The words are the field message's. */
+[data-element="text-field"] [data-part="box"]:has(> [aria-invalid="true"]) {
+  --field-edge: var(--field-alert);
+  --field-rule: var(--field-alert);
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+[data-element="text-field"] [data-part="box"]:has(> [aria-invalid="true"]) > :is([data-part="input"], [data-part="label"]) {
+  padding-inline-start: calc(var(--field-pad) - var(--lz-border-w) * 3);
+}
+[data-element="text-field"] [data-part="input"][aria-invalid="true"] {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--lz-action);
+}
+
+/* Disabled: a dashed frame with no well, the label and the value at 45%. */
+[data-element="text-field"]:has([data-part="input"]:disabled) [data-part="label"],
+[data-element="text-field"] [data-part="input"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="text-field"] [data-part="box"]:has(> [data-part="input"]:disabled) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-element="text-field"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+/* Read-only: no frame and no well, only the writing line, dotted: the value reads as printed. A lone line has no
+   corner to round or cut. */
+[data-element="text-field"] [data-part="box"]:has(> [data-part="input"][readonly]) {
+  --field-edge: transparent;
+  --field-rule: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+  border-block-end-style: dotted;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* floating: the label inside the well, in a row of its own above the value. Empty and unfocused it drops onto the
+   writing row at text size (it never leaves the well: the drop is less than the value row); with focus or a value
+   it rises into its row at 78%, so it stays readable over the value. */
+[data-element="text-field"][data-form="floating"] [data-part="box"] {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  padding-block: calc(var(--field-h) * 0.14);
+}
+[data-element="text-field"][data-form="floating"] [data-part="label"] {
+  margin: 0;
+  padding-inline: var(--field-pad);
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 1em;
+  line-height: 1.25;
+  translate: 0 0.8em;
+  /* The scale pivots on the start of the text, not of the padding, so the raised label starts where the value does. */
+  transform-origin: var(--field-pad) 0;
+  cursor: text;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="text-field"][data-form="floating"]:dir(rtl) [data-part="label"] {
+  transform-origin: calc(100% - var(--field-pad)) 0;
+}
+/* Invalid gives the heavy start edge's width back from the padding; the pivot follows the text. */
+[data-element="text-field"][data-form="floating"] [data-part="box"]:has(> [aria-invalid="true"]) > [data-part="label"] {
+  transform-origin: calc(var(--field-pad) - var(--lz-border-w) * 3) 0;
+}
+[data-element="text-field"][data-form="floating"]:dir(rtl) [data-part="box"]:has(> [aria-invalid="true"]) > [data-part="label"] {
+  transform-origin: calc(100% - var(--field-pad) + var(--lz-border-w) * 3) 0;
+}
+[data-element="text-field"][data-form="floating"] [data-part="input"] {
+  block-size: 1.6em;
+}
+[data-element="text-field"][data-form="floating"] [data-part="box"]:has(> [data-part="input"]:is(:focus, :not(:placeholder-shown), :autofill)) > [data-part="label"] {
+  translate: 0 0;
+  scale: 0.78;
+  color: var(--lz-ink);
+}
+[data-element="text-field"][data-form="floating"]:has([data-part="input"]:disabled) [data-part="label"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* inline: the label at the start of the row, centered on the well; the well and its message wrap under the label
+   when the row cannot hold both. */
+[data-element="text-field"][data-form="inline"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--lz-space);
+  row-gap: calc(var(--lz-space) * 0.4);
+  max-inline-size: 36rem;
+}
+[data-element="text-field"][data-form="inline"] > [data-part="label"] {
+  flex: 1 1 7rem;
+  max-inline-size: 12rem;
+  margin: 0;
+  padding-block-start: calc((var(--field-h) / 0.875 - 1.3em) / 2);
+}
+[data-element="text-field"][data-form="inline"] > [data-part="column"] {
+  flex: 999 1 14rem;
+  min-inline-size: 0;
+}
+
+/* The cut shape where corner-shape is missing: the well is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="text-field"] [data-part="box"]:not(:has(> [data-part="input"][readonly])) {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+/* Reduced motion: the line, the label and the colors change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="text-field"] [data-part="box"],
+  [data-element="text-field"] [data-part="box"]::after,
+  [data-element="text-field"] [data-part="label"] {
+    transition: none !important;
+  }
+}

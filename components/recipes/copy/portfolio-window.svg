@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>A bakery window with an arch of gold lettering on the glass and a painted loaf under it</title>
+<rect width="1200" height="800" fill="#4a3a30"/>
+<rect x="120" y="80" width="960" height="640" fill="#2f3e46"/>
+<rect x="150" y="110" width="900" height="580" fill="#6f8f9a"/>
+<path d="M150 110 L520 690 L300 690 L150 470 Z M760 110 L1050 110 L1050 300 L880 110" fill="#83a2ac"/>
+<g fill="#d9b25a"><rect x="299" y="301" width="44" height="60" rx="4"/><rect x="352" y="250" width="44" height="60" rx="4"/><rect x="419" y="212" width="44" height="60" rx="4"/><rect x="496" y="188" width="44" height="60" rx="4"/><rect x="578" y="180" width="44" height="60" rx="4"/><rect x="660" y="188" width="44" height="60" rx="4"/><rect x="737" y="212" width="44" height="60" rx="4"/><rect x="804" y="250" width="44" height="60" rx="4"/><rect x="857" y="301" width="44" height="60" rx="4"/></g>
+<path d="M440 520 Q600 400 760 520 Q600 560 440 520 Z" fill="#d9b25a"/>
+<path d="M520 470 L540 510 M590 450 L600 500 M660 456 L660 504" stroke="#9c7a30" stroke-width="8" stroke-linecap="round"/>
+<rect y="720" width="1200" height="80" fill="#2a221c"/>
+</svg>

@@ -1,0 +1,202 @@
+/* Tooltip (APG tooltip). The trigger is a button set as a term in running text: the ink with a dotted underline in
+   the action color, so it reads as "there is more about this word" without the generic circled question mark. The
+   tip is role=tooltip, the trigger's description: the ink as its fill and the paper as its text, a short sentence at
+   a small size. It hangs from the trigger's start by a leader, a hairline in the action color from the underline to
+   the tip, like the leader of a callout on a workshop drawing, instead of a triangle arrow.
+   WCAG 1.4.13: shown after a short wait on hover and at once on keyboard focus; hoverable (the leader's strip is part
+   of the tip and bridges the gap, so the pointer can move onto it); dismissible (Escape, tooltip.js sets
+   data-tip="hidden" until the pointer leaves or the focus moves); persistent while hover or focus stays. A click or
+   tap toggles data-tip="shown" for touch. Hidden, the tip is invisible (it stays the trigger's description, which
+   is read from hidden text too). below hangs the tip under the trigger; above sets it over it.
+   Placement: before the tip shows, tooltip.js measures it and keeps it on screen. --tip-shift slides it along the
+   line (the leader slides back by the same amount, so it still drops from the trigger) and data-side turns it to the
+   other side when there is no room on its own. With no script, CSS anchor positioning flips it where the browser has
+   it. The hover wait is the script's (a wait, not a motion, so reduced motion keeps it); with no script, CSS waits. */
+[data-element="tooltip"] {
+  --tip-gap: calc(var(--lz-space) * 0.625);
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+[data-element="tooltip"] > [data-part="trigger"] {
+  display: inline-block;
+  box-sizing: border-box;
+  min-block-size: 1.5rem;
+  margin: 0;
+  padding: 0 0.125em;
+  border: 0;
+  border-radius: var(--lz-radius-s);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  line-height: 1.5;
+  text-align: start;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: max(2px, var(--lz-border-w));
+  text-underline-offset: 0.28em;
+  cursor: help;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* Hover: the underline turns solid and a faint wash of the action sits behind the word; pressed (or the tip held
+   open by a tap): a full step deeper wash. */
+[data-element="tooltip"] > [data-part="trigger"]:hover {
+  text-decoration-style: solid;
+  background-color: color-mix(in oklab, var(--lz-action) 10%, transparent);
+}
+[data-element="tooltip"] > [data-part="trigger"]:active,
+[data-element="tooltip"][data-tip="shown"] > [data-part="trigger"] {
+  text-decoration-style: solid;
+  background-color: color-mix(in oklab, var(--lz-action) 22%, transparent);
+}
+[data-element="tooltip"] > [data-part="trigger"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The tip. */
+[data-element="tooltip"] > [data-part="tip"] {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: var(--tip-shift, 0px);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(34ch, calc(100vw - var(--lz-space) * 4));
+  padding: calc(var(--lz-space) * 0.5) calc(var(--lz-space) * 0.75);
+  /* A pill radius is held to the medium one, so a tip of two lines keeps its corners. */
+  border-radius: max(min(var(--lz-radius-s), var(--lz-radius-m)), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-ink);
+  box-shadow: var(--lz-elev-2);
+  color: var(--lz-paper);
+  font-family: var(--lz-font-text);
+  font-size: 0.8125rem;
+  font-weight: var(--lz-weight-text);
+  font-style: normal;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(var(--tip-gap) * -0.5);
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    visibility var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The leader: a strip over the gap, part of the tip (so hovering it keeps the tip), with a hairline of the action
+   color down its start. */
+[data-element="tooltip"] > [data-part="tip"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: var(--tip-gap);
+  background-image: linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-size: max(2px, var(--lz-border-w)) 100%;
+  background-position: calc(var(--lz-space) * 0.5 - var(--tip-shift, 0px)) 0;
+}
+[data-element="tooltip"]:dir(rtl) > [data-part="tip"]::before {
+  background-position: calc(100% - var(--lz-space) * 0.5 + var(--tip-shift, 0px)) 0;
+}
+
+/* below (or turned below for room): the tip under the trigger, the leader over it. */
+[data-element="tooltip"]:is([data-form="below"]:not([data-side]), [data-side="below"]) > [data-part="tip"] {
+  inset-block: calc(100% + var(--tip-gap)) auto;
+  translate: 0 calc(var(--tip-gap) * -0.5);
+}
+[data-element="tooltip"]:is([data-form="below"]:not([data-side]), [data-side="below"]) > [data-part="tip"]::before {
+  inset-block: auto 100%;
+}
+
+/* above (or turned above for room): the tip over the trigger, the leader under it. */
+[data-element="tooltip"]:is([data-form="above"]:not([data-side]), [data-side="above"]) > [data-part="tip"] {
+  inset-block: auto calc(100% + var(--tip-gap));
+  translate: 0 calc(var(--tip-gap) * 0.5);
+}
+[data-element="tooltip"]:is([data-form="above"]:not([data-side]), [data-side="above"]) > [data-part="tip"]::before {
+  inset-block: 100% auto;
+}
+
+/* Shown: on hover after a short wait (the script's wait, data-hover; with no script, CSS waits), at once on keyboard
+   focus or when a tap holds it open. Escape's hidden wins. */
+[data-element="tooltip"]:not([data-lz-ready]):hover:not([data-tip="hidden"]) > [data-part="tip"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: var(--lz-dur-2);
+}
+[data-element="tooltip"]:is(:has(> [data-part="trigger"]:focus-visible), [data-tip="shown"], [data-hover]):not([data-tip="hidden"]) > [data-part="tip"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+/* With no script, where the browser has anchor positioning: the tip is placed on the trigger and flips to the other
+   side, or to the trigger's end, when it would leave the screen. A flipped tip has no leader line here (the line
+   cannot follow the flip), only clear strips on both sides that keep it hoverable. */
+@supports (anchor-name: --a) {
+  [data-element="tooltip"]:not([data-lz-ready]) {
+    anchor-scope: --tooltip-trigger;
+  }
+  [data-element="tooltip"]:not([data-lz-ready]) > [data-part="trigger"] {
+    anchor-name: --tooltip-trigger;
+  }
+  [data-element="tooltip"]:not([data-lz-ready]):not([data-side]) > [data-part="tip"] {
+    position: fixed;
+    position-anchor: --tooltip-trigger;
+    inset: auto;
+    margin: var(--tip-gap) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  [data-element="tooltip"][data-form="above"]:not([data-lz-ready]):not([data-side]) > [data-part="tip"] {
+    position-area: block-start span-inline-end;
+  }
+  [data-element="tooltip"]:not([data-lz-ready]):not([data-side]) > [data-part="tip"]::before,
+  [data-element="tooltip"]:not([data-lz-ready]):not([data-side]) > [data-part="tip"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: auto 100%;
+    block-size: var(--tip-gap);
+    background-image: none;
+  }
+  [data-element="tooltip"]:not([data-lz-ready]):not([data-side]) > [data-part="tip"]::after {
+    inset-block: 100% auto;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the tip is a small part, so it squares instead of being clipped (a
+   clip would cut its leader away). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="tooltip"] > [data-part="tip"] {
+      border-radius: min(var(--lz-radius-s), var(--lz-radius-m));
+    }
+  }
+}
+
+/* Reduced motion: the tip appears and goes at once, with no rise. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="tooltip"] > [data-part="trigger"],
+  [data-element="tooltip"] > [data-part="tip"] {
+    transition: none !important;
+  }
+  [data-element="tooltip"] > [data-part="tip"],
+  [data-element="tooltip"][data-form="above"] > [data-part="tip"] {
+    translate: none !important;
+  }
+}

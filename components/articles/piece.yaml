@@ -1,0 +1,37 @@
+id: articles
+name: Articles
+effect: The visitor chooses what to read by what each piece says, not by its picture, and finds an older piece without paging through the new ones.
+hypothesis: CH27
+rules: [AO1, AO3, AP4, RV2, TR1, US3, UR9, UR10, CR9, CR10, CR11]
+tokens: [border-w, case-label, font-display, font-text, ink, line, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, a1-href, a1-title, a1-argues, a1-date, a1-day, a1-minutes, a1-topic, a2-href, a2-title, a2-argues, a2-date, a2-day, a2-minutes, a2-topic, a3-href, a3-title, a3-argues, a3-date, a3-day, a3-minutes, a3-topic, a4-href, a4-title, a4-argues, a4-date, a4-day, a4-minutes, a4-topic, a5-href, a5-title, a5-argues, a5-date, a5-day, a5-minutes, a5-topic, empty, archive-href, archive]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an articles rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an articles rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column (350 px) holds 46.2 to 49.9 characters, and the line on what each piece argues wraps ragged to 43.7 characters per line over 4 lines (41.3 to 44 over 4 in Portuguese, the lede 42.3), its last line left out, under the 45-character floor; at 768 and 1440 they keep to 45 to 90" }
+    - { rule: UR2, reason: "UR2 is not an articles rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an articles rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: What each piece argues
+    elements: [link]
+    variants: []
+  - id: index
+    name: Index of titles by year
+    elements: [link]
+    variants: []
+  - id: featured
+    name: One piece first, the rest in a list
+    elements: [image-frame, link]
+    variants: []
+  - id: archive
+    name: Archive table
+    elements: [table, link]
+    variants: []
+  - id: lines
+    name: One sentence from each
+    elements: [quote, link]
+    variants: []

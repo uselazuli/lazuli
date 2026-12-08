@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+<title>Drawing of a newspaper page with an article about the workshop and a photo of the bench</title>
+<rect width="600" height="760" fill="#f1ece0"/>
+<rect x="40" y="40" width="520" height="62" fill="#22262b"/>
+<rect x="60" y="58" width="300" height="26" fill="#f1ece0"/>
+<rect x="40" y="118" width="520" height="4" fill="#22262b"/>
+<rect x="40" y="146" width="470" height="26" fill="#22262b"/>
+<rect x="40" y="184" width="380" height="26" fill="#22262b"/>
+<rect x="40" y="236" width="520" height="250" fill="#8fa3a6"/>
+<rect x="40" y="396" width="520" height="90" fill="#6d7f75"/>
+<circle cx="190" cy="380" r="62" fill="none" stroke="#22262b" stroke-width="12"/>
+<circle cx="410" cy="380" r="62" fill="none" stroke="#22262b" stroke-width="12"/>
+<path d="M190 380 L290 380 L360 300 L250 300 Z M290 380 L240 280" fill="none" stroke="#c2381b" stroke-width="12" stroke-linejoin="round"/>
+<rect x="470" y="262" width="56" height="110" fill="#d9c69a"/>
+<g fill="#7a7a74">
+<rect x="40" y="508" width="250" height="10"/><rect x="40" y="530" width="240" height="10"/><rect x="40" y="552" width="250" height="10"/><rect x="40" y="574" width="230" height="10"/><rect x="40" y="596" width="250" height="10"/><rect x="40" y="618" width="210" height="10"/><rect x="40" y="640" width="250" height="10"/><rect x="40" y="662" width="245" height="10"/><rect x="40" y="684" width="150" height="10"/>
+<rect x="310" y="508" width="250" height="10"/><rect x="310" y="530" width="235" height="10"/><rect x="310" y="552" width="250" height="10"/><rect x="310" y="574" width="250" height="10"/><rect x="310" y="596" width="220" height="10"/><rect x="310" y="618" width="250" height="10"/><rect x="310" y="640" width="240" height="10"/><rect x="310" y="662" width="250" height="10"/><rect x="310" y="684" width="190" height="10"/>
+</g>
+</svg>

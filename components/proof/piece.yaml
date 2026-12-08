@@ -1,0 +1,57 @@
+id: proof
+name: Proof
+effect: The visitor reads the proof as evidence about real people or a real product, not as decoration.
+hypothesis: CH2
+rules: [CR13, CR14, AP1, AP6, RV3]
+tokens: [ink, paper, action, accent, font-display, font-text, border-w, line, numerals, space, track-display, weight-display, case-label, corner, elev-1, radius-m, scale, surface-1, track-label, weight-text]
+slots: [eyebrow, headline, stat-1-value, stat-1-label, stat-1-source, stat-2-value, stat-2-label, stat-2-source, stat-3-value, stat-3-label, stat-3-source, people-note, photo-1-src, photo-1-alt, photo-1-caption, photo-2-src, photo-2-alt, photo-2-caption, photo-3-src, photo-3-alt, photo-3-caption]
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "the proof holds no action on purpose: it gives evidence, and the main action of the page lives in the hero or the cta band; the fixture page holds the proof alone, so no data-primary action is in its first view" }
+    - { rule: PA11, reason: "read by the same main action search as RV9: the proof holds no action on purpose, and on the fixture page alone there is none to find" }
+    - { rule: UR2, reason: "UR2 is not a proof rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a proof rule; it reads the first view of a fixture page that holds only this band" }
+variants:
+  - id: proof-duotone
+    breaks: CR14
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (CR14 names each picture shown recolored, at level break), plus a test with people from the audience: are these real customers? The band links to the originals"
+    measured_by: [CR14]
+layouts:
+  - id: default
+    name: Default
+    elements: []
+    variants: [proof-duotone]
+  - id: logo-wall
+    name: Logo wall
+    elements: [logo-tile, link]
+    variants: []
+  - id: marquee
+    name: Marquee
+    elements: [marquee]
+    variants: []
+  - id: trust-strip
+    name: Trust strip
+    elements: []
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR1, reason: "the strip is flat on purpose: four short facts at one size in a row under a label-case title, with no picture, made to sit between larger bands; a first view holding it alone shows no scale contrast" }
+  - id: numbers-row
+    name: Numbers row
+    elements: [stat, link]
+    variants: []
+  - id: press-quotes
+    name: Press quotes
+    elements: [quote, link]
+    variants: [proof-duotone]
+  - id: awards
+    name: Awards
+    elements: [badge]
+    variants: []
+  - id: certifications
+    name: Certifications
+    elements: [definition-list, link]
+    variants: []

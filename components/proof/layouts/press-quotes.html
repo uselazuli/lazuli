@@ -1,0 +1,24 @@
+<!-- proof, press quotes: what the press wrote, in its words, with the paper, the issue and a link to each article. One quote leads beside the printed page it ran on, shown as it was printed; two shorter ones follow under a rule. -->
+<section data-piece="proof" data-layout="press-quotes" class="proof proof-press" aria-labelledby="proof-press-title">
+  <div class="proof-press__frame">
+    <h2 class="proof-press__title" id="proof-press-title">{{press-headline}}</h2>
+    <div class="proof-press__lead">
+      <figure data-element="quote" data-form="pull" data-size="l"><blockquote data-part="text"><p>{{press-1-quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{press-1-paper}}</span> <span data-part="role">{{press-1-issue}}</span></figcaption></figure>
+      <a data-element="link" data-form="underline" class="proof-press__read" href="{{press-1-href}}">{{press-1-link}}</a>
+    </div>
+    <figure class="proof-press__clip">
+      <div class="proof-press__shot proof__shot"><img src="{{clip-src}}" alt="{{clip-alt}}" width="600" height="760"></div>
+      <figcaption class="proof-press__caption">{{clip-caption}}</figcaption>
+    </figure>
+    <ul class="proof-press__more" role="list">
+      <li class="proof-press__item">
+        <figure data-element="quote" data-form="pull" data-size="s"><blockquote data-part="text"><p>{{press-2-quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{press-2-paper}}</span> <span data-part="role">{{press-2-issue}}</span></figcaption></figure>
+        <a data-element="link" data-form="underline" class="proof-press__read" href="{{press-2-href}}">{{press-2-link}}</a>
+      </li>
+      <li class="proof-press__item">
+        <figure data-element="quote" data-form="pull" data-size="s"><blockquote data-part="text"><p>{{press-3-quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{press-3-paper}}</span> <span data-part="role">{{press-3-issue}}</span></figcaption></figure>
+        <a data-element="link" data-form="underline" class="proof-press__read" href="{{press-3-href}}">{{press-3-link}}</a>
+      </li>
+    </ul>
+  </div>
+</section>

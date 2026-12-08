@@ -1,0 +1,113 @@
+# Synthetic copy for every slot of the portfolio-index section, shown by lazuli show-catalog: the work of an invented
+# studio that designs signs, names and timetables for public places. Each project p-N has its name, its link
+# (p-N-href), its client, its year, its discipline, what the brief was (p-N-brief) and what changed after
+# (p-N-changed); projects 1 to 6 have a picture (p-N-src, a drawing beside this file, and p-N-alt). p-1-source says
+# where the change of the first project comes from. group-1 to group-3 are the three disciplines, each with a sentence
+# on what it covers (group-N-note), a value for the filter (group-N-value) and how many projects it holds.
+headline: Work we can show you the results of
+lede: Signs, names and timetables for public places, each with what the brief was and what changed once it was in use.
+brief-term: The brief
+changed-term: What changed
+p-1-name: Signs for a hospital that grew wing by wing
+p-1-href: "#brackenridge"
+p-1-client: Brackenridge Health Trust
+p-1-year: "2026"
+p-1-discipline: Wayfinding
+p-1-brief: A hospital built in five stages over forty years, with four names for the same corridor and no sign that agreed with another.
+p-1-changed: Questions at the main desk about where to go fell from about 410 a day to 260 in the first three months.
+p-1-source: "Source: the main desk's own tally of questions, four weeks before the new signs and twelve weeks after."
+p-1-src: catalog/pfx-hospital.svg
+p-1-alt: Drawing of a hospital corridor with a large wall sign naming three wards, each with its own colour band and an arrow
+p-2-name: Timetables for the Calder Valley line
+p-2-href: "#calder-valley"
+p-2-client: Calder Valley Railway
+p-2-year: "2025"
+p-2-discipline: Timetables and maps
+p-2-brief: Printed timetables that listed every train on the line but not which one you could still catch to make a connection.
+p-2-changed: Station staff answered half as many questions about connections, by their own count over six weeks.
+p-2-src: catalog/pfx-railway.svg
+p-2-alt: Drawing of a station poster with a timetable laid out as a line diagram, the connecting trains marked at each stop
+p-3-name: A name and signs for the merged Orme library
+p-3-href: "#orme-library"
+p-3-client: Orme Public Library
+p-3-year: "2025"
+p-3-discipline: Identity
+p-3-brief: Two libraries merged into one new building, while the old signs across town still pointed at a branch that had closed.
+p-3-changed: New members signing up at the new building rose by 22% in its first year, against the two branches the year before.
+p-3-src: catalog/pfx-library.svg
+p-3-alt: Drawing of the library entrance with its new name in large letters over the door and a reading-room sign beside it
+p-4-name: One name for a covered market of forty-one stalls
+p-4-href: "#saltmarket"
+p-4-client: Saltmarket Traders' Association
+p-4-year: "2024"
+p-4-discipline: Identity
+p-4-brief: Forty-one stalls under one roof with no shared name that visitors could find online or on the street.
+p-4-changed: Saturday visitors counted at the doors went from 3,100 to 4,400 over two summers.
+p-4-src: catalog/pfx-market.svg
+p-4-alt: Drawing of the market hall's front with a long painted sign over three arched doorways and stall awnings inside
+p-5-name: Finding the office at Northgate Primary
+p-5-href: "#northgate"
+p-5-client: Northgate Primary School
+p-5-year: "2024"
+p-5-discipline: Wayfinding
+p-5-brief: A school where visitors walked into classrooms looking for the office, because every door looked the same.
+p-5-changed: Staff stopped fetching lost visitors from corridors, which they had counted at six a day.
+p-5-src: catalog/pfx-school.svg
+p-5-alt: Drawing of a school corridor with a painted line on the floor leading to a door marked office
+p-6-name: A timetable you can read at the slipway
+p-6-href: "#dunmore-ferry"
+p-6-client: Dunmore Ferry Company
+p-6-year: "2023"
+p-6-discipline: Timetables and maps
+p-6-brief: Crossing times that move with the tide, printed in a grid nobody could read from the slipway in the rain.
+p-6-changed: Missed sailings reported by the crew fell from twelve a week to three in the first summer.
+p-6-src: catalog/pfx-ferry.svg
+p-6-alt: Drawing of a board at a slipway showing the day's crossings as large times beside a small tide curve
+p-7-name: A map for the far glasshouse
+p-7-href: "#wexcombe"
+p-7-client: Wexcombe Gardens Trust
+p-7-year: "2023"
+p-7-discipline: Timetables and maps
+p-7-brief: A garden whose best glasshouse sat at the far end of a path most visitors never took.
+p-7-changed: Visitors who reached the far glasshouse rose from about a third to over half, by the garden's own count.
+p-8-name: Signs for a clinic on two floors
+p-8-href: "#harlow-street"
+p-8-client: Harlow Street Medical Practice
+p-8-year: "2022"
+p-8-discipline: Wayfinding
+p-8-brief: A practice that moved upstairs into a former office, with patients waiting on the wrong floor.
+p-8-changed: Patients arriving late for appointments fell by a fifth after the new signs went up.
+empty: There is no finished project to show yet. The first one opens to the public in March.
+all-href: "#all-work"
+all: All 38 projects since 2014
+index-title: Every project, by year
+index-lede: The whole list in one table, newest first, for anyone looking for a client or a kind of work they have in mind.
+index-caption: Projects by Hollin and Pask, newest first
+col-year: Year
+col-project: Project
+col-client: Client
+col-discipline: Discipline
+lead-title: Our newest work, then the rest
+lead-lede: One project told in full, with where its result comes from, and every other project listed under it.
+more-title: More work
+more-empty: No other project to list yet.
+kind-title: Work by what we do
+kind-lede: Three kinds of work, each with the projects that show it. Start with the one closest to what you need.
+group-1: Wayfinding
+group-1-value: wayfinding
+group-1-count: "3"
+group-1-note: Signs, colours and routes for buildings people visit once and need to cross in a hurry.
+group-2: Identity
+group-2-value: identity
+group-2-count: "2"
+group-2-note: Names and lettering for public places, from the sign over the door to the page that finds them online.
+group-3: Timetables and maps
+group-3-value: timetables-and-maps
+group-3-count: "3"
+group-3-note: Times and routes laid out so a person standing on a platform or a path can read them at a glance.
+filter-title: Choose the kind of work to see
+filter-lede: Untick a kind to hide it. Every project says who it was for and what changed after.
+filter-legend: Show the work in
+filter-none: Nothing is ticked. Tick a kind of work above to see its projects again.
+outcomes-title: What changed after our work
+outcomes-lede: Read the results first; each one names the project, the client and the year it was done.

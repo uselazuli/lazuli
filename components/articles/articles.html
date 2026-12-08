@@ -1,0 +1,20 @@
+<!-- articles: a list of writing chosen by what each piece says. Each row gives the date it came out in a time element on the start side, the title as the link with one line under it on what the piece argues, and on the end side how long it takes to read and the subject it belongs to. No picture, no card and no read-more line: the title and the argument carry the choice. A line shows in place of the list when nothing is published yet, and a link closes the band on every piece ever published, so a long archive stays one step away. -->
+<section data-piece="articles" class="arts" aria-labelledby="articles-title">
+  <div class="arts__frame">
+    <div class="arts__head">
+      <h2 class="arts__title" id="articles-title">{{headline}}</h2>
+      <p class="arts__lede">{{lede}}</p>
+    </div>
+    <div class="arts__body">
+    <ol class="arts__list" role="list">
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="{{a1-href}}">{{a1-title}}</a></h3><p class="arts__argues">{{a1-argues}}</p><p class="arts__when"><time datetime="{{a1-date}}">{{a1-day}}</time></p><p class="arts__meta"><span class="arts__time">{{a1-minutes}}</span> <span class="arts__topic">{{a1-topic}}</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="{{a2-href}}">{{a2-title}}</a></h3><p class="arts__argues">{{a2-argues}}</p><p class="arts__when"><time datetime="{{a2-date}}">{{a2-day}}</time></p><p class="arts__meta"><span class="arts__time">{{a2-minutes}}</span> <span class="arts__topic">{{a2-topic}}</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="{{a3-href}}">{{a3-title}}</a></h3><p class="arts__argues">{{a3-argues}}</p><p class="arts__when"><time datetime="{{a3-date}}">{{a3-day}}</time></p><p class="arts__meta"><span class="arts__time">{{a3-minutes}}</span> <span class="arts__topic">{{a3-topic}}</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="{{a4-href}}">{{a4-title}}</a></h3><p class="arts__argues">{{a4-argues}}</p><p class="arts__when"><time datetime="{{a4-date}}">{{a4-day}}</time></p><p class="arts__meta"><span class="arts__time">{{a4-minutes}}</span> <span class="arts__topic">{{a4-topic}}</span></p></article></li>
+      <li class="arts__item"><article class="arts__piece"><h3 class="arts__name"><a data-element="link" data-form="underline" href="{{a5-href}}">{{a5-title}}</a></h3><p class="arts__argues">{{a5-argues}}</p><p class="arts__when"><time datetime="{{a5-date}}">{{a5-day}}</time></p><p class="arts__meta"><span class="arts__time">{{a5-minutes}}</span> <span class="arts__topic">{{a5-topic}}</span></p></article></li>
+    </ol>
+    <p class="arts__empty">{{empty}}</p>
+    <p class="arts__foot"><a data-element="link" data-form="underline" href="{{archive-href}}">{{archive}}</a></p>
+    </div>
+  </div>
+</section>

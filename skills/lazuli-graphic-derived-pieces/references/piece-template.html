@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Piece</title>
+<!-- A starting canvas for one derived piece, not a layout. Save it as the piece's own HTML file, declare it
+     under ## Goals in LAZULI.md with a Target line (this file) and a Size line (the canvas, such as 1200x630),
+     and check it with check-design --asset. html and body fill the canvas with no margin and no overflow rule,
+     so content that runs past the canvas stays visible while you compose; the PNG cuts it, and the check reports it.
+     Compose this canvas for this piece's idea (GD3); the template gives no layout on purpose. -->
+<style>
+  :root {
+    /* Placeholders. Copy each Brand color and font from the ## Brand section of LAZULI.md, one property per
+       "- Color:" and "- Font:" line, named after it (--brand-ink for "- Color: ink #1a1a1a"). */
+    --brand-ink: #000000;
+    --brand-paper: #ffffff;
+    --brand-font: sans-serif;
+  }
+  html, body { margin: 0; width: 100%; height: 100%; }
+  body { background: var(--brand-paper); color: var(--brand-ink); font-family: var(--brand-font); }
+  /* Only keeps a symbol with no size of its own inside the canvas; size and place it for the idea. */
+  img { display: block; max-width: 100%; max-height: 100%; }
+</style></head>
+<body>
+<!-- Point src at the file of a "- Symbol:" line of ## Brand (the small version where its range covers the size). -->
+<img src="brand/symbol.svg" alt="">
+</body></html>

@@ -1,0 +1,215 @@
+/*
+  offer, tiers: four levels of service set as a staircase, not as cards. Each level is a column standing on one
+  floor rule; its top rule rises a step higher than the level before it, so the height says how much more it covers,
+  and the line under each name says what it adds to the level below. The level the brand recommends is named in words
+  above its name, its price is the largest type of the band, its top rule takes the action color and it holds the
+  one filled button; the others keep a text button. The heading stays small and quiet, so the recommended price leads.
+  No column is framed and none is lifted off the page, so nothing reads as a row of equal price cards. Sizes step on
+  the look's scale (--lz-scale) from 1rem. On a tablet the stairs fold into two flights of two; on a phone they turn
+  on their side: the levels stack, each set in a step further from the start edge than the one above it, with the
+  name and the price on one line.
+*/
+.offer.offer--tiers {
+  --tiers-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --tiers-t1: calc(1rem * var(--lz-scale));
+  --tiers-t2: calc(var(--tiers-t1) * var(--lz-scale));
+  --tiers-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  --tiers-heading: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  --tiers-rise: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  display: block;
+  min-height: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--tiers-gutter);
+}
+
+.offer-tiers {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.offer-tiers__head {
+  grid-column: 1 / 9;
+  min-width: 0;
+}
+
+.offer-tiers__eyebrow {
+  margin: 0 0 var(--lz-space);
+  color: var(--tiers-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer-tiers__title {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--tiers-heading);
+  font-family: var(--lz-font-display);
+  font-size: var(--tiers-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.3;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The stairs: four columns on one floor; the top of each rises a step above the one before it. */
+.offer-tiers__steps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  column-gap: clamp(var(--lz-space), 2vw, calc(1.5 * var(--lz-space)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.offer-tiers__step {
+  --tier: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  min-height: calc(var(--tiers-rise) * (var(--tier) + 5));
+  padding: calc(1.25 * var(--lz-space)) 0 calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.offer-tiers__step[data-tier="2"] {
+  --tier: 1;
+}
+
+.offer-tiers__step[data-tier="3"] {
+  --tier: 2;
+}
+
+.offer-tiers__step[data-tier="4"] {
+  --tier: 3;
+}
+
+.offer-tiers__step--lead {
+  border-top-color: var(--lz-action);
+  border-top-width: calc(4 * var(--lz-border-w));
+}
+
+/* The recommended level's price is the largest type of the band. */
+.offer-tiers__step--lead > [data-element="price"] {
+  --price-figure: clamp(9rem, 11vw, 10rem);
+}
+
+.offer-tiers__lead {
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.offer-tiers__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--tiers-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.offer-tiers__adds {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer-tiers__plus {
+  display: block;
+  color: var(--tiers-quiet);
+}
+
+/* The other levels' text buttons stay in the ink, so the action color is left to the one main action. */
+.offer-tiers__step:not(.offer-tiers__step--lead) > [data-element="button"][data-form="link"] {
+  color: var(--lz-ink);
+}
+
+/* The action sits on the floor of its column, so the four line up at the foot of the stairs. */
+.offer-tiers__step > [data-element="button"] {
+  margin-top: auto;
+  align-self: start;
+  max-width: 100%;
+}
+
+/* A tablet: two flights of two, the second flight standing a step above the first. */
+@media (max-width: 64rem) {
+  .offer-tiers__head {
+    grid-column: 1 / -1;
+  }
+
+  .offer.offer--tiers {
+    --tiers-rise: calc(1.5 * var(--lz-space));
+  }
+
+  .offer-tiers__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: calc(1.5 * var(--lz-space));
+  }
+
+  .offer-tiers__name {
+    font-size: var(--tiers-t1);
+  }
+}
+
+/* A phone: the stairs on their side. Each level stacks under the one before it, a step further in, its name and
+   price on one line; the recommended level shows its action right under its price. */
+@media (max-width: 40rem) {
+  .offer-tiers {
+    row-gap: var(--lz-space);
+  }
+
+  .offer.offer--tiers {
+    padding-top: calc(2 * var(--lz-space));
+  }
+
+  .offer-tiers__steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    border-bottom: 0;
+  }
+
+  .offer-tiers__step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: calc(0.25 * var(--lz-space)) var(--lz-space);
+    min-height: 0;
+    margin-inline-start: calc(var(--tier) * var(--lz-space));
+    padding: calc(0.75 * var(--lz-space)) 0;
+  }
+
+  .offer-tiers__step > :is(.offer-tiers__lead, .offer-tiers__adds, [data-element="button"]) {
+    grid-column: 1 / -1;
+  }
+
+  .offer-tiers__step--lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer-tiers__step--lead > [data-element="button"] {
+    order: 1;
+  }
+
+  .offer-tiers__step--lead > .offer-tiers__adds {
+    order: 2;
+  }
+
+  .offer-tiers__step > [data-element="button"] {
+    justify-self: start;
+    margin-top: 0;
+  }
+}

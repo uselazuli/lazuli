@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>An open notebook with a pencil, a folded map and a pair of walking boots beside it</title>
+<path d="M60 200 L300 220 L300 470 L60 450 Z" fill="#fbf8f1" stroke="#d8cfc2" stroke-width="4"/>
+<path d="M300 220 L540 200 L540 450 L300 470 Z" fill="#f6f1e6" stroke="#d8cfc2" stroke-width="4"/>
+<g stroke="#b9c2cf" stroke-width="3">
+<path d="M90 260 L270 272 M90 300 L270 312 M90 340 L270 352 M90 380 L230 390"/>
+<path d="M330 272 L510 260 M330 312 L510 300 M330 352 L470 343"/>
+</g>
+<path d="M340 400 Q380 370 420 395 Q460 420 500 380" fill="none" stroke="#2f6f68" stroke-width="5"/>
+<path d="M210 470 L470 140" stroke="#e0a43a" stroke-width="16" stroke-linecap="round"/>
+<path d="M470 140 L486 120" stroke="#3c4248" stroke-width="10" stroke-linecap="round"/>
+<path d="M40 500 L200 480 L230 600 L70 620 Z" fill="#9cc3d9"/>
+<path d="M120 490 L150 610" stroke="#7aa7c2" stroke-width="4"/>
+<path d="M60 540 Q120 520 210 540" fill="none" stroke="#c4532f" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M360 600 L360 520 Q360 496 384 496 L420 496 L430 560 L500 566 Q530 570 530 596 L530 600 Z" fill="#6b4a32"/>
+<path d="M350 600 H540 V614 H350 Z" fill="#3c2a1e"/>
+<path d="M470 600 L470 528 Q470 504 494 504 L526 504 L536 562 L596 568 Q620 572 620 596 L620 600 Z" fill="#7d5a3e"/>
+<path d="M462 600 H626 V614 H462 Z" fill="#3c2a1e"/>
+</svg>

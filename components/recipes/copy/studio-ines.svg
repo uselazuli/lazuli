@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Ines holding a veg box of leeks, carrots and apples outside Hollow Farm Shop</title>
+<rect width="480" height="600" fill="#d9e3d3"/>
+<path d="M0 260 L120 180 L240 260 Z" fill="#8c5a3c"/><rect x="20" y="260" width="200" height="200" fill="#c9b48a"/>
+<rect x="90" y="340" width="60" height="120" fill="#6b4a36"/>
+<path d="M90 600 L102 420 Q114 340 190 330 L272 330 Q346 340 356 420 L368 600 Z" fill="#4f6b5a"/>
+<rect x="212" y="276" width="38" height="64" rx="12" fill="#c58d6a"/>
+<ellipse cx="231" cy="226" rx="60" ry="70" fill="#c58d6a"/>
+<path d="M168 250 Q154 150 232 146 Q310 148 296 246 Q286 194 234 190 Q186 192 176 270 Q172 300 160 316 Q148 280 168 250 Z" fill="#b8462e"/>
+<g stroke="#5f8a3e" stroke-width="12" stroke-linecap="round"><line x1="190" y1="450" x2="160" y2="370"/><line x1="206" y1="450" x2="200" y2="360"/></g>
+<g fill="#e07a2f"><path d="M240 450 L270 380 L284 386 Z"/><path d="M256 450 L300 390 L312 398 Z"/></g>
+<g fill="#c8462c"><circle cx="330" cy="440" r="20"/><circle cx="296" cy="446" r="18"/></g>
+<rect x="150" y="440" width="220" height="110" rx="6" fill="#a8763f"/>
+<g fill="#c58d6a"><ellipse cx="150" cy="490" rx="26" ry="20"/><ellipse cx="370" cy="490" rx="26" ry="20"/></g>
+</svg>

@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic text, Swiss</title>
+<style>
+@font-face { font-family: "Lora"; src: url("../components/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+:root {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+html { background: var(--lz-paper); }
+body { margin: 0; font-family: var(--lz-font-text); color: var(--lz-ink); }
+.fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.fixture-family { display: grid; gap: calc(var(--lz-space) * 3); justify-items: start; padding: calc(var(--lz-space) * 4); }
+</style>
+<style>
+/* Marker. The few words of a paragraph that matter most, marked as a pen would: a native <mark>, so assistive
+   technology that announces highlights says so, and the words are always there to read. The mark is a wash of the
+   Brand action color thinned into the paper: 38% of the action keeps the wash clearly apart from the paper on dark
+   grounds too (1.6:1 or more against it) while the ink keeps 4.5:1 or more on it, light and dark, on every look. It is
+   drawn with the words and breaks with them over lines (each line its own stroke), its ends follow the look's small
+   radius and corner shape. The underline form lays the same soft wash as a low band behind the lower half of the
+   words, from about the baseline up, so it reads as a highlighter stroke and never as a link or a spelling mark
+   (it is not the link color, and it stays above the descenders). The marker draws itself from the start of the words
+   to their end (--lz-dur-3 along --lz-ease-out) the first time it comes into view from below (data-state="waiting",
+   then "drawn"); at rest, with no script, under reduced motion and in print it is drawn. It takes the size of the
+   text around it, so it has no sizes. */
+[data-element="marker"] {
+  --marker-wash: color-mix(in oklab, var(--lz-action) 38%, var(--lz-paper));
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  color: var(--lz-ink);
+  overflow-wrap: anywhere;
+  background-color: transparent;
+  background-image: linear-gradient(var(--marker-wash), var(--marker-wash));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size var(--lz-dur-3) var(--lz-ease-out);
+}
+[data-element="marker"][data-form="highlight"] {
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+}
+[data-element="marker"]:dir(rtl) {
+  background-position: right bottom;
+}
+/* The band: 0.3em tall, its foot 0.3em above the foot of the text box, about where the baseline sits in common text
+   faces, so it covers the lower half of the lowercase letters and none of the descenders. */
+[data-element="marker"][data-form="underline"] {
+  background-size: 100% 0.3em;
+  background-position-y: calc(100% - 0.3em);
+}
+[data-element="marker"][data-state="waiting"] {
+  background-size: 0% 100%;
+}
+[data-element="marker"][data-form="underline"][data-state="waiting"] {
+  background-size: 0% 0.3em;
+}
+/* The cut look where corner-shape is missing: a mark is a strip of text, so its ends are squared instead of
+   clipped (a clip would cut the letters at the ends). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="marker"][data-form="highlight"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="marker"] {
+    transition: none;
+  }
+}
+@media print {
+  [data-element="marker"] {
+    transition: none;
+  }
+  [data-element="marker"][data-state="waiting"] {
+    background-size: 100% 100%;
+  }
+  [data-element="marker"][data-form="underline"][data-state="waiting"] {
+    background-size: 100% 0.3em;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="marker"] {
+    background-image: none;
+    background-color: Mark;
+    color: MarkText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Number ticker. A figure that counts. At rest it is plain text, the final figure in the display face: the runtime's
+   ticker turns each digit into a column that rolls to its place only while it counts (data-state="counting"), then
+   puts the plain figure back. Each column shows through a window as tall as one line, cut by a hairline of the line
+   color at its foot, the vernacular of a mechanical counter, and only while it rolls; at rest the figure carries no
+   frame. The digits keep one width (tabular) on every look, so the figure never shifts as it counts or when it
+   stops; the look's numerals still choose lining or old-style figures. A display face without tabular figures (no
+   tnum) shifts once, when the plain figure returns. The label reads after it in the text face.
+   Sizes s, m and l step the figure along the look's scale. */
+[data-element="number-ticker"] {
+  --ticker-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 24rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+/* The figure form: the figure over what it counts. */
+[data-element="number-ticker"][data-form="figure"] {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.25);
+}
+[data-element="number-ticker"][data-size="s"] {
+  --ticker-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 0.875rem;
+}
+[data-element="number-ticker"][data-size="l"] {
+  --ticker-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 1.125rem;
+}
+[data-element="number-ticker"] > [data-part="value"] {
+  position: relative;
+  font-family: var(--lz-font-display);
+  font-size: min(var(--ticker-figure), calc(1rem + 9vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  font-feature-settings: "tnum" 1;
+}
+/* The runtime writes tabular figures on the counting copy; it keeps the look's figure style instead. */
+[data-element="number-ticker"] > [data-part="value"] > [aria-hidden="true"] {
+  font-variant-numeric: var(--lz-numerals) !important;
+}
+/* The window of each rolling digit: a hairline at its foot while it counts. */
+[data-element="number-ticker"] > [data-part="value"] > [aria-hidden="true"] > span {
+  background: linear-gradient(var(--lz-line), var(--lz-line)) bottom / 100% max(1px, var(--lz-border-w)) no-repeat;
+}
+[data-element="number-ticker"] > [data-part="label"] {
+  max-inline-size: 22em;
+  color: color-mix(in oklab, var(--lz-ink) 84%, var(--lz-paper));
+  text-wrap: pretty;
+}
+
+/* Parallax layer. A picture in a frame that drifts slower than the page while the frame crosses the view, so the
+   picture seems to sit a little behind the page. The picture is cut larger than its frame (an eighth more above and
+   below), so no edge of it ever shows, and it moves only along the block axis, flat: no perspective, no turn. The
+   drift is scroll-driven CSS (a view timeline on the frame), so it has no duration and needs no script; a browser with
+   no scroll timelines, reduced motion and the still look keep the picture at rest, centered. The frame takes the large
+   radius with the corner shape of the look and the second surface step while the picture loads; the caption sits
+   under it in the text face, after a short rule of the line color. */
+[data-element="parallax-layer"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 56rem;
+  margin: 0;
+}
+[data-element="parallax-layer"][data-form="frame"] [data-part="frame"] {
+  aspect-ratio: 16 / 9;
+}
+[data-element="parallax-layer"] [data-part="frame"] {
+  position: relative;
+  overflow: hidden;
+  background: var(--lz-surface-2);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  box-shadow: var(--lz-elev-1);
+  view-timeline-name: --parallax-layer-frame;
+}
+[data-element="parallax-layer"] [data-part="layer"] {
+  position: absolute;
+  inset-block: -12.5%;
+  inset-inline: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 125%;
+  max-inline-size: none;
+  object-fit: cover;
+}
+@supports (animation-timeline: view()) {
+  [data-element="parallax-layer"] [data-part="layer"] {
+    animation: parallax-layer-drift linear both;
+    animation-timeline: --parallax-layer-frame;
+    animation-range: cover 0% cover 100%;
+  }
+}
+/* Over the frame's whole crossing of the view the picture travels 18% of its own height, 9% each way from center:
+   within the tenth of its height (an eighth of the frame's) it overhangs the frame on each side, so no edge shows. It
+   sits high while the frame is low in the view and low once the frame is high, so it lags the page. */
+@keyframes parallax-layer-drift {
+  from {
+    transform: translateY(-9%);
+  }
+  to {
+    transform: translateY(9%);
+  }
+}
+[data-element="parallax-layer"] [data-part="caption"] {
+  display: flex;
+  align-items: baseline;
+  column-gap: calc(var(--lz-space) * 0.75);
+  max-inline-size: var(--lz-measure);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+[data-element="parallax-layer"] [data-part="caption"]::before {
+  content: "";
+  flex: none;
+  inline-size: calc(var(--lz-space) * 1.5);
+  block-size: max(1px, var(--lz-border-w));
+  align-self: center;
+  background: var(--lz-line);
+}
+:root[data-lz-motion="still"] [data-element="parallax-layer"] [data-part="layer"] {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="parallax-layer"] [data-part="layer"] {
+    animation: none;
+  }
+}
+/* The cut look where corner-shape is missing: the frame is clipped to the chamfer (it has no edge line to lose). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="parallax-layer"] [data-part="frame"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+@media (forced-colors: active) {
+  [data-element="parallax-layer"] [data-part="caption"]::before {
+    background: CanvasText;
+  }
+}
+
+/* Scramble. A display line whose letters shuffle among themselves for a moment and settle into the words, from the
+   start of the line to its end, the first time it comes into view from below (data-state="resolving", under a
+   second). It never invents a glyph: a letter still settling shows another letter of the same line of about its own
+   width, so the line keeps its own voice and no stand-in covers its neighbours. The real letters stay in place, only out of
+   sight while their stand-in shows over them, so the line keeps its width, its breaks and its kerning through every
+   frame and nothing shifts when it settles. At rest, with no script, under reduced motion and in print it is plain
+   text; assistive technology reads the line once, from a hidden-but-read copy while it moves. Sizes s, m and l step
+   along the look's scale. */
+[data-element="scramble"] {
+  --scramble-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 22ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: min(var(--scramble-size), calc(1rem + 6vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="scramble"][data-size="s"] {
+  --scramble-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 26ch);
+}
+[data-element="scramble"][data-size="l"] {
+  --scramble-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 18ch);
+}
+/* Read by assistive technology, out of sight: the line while it settles. */
+[data-element="scramble"] [data-part="spoken"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A letter still settling: the real letter keeps its place unseen, its stand-in is drawn over it, centered. */
+[data-element="scramble"][data-form="resolve"] [data-glyph] {
+  position: relative;
+  color: transparent;
+}
+[data-element="scramble"][data-form="resolve"] [data-glyph]::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  color: var(--lz-ink);
+  translate: -50% 0;
+}
+[data-element="scramble"][data-form="resolve"] [data-glyph]:dir(rtl)::after {
+  translate: 50% 0;
+}
+/* Print shows the line, never a stand-in, even when it is printed mid-move. */
+@media print {
+  [data-element="scramble"][data-form="resolve"] [data-glyph] {
+    color: inherit;
+  }
+  [data-element="scramble"][data-form="resolve"] [data-glyph]::after {
+    content: none;
+  }
+}
+
+/* Scroll reveal. A short ordered group (steps of a process, here a repair from drop-off to pick-up) whose items enter
+   one after another as they first come into view from below: over each item a rule of the line color draws from the
+   start edge while the words rise a short way and come in (--lz-dur-3 along --lz-ease-out, a --lz-stagger apart). The
+   numbers are the list's own order, set in the display face with the look's numerals and hung at the start of each
+   step, because the content is a sequence. Items sit side by side where there is room and stack where there is not;
+   the group takes the width it is given (inline-size containment), so a long list never widens the page. Nothing is
+   ever hidden at rest:
+   only an item below the first view is set waiting (data-waiting, transparent), and only once the script watches for
+   it; an item in the first view when the page opens never moves, and with no script, under reduced motion, on the
+   still look and in print every item is there. */
+[data-element="scroll-reveal"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  contain: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: scroll-reveal-step;
+  line-height: 1.5;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+[data-element="scroll-reveal"][data-form="rise"] {
+  align-items: start;
+}
+[data-element="scroll-reveal"] > [data-part="item"] {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  column-gap: calc(var(--lz-space) * 0.75);
+  row-gap: calc(var(--lz-space) * 0.375);
+  min-inline-size: 0;
+  padding-block-start: var(--lz-space);
+  counter-increment: scroll-reveal-step;
+}
+/* The rule over each item, drawn from the start edge when the item enters. */
+[data-element="scroll-reveal"] > [data-part="item"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: max(1px, var(--lz-border-w));
+  background: var(--lz-line);
+  transform-origin: left center;
+}
+[data-element="scroll-reveal"] > [data-part="item"]:dir(rtl)::before {
+  transform-origin: right center;
+}
+/* The number hangs at the start of the step, beside the title and the text. */
+[data-element="scroll-reveal"] > [data-part="item"]::after {
+  content: counter(scroll-reveal-step);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-inline-size: 1ch;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.2;
+}
+[data-element="scroll-reveal"] [data-part="title"] {
+  grid-column: 2;
+  min-inline-size: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+[data-element="scroll-reveal"] [data-part="text"] {
+  grid-column: 2;
+  min-inline-size: 0;
+  max-inline-size: var(--lz-measure);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* Waiting below the view, once the script watches for it. */
+[data-element="scroll-reveal"] > [data-part="item"][data-waiting] {
+  opacity: 0;
+}
+[data-element="scroll-reveal"] > [data-part="item"][data-waiting]::before {
+  transform: scaleX(0);
+}
+@media print {
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting] {
+    opacity: 1;
+  }
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting]::before {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting] {
+    opacity: 1;
+  }
+  [data-element="scroll-reveal"] > [data-part="item"][data-waiting]::before {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="scroll-reveal"] > [data-part="item"]::before {
+    background: CanvasText;
+  }
+}
+
+/* Sheen. A short fact in running text, worth a second look: the words keep the sentence's own face, and a hairline
+   rule of the line color runs under them. The first time the words are in view a single glint of light runs along
+   that rule, the way light runs along a freshly polished tube: a short bright stroke of the Brand action on the rule
+   with a faint wash of it over the words, both moved once from the start edge past the end edge (--lz-dur-3 along
+   --lz-ease-in-out) and then gone. It is no badge and no pill: it never sits on its own above a heading, and the root is
+   an inline span, so it wraps with the sentence (the light runs on along each line). The wash is the action thinned
+   to a fifth over whatever ground the sentence sits on, so the ink keeps its contrast in every frame. At rest, with
+   no script, under reduced motion, on the still look and in print only the rule stands. Sizes s, m and l step the type
+   from the sentence's size along the look's scale. */
+[data-element="sheen"] {
+  --sheen-size: 1em;
+  --sheen-glint: color-mix(in oklab, var(--lz-action) 20%, transparent);
+  --sheen-rule: max(1px, var(--lz-border-w));
+  display: inline;
+  padding-block-end: 0.12em;
+  overflow-wrap: anywhere;
+  color: var(--lz-ink);
+  font-size: var(--sheen-size);
+  background-image:
+    linear-gradient(90deg, transparent, var(--sheen-glint) 50%, transparent),
+    linear-gradient(90deg, transparent, var(--lz-action) 50%, transparent),
+    linear-gradient(var(--lz-line), var(--lz-line));
+  background-repeat: no-repeat;
+  background-size: 40% 100%, 40% calc(var(--sheen-rule) * 2), 100% var(--sheen-rule);
+  /* The two glint layers rest beyond the start edge: a layer two fifths wide placed at -70% lies wholly outside. */
+  background-position: -70% 0, -70% 100%, 0 100%;
+}
+[data-element="sheen"][data-form="rule"] {
+  --sheen-rule: max(1px, var(--lz-border-w));
+}
+[data-element="sheen"][data-size="s"] {
+  --sheen-size: calc(1em / var(--lz-scale));
+}
+[data-element="sheen"][data-size="l"] {
+  --sheen-size: calc(1em * var(--lz-scale));
+}
+@media (forced-colors: active) {
+  [data-element="sheen"] {
+    background-image: none;
+    text-decoration: underline;
+  }
+}
+
+/* Split reveal. A display heading that rises into place by line (lines, the default) or by word (words) the first
+   time it comes into view from below; the words are never split into letters. It is the type that carries it: the
+   display face at the look's weight and tracking, set tight and balanced so each line holds a phrase, sizes s, m and
+   l stepping along the look's scale. At rest, with no script, under reduced motion and in print the heading stands
+   whole: the runtime hides only the text of a heading below the view (its box stays shown), and only once it watches
+   for it. The rise is the runtime's entrance (--lz-dur-3 along --lz-ease-out, lines a --lz-stagger apart). */
+[data-element="split-reveal"] {
+  --split-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 22ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: min(var(--split-size), calc(1rem + 6vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+[data-element="split-reveal"][data-size="s"] {
+  --split-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 26ch);
+  line-height: 1.12;
+}
+[data-element="split-reveal"][data-size="l"] {
+  --split-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 18ch);
+  line-height: 1.02;
+}
+/* The lines form rises line by line, so its lines are balanced to hold a phrase each. */
+[data-element="split-reveal"][data-form="lines"] {
+  text-wrap: balance;
+}
+/* The words form rises word by word, so its words get a touch more air between them and its last line no orphan. */
+[data-element="split-reveal"][data-form="words"] {
+  text-wrap: pretty;
+  word-spacing: 0.04em;
+}
+
+/* Spotlight surface. A wide surface for a featured passage, lit by a lamp. The light is two steps of the Brand action
+   thinned into the surface (a wide pool and a tighter core) painted in the surface's own background, so nothing lies
+   over the words and the text is selectable everywhere; near the lamp the edge line warms toward the action too. At
+   rest the lamp is parked near the top start corner (data-state="still"), which is all touch, coarse pointers, reduced
+   motion, the still look and a page with no script ever see. With a fine pointer over it (data-state="lit") the lamp
+   glides after the pointer: its position is a registered property eased over --lz-dur-2 along --lz-ease-out, so it
+   trails a moment behind and settles back to its corner the same way when the pointer leaves. The surface takes the
+   second surface step, the large radius with the corner shape of the look and the first elevation; the title is the
+   display face a step up the scale, the text the text face at the look's measure; in a narrow surface the text steps
+   down to the base size, so a phone line still holds a readable run of words.
+   At rest the lamp is small and faint (a tight core, a thin pool), so the parked light reads as a hint of warmth and
+   never as a stain; lit, the core widens and strengthens, eased the same way as the lamp's position.
+   The title is an h2: the surface stands as a featured passage under the page's h1. A layout that sets it at another
+   depth changes the tag of the title to keep the outline (the styles hang on data-part, never on the tag). */
+@property --spotlight-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 14%;
+}
+@property --spotlight-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --spotlight-reach {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --spotlight-strength {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+[data-element="spotlight-surface"] {
+  --spotlight-x: 14%;
+  --spotlight-y: 0%;
+  --spotlight-ground: var(--lz-surface-1);
+  --spotlight-reach: calc(var(--lz-space) * 4);
+  --spotlight-strength: 9%;
+  /* The core at its center, the brightest ground the words can lie on. */
+  --spotlight-core: color-mix(in oklab, var(--lz-action) var(--spotlight-strength), var(--spotlight-ground));
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 56rem;
+  padding: clamp(calc(var(--lz-space) * 1.25), 5vw, calc(var(--lz-space) * 2.5));
+  color: var(--lz-ink);
+  border: max(1px, var(--lz-border-w)) solid transparent;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background:
+    radial-gradient(circle var(--spotlight-reach) at var(--spotlight-x) var(--spotlight-y), var(--spotlight-core), transparent) padding-box,
+    radial-gradient(circle calc(var(--spotlight-reach) * 3) at var(--spotlight-x) var(--spotlight-y), color-mix(in oklab, var(--lz-action) calc(var(--spotlight-strength) * 0.55), var(--spotlight-ground)), var(--spotlight-ground)) padding-box,
+    radial-gradient(circle calc(var(--lz-space) * 12) at var(--spotlight-x) var(--spotlight-y), color-mix(in oklab, var(--lz-action) 70%, var(--lz-line)), var(--lz-line)) border-box;
+  box-shadow: var(--lz-elev-1);
+  transition:
+    --spotlight-x var(--lz-dur-2) var(--lz-ease-out),
+    --spotlight-y var(--lz-dur-2) var(--lz-ease-out),
+    --spotlight-reach var(--lz-dur-2) var(--lz-ease-out),
+    --spotlight-strength var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="spotlight-surface"][data-form="lamp"] {
+  --spotlight-ground: var(--lz-surface-1);
+}
+[data-element="spotlight-surface"][data-state="lit"] {
+  --spotlight-reach: calc(var(--lz-space) * 7);
+  --spotlight-strength: 18%;
+}
+[data-element="spotlight-surface"][data-state="lit"][style*="--lz-px"] {
+  --spotlight-x: calc(var(--lz-px) * 100%);
+  --spotlight-y: calc(var(--lz-py) * 100%);
+}
+[data-element="spotlight-surface"] [data-part="title"] {
+  margin: 0;
+  max-inline-size: 28ch;
+  font-family: var(--lz-font-display);
+  font-size: min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7vw);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="spotlight-surface"] [data-part="text"] {
+  margin: 0;
+  max-inline-size: min(100%, var(--lz-measure));
+  font-family: var(--lz-font-text);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+/* In a narrow surface the text steps down to the base size and the title and text take back part of the surface's own
+   padding (half a space step each side), since a container query cannot restyle its own container: a phone line keeps a
+   readable run of words. */
+@container (inline-size < 30rem) {
+  [data-element="spotlight-surface"] [data-part="title"],
+  [data-element="spotlight-surface"] [data-part="text"] {
+    margin-inline: calc(var(--lz-space) * -0.5);
+  }
+  [data-element="spotlight-surface"] [data-part="text"] {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="spotlight-surface"] {
+    transition: none;
+  }
+}
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the edge line). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="spotlight-surface"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  [data-element="spotlight-surface"] {
+    border-color: CanvasText;
+  }
+}
+
+/* Typewriter. One sentence, set as a lead in the text face (where typing is most at home: in a mono look it is the
+   face's own voice), that types itself in once, letter by letter, the first time it comes into view from below. A
+   thin caret of the Brand action rides the last typed letter and leaves when the line is done; it never blinks.
+   The real sentence never leaves the page: while it types (data-state="typing") it is only painted clear, and a
+   copy hidden from assistive technology draws the typed letters over it, with the letters still to come in place but
+   unseen, so the lines break exactly as at rest and nothing jumps. At rest, with no script, under reduced motion, on
+   the still look and in print the sentence is simply there. Sizes s, m and l step the type along the look's scale. */
+[data-element="typewriter"] {
+  --typewriter-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  position: relative;
+  box-sizing: border-box;
+  max-inline-size: min(100%, 32ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: var(--typewriter-size);
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.35;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+[data-element="typewriter"][data-form="line"] {
+  letter-spacing: 0em;
+}
+[data-element="typewriter"][data-size="s"] {
+  --typewriter-size: calc(1rem * var(--lz-scale));
+  max-inline-size: min(100%, 38ch);
+}
+[data-element="typewriter"][data-size="l"] {
+  --typewriter-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 26ch);
+  line-height: 1.25;
+}
+[data-element="typewriter"][data-state="typing"] > [data-part="text"] {
+  color: transparent;
+}
+[data-element="typewriter"] [data-part="typed"] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-element="typewriter"] [data-part="rest"] {
+  color: transparent;
+}
+/* The caret: an empty inline box between two letters (so it adds no break), with a bar drawn from it. */
+[data-element="typewriter"] [data-part="caret"] {
+  position: relative;
+}
+[data-element="typewriter"] [data-part="caret"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.08em;
+  inset-inline-start: 0.04em;
+  inline-size: max(2px, calc(var(--lz-border-w) * 2));
+  background: var(--lz-action);
+}
+@media print {
+  [data-element="typewriter"][data-state="typing"] > [data-part="text"] {
+    color: var(--lz-ink);
+  }
+  [data-element="typewriter"] [data-part="typed"] {
+    display: none;
+  }
+}
+/* Forced colors paint the clear sentence in the system ink, so the typed copy goes and the sentence shows once. */
+@media (forced-colors: active) {
+  [data-element="typewriter"] [data-part="typed"] {
+    display: none;
+  }
+}
+
+/* Word swap. A display sentence whose last words change in place a few times, then rest. The resting words are the
+   ones in the markup: the first frame, a page with no script, reduced motion and print all read the whole sentence
+   with them. When it plays (data-state="swapping", once, a few seconds, never more than five), the words on the way
+   share one cell that wraps as one unit, as the resting words do, so the sentence keeps its shape and nothing around
+   it moves; the word leaving rises out and fades as the next rises in from below the baseline, along --lz-ease-out
+   over --lz-dur-2. The swap is the only accent: the words keep the face, weight and color of the sentence, never a highlight of one word. The
+   moving words are hidden from assistive technology, which reads the resting sentence once. Sizes s, m and l step
+   along the look's scale. */
+[data-element="word-swap"] {
+  --swap-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 26ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: min(var(--swap-size), calc(1rem + 5vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="word-swap"][data-size="s"] {
+  --swap-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+}
+[data-element="word-swap"][data-size="l"] {
+  --swap-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 22ch);
+}
+/* Read by assistive technology, out of sight: the resting words while the others move. */
+[data-element="word-swap"] [data-part="spoken"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The swapping words wrap as one unit, at rest and while they move, so the sentence breaks the same way in both. */
+[data-element="word-swap"] [data-part="word"] {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+/* The words on the way, stacked in one cell. */
+[data-element="word-swap"] [data-part="stack"] {
+  display: grid;
+  justify-items: start;
+}
+[data-element="word-swap"][data-form="rise"] [data-part="option"] {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out), transform var(--lz-dur-2) var(--lz-ease-out), visibility 0s linear var(--lz-dur-2);
+}
+[data-element="word-swap"][data-form="rise"] [data-part="option"][data-state="in"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+[data-element="word-swap"][data-form="rise"] [data-part="option"][data-state="out"] {
+  transform: translateY(-0.45em);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="word-swap"] [data-part="option"] {
+    transition: none;
+  }
+}
+/* Print shows the resting sentence, even when it is printed mid-swap: the words on the way are left out and the
+   resting words print in their place. */
+@media print {
+  [data-element="word-swap"] [data-part="stack"] {
+    display: none;
+  }
+  [data-element="word-swap"] [data-part="spoken"] {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+</style>
+</head>
+<body>
+<main class="fixture-family">
+<h1 class="fixture-title">Kinetic text</h1>
+<mark data-element="marker" data-form="highlight">a free safety check with every service</mark>
+<p data-element="number-ticker" data-form="figure" data-size="m"><span data-part="value">1,284</span> <span data-part="label">bikes back on the road this year</span></p>
+<figure data-element="parallax-layer" data-form="frame">
+  <div data-part="frame"><img data-part="layer" src="img/workshop.svg" alt="Drawing of a bicycle wheel on the back bench of the workshop, with tool boards on the wall behind it" decoding="async"></div>
+  <figcaption data-part="caption">The back bench, where every wheel is trued by hand.</figcaption>
+</figure>
+<h2 data-element="scramble" data-form="resolve" data-size="m">Your bike is ready to collect</h2>
+<ol data-element="scroll-reveal" data-form="rise">
+  <li data-part="item"><strong data-part="title">Drop it off</strong> <span data-part="text">Leave the bike at the bench any weekday from 8. A first check needs no booking.</span></li>
+  <li data-part="item"><strong data-part="title">Hear the quote</strong> <span data-part="text">We call within two hours with the price and the time it takes, before any work starts.</span></li>
+  <li data-part="item"><strong data-part="title">Ride it home</strong> <span data-part="text">Collect it the same week, cleaned and tested, with a note of everything we changed.</span></li>
+</ol>
+<span data-element="sheen" data-form="rule" data-size="m">every wheel still comes back within the week</span>
+<h2 data-element="split-reveal" data-form="lines" data-size="m"><span data-part="text">Every bike leaves the stand quieter, cleaner and safer than it came in.</span></h2>
+<article data-element="spotlight-surface" data-form="lamp">
+  <h2 data-part="title">Bench nights</h2>
+  <p data-part="text">Every Thursday from 6 to 9 the back bench is yours. Bring your bike, use our stands and tools, and ask a mechanic when you get stuck.</p>
+</article>
+<p data-element="typewriter" data-form="line" data-size="m"><span data-part="text">Tell us what the bike does, and we will tell you what it needs.</span></p>
+<p data-element="word-swap" data-form="rise" data-size="m">Same-week repairs for <span data-part="word">the bike you ride every day</span><span data-part="earlier" hidden><span>road bikes</span><span>cargo bikes</span></span></p>
+</main>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// The marker draws itself once, the first time it comes into view from below: only a marker below the view is set to
+// data-state="waiting" (not drawn), and only once it is watched for; on view it turns "drawn" and the CSS draws the
+// stroke. A marker in view when the page opens, a page with no script, reduced motion and the still look all show it
+// drawn. Print draws it too (CSS).
+{
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  for (const root of document.querySelectorAll('[data-element="marker"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (still() || !("IntersectionObserver" in window) || root.getBoundingClientRect().top < innerHeight) continue;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      root.setAttribute("data-state", "drawn");
+    });
+    io.observe(root);
+    root.setAttribute("data-state", "waiting");
+    matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => e.matches && root.setAttribute("data-state", "drawn"));
+  }
+}
+</script>
+<script>
+// The number ticker counts with the runtime's ticker. The figure in the markup is the final one, so the first frame,
+// a page with no script, reduced motion and print all read it. It counts in two cases: the first time it comes into
+// view from below (from data-from on the root, 0 when absent), and whenever a script sets data-value on the root (from
+// where it stands to the new figure). A figure already in view when the page opens does not count, so the page opens
+// still. While it counts the root has data-state="counting"; the runtime keeps the final figure in one hidden-but-read
+// copy and the rolling digits out of the accessibility tree, so assistive technology reads the figure once. Under
+// reduced motion or the still look a new data-value is written at once.
+{
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  for (const root of document.querySelectorAll('[data-element="number-ticker"]')) {
+    const value = root.querySelector(':scope > [data-part="value"]');
+    if (root.hasAttribute("data-lz-ready") || !value) continue;
+    root.setAttribute("data-lz-ready", "");
+    let target = value.textContent.trim();
+    let runs = 0;
+    const count = async (to, from) => {
+      target = to;
+      const ticker = window.lazuliMotion?.ticker;
+      if (!ticker || still()) {
+        value.textContent = to;
+        return;
+      }
+      if (from !== undefined) value.dataset.lzTicker = from;
+      const run = ++runs;
+      root.setAttribute("data-state", "counting");
+      try {
+        await ticker(value, to);
+      } finally {
+        if (run === runs) root.removeAttribute("data-state");
+      }
+    };
+    new MutationObserver(() => {
+      const to = root.getAttribute("data-value")?.trim();
+      if (to && to !== target) count(to);
+    }).observe(root, { attributeFilter: ["data-value"] });
+    // In print the figure reads whole even mid-count.
+    addEventListener("beforeprint", () => {
+      if (root.getAttribute("data-state") === "counting") {
+        runs++;
+        root.removeAttribute("data-state");
+        value.textContent = target;
+      }
+    });
+    if (still() || !("IntersectionObserver" in window) || root.getBoundingClientRect().top < innerHeight) continue;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      count(target, root.getAttribute("data-from") ?? "0");
+    });
+    io.observe(root);
+  }
+}
+</script>
+<script>
+// The scramble plays once, the first time the line comes into view from below; a line already in view when the page
+// opens stays still, so the first frame always reads it whole. Each letter settles at its own time: letter i at the
+// runtime's stagger for i plus --lz-dur-3, so the whole line settles within a second; before that it shows another
+// letter of the same line of about its width (so it never covers its neighbours), changed every TICK ms. The real
+// letters stay in place, unseen while a stand-in shows over them (data-glyph), so nothing reflows. While it plays the
+// root has data-state="resolving" and assistive technology reads a hidden-but-read copy of the line, never the
+// stand-ins. At the end, or when the page is printed, the markup the line had comes back as it was. Under reduced
+// motion or the still look it never plays, also when either is turned on after the page opened and before the line
+// comes into view.
+{
+  // How often a settling letter changes its stand-in, in ms: a design choice (our claim), slower than every frame so
+  // a letter reads as a letter.
+  const TICK = 60;
+  // How much wider or narrower than its letter a stand-in may be: a design choice (our claim); a letter with no
+  // stand-in that close shows itself.
+  const FIT = 0.15;
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const ms = (el, name) => {
+    const m = /^([\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1) : 0;
+  };
+  const make = (tag, part) => {
+    const e = document.createElement(tag);
+    if (part) e.setAttribute("data-part", part);
+    return e;
+  };
+  for (const root of document.querySelectorAll('[data-element="scramble"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    const motion = window.lazuliMotion;
+    if (still() || !motion?.stagger || !("IntersectionObserver" in window) || root.getBoundingClientRect().top < innerHeight) continue;
+    let frame = 0;
+    let saved = null;
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      if (!saved) return;
+      root.replaceChildren(...saved);
+      saved = null;
+      root.removeAttribute("data-state");
+    };
+    const play = () => {
+      if (still()) return;
+      const text = root.textContent;
+      const pool = [...text.replace(/\s/g, "")];
+      if (pool.length < 2) return;
+      saved = [...root.childNodes];
+      const shown = make("span", "shown");
+      shown.setAttribute("aria-hidden", "true");
+      const letters = [];
+      for (const ch of text) {
+        if (/\s/.test(ch)) {
+          shown.append(ch);
+          continue;
+        }
+        const s = make("span");
+        s.textContent = ch;
+        shown.append(s);
+        letters.push(s);
+      }
+      const spoken = make("span", "spoken");
+      spoken.textContent = text;
+      root.replaceChildren(spoken, shown);
+      root.setAttribute("data-state", "resolving");
+      // Each letter's stand-ins: the letters of the line about as wide as it, measured in place.
+      const width = new Map();
+      for (const s of letters) if (!width.has(s.textContent)) width.set(s.textContent, s.getBoundingClientRect().width);
+      const near = letters.map((s) => {
+        const w = width.get(s.textContent);
+        const fit = pool.filter((c) => Math.abs(width.get(c) - w) <= w * FIT);
+        return fit.length > 0 ? fit : [s.textContent];
+      });
+      const settle = ms(root, "--lz-dur-3");
+      const at = letters.map((_, i) => motion.stagger(i, letters.length, root) + settle);
+      const start = performance.now();
+      let tick = -1;
+      const step = (now) => {
+        const t = now - start;
+        const n = Math.floor(t / TICK);
+        let left = 0;
+        letters.forEach((s, i) => {
+          if (t >= at[i]) {
+            s.removeAttribute("data-glyph");
+            return;
+          }
+          left++;
+          if (n !== tick) s.setAttribute("data-glyph", near[i][Math.floor(Math.random() * near[i].length)]);
+        });
+        tick = n;
+        if (left === 0) finish();
+        else frame = requestAnimationFrame(step);
+      };
+      step(start);
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      play();
+    });
+    io.observe(root);
+    addEventListener("beforeprint", finish);
+    matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+      if (!e.matches) return;
+      io.disconnect();
+      finish();
+    });
+  }
+}
+</script>
+<script>
+// The scroll reveal: items below the first view wait (data-waiting, set only once they are watched for) and enter as
+// they come into view, the ones arriving together a --lz-stagger apart (the runtime's stagger, kept within the
+// entrance cap): the rule over each draws from the start edge while the item rises a short way and comes in, along
+// --lz-dur-3 and --lz-ease-out. An item in the first view when the page opens never waits or moves. The root reads
+// data-state="waiting" while any item waits and "shown" once all have entered. An item the page jumped past (it is
+// above the view when first seen, as after a link or the End key) is shown at once, with no entrance: the watch
+// reaches far above the view, so such an item is reported. Under reduced motion, on the still look and with no
+// IntersectionObserver or animation support nothing waits; reduced motion asked for later shows every item at once
+// and ends any entrance under way; print shows every item (CSS).
+{
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  const still = () => window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches);
+  const ms = (el, name) => {
+    const m = /^(-?[\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+  };
+  const play = (el, frames, opts) => {
+    for (const easing of [opts.easing, "ease-out"]) {
+      try {
+        return el.animate(frames, { ...opts, easing: easing || "ease-out" });
+      } catch {}
+    }
+    return null;
+  };
+
+  for (const root of document.querySelectorAll('[data-element="scroll-reveal"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (still() || !("IntersectionObserver" in window) || !("animate" in root)) continue;
+    const items = [...root.querySelectorAll(':scope > [data-part="item"]')].filter((item) => item.getBoundingClientRect().top >= innerHeight);
+    if (items.length === 0) continue;
+    const settle = () => {
+      if (!root.querySelector(":scope > [data-waiting]")) root.setAttribute("data-state", "shown");
+    };
+    const io = new IntersectionObserver((entries) => {
+      const seen = entries.filter((e) => e.isIntersecting);
+      for (const e of seen) {
+        if (e.boundingClientRect.bottom >= 0) continue;
+        io.unobserve(e.target);
+        e.target.removeAttribute("data-waiting");
+      }
+      const arriving = seen.filter((e) => e.boundingClientRect.bottom >= 0).map((e) => e.target);
+      arriving.sort((a, b) => items.indexOf(a) - items.indexOf(b));
+      const duration = ms(root, "--lz-dur-3");
+      const easing = getComputedStyle(root).getPropertyValue("--lz-ease-out").trim();
+      const rise = `translateY(${getComputedStyle(root).getPropertyValue("--lz-space").trim() || "1rem"})`;
+      arriving.forEach((item, i) => {
+        io.unobserve(item);
+        const delay = window.lazuliMotion?.stagger?.(i, arriving.length, root) ?? i * ms(root, "--lz-stagger");
+        item.removeAttribute("data-waiting");
+        if (!still() && duration) {
+          play(item, { opacity: [0, 1], transform: [rise, "none"] }, { duration, delay, easing, fill: "backwards" });
+          // The rule draws to its rest value (no transform), an entrance of its own beside the rise of the words.
+          play(item, { transform: ["scaleX(0)", "none"] }, { duration, delay, easing, fill: "backwards", pseudoElement: "::before" });
+        }
+      });
+      settle();
+    }, { rootMargin: "100000px 0px 0px 0px" /* (our claim): a script constant, far enough above the view to report every jumped item */ });
+    for (const item of items) io.observe(item);
+    for (const item of items) item.setAttribute("data-waiting", "");
+    root.setAttribute("data-state", "waiting");
+    const show = () => {
+      for (const item of items) item.removeAttribute("data-waiting");
+      for (const a of root.getAnimations({ subtree: true })) {
+        // An animation with no end (a looping pulse or spinner in the content) cannot be finished: it keeps its own rule.
+        if (Number.isFinite(a.effect?.getComputedTiming().endTime)) a.finish();
+      }
+      io.disconnect();
+      settle();
+    };
+    matchMedia(REDUCE).addEventListener("change", (e) => e.matches && show(), { once: true });
+  }
+}
+</script>
+<script>
+// The sheen: one glint runs along the rule under the words the first time they are in view (in the first view too, a
+// frame after the page shows them whole): data-state "playing", then "played". The glint is two background layers of
+// the root moved once from beyond the start edge to beyond the end edge, so it adds nothing to the page and the words
+// never change. Under reduced motion, on the still look, with no IntersectionObserver or no animation support nothing
+// runs and only the rule stands; reduced motion asked for while it runs ends it at once.
+{
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  const still = () => window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches);
+  // A duration token in ms, 0 when missing.
+  const ms = (el, name) => {
+    const m = /^(-?[\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+  };
+  // The two glint layers at x (a background position percentage), the rule layer where it rests.
+  const at = (x) => `${x}% 0, ${x}% 100%, 0 100%`;
+  const pass = (root) => {
+    const duration = ms(root, "--lz-dur-3");
+    if (still() || !duration) return;
+    const rtl = getComputedStyle(root).direction === "rtl";
+    const [from, to] = rtl ? [170, -70] : [-70, 170];
+    const easing = getComputedStyle(root).getPropertyValue("--lz-ease-in-out").trim() || "ease-in-out";
+    let run = null;
+    for (const e of [easing, "ease-in-out"]) {
+      try {
+        run = root.animate({ backgroundPosition: [at(from), at(to)] }, { duration, easing: e });
+        break;
+      } catch {}
+    }
+    if (!run) return;
+    root.setAttribute("data-state", "playing");
+    const end = () => root.setAttribute("data-state", "played");
+    run.finished.then(end, end);
+    matchMedia(REDUCE).addEventListener("change", (e) => e.matches && run.cancel(), { once: true });
+  };
+  for (const root of document.querySelectorAll('[data-element="sheen"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (still() || !("IntersectionObserver" in window) || !("animate" in root)) continue;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      requestAnimationFrame(() => pass(root));
+    });
+    io.observe(root);
+  }
+}
+</script>
+<script>
+// The split reveal asks the runtime for its entrance: by line (data-form="lines") or by word (data-form="words"). The
+// runtime moves only a heading that is below the view when it starts, and hides it only after it watches for it, so
+// the first frame and a page with no script show the heading whole. What waits is the heading's text
+// (data-part="text"), never the heading itself: its box stays shown in the page, as the steps of a scroll reveal wait
+// inside their shown list. Under reduced motion or the still look nothing moves at all: the heading is simply there.
+// The words are wrapped only while they move and are put back as plain text after, so assistive technology reads one
+// heading.
+{
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  for (const root of document.querySelectorAll('[data-element="split-reveal"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (still()) continue;
+    window.lazuliMotion?.reveal?.(root.querySelector(':scope > [data-part="text"]') ?? root, { by: root.getAttribute("data-form") === "words" ? "word" : "line" });
+  }
+}
+</script>
+<script>
+// The spotlight surface: lazuliMotion.pointer writes --lz-px and --lz-py on the surface while a fine pointer moves over
+// it (it is off on touch, on coarse pointers and under reduced motion), and the surface reads data-state="lit" then;
+// otherwise, and when the pointer leaves, it reads "still" and the lamp glides back to its corner (CSS). With no
+// runtime the lamp simply stays parked.
+{
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  const FINE = "(hover: hover) and (pointer: fine)";
+  const still = () => window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches);
+  for (const root of document.querySelectorAll('[data-element="spotlight-surface"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    root.setAttribute("data-state", "still");
+    if (!window.lazuliMotion?.pointer) continue;
+    window.lazuliMotion.pointer(root);
+    const lit = (on) => root.setAttribute("data-state", on && matchMedia(FINE).matches && !still() ? "lit" : "still");
+    root.addEventListener("pointermove", (e) => e.pointerType !== "touch" && root.getAttribute("data-state") !== "lit" && lit(true));
+    root.addEventListener("pointerleave", () => lit(false));
+    matchMedia(REDUCE).addEventListener("change", (e) => e.matches && lit(false));
+  }
+}
+</script>
+<script>
+// The typewriter types its sentence in once, the first time it comes into view from below (data-state="typing"). A
+// sentence in the first view when the page opens never types: it stands whole, as it does with no script, under
+// reduced motion and on the still look. While it types, the real sentence stays in place painted clear (assistive
+// technology reads it whole, once) and a copy hidden from assistive technology shows the typed letters, a caret, and
+// the letters still to come in place but unseen, so the lines never break differently. Letters are graphemes, so an
+// accented letter types as one. The pace is the look's --lz-stagger per letter, the whole line within CAP; the caret
+// stays --lz-dur-3 after the last letter, then the copy is removed.
+{
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  // The longest a sentence takes to type, whatever its length (our claim; well under the 5 s of WCAG 2.2.2).
+  const CAP = 2400;
+  const still = () => window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia(REDUCE).matches);
+  const ms = (el, name) => {
+    const m = /^(-?[\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+  };
+  const letters = (s) => ("Segmenter" in Intl ? [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(s)].map((g) => g.segment) : Array.from(s));
+  const part = (name, text = "") => {
+    const span = document.createElement("span");
+    span.setAttribute("data-part", name);
+    span.textContent = text;
+    return span;
+  };
+
+  function type(root) {
+    const text = root.querySelector(':scope > [data-part="text"]');
+    const all = letters(text?.textContent ?? "");
+    const per = Math.min(ms(root, "--lz-stagger"), CAP / Math.max(1, all.length));
+    if (still() || !text || all.length < 2 || !per) return;
+    const done = part("done");
+    const rest = part("rest", all.join(""));
+    const copy = part("typed");
+    copy.setAttribute("aria-hidden", "true");
+    copy.append(done, part("caret"), rest);
+    root.append(copy);
+    root.setAttribute("data-state", "typing");
+    let start = 0;
+    let frame = 0;
+    let hold = 0;
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(hold);
+      copy.remove();
+      root.removeAttribute("data-state");
+    };
+    const step = (now) => {
+      start ||= now;
+      const k = Math.min(all.length, 1 + Math.floor((now - start) / per));
+      done.textContent = all.slice(0, k).join("");
+      rest.textContent = all.slice(k).join("");
+      if (k < all.length) frame = requestAnimationFrame(step);
+      else hold = setTimeout(finish, ms(root, "--lz-dur-3"));
+    };
+    frame = requestAnimationFrame(step);
+    matchMedia(REDUCE).addEventListener("change", (e) => e.matches && finish(), { once: true });
+  }
+
+  for (const root of document.querySelectorAll('[data-element="typewriter"]')) {
+    if (root.hasAttribute("data-lz-ready")) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (still() || !("IntersectionObserver" in window) || root.getBoundingClientRect().top < innerHeight) continue;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      type(root);
+    });
+    io.observe(root);
+  }
+}
+</script>
+<script>
+// The word swap plays once when it first comes into view (at once if it is in view when the page opens, after the first
+// frame has shown the whole sentence): from the resting words it moves through the earlier words (data-part="earlier",
+// hidden in the markup) and back to the resting ones, each held HOLD ms, the whole run within LIMIT ms, so it stops by
+// itself before the five seconds after which WCAG 2.2.2 asks for a pause control. While it plays the root has
+// data-state="swapping"; assistive technology reads the resting words from a hidden-but-read copy and never the words
+// on the way, so it hears one sentence once. When it ends, when it is scrolled out of view or when the page is printed,
+// the plain resting words come back. Under reduced motion or the still look it never plays, also when either is turned
+// on after the page opened and before the sentence comes into view: the sentence rests as written. When there are more
+// earlier words than swaps of --lz-dur-2 and a hold of HOLD_MIN fit in LIMIT, only the first that fit are shown. The play is spent when it
+// starts: a fast scroll past the sentence starts it, rests it at once and never plays it again.
+{
+  // How long each word is held, in ms: a design choice (our claim), long enough to read a short phrase.
+  const HOLD = 1400;
+  // The longest the whole swap runs, in ms: a design choice (our claim), under the five seconds of WCAG 2.2.2.
+  const LIMIT = 4500;
+  // The shortest a word is held, in ms: a design choice (our claim), about the time to read one short word.
+  const HOLD_MIN = 500;
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ?? (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const ms = (el, name) => {
+    const m = /^([\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1) : 0;
+  };
+  const make = (tag, part, text) => {
+    const e = document.createElement(tag);
+    e.setAttribute("data-part", part);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  for (const root of document.querySelectorAll('[data-element="word-swap"]')) {
+    const word = root.querySelector(':scope > [data-part="word"]');
+    const earlier = [...root.querySelectorAll(':scope > [data-part="earlier"] > *')].map((e) => e.textContent.trim()).filter(Boolean);
+    if (root.hasAttribute("data-lz-ready") || !word || earlier.length === 0) continue;
+    root.setAttribute("data-lz-ready", "");
+    if (still() || !("IntersectionObserver" in window)) continue;
+    const resting = [...word.childNodes];
+    const timers = [];
+    let options = [];
+    let shown = 0;
+    let played = false;
+    const finish = () => {
+      // Keep watching until the play has started: a print dialog before the first view must not spend it.
+      if (played) io.disconnect();
+      for (const t of timers) clearTimeout(t);
+      timers.length = 0;
+      if (root.getAttribute("data-state") !== "swapping") return;
+      word.replaceChildren(...resting);
+      root.removeAttribute("data-state");
+    };
+    const show = (i) => {
+      options[shown].setAttribute("data-state", "out");
+      options[i].setAttribute("data-state", "in");
+      shown = i;
+    };
+    const play = () => {
+      if (still()) return;
+      const dur = ms(root, "--lz-dur-2");
+      const fit = Math.floor(LIMIT / (dur + HOLD_MIN));
+      if (fit < 2) return;
+      const words = [...earlier.slice(0, fit - 1), word.textContent.trim()];
+      shown = words.length - 1;
+      const stack = make("span", "stack");
+      stack.setAttribute("aria-hidden", "true");
+      options = words.map((w, i) => {
+        const o = make("span", "option", w);
+        if (i === shown) o.setAttribute("data-state", "in");
+        return o;
+      });
+      stack.append(...options);
+      word.replaceChildren(make("span", "spoken", words[words.length - 1]), stack);
+      root.setAttribute("data-state", "swapping");
+      // The resting words show first, then each earlier word, then the resting words again: as many holds as swaps.
+      const swaps = words.length;
+      const hold = Math.max(0, Math.min(HOLD, (LIMIT - swaps * dur) / swaps));
+      const step = hold + dur;
+      // Each swap is timed from the one before as it actually ran: a late timer (a busy page) delays the next swap by
+      // its lateness and never shortens the word now showing.
+      let i = 0;
+      const next = () => {
+        show(i++);
+        timers.push(i < swaps ? setTimeout(next, step) : setTimeout(finish, dur));
+      };
+      timers.push(setTimeout(next, hold));
+    };
+    // Watched until the swap ends: a sentence scrolled out of view mid-swap rests at once, so it is never left moving
+    // where no one sees it, nor found mid-swap when it comes back.
+    const io = new IntersectionObserver((entries) => {
+      const inView = entries[entries.length - 1].isIntersecting;
+      if (played) {
+        if (!inView) finish();
+        return;
+      }
+      if (!inView) return;
+      played = true;
+      play();
+      if (root.getAttribute("data-state") !== "swapping") io.disconnect();
+    });
+    io.observe(root);
+    addEventListener("beforeprint", finish);
+    matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+      if (!e.matches) return;
+      io.disconnect();
+      finish();
+    });
+  }
+}
+</script>
+</body>
+</html>

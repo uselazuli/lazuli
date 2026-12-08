@@ -1,0 +1,22 @@
+<!-- bento, quote led: one member's words lead across most of the band at the large quote size, in a tile of their own; the member count with its source and the opening hours stand beside the quote to its height, and the week's firings run across the full width under them. No picture competes with the words. -->
+<section data-piece="bento" data-layout="quote-led" class="bento bento-voice" aria-labelledby="bento-voice-title">
+  <div class="bento__frame">
+    <header class="bento__head bento-voice__head"><h2 class="bento__title" id="bento-voice-title">{{headline}}</h2><p class="bento__lede">{{lede}}</p><p class="bento__act"><a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p></header>
+    <div class="bento__tile bento-voice__lead" data-lead>
+      <figure data-element="quote" data-form="pull" data-size="l"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+    </div>
+    <div class="bento__tile bento-voice__figure">
+      <div data-element="stat" data-form="figure" data-size="m" data-trend="up" role="group" aria-labelledby="bento-voice-members-label"><p data-part="label" id="bento-voice-members-label">{{members-label}}</p><p data-part="value"><span data-part="number">{{members-value}}</span> <span data-part="unit">{{members-unit}}</span></p><p data-part="change"><svg data-part="trend" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="up" d="M2 12l4.5-4.5 3 3L14 6M10.5 6H14v3.5"/><path data-part="down" d="M2 4l4.5 4.5 3-3L14 10M10.5 10H14V6.5"/><path data-part="flat" d="M2 8h11M10 5l3 3-3 3"/></svg><span data-part="change-text">{{members-change}}</span></p></div>
+      <p class="bento__source">{{members-source}}</p>
+      <p class="bento-voice__open">{{open-hours}}</p>
+    </div>
+    <div class="bento__tile bento-voice__list">
+      <h3 class="bento__tile-title">{{week-title}}</h3>
+      <ul class="bento__week" role="list">
+        <li><span class="bento__day">{{week-1-day}}</span> {{week-1-what}}</li>
+        <li><span class="bento__day">{{week-2-day}}</span> {{week-2-what}}</li>
+        <li><span class="bento__day">{{week-3-day}}</span> {{week-3-what}}</li>
+      </ul>
+    </div>
+  </div>
+</section>

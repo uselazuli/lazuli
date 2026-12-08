@@ -1,0 +1,16 @@
+<!-- story: the company's history on one spine of time, read from the first year down to the next thing planned. The years stand large in a margin of their own to the left of the spine, so the eye can run down the dates alone; each moment is a timeline item, what happened and a sentence on it, and two of them carry a drawing of the time. The heading and the lede run across the top. -->
+<section data-piece="story" class="story" aria-labelledby="story-title">
+  <div class="story__frame">
+    <h2 class="story__title" id="story-title">{{title}}</h2>
+    <p class="story__lede">{{lede}}</p>
+    <ol class="story__line">
+      <li class="story__moment"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e1-iso}}">{{e1-year}}</time></p><p data-part="title">{{e1-title}}</p><p data-part="detail">{{e1-detail}}</p><figure data-element="image-frame" data-form="ratios" data-ratio="3:2" class="story__picture"><div data-part="picture"><img src="{{first-src}}" alt="{{first-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure></div></li>
+      <li class="story__moment"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e2-iso}}">{{e2-year}}</time></p><p data-part="title">{{e2-title}}</p><p data-part="detail">{{e2-detail}}</p><figure data-element="image-frame" data-form="ratios" data-ratio="3:2" class="story__picture"><div data-part="picture"><img src="{{shed-src}}" alt="{{shed-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div></figure></div></li>
+      <li class="story__moment"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e3-iso}}">{{e3-year}}</time></p><p data-part="title">{{e3-title}}</p><p data-part="detail">{{e3-detail}}</p></div></li>
+      <li class="story__moment"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e4-iso}}">{{e4-year}}</time></p><p data-part="title">{{e4-title}}</p><p data-part="detail">{{e4-detail}}</p></div></li>
+      <li class="story__moment"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="done"><p data-part="when"><span data-part="status">{{done}}</span> <time datetime="{{e5-iso}}">{{e5-year}}</time></p><p data-part="title">{{e5-title}}</p><p data-part="detail">{{e5-detail}}</p></div></li>
+      <li class="story__moment"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="current"><p data-part="when"><span data-part="status">{{now}}</span> <time datetime="{{e6-iso}}">{{e6-year}}</time></p><p data-part="title">{{e6-title}}</p><p data-part="detail">{{e6-detail}}</p></div></li>
+      <li class="story__moment"><div data-element="timeline-item" data-form="spine" data-size="l" data-state="upcoming"><p data-part="when"><span data-part="status">{{next}}</span> <time datetime="{{e7-iso}}">{{e7-year}}</time></p><p data-part="title">{{e7-title}}</p><p data-part="detail">{{e7-detail}}</p></div></li>
+    </ol>
+  </div>
+</section>

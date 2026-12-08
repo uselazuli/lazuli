@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Option 1, bleed and overlap</title>
+<!-- A title block placed at left: -200px, so it bleeds off the left edge of the canvas, and an image block
+     and a text block that overlap. The measurer reads them as they are: coverage is clipped to the canvas. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  [data-block] { position: absolute; margin: 0; }
+  #big { left: -200px; top: 40px; font-size: 300px; line-height: 1; white-space: nowrap; }
+  #photo { left: 600px; top: 300px; width: 700px; height: 500px; background: #888; }
+  #copy { left: 500px; top: 600px; width: 420px; font-size: 18px; background: #fff; }
+</style></head>
+<body>
+<h1 id="big" data-block="title">Edge</h1>
+<div id="photo" data-block="image"></div>
+<p id="copy" data-block="text">Text that sits over the corner of the image block, so the two blocks overlap on the canvas.</p>
+</body></html>

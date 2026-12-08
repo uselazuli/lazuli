@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the progress, shown by lazuli show-catalog. label names what is in progress and
+# label-id is its id (the progress bar is named by it, one per progress on a page); value and max are numbers (the
+# share drawn is value / max, and the segments form draws max cells); value-text says the same in words, shown and
+# read out. A project changes value, aria-valuenow, aria-valuetext and --progress together. When the share is not
+# known, set data-state="indeterminate" on the root and leave out aria-valuenow and --progress; value-text then says
+# what is going on in words ("Counting the files"): the bar and segments show it, the ring shows an ellipsis.
+label-id: photo-upload
+label: Photos of the damage uploaded
+value: "3"
+max: "5"
+value-text: 3 of 5

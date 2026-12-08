@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coherence pricing</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; font-size: 16px; color: #111; background: #fff; }
+  button, input { font-family: inherit; font-size: 16px; }
+  header { position: sticky; top: 0; display: flex; gap: 16px; align-items: center; padding: 8px 16px; background: #fff; }
+  nav { display: flex; gap: 12px; }
+  nav a { color: #111; text-decoration: none; font-weight: 400; }
+  nav a[aria-current="page"] { font-weight: 700; }
+  .menu { background-color: #eeeeee; color: #111; border: 1px solid #999999; border-radius: 2px; padding: 6px 10px; font-weight: 400; text-transform: uppercase; box-shadow: none; }
+  .search { border: 1px solid #999999; border-radius: 4px; padding: 6px; color: #111; background-color: #fff; }
+  main { padding: 16px; }
+  h2 { font-size: 24px; font-weight: 700; color: #111; }
+  /* Utility classes: the same "Get started" button as .btn under another class list, radius 4px (E17). */
+  .bg-teal-600 { background-color: #0d9488; }
+  .text-white { color: #fff; }
+  .border-0 { border: 0 solid #fff; }
+  .rounded { border-radius: 4px; }
+  .px-5 { padding-left: 20px; padding-right: 20px; }
+  .py-3 { padding-top: 12px; padding-bottom: 12px; }
+  .font-semibold { font-weight: 600; }
+  .pill { background-color: #0d9488; color: #fff; border: 0 solid #fff; border-radius: 99px; padding: 12px 20px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="coherence-home.html">Home</a>
+      <a href="coherence-about.html">About</a>
+      <a href="coherence-pricing.html" aria-current="page">Pricing</a>
+    </nav>
+    <button class="menu">Menu</button>
+    <!-- A closed menu: never counted, though it comes first in document order. -->
+    <div class="drawer" style="display: none"><button class="pill">Get started</button></div>
+    <input type="search" name="q" class="search">
+  </header>
+  <main>
+    <h2>Pricing</h2>
+    <button class="bg-teal-600 text-white border-0 rounded px-5 py-3 font-semibold">Get started</button>
+  </main>
+</body>
+</html>

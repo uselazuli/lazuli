@@ -1,0 +1,32 @@
+# Synthetic copy for the slots of the color field, shown by lazuli show-catalog. label names the field (the color
+# picker); field-id, code-id, message-id and list-id are the ids of the picker, of the code input, of its field
+# message and of its list of suggested colors, one set per field on a page; help says how to pick with the picker
+# alone (all there is with no script); help-chart takes its place once the script shows the code input and the
+# chips, and says how to pick with them; error replaces it when the typed code is not
+# a color, and names the fix; name is the form name of the color; value is the color it starts with (#rrggbb);
+# hex-label is the visible label of the input for the typed code; chips-label names the row of suggested colors; color-1 to color-6
+# are those colors (#rrggbb) and paint-1 to paint-6 their names.
+label: Frame colour
+field-id: respray-colour
+code-id: respray-colour-code
+message-id: respray-colour-message
+list-id: respray-colour-list
+help: Click the swatch to pick a colour for the frame.
+help-chart: Pick a paint from our chart, or type the code of any colour.
+error: "Type the colour as # and six letters or digits, like #1F4D3A."
+name: colour
+value: "#1f4d3a"
+hex-label: Colour code
+chips-label: Paints we stock
+color-1: "#1f4d3a"
+color-2: "#b33a2b"
+color-3: "#e3b23c"
+color-4: "#2f5d8a"
+color-5: "#e8e4da"
+color-6: "#232326"
+paint-1: Racing green
+paint-2: Brick red
+paint-3: Mustard
+paint-4: Harbour blue
+paint-5: Bone white
+paint-6: Graphite

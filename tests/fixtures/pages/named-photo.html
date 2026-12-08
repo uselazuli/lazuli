@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Named photo</title>
+<style>body { margin: 0; font: 16px/1.5 sans-serif; } span { display: inline-block; } img { display: block; background: #ddd; }</style></head>
+<body>
+  <h1>Who answers</h1>
+  <!-- A portrait named on its wrapper (role img with a label), the photo inside alt="" so the name is read once. -->
+  <span id="named" role="img" aria-label="Ines Varga, upholsterer"><img id="face" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" width="200" height="200"></span>
+  <!-- A wrapper with role img and no name: the photo inside stays decorative. -->
+  <span role="img"><img id="bare" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" width="200" height="200"></span>
+  <!-- A wrapper named by another element. -->
+  <p id="caption">The workshop bench</p>
+  <span role="img" aria-labelledby="caption"><img id="bench" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" width="200" height="200"></span>
+</body></html>

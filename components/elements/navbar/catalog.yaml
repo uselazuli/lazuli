@@ -1,0 +1,44 @@
+# Synthetic copy for the slots of the navbar, shown by lazuli show-catalog. brand is the wordmark (a link home,
+# home-href); label names the navigation landmark; link-1 to link-4 are the top destinations with their href-1 to
+# href-4, the first marked as the current page (aria-current="page" moves with the page the bar sits on); action is
+# the one main action of the site at the end of the bar. The mega-menu form turns link-1 into a button that opens a
+# panel (panel-id): two groups of links (group-1 and group-2, named by group-1-id and group-2-id; sub-1 to sub-7 with
+# sub-href-1 to sub-href-7, sub-2 marked as the current page) and a short note with its own link. Every id is a slot,
+# so a page can hold more than one bar. The transparent form over a photo or a video takes data-on="media" on the
+# bar: paper-colored words on a scrim of the ink, so on a dark theme the scrim reads as a pale band with dark words.
+label: Main
+brand: Northgate Bike Works
+home-href: "#home"
+link-1: Repairs
+href-1: "#repairs"
+link-2: Parts
+href-2: "#parts"
+link-3: Workshop hours
+href-3: "#hours"
+link-4: About us
+href-4: "#about"
+action: Book a repair
+action-href: "#book"
+panel-id: repairs-panel
+group-1: Bike repairs
+group-1-id: repairs-panel-bikes
+sub-1: Tune-up
+sub-href-1: "#tune-up"
+sub-2: Brake service
+sub-href-2: "#brake-service"
+sub-3: Wheel true
+sub-href-3: "#wheel-true"
+sub-4: Puncture repair
+sub-href-4: "#puncture"
+group-2: Electric bikes
+group-2-id: repairs-panel-electric
+sub-5: Battery health check
+sub-href-5: "#battery"
+sub-6: Motor service
+sub-href-6: "#motor"
+sub-7: Display and software
+sub-href-7: "#display"
+note-title: Same-day repairs
+note: Drop the bike off before 10 and ride it home by 5.
+note-link: See today's slots
+note-href: "#today"

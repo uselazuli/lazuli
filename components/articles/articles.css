@@ -1,0 +1,221 @@
+/*
+  articles: a list of writing, chosen by what each piece says. The heading runs wide over the band and the lede
+  stands under it on the column where the titles of the list start, so the eye drops from the lede straight onto the
+  first title. Under an ink rule two lines thick, each row holds the day the piece came out on the first two of
+  twelve columns, in the quiet ink and lining tabular figures so the dates line up; the title in the display face
+  with the line on what it argues under it on the next seven; and how long it takes to read with its subject on the
+  last three. Rows part on the look's line. No picture, no card and no read-more line: the words choose. When the
+  list is empty a line says when the first piece comes out, in its place. On a tablet and a phone each row stacks
+  over the whole width, the date first and the reading time under the argument, so the argument keeps a full line.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="articles"] {
+  --arts-t1: calc(1rem * var(--lz-scale));
+  --arts-t2: calc(var(--arts-t1) * var(--lz-scale));
+  --arts-t3: calc(var(--arts-t2) * var(--lz-scale));
+  --arts-t4: calc(var(--arts-t3) * var(--lz-scale));
+  --arts-t5: calc(var(--arts-t4) * var(--lz-scale));
+  --arts-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --arts-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --arts-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --arts-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--arts-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="articles"] *,
+section[data-piece="articles"] *::before,
+section[data-piece="articles"] *::after {
+  box-sizing: border-box;
+}
+
+/* A date that stands in a column lines up by its digits, whatever the look's numerals. */
+section[data-piece="articles"] time {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.arts__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--arts-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.arts__head,
+.arts__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.arts__head {
+  row-gap: var(--lz-space);
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+}
+
+.arts__title {
+  grid-column: 1 / 11;
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--arts-t3), 3vw, var(--arts-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.arts__lede {
+  grid-column: 3 / 10;
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+.arts__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+}
+
+.arts__item {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-bottom: var(--arts-rule) solid var(--lz-line);
+}
+
+.arts__piece {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: calc(0.5 * var(--lz-space));
+  align-items: baseline;
+  padding-block: calc(1.25 * var(--lz-space));
+}
+
+.arts__when {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  margin: 0;
+  color: var(--arts-quiet);
+  font-size: 0.9375rem;
+}
+
+.arts__name {
+  grid-column: 3 / 10;
+  grid-row: 1;
+  max-width: 36ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--arts-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.arts__name [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+.arts__argues {
+  grid-column: 3 / 10;
+  grid-row: 2;
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+.arts__meta {
+  grid-column: 10 / -1;
+  grid-row: 1;
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  color: var(--arts-quiet);
+  font-size: 0.9375rem;
+}
+
+.arts__topic {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+/* The line that stands in for an empty list shows only when the list holds no piece. */
+.arts__empty {
+  display: none;
+  grid-column: 3 / 10;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+.arts__list:not(:has(> li)) {
+  display: none;
+}
+
+.arts__list:not(:has(> li)) ~ .arts__empty {
+  display: block;
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+}
+
+.arts__foot {
+  grid-column: 3 / -1;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+}
+
+@media (max-width: 64rem) {
+  .arts__title {
+    grid-column: 1 / -1;
+  }
+
+  .arts__lede,
+  .arts__empty,
+  .arts__foot {
+    grid-column: 1 / -1;
+  }
+
+  .arts__when,
+  .arts__name,
+  .arts__argues,
+  .arts__meta {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .arts__meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--lz-space);
+  }
+}
+
+@media (max-width: 40rem) {
+  .arts__lede {
+    font-size: 1rem;
+  }
+
+  .arts__argues {
+    font-size: 1rem;
+  }
+}

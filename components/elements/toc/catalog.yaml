@@ -1,0 +1,16 @@
+# Synthetic copy for the slots of the table of contents, shown by lazuli show-catalog. label is its visible title and
+# names the navigation; label-id is that title's id, one per table of contents on a page. item-1 to item-5 are the
+# headings of the page's sections and target-1 to target-5 the ids of those headings; item-3 and item-4 are the
+# sub-sections of item-2. The table follows the reading only on a page that holds those headings.
+label: On this page
+label-id: toc-label
+item-1: What you need
+target-1: what-you-need
+item-2: Truing the wheel
+target-2: truing
+item-3: Lateral true
+target-3: lateral-true
+item-4: Radial true
+target-4: radial-true
+item-5: Checking the tension
+target-5: tension

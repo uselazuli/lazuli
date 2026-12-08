@@ -1,0 +1,33 @@
+id: ai-demo
+name: AI demo
+effect: The visitor understands what the assistant does, sees where its answer came from and trusts that it asks before it acts.
+hypothesis: CH20
+rules: [AO1, AO3, RV2, TR1, CR4, US3, UR9, UR10]
+tokens: [action, border-w, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [title-id, title, lede, try-href, try-text, talk-caption, ask-person, ask-person-datetime, ask-person-time, ask-person-text, check-action, check-tool, check-tone, check-status, check-input-label, check-input, check-output-label, check-output, answer-from, answer-datetime, answer-time, answer-text, source-1-href, source-1-number, source-1-label, source-1-host, answer-stock, source-2-href, source-2-number, source-2-label, source-2-host, answer-price, source-3-href, source-3-number, source-3-label, source-3-host, sources-id, sources-title, source-1-mark, source-1-title, source-2-mark, source-2-title, source-3-mark, source-3-title]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an ai-demo rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an ai-demo rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not an ai-demo rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an ai-demo rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, reason: "at 390 the phone column (366 px) holds 49.5 characters, and the Portuguese answer wraps ragged to 43.7 characters per line over 4 lines, its last line left out, under the 45-character floor; at 768 and 1440 it keeps to the reading measure", widths: [390] }
+variants: []
+layouts:
+  - id: default
+    name: Answer with sources
+    elements: [chat-bubble, tool-call, source-chip, link]
+    variants: []
+  - id: working
+    name: Work shown
+    elements: [model-picker, chat-bubble, thinking, tool-call, source-chip]
+    variants: []
+  - id: approval
+    name: Ask before acting
+    elements: [chat-bubble, source-chip, approval-card]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: CR3, reason: "the approval layout alone sets a source chip beside the approval card: CR3 counts the chip, a link in sentence case (\"Deposits and holds, hirewell.example\"), with the card's buttons, which the Atelier look sets in capitals (\"Not yet\"), at 1440, 768 and 390" }

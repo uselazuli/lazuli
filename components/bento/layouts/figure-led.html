@@ -1,0 +1,29 @@
+<!-- bento, figure led: the month's one number leads down the left over two rows, set at the top of the type scale in the number ticker, which counts up once when it comes into view from below and stands at its final figure in the first frame, with no script and under reduced motion; it is the only tile that moves. Its source sits under it. Beside it the studio at a glance and the opening hours stack to its height; a member's words and the week's firings follow under them, smaller, and no picture competes with the figure. -->
+<section data-piece="bento" data-layout="figure-led" class="bento bento-figure" aria-labelledby="bento-figure-title">
+  <div class="bento__frame">
+    <header class="bento__head bento-figure__head"><h2 class="bento__title" id="bento-figure-title">{{headline}}</h2><p class="bento__lede">{{lede}}</p><p class="bento__act"><a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p></header>
+    <div class="bento__tile bento-figure__lead" data-lead>
+      <p data-element="number-ticker" data-form="figure" data-size="l"><span data-part="value">{{ticker-value}}</span> <span data-part="label">{{ticker-label}}</span></p>
+      <p class="bento__source">{{ticker-source}}</p>
+      <p class="bento__note">{{schedule-note}}</p>
+    </div>
+    <div class="bento__tile bento-figure__glance">
+      <h3 class="bento__tile-title">{{studio-title}}</h3>
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{studio-1-term}}</dt><dd>{{studio-1-detail}}</dd></div><div data-part="pair"><dt>{{studio-2-term}}</dt><dd>{{studio-2-detail}}</dd></div><div data-part="pair"><dt>{{studio-3-term}}</dt><dd>{{studio-3-detail}}</dd></div><div data-part="pair"><dt>{{studio-4-term}}</dt><dd>{{studio-4-detail}}</dd></div></dl>
+    </div>
+    <div class="bento__tile bento-figure__book">
+      <p class="bento-figure__open">{{open-hours}}</p>
+    </div>
+    <div class="bento__tile bento-figure__quote">
+      <figure data-element="quote" data-form="pull" data-size="m"><blockquote data-part="text"><p>{{quote}}</p></blockquote><figcaption data-part="source"><span data-part="name">{{quote-name}}</span> <span data-part="role">{{quote-role}}</span></figcaption></figure>
+    </div>
+    <div class="bento__tile bento-figure__list">
+      <h3 class="bento__tile-title">{{week-title}}</h3>
+      <ul class="bento__week" role="list">
+        <li><span class="bento__day">{{week-1-day}}</span> {{week-1-what}}</li>
+        <li><span class="bento__day">{{week-2-day}}</span> {{week-2-what}}</li>
+        <li><span class="bento__day">{{week-3-day}}</span> {{week-3-what}}</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,150 @@
+/* Callout. A note set in the reading column: its mark hangs in a narrow margin gutter, and a thread (a line of the
+   border weight) drops from the mark down the height of the text, so the mark stays tied to its words as a margin
+   note is tied to its paragraph. The words stay in the ink; the mark tells the tone by its shape (note: a disc with
+   the i; success: a check; warning: a triangle with a bar; alert: the field message's diamond), so the tone never
+   rests on color. data-tone on the root: note, success, warning, alert. Alert also draws its frame and its thread in
+   the action pulled toward the ink. A static note: role="note", read with its title and body (no name of its own, so
+   the title is heard once). No sizes: it follows the text size around it (em). */
+[data-element="callout"] {
+  --callout-mark: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  position: relative;
+  display: grid;
+  column-gap: calc(var(--lz-space) * 0.75);
+  row-gap: calc(var(--lz-space) * 0.25);
+  box-sizing: border-box;
+  max-inline-size: calc(var(--lz-measure) + 1.25em + var(--lz-space) * 2.75);
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.9);
+  padding-inline: calc(var(--lz-space) * 0.85) calc(var(--lz-space) * 1.25);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+/* The margin form: the gutter for the mark and the thread, then the reading column. */
+[data-element="callout"][data-form="margin"] {
+  grid-template-columns: 1.25em minmax(0, 1fr);
+}
+
+/* The mark: one glyph box the height of the title's line, so it sits on the first line. */
+[data-element="callout"] > [data-part="mark"] {
+  grid-column: 1;
+  grid-row: 1;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: 0.125em;
+  overflow: visible;
+  color: var(--callout-mark);
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="callout"] [data-part$="-mark"],
+[data-element="callout"] [data-part$="-stroke"] {
+  display: none;
+}
+[data-element="callout"]:is(:not([data-tone]), [data-tone="note"]) :is([data-part="note-mark"], [data-part="note-stroke"]),
+[data-element="callout"][data-tone="success"] [data-part="success-mark"],
+[data-element="callout"][data-tone="warning"] :is([data-part="warning-mark"], [data-part="warning-stroke"]),
+[data-element="callout"][data-tone="alert"] :is([data-part="alert-mark"], [data-part="alert-stroke"]) {
+  display: inline;
+}
+[data-element="callout"] :is([data-part="note-mark"], [data-part="warning-mark"], [data-part="alert-mark"]) {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+[data-element="callout"] :is([data-part="note-stroke"], [data-part="warning-stroke"], [data-part="alert-stroke"]) {
+  stroke: var(--lz-surface-1);
+  stroke-width: 1.9;
+}
+[data-element="callout"] [data-part="success-mark"] {
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+/* The thread: from under the mark to the last line, centered in the gutter. */
+[data-element="callout"]::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--lz-space) * 1.05 + 1.5em) calc(var(--lz-space) * 0.9 + 0.35em);
+  inset-inline-start: calc(var(--lz-space) * 0.85 + 0.625em - max(1px, var(--lz-border-w)) / 2);
+  inline-size: max(1px, var(--lz-border-w));
+  background-color: color-mix(in oklab, var(--callout-mark) 45%, transparent);
+}
+
+/* The tone in a word (the tone-label slot), read first and hidden from sight (the visually hidden pattern, so it stays in the
+   accessibility tree): the mark shows the tone, this word says it. */
+[data-element="callout"] [data-part="tone-label"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-element="callout"] > [data-part="title"] {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.35;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-wrap: balance;
+}
+[data-element="callout"] > :not([data-part="mark"], [data-part="title"]) {
+  grid-column: 2;
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+}
+[data-element="callout"] > [data-part="body"] {
+  color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+  text-wrap: pretty;
+}
+[data-element="callout"] a {
+  color: inherit;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+[data-element="callout"] a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* The tones that ask for attention take the action pulled toward the ink on their mark; alert on its frame and
+   thread too. Success keeps the ink: a check needs no alarm. */
+[data-element="callout"]:is([data-tone="warning"], [data-tone="alert"]) {
+  --callout-mark: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+}
+[data-element="callout"][data-tone="alert"] {
+  border-color: color-mix(in oklab, var(--callout-mark) 60%, transparent);
+  background-color: color-mix(in oklab, var(--lz-surface-1) 94%, var(--lz-action));
+}
+[data-element="callout"][data-tone="alert"] :is([data-part="note-stroke"], [data-part="warning-stroke"], [data-part="alert-stroke"]) {
+  stroke: color-mix(in oklab, var(--lz-surface-1) 94%, var(--lz-action));
+}
+[data-element="callout"][data-tone="alert"]::after {
+  background-color: var(--callout-mark);
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the frame line). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="callout"] {
+      border-radius: 0;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# STUB RULES for scripts/run-measurer.mjs and tests/measure-rhythm.test.mjs. Not kit data: the
+# thresholds below are fixture-level values so the rhythm evaluators have something to compare
+# against while the ui area has no measured rules. Each one only has to separate the fixtures
+# tests/fixtures/pages/rhythm-flat.html (four sections, height and density ratios of 1) and
+# rhythm-sequence.html (five sections, height ratio 3; its largest headline at 35% of the page, so a
+# map with the climax third is 15 points off and one with the climax first is 25 points off).
+# They say nothing about good rhythm. The kit's real thresholds arrive with rules/ui/ and carry
+# their hypothesis ids.
+- id: STUB-R1
+  name: Stub pace
+  area: ui
+  measure: rhythm.pace
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minSections: 3, minHeightRatio: 1.5, minDensityRatio: 1.5 }
+- id: STUB-R2
+  name: Stub rhythm map
+  area: ui
+  measure: rhythm.map
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-R3
+  name: Stub climax
+  area: ui
+  measure: rhythm.climax
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxShift: 0.2 }

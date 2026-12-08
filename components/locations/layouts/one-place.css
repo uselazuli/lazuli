@@ -1,0 +1,115 @@
+/*
+  locations, one place: the text takes seven of twelve columns and the map the other five. The heading names the
+  practice; the address under it is the largest type in the band after the heading's own step, set in the display face
+  so it can be copied by eye; the phone follows as a sentence. The hours stand in leaders with real times, then the
+  four ways of getting here two by two, each term in the label voice over its sentence. The map, a portrait crop of
+  the same drawing, keeps beside the text with its caption and the link that opens the address in a map. Below 60rem
+  the map follows the address.
+*/
+[data-layout="one-place"] .loc-one__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+[data-layout="one-place"] .loc-one__text {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="one-place"] .loc-one__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--loc-t2), 2.8vw, var(--loc-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="one-place"] .loc-one__address {
+  font-size: var(--loc-t2);
+  line-height: 1.3;
+}
+
+[data-layout="one-place"] .loc-one__phone {
+  margin: 0;
+}
+
+[data-layout="one-place"] .loc-one__sub {
+  margin: calc(0.75 * var(--lz-space)) 0 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--loc-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="one-place"] .loc-one__week {
+  inline-size: 100%;
+  max-inline-size: 30rem;
+}
+
+[data-layout="one-place"] .loc-one__ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--loc-gap);
+  row-gap: calc(1.25 * var(--lz-space));
+  inline-size: 100%;
+}
+
+[data-layout="one-place"] .loc-one__way {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block-start: calc(0.75 * var(--lz-space));
+  border-block-start: var(--loc-rule) solid var(--lz-line);
+}
+
+[data-layout="one-place"] .loc-one__way dt {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="one-place"] .loc-one__way dd {
+  color: var(--loc-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="one-place"] .loc-one__map {
+  align-self: start;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="one-place"] .loc-one__map svg {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--lz-radius-m);
+}
+
+[data-layout="one-place"] .loc-one__caption {
+  color: var(--loc-quiet);
+}
+
+@media (max-width: 60rem) {
+  [data-layout="one-place"] .loc-one__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="one-place"] .loc-one__map svg {
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="one-place"] .loc-one__ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

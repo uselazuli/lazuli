@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Tomas in a polo shirt and lanyard beside the pool at Calder Leisure Centre</title>
+<rect width="480" height="600" fill="#e8f0f2"/>
+<rect y="300" width="480" height="300" fill="#5fb3c9"/>
+<g stroke="#e8f0f2" stroke-width="8"><line x1="0" y1="380" x2="480" y2="380"/><line x1="0" y1="470" x2="480" y2="470"/></g>
+<g fill="#c8462c"><circle cx="40" cy="380" r="8"/><circle cx="100" cy="380" r="8"/><circle cx="400" cy="380" r="8"/><circle cx="460" cy="380" r="8"/></g>
+<path d="M84 600 L96 420 Q108 340 184 330 L276 330 Q352 340 362 420 L374 600 Z" fill="#23395b"/>
+<path d="M200 330 L230 370 L262 330 Z" fill="#1a2c47"/>
+<path d="M196 334 L230 470 L266 334" fill="none" stroke="#e2b33c" stroke-width="8"/>
+<rect x="212" y="462" width="36" height="46" rx="4" fill="#f4f4f0"/>
+<rect x="212" y="276" width="38" height="64" rx="12" fill="#e0b08e"/>
+<ellipse cx="231" cy="224" rx="62" ry="72" fill="#e0b08e"/>
+<path d="M168 214 Q168 146 232 144 Q296 146 294 214 Q280 178 232 176 Q184 178 168 214 Z" fill="#7a5a3a"/>
+<path d="M200 270 Q232 290 262 270" fill="none" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+</svg>

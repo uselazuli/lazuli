@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wheel at end</title>
+<style>
+  /* A page that scrolls, opens at its end and listens for the wheel: the root has no room left to take it. */
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; }
+  #room { height: 2000px; padding: 48px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="room"><h1>A page that opens at its end</h1></div>
+<script>
+  addEventListener("load", () => scrollTo(0, document.documentElement.scrollHeight));
+  addEventListener("wheel", () => { document.body.dataset.wheeled = "yes"; });
+</script>
+</body>
+</html>

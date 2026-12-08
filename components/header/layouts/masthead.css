@@ -1,0 +1,37 @@
+/*
+  header, masthead: the navbar's centered form, the name a large step in the middle of its line with the action at
+  the end, the destinations centered on a ruled line under it. At 48rem and below, with a script, the destinations
+  and the action leave the bar and the menu button sits centered under the name, on the bar's own ground and rule;
+  with no script the bar keeps them, wrapping onto rows.
+*/
+[data-layout="masthead"] .header-masthead__bar > [data-element="mobile-menu"] {
+  display: none;
+}
+
+/* A long name or action wraps inside its column instead of pushing the line past the edge. */
+[data-layout="masthead"] [data-element="navbar"][data-form="centered"] {
+  grid-template-columns: minmax(0, 1fr) fit-content(32rem) minmax(0, 1fr);
+}
+
+[data-layout="masthead"] [data-element="navbar"] > [data-part="action"] {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) and (scripting: enabled) {
+  [data-layout="masthead"] [data-element="navbar"] > :is([data-part="links"], [data-part="action"]) {
+    display: none;
+  }
+
+  [data-layout="masthead"] [data-element="navbar"] {
+    padding-block-end: calc(0.5 * var(--lz-space));
+    border-block-end: 0;
+  }
+
+  [data-layout="masthead"] .header-masthead__bar > [data-element="mobile-menu"] {
+    display: flex;
+    justify-content: center;
+    padding-block-end: calc(0.75 * var(--lz-space));
+    border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Leela Sharma, a physiotherapist, with long dark hair in a plait over her shoulder, in a navy tunic</title>
+<rect width="480" height="480" fill="#d8e2ea"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#24395a"/>
+<path d="M206 314 L240 366 L274 314" fill="none" stroke="#7fb8ae" stroke-width="8" stroke-linejoin="round"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#a8704e"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#a8704e"/>
+<path d="M154 214 Q150 118 240 116 Q330 118 326 214 Q300 154 212 160 Q178 170 154 214 Z" fill="#1f1714"/>
+<path d="M300 220 Q340 280 330 380" fill="none" stroke="#1f1714" stroke-width="30" stroke-linecap="round"/><path d="M308 246 L330 252 M318 278 L338 280 M322 310 L342 310 M322 342 L340 340" stroke="#4a3a32" stroke-width="4"/>
+</svg>

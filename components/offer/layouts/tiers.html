@@ -1,0 +1,36 @@
+<!-- offer, tiers: four levels of service as a staircase, each step adding to the one before it and rising with what it covers. The level the brand recommends is named in words, its price is set largest and it carries the one main action; the other levels each keep a text button. -->
+<section data-piece="offer" class="offer offer--tiers" aria-labelledby="offer-tiers-title">
+  <div class="offer-tiers">
+    <div class="offer-tiers__head">
+      <p class="offer-tiers__eyebrow">{{tiers-eyebrow}}</p>
+      <h2 class="offer-tiers__title" id="offer-tiers-title">{{tiers-headline}}</h2>
+    </div>
+    <ol class="offer-tiers__steps">
+      <li class="offer-tiers__step" data-tier="1">
+        <h3 class="offer-tiers__name">{{tier-1-name}}</h3>
+        <p data-element="price" data-form="inline" data-size="m"><span data-part="currency">{{currency}}</span><span data-part="amount">{{tier-1-price}}</span> <span data-part="period">{{per-visit}}</span></p>
+        <p class="offer-tiers__adds">{{tier-1-adds}}</p>
+        <a data-element="button" data-form="link" data-size="m" href="{{tier-1-action-href}}"><span data-part="label">{{tier-1-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      </li>
+      <li class="offer-tiers__step" data-tier="2">
+        <h3 class="offer-tiers__name">{{tier-2-name}}</h3>
+        <p data-element="price" data-form="inline" data-size="m"><span data-part="currency">{{currency}}</span><span data-part="amount">{{tier-2-price}}</span> <span data-part="period">{{per-visit}}</span></p>
+        <p class="offer-tiers__adds"><span class="offer-tiers__plus">{{tier-2-plus}}</span> {{tier-2-adds}}</p>
+        <a data-element="button" data-form="link" data-size="m" href="{{tier-2-action-href}}"><span data-part="label">{{tier-2-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      </li>
+      <li class="offer-tiers__step offer-tiers__step--lead" data-tier="3">
+        <p class="offer-tiers__lead">{{tier-lead}}</p>
+        <h3 class="offer-tiers__name">{{tier-3-name}}</h3>
+        <p data-element="price" data-form="inline" data-size="l"><span data-part="currency">{{currency}}</span><span data-part="amount">{{tier-3-price}}</span> <span data-part="period">{{per-visit}}</span></p>
+        <p class="offer-tiers__adds"><span class="offer-tiers__plus">{{tier-3-plus}}</span> {{tier-3-adds}}</p>
+        <a data-element="button" data-form="solid" data-size="m" href="{{tier-3-action-href}}" data-primary><span data-part="label">{{tier-3-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      </li>
+      <li class="offer-tiers__step" data-tier="4">
+        <h3 class="offer-tiers__name">{{tier-4-name}}</h3>
+        <p data-element="price" data-form="inline" data-size="m"><span data-part="currency">{{currency}}</span><span data-part="amount">{{tier-4-price}}</span> <span data-part="period">{{per-visit}}</span></p>
+        <p class="offer-tiers__adds"><span class="offer-tiers__plus">{{tier-4-plus}}</span> {{tier-4-adds}}</p>
+        <a data-element="button" data-form="link" data-size="m" href="{{tier-4-action-href}}"><span data-part="label">{{tier-4-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      </li>
+    </ol>
+  </div>
+</section>

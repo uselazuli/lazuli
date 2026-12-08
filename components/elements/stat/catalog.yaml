@@ -1,0 +1,10 @@
+# Synthetic copy for the slots of the stat, shown by lazuli show-catalog. label says what is counted and label-id is
+# its id (the stat is a group named by it, one per stat on a page); value is the figure and unit what it counts in;
+# change says in words how it moved and against what; trend (up, down or flat, written to data-trend) picks the mark
+# beside those words, so it must agree with them; the words carry the meaning, the mark only repeats it.
+label-id: repair-wait
+label: Average wait for a repair
+value: "2.5"
+unit: days
+change: Half a day shorter than in October
+trend: down

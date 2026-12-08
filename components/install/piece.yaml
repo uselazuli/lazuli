@@ -1,0 +1,28 @@
+id: install
+name: Install
+effect: The visitor gets the package into their project and running in one sitting, copying exact commands, and knows what to do next.
+hypothesis: CH18
+rules: [AO1, AO3, RV2, TR1, US3, UR9, UR10]
+tokens: [border-w, corner, font-code, font-display, font-text, ink, line, measure, numerals, paper, radius-m, scale, space, surface-1, track-display, weight-display, weight-text]
+slots: [title-id, title, lede, needs-term-1, needs-detail-1, needs-term-2, needs-detail-2, needs-term-3, needs-detail-3, step-1, step-1-text, add-tabs-label, add-tab-1-id, add-panel-1-id, add-tab-1, add-tab-2-id, add-panel-2-id, add-tab-2, copy, done, copied, failed, add-lang-1, add-code, add-lang-2, add-code-2, step-2, step-2-text, step-2-command, step-2-after, use-file, use-lang, use-code, step-3, step-3-text, next-href, next-text]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not an install rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not an install rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not an install rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not an install rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Three steps
+    elements: [definition-list, code-block, link]
+    variants: []
+  - id: command-first
+    name: Command first
+    elements: [code-block, link]
+    variants: []
+  - id: managers
+    name: Package managers
+    elements: [tabs, code-block, link]
+    variants: []

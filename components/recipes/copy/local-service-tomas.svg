@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Tomas beside his road bike, his hand on the front brake lever</title>
+<rect width="480" height="600" fill="#c9d6dc"/>
+<rect x="30" y="40" width="200" height="300" fill="#8fa3ad"/>
+<rect x="44" y="54" width="172" height="286" fill="#e9eef0"/>
+<rect x="0" y="340" width="480" height="260" fill="#b9b2a5"/>
+<path d="M110 520 L122 360 Q134 286 190 278 L250 278 Q306 286 318 360 L330 520 Z" fill="#24395a"/>
+<rect x="200" y="230" width="40" height="58" rx="14" fill="#e3b897"/>
+<ellipse cx="220" cy="190" rx="54" ry="66" fill="#e3b897"/>
+<path d="M162 194 Q160 120 220 116 Q280 120 278 194 Q266 154 220 150 Q174 154 162 194 Z" fill="#e07a2a"/>
+<circle cx="70" cy="480" r="100" fill="none" stroke="#24282e" stroke-width="12"/>
+<g stroke="#6d747c" stroke-width="2.5"><line x1="-22" y1="480" x2="162" y2="480"/><line x1="-9.7" y1="434" x2="149.7" y2="526"/><line x1="24" y1="400.3" x2="116" y2="559.7"/><line x1="70" y1="388" x2="70" y2="572"/><line x1="116" y1="400.3" x2="24" y2="559.7"/><line x1="149.7" y1="434" x2="-9.7" y2="526"/></g>
+<circle cx="70" cy="480" r="10" fill="#24282e"/>
+<circle cx="400" cy="480" r="100" fill="none" stroke="#24282e" stroke-width="12"/>
+<g stroke="#6d747c" stroke-width="2.5"><line x1="308" y1="480" x2="492" y2="480"/><line x1="320.3" y1="434" x2="479.7" y2="526"/><line x1="354" y1="400.3" x2="446" y2="559.7"/><line x1="400" y1="388" x2="400" y2="572"/><line x1="446" y1="400.3" x2="354" y2="559.7"/><line x1="479.7" y1="434" x2="320.3" y2="526"/></g>
+<circle cx="400" cy="480" r="10" fill="#24282e"/>
+
+<path d="M70 480 L208.6 492 L182.2 360 Z M208.6 492 L357.1 402 L347.2 370 L182.2 360 M357.1 402 L400 480" fill="none" stroke="#b8402e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182.2 360 L178.2 340" stroke="#8a9096" stroke-width="6.3"/>
+<rect x="156.2" y="330" width="46" height="12" rx="6" fill="#2b2622"/>
+<path d="M347.2 370 L359.2 358 Q381.2 360 377.2 382 Q371.2 400 357.2 394" fill="none" stroke="#24282e" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M306 330 L372 384" stroke="#24395a" stroke-width="30" stroke-linecap="round"/>
+<circle cx="378" cy="390" r="15" fill="#e3b897"/>
+</svg>

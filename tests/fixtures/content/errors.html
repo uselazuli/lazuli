@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Errors</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 24px; }
+  label, input { display: block; }
+  .error { color: #b00020; margin: 0 0 12px; }
+  .template { display: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sign up</h1>
+  <div role="alert" class="banner">Something went wrong</div>
+  <form action="/signup">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" aria-invalid="true" aria-describedby="email-error">
+    <p id="email-error" class="error">Invalid</p>
+
+    <label for="full-name">Full name</label>
+    <input id="full-name" name="full-name" aria-invalid="true" aria-describedby="name-error">
+    <p id="name-error" class="error">Enter your full name</p>
+
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="tel" aria-invalid="true" aria-describedby="phone-error">
+    <p id="phone-error" class="error" role="alert">ERR_422</p>
+
+    <label for="birth">Data de nascimento</label>
+    <input id="birth" name="birth" aria-invalid="true" aria-errormessage="birth-error">
+    <p id="birth-error" class="error">Este campo é obrigatório</p>
+
+    <label for="city">City</label>
+    <input id="city" name="city" aria-describedby="city-template">
+    <p id="city-template" class="error template" role="alert">Invalid</p>
+    <p class="error sr" role="alert">Invalid</p>
+    <button type="submit" class="send">Create my account</button>
+  </form>
+</main>
+</body>
+</html>

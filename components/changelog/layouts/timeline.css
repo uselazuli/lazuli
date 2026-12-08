@@ -1,0 +1,76 @@
+/*
+  changelog, timeline: the heading, a sentence and the way to follow on the reading edge, staying in view while the
+  releases scroll; beside them one ordered list of timeline items whose spines join into one line, the planned
+  release on top (its spine dashed, its title quieter, as the element draws an upcoming item), the latest marked
+  current. Each item is set one size up, so the titles carry the list. Below 52rem the list goes under the heading.
+*/
+[data-layout="timeline"] .changelog-line__sheet {
+  --line-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 6vw, calc(6 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 72rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="timeline"] .changelog-line__head {
+  align-self: start;
+  position: sticky;
+  inset-block-start: var(--lz-space);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="timeline"] .changelog-line__title {
+  max-width: 10em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4.2vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="timeline"] .changelog-line__lede {
+  max-width: min(var(--lz-measure), 30em);
+  margin: 0;
+  color: var(--line-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="timeline"] .changelog-line__follow {
+  margin: 0;
+}
+
+[data-layout="timeline"] .changelog-line__list {
+  margin: 0;
+  padding: 0;
+  padding-block-start: calc(0.5 * var(--lz-space));
+  list-style: none;
+  min-width: 0;
+}
+
+[data-layout="timeline"] .changelog-line__list [data-element="timeline-item"] [data-part="title"] {
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.3;
+}
+
+[data-layout="timeline"] .changelog-line__list li:last-child [data-element="timeline-item"] {
+  padding-block-end: 0;
+}
+
+@media (max-width: 52rem) {
+  [data-layout="timeline"] .changelog-line__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="timeline"] .changelog-line__head {
+    position: static;
+  }
+}

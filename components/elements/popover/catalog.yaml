@@ -1,0 +1,15 @@
+# Synthetic copy for the slots of the popover, shown by lazuli show-catalog. open is the opener's label; title names
+# the panel; day-1 to day-3 and hours-1 to hours-3 are the rows of a small table; note is one sentence under it;
+# close names the close mark. popover-id and title-id are ids, one set per popover on a page.
+open: Pick-up hours
+popover-id: pick-up-hours
+title-id: pick-up-hours-title
+title: Pick-up hours
+day-1: Monday to Friday
+hours-1: 8:00 to 18:00
+day-2: Saturday
+hours-2: 8:00 to 12:00
+day-3: Sunday
+hours-3: Closed
+note: A bike that is ready after closing waits in the locked rack until the morning.
+close: Close

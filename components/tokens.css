@@ -1,0 +1,71 @@
+/*
+  The token names every Lazuli piece reads. This file holds no values: it is the contract.
+  lazuli add writes the values into <folder>/lazuli/tokens.css: the colors and fonts from ## Brand of LAZULI.md
+  (a missing value stops it with the line to write), then the look from ## Look (components/look/axes.yaml
+  gives each axis value its tokens, components/look/presets.yaml the presets).
+
+  Brand
+  --lz-ink            text and lines on the paper color
+  --lz-paper          the page background
+  --lz-action         the color of the main action
+  --lz-action-ink     text on the action color (the Brand ink or paper with the higher contrast on it)
+  --lz-accent         a second brand color (optional)
+  --lz-font-display   the display font (headlines)
+  --lz-font-text      the text font (reading)
+  --lz-font-code      the code font (code and terminal text): the Brand Font with (code), else monospace
+
+  shape
+  --lz-radius-s       the radius of small things: controls, tags, inputs
+  --lz-radius-m       the radius of cards and panels
+  --lz-radius-l       the radius of large surfaces: dialogs, media, sheets
+  --lz-radius-pill    the radius of a fully rounded end
+  --lz-corner         the corner-shape value where supported; border-radius is the fallback
+  --lz-cut            the chamfer size a clip-path cuts from a corner; a browser with neither corner-shape nor
+                      style queries shows a cut corner as a round corner of this size, so the bevel is lost and
+                      the shape stays
+
+  depth
+  --lz-border-w       the width of borders and rules
+  --lz-line           the border and rule color, a color-mix() of the Brand tokens
+  --lz-elev-1         the shadow stack of a raised control
+  --lz-elev-2         the shadow stack of a card
+  --lz-elev-3         the shadow stack of a floating layer: menus, dialogs
+  --lz-inset          the pressed highlight, an inset shadow
+  --lz-blur           the backdrop blur of a glass surface
+
+  type
+  --lz-scale          the ratio between type sizes
+  --lz-scale-steep    yes where a step 4 reaches the size a mild scale reaches at step 6
+  --lz-weight-display the weight of headlines
+  --lz-weight-text    the weight of reading text
+  --lz-track-display  the letter-spacing of headlines
+  --lz-track-label    the letter-spacing of labels
+  --lz-case-label     the text-transform of labels
+  --lz-numerals       the font-variant-numeric of figures
+
+  density
+  --lz-space          the base spacing unit
+  --lz-control-h      the height of a control
+  --lz-measure        the line length of reading text, in ch
+
+  motion
+  --lz-dur-1          the duration of a microinteraction
+  --lz-dur-2          the duration of a transition
+  --lz-dur-3          the duration of an entrance
+  --lz-ease-out       the curve of something arriving
+  --lz-ease-in-out    the curve of something moving across
+  --lz-ease-spring    a spring, as a CSS linear() curve
+  --lz-stagger        the step between items of a staggered entrance
+
+  texture
+  --lz-texture        a CSS image drawn by the kit (a gradient or an inline SVG), or none
+
+  ground
+  --lz-surface-1      the paper one step toward the ink
+  --lz-surface-2      the paper two steps toward the ink
+  --lz-surface-3      the paper three steps toward the ink
+
+  pointer (written on an element by lazuliMotion.pointer while a fine pointer is over it, never by the look)
+  --lz-px             the pointer position across the element, 0 to 1
+  --lz-py             the pointer position down the element, 0 to 1
+*/

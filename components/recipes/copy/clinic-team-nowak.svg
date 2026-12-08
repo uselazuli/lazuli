@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Piotr Nowak, a physiotherapist, with short fair hair and a beard, in a navy tunic</title>
+<rect width="480" height="480" fill="#e3dccd"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#24395a"/>
+<path d="M206 314 L240 366 L274 314" fill="none" stroke="#7fb8ae" stroke-width="8" stroke-linejoin="round"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#e6b99a"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#e6b99a"/>
+<path d="M166 232 Q170 312 240 316 Q310 312 314 232 Q302 282 240 286 Q178 282 166 232 Z" fill="#b08e57"/>
+<path d="M156 210 Q148 114 240 110 Q332 114 324 210 Q318 160 286 150 Q244 172 196 150 Q166 162 156 210 Z" fill="#c9a46a"/>
+</svg>

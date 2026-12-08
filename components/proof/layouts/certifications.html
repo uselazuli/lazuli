@@ -1,0 +1,30 @@
+<!-- proof, certifications: each certificate as a document a visitor can check: its short code stamped in the corner, the name, who issued it, the certificate number, until when it is valid and what it covers, and a link to the issuer's own register to look the number up. -->
+<section data-piece="proof" data-layout="certifications" class="proof proof-certs" aria-labelledby="proof-certs-title">
+  <div class="proof-certs__frame">
+    <h2 class="proof-certs__title" id="proof-certs-title">{{certs-headline}}</h2>
+    <p class="proof-certs__note">{{certs-note}}</p>
+    <ul class="proof-certs__list" role="list">
+      <li class="proof-certs__cert">
+        <p class="proof-certs__stamp" aria-hidden="true">{{cert-1-code}}</p>
+        <h3 class="proof-certs__name">{{cert-1-name}}</h3>
+        <p class="proof-certs__issuer">{{cert-1-issuer}}</p>
+        <dl data-element="definition-list" data-form="leaders" data-size="s"><div data-part="pair"><dt>{{cert-number-term}}</dt><dd>{{cert-1-number}}</dd></div><div data-part="pair"><dt>{{cert-valid-term}}</dt><dd>{{cert-1-valid}}</dd></div><div data-part="pair"><dt>{{cert-scope-term}}</dt><dd>{{cert-1-scope}}</dd></div></dl>
+        <a data-element="link" data-form="underline" href="{{cert-1-href}}">{{cert-1-check}}</a>
+      </li>
+      <li class="proof-certs__cert">
+        <p class="proof-certs__stamp" aria-hidden="true">{{cert-2-code}}</p>
+        <h3 class="proof-certs__name">{{cert-2-name}}</h3>
+        <p class="proof-certs__issuer">{{cert-2-issuer}}</p>
+        <dl data-element="definition-list" data-form="leaders" data-size="s"><div data-part="pair"><dt>{{cert-number-term}}</dt><dd>{{cert-2-number}}</dd></div><div data-part="pair"><dt>{{cert-valid-term}}</dt><dd>{{cert-2-valid}}</dd></div><div data-part="pair"><dt>{{cert-scope-term}}</dt><dd>{{cert-2-scope}}</dd></div></dl>
+        <a data-element="link" data-form="underline" href="{{cert-2-href}}">{{cert-2-check}}</a>
+      </li>
+      <li class="proof-certs__cert">
+        <p class="proof-certs__stamp" aria-hidden="true">{{cert-3-code}}</p>
+        <h3 class="proof-certs__name">{{cert-3-name}}</h3>
+        <p class="proof-certs__issuer">{{cert-3-issuer}}</p>
+        <dl data-element="definition-list" data-form="leaders" data-size="s"><div data-part="pair"><dt>{{cert-number-term}}</dt><dd>{{cert-3-number}}</dd></div><div data-part="pair"><dt>{{cert-valid-term}}</dt><dd>{{cert-3-valid}}</dd></div><div data-part="pair"><dt>{{cert-scope-term}}</dt><dd>{{cert-3-scope}}</dd></div></dl>
+        <a data-element="link" data-form="underline" href="{{cert-3-href}}">{{cert-3-check}}</a>
+      </li>
+    </ul>
+  </div>
+</section>

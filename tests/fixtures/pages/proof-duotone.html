@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Proof duotone</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; }
+  img { display: inline-block; vertical-align: top; background: #ddd; }
+  .portrait { filter: grayscale(1) contrast(1.1); }
+  figure { margin: 0; mix-blend-mode: multiply; }
+  .shadow { filter: drop-shadow(4px 4px 8px #888); }
+  .outside-wrap { filter: sepia(1); }
+  .small { filter: grayscale(1); }
+</style></head>
+<body>
+  <section>
+    <figure><img class="portrait" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Customer portrait" width="300" height="300"></figure>
+    <img class="shadow" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Product" width="300" height="300">
+    <img class="plain" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Plain" width="300" height="300">
+    <img class="small" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" width="24" height="24">
+  </section>
+  <!-- A filter above the section does not count. -->
+  <div class="outside-wrap"><section><img class="outside" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Outside" width="300" height="300"></section></div>
+</body></html>

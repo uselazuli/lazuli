@@ -1,0 +1,15 @@
+kind: element
+id: stamp
+name: Stamp
+family: actions
+rules: [AO3]
+tokens: [ink, paper, radius-s]
+slots: [label]
+forms: [plain]
+sizes: [m]
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint: []

@@ -1,0 +1,16 @@
+<!-- faq, by topic: the questions sorted under the three things people ask about, each topic a heading of its own with its questions and their answers in full under it. A table of contents of the topics stands on the start side, staying in sight while the answers scroll; with the script it marks the topic being read. Under the last topic, what to do when the question is not here. -->
+<section data-piece="faq" data-layout="topics" class="faq-topic" aria-labelledby="faq-topics-title">
+  <div class="faq-topic__frame">
+    <div class="faq-topic__head">
+      <h2 class="faq-topic__title" id="faq-topics-title">{{headline}}</h2>
+      <p class="faq-topic__lede">{{lede}}</p>
+    </div>
+    <nav data-element="toc" data-form="rail" data-size="m" class="faq-topic__toc" aria-labelledby="faq-topics-toc"><p id="faq-topics-toc" data-part="label">{{topics-label}}</p><ol data-part="rail"><li><a href="#faq-topic-1">{{topic-1}}</a></li><li><a href="#faq-topic-2">{{topic-2}}</a></li><li><a href="#faq-topic-3">{{topic-3}}</a></li></ol></nav>
+    <div class="faq-topic__groups">
+      <section class="faq-topic__group" aria-labelledby="faq-topic-1"><h3 class="faq-topic__name" id="faq-topic-1">{{topic-1}}</h3><div class="faq-topic__item"><h4 class="faq-topic__q">{{q1}}</h4><p class="faq-topic__a">{{a1}}</p></div><div class="faq-topic__item"><h4 class="faq-topic__q">{{q6}}</h4><p class="faq-topic__a">{{a6}}</p></div></section>
+      <section class="faq-topic__group" aria-labelledby="faq-topic-2"><h3 class="faq-topic__name" id="faq-topic-2">{{topic-2}}</h3><div class="faq-topic__item"><h4 class="faq-topic__q">{{q2}}</h4><p class="faq-topic__a">{{a2}}</p></div><div class="faq-topic__item"><h4 class="faq-topic__q">{{q3}}</h4><p class="faq-topic__a">{{a3}}</p></div></section>
+      <section class="faq-topic__group" aria-labelledby="faq-topic-3"><h3 class="faq-topic__name" id="faq-topic-3">{{topic-3}}</h3><div class="faq-topic__item"><h4 class="faq-topic__q">{{q4}}</h4><p class="faq-topic__a">{{a4}}</p></div><div class="faq-topic__item"><h4 class="faq-topic__q">{{q5}}</h4><p class="faq-topic__a">{{a5}}</p></div></section>
+      <p class="faq-topic__ask"><strong class="faq-topic__ask-lead">{{ask-lead}}</strong> {{ask-text}} <a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a>.</p>
+    </div>
+  </div>
+</section>

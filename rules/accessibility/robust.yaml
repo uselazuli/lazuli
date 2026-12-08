@@ -1,0 +1,24 @@
+- id: AR1
+  name: Controls have a name
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Give every button, link and form field an accessible name: visible text, a label, aria-label, aria-labelledby or visually hidden text. Icon-only controls need one too.
+  why: >-
+    Assistive technology announces a control by its name and role. A control with no name is announced as "button" or "edit text", and the person cannot tell what it does.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 4.1.2 Name, Role, Value (level A): for user interface components, the name and role can be programmatically determined. Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.names
+  when_to_break: >-
+    The norm has no exemption for an unnamed control, and a declared break never waives it. What a designer can vary is where the name comes from and whether it is shown: a visible label, a visually hidden label, or an aria-label on an icon, and how long the name is.
+  break_effect: >-
+    No effect is bought by leaving a control unnamed. A visible label helps everyone and costs space, an icon with a hidden name keeps the layout light and helps only assistive technology.
+  test: >-
+    The measurer reads names from the browser's accessibility tree and lists buttons, links, text fields, checkboxes, radios, tabs, switches, sliders and similar controls with an empty name. Fail if any. Roles and values of custom widgets, and whether the name is a good one, are not checked.
+  example: >-
+    A search icon button with aria-label="Search".
+  counterexample: >-
+    A button that holds only an SVG, announced as "button".

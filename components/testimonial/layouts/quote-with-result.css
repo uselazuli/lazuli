@@ -1,0 +1,85 @@
+/*
+  testimonial, quote with result: the result leads. One figure, the stat element at its largest, stands on the start
+  side with its source right under it; the rider's words stand on the end side and say what that figure meant to her.
+  The figure is set larger again than the stat's own large size, so it is the one focal point of the band, and the
+  quote stays at a reading size beside it. A small heading above names the band. On a phone the figure comes first
+  and the words follow. Sizes step on the look's scale (--lz-scale) from 1rem.
+*/
+.testimonial.testimonial--result {
+  --result-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --result-t1: calc(1rem * var(--lz-scale));
+  --result-t2: calc(var(--result-t1) * var(--lz-scale));
+  --result-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--result-gutter);
+}
+
+.testimonial-result {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  align-items: end;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.testimonial-result__label {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--result-quiet);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-result__figure {
+  grid-column: 1 / 6;
+  display: grid;
+  gap: var(--lz-space);
+  min-width: 0;
+}
+
+.testimonial-result__figure > [data-element="stat"] {
+  max-inline-size: none;
+}
+
+.testimonial-result__figure [data-element="stat"] [data-part="number"] {
+  font-size: clamp(calc(var(--result-t2) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 13vw, calc(var(--result-t2) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * 2.2));
+  line-height: 0.9;
+}
+
+.testimonial-result__source {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--result-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-result > [data-element="quote"] {
+  --quote-size: min(var(--result-t2), 1.5rem);
+  grid-column: 7 / -1;
+  min-width: 0;
+}
+
+@media (max-width: 64rem) {
+  .testimonial-result__figure {
+    grid-column: 1 / 8;
+  }
+
+  .testimonial-result > [data-element="quote"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .testimonial-result__figure {
+    grid-column: 1 / -1;
+  }
+
+  .testimonial-result > [data-element="quote"] {
+    --quote-size: var(--result-t1);
+  }
+}

@@ -1,0 +1,19 @@
+kind: element
+id: marker
+name: Marker
+family: kinetic-text
+rules: [RV2, MR2, MR3, MR10, MR13]
+tokens: [action, corner, cut, dur-3, ease-out, ink, paper, radius-s]
+slots: [text]
+forms: [highlight, underline]
+sizes: []
+states: [default, waiting, drawn]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one marked phrase alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one marked phrase alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: PA11, reason: "a marker shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a marker shows words and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

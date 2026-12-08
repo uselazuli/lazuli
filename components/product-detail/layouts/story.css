@@ -1,0 +1,132 @@
+/*
+  product-detail, the story: the name in the display face two steps up the scale on the first seven columns, and on
+  the last four the price and the rating, on one line with it. The picture runs across the band at sixteen by nine.
+  The text reads in one column at the look's measure, from the fourth column: what the pot is a step up the scale,
+  how it is made, what is in the box and the plain words on delivery and returns. The choices and the one action
+  close the band in one bar on a rule of the ink two lines thick: glaze, size and quantity side by side, then the
+  stock line and the action. On a tablet the bar's fields wrap; on a phone everything stands in one column.
+*/
+[data-layout="story"] .pd-story__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pd-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="story"] .pd-story__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="story"] .pd-story__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pd-t3), 4vw, var(--pd-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="story"] .pd-story__sum {
+  grid-column: 9 / -1;
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="story"] .pd-story__picture {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+[data-layout="story"] .pd-story__text {
+  grid-column: 4 / 10;
+  display: grid;
+  row-gap: var(--lz-space);
+  max-width: var(--lz-measure);
+}
+
+[data-layout="story"] .pd-story__about {
+  margin: 0;
+  font-size: var(--pd-t2);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+[data-layout="story"] .pd-story__p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="story"] .pd-story__included-label {
+  margin-top: var(--lz-space);
+}
+
+[data-layout="story"] .pd-story__bar {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pd-gap);
+  align-items: start;
+  padding-top: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--pd-rule)) solid var(--lz-ink);
+}
+
+[data-layout="story"] .pd-story__glaze {
+  grid-column: 1 / 6;
+}
+
+[data-layout="story"] .pd-story__size {
+  grid-column: 6 / 9;
+}
+
+[data-layout="story"] .pd-story__qty {
+  grid-column: 9 / -1;
+}
+
+[data-layout="story"] .pd-story__go {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="story"] .pd-story__title,
+  [data-layout="story"] .pd-story__sum,
+  [data-layout="story"] .pd-story__text {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="story"] .pd-story__glaze {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="story"] .pd-story__size {
+    grid-column: 1 / 7;
+  }
+
+  [data-layout="story"] .pd-story__qty {
+    grid-column: 7 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="story"] .pd-story__size,
+  [data-layout="story"] .pd-story__qty {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="story"] .pd-story__go > [data-element="button"] {
+    inline-size: 100%;
+  }
+}

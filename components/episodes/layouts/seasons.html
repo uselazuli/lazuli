@@ -1,0 +1,31 @@
+<!-- episodes, by season: the episodes grouped under the season they belong to, newest season first. Each season names itself on the start side with a sentence on what it follows; its episodes stand beside it in order, each with its number, title, guest, length and day in time elements, and a link that plays it. A season with no episode leaves; when there is none at all a line says when the first one comes out. -->
+<section data-piece="episodes" data-layout="seasons" class="eps-sea" aria-labelledby="episodes-seasons-title">
+  <div class="eps-sea__frame">
+    <div class="eps-sea__head">
+      <h2 class="eps-sea__title" id="episodes-seasons-title">{{seasons-title}}</h2>
+      <p class="eps-sea__lede">{{seasons-lede}}</p>
+    </div>
+    <div class="eps-sea__body">
+      <section class="eps-sea__season" aria-labelledby="eps-sea-season-1">
+        <div class="eps-sea__label"><h3 class="eps-sea__season-name" id="eps-sea-season-1">{{season-1}}</h3><p class="eps-sea__season-note">{{season-1-note}}</p></div>
+        <ol class="eps-sea__list" role="list">
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-1-number}}">{{e-1-number}}</data></p><h4 class="eps-sea__name">{{e-1-title}}</h4><p class="eps-sea__guest">{{e-1-guest}}</p><p class="eps-sea__when"><time datetime="{{e-1-duration}}">{{e-1-length}}</time> <time datetime="{{e-1-date}}">{{e-1-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-1-href}}">{{e-1-play}}</a></p></article></li>
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-2-number}}">{{e-2-number}}</data></p><h4 class="eps-sea__name">{{e-2-title}}</h4><p class="eps-sea__guest">{{e-2-guest}}</p><p class="eps-sea__when"><time datetime="{{e-2-duration}}">{{e-2-length}}</time> <time datetime="{{e-2-date}}">{{e-2-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-2-href}}">{{e-2-play}}</a></p></article></li>
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-3-number}}">{{e-3-number}}</data></p><h4 class="eps-sea__name">{{e-3-title}}</h4><p class="eps-sea__guest">{{e-3-guest}}</p><p class="eps-sea__when"><time datetime="{{e-3-duration}}">{{e-3-length}}</time> <time datetime="{{e-3-date}}">{{e-3-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-3-href}}">{{e-3-play}}</a></p></article></li>
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-4-number}}">{{e-4-number}}</data></p><h4 class="eps-sea__name">{{e-4-title}}</h4><p class="eps-sea__guest">{{e-4-guest}}</p><p class="eps-sea__when"><time datetime="{{e-4-duration}}">{{e-4-length}}</time> <time datetime="{{e-4-date}}">{{e-4-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-4-href}}">{{e-4-play}}</a></p></article></li>
+        </ol>
+      </section>
+      <section class="eps-sea__season" aria-labelledby="eps-sea-season-2">
+        <div class="eps-sea__label"><h3 class="eps-sea__season-name" id="eps-sea-season-2">{{season-2}}</h3><p class="eps-sea__season-note">{{season-2-note}}</p></div>
+        <ol class="eps-sea__list" role="list">
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-5-number}}">{{e-5-number}}</data></p><h4 class="eps-sea__name">{{e-5-title}}</h4><p class="eps-sea__guest">{{e-5-guest}}</p><p class="eps-sea__when"><time datetime="{{e-5-duration}}">{{e-5-length}}</time> <time datetime="{{e-5-date}}">{{e-5-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-5-href}}">{{e-5-play}}</a></p></article></li>
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-6-number}}">{{e-6-number}}</data></p><h4 class="eps-sea__name">{{e-6-title}}</h4><p class="eps-sea__guest">{{e-6-guest}}</p><p class="eps-sea__when"><time datetime="{{e-6-duration}}">{{e-6-length}}</time> <time datetime="{{e-6-date}}">{{e-6-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-6-href}}">{{e-6-play}}</a></p></article></li>
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-7-number}}">{{e-7-number}}</data></p><h4 class="eps-sea__name">{{e-7-title}}</h4><p class="eps-sea__guest">{{e-7-guest}}</p><p class="eps-sea__when"><time datetime="{{e-7-duration}}">{{e-7-length}}</time> <time datetime="{{e-7-date}}">{{e-7-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-7-href}}">{{e-7-play}}</a></p></article></li>
+            <li class="eps-sea__item"><article class="eps-sea__episode"><p class="eps-sea__number"><data value="{{e-8-number}}">{{e-8-number}}</data></p><h4 class="eps-sea__name">{{e-8-title}}</h4><p class="eps-sea__guest">{{e-8-guest}}</p><p class="eps-sea__when"><time datetime="{{e-8-duration}}">{{e-8-length}}</time> <time datetime="{{e-8-date}}">{{e-8-day}}</time></p><p class="eps-sea__play"><a data-element="link" data-form="underline" href="{{e-8-href}}">{{e-8-play}}</a></p></article></li>
+        </ol>
+      </section>
+      <p class="eps-sea__empty">{{empty}}</p>
+      <p class="eps-sea__foot"><a data-element="link" data-form="underline" href="{{feed-href}}">{{feed}}</a></p>
+    </div>
+  </div>
+</section>

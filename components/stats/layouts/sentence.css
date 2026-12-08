@@ -1,0 +1,145 @@
+/*
+  stats, in a sentence: the heading is a small title over the left of the band, and the paragraph under it runs
+  at the first step of the scale and a reading measure, under the heading in size, in the text face. Each figure in it is set in the
+  display face at the display weight with the look's numerals, followed by the number of its note, raised and
+  linked. Under the paragraph, on the look's line, the notes: the source of each figure in order, in two columns
+  from a tablet up, then how the figures were counted and the link to the report. On a phone the notes are one
+  column.
+*/
+[data-layout="sentence"] .sts-say__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--sts-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="sentence"] .sts-say__title {
+  grid-column: 1 / 8;
+  max-width: 28ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--sts-t2), 2.6vw, var(--sts-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="sentence"] .sts-say__text {
+  grid-column: 1 / 11;
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--sts-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="sentence"] .sts-say__figure {
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+
+/* The note number is raised by a shift, not by the baseline, so it never opens the line it sits on. */
+[data-layout="sentence"] .sts-say__ref {
+  position: relative;
+  inset-block-start: -0.5em;
+  font-size: 0.45em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+[data-layout="sentence"] .sts-say__ref a {
+  display: inline-block;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  padding-inline: 0.15em;
+  color: var(--lz-ink);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.5rem;
+  text-align: center;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--sts-rule);
+  text-underline-offset: 0.15em;
+}
+
+[data-layout="sentence"] .sts-say__ref a:hover {
+  background-color: var(--lz-surface-1);
+  text-decoration-thickness: calc(3 * var(--sts-rule));
+}
+
+[data-layout="sentence"] .sts-say__ref a:active {
+  background-color: var(--lz-surface-3);
+}
+
+[data-layout="sentence"] .sts-say__ref a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+[data-layout="sentence"] .sts-say__notes {
+  grid-column: 1 / -1;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+  padding-top: var(--lz-space);
+  border-top: var(--sts-rule) solid var(--lz-line);
+}
+
+[data-layout="sentence"] .sts-say__notes-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="sentence"] .sts-say__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sts-gap);
+  row-gap: calc(0.5 * var(--lz-space));
+  max-width: 72rem;
+  margin: 0;
+  padding-inline-start: 1.5em;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="sentence"] .sts-say__list li {
+  padding-inline-start: 0.25em;
+  text-wrap: pretty;
+}
+
+[data-layout="sentence"] .sts-say__list li:target {
+  color: var(--lz-ink);
+  background: var(--lz-surface-1);
+}
+
+[data-layout="sentence"] .sts-say__foot {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="sentence"] .sts-say__foot [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="sentence"] .sts-say__title,
+  [data-layout="sentence"] .sts-say__text {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="sentence"] .sts-say__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,20 @@
+<!-- offer, usage slider: fleet care priced by the bike. The range sets the monthly bill in steps of one bike's rate, so the value it reads aloud and shows is the total ("$108 a month"); the number of bikes that total buys is drawn under the marks from the range's own value, so both are right with no script for the value the page starts with. The rate is said in words beside it and in the range's name. -->
+<section data-piece="offer" class="offer offer--usage" aria-labelledby="offer-usage-title">
+  <div class="offer-usage">
+    <div class="offer-usage__head">
+      <p class="offer-usage__eyebrow">{{usage-eyebrow}}</p>
+      <h2 class="offer-usage__title" id="offer-usage-title">{{usage-headline}}</h2>
+      <p class="offer-usage__rate">{{usage-rate}}</p>
+    </div>
+    <div class="offer-usage__meter" style="--usage-rate: {{usage-rate-amount}}; --usage-unit: ' {{usage-unit}}'">
+      <p class="offer-usage__label">{{usage-total-label}}</p>
+      <div data-element="range" data-form="ticks" data-size="l" data-format="{{usage-format}}" style="--range-min: {{usage-min}}; --range-max: {{usage-max}}; --range-from: {{usage-min}}; --range-to: {{usage-value}}"><div data-part="head"><label data-part="label" for="{{usage-field-id}}">{{usage-label}}</label><output data-part="value" for="{{usage-field-id}}">{{usage-value-text}}</output></div><div data-part="track"><input data-part="input" id="{{usage-field-id}}" type="range" name="{{usage-name}}" min="{{usage-min}}" max="{{usage-max}}" step="{{usage-step}}" value="{{usage-value}}" aria-valuetext="{{usage-value-text}}"></div><ol data-part="ticks" aria-hidden="true"><li style="--i: 0">{{usage-tick-1}}</li><li style="--i: 1">{{usage-tick-2}}</li><li style="--i: 2">{{usage-tick-3}}</li><li style="--i: 3">{{usage-tick-4}}</li><li style="--i: 4">{{usage-tick-5}}</li></ol></div>
+      <a data-element="button" data-form="solid" data-size="l" href="{{usage-action-href}}" data-primary><span data-part="label">{{usage-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      <ul class="offer-usage__covers">
+        <li>{{usage-covers-1}}</li>
+        <li>{{usage-covers-2}}</li>
+        <li>{{usage-covers-3}}</li>
+      </ul>
+    </div>
+  </div>
+</section>

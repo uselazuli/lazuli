@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sticky buying column beside the pictures</title>
+<!-- A product page: the pictures column and, beside it, the buying column, whose box sticks within the band. The
+     box is wrapped alone in its aside, and the aside shares its rows with the pictures, so the box is a part of the
+     page, not a bar over it: its button can be the main action. -->
+<style>
+body{margin:0;background:#fff;font-family:system-ui,sans-serif;color:#222}
+.grid{display:grid;grid-template-columns:3fr 2fr;gap:48px;padding:48px}
+.pic{height:520px;background:#d9d4cc;margin-bottom:24px}
+.box{position:sticky;top:24px}
+h1{margin:0 0 16px;font-size:32px}
+.add{height:56px;padding:0 32px;font-size:18px;color:#fff;background:#0a1f8f;border:0;border-radius:8px}
+</style></head><body>
+<main class="grid">
+  <div class="pics"><div class="pic"></div><div class="pic"></div><div class="pic"></div></div>
+  <aside class="buy"><div class="box"><h1>Oak stool</h1><p>Solid oak, oiled by hand.</p><button class="add">Add to cart</button></div></aside>
+</main>
+</body></html>

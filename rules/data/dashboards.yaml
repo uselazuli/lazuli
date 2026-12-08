@@ -1,0 +1,141 @@
+# Dashboards. Many charts and key numbers on one screen that answer named questions for a named person. These
+# rules are for the moment the dashboard is made; each of its charts also follows charts.yaml. The reviewer judges
+# them from the code and the rendered page, and the first look says what the dashboard shows first.
+
+- id: DD1
+  name: Named questions for a named person, the most important first
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Before laying out panels, write who reads the dashboard and the questions they come to answer, in order of importance. Each panel answers one of those questions, and the panel of the most important question comes first in reading order (top left in a left to right language). A panel that answers no named question is left out.
+  why: >-
+    A dashboard built from the data that happens to exist shows everything with equal weight, and the person has to search it for the answer they came for; one built from their questions puts the answer where the eye starts. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this for dashboards. It extends to a screen of charts what the chart guidance says of one chart: Government Analysis Function (UK), Data visualisation: charts, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (section "What is the message?", opened 2026-11-26) asks to decide the message before choosing the chart.
+  when_to_break: >-
+    A monitoring wall whose every panel matters equally (a status board of servers) may give every panel the same weight, declared with break-a-rule first, and still names the person and the questions.
+  break_effect: >-
+    Nothing is ranked above anything else, at the cost of no starting point for the eye.
+  test: >-
+    The reviewer asks for the named person and questions, matches each panel to a question and checks the reading order; the first look on the rendered page says what it saw first, and the reviewer compares it with the most important question.
+  example: >-
+    A sales manager's dashboard whose first panel answers "are we on target this month?" and whose last answers "which product is slipping?".
+  counterexample: >-
+    A grid of every chart the database can produce, in the order the tables were created.
+
+- id: DD2
+  name: A key number comes with its comparison
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Every key number on a dashboard is shown next to what it is compared with: its target, the previous period, the same period last year, or a benchmark, with the difference written out and its direction named in words or a sign as well as color. A number shown alone is not a key number.
+  why: >-
+    A number alone cannot be judged: the reader cannot tell whether it is good, bad or normal without its comparison, so the dashboard gives data without an answer. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this for key numbers. Related reading: Government Analysis Function (UK), Data visualisation: charts, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (section "Considerations for line charts", "Breaking the y-axis", opened 2026-11-26) shows a chart improved by adding a target line as context.
+  when_to_break: >-
+    A number that has no meaningful comparison yet (the first month of a new product) may stand alone, declared with break-a-rule first, saying when its comparison arrives.
+  break_effect: >-
+    The number is shown as soon as it exists, at the cost of a reading the person cannot judge.
+  test: >-
+    The reviewer lists every key number of the dashboard and checks that each has a comparison and a written difference; a lone number is a finding.
+  example: >-
+    "Revenue this month: R$ 412 mil, target R$ 450 mil, below by R$ 38 mil".
+  counterexample: >-
+    A large "R$ 412 mil" in a tile with a green arrow and nothing to compare it with.
+
+- id: DD3
+  name: The same measure looks the same in every panel
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    A measure keeps one color, one scale and one number format in every panel where it appears, and a category keeps its color across panels. Small multiples share their axes, so their marks can be compared directly; when a panel needs another scale, its axis says so.
+  why: >-
+    Readers carry what they learned in one panel to the next: a color that changes meaning, or two panels with different scales side by side, make them compare things that are not comparable.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (section "Considerations for line charts", "Alternative example: small multiples", opened 2026-11-26): in small multiple charts it is essential for all the y-axes to have the same scale to avoid misunderstandings. That the same holds for color, scale and number format across the panels of a dashboard is our claim.
+  when_to_break: >-
+    Small multiples whose values differ so much that a shared axis flattens all but one may use free axes, declared with break-a-rule first, with each axis labelled and the difference stated above them.
+  break_effect: >-
+    The shape of every series shows, at the cost of comparisons across panels that the reader must not make.
+  test: >-
+    The reviewer lists the measures and categories that appear in more than one panel and compares their color, scale and format in the code; the reviewer also checks that small multiples share their axes.
+  example: >-
+    Six regional line charts with the same value axis, each region in the same color it has on the map panel.
+  counterexample: >-
+    A dashboard where revenue is blue in one panel and orange in the next, in thousands in one and in millions in the other.
+
+- id: DD4
+  name: Nothing decorates the data
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Draw only what carries a value: no 3D shapes, no shadows, no textures, no ornamental gauges or dials, no shaded backgrounds or boxes around panels and legends that separate nothing, no thick or dark gridlines. Brand and personality go in the frame of the dashboard (type, the color of the highlight), never into the marks.
+  why: >-
+    Decoration competes with the data for the eye and, in 3D or in gauges, distorts the lengths and angles the reader compares.
+  origin: source
+  source: >-
+    Government Analysis Function (UK), Data visualisation: charts, publication date 19 May 2022, https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ (section "Formatting charts", "Keep it simple", opened 2026-11-26): avoid shaded backgrounds, unnecessary borders, boxes around legends and other content, patterns, textures and shadows, 3D shapes, unnecessary data markers on line charts, thick or dark gridlines. That ornamental gauges and dials belong to the same list is our claim.
+  when_to_break: >-
+    A single gauge for a value with a fixed, known range (a fuel level on a vehicle screen) may stay, declared with break-a-rule first, when its range and current value are written as text too.
+  break_effect: >-
+    A familiar picture of the range, at the cost of space and a slower reading than a bar.
+  test: >-
+    The reviewer lists the visual effects in each panel's code (3D, shadows, gradients on marks, gauges, boxes, dark gridlines) and names the value each carries; an effect that carries none is a finding.
+  example: >-
+    Flat bars on a white panel with light grey gridlines, the brand showing only in the title type and the highlight color.
+  counterexample: >-
+    A 3D pie with a drop shadow next to three chrome speedometer gauges.
+
+- id: DD5
+  name: Every panel has its empty, loading and error states
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    Design each panel's states as well as its full one, with `lazuli-ui-states-and-system`: loading (the panel's frame stays in place), empty (says why there is no data and what makes it appear), error (says what failed and what the person can do), and partial or stale data (says the time of the last update). A panel never shows a blank chart or an axis with nothing on it as if it were data.
+  why: >-
+    Real data is late, missing or wrong often; a panel with no designed state shows a blank or a zero line that the person reads as a real value, and a layout that jumps while panels load loses their place. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this for dashboard panels. The states themselves are the component states of the ui area, designed with the skill named in the rule.
+  when_to_break: >-
+    A panel fed by a value that is always present (a clock) may skip the empty state, declared with break-a-rule first; the error state stays.
+  break_effect: >-
+    Less to design, at the cost of an undefined screen if the value ever goes missing.
+  test: >-
+    The reviewer finds the loading, empty, error and stale states of each panel in the code and checks what each says; a panel with only its full state is a finding.
+  example: >-
+    A revenue panel that, with no sales yet, says "No sales yet this month. Sales appear here within an hour of the first order."
+  counterexample: >-
+    A chart that renders an empty axis with a flat line on the zero mark when the request fails.
+
+- id: DD6
+  name: At the smallest width the panels stack in their order
+  area: data
+  moment: create
+  skill: lazuli-data-charts-and-dashboards
+  rule: >-
+    At the smallest width the dashboard runs at, the panels stack in one column in the order of DD1, the most important first, and each chart keeps its labels readable (DC8) instead of shrinking to fit; a chart too wide to read becomes a simpler form, a table, or scrolls inside its own box with its labels in view.
+  why: >-
+    A grid shrunk to a phone keeps every panel and loses every label; stacking keeps the order of the questions, so the first screen still answers the most important one. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-26 states this for dashboards. It applies to a dashboard the order of DD1 and the label rule of DC8.
+  when_to_break: >-
+    A dashboard that never runs below a desktop width (an internal wall screen) may skip the stacked layout, declared with break-a-rule first, saying the widths it supports.
+  break_effect: >-
+    One layout to design, at the cost of anyone who opens it on a phone.
+  test: >-
+    The reviewer renders the dashboard at the smallest width and checks the order of the panels against DD1; the first look at that width says what it saw first and whether the labels can be read.
+  example: >-
+    On a phone, the "are we on target?" panel fills the first screen, and the regional charts follow one per row with the same label size.
+  counterexample: >-
+    A four column grid scaled down whole to a phone, with every chart the size of a stamp.

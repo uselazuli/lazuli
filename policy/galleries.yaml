@@ -1,0 +1,44 @@
+# What the kit knows about each design gallery, read by the references procedure. The kit never crawls a gallery.
+# automated: allowed | listing-only | forbidden | unknown, for an agent reading the gallery with its own web tools.
+# allowed: the agent may read a gallery page that robots.txt allows. listing-only: the agent reads only a page the
+# person opened and pasted, never a search or a list. forbidden or unknown: the agent writes the search the person
+# can run (gallery, words, filters taken from the goal) and asks for the links of the sites they like.
+# What gets measured is always the original site a gallery points to, never the gallery's page or screenshot.
+# A fact carries the page it was read on and the date; what was not read stays "to verify".
+galleries:
+  awwwards:
+    name: Awwwards
+    site: https://www.awwwards.com/
+    automated: forbidden
+    robots:
+      source: https://www.awwwards.com/robots.txt
+      read: 2026-12-01
+      says: "For all agents, the websites listing, website and article search, inspiration search, directory search, the gallery and the elements section are disallowed. No rule names an AI agent."
+    terms:
+      source: https://www.awwwards.com/terms
+      read: 2026-12-01
+      says: "Reproduction without authorization is prohibited and its content may not be used commercially without authorization; featured sites remain the property of their creators. Automated access is not mentioned."
+  land-book:
+    name: Land-book
+    site: https://land-book.com/
+    automated: listing-only
+    robots:
+      source: https://land-book.com/robots.txt
+      read: 2026-12-01
+      says: "One group for all agents, AI assistants named in it: URLs with search, sort, filter, view, limit or pagination parameters are disallowed, along with account and admin pages; content pages are allowed."
+    terms:
+      source: https://land-book.com/terms
+      read: to verify
+      says: "The page refused the request when it was opened on 2026-12-01; its terms are to verify. Its llms.txt (https://land-book.com/llms.txt, read 2026-12-01) asks that a reference link the entry page and credit the designer named there."
+  godly:
+    name: Godly
+    site: https://godly.website/
+    automated: forbidden
+    robots:
+      source: https://godly.website/robots.txt
+      read: 2026-12-01
+      says: "All paths allowed for generic agents with the signal search=yes, ai-train=no, use=reference; 32 named AI crawlers, ClaudeBot and anthropic-ai among them, are disallowed from the whole site."
+    terms:
+      source: to verify
+      read: to verify
+      says: "Not opened: the named AI crawlers are blocked from the whole site, so no agent reads Godly. The person searches it and pastes the links."

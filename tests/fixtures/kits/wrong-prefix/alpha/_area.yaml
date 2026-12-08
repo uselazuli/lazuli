@@ -1,0 +1,7 @@
+area: alpha
+title: Alpha
+summary: Fixture area alpha.
+order: 10
+prefixes: [AA]
+skills:
+  - fixture-skill

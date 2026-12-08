@@ -1,0 +1,21 @@
+<!-- integrations, flow: what moves between the clinic's book and each tool, drawn as lines from one source. The book stands once at the head of the rows with its mark; each row is a line out of it: what moves along it and when, in words that also say the way it goes, then the tool at its end with its mark and its name, and what it does in a line. The action opens the setup. -->
+<section data-piece="integrations" data-layout="flow" class="intg-flow" aria-labelledby="integrations-flow-title">
+  <div class="intg-flow__frame">
+    <div class="intg-flow__head">
+      <h2 class="intg-flow__title" id="integrations-flow-title">{{flow-title}}</h2>
+      <p class="intg-flow__lede">{{flow-lede}}</p>
+      <p class="intg-flow__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </div>
+    <div class="intg-flow__map">
+      <p class="intg-flow__source"><span data-element="logo-tile" data-form="mark" data-size="m" aria-hidden="true" style="--logo: url(&quot;{{brand-mark}}&quot;)"><span data-part="logo"></span><span data-part="name">{{brand}}</span></span><span class="intg-flow__brand">{{brand}}</span></p>
+      <ul class="intg-flow__list" role="list">
+      <li class="intg-flow__item" data-way="{{partner-1-way}}"><p class="intg-flow__moves">{{partner-1-moves}}</p><p class="intg-flow__to"><span data-element="logo-tile" data-form="mark" data-size="s" aria-hidden="true" style="--logo: url(&quot;{{partner-1-mark}}&quot;)"><span data-part="logo"></span><span data-part="name">{{partner-1}}</span></span><span class="intg-flow__name">{{partner-1}}</span></p><p class="intg-flow__does">{{partner-1-does}}</p></li>
+      <li class="intg-flow__item" data-way="{{partner-2-way}}"><p class="intg-flow__moves">{{partner-2-moves}}</p><p class="intg-flow__to"><span data-element="logo-tile" data-form="mark" data-size="s" aria-hidden="true" style="--logo: url(&quot;{{partner-2-mark}}&quot;)"><span data-part="logo"></span><span data-part="name">{{partner-2}}</span></span><span class="intg-flow__name">{{partner-2}}</span></p><p class="intg-flow__does">{{partner-2-does}}</p></li>
+      <li class="intg-flow__item" data-way="{{partner-3-way}}"><p class="intg-flow__moves">{{partner-3-moves}}</p><p class="intg-flow__to"><span data-element="logo-tile" data-form="mark" data-size="s" aria-hidden="true" style="--logo: url(&quot;{{partner-3-mark}}&quot;)"><span data-part="logo"></span><span data-part="name">{{partner-3}}</span></span><span class="intg-flow__name">{{partner-3}}</span></p><p class="intg-flow__does">{{partner-3-does}}</p></li>
+      <li class="intg-flow__item" data-way="{{partner-4-way}}"><p class="intg-flow__moves">{{partner-4-moves}}</p><p class="intg-flow__to"><span data-element="logo-tile" data-form="mark" data-size="s" aria-hidden="true" style="--logo: url(&quot;{{partner-4-mark}}&quot;)"><span data-part="logo"></span><span data-part="name">{{partner-4}}</span></span><span class="intg-flow__name">{{partner-4}}</span></p><p class="intg-flow__does">{{partner-4-does}}</p></li>
+      <li class="intg-flow__item" data-way="{{partner-6-way}}"><p class="intg-flow__moves">{{partner-6-moves}}</p><p class="intg-flow__to"><span data-element="logo-tile" data-form="mark" data-size="s" aria-hidden="true" style="--logo: url(&quot;{{partner-6-mark}}&quot;)"><span data-part="logo"></span><span data-part="name">{{partner-6}}</span></span><span class="intg-flow__name">{{partner-6}}</span></p><p class="intg-flow__does">{{partner-6-does}}</p></li>
+      <li class="intg-flow__item" data-way="{{partner-7-way}}"><p class="intg-flow__moves">{{partner-7-moves}}</p><p class="intg-flow__to"><span data-element="logo-tile" data-form="mark" data-size="s" aria-hidden="true" style="--logo: url(&quot;{{partner-7-mark}}&quot;)"><span data-part="logo"></span><span data-part="name">{{partner-7}}</span></span><span class="intg-flow__name">{{partner-7}}</span></p><p class="intg-flow__does">{{partner-7-does}}</p></li>
+      </ul>
+    </div>
+  </div>
+</section>

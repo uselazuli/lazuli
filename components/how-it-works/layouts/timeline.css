@@ -1,0 +1,153 @@
+/*
+  how-it-works, timeline: the heading across eight columns with the lede, the action and the price beside it, then the
+  steps hung on the timeline item's spine, one under another so the spines join into one line of time. Here the
+  time leads each step: it is set in the display face a step above the step's words, beside the tick that marks it
+  on the spine. The first step is where the person starts (the current tick, in the action color); the steps after
+  it are still to come, on the dashed spine. The stretch before the last step is held open by its note, so the ten
+  days at the bench read as a length of the line. The whole time door to door sits at the foot of the spine on the
+  right, level with the last step. On a phone everything runs in one column.
+*/
+[data-layout="timeline"] .hiw-line__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--hiw-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(4 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="timeline"] .hiw-line__title {
+  grid-column: 1 / 9;
+  max-width: 18ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--hiw-t2), 2.6vw, var(--hiw-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="timeline"] .hiw-line__intro {
+  grid-column: 9 / -1;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="timeline"] .hiw-line__lede,
+[data-layout="timeline"] .hiw-line__price {
+  max-width: 100%;
+  margin: 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="timeline"] .hiw-line__price {
+  color: var(--hiw-quiet);
+  font-size: 0.9375rem;
+}
+
+/* The action fills its column, up to 32rem; the headline stays at full ink and weight beside it. */
+[data-layout="timeline"] .hiw-line__act {
+  justify-self: stretch;
+  max-width: min(100%, 32rem);
+  margin: 0;
+}
+
+[data-layout="timeline"] .hiw-line__act > [data-element="button"] {
+  inline-size: 100%;
+}
+
+[data-layout="timeline"] .hiw-line__steps {
+  grid-column: 2 / 9;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="timeline"] .hiw-line__step > [data-element="timeline-item"] {
+  inline-size: 100%;
+  max-inline-size: calc(var(--lz-measure) + var(--tl-gutter));
+  padding-block-end: calc(2 * var(--lz-space));
+}
+
+/* The time leads the step, in the display face, and the tick sits level with it. */
+[data-layout="timeline"] [data-element="timeline-item"] > [data-part="when"] {
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--hiw-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-transform: none;
+}
+
+[data-layout="timeline"] [data-element="timeline-item"]::after {
+  inset-block-start: calc(var(--hiw-t2) * 0.55 - var(--tl-tick-h) / 2);
+}
+
+[data-layout="timeline"] [data-element="timeline-item"] > [data-part="title"] {
+  margin-block-start: calc(0.25 * var(--lz-space));
+  font-size: 1.125em;
+}
+
+[data-layout="timeline"] .hiw-line__get {
+  max-width: var(--lz-measure);
+  margin-block-start: calc(0.5 * var(--lz-space));
+  font-size: 0.9375em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-layout="timeline"] .hiw-line__get-label {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+/* The wait at the bench: a stretch of the spine held open under the step before it. */
+[data-layout="timeline"] .hiw-line__step:has(.hiw-line__wait) > [data-element="timeline-item"] {
+  padding-block-end: clamp(calc(3 * var(--lz-space)), 8vw, calc(6 * var(--lz-space)));
+}
+
+[data-layout="timeline"] .hiw-line__wait {
+  max-width: 34ch;
+  margin-block-start: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  color: var(--hiw-quiet);
+  font-size: 0.9375em;
+  font-style: italic;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-layout="timeline"] .hiw-line__total {
+  grid-column: 9 / -1;
+  align-self: end;
+  margin: 0;
+  padding-block-start: var(--lz-space);
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: var(--hiw-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="timeline"] .hiw-line__title,
+  [data-layout="timeline"] .hiw-line__intro,
+  [data-layout="timeline"] .hiw-line__steps,
+  [data-layout="timeline"] .hiw-line__total {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="timeline"] .hiw-line__total {
+    max-width: 24ch;
+  }
+}

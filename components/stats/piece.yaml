@@ -1,0 +1,37 @@
+id: stats
+name: Stats
+effect: The visitor reads each figure as a fact about the brand they can check, knowing what it counts, over what time and where it comes from.
+hypothesis: CH21
+rules: [AP5, RV2, TR1, CR12, CR13]
+tokens: [action, border-w, case-label, control-h, font-display, font-text, ink, line, measure, numerals, paper, scale, space, surface-1, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, lead-value, lead-figure, lead-what, source-label, lead-source, stat-1-what, stat-1-value, stat-1-figure, stat-1-source, stat-2-what, stat-2-value, stat-2-figure, stat-2-source, stat-3-what, stat-3-value, stat-3-figure, stat-3-source, method, report-href, report]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a stats rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a stats rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column (350 px) holds 49.4 characters, and on the Portuguese page the line on how the figures were counted wraps ragged to 44.3 characters per line over 4 lines, its last line left out, under the 45-character floor; at 768 and 1440 it keeps to 45 to 90" }
+    - { rule: UR2, reason: "UR2 is not a stats rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a stats rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Lead figure and list
+    elements: [link]
+    variants: []
+  - id: sentence
+    name: In a sentence
+    elements: [link]
+    variants: []
+  - id: year-table
+    name: Year on year
+    elements: [table, link]
+    variants: []
+  - id: trend
+    name: The run of the year
+    elements: [sparkline, link]
+    variants: []
+  - id: one-number
+    name: One number
+    elements: [link]
+    variants: []

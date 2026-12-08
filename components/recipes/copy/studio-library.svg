@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Drawing of the old bank building with the library's new name in large letters over its door and a reading-room sign beside it</title>
+<rect width="1200" height="800" fill="#dfe8ee"/>
+<rect y="660" width="1200" height="140" fill="#b9b4aa"/>
+<path d="M200 220 L600 80 L1000 220 Z" fill="#c9bfae"/>
+<rect x="200" y="220" width="800" height="440" fill="#e4dccd"/>
+<g fill="#cfc4b1"><rect x="250" y="320" width="50" height="340"/><rect x="400" y="320" width="50" height="340"/><rect x="750" y="320" width="50" height="340"/><rect x="900" y="320" width="50" height="340"/></g>
+<rect x="250" y="236" width="700" height="64" fill="#1f3b4d"/>
+<g fill="#f3e2a8"><rect x="290" y="252" width="40" height="32"/><rect x="346" y="252" width="40" height="32"/><rect x="402" y="252" width="40" height="32"/><rect x="458" y="252" width="40" height="32"/><rect x="514" y="252" width="40" height="32"/><rect x="570" y="252" width="40" height="32"/><rect x="626" y="252" width="40" height="32"/></g>
+<path d="M520 660 V460 Q520 400 600 400 Q680 400 680 460 V660 Z" fill="#5a3f2e"/>
+<rect x="830" y="400" width="140" height="90" fill="#e0a73a"/><rect x="850" y="424" width="100" height="16" fill="#1f3b4d"/><rect x="850" y="452" width="70" height="16" fill="#1f3b4d"/>
+<g fill="#9fb0bb"><rect x="320" y="400" width="60" height="120"/><rect x="820" y="520" width="60" height="100"/></g>
+</svg>

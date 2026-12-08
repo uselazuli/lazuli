@@ -1,0 +1,12 @@
+<!-- hero, product in use: the product's own screen, flat and facing the reader, rises from the foot of the view on the right and runs past it; the copy stands in the open space at the top left. -->
+<section data-piece="hero" class="hero hero--product-in-use" aria-labelledby="hero-title">
+  <div class="hero-product">
+    <div class="hero-product__copy">
+      <p class="hero__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero-product__title" id="hero-title">{{headline}}</h1>
+      <p class="hero-product__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+    <figure data-element="device-frame" data-form="browser" class="hero-product__screen"><div data-part="bar"><span data-part="marks" aria-hidden="true"><span data-part="mark"></span><span data-part="mark"></span><span data-part="mark"></span></span><span data-part="address">{{screen-address}}</span></div><div data-part="screen"><img src="{{screen-src}}" alt="{{screen-alt}}" width="1440" height="900" decoding="async"></div></figure>
+  </div>
+</section>

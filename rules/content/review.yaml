@@ -1,0 +1,378 @@
+# Measured content checks. check-design reads the page at rest for button names and error messages (CR1 to
+# CR4), compares names and spellings across screens when it gets two or more (CR5, CR6), and loads a
+# script-free copy of the page in fresh case pages with longer, Portuguese, empty, single and hundreds of items
+# (CR7 to CR11), reporting only what each case adds. CR1 to CR11 are hypotheses with their own ids in
+# HYPOTHESES.md and give a hint, never a verdict. CR12 and CR13 have no measure: the reviewer judges them in words. The
+# post-edit hook leaves this area out: run check-design --area content after writing copy.
+
+- id: CR1
+  name: Buttons name an outcome
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that no button is named only by a word that names no outcome, such as "Submit", "OK" or "Enviar" (CW1). Links are also read by AU2.
+  why: >-
+    A button named only by a generic word makes the person read the screen around it to know what pressing it does. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim, a hint only (H1): the phrase list is rule data, written before any page was read; the H1 row says how and lists what was observed afterwards, which is not evidence.
+  measure: content.generic-labels
+  threshold:
+    phrases: [submit, send, ok, okay, go, click, click here, button, enviar, submeter, ir, clique, clique aqui, botão]
+  when_to_break: >-
+    A word that is the outcome in this product ("Send" in a mail app), declared with break-a-rule first.
+  break_effect: >-
+    A shorter label where the outcome is plain from the screen, at the cost of meaning when the control is read alone.
+  test: >-
+    check-design reads every button the composition walk keeps (a link painted as a button counts, input buttons too) by its accessible name. Hint when a whole name, normalized, is one of the phrases, naming each one; pass when none is; nothing when the page shows no button. A name that holds a generic word next to an outcome is not listed, and meaning is not judged.
+  example: >-
+    "Send message" and "Book a first visit".
+  counterexample: >-
+    "Submit" under a booking form and "OK" closing a payment.
+
+- id: CR2
+  name: Button labels stay short
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that no button name uses more words than the cutoff of H2 (CW3).
+  why: >-
+    A long button name is read slowly and wraps in narrow layouts; the words that carry the meaning get lost among the rest. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Our claim: the cutoff is the round starting value of H2, set before any page was measured; the H2 row says how and lists what was observed afterwards, which is not evidence.
+  measure: content.label-length
+  threshold: { maxWords: 5 }
+  when_to_break: >-
+    A label that needs more words to be exact (a payment that cannot be undone), declared with break-a-rule first.
+  break_effect: >-
+    The label carries the whole consequence, at the cost of a slower scan.
+  test: >-
+    check-design counts the words of every button's accessible name (a word keeps an inner hyphen, period or apostrophe, so "e-mail" is one word). Hint when one uses more words than the cutoff, naming each with its count; pass when every one is within it; nothing when the page shows no button. Portuguese needs more words than English for the same label, and a short name that says nothing passes here (CR1 reads that).
+  example: >-
+    "Download the report".
+  counterexample: >-
+    "Create my free account now today please".
+
+- id: CR3
+  name: One capitalization style
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that the buttons of a page share one capitalization style (CW5).
+  why: >-
+    Mixed styles make controls look as if they came from different products. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Our claim, a hint only (H3): no number is used as a cutoff; the H3 row says how a style is read.
+  measure: content.label-case
+  when_to_break: >-
+    A single control in capitals as part of the brand, declared with break-a-rule first.
+  break_effect: >-
+    One control stands apart on purpose, at the cost of reading as louder than the rest.
+  test: >-
+    check-design reads each button's style from its text-transform, else from its source text (uppercase, lowercase, title or sentence; a name of one word has none). Hint when the buttons mix styles, listing each style in order of first appearance; pass when every button with a readable style shares one; nothing when fewer than two have a style. A proper noun in a sentence-case label reads as title case, and a brand name in capitals reads as uppercase.
+  example: >-
+    "Book a visit", "See plans" and "Contact us".
+  counterexample: >-
+    "Book A Visit" beside "See plans" and "SAVE DRAFT".
+
+- id: CR4
+  name: Error messages carry their parts
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that no visible error message is a generic phrase or a code alone, and that each one tied to a field names that field (CW4). Where the message sits and how it is tied are XM5 and XR5.
+  why: >-
+    A message that only says something failed leaves the person to find the field and guess the fix. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    Our claim, a hint only (H4): the phrase list is rule data, written before any page was read; the H4 row says what counts as naming the field and lists what was observed afterwards, which is not evidence.
+  measure: content.errors
+  threshold:
+    phrases: [error, invalid, invalid value, invalid input, something went wrong, an error occurred, oops, try again, erro, inválido, invalido, valor inválido, campo inválido, algo deu errado, ocorreu um erro, tente novamente, ops]
+  when_to_break: >-
+    A message that cannot say more without exposing data (a failed sign in), declared with break-a-rule first.
+  break_effect: >-
+    The account stays private, at the cost of a less specific message.
+  test: >-
+    check-design reads the messages shown on this render: the error text tied to each invalid field and each visible alert. Hint when one is a phrase of the list, a code alone (no lowercase letter and a digit) or a field message that does not name its field, with the reasons; pass when none is; nothing when no message is shown, with a note to stage an error state. The CLI never submits a form, so only messages already on the page are read; the fix part is read by the reviewer; text the composition walk does not keep is not read.
+  example: >-
+    "Enter your full name as it appears on your ID" under the name field.
+  counterexample: >-
+    "Invalid" under the name field and "ERR_422" as an alert.
+
+- id: CR5
+  name: One destination, one name
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that each destination linked from navigation keeps one name across the screens checked (CW2).
+  why: >-
+    A page with two names in navigation reads as two pages. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H5
+  source: >-
+    Our claim, a hint only (H5): no number is used as a cutoff; the H5 row says what one destination is and lists what was observed afterwards, which is not evidence.
+  measure: terms.same-target
+  when_to_break: >-
+    A name that changes on purpose with the person's progress, declared with break-a-rule first.
+  break_effect: >-
+    The name follows the state of the thing, at the cost of one more name to learn.
+  test: >-
+    This rule runs only when check-design gets two or more screens (--site or several targets). check-design reads the links in navigation regions of every screen; one name inside another is the same name, and a link named only by an image or an aria-label is not a name. Hint when one destination carries two names, naming the destination and the screens; pass when every destination linked more than once keeps one; nothing when no destination is linked more than once.
+  example: >-
+    "Plans" in the header of every screen and in the footer.
+  counterexample: >-
+    "Plans" in the header and "Pricing" in the footer, both to the same page.
+
+- id: CR6
+  name: One term, one spelling
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that no term is written two ways across the screens checked, such as "E-mail" and "Email" or "Log in" and "Login" (CW2).
+  why: >-
+    One term written two ways makes the person wonder whether it is two things. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H6
+  source: >-
+    Our claim, a hint only (H6): no number is used as a cutoff; the H6 row says how spellings are compared and lists what was observed afterwards, which is not evidence.
+  measure: terms.spelling
+  when_to_break: >-
+    A spelling fixed by a brand or a quoted name, declared with break-a-rule first.
+  break_effect: >-
+    The brand keeps its own spelling, at the cost of a second form on the screen.
+  test: >-
+    This rule runs only when check-design gets two or more screens (--site or several targets). check-design compares the words and adjacent word pairs of every screen with separators removed and accents and apostrophes kept, so "você" and "voce" stay apart and numbers never form a term. Hint when a term is written two ways, listing the forms; pass when none is.
+  example: >-
+    "E-mail" on the sign up form and on the contact page.
+  counterexample: >-
+    "E-mail" on the sign up form and "Email" on the contact page.
+
+- id: CR7
+  name: Text that grows does not break the layout
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that the page keeps working when every text grows by the factor of H7, as when the language changes (CW7).
+  why: >-
+    Text laid out to fit in one language breaks when a translation arrives longer. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H7
+  source: >-
+    Our claim: the factor is the round starting value of H7, set before any page was measured; the H7 row says how and lists what was observed afterwards, which is not evidence.
+  measure: extreme.growth
+  threshold: { growth: 1.3 }
+  declared_by: [UC1]
+  when_to_break: >-
+    A page that will never be translated and whose text is fixed by the product, declared with break-a-rule first.
+  break_effect: >-
+    Tighter boxes where the text cannot change, at the cost of a fix if it ever does.
+  test: >-
+    The cases run on a script-free copy of the page and report only what the case adds: at each width check-design loads the copy untouched and with every visible text grown, and compares them. Hint when the grown copy adds a sideways scroll, a text that spills out of its box, a text cut or cut away, or a pair of texts that overlap, naming each; pass when it adds none; nothing when the case did not run. Text the composition walk does not keep (a box under a clipping parent that is not its containing block, content below an app shell's scroll area) is never tested; inline elements moved by position relative or negative margins inside one block are never compared for overlap; text hidden from assistive technology (aria-hidden) is never changed, and is read only for the UC1 count at rest; for overlap, each line box is clamped to its computed line-height, so texts of two blocks that touch only through tight leading are not reported; overlap is read only where a box paints the text: a line that runs past the edge of a box with hidden, clip or scroll overflow up its containing blocks is compared only inside that edge; a visible layer behind the text can form overlap pairs when the text grows over it. What the case adds is grouped by element, one line each, marked (bleeds at rest) when its box already crossed the left or right edge of the viewport in the untouched copy, on a page that does not scroll sideways at rest (the gate of the layout bleeds); a page whose html or body hides horizontal overflow does not scroll, so there the case says how much further text runs past the clipped right edge instead of a sideways scroll; for either, the texts past the right edge that were not past it at rest, or run further past it, are named. With UC1 followed or broken for the piece, the hint becomes declared only when every element that breaks already bleeds at rest and a sideways scroll or text past the clipped right edge is named by one of them; otherwise it stays a hint and names the elements that do not bleed at rest; on a page where no text crosses the edge at rest, or that scrolls sideways at rest, the hint says the move is not on that page at that width.
+  example: >-
+    Buttons that wrap a longer label onto two lines and keep all of it.
+  counterexample: >-
+    A tab bar that cuts a longer tab name in a box sized for the English one.
+
+- id: CR8
+  name: Long Portuguese text breaks nothing
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that the page keeps working with long Portuguese text in every label, heading and paragraph, one very long word included (CW7).
+  why: >-
+    Real names, headings and descriptions arrive longer than the sample, and Portuguese takes more room than English. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H8
+  source: >-
+    Our claim, a hint only (H8): no number is used as a cutoff; the three samples were written before any page was measured, and the H8 row lists what was observed afterwards, which is not evidence.
+  measure: extreme.long-text
+  declared_by: [UC1]
+  when_to_break: >-
+    A page whose text is fixed and never arrives from content, declared with break-a-rule first.
+  break_effect: >-
+    Boxes sized to the fixed text, at the cost of a fix if the text ever changes.
+  test: >-
+    The cases run on a script-free copy of the page and report only what the case adds: at each width check-design loads the copy untouched and with the long samples in labels, headings and the other text, and compares them. Hint when the case adds a sideways scroll, a spill, a cut, a text cut away or an overlap, naming each; pass when it adds none; nothing when the case did not run. Inputs, placeholders and text drawn in images, canvas or SVG are not filled; text the composition walk does not keep (a box under a clipping parent that is not its containing block, content below an app shell's scroll area) is never tested; inline elements moved by position relative or negative margins inside one block are never compared for overlap; text hidden from assistive technology (aria-hidden) is never changed, and is read only for the UC1 count at rest; for overlap, each line box is clamped to its computed line-height, so texts of two blocks that touch only through tight leading are not reported; overlap is read only where a box paints the text: a line that runs past the edge of a box with hidden, clip or scroll overflow up its containing blocks is compared only inside that edge; a visible layer behind the text can form overlap pairs when the text grows over it; absolutely positioned labels that receive long text overlap every neighbour they reach, and those pairs are true by definition; text in a fixed or sticky box can form pairs with the text that moves under it. What the case adds is grouped by element, one line each, marked (bleeds at rest) when its box already crossed the left or right edge of the viewport in the untouched copy, on a page that does not scroll sideways at rest (the gate of the layout bleeds); a page whose html or body hides horizontal overflow does not scroll, so there the case says how much further text runs past the clipped right edge instead of a sideways scroll; for either, the texts past the right edge that were not past it at rest, or run further past it, are named. With UC1 followed or broken for the piece, the hint becomes declared only when every element that breaks already bleeds at rest and a sideways scroll or text past the clipped right edge is named by one of them; otherwise it stays a hint and names the elements that do not bleed at rest; on a page where no text crosses the edge at rest, or that scrolls sideways at rest, the hint says the move is not on that page at that width.
+  example: >-
+    A card whose title wraps "Informações completas sobre atendimento" and pushes the link below it down.
+  counterexample: >-
+    A card with a fixed height that cuts its description and hides its "See details" link.
+
+- id: CR9
+  name: An empty list breaks nothing
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that the page keeps working when every list is emptied (CW8).
+  why: >-
+    The first real account has no items, and a layout that leans on the list collapses without it. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H9
+  source: >-
+    Our claim, a hint only (H9): no number is used as a cutoff; how lists are found was fixed before any page was measured, and the H9 row lists what was observed afterwards, which is not evidence.
+  measure: extreme.empty
+  when_to_break: >-
+    A list whose length is fixed by the product, declared with break-a-rule first.
+  break_effect: >-
+    No empty case to design, since it cannot happen.
+  test: >-
+    The cases run on a script-free copy of the page and report only what the case adds: at each width check-design loads the copy untouched and with every list emptied, and compares them. Hint when the case adds a break, naming each; pass when it adds none; nothing when no list was found or the case did not run, with a note. What the empty list says to the person is read by the reviewer (CW8): a list rendered by script shows no empty state in the copy. A slow page may leave the list cases unchecked, with a note; text the composition walk does not keep (a box under a clipping parent that is not its containing block, content below an app shell's scroll area) is never tested; inline elements moved by position relative or negative margins inside one block are never compared for overlap; text hidden from assistive technology (aria-hidden) is neither changed nor read; for overlap, each line box is clamped to its computed line-height, so texts of two blocks that touch only through tight leading are not reported; overlap is read only where a box paints the text: a line that runs past the edge of a box with hidden, clip or scroll overflow up its containing blocks is compared only inside that edge; a visible layer behind the text can form overlap pairs; list items are block-level: a child whose computed display is inline, inline-block, inline-flex or inline-grid is never an item, so the inline word or letter spans of a heading are never a list (a flex or grid heading's word spans are blockified and can still be read as a list) and an inline chip row is not tested with many items.
+  example: >-
+    A results section that keeps its heading and footer in place with no item under it.
+  counterexample: >-
+    A footer that rides up over the heading when the grid above it is empty.
+
+- id: CR10
+  name: One item breaks nothing
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that the page keeps working when every list holds one item (CW8).
+  why: >-
+    A layout made for a full row can stretch or misplace a single item. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H9
+  source: >-
+    Our claim, a hint only (H9): no number is used as a cutoff; how lists are found was fixed before any page was measured, and the H9 row lists what was observed afterwards, which is not evidence.
+  measure: extreme.one
+  when_to_break: >-
+    A list that always holds several items, declared with break-a-rule first.
+  break_effect: >-
+    No single-item case to design, since it cannot happen.
+  test: >-
+    The cases run on a script-free copy of the page and report only what the case adds: at each width check-design loads the copy untouched and with one item in every list, and compares them. Hint when the case adds a break, naming each; pass when it adds none; nothing when no list was found or the case did not run, with a note. Whether one item looks broken is also judged by the reviewer (CW8). A slow page may leave the list cases unchecked, with a note; text the composition walk does not keep (a box under a clipping parent that is not its containing block, content below an app shell's scroll area) is never tested; inline elements moved by position relative or negative margins inside one block are never compared for overlap; text hidden from assistive technology (aria-hidden) is neither changed nor read; for overlap, each line box is clamped to its computed line-height, so texts of two blocks that touch only through tight leading are not reported; overlap is read only where a box paints the text: a line that runs past the edge of a box with hidden, clip or scroll overflow up its containing blocks is compared only inside that edge; a visible layer behind the text can form overlap pairs; list items are block-level: a child whose computed display is inline, inline-block, inline-flex or inline-grid is never an item, so the inline word or letter spans of a heading are never a list (a flex or grid heading's word spans are blockified and can still be read as a list) and an inline chip row is not tested with many items.
+  example: >-
+    A single card that keeps its width in the grid.
+  counterexample: >-
+    A single card stretched across the whole row with its text running past the image.
+
+- id: CR11
+  name: Hundreds of items break nothing
+  area: content
+  moment: review
+  skill: lazuli-content-interface-writing
+  rule: >-
+    Check that the page keeps working when every list holds hundreds of items (CW8).
+  why: >-
+    The busiest account has hundreds of items, and a box sized for a handful cuts them or pushes the page sideways. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H9
+  source: >-
+    Our claim, a hint only (H9): no number is used as a cutoff; the size of the case is a definition fixed before any page was measured, and the H9 row lists what was observed afterwards, which is not evidence.
+  measure: extreme.many
+  when_to_break: >-
+    A list whose length is fixed and short, declared with break-a-rule first.
+  break_effect: >-
+    No large case to design, since it cannot happen.
+  test: >-
+    The cases run on a script-free copy of the page and report only what the case adds: at each width check-design loads the copy untouched and with every list filled with copies of its items, and compares them. Hint when the case adds a break, naming each; pass when it adds none; nothing when no list was found or the case did not run, with a note. A list that already hides some of its items (a carousel) is not judged for cut items; whether hundreds stay usable (search, filter or pages) is judged by the reviewer (CW8). A slow page may leave the list cases unchecked, with a note; text the composition walk does not keep (a box under a clipping parent that is not its containing block, content below an app shell's scroll area) is never tested; inline elements moved by position relative or negative margins inside one block are never compared for overlap; text hidden from assistive technology (aria-hidden) is neither changed nor read; for overlap, each line box is clamped to its computed line-height, so texts of two blocks that touch only through tight leading are not reported; overlap is read only where a box paints the text: a line that runs past the edge of a box with hidden, clip or scroll overflow up its containing blocks is compared only inside that edge; a visible layer behind the text can form overlap pairs; list items are block-level: a child whose computed display is inline, inline-block, inline-flex or inline-grid is never an item, so the inline word or letter spans of a heading are never a list (a flex or grid heading's word spans are blockified and can still be read as a list) and an inline chip row is not tested with many items.
+  example: >-
+    A list in a scroll box that keeps every item reachable.
+  counterexample: >-
+    A list in a box of fixed height with hidden overflow, whose later items are cut away.
+
+- id: CR12
+  name: The copy passes the swap test
+  area: content
+  moment: review
+  skill: lazuli-content-voice
+  rule: >-
+    Judge, from the capture and the page text, whether the headlines and lead sentences hold only for this product (CV2).
+  why: >-
+    The award level of the kit author's internal product plan for content is text only that product could have, with a recognizable voice; no count can tell that. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H10
+  source: >-
+    Our claim: the award row of the kit author's internal product plan for content (default "generic sentences that would serve any company", award "text only that product could have, with a recognizable voice"). Judged in words by the reviewer (H10).
+  when_to_break: >-
+    A page whose wording is fixed by law or a regulator, declared with break-a-rule first and logged with record-decision.
+  break_effect: >-
+    The fixed wording stays exact, at the cost of a generic sentence where it sits.
+  test: >-
+    The reviewer runs the swap test: a fresh agent that did not write the copy reads the capture and the page text, replaces the product name with a competitor's in each headline and lead sentence, and lists the ones that still hold, in words. This rule has no measure: the CLI never says copy has a voice, is clear or fits the audience.
+  example: >-
+    A review that lists the two headlines that still hold with a competitor's name and the fact each could be rewritten around.
+  counterexample: >-
+    A review that calls the copy on brand without swapping a single name.
+
+- id: CR13
+  name: Every number, scarcity line and claim shows its source
+  area: content
+  moment: review
+  skill: lazuli-content-voice
+  rule: >-
+    Check that every number, scarcity line and result claim has its source on the page. Numbers and statistics say where they come from, next to them or in a note the page links to. A discount matches the page's own prices: the old price, the new price and the discount agree wherever they appear. A scarcity or deadline line (a countdown, "few left", "offer ends today") is true for every visitor, not generated from the date of the visit or a random stock. A health, income or result claim names the study, the data or the condition it rests on, and a testimonial with a result is one people can generally expect, or the page says next to it what result a typical buyer gets; a results-not-typical line alone is not a source. In regulated sectors (food supplements, health, finance) a person who knows the local regulation reviews the claims; the kit does not.
+  why: >-
+    A number, a deadline or a result claim with nothing behind it misleads the person who acts on it, and the advertiser has to be able to prove it (Law 8.078/1990, article 38; FTC Health Products Compliance Guidance, section II.A). A discount that does not add up with the page's own prices, or a countdown that starts again on every visit, shows as soon as the person checks, and every other claim of the page loses weight with it. (our claim, the second sentence)
+  origin: source
+  status: active
+  source: >-
+    Brazil, Law 8.078/1990 (Consumer Defense Code), Section III "Da Publicidade", articles 36 to 38, https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm, opened 2026-11-27: the advertiser keeps in its possession, for those with a legitimate interest, the factual, technical and scientific data that support the message (article 36, sole paragraph); advertising that is wholly or partly false, or that misleads even by omission about the nature, characteristics, quality, quantity, properties, origin, price or any other data of a product or service, is misleading and prohibited (article 37, paragraphs 1 and 3); the burden of proving that the advertising is true and correct falls on whoever sponsors it (article 38). US Federal Trade Commission, Health Products Compliance Guidance, https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance, opened 2026-11-27: before disseminating an ad, advertisers must have adequate substantiation for all objective product claims, and health claims need competent and reliable scientific evidence (section II.A); the same principles apply to any health-related product (section I); testimonials that report results more dramatic than users can generally expect are likely to be deceptive, and a "Results not typical" line does not cure that (section III.C.1). Neither text says the source must be shown on the page, and neither names countdowns or "few left" lines: showing the source on the page, and reading a generated deadline or stock line as false data about quantity or price, are our claim. Neither text is the law of every country, and the kit gives no legal opinion.
+  when_to_break: >-
+    Never for numbers, prices, discounts and health or financial claims. A tone of urgency is allowed only when the deadline is real (a sale that ends on a stated date for everyone), and then the date is shown.
+  break_effect: >-
+    Numbers and health or financial claims have no break. A real deadline told with urgency helps people who already wanted to act, at the cost of pressure on those who did not. (our claim)
+  test: >-
+    No measure: the agent checks it while writing and the reviewer walks it as a checklist, one line per claim on the page: the claim as written, its kind (number, discount, scarcity or deadline, health, income or result), and where its source is shown on the page (next to it, in a note, on a linked page) or "no source on the page". A discount line also names the prices it was checked against, and a deadline line says whether it changes between two visits or two days. A claim with no source on the page is a finding. The CLI never says a claim is true, legal or proven: the reviewer says where the source is shown, and a person who knows the local regulation judges a regulated claim.
+  example: >-
+    "Rated 4.8 by 1,200 buyers" with the reviews below it, and "From 120 to 90, 25% off" with both prices the same in the cart.
+  counterexample: >-
+    "Only a few left, offer ends today" with today's date on every visit, and a food supplement page that says it cures a disease with no study named.
+
+# CR14 reads the large images of a page (the size of AP6) for the filter and blend treatments that recolor them. The
+# filter list is the kit author's claim (H11); a person judges whether a treated image is proof.
+- id: CR14
+  name: Proof images keep the look of the original
+  area: content
+  moment: review
+  skill: lazuli-content-voice
+  rule: >-
+    Check that an image that serves as proof (a customer photo, a result, the product as received) is shown close to the original: not recolored by a filter (grayscale, sepia, saturate, hue-rotate, invert, contrast, brightness, url) or by a blend mode. Name each large image shown recolored and ask, for each, whether it is proof. Keep proof close to the original, or declare the treatment.
+  why: >-
+    A customer photo in duotone or high contrast can read as stock or staged, so the proof it was there to give weakens. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H11
+  source: >-
+    Our claim, not verified yet. No page was opened for it; the filter list and the blend rule are our claim, and the H11 row says how they were fixed and what the measure leaves out. Whether a treated image is proof is a judgment for the reviewer.
+  measure: a11y.image-treatment
+  threshold: { filters: [grayscale, sepia, saturate, hue-rotate, invert, contrast, brightness, url], blends: true }
+  when_to_break: >-
+    A treatment that is the idea of the design (a duotone applied to every photo of a campaign, with the originals shown elsewhere), declared with break-a-rule first.
+  break_effect: >-
+    The images share one look and the page feels designed; the photos may stop reading as evidence of real people or a real product.
+  test: >-
+    check-design lists the visible img elements that are large (the size of AP6) and reads, for each, the color-changing filter functions of the image or of an ancestor up to its nearest section, article or body, and its mix-blend-mode when not normal; a function at its identity value (grayscale(0), sepia(0), invert(0), saturate(1), contrast(1), brightness(1), hue-rotate(0deg)) leaves the image as it is and is not counted, while url() always counts. Hint naming the images shown recolored; pass when none is; when the page has more large images than are read, the message says how many were read. The reviewer asks, for each treated image, whether it is proof. With no large image there is no finding. Background images, svg and canvas are not read.
+  example: >-
+    A testimonial portrait in its own colors, with a duotone only on the decorative hero photo.
+  counterexample: >-
+    Four customer portraits in grayscale with a multiply blend, on a page whose offer rests on what those customers got.

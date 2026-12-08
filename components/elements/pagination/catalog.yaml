@@ -1,0 +1,28 @@
+# Synthetic copy for the slots of the pagination, shown by lazuli show-catalog. label names the pages for assistive
+# tech; page is the hidden word before each number, so a number reads as "Page 5". The page shown is current, with
+# the pages beside it, the first and the last; Previous and Next lead to the pages beside it too. second and third
+# follow the first page, third-last and second-last come before the last: the first-page and last-page forms show them.
+label: Repair log pages
+page: Page
+previous: Previous
+previous-href: "#log-page-4"
+next: Next
+next-href: "#log-page-6"
+first: "1"
+first-href: "#log-page-1"
+before: "4"
+before-href: "#log-page-4"
+current: "5"
+current-href: "#log-page-5"
+after: "6"
+after-href: "#log-page-6"
+last: "12"
+last-href: "#log-page-12"
+second: "2"
+second-href: "#log-page-2"
+third: "3"
+third-href: "#log-page-3"
+second-last: "11"
+second-last-href: "#log-page-11"
+third-last: "10"
+third-last-href: "#log-page-10"

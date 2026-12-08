@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Cross-section of the Wrayhaven quay wall with the marsh in front of it: the high water of 1961 reaching the stones, and the high water of today stopping at the far edge of the marsh, which stands a little above the mud</title>
+<rect width="1200" height="800" fill="#eef1ee"/>
+<path d="M0 600 C200 596 400 606 560 600 L1200 600 V800 H0 Z" fill="#9d8d76"/>
+<path d="M0 520 H520 L540 600 L0 600 Z" fill="#9cc3d9"/>
+<path d="M520 600 Q540 566 600 562 L860 560 Q880 560 880 600 Z" fill="#9fb784"/>
+<g stroke="#5f7a48" stroke-width="5" stroke-linecap="round"><path d="M580 566 v-30 M620 562 v-36 M660 562 v-28 M700 562 v-34 M740 562 v-30 M780 562 v-36 M820 562 v-28 M856 562 v-32"/></g>
+<path d="M880 260 L960 260 L1010 600 L880 600 Z" fill="#a89e8f"/>
+<g stroke="#5d564c" stroke-width="5" fill="none"><path d="M880 260 L960 260 L1010 600 L880 600 Z"/><path d="M880 330 H970 M880 400 H981 M880 470 H991 M880 540 H1001 M920 260 V330 M940 330 V400 M910 400 V470 M950 470 V540 M920 540 V600"/></g>
+<rect x="960" y="250" width="240" height="20" fill="#5d564c"/>
+<rect x="1000" y="214" width="26" height="36" rx="8" fill="#3c4248"/>
+<path d="M1060 250 V120 H1180 V250" fill="#d6c7ad"/><path d="M1050 124 L1120 80 L1190 124 Z" fill="#7a3f30"/>
+<path d="M0 400 H880" stroke="#b5452f" stroke-width="6" stroke-dasharray="22 14"/>
+<circle cx="880" cy="400" r="12" fill="#b5452f"/>
+<path d="M0 520 H520" stroke="#2f5e7a" stroke-width="6"/>
+<circle cx="520" cy="520" r="12" fill="#2f5e7a"/>
+<path d="M60 470 q30 -18 60 0 t60 0 M260 480 q30 -18 60 0 t60 0" fill="none" stroke="#2f5e7a" stroke-width="4"/>
+<path d="M540 660 H880 M540 640 V680 M880 640 V680" stroke="#3f3a33" stroke-width="4"/>
+</svg>

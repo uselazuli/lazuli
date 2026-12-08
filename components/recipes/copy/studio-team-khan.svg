@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Saira Khan, a designer who writes, in a deep blue headscarf and a plum jacket</title>
+<rect width="480" height="480" fill="#e9e2d2"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#7a3b52"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#b9785a"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#b9785a"/>
+<path d="M150 240 Q140 110 240 104 Q340 110 330 240 Q340 330 300 340 L300 250 Q300 160 240 156 Q180 160 180 250 L180 340 Q140 330 150 240 Z" fill="#23395b"/>
+</svg>

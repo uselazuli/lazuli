@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sideways at 390</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; }
+  p { margin: 16px; }
+  .strip { height: 40px; background: #ccc; }
+  /* 8 px wider than a 390 px phone, below the 768 px breakpoint only. */
+  @media (max-width: 767px) { .strip { width: 398px; } }
+</style></head>
+<body>
+  <h1>Sideways at 390</h1>
+  <div class="strip"></div>
+  <p>A short paragraph that wraps inside the viewport at every width.</p>
+</body></html>

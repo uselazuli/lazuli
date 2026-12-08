@@ -1,0 +1,93 @@
+/*
+  ai-demo, approval: the heading across the band with a sentence beside it. Under them two columns of unequal
+  weight: on the reading edge, narrow, the two messages that led here and the hire terms the reply was read from;
+  beside them, wider and lower so the eye lands on it after the reply, the approval card, the decision the person
+  makes. A thick action rule on the card column's reading edge ties it to the reply. Below 52rem everything stacks
+  in reading order.
+*/
+[data-layout="approval"] .ai-ask__sheet {
+  --ask-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "head head"
+    "talk decision";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2.25 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="approval"] .ai-ask__head {
+  grid-area: head;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  align-items: end;
+}
+
+[data-layout="approval"] .ai-ask__title {
+  max-width: 14em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4.2vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="approval"] .ai-ask__lede {
+  max-width: min(var(--lz-measure), 30em);
+  margin: 0;
+  color: var(--ask-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="approval"] .ai-ask__talk {
+  grid-area: talk;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="approval"] .ai-ask__talk [data-element="chat-bubble"][data-form="sent"] {
+  justify-self: end;
+}
+
+[data-layout="approval"] .ai-ask__source {
+  margin: 0;
+}
+
+[data-layout="approval"] .ai-ask__decision {
+  grid-area: decision;
+  min-width: 0;
+  margin-block-start: calc(3 * var(--lz-space));
+  padding-inline-start: clamp(var(--lz-space), 3vw, calc(2 * var(--lz-space)));
+  border-inline-start: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-action);
+}
+
+[data-layout="approval"] .ai-ask__decision [data-element="approval-card"] {
+  max-inline-size: 36rem;
+}
+
+@media (max-width: 52rem) {
+  [data-layout="approval"] .ai-ask__sheet,
+  [data-layout="approval"] .ai-ask__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="approval"] .ai-ask__sheet {
+    grid-template-areas:
+      "head"
+      "talk"
+      "decision";
+  }
+
+  [data-layout="approval"] .ai-ask__decision {
+    margin-block-start: 0;
+  }
+}

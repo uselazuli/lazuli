@@ -1,0 +1,5 @@
+.sample--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--lz-space) * 2);
+}

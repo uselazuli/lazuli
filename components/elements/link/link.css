@@ -1,0 +1,51 @@
+/* Link. A link for running text, in the family's ruled voice. At rest the words are ink, a little firmer than the
+   text, on a thin rule in the action color, so the link is told apart without color. On hover the family's thick
+   ink rule draws in over it from the reading edge; the rules are backgrounds drawn by the CSS, so a link that wraps
+   draws line after line in reading order (from the right in a right-to-left text). Pressed keeps the thick rule and
+   adds a ground under the words; the link has no corner radius, so a pill look never cuts the rules into a
+   stadium. The link takes the size of the text around it. */
+[data-element="link"][data-form="underline"] {
+  --link-rule: max(1px, var(--lz-border-w));
+  color: var(--lz-ink);
+  font-weight: clamp(500, calc(var(--lz-weight-text) + 100), 650);
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--lz-ink), var(--lz-ink)),
+    linear-gradient(var(--lz-action), var(--lz-action));
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 0% calc(var(--link-rule) * 3), 100% var(--link-rule);
+  padding-block-end: 0.08em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+/* Visited: the words sit halfway between the ink and the action color, so the change shows on a look whose action is
+   dark too (a visited link may change only its colors). */
+[data-element="link"]:visited {
+  color: color-mix(in oklab, var(--lz-ink), var(--lz-action));
+}
+[data-element="link"]:dir(rtl) {
+  background-position: right bottom, right bottom;
+}
+[data-element="link"]:hover {
+  background-color: var(--lz-surface-1);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+/* Pressed is a full step past hover: the thick rule stays and the ground deepens. */
+[data-element="link"]:active {
+  background-color: var(--lz-surface-2);
+  background-size: 100% calc(var(--link-rule) * 3), 100% var(--link-rule);
+}
+[data-element="link"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: the rule and the ground appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="link"] {
+    transition: none !important;
+  }
+}

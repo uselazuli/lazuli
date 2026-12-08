@@ -1,0 +1,7 @@
+/*
+  announcement, top-line: the top banner element alone, the full width of the page, at the top of it. The layout adds
+  only the band's own frame: no padding of its own, so the strip meets the edges of the screen.
+*/
+[data-layout="top-line"].announcement-line {
+  padding: 0;
+}

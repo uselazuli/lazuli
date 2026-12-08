@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Map of the Calder valley, the river running through it, the Old Chapel in the town at its middle and the farms that save seed marked as dots</title>
+<rect width="1200" height="800" fill="#e9e5d3"/>
+<path d="M0 260 Q300 200 600 300 Q900 220 1200 280 L1200 540 Q900 600 600 500 Q300 580 0 520 Z" fill="#cfd8b9"/>
+<path d="M-10 430 C200 380 330 470 520 410 C640 372 720 440 860 400 C980 366 1080 420 1210 380" fill="none" stroke="#7fa6b8" stroke-width="22" stroke-linecap="round"/>
+<path d="M600 80 L600 760 M60 600 L1140 220" stroke="#b8a98a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>
+<circle cx="600" cy="400" r="92" fill="#d9c9a6"/>
+<g fill="#9c8a6a"><rect x="550" y="350" width="34" height="26"/><rect x="620" y="356" width="30" height="24"/><rect x="560" y="430" width="30" height="22"/><rect x="618" y="430" width="36" height="26"/></g>
+<path d="M584 416 L600 380 L616 416 Z" fill="#6b3a2a"/><rect x="586" y="416" width="28" height="30" fill="#6b3a2a"/>
+<g fill="#3f6b3a"><circle cx="150" cy="180" r="11"/><circle cx="240" cy="120" r="11"/><circle cx="330" cy="210" r="11"/><circle cx="420" cy="140" r="11"/><circle cx="520" cy="190" r="11"/><circle cx="690" cy="130" r="11"/><circle cx="790" cy="200" r="11"/><circle cx="880" cy="120" r="11"/><circle cx="980" cy="190" r="11"/><circle cx="1060" cy="260" r="11"/><circle cx="120" cy="330" r="11"/><circle cx="230" cy="300" r="11"/><circle cx="960" cy="330" r="11"/><circle cx="1080" cy="400" r="11"/><circle cx="140" cy="520" r="11"/><circle cx="260" cy="600" r="11"/><circle cx="380" cy="660" r="11"/><circle cx="520" cy="640" r="11"/><circle cx="700" cy="650" r="11"/><circle cx="840" cy="600" r="11"/><circle cx="960" cy="560" r="11"/><circle cx="1060" cy="620" r="11"/><circle cx="300" cy="470" r="11"/><circle cx="880" cy="450" r="11"/><circle cx="180" cy="690" r="11"/><circle cx="1000" cy="700" r="11"/></g>
+</svg>

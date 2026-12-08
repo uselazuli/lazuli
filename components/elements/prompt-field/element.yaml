@@ -1,0 +1,21 @@
+kind: element
+id: prompt-field
+name: Prompt field
+family: inputs
+rules: [AO1, AO3, AR1, RV2, XR1, XR5, UR12, CR4, MR1, MR10]
+tokens: [ink, paper, action, action-ink, line, font-text, weight-text, weight-display, track-label, case-label, numerals, radius-s, radius-m, cut, corner, border-w, inset, elev-1, control-h, space, surface-1, surface-2, surface-3, dur-1, dur-2, ease-out, ease-in-out, ease-spring]
+uses: [field-message]
+slots: [label, field-id, message-id, help, error, action, name, files-name, accept, files-label, attach, keys, keys-touch, send, remove, added, removed]
+forms: [composer]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, empty, disabled, read-only, invalid]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one field alone has no composition to measure (empty space is all leftover around one field)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one field alone has no composition to measure (no block can lead when the field is the only block)" }
+    - { rule: TC5, reason: "the longest text on a page holding one field is its field message, supporting text set a step under body text on purpose so it ranks under the label and the value; the field's own text stays at body size" }
+    - { rule: PA11, reason: "the send key is the composer's submit, solid in the action color, but whether it is the page's main action is the page's call: the page marks its main action with data-primary, and the element never carries data-primary itself" }
+    - { rule: RV9, reason: "the send key is the composer's submit, solid in the action color, but whether it is the page's main action is the page's call: the page marks its main action with data-primary, and the element never carries data-primary itself" }

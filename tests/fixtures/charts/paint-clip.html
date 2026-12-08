@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paints and clips</title>
+<style>body { margin: 0; font-family: Arial, sans-serif; background: #fff; } figure { margin: 40px; }</style>
+</head>
+<body>
+<figure>
+  <svg class="chart" width="600" height="320" viewBox="0 0 600 320">
+    <title>Visits by week</title>
+    <defs>
+      <linearGradient id="fade"><stop offset="0" stop-color="#1f5fbf"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+      <clipPath id="round"><circle cx="300" cy="160" r="200"/></clipPath>
+    </defs>
+    <g class="y-axis" font-size="14" fill="#333333" text-anchor="end" dominant-baseline="central">
+      <text x="60" y="280">0</text><text x="60" y="160">50</text><text x="60" y="40">100</text>
+    </g>
+    <g clip-path="url(#round)">
+      <rect class="grid-band" x="70" y="100" width="500" height="2" fill="#eeeeee"/>
+      <rect class="grid-band" x="70" y="160" width="500" height="2" fill="#eeeeee"/>
+      <rect class="grid-band" x="70" y="220" width="500" height="2" fill="#eeeeee"/>
+    </g>
+    <g fill="#1f5fbf">
+      <rect x="100" y="184" width="60" height="96"/><rect x="220" y="112" width="60" height="168"/><rect x="340" y="148" width="60" height="132"/>
+    </g>
+    <rect x="460" y="64" width="60" height="216" fill="url(#fade)"/>
+    <g fill="#e07b00" opacity="0">
+      <rect x="130" y="200" width="60" height="80"/><rect x="250" y="150" width="60" height="130"/>
+    </g>
+  </svg>
+</figure>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/*
+  proof, press quotes: the headline and the lead quote on the left, the printed page it ran on standing on the right
+  across both rows, in its own colors (it is proof, so no filter touches it). Under a rule of the line, the two
+  shorter quotes side by side. Each quote is the quote element: the words in the display face, the paper's name as
+  the source and the issue as the role, then a plain link to the article named by its paper. Stacked on a tablet
+  and a phone, the page shown smaller under the lead. Type steps on the look's scale.
+*/
+section[data-piece="proof"][data-layout="press-quotes"] {
+  --press-t1: calc(1rem * var(--lz-scale));
+  --press-t2: calc(var(--press-t1) * var(--lz-scale));
+  --press-t3: calc(var(--press-t2) * var(--lz-scale));
+  --press-hang: calc(var(--press-t1) * 0.45);
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="press-quotes"] .proof-press__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  grid-template-rows: auto 1fr auto;
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="press-quotes"] .proof-press__title {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-text);
+  font-size: var(--press-t1);
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="press-quotes"] .proof-press__lead {
+  --press-hang: calc(var(--press-t3) * 0.45);
+  grid-column: 1 / 8;
+  grid-row: 2;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.5 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="press-quotes"] .proof-press__clip {
+  grid-column: 9 / -1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+}
+
+[data-layout="press-quotes"] .proof-press__shot {
+  border: var(--lz-border-w) solid var(--lz-line);
+  box-shadow: var(--lz-elev-1);
+}
+
+[data-layout="press-quotes"] .proof-press__caption {
+  max-width: 34ch;
+  padding-top: calc(0.75 * var(--lz-space));
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="press-quotes"] .proof-press__more {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: inherit;
+  row-gap: calc(2.5 * var(--lz-space));
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space))) 0 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="press-quotes"] .proof-press__item {
+  line-height: 1.5;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+/* Under the source of its quote: the quote hangs its mark by 0.45 of its size. */
+[data-layout="press-quotes"] .proof-press__read {
+  justify-self: start;
+  margin-inline-start: var(--press-hang);
+  overflow-wrap: anywhere;
+}
+
+/* With the duotone variant, the link to the page in its own colors sits under the caption. */
+[data-layout="press-quotes"].proof--duotone .proof__originals {
+  margin-top: calc(0.75 * var(--lz-space));
+}
+
+@media (max-width: 64rem) {
+  [data-layout="press-quotes"] .proof-press__title,
+  [data-layout="press-quotes"] .proof-press__lead {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  [data-layout="press-quotes"] .proof-press__frame {
+    grid-template-rows: none;
+  }
+
+  [data-layout="press-quotes"] .proof-press__clip {
+    grid-column: 1 / 8;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="press-quotes"] .proof-press__clip {
+    grid-column: 1 / 11;
+  }
+
+  [data-layout="press-quotes"] .proof-press__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

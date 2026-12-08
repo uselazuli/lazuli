@@ -1,0 +1,118 @@
+/*
+  portfolio-index, text index: the heading and the lede over the table, the table across the band. The year leads
+  each row in lining tabular figures, the project is the row head and the link, client and discipline follow in the
+  text face, the discipline in the quiet ink. The table element keeps its heads in sight inside a box of about six
+  rows. When there is no row the table leaves and a line says so.
+*/
+[data-layout="index"] .pfx-idx__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pfx-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="index"] .pfx-idx__head,
+[data-layout="index"] .pfx-idx__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="index"] .pfx-idx__head {
+  align-items: end;
+}
+
+[data-layout="index"] .pfx-idx__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pfx-t3), 3vw, var(--pfx-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="index"] .pfx-idx__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="index"] .pfx-idx__table {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+[data-layout="index"] .pfx-idx__table tbody td:first-child {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="index"] .pfx-idx__table tbody th {
+  min-inline-size: 14rem;
+}
+
+[data-layout="index"] .pfx-idx__table tbody th [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+[data-layout="index"] .pfx-idx__table tbody td:nth-child(3) {
+  min-inline-size: 12rem;
+}
+
+[data-layout="index"] .pfx-idx__table tbody td:last-child {
+  color: var(--pfx-quiet);
+  white-space: nowrap;
+}
+
+[data-layout="index"] .pfx-idx__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="index"] .pfx-idx__body:not(:has(tbody tr)) .pfx-idx__table {
+  display: none;
+}
+
+[data-layout="index"] .pfx-idx__body:not(:has(tbody tr)) .pfx-idx__empty {
+  display: block;
+}
+
+[data-layout="index"] .pfx-idx__foot {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* The link to every project sits a row gap under the table's scroll box, itself a stop for the keyboard: the link
+   takes the full height of its line, 24 px at least. */
+[data-layout="index"] .pfx-idx__foot [data-element="link"] {
+  display: inline-block;
+  min-block-size: 1.5rem;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="index"] .pfx-idx__title,
+  [data-layout="index"] .pfx-idx__lede,
+  [data-layout="index"] .pfx-idx__empty {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="index"] .pfx-idx__lede {
+    font-size: 1rem;
+  }
+}

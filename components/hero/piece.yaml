@@ -1,0 +1,86 @@
+id: hero
+name: Hero
+effect: One element leads the first view and the visitor knows in one look what the page is about.
+hypothesis: CH1
+rules: [UR1, UR3, UR2, TR5, TC3, RV2, AO3, GR10, RV9]
+tokens: [ink, paper, action, action-ink, font-display, font-text, border-w, control-h, line, measure, radius-s, space, weight-display, elev-2, numerals, radius-m, scale, track-display, weight-text]
+slots: [eyebrow, headline, lede, action-label, action-href, media-src, media-alt, picture-src, picture-alt, picture-width, picture-height, caption, body-1, body-2, body-3, screen-address, screen-src, screen-alt, film-poster-src, film-url, film-type, film-captions-url, film-captions-lang, film-captions-label, film-play, film-length, film-caption-id, film-caption, film-fallback, demo-label, demo-id, demo-before, demo-after, demo-before-src, demo-before-alt, demo-after-src, demo-after-alt, demo-width, demo-height, demo-value, demo-value-text, demo-format, index-label, index-1-text, index-1-href, index-1-detail, index-2-text, index-2-href, index-2-detail, index-3-text, index-3-href, index-3-detail, index-4-text, index-4-href, index-4-detail, figure-value, figure-label, detail-1-src, detail-1-alt, detail-2-src, detail-2-alt, search-label, search-id, search-message-id, search-help, search-error, search-minlength, search-key, suggest-1-text, suggest-1-href, suggest-2-text, suggest-2-href, suggest-3-text, suggest-3-href, line-1, line-2, line-3]
+defaults:
+  scale-ratio: { value: 1.333, source: "(our claim)" }
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "in the hero the headline is the focal point (UR3, CH1), so the data-primary action ranks second in the blur test, after the headline and ahead of everything else; UR3 and RV9 cannot both rank first in this view" }
+    - { rule: PA11, reason: "read by the same blur ranking as RV9: the headline is the focal point (UR3, CH1), so the data-primary action ranks second; UR3 and RV9 cannot both rank first in this view" }
+variants:
+  - id: hero-bleed
+    breaks: UC1
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (the UC1 bleed read by CR7 and CR8 at level declared), plus a separate reviewer: still readable at every width. The variant sets overflow-x: clip on the page root, so sideways overflow elsewhere on the page is hidden too"
+    measured_by: [CR7, CR8]
+  - id: hero-standoff
+    breaks: UR3
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (UR3 at level break, the pair read through UC9), plus a separate reviewer"
+    measured_by: [UR3]
+layouts:
+  - id: default
+    name: Default
+    elements: []
+    variants: [hero-bleed, hero-standoff]
+  - id: statement
+    name: Statement
+    elements: []
+    variants: [hero-standoff]
+  - id: split-media
+    name: Split media
+    elements: [image-frame]
+    variants: []
+  - id: editorial-columns
+    name: Editorial columns
+    elements: [image-frame]
+    variants: []
+  - id: product-in-use
+    name: Product in use
+    elements: [device-frame]
+    variants: []
+  - id: video-loop
+    name: Video loop
+    elements: [video-frame]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR3, reason: "the film leads the band, and the video frame lays its play button over the whole film, so the two largest blocks share one box and read as a tie; the headline and the lede are smaller than both" }
+  - id: live-demo
+    name: Live demo
+    elements: [compare-slider]
+    variants: []
+    expected:
+      fail: []
+      hint:
+        - { rule: UR3, reason: "the slider leads the band, and the compare slider stacks its two pictures and its range control in one box, so the largest blocks share that box and read as a tie; the headline and the aside are smaller than all three" }
+  - id: index-of-links
+    name: Index of links
+    elements: [link]
+    variants: []
+  - id: full-bleed-poster
+    name: Full-bleed poster
+    elements: [image-frame]
+    variants: []
+  - id: big-number
+    name: Big number
+    elements: [number-ticker]
+    variants: []
+  - id: collage
+    name: Collage
+    elements: [image-frame]
+    variants: []
+  - id: search-first
+    name: Search first
+    elements: [search-field, link]
+    variants: []
+  - id: manifesto-lines
+    name: Manifesto lines
+    elements: []
+    variants: [hero-standoff]

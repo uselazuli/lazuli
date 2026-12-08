@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reduced motion ignored</title>
+<style>
+  body { margin: 0; padding: 48px; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+  /* Planted: the slide-in runs even when reduced motion is asked for. */
+  .panel { padding: 24px; background: #eef2f6; animation: slide-in 500ms ease-out both; }
+</style>
+</head>
+<body>
+<div class="panel" id="panel">A panel that slides in</div>
+</body>
+</html>

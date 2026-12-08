@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the breadcrumb, shown by lazuli show-catalog. label names the trail for assistive
+# tech; each crumb has its words and where it leads, the last one being the page itself.
+label: You are here
+crumb-1: Workshop
+href-1: "#workshop"
+crumb-2: Parts
+href-2: "#parts"
+crumb-3: Brakes
+href-3: "#brakes"
+crumb-4: Hydraulic disc pads
+href-4: "#hydraulic-disc-pads"

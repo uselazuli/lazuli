@@ -1,0 +1,123 @@
+# Synthetic copy for every slot of the footer section, shown by lazuli show-catalog: a bakery with three shops.
+home-href: "#home"
+brand: Brindle & Rye
+sign-off: Bread from seven in the morning until it runs out, baked in the yard behind Fen Street.
+about: A bakery with three counters in the city, baking sourdough, rye and laminated pastry by hand since 2011.
+shops-id: footer-shops
+shops-title: Where to find the bread
+shop-1: Fen Street
+shop-1-where: 12 Fen Street, by the old dye works
+shop-1-hours: Tuesday to Sunday, 7 to 3
+shop-1-way: Map to Fen Street
+shop-1-map: "#map-fen-street"
+shop-2: Market Hall
+shop-2-where: Stall 8, Market Hall, Corn Square
+shop-2-hours: Thursday to Saturday, 8 to 2
+shop-2-way: Map to the Market Hall
+shop-2-map: "#map-market-hall"
+shop-3: The Bakehouse
+shop-3-where: Unit 3, Dray Yard, for wholesale collection
+shop-3-hours: Monday to Friday, 5 to 11
+shop-3-way: Map to the Bakehouse
+shop-3-map: "#map-bakehouse"
+groups-label: More of the bakery
+groups-id: footer-group
+group-1: Order
+g1-link-1: Cakes to order
+g1-href-1: "#cakes"
+g1-link-2: Wholesale
+g1-href-2: "#wholesale"
+g1-link-3: Gift cards
+g1-href-3: "#gift-cards"
+group-2: Learn
+g2-link-1: Bread classes
+g2-href-1: "#classes"
+g2-link-2: Our flour
+g2-href-2: "#flour"
+g2-link-3: Journal
+g2-href-3: "#journal"
+group-3: The bakery
+g3-link-1: Who bakes here
+g3-href-1: "#people"
+g3-link-2: Jobs at the bakehouse
+g3-href-2: "#jobs"
+g3-link-3: Allergens
+g3-href-3: "#allergens"
+contact-title: Talk to a baker
+phone: 01632 960733
+phone-href: "tel:+441632960733"
+email: orders@brindleandrye.example
+email-href: "mailto:orders@brindleandrye.example"
+contact-note: Orders in by 2 in the afternoon are baked for the next morning.
+legal: Brindle and Rye Bakery Ltd, registered in England, company 08123345
+privacy: Privacy
+privacy-href: "#privacy"
+cookies: Cookies
+cookies-href: "#cookies"
+access: Accessibility
+access-href: "#accessibility"
+top-href: "#top"
+top-text: Back to the top
+letter-action: "#letter"
+letter-title: The Thursday loaf list
+letter-note: Every Thursday at noon, the breads of the weekend and the one special. One short email, nothing else.
+letter-field-id: footer-letter-email
+letter-label: Email
+letter-help: Used for the list only. Leave from any email with one click.
+letter-error: Enter an email address like name@example.com, so we can send the list.
+letter-send: Send me the list
+map-label: Every page
+map-1: Bread
+map-1-link-1: Sourdough
+map-1-href-1: "#sourdough"
+map-1-link-2: Rye
+map-1-href-2: "#rye"
+map-1-link-3: Seeded and spelt
+map-1-href-3: "#seeded"
+map-1-link-4: Bread of the week
+map-1-href-4: "#week"
+map-2: Pastry and cakes
+map-2-link-1: Morning pastry
+map-2-href-1: "#pastry"
+map-2-link-2: Cakes to order
+map-2-href-2: "#cakes"
+map-2-link-3: Wedding cakes
+map-2-href-3: "#wedding"
+map-2-link-4: Allergens
+map-2-href-4: "#allergens"
+map-3: Shops
+map-3-link-1: Fen Street
+map-3-href-1: "#fen-street"
+map-3-link-2: Market Hall
+map-3-href-2: "#market-hall"
+map-3-link-3: The Bakehouse
+map-3-href-3: "#bakehouse"
+map-3-link-4: Opening times
+map-3-href-4: "#times"
+map-4: Trade
+map-4-link-1: Wholesale
+map-4-href-1: "#wholesale"
+map-4-link-2: Cafe supply
+map-4-href-2: "#cafes"
+map-4-link-3: Delivery rounds
+map-4-href-3: "#rounds"
+map-4-link-4: Trade account
+map-4-href-4: "#account"
+map-5: Learn
+map-5-link-1: Bread classes
+map-5-href-1: "#classes"
+map-5-link-2: Our flour
+map-5-href-2: "#flour"
+map-5-link-3: Journal
+map-5-href-3: "#journal"
+map-5-link-4: Starter care
+map-5-href-4: "#starter"
+map-6: The bakery
+map-6-link-1: Who bakes here
+map-6-href-1: "#people"
+map-6-link-2: Jobs
+map-6-href-2: "#jobs"
+map-6-link-3: Press
+map-6-href-3: "#press"
+map-6-link-4: Contact
+map-6-href-4: "#contact"

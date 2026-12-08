@@ -1,0 +1,110 @@
+/*
+  features, in depth: one feature, told whole. A short kicker and the claim as a large headline across eight
+  columns; under it the picture in the field across the left six, and on the right five the two paragraphs at a reading
+  measure, then the specifics on the definition list's leader lines. The headline and the picture lead; the text is
+  the quiet half. One column on a phone: headline, picture, text, specifics.
+*/
+[data-layout="in-depth"] .features-deep__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="in-depth"] .features-deep__kicker {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ft-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="in-depth"] .features-deep__title {
+  grid-column: 1 / 10;
+  max-width: 22ch;
+  margin: 0 0 clamp(var(--lz-space), 2vw, calc(2 * var(--lz-space)));
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ft-t3), 4.6vw, var(--ft-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="in-depth"] [data-element="image-frame"] {
+  grid-column: 1 / 7;
+  grid-row: 3 / span 2;
+  align-self: start;
+  max-inline-size: none;
+}
+
+[data-layout="in-depth"] .features-deep__text {
+  grid-column: 8 / -1;
+  grid-row: 3;
+  display: grid;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="in-depth"] .features-deep__text p {
+  max-width: var(--lz-measure);
+  margin: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="in-depth"] .features-deep__text p:first-child {
+  font-size: var(--ft-t1);
+  line-height: 1.5;
+}
+
+[data-layout="in-depth"] [data-element="definition-list"] {
+  grid-column: 8 / -1;
+  grid-row: 4;
+  align-self: start;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="in-depth"] .features-deep__title,
+  [data-layout="in-depth"] [data-element="image-frame"],
+  [data-layout="in-depth"] .features-deep__text,
+  [data-layout="in-depth"] [data-element="definition-list"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* Between a phone and the side-by-side layout, the text and the specifics sit under the headline's columns, so the
+   page's whole width is not one line of text. */
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  [data-layout="in-depth"] .features-deep__text,
+  [data-layout="in-depth"] [data-element="definition-list"] {
+    grid-column: 1 / 10;
+  }
+}
+
+/* The one action of the band is a control at its own size; the headline leads the band by its type size. */
+[data-layout="in-depth"] .features-deep__act {
+  grid-column: 10 / -1;
+  grid-row: 2;
+  align-self: end;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="in-depth"] .features-deep__act {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}

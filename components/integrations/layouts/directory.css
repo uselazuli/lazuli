@@ -1,0 +1,134 @@
+/*
+  integrations, directory: the heading and the lede, then the filter chips across the band, all ticked at
+  first, and under them every tool as an entry of the directory: its mark on a square tile, its name as the link to
+  its setup guide, its kind in the label voice and what it does in a line. Entries are set on a rule of the look's
+  line, never boxed, in as many columns as fit. Unticking a kind hides its tools with no script: a tool names its
+  kind by the place of its chip (data-kind="1" to "4", a line below for each), and the list closes up over the gap.
+  With no kind ticked the status line, always there, shows its words. A way to ask for a missing tool closes the band.
+*/
+[data-layout="directory"] .intg-dir__frame {
+  display: grid;
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="directory"] .intg-dir__head {
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="directory"] .intg-dir__title {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--intg-t3), 3vw, var(--intg-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="directory"] .intg-dir__lede {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="directory"] .intg-dir__filter {
+  margin: 0;
+}
+
+[data-layout="directory"] .intg-dir__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  column-gap: calc(2 * var(--intg-gap));
+  row-gap: calc(2 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="directory"] .intg-dir__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "mark name"
+    "mark kind"
+    "does does";
+  align-content: start;
+  align-items: center;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.25 * var(--lz-space));
+  min-width: 0;
+  padding-top: var(--lz-space);
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="directory"] .intg-dir__item > [data-element="logo-tile"] {
+  grid-area: mark;
+}
+
+[data-layout="directory"] .intg-dir__name {
+  grid-area: name;
+  align-self: end;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: clamp(550, calc(var(--lz-weight-text) + 200), 750);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="directory"] .intg-dir__kind {
+  grid-area: kind;
+  align-self: start;
+  margin: 0;
+  color: var(--intg-quiet);
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="directory"] .intg-dir__does {
+  grid-area: does;
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* A kind unticked hides its tools. */
+[data-layout="directory"]:has([data-part="chip"]:nth-child(1) input:not(:checked)) .intg-dir__item[data-kind="1"],
+[data-layout="directory"]:has([data-part="chip"]:nth-child(2) input:not(:checked)) .intg-dir__item[data-kind="2"],
+[data-layout="directory"]:has([data-part="chip"]:nth-child(3) input:not(:checked)) .intg-dir__item[data-kind="3"],
+[data-layout="directory"]:has([data-part="chip"]:nth-child(4) input:not(:checked)) .intg-dir__item[data-kind="4"] {
+  display: none;
+}
+
+/* The status line is always there; its words show only when no kind is ticked. */
+[data-layout="directory"] .intg-dir__none {
+  margin: 0;
+  color: var(--intg-quiet);
+}
+
+[data-layout="directory"] .intg-dir__none > span {
+  display: none;
+}
+
+[data-layout="directory"]:not(:has([data-part="chip"] input:checked)) .intg-dir__none > span {
+  display: inline;
+}
+
+[data-layout="directory"] .intg-dir__ask {
+  margin: 0;
+  padding-top: var(--lz-space);
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  color: var(--intg-quiet);
+  overflow-wrap: anywhere;
+}

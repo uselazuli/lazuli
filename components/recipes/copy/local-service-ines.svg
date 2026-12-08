@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Ines standing with her cargo bike, its wooden box out in front</title>
+<rect width="480" height="600" fill="#e3e8d8"/>
+<path d="M0 360 Q120 330 260 352 Q380 370 480 340 L480 600 L0 600 Z" fill="#a9b994"/>
+<rect y="500" width="480" height="100" fill="#7c8a6c"/>
+<path d="M25.5 523.5 L36.9 371.5 Q48.3 301.2 101.5 293.6 L158.5 293.6 Q211.7 301.2 223.1 371.5 L234.5 523.5 Z" fill="#3f7a50"/>
+<rect x="111" y="248" width="38" height="55.1" rx="13.3" fill="#6e4530"/>
+<ellipse cx="130" cy="210" rx="51.3" ry="62.7" fill="#6e4530"/>
+<path d="M71.1 248 L73 202.4 Q73 137.8 130 135.9 Q187 137.8 187 202.4 L188.9 248 L171.8 248 L169.9 187.2 Q130 172 90.1 187.2 L88.2 248 Z" fill="#140f0c"/>
+<circle cx="70" cy="520" r="62" fill="none" stroke="#24282e" stroke-width="7.4"/>
+<g stroke="#6d747c" stroke-width="2"><line x1="13" y1="520" x2="127" y2="520"/><line x1="20.6" y1="491.5" x2="119.4" y2="548.5"/><line x1="41.5" y1="470.6" x2="98.5" y2="569.4"/><line x1="70" y1="463" x2="70" y2="577"/><line x1="98.5" y1="470.6" x2="41.5" y2="569.4"/><line x1="119.4" y1="491.5" x2="20.6" y2="548.5"/></g>
+<circle cx="70" cy="520" r="6.2" fill="#24282e"/>
+<circle cx="420" cy="520" r="62" fill="none" stroke="#24282e" stroke-width="7.4"/>
+<g stroke="#6d747c" stroke-width="2"><line x1="363" y1="520" x2="477" y2="520"/><line x1="370.6" y1="491.5" x2="469.4" y2="548.5"/><line x1="391.5" y1="470.6" x2="448.5" y2="569.4"/><line x1="420" y1="463" x2="420" y2="577"/><line x1="448.5" y1="470.6" x2="391.5" y2="569.4"/><line x1="469.4" y1="491.5" x2="370.6" y2="548.5"/></g>
+<circle cx="420" cy="520" r="6.2" fill="#24282e"/>
+
+<path d="M70 520 L217 527.4 L189 445.6 Z M217 527.4 L374.5 471.6 L364 451.8 L189 445.6 M374.5 471.6 L420 520" fill="none" stroke="#2e3440" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M189 445.6 L186.5 433.2" stroke="#8a9096" stroke-width="3.9"/>
+<rect x="172.9" y="427" width="28.5" height="7.4" rx="3.7" fill="#2b2622"/>
+<path d="M364 451.8 L360.9 433.2 L344.2 429.5" fill="none" stroke="#24282e" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M250 380 L460 380 L440 480 L268 480 Z" fill="#b5834e"/>
+<path d="M258 412 H450 M264 446 H446" stroke="#8c6238" stroke-width="5"/>
+<path d="M190 330 L252 362" stroke="#3f7a50" stroke-width="28" stroke-linecap="round"/>
+<circle cx="258" cy="364" r="13" fill="#6e4530"/>
+</svg>

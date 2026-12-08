@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion runtime module fixture</title>
+<style>
+  :root { --lz-dur-1: 120ms; --lz-dur-2: 240ms; --lz-dur-3: 400ms; --lz-stagger: 40ms;
+    --lz-ease-out: cubic-bezier(0.22, 1, 0.36, 1); --lz-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --lz-ease-spring: linear(0, 0.28 10%, 0.72 26%, 0.95 44%, 1.01 62%, 1); }
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; }
+  .gap { height: 1400px; }
+</style>
+</head>
+<body>
+<h1 id="top-title" data-reveal="line">The module build in its first frame</h1>
+<div class="gap"></div>
+<p id="low-text" data-reveal="line">The module build reveals this paragraph line by line.</p>
+<script type="module">
+  import * as motion from "../../../components/runtime/lazuli-motion.js";
+  for (const el of document.querySelectorAll("[data-reveal]")) motion.reveal(el, { by: el.dataset.reveal });
+  window.moduleMotion = motion;
+</script>
+</body>
+</html>

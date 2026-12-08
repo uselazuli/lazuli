@@ -1,0 +1,267 @@
+/* Code input. The well of the inputs family split into cells: each cell is a small well (the first surface, the
+   line of the look pulled toward the ink, a bottom edge twice as heavy, the writing line) and the code reads as digits
+   written on a row of short lines. One real input (autocomplete one-time-code, inputmode numeric) lies over the cells
+   and holds the value, the label, the validity and the paste; the cells are hidden from assistive technology.
+   With no script the input's own digits sit in the cells: tabular figures spaced one cell pitch apart. With
+   code-input.js (data-lz-ready) the digits are drawn in the cells in the numerals of the look, the cell the caret is
+   in shows the focus frame, a steady caret bar and the drawn action line; a written cell lifts to the paper and inks
+   its line. When the last digit lands (data-state="complete") the action lines draw across the row in a short
+   stagger. data-length (4 to 8) sets the cells shown. Form: one-time. */
+[data-element="code-input"] {
+  --field-h: var(--lz-control-h);
+  --code-n: 6;
+  /* A cell is at most 86% of the control height; on a narrow row the cells share the row (the box is the container,
+     so 100cqi is its width). */
+  --cell-max: calc(var(--field-h) * 0.86);
+  --cell-gap: calc(var(--lz-space) * 0.5);
+  --cell-w: min(var(--cell-max), calc((100cqi - (var(--code-n) - 1) * var(--cell-gap)) / var(--code-n)));
+  --cell-pitch: calc(var(--cell-w) + var(--cell-gap));
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--code-n) * var(--cell-max) + (var(--code-n) - 1) * var(--cell-gap));
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="code-input"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="code-input"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="code-input"][data-length="4"] { --code-n: 4; }
+[data-element="code-input"][data-length="5"] { --code-n: 5; }
+[data-element="code-input"][data-length="7"] { --code-n: 7; }
+[data-element="code-input"][data-length="8"] { --code-n: 8; }
+[data-element="code-input"][data-length="4"] [data-part="cell"]:nth-child(n + 5),
+[data-element="code-input"][data-length="5"] [data-part="cell"]:nth-child(n + 6),
+[data-element="code-input"]:not([data-length="7"], [data-length="8"]) [data-part="cell"]:nth-child(n + 7),
+[data-element="code-input"][data-length="7"] [data-part="cell"]:nth-child(n + 8) {
+  display: none;
+}
+
+[data-element="code-input"] [data-part="label"] {
+  display: block;
+  margin: 0 0 calc(var(--lz-space) * 0.4);
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The row of cells and the input over it. */
+[data-element="code-input"] [data-part="box"] {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  inline-size: 100%;
+  overflow: clip;
+  cursor: text;
+}
+/* one-time: the cells in one row. */
+[data-element="code-input"][data-form="one-time"] [data-part="cells"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cell-w);
+  gap: var(--cell-gap);
+}
+
+/* A cell: a small well. Its edges read --cell-edge and --cell-rule, so a state changes the frame by changing those. */
+[data-element="code-input"] [data-part="cell"] {
+  --cell-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --cell-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  block-size: calc(var(--field-h) * 1.18);
+  border: var(--lz-border-w) solid var(--cell-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--cell-rule);
+  /* A cell is narrow: a pill radius would leave no straight bottom edge for the writing line, so it stops at about
+     a quarter of the cell. */
+  border-radius: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--lz-control-h) * 0.24));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  font-size: min(1.5em, calc(var(--cell-w) * 0.62));
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="code-input"] [data-part="cell"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--lz-control-h) * 0.24));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="code-input"]:dir(rtl) [data-part="cell"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="code-input"] [data-part="digit"] {
+  display: block;
+}
+
+/* The input: over the cells, its digits one cell pitch apart (tabular figures are one ch wide), wider than the row so
+   the caret after the last digit never scrolls the text. */
+[data-element="code-input"] [data-part="input"] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: calc(var(--code-n) * var(--cell-pitch) + 2ch);
+  max-inline-size: none;
+  block-size: 100%;
+  margin: 0;
+  padding: 0 0 0 calc((var(--cell-w) - 1ch) / 2);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lz-ink);
+  caret-color: var(--lz-action);
+  font: inherit;
+  font-size: min(1.5em, calc(var(--cell-w) * 0.62));
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: calc(var(--cell-pitch) - 1ch);
+  text-decoration-line: none;
+  outline: none;
+}
+[data-element="code-input"]:dir(rtl) [data-part="input"] {
+  padding: 0 calc((var(--cell-w) - 1ch) / 2) 0 0;
+}
+/* With the script the cells draw the digits and the caret; the input's own text and caret step back. */
+[data-element="code-input"][data-lz-ready] [data-part="input"] {
+  color: transparent;
+  caret-color: transparent;
+}
+[data-element="code-input"][data-lz-ready] [data-part="input"]::selection {
+  background-color: transparent;
+  color: transparent;
+}
+
+/* Hover: every frame steps toward the ink (not on an invalid code: its alert frames stay). */
+[data-element="code-input"] [data-part="box"]:hover:not(:has(> [data-part="input"]:is(:focus, :disabled))):not(:has(> [aria-invalid="true"])) [data-part="cell"] {
+  --cell-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --cell-rule: var(--lz-ink);
+}
+/* A written cell lifts to the paper and its line goes to the ink. */
+[data-element="code-input"] [data-part="cell"][data-state="filled"] {
+  --cell-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+/* Focus, no script: every cell lifts and draws its line. With the script only the cell the caret is in does, with a
+   steady caret bar when it is empty. */
+[data-element="code-input"]:not([data-lz-ready]) [data-part="box"]:has(> [data-part="input"]:focus) [data-part="cell"],
+[data-element="code-input"] [data-part="cell"][data-state="active"] {
+  --cell-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --cell-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="code-input"]:not([data-lz-ready]) [data-part="box"]:has(> [data-part="input"]:focus) [data-part="cell"]::after,
+[data-element="code-input"] [data-part="cell"][data-state="active"]::after {
+  scale: 1 1;
+}
+[data-element="code-input"] [data-part="cell"][data-state="active"]:empty::before {
+  content: "";
+  inline-size: max(2px, calc(var(--lz-border-w) * 2));
+  block-size: 0.9em;
+  background-color: var(--lz-action);
+}
+/* Selected (Select All, Shift+Arrow): each covered cell takes the action tint with its line drawn, so the person sees
+   what the next key or paste replaces, also on an invalid code. */
+[data-element="code-input"][data-lz-ready] [data-part="box"] [data-part="cell"][data-state="selected"] {
+  --cell-edge: color-mix(in oklab, var(--lz-action) 60%, var(--lz-ink));
+  --cell-rule: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-action) 22%, var(--lz-paper));
+}
+[data-element="code-input"] [data-part="cell"][data-state="selected"]::after {
+  scale: 1 1;
+}
+/* Complete: the code is underlined as done, the lines drawn across the row one after another. */
+[data-element="code-input"][data-state="complete"] [data-part="cell"] {
+  --cell-rule: var(--lz-ink);
+}
+[data-element="code-input"][data-state="complete"] [data-part="cell"]::after {
+  scale: 1 1;
+}
+[data-element="code-input"][data-state="complete"] [data-part="cell"]:nth-child(2)::after { transition-delay: var(--lz-stagger); }
+[data-element="code-input"][data-state="complete"] [data-part="cell"]:nth-child(3)::after { transition-delay: calc(var(--lz-stagger) * 2); }
+[data-element="code-input"][data-state="complete"] [data-part="cell"]:nth-child(4)::after { transition-delay: calc(var(--lz-stagger) * 3); }
+[data-element="code-input"][data-state="complete"] [data-part="cell"]:nth-child(5)::after { transition-delay: calc(var(--lz-stagger) * 4); }
+[data-element="code-input"][data-state="complete"] [data-part="cell"]:nth-child(6)::after { transition-delay: calc(var(--lz-stagger) * 5); }
+[data-element="code-input"][data-state="complete"] [data-part="cell"]:nth-child(7)::after { transition-delay: calc(var(--lz-stagger) * 6); }
+[data-element="code-input"][data-state="complete"] [data-part="cell"]:nth-child(8)::after { transition-delay: calc(var(--lz-stagger) * 7); }
+
+/* Invalid: every frame and line in the action color with a faint wash, and the first cell carries the heavy margin
+   bar of the family. The words are the field message's. */
+[data-element="code-input"] [data-part="box"]:has(> [aria-invalid="true"]) [data-part="cell"] {
+  --cell-edge: var(--field-alert);
+  --cell-rule: var(--field-alert);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+[data-element="code-input"] [data-part="box"]:has(> [aria-invalid="true"]) [data-part="cell"]:first-child {
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+}
+
+/* Disabled: dashed cells with no well, the label and the digits at 45%. */
+[data-element="code-input"]:has([data-part="input"]:disabled) :is([data-part="label"], [data-part="cell"], [data-part="input"]) {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="code-input"]:has([data-part="input"]:disabled) [data-part="cell"] {
+  --cell-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --cell-rule: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+}
+[data-element="code-input"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+[data-element="code-input"][data-lz-ready]:has([data-part="input"]:disabled) [data-part="input"] {
+  color: transparent;
+}
+
+/* The cut shape where corner-shape is missing: each cell is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="code-input"] [data-part="cell"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--cell-edge) 50%, var(--cell-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--cell-edge) 50%, var(--cell-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--cell-rule) 50%, var(--cell-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--cell-rule) 50%, var(--cell-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+/* Reduced motion: the cells, the lines and the row change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="code-input"] [data-part="cell"],
+  [data-element="code-input"] [data-part="cell"]::after {
+    transition: none !important;
+  }
+}

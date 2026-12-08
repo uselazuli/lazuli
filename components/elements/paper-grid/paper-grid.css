@@ -1,0 +1,122 @@
+/* Paper grid. A surface ruled like drafting paper, drawn with gradients only: graph is a square grid printed in a
+   thin wash of the action color, a stronger line every fifth square, as the colored ink of engineering paper; ruled
+   is a writing sheet, fine rules of the ink across and one margin rule in the action color, with the words starting
+   past the margin. The unit is one and a half spacing steps, so the squares follow the look's density, and the text
+   starts on a grid line. Lines stay faint enough that the text keeps its contrast where it crosses them. The layer
+   is decoration (aria-hidden, no pointer, no selection); the content sits above it. Sizes s, m, l set the unit.
+   Nothing is masked or faded: the grid runs edge to edge. The surface is a size container: the title, the inset
+   and the margin follow its width. Print and forced colors drop the layer. Nothing moves. */
+[data-element="paper-grid"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  --grid-unit: calc(var(--lz-space) * 1.5);
+  --grid-w: max(1px, var(--lz-border-w));
+}
+[data-element="paper-grid"][data-size="s"] {
+  --grid-unit: calc(var(--lz-space) * 1.125);
+}
+[data-element="paper-grid"][data-size="l"] {
+  --grid-unit: calc(var(--lz-space) * 2);
+}
+
+[data-element="paper-grid"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="paper-grid"][data-form="graph"] > [data-part="layer"] {
+  --grid-major: color-mix(in oklab, var(--lz-action) 18%, var(--lz-surface-1));
+  --grid-minor: color-mix(in oklab, var(--lz-action) 10%, var(--lz-surface-1));
+  background-image:
+    linear-gradient(to right, var(--grid-major) var(--grid-w), transparent 0),
+    linear-gradient(to bottom, var(--grid-major) var(--grid-w), transparent 0),
+    linear-gradient(to right, var(--grid-minor) var(--grid-w), transparent 0),
+    linear-gradient(to bottom, var(--grid-minor) var(--grid-w), transparent 0);
+  background-size:
+    calc(var(--grid-unit) * 5) calc(var(--grid-unit) * 5),
+    calc(var(--grid-unit) * 5) calc(var(--grid-unit) * 5),
+    var(--grid-unit) var(--grid-unit),
+    var(--grid-unit) var(--grid-unit);
+  background-position: calc(var(--grid-unit) * -3) calc(var(--grid-unit) * -3);
+}
+/* ruled: the margin rule sits two units in (less on a narrow surface) and the words start one unit past it. */
+[data-element="paper-grid"][data-form="ruled"] {
+  --grid-margin: min(calc(var(--grid-unit) * 2), 8cqi);
+}
+[data-element="paper-grid"][data-form="ruled"] > [data-part="layer"] {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--lz-ink) 16%, transparent) var(--grid-w), transparent 0);
+  background-size: 100% var(--grid-unit);
+  background-position: 0 calc(var(--grid-unit) - var(--grid-w));
+}
+[data-element="paper-grid"][data-form="ruled"] > [data-part="layer"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--grid-margin);
+  inline-size: var(--grid-w);
+  background-color: color-mix(in oklab, var(--lz-action) 60%, transparent);
+}
+
+[data-element="paper-grid"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--grid-unit) * 2) min(calc(var(--grid-unit) * 2), 7cqi);
+}
+[data-element="paper-grid"][data-form="ruled"] > [data-part="content"] {
+  padding-inline-start: calc(var(--grid-margin) + var(--grid-unit));
+}
+[data-element="paper-grid"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="paper-grid"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the grid's edge line). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="paper-grid"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="paper-grid"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="paper-grid"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="paper-grid"] > [data-part="layer"] {
+    display: none;
+  }
+}

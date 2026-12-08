@@ -1,0 +1,118 @@
+/*
+  comparison, feature table: the heading and the lede over the table, as in the default, then the table across the
+  band in the table element's own style: the caption, the options as column heads and the questions as row heads.
+  The table takes the width it is given down to 34rem; under that it scrolls inside its region, which the keyboard can
+  reach and which the caption names, so the page never scrolls sideways. The brand's two options come first. Under
+  the table, what the brand's options cost the buyer, the action and the source.
+*/
+[data-layout="feature-table"] .cmp-table__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cmp-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="feature-table"] .cmp-table__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="feature-table"] .cmp-table__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cmp-t3), 3vw, var(--cmp-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="feature-table"] .cmp-table__lede {
+  grid-column: 8 / -1;
+  max-width: 44ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="feature-table"] .cmp-table__table {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Four columns never close up below a width where each answer reads in a few lines: on a phone the table is wider
+   than its region and scrolls inside it. The cells keep their words whole, as the table element sets them, instead
+   of the band's break inside a word. */
+[data-layout="feature-table"] .cmp-table__table table {
+  min-inline-size: 34rem;
+}
+
+[data-layout="feature-table"] .cmp-table__table :is(th, td) {
+  overflow-wrap: normal;
+}
+
+/* The row heads read as the questions of the band, a step above the cells. */
+[data-layout="feature-table"] tbody th[scope="row"] {
+  font-family: var(--lz-font-display);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="feature-table"] .cmp-table__foot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="feature-table"] .cmp-table__cost {
+  grid-column: 1 / 9;
+  max-width: 56ch;
+  margin: 0;
+  font-size: var(--cmp-t1);
+  line-height: 1.4;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="feature-table"] .cmp-table__cost-label {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="feature-table"] .cmp-table__act {
+  grid-column: 9 / -1;
+  max-width: 100%;
+  margin: 0;
+}
+
+[data-layout="feature-table"] .cmp-table__source {
+  grid-column: 1 / 9;
+  max-width: 64ch;
+  margin: 0;
+  color: var(--cmp-quiet);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="feature-table"] .cmp-table__title,
+  [data-layout="feature-table"] .cmp-table__lede,
+  [data-layout="feature-table"] .cmp-table__cost,
+  [data-layout="feature-table"] .cmp-table__act,
+  [data-layout="feature-table"] .cmp-table__source {
+    grid-column: 1 / -1;
+  }
+}

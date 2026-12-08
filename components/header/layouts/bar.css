@@ -1,0 +1,30 @@
+/*
+  header, bar: the navbar as it ships, on the paper, standing on the look's line.
+  At 48rem and below, with a script, the destinations and the action leave the bar and the menu button stands at its
+  end (a modal sheet that keeps focus inside); with no script the bar keeps them, wrapping onto rows.
+*/
+[data-layout="bar"] .header-bar__bar {
+  position: relative;
+}
+
+[data-layout="bar"] .header-bar__bar > [data-element="mobile-menu"] {
+  display: none;
+}
+
+@media (max-width: 48rem) and (scripting: enabled) {
+  [data-layout="bar"] [data-element="navbar"] > :is([data-part="links"], [data-part="action"]) {
+    display: none;
+  }
+
+  [data-layout="bar"] [data-element="navbar"] {
+    padding-inline-end: calc(2 * var(--lz-space) + 6.5rem);
+  }
+
+  [data-layout="bar"] .header-bar__bar > [data-element="mobile-menu"] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(1.25 * var(--lz-space));
+    display: flex;
+    align-items: center;
+  }
+}

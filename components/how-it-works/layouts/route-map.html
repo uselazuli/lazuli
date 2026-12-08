@@ -1,0 +1,20 @@
+<!-- how-it-works, route map: a drawn map of the garment's journey, from home to the post office, the workroom and home again, with the four stops numbered on it; beside it the same four steps as an ordered list keyed to the numbers on the map, each with when, what the person does and what they get. The map carries the whole route in its alternative text. The heading runs over both; the action and the price close the list. -->
+<section data-piece="how-it-works" data-layout="route-map" class="hiw-route" aria-labelledby="how-it-works-route-title">
+  <div class="hiw-route__frame">
+    <div class="hiw-route__head">
+      <h2 class="hiw-route__title" id="how-it-works-route-title">{{headline}}</h2>
+      <p class="hiw-route__lede">{{lede}}</p>
+    </div>
+    <figure data-element="image-frame" data-form="ratios" data-ratio="4:3" class="hiw-route__map"><div data-part="picture"><img src="{{route-src}}" alt="{{route-alt}}" width="1200" height="900" loading="lazy" decoding="async"></div></figure>
+    <div class="hiw-route__side">
+      <ol class="hiw-route__steps">
+        <li class="hiw-route__step"><p class="hiw-route__when"><time datetime="{{step-1-iso}}">{{step-1-when}}</time></p><h3 class="hiw-route__do">{{step-1-do}}</h3><p class="hiw-route__get"><span class="hiw-route__get-label">{{get-label}}</span> {{step-1-get}}</p></li>
+        <li class="hiw-route__step"><p class="hiw-route__when"><time datetime="{{step-2-iso}}">{{step-2-when}}</time></p><h3 class="hiw-route__do">{{step-2-do}}</h3><p class="hiw-route__get"><span class="hiw-route__get-label">{{get-label}}</span> {{step-2-get}}</p></li>
+        <li class="hiw-route__step"><p class="hiw-route__when"><time datetime="{{step-3-iso}}">{{step-3-when}}</time></p><h3 class="hiw-route__do">{{step-3-do}}</h3><p class="hiw-route__get"><span class="hiw-route__get-label">{{get-label}}</span> {{step-3-get}}</p></li>
+        <li class="hiw-route__step"><p class="hiw-route__when"><time datetime="{{step-4-iso}}">{{step-4-when}}</time></p><h3 class="hiw-route__do">{{step-4-do}}</h3><p class="hiw-route__get"><span class="hiw-route__get-label">{{get-label}}</span> {{step-4-get}}</p></li>
+      </ol>
+      <p class="hiw-route__act"><a data-element="button" data-form="solid" data-size="l" href="{{action-href}}" data-primary><span data-part="label">{{action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      <p class="hiw-route__price">{{price-note}}</p>
+    </div>
+  </div>
+</section>

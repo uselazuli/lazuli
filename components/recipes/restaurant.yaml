@@ -1,0 +1,15 @@
+id: restaurant
+name: Restaurant or cafe
+matches: [restaurant, cafe, bistro, bakery, menu, pizzeria, coffee shop, brunch, restaurante, cardapio, padaria, pizzaria, lanchonete, cafeteria, hamburgueria, confeitaria, bar, lanche, snack bar]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: false }
+  - { id: locations, optional: false }
+  - { id: catalog, optional: false }
+  - { id: gallery, optional: true }
+  - { id: about, optional: true }
+  - { id: testimonial, optional: true }
+  - { id: booking, optional: true }
+  - { id: contact, optional: true }
+  - { id: footer, optional: false }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Drawing of a phone map of a meadow with six square survey plots pinned at their corners, one plot open</title>
+<rect width="1200" height="800" fill="#d9e2c8"/>
+<path d="M0 520 C180 470 330 560 520 500 S860 420 1200 470 V800 H0Z" fill="#c3d0ab"/>
+<path d="M0 640 C240 600 420 690 700 630 S1020 590 1200 620 V800 H0Z" fill="#aebf93"/>
+<path d="M90 0 C150 170 70 330 160 500 S120 720 200 800" fill="none" stroke="#8fb0c4" stroke-width="22"/>
+<g fill="none" stroke="#5d6b4a" stroke-width="2" stroke-dasharray="6 10" opacity=".6"><path d="M0 200 H1200M0 400 H1200M0 600 H1200M300 0 V800M600 0 V800M900 0 V800"/></g>
+<g fill="#f4f1e4" fill-opacity=".55" stroke="#2f3a25" stroke-width="4">
+<rect x="330" y="160" width="130" height="130"/><rect x="560" y="120" width="130" height="130"/><rect x="800" y="210" width="130" height="130"/>
+<rect x="420" y="420" width="130" height="130"/><rect x="700" y="470" width="130" height="130"/></g>
+<rect x="940" y="430" width="170" height="170" fill="#f4f1e4" stroke="#b5441f" stroke-width="8"/>
+<g fill="#b5441f"><circle cx="940" cy="430" r="12"/><circle cx="1110" cy="430" r="12"/><circle cx="940" cy="600" r="12"/><circle cx="1110" cy="600" r="12"/></g>
+<g fill="#2f3a25"><circle cx="330" cy="160" r="8"/><circle cx="560" cy="120" r="8"/><circle cx="800" cy="210" r="8"/><circle cx="420" cy="420" r="8"/><circle cx="700" cy="470" r="8"/></g>
+<g stroke="#5d7a3a" stroke-width="5" stroke-linecap="round"><path d="M985 560 l10 -36 M1000 562 l-4 -30 M1050 548 l8 -40 M1065 552 l-6 -28 M1020 500 l4 -34"/></g>
+<g fill="#e0b52e"><circle cx="995" cy="522" r="9"/><circle cx="1058" cy="506" r="9"/><circle cx="1024" cy="464" r="9"/></g>
+<circle cx="760" cy="700" r="18" fill="#2a5fa8" stroke="#f4f1e4" stroke-width="6"/>
+<circle cx="760" cy="700" r="60" fill="#2a5fa8" fill-opacity=".15"/>
+</svg>

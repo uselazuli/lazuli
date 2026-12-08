@@ -1,0 +1,91 @@
+/*
+  newsletter, inline: one band between two rules of the look's line, for the middle or the foot of a page. The
+  heading, a step smaller than the other layouts because the band is a line and not a moment, with what the letter
+  brings and how often under it, on the first five of twelve columns; the form on the last six, the field and the
+  filled button on the well's row. On a tablet the form runs under the words; on a phone the button goes under the
+  field at the full width.
+*/
+[data-layout="inline"] .nl-line__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--newsletter-gap);
+  row-gap: calc(1.5 * var(--lz-space));
+  align-items: center;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-block: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="inline"] .nl-line__say {
+  grid-column: 1 / 6;
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="inline"] .nl-line__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--newsletter-t2), 3vw, var(--newsletter-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="inline"] .nl-line__what {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--newsletter-quiet);
+  text-wrap: pretty;
+}
+
+/* The field lends its three rows to the form, so the button sits on the well's row, as tall as the well. */
+[data-layout="inline"] .nl-line__form {
+  grid-column: 7 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  column-gap: var(--lz-space);
+  align-items: start;
+  margin: 0;
+  min-width: 0;
+}
+
+[data-layout="inline"] .nl-line__form > [data-element="text-field"] {
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
+  max-inline-size: none;
+}
+
+[data-layout="inline"] .nl-line__form > [data-element="button"] {
+  grid-row: 2;
+  align-self: stretch;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="inline"] .nl-line__say,
+  [data-layout="inline"] .nl-line__form {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="inline"] .nl-line__form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: var(--lz-space);
+  }
+
+  [data-layout="inline"] .nl-line__form > [data-element="text-field"] {
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+
+  [data-layout="inline"] .nl-line__form > [data-element="button"] {
+    grid-row: auto;
+    inline-size: 100%;
+  }
+}

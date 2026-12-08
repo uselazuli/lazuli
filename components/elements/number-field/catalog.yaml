@@ -1,0 +1,14 @@
+# Synthetic copy for the slots of the number field, shown by lazuli show-catalog. label names the field; field-id
+# and message-id are the ids of the input and of its field message, one pair per field on a page; help shows under
+# it; error replaces help when the number is out of range, and names the field and the fix; min, max and value are
+# the bounds and the starting number; less and more name the two keys.
+label: Riders
+field-id: booking-riders
+message-id: booking-riders-message
+help: Up to 8 riders on one booking.
+error: Riders must be a whole number from 1 to 8.
+min: "1"
+max: "8"
+value: "2"
+less: Fewer riders
+more: More riders

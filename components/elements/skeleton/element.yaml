@@ -1,0 +1,17 @@
+kind: element
+id: skeleton
+name: Skeleton
+family: feedback
+rules: [MR1, MR10, MR12, MR13]
+tokens: [corner, cut, dur-2, dur-3, ease-in-out, ease-out, ink, measure, radius-m, radius-s, space, surface-2, surface-3]
+slots: [label]
+forms: [text, row, card]
+sizes: []
+states: [resting, moving]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "a skeleton stands in for content still loading and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a skeleton stands in for content still loading and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

@@ -1,0 +1,18 @@
+kind: element
+id: callout
+name: Callout
+family: feedback
+rules: [RV2, RV3, TR1, CR4]
+tokens: [action, border-w, case-label, corner, cut, font-text, ink, line, measure, numerals, paper, radius-m, space, surface-1, track-label, weight-display, weight-text]
+slots: [tone-label, title, body]
+forms: [margin]
+sizes: []
+states: [note, success, warning, alert]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one callout alone has no composition to measure (empty space is all leftover around one note)" }
+    - { rule: PA11, reason: "a callout explains and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a callout explains and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

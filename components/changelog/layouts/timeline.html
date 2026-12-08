@@ -1,0 +1,16 @@
+<!-- changelog, timeline: the releases hung on one spine, newest at the top and the next planned one above it, marked upcoming, so a driver sees what is coming as well as what came. The heading and the way to follow stay at the reading edge while the spine runs beside them. -->
+<section data-piece="changelog" data-layout="timeline" class="changelog-line" aria-labelledby="{{line-title-id}}">
+  <div class="changelog-line__sheet">
+    <div class="changelog-line__head">
+      <h2 class="changelog-line__title" id="{{line-title-id}}">{{line-title}}</h2>
+      <p class="changelog-line__lede">{{line-lede}}</p>
+      <p class="changelog-line__follow"><a data-element="link" data-form="underline" href="{{feed-href}}">{{feed-text}}</a></p>
+    </div>
+    <ol class="changelog-line__list" role="list" aria-label="{{line-list-label}}">
+      <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="{{line-1-state}}"><p data-part="when"><span data-part="status">{{line-1-status}}</span> <time datetime="{{line-1-datetime}}">{{line-1-time}}</time></p><p data-part="title">{{line-1-title}}</p><p data-part="detail">{{line-1-detail}}</p></div></li>
+      <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="{{line-2-state}}"><p data-part="when"><span data-part="status">{{line-2-status}}</span> <time datetime="{{line-2-datetime}}">{{line-2-time}}</time></p><p data-part="title">{{line-2-title}}</p><p data-part="detail">{{line-2-detail}}</p></div></li>
+      <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="{{line-3-state}}"><p data-part="when"><span data-part="status">{{line-3-status}}</span> <time datetime="{{line-3-datetime}}">{{line-3-time}}</time></p><p data-part="title">{{line-3-title}}</p><p data-part="detail">{{line-3-detail}}</p></div></li>
+      <li><div data-element="timeline-item" data-form="spine" data-size="m" data-state="{{line-4-state}}"><p data-part="when"><span data-part="status">{{line-4-status}}</span> <time datetime="{{line-4-datetime}}">{{line-4-time}}</time></p><p data-part="title">{{line-4-title}}</p><p data-part="detail">{{line-4-detail}}</p></div></li>
+    </ol>
+  </div>
+</section>

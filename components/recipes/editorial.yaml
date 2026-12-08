@@ -1,0 +1,14 @@
+id: editorial
+name: Editorial or publication
+matches: [magazine, blog, journal, newspaper, publication, editorial, news, essays, podcast, revista, jornal, publicacao, noticias, ensaios, newsletter]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: true }
+  - { id: articles, optional: false }
+  - { id: article, optional: true }
+  - { id: episodes, optional: true }
+  - { id: about, optional: true }
+  - { id: newsletter, optional: false }
+  - { id: cta, optional: true }
+  - { id: footer, optional: false }

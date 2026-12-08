@@ -1,0 +1,33 @@
+id: case-study
+name: Case study
+effect: The visitor understands what the client needed, what was done and what changed, and believes the results because each one says where it comes from.
+hypothesis: CH23
+rules: [AP1, AP4, RV2, TR1, TR2, CR12, CR13]
+tokens: [border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [client-line, headline, lede, fact-1-term, fact-1, fact-2-term, fact-2, fact-3-term, fact-3, fact-4-term, fact-4, problem-title, problem-1, problem-2, work-title, work-1, work-src, work-alt, work-caption, work-credit, work-2, result-title, result-1-value, result-1-figure, result-1-what, source-label, result-1-source, result-2-value, result-2-figure, result-2-what, result-2-source, result-3-value, result-3-figure, result-3-what, result-3-source, quote, quote-name, quote-role, work-href, work-link]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a case-study rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a case-study rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column (350 px) holds 45.4 to 46.6 characters, and the story paragraphs wrap ragged to 42 to 44.3 characters per line over 4 to 5 lines and the lede to 43.3 over 4 (42.8 over 5 in Portuguese), its last line left out, under the 45-character floor; at 768 and 1440 they keep to 45 to 90" }
+    - { rule: UR2, reason: "UR2 is not a case-study rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a case-study rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Long read
+    elements: [definition-list, image-frame, quote, link]
+    variants: []
+  - id: numbers-first
+    name: Results first
+    elements: [link]
+    variants: []
+  - id: before-after
+    name: Before and after
+    elements: [compare-slider, link]
+    variants: []
+  - id: quote-led
+    name: The client's words first
+    elements: [quote, link]
+    variants: []

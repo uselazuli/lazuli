@@ -1,0 +1,30 @@
+<!-- locations, one place: a single practice told in full. The address is set large under the heading; under it the week's hours with leaders and real times, and how to get there by bus, by car, on foot and without steps. The drawn map stands beside it with the pin on the door and the link that opens the address in the person's own map. -->
+<section data-piece="locations" data-layout="one-place" class="loc-one" aria-labelledby="locations-one-title">
+  <div class="loc-one__frame">
+    <div class="loc-one__text">
+      <h2 class="loc-one__title" id="locations-one-title">{{one-title}}</h2>
+      <address class="loc-one__address">{{place-1-street}}<br>{{place-1-town}}</address>
+      <p class="loc-one__phone">{{call-lead}} <a data-element="link" data-form="underline" href="{{place-1-phone-href}}">{{place-1-phone}}</a></p>
+      <h3 class="loc-one__sub">{{hours-sub}}</h3>
+      <dl data-element="definition-list" data-form="leaders" data-size="m" class="loc-one__week"><div data-part="pair"><dt>{{days-1}}</dt><dd><time datetime="{{days-1-opens-iso}}">{{days-1-opens}}</time> {{to}} <time datetime="{{days-1-closes-iso}}">{{days-1-closes}}</time></dd></div><div data-part="pair"><dt>{{days-2}}</dt><dd><time datetime="{{days-2-opens-iso}}">{{days-2-opens}}</time> {{to}} <time datetime="{{days-2-closes-iso}}">{{days-2-closes}}</time></dd></div><div data-part="pair"><dt>{{days-3}}</dt><dd><time datetime="{{days-3-opens-iso}}">{{days-3-opens}}</time> {{to}} <time datetime="{{days-3-closes-iso}}">{{days-3-closes}}</time></dd></div><div data-part="pair"><dt>{{days-4}}</dt><dd>{{closed}}</dd></div></dl>
+      <h3 class="loc-one__sub">{{getting-sub}}</h3>
+      <dl class="loc-one__ways">
+        <div class="loc-one__way"><dt>{{by-bus}}</dt><dd>{{by-bus-text}}</dd></div>
+        <div class="loc-one__way"><dt>{{by-car}}</dt><dd>{{by-car-text}}</dd></div>
+        <div class="loc-one__way"><dt>{{on-foot}}</dt><dd>{{on-foot-text}}</dd></div>
+        <div class="loc-one__way"><dt>{{step-free}}</dt><dd>{{step-free-text}}</dd></div>
+      </dl>
+    </div>
+    <figure class="loc-one__map">
+      <svg class="loc-one__map-art" viewBox="0 0 640 440" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+        <rect class="loc-one__ground" width="640" height="440"/>
+        <path class="loc-one__park" d="M392 36h150l22 96-116 30-56-70z"/>
+        <path class="loc-one__river" d="M-10 330c90-30 150 10 240-20s170-110 260-96 120 40 160 30"/>
+        <path class="loc-one__road loc-one__road--main" d="M40 -10 130 450M-10 196h660M300 -10l40 460"/>
+        <path class="loc-one__road" d="M-10 92h330M190 196l-30 254M420 196l80 254M520 -10l-60 206M340 300h310M70 300h260M230 -10l-30 206"/>
+        <g class="loc-one__pin" transform="translate(150 186)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><text x="0" y="-36" text-anchor="middle">A</text></g>
+      </svg>
+      <figcaption class="loc-one__caption">{{one-caption}} <a data-element="link" data-form="underline" href="{{place-1-map-href}}">{{open-map}}</a></figcaption>
+    </figure>
+  </div>
+</section>

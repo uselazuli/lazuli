@@ -1,0 +1,271 @@
+# Symbol and piece review. GR1 to GR4 read the symbol report of check-design --asset (silhouette, parts,
+# strokes, edge contrast) and give a hint, never a verdict: every number here is a hypothesis with its own id
+# in HYPOTHESES.md until the A/B shows it helps. GR5 is a blind look by a fresh agent; the CLI never judges it.
+# GR6 to GR9 read the piece report (fit, colors, fonts, symbol file): exact comparisons with the declared Size
+# and the Brand tokens, hints with their own H rows and no cutoff.
+
+- id: GR1
+  name: The silhouette holds down to 16 px
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-identity
+  rule: >-
+    Check that the symbol keeps the shape of its large render at every smaller size down to 16 px: the pixels it covers at a small size, laid over the large render, still cover most of the same shape.
+  why: >-
+    A symbol whose outline breaks up, fills in or vanishes at small sizes is a different shape in a browser tab than on a sign, so the small placements lose the mark. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H1
+  source: >-
+    Our claim, not verified yet. The cutoff is a starting value set before any symbol was measured; the H1 row says how and lists what was observed afterwards, which is not evidence. Designing for the smallest size is GS1, keeping the silhouette in one flat color is GS4.
+  measure: symbol.silhouette
+  threshold: { minOverlap: 0.8 }
+  when_to_break: >-
+    A mark made only for large formats, with a separate small version declared in Brand (GS2), may lose its silhouette at sizes that version does not serve, declared with break-a-rule first.
+  break_effect: >-
+    The large mark keeps its full outline, and the small placements show the small version instead.
+  test: >-
+    check-design --asset renders the symbol on the size ladder and reports, per size, the share of the large shape that the small render still covers. Hint when a size falls under the cutoff; the reviewer then looks at the contact sheet.
+  example: >-
+    A loaf with one score line covers nearly the same pixels at 16 px as at 512 px, scaled.
+  counterexample: >-
+    A ring of fine concentric lines that is a solid disc at 32 px and nothing at 16 px.
+
+- id: GR2
+  name: No part disappears in the sizes a version serves
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-identity
+  rule: >-
+    Check that every color part of the symbol that is a real share of it is still drawn at each size the version serves. When a part vanishes at small sizes, move those sizes to a simplified version declared in Brand with its range (GS2), or make the part larger.
+  why: >-
+    A part that is drawn large and gone small changes what the mark says at small sizes: a gold line that carried the idea is simply not there in the tab. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Our claim, not verified yet. The cutoff is a starting value set before any symbol was measured; the H2 row says how and lists what was observed afterwards, which is not evidence. Parts smaller than the cutoff are not checked.
+  measure: symbol.detail
+  threshold: { minPartShare: 0.02 }
+  when_to_break: >-
+    A texture or highlight that is meant to fade at small sizes and is not part of the idea may disappear, declared with break-a-rule first.
+  break_effect: >-
+    The large symbol keeps its richness, and the small sizes show only the parts that carry the mark.
+  test: >-
+    check-design --asset groups the symbol's pixels by color at its largest size and reports each part of at least the cutoff share that is not drawn at a smaller size. Hint naming the part and the sizes; the reviewer checks whether the part carried the idea.
+  example: >-
+    The main symbol's gold score line is lost below 64 px, so the small version, declared up to 48 px, draws it twice as wide.
+  counterexample: >-
+    A favicon rendered from the textured main file, where the accent color is gone at 16 px and nobody noticed.
+
+- id: GR3
+  name: No stroke under one pixel at the smallest size served
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-identity
+  rule: >-
+    Check that no stroke of an SVG symbol is thinner than one pixel at the smallest size its file serves. The width at a size is the drawn width scaled to that size; thicken the stroke or serve those sizes with a simplified version (GS2, GS3).
+  why: >-
+    A stroke under one pixel is drawn as a faint blur of its color, so the line the drawing relies on turns into a smudge or vanishes. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H3
+  source: >-
+    Our claim, not verified yet. The cutoff is one device pixel at scale 1, set before any symbol was measured; the H3 row says how and lists what was observed afterwards, which is not evidence. Strokes are read from an SVG only; a raster gives no stroke reading.
+  measure: symbol.stroke
+  threshold: { minStrokePx: 1 }
+  when_to_break: >-
+    A deliberate hairline that may fade at small sizes (a texture, not the silhouette) may stay, declared with break-a-rule first.
+  break_effect: >-
+    The large symbol keeps its fine line, and the small sizes show the silhouette without it.
+  test: >-
+    check-design --asset reads every stroke width from the SVG geometry and reports the thinnest at each size. Hint when it falls under the cutoff, with the shape and its width.
+  example: >-
+    A 24 unit score line in a 512 unit box is 0.75 px at 16 px, so the small version draws it at 48 units, 1.5 px.
+  counterexample: >-
+    A ring with a 12 unit stroke in a 512 unit box, 0.375 px at 16 px, used as a favicon.
+
+- id: GR4
+  name: The edge holds on light and dark
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-identity
+  rule: >-
+    Check that at least half of the symbol's edge stands out from a white and from a black background at every size. When it does not hold on one of them, give that background its own version (GS5). A symbol used as the only content of a link or a button is an interface component, and its contrast in that use is the accessibility area's (with the color rule RV2), not this hint.
+  why: >-
+    Browser tabs, system themes and photos put the symbol on light and dark grounds, and a mark whose edge melts into one of them is lost there. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    Our claim, not verified yet. Related reading: W3C, Understanding SC 1.4.11 Non-text Contrast, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (sections "Graphical Objects", "Logos" and "Essential exception", opened 2026-11-26): parts of graphics required to understand the content need 3:1 against adjacent colors, logos are exempt because they follow brand guidelines, the exemption does not hold when a low contrast is the author's choice, and the page notes the exemption can be a problem when a logo acts as a link. The page exempts logos, so it does not state this rule; applying its 3:1 to a symbol's edge on a background is our claim, and the median edge pixel is our measure (H4).
+  measure: symbol.contrast
+  threshold: { minContrast: 3 }
+  when_to_break: >-
+    A brand used only on one kind of background (a printed menu on cream paper) may skip the other, declared with break-a-rule first.
+  break_effect: >-
+    One version is kept, and its use stays limited to that background.
+  test: >-
+    check-design --asset composites each edge pixel of the symbol over white and over black and reports the median contrast per size and background. Hint naming the background and the sizes under the cutoff; the reviewer checks the dark and light versions on the contact sheet.
+  example: >-
+    The deep blue mark's edge stands out on white and melts into black, so the SVG switches to a light fill in dark themes.
+  counterexample: >-
+    A navy favicon that disappears in every dark browser tab.
+
+- id: GR5
+  name: The small sizes read as the same mark, judged blind
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-identity
+  rule: >-
+    Show the contact sheet to a fresh agent that did not draw the symbol and was not told the brand, and ask what it sees at 16 px and 32 px and whether those are the same mark as the large one. When it names something else, or says the small ones are a different mark, simplify the small version (GS2) and look again.
+  why: >-
+    Whoever drew the symbol sees the idea in it at any size, because they know what it is; only someone who does not know can say whether the small sizes still carry it. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H5
+  source: >-
+    Our claim, not verified yet. The H5 row says how the blind look is to be validated; no number is used.
+  when_to_break: >-
+    A symbol that is never shown under 48 px (a building sign, a stage backdrop) needs no blind look at small sizes, declared with break-a-rule first.
+  break_effect: >-
+    The review time goes to the large uses, and the small sizes stay unchecked by design.
+  test: >-
+    A blind look: a fresh agent that did not draw the symbol sees only sheet.png, the blind copy of symbol-sheet.png that check-design --asset writes outside the project with each tile labeled by its size only, and says, in words, what it sees at 16 px and at 32 px and whether they are the large one; the reviewer compares that with the idea. In v1.0 the answer is reported in words only and is not counted by the effect gate; the CLI never says a symbol is recognizable.
+  example: >-
+    Shown only the sheet, the fresh agent says "a loaf with a cut, the same at every size", which matches the idea.
+  counterexample: >-
+    The designer looks at their own favicon, knows it is a loaf, and approves a 16 px render that a stranger reads as a brown square.
+
+- id: GR6
+  name: The piece fits its declared canvas
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Check that the content of a piece stays inside the canvas its goal declares with `Size:` (GD2), at every size: nothing runs past the right or the bottom edge, where the rendered image cuts it. A raster piece is an image of exactly the declared size.
+  why: >-
+    What runs past the canvas is cut from the image that ships, and the part cut is often the end of a line or the edge of the symbol. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H6
+  source: >-
+    Our claim, not verified yet. The H6 row says how the spill is read; no number is used as a cutoff. Making each piece at its exact canvas is GD2.
+  measure: piece.fit
+  when_to_break: >-
+    A piece whose idea is a crop (a symbol cut by the edge on purpose, GD4) may run past the canvas, declared with break-a-rule first.
+  break_effect: >-
+    The cut reads as intended, and the rest of the piece stays inside the canvas.
+  test: >-
+    check-design --asset renders the piece at each declared Size, writes the PNG and reports how far the content runs past the right or bottom edge, or compares a raster piece with its natural size. Hint when it spills or the size differs; the reviewer looks at the PNG.
+  example: >-
+    A 1200x630 link preview whose headline wraps inside the canvas and whose PNG shows every line.
+  counterexample: >-
+    A link preview whose last line sits 40 px below the canvas and is missing from the PNG.
+
+- id: GR7
+  name: Every color of a piece is a Brand color
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Check that every color drawn in the piece (text, backgrounds, borders, gradient stops, SVG fills and strokes) is one of the `- Color:` lines of `## Brand` in LAZULI.md, as GD1 asks. A color that is not there is drift, or a choice to declare.
+  why: >-
+    Pieces made one at a time drift a shade each time, and an exact comparison with the Brand list catches the drift before it ships. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H7
+  source: >-
+    Our claim, not verified yet. The H7 row says how colors are read and what is not read; no number is used as a cutoff. Taking every color from the Brand tokens is GD1.
+  measure: piece.palette
+  when_to_break: >-
+    A co-branded piece that must carry a partner's colors may add them, declared with break-a-rule first, naming the partner (GD1).
+  break_effect: >-
+    Both brands appear as themselves, and the partner's colors are explained instead of reading as drift.
+  test: >-
+    check-design --asset reads the computed colors of the piece and lists each one that is not a Brand color, with where it is drawn. Hint when one is off; the reviewer checks whether it is there on purpose.
+  example: >-
+    An Open Graph piece whose background, headline and accent are the ink, paper and dawn Brand colors and nothing else.
+  counterexample: >-
+    A post whose pink badge was picked from a photo, a color the Brand never declared.
+
+- id: GR8
+  name: Every font of a piece is a Brand font
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Check that every font family the piece renders is one of the `- Font:` lines of `## Brand` in LAZULI.md, as GD1 asks. A family that is not there is usually a font that did not load or the system default; a few glyphs the Brand font lacks drawn in another family are not counted (H8).
+  why: >-
+    A piece set in the system default because its font did not load looks like someone else's, and only the rendered family shows it. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H8
+  source: >-
+    Our claim, not verified yet. The H8 row says how fonts are read and what is not counted; no number is used as a cutoff. Taking every font from the Brand tokens is GD1.
+  measure: piece.fonts
+  when_to_break: >-
+    A piece that quotes another brand's type on purpose (a partner logo set in its own face) may add it, declared with break-a-rule first.
+  break_effect: >-
+    The quoted face reads as the partner's, and the rest of the piece stays in the Brand font.
+  test: >-
+    check-design --asset reads the font families the browser rendered for the visible text of the piece and lists each one that is not a Brand font. Hint when one is off; the reviewer checks the font loads where the piece is rendered.
+  example: >-
+    A presentation cover whose title and subtitle both render in the Brand font, loaded from the piece's own files.
+  counterexample: >-
+    A cover meant to be in the Brand font that rendered in Arial because the font file path was wrong.
+
+- id: GR9
+  name: The piece shows the Brand symbol file
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-derived-pieces
+  rule: >-
+    Check that the piece shows the symbol by pointing to a file named on a `- Symbol:` line of `## Brand` in LAZULI.md (an img, an SVG image or use, or a CSS background), the small version where its range covers the size, as GD1 asks. Do not paste a copy of the symbol's markup into the piece.
+  why: >-
+    A pasted or redrawn copy of the symbol drifts from the file the brand keeps, and pointing to the file keeps every piece on the current mark. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H9
+  source: >-
+    Our claim, not verified yet. The H9 row says how the reference is found and what is not recognized; no number is used as a cutoff. Taking the symbol from the Brand tokens is GD1.
+  measure: piece.symbol
+  when_to_break: >-
+    A piece meant to carry no symbol (a quote post in a series the symbol already frames) may leave it out, declared with break-a-rule first.
+  break_effect: >-
+    The piece stays quiet, and the series carries the brand.
+  test: >-
+    check-design --asset looks for a reference to a Brand symbol file among the piece's images, SVG images and uses and CSS backgrounds, and reports the file and the size it is drawn at. Hint when none points to a Brand symbol; the reviewer checks the version fits the size.
+  example: >-
+    A favicon piece whose img points to brand/symbol-small.svg, the Brand symbol declared up to 32 px.
+  counterexample: >-
+    An Open Graph piece with the symbol's paths pasted inline, a copy that still shows last year's mark.
+
+# GR10 is the one page rule of this area: check-design on a page reads the first view's colors and compares them
+# with the Brand Color lines of LAZULI.md. The cutoffs are carried over (H10), not picked from a page.
+- id: GR10
+  name: The first view shows a Brand color
+  area: graphic
+  moment: review
+  skill: lazuli-graphic-identity
+  rule: >-
+    Check that the first view of a page shows at least one color of the Brand (a `- Color:` line of `## Brand` in LAZULI.md): the colors the first view is made of include one within the cutoff distance of a Brand color, over at least the cutoff share of the view. When none is, either bring a Brand color into the first view or declare the move away from the brand.
+  why: >-
+    The Brand colors are how a page is recognized as this brand. A first view made only of other colors reads as another brand, and nothing else in a page check would say so. (our claim)
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H10
+  source: >-
+    Our claim, not verified yet. maxDeltaE and minShare are carried over from numbers the kit already uses; maxHueDeg and minChroma are our claim; all four were set before any page was read; the H10 row says where each comes from and lists what was observed afterwards, which is not evidence. Declaring the Brand tokens is GI4.
+  measure: color.brand
+  threshold: { maxDeltaE: 10, minShare: 0.005, maxHueDeg: 30, minChroma: 10 }
+  when_to_break: >-
+    A page that moves the brand to another color on purpose (a campaign, a rebrand in progress), declared with break-a-rule first.
+  break_effect: >-
+    The page shows the new color in the first view, and a visitor who knows the brand may not recognize it at first sight.
+  test: >-
+    check-design reads the colors of the first view from the screenshot and takes, for each Brand Color line, the colors within the cutoff distance (Delta E 1976). A Brand color is present when those colors cover at least the cutoff share of the first view, summed on the unrounded shares. Hint when none is, naming for each Brand color the nearest color of the view, its distance and its share, and the share covered within the cutoff distance. When a Brand color has a chroma of at least minChroma, the hint also says how much of the first view is in its hue at another lightness or chroma: the colors of the view with a chroma of at least minChroma, a hue within maxHueDeg of the token's and a distance above the cutoff distance, summed on the unrounded shares, when that sum reaches the cutoff share; this line never turns a hint into a pass. With no Brand Color line there is no finding, and a note says so.
+  example: >-
+    A first view whose hero is the brand's blue, or whose button and logo carry it.
+  counterexample: >-
+    A first view in red and white for a brand whose only Color line is a green.

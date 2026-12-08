@@ -1,0 +1,164 @@
+# Flows. A flow is the path a person takes to finish one task: from the first screen to the point where
+# the task is done. These rules are for the moment the flow is designed. The CLI never acts on a real site:
+# a simulated task (record-task) walks the flow by reading each screen, and the reviewer judges the rest.
+
+- id: XF1
+  name: The main task and where it ends are written first
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Before designing any screen of a flow, write the main task as the goal's Do line on its piece and the first screen of that task as its Target line in LAZULI.md, and write in one sentence where the task ends (the screen or message that tells the person it is done). Every step of the flow is judged against that task and that end.
+  why: >-
+    A flow drawn without a named task collects screens that each look reasonable and lead nowhere in particular; with the task and its end written down, every step can be asked whether it moves the person toward that end. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-25 states this as a rule. It follows the kit's own practice of judging every effect against a goal (set-goals, the Do and Target lines of LAZULI.md).
+  when_to_break: >-
+    An exploratory space with no single task (a gallery, an archive meant for browsing) may name a few small tasks instead of one main task, declared with break-a-rule first.
+  break_effect: >-
+    The person is free to wander, and the flow is judged by how easily each small task is found rather than by one path.
+  test: >-
+    The reviewer checks that the goal has a Do line and a Target line before the flow is designed and that the end of the task is written. record-task walks the flow from the Target screen and records whether the tester reached that end.
+  example: >-
+    Do: book a first visit to the clinic. Target: the home page. The task ends on the screen that shows the booked date and time.
+  counterexample: >-
+    A booking flow designed screen by screen with no written task, where nobody can say which screen means the booking is done.
+
+- id: XF2
+  name: Cut the steps and fields everyone assumes are required
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    For each step and each field of the flow, write what it is for: the person's task or a stated business need. A step or field that serves neither is removed, or moved after the task is done. Do not keep a step only because flows of this kind usually have it.
+  why: >-
+    Every question and every screen costs the person time and attention, and the ones carried over from habit are the easiest to cut without losing anything the task needs.
+  origin: source
+  source: >-
+    GOV.UK Design System, Question pages, https://design-system.service.gov.uk/patterns/question-pages/ (section on asking only what you need, opened 2026-11-25): make sure you know why you are asking every question, and use a question protocol to check each one is needed. GOV.UK Service Manual, Designing good questions, https://www.gov.uk/service-manual/design/designing-good-questions (section "Ask questions that users understand", opened 2026-11-25): know why you are asking every question. That the same test applies to whole steps, and that steps kept from habit are the easiest to cut, are our claim.
+  when_to_break: >-
+    A step a regulation or a contract requires (an identity check, a consent) stays even when it serves neither the task nor the business directly, declared with break-a-rule first and named as the requirement it meets.
+  break_effect: >-
+    The flow is longer by that step, and the person is told why it is there, which costs less trust than an unexplained question.
+  test: >-
+    The reviewer checks that each step and field has a written purpose and that none without one remains before the task ends. record-task counts the steps the tester walked to finish the task.
+  example: >-
+    A quote request that asks for name, e-mail and the job to be done, with company size moved to an optional question after the request is sent.
+  counterexample: >-
+    A contact form that asks for date of birth, gender and how the person heard about the company before it lets them send a question.
+
+- id: XF3
+  name: One memorable moment in the flow, chosen on purpose
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Choose one moment of the flow for the person to remember (a confirmation that feels personal, a step that shows progress in a way the brand owns) and log the choice with record-decision. Keep every other step plain, so the chosen moment stands out.
+  why: >-
+    A flow where every step tries to delight blurs into noise, while one chosen moment gives the person something to recall and tell, and the rest of the flow stays fast. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-25 supports it. It comes from the kit author's internal product plan (award level for UX: one moment of the flow the person remembers) and is checked only by the tester's recall until the A/B tests it.
+  when_to_break: >-
+    A flow done under stress or in a hurry (a payment error, an urgent support request) may have no designed moment at all, declared with break-a-rule first.
+  break_effect: >-
+    The flow stays quiet and quick, which suits a person who wants it over with.
+  test: >-
+    The decision is logged with record-decision on the flow's piece. record-task asks the tester, at the end of the simulated task, which moment they remember, and the reviewer compares the answer with the logged decision when one tester saw every step (otherwise remembered is not measured).
+  example: >-
+    A booking that ends on a confirmation naming the person and the professional they will meet, with a small map of the street, while every earlier step is a plain question.
+  counterexample: >-
+    A signup where every step has its own animation and illustration, so the tester remembers none of them.
+
+- id: XF4
+  name: Each step offers one main next action
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Give each step of the flow one main action that moves the task forward, shown as the strongest control of the step. Other actions (go back, save for later, cancel) are present but weaker, so the person never has to choose between two equal ways forward.
+  why: >-
+    When two controls look equally important, the person stops to decide which one continues the task; one main action removes that pause. (our claim)
+  origin: hypothesis
+  source: >-
+    Our claim: no page opened on 2026-11-25 states it. record-task counts the choices offered in the first view and where the tester hesitated, which is how it gets tested.
+  when_to_break: >-
+    A step whose purpose is a real choice between two paths (sign in or continue as a guest) shows both as equals, declared with break-a-rule first.
+  break_effect: >-
+    The person sees the choice as theirs to make instead of being nudged, at the cost of a short pause.
+  test: >-
+    The reviewer checks one main action per step in the captures. record-task records the choices offered in the first view of each step and the steps where the tester hesitated.
+  example: >-
+    A step of a booking with one filled Continue button and a plain Back link beside it.
+  counterexample: >-
+    A step with Continue, Save and Next as three buttons of the same size and color.
+
+- id: XF5
+  name: Do not ask for what the person already gave
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Within one flow, information the person already entered or was given is filled in for them or offered to select, never asked again. The exceptions are the ones WCAG 2.2 3.3.7 names: re-entry that is essential, re-entry for security (confirming a new password), and information that is no longer valid.
+  why: >-
+    Asking twice adds work and makes the person recall what they typed steps ago, which weighs most on people with memory or cognitive disabilities.
+  origin: norm
+  source: >-
+    W3C, Understanding SC 3.3.7 Redundant Entry (level A), https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html (sections "Success Criterion", "Intent", opened 2026-11-25): information previously entered or provided in the same process is auto-populated or available to select, with the exceptions essential, security and no longer valid; browser autocomplete alone is not sufficient. GOV.UK Design System, Question pages, https://design-system.service.gov.uk/patterns/question-pages/ (opened 2026-11-25): ask for a piece of information only once within a journey and reuse earlier answers.
+  when_to_break: >-
+    The criterion's own exceptions are the only room: a password confirmation, a game of memory, data that expired. A declared break never waives the criterion beyond them.
+  break_effect: >-
+    No effect is bought by asking twice outside the exceptions. Inside them, the repeat protects the person (a mistyped new password is caught).
+  test: >-
+    The reviewer walks the flow and lists every field that asks again for something given earlier in the same process. record-task records the steps of the simulated task, so the repeated question shows in the walk.
+  example: >-
+    A checkout whose billing address offers "Same as delivery address", already checked.
+  counterexample: >-
+    A booking that asks for the e-mail on the first step and again on the confirmation step.
+
+- id: XF6
+  name: An error keeps the input and says how to fix it
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    When the flow rejects an answer, keep everything the person typed, say in text what went wrong and how to fix it, and show that message next to the field it is about (and, on a long form, in a summary at the top that links to it). Never clear the fields or show only a color.
+  why: >-
+    A cleared form makes the person start over and hides what was wrong; a message that only says something is invalid leaves them guessing the fix, and many give up there.
+  origin: source
+  source: >-
+    GOV.UK Design System, Error message, https://design-system.service.gov.uk/components/error-message/ (opened 2026-11-25): show the message next to the field and in the error summary, explain what went wrong and how to fix it, do not clear any form fields. GOV.UK Design System, Recover from validation errors, https://design-system.service.gov.uk/patterns/validation/ (opened 2026-11-25): redisplay the page with the answers still in the fields, error summary at the top, each message next to its field. W3C, Understanding SC 3.3.1 Error Identification, https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html (opened 2026-11-25): the item in error is identified and the error described in text; the criterion does not fix where the message appears. W3C, Understanding SC 3.3.3 Error Suggestion, https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html (opened 2026-11-25): when a correction is known it is suggested, unless that would jeopardize security or purpose. That the message belongs next to the field is the GOV.UK guidance, not a WCAG requirement.
+  when_to_break: >-
+    A field that must be typed again for security (a password, a card security code) is cleared on purpose, declared with break-a-rule first, and the message says it was cleared.
+  break_effect: >-
+    The secret is not left in the page, at the cost of the person typing it once more.
+  test: >-
+    The error state is staged on a local run (the CLI renders only the default state). The reviewer checks in the capture that the typed values stay, that each message names the problem and the fix, and that it sits next to its field.
+  example: >-
+    "Enter a date of birth in the past, like 27 3 1990", under the date field, with the typed day and month still there.
+  counterexample: >-
+    A form that reloads empty with a red border on two fields and the words "Invalid input" at the top.
+
+- id: XF7
+  name: Ask for accounts, newsletters and surveys after the task
+  area: ux
+  moment: create
+  skill: lazuli-ux-flows-and-forms
+  rule: >-
+    Let the person finish the main task first. Offer account creation, newsletter signup and surveys after the task is done (on the confirmation screen), and when the flow starts tell the person that the offer will come at the end.
+  why: >-
+    An account invitation before or during the task pulls the person away from finishing it, makes them think an account is required, and makes the task fields look like account fields; at the end most data is already given.
+  origin: source
+  source: >-
+    Baymard Institute, Save Account Creation for the Confirmation Step, https://baymard.com/blog/delayed-account-creation (sections on where to ask and why the confirmation step works, opened 2026-11-25): invite guests to create an account on the order confirmation page, never before or during checkout; tell guests at the start that they can create one after checkout. That newsletters and surveys follow the same rule is our claim.
+  when_to_break: >-
+    A product the task cannot be done without an account (a bank, a private dashboard) asks for the account first, declared with break-a-rule first and saying why on the first screen.
+  break_effect: >-
+    The person knows the account is the price of entry before investing time, which costs less than finding out halfway.
+  test: >-
+    The reviewer checks that no account, newsletter or survey prompt appears before the task ends. record-task records the step where any such prompt appeared during the simulated task.
+  example: >-
+    An order confirmation that says "Save your details for next time" with only a password field.
+  counterexample: >-
+    A modal asking for a newsletter signup over the first step of the checkout.

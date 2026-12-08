@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hidden text</title>
+<style>
+body{margin:0;padding:48px;background:#fff;color:#111;font-family:system-ui,sans-serif}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;color:#eee}
+.clipped{clip-path:inset(50%);color:#eee}
+</style></head><body>
+<p>Visible text stays measured.</p>
+<button><span class="sr-only">Screen reader label</span>X</button>
+<p class="clipped">Clip path hidden text</p>
+</body></html>

@@ -1,0 +1,21 @@
+# Synthetic copy for the slots of the password field, shown by lazuli show-catalog. label names the field; field-id
+# and message-id are the ids of the input and of its field message (strength-id of the meter, in the strength form),
+# one set per field on a page; help shows under it; error replaces help when the password is too short, and names
+# the field and the fix; reveal names the toggle that shows the password. strength is the meter's word before
+# anything is typed; weak, fair, good and strong are its words at each level. autocomplete is new-password on a
+# sign-up or change form and current-password on a sign-in form; minlength is the shortest password the form
+# accepts, which help and error name.
+label: Password
+field-id: account-password
+message-id: account-password-message
+help: Use 12 or more characters. A short sentence works well.
+error: Your password needs 12 or more characters. Try a short sentence.
+autocomplete: new-password
+minlength: "12"
+reveal: Show password
+strength-id: account-password-strength
+strength: "Strength: shows as you type"
+weak: "Strength: weak"
+fair: "Strength: fair"
+good: "Strength: good"
+strong: "Strength: strong"

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>Drawing of a plump stoneware teapot on a wooden board, with steam rising from the spout and a tea towel folded beside it</title>
+<rect x="0" y="0" width="640" height="640" fill="#f1ece2"/>
+<path d="M60 470 H580 L600 540 H40 Z" fill="#b08458"/>
+<path d="M40 540 H600 V560 H40 Z" fill="#8c6444"/>
+<path d="M440 470 L600 440 L620 520 L470 540 Z" fill="#dfe8ee"/>
+<path d="M455 488 L608 462 M462 512 L614 490" stroke="#7aa7c2" stroke-width="6"/>
+<path d="M150 470 Q130 330 280 300 Q430 330 410 470 Z" fill="#335c4f"/>
+<path d="M190 330 Q280 300 370 330" fill="none" stroke="#4c7a6a" stroke-width="10"/>
+<ellipse cx="280" cy="300" rx="80" ry="16" fill="#2a4a40"/>
+<path d="M250 290 Q280 260 310 290 Z" fill="#335c4f"/>
+<circle cx="280" cy="262" r="10" fill="#335c4f"/>
+<path d="M150 380 Q90 360 70 300 Q90 300 110 320 Q130 350 160 360 Z" fill="#335c4f"/>
+<path d="M405 340 Q470 330 470 390 Q470 440 410 440" fill="none" stroke="#335c4f" stroke-width="22"/>
+<path d="M70 280 Q55 250 75 225 Q95 200 80 170 M95 270 Q85 245 100 225" fill="none" stroke="#c8ced4" stroke-width="5" stroke-linecap="round"/>
+</svg>

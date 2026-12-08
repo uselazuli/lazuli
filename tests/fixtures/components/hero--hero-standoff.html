@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero, hero-standoff, light</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; }</style>
+</head>
+<body>
+<main>
+<section data-piece="hero" class="hero hero--standoff" aria-labelledby="hero-title">
+<style>
+section[data-piece="hero"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0.25rem;
+  --lz-radius-m: 0.25rem;
+  --lz-radius-l: 0.25rem;
+  --lz-radius-pill: 999rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 0.125rem;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.333;
+  --lz-scale-steep: no;
+  --lz-weight-display: 400;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.02em;
+  --lz-track-label: 0em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 3.75rem;
+  --lz-measure: 58ch;
+  --lz-dur-1: 0ms;
+  --lz-dur-2: 0ms;
+  --lz-dur-3: 0ms;
+  --lz-stagger: 0ms;
+  --lz-ease-out: linear;
+  --lz-ease-in-out: linear;
+  --lz-ease-spring: linear(0, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="hero"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="hero"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/*
+  hero: one headline leads the first view.
+  Type steps on a 1.333 scale from 1rem (defaults.scale-ratio in piece.yaml): 1, 1.333, 3.157, 4.209, 5.61 rem.
+  The copy and the drawing stand on one ground line at the foot of the view, so the empty space gathers above
+  them instead of spreading as even padding. On narrow screens the drawing shrinks and rests beside the action.
+*/
+section[data-piece="hero"] {
+  --hero-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100svh;
+  padding: clamp(calc(2 * var(--lz-space)), 6vw, calc(5.5 * var(--lz-space))) var(--hero-gutter) clamp(calc(2.5 * var(--lz-space)), 7vw, calc(6 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+section[data-piece="hero"] *,
+section[data-piece="hero"] *::before {
+  box-sizing: border-box;
+}
+
+.hero__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(calc(2 * var(--lz-space)), 6vw, calc(7 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+.hero__copy {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: end;
+  min-width: 0;
+  padding-bottom: calc(3 * var(--lz-space));
+}
+
+.hero__eyebrow {
+  position: relative;
+  margin: 0 0 calc(1.75 * var(--lz-space));
+  padding-left: calc(2.5rem + 0.75 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hero__eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 2.5rem;
+  height: 0.1875rem;
+  background: var(--lz-action);
+}
+
+.hero__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 5.61rem;
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero__lede {
+  max-width: var(--lz-measure);
+  margin: calc(2.25 * var(--lz-space)) 0 calc(2.75 * var(--lz-space));
+  font-size: 1.333rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hero__action {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--lz-control-h);
+  padding: var(--lz-space) calc(2 * var(--lz-space));
+  border-radius: var(--lz-radius-s);
+  background: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.hero__action:hover {
+  background: color-mix(in oklab, var(--lz-action) 82%, var(--lz-ink));
+}
+
+.hero__action:active {
+  background: color-mix(in oklab, var(--lz-action) 70%, var(--lz-ink));
+  transform: translateY(0.0625rem);
+}
+
+.hero__action:focus-visible {
+  outline: 0.1875rem solid var(--lz-ink);
+  outline-offset: 0.25rem;
+}
+
+.hero__media {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: end;
+  justify-self: end;
+  width: 100%;
+  max-width: 18rem;
+  margin: 0;
+}
+
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 64rem) {
+  .hero__frame {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
+    column-gap: var(--lz-space);
+  }
+
+  .hero__copy {
+    grid-column: 1 / -1;
+  }
+
+  .hero__lede {
+    max-width: min(58ch, 100% - 12rem);
+  }
+
+  .hero__title {
+    font-size: 4.209rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero__frame {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 6rem);
+  }
+
+  .hero__copy {
+    padding-bottom: calc(2.5 * var(--lz-space));
+  }
+
+  .hero__title {
+    font-size: 3.157rem;
+  }
+
+  .hero__lede {
+    max-width: none;
+    margin: calc(1.5 * var(--lz-space)) 0 calc(2 * var(--lz-space));
+    font-size: 1rem;
+  }
+}
+
+/*
+  hero-standoff (breaks UR3 through UC9 pushed past its excess_when): the drawing moves into the headline's grid
+  box and grows to its weight. Its disc stands on the foot of the headline, over the end of the lines. On wide
+  screens it is taller than the headline and reaches up into the empty space above; on a phone it stays within
+  the headline's height. It never goes below the headline, so the lede stays whole. Two claims of
+  near-equal weight, the date and the craft, and neither leads. Sizes are in em of the headline, so the overlap
+  follows the headline at every width.
+*/
+.hero--standoff .hero__clash {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--lz-font-display);
+  font-size: 5.61rem;
+}
+
+.hero--standoff .hero__clash .hero__title {
+  font-size: 1em;
+}
+
+.hero--standoff .hero__clash .hero__media {
+  position: absolute;
+  right: -2em;
+  bottom: 0;
+  z-index: 1;
+  width: 5em;
+  max-width: none;
+  margin: 0;
+}
+
+.hero--standoff .hero__media img {
+  border-radius: 50%;
+  background: var(--lz-paper);
+}
+
+@media (max-width: 64rem) {
+  .hero--standoff .hero__clash {
+    font-size: 4.209rem;
+  }
+
+  .hero--standoff .hero__clash .hero__media {
+    right: -1.5em;
+    width: 4em;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero--standoff .hero__clash {
+    font-size: 3.157rem;
+  }
+
+  .hero--standoff .hero__clash .hero__media {
+    right: 0;
+    width: 3.6em;
+  }
+}
+</style>
+  <div class="hero__frame">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">Bicycle repair, open Monday to Saturday</p>
+      <div class="hero__clash">
+        <h1 class="hero__title" id="hero-title">Bring the bike in on Monday, ride it home on Friday.</h1>
+        <figure class="hero__media">
+          <img src="img/hero-wheel.svg" alt="Drawing of a spoked wheel laced three-cross" width="640" height="640">
+        </figure>
+      </div>
+      <p class="hero__lede">We true wheels, bleed brakes and rebuild hubs, and we call you with the price before we touch a bolt.</p>
+      <a class="hero__action" href="#book" data-primary>Book a repair slot</a>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

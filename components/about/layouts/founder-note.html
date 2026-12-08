@@ -1,0 +1,19 @@
+<!-- about, founder's note: a letter from the person who started the company, set at a reading measure with its greeting, its paragraphs and a signature in the display face. In the margin beside it stand the founder's portrait, name and role and the date the letter was written, as on a letter's head. -->
+<section data-piece="about" data-layout="founder-note" class="about-note" aria-labelledby="about-note-title">
+  <div class="about-note__frame">
+    <h2 class="about-note__title" id="about-note-title">{{note-title}}</h2>
+    <div class="about-note__margin">
+      <span data-element="avatar" data-form="single" data-size="l" role="img" aria-label="{{note-name}}"><span data-part="initials" aria-hidden="true">{{note-initials}}</span><img data-part="photo" src="{{note-src}}" alt="" data-initials="{{note-initials}}" decoding="async"></span>
+      <p class="about-note__who"><span class="about-note__name">{{note-name}}</span> <span class="about-note__role">{{note-role}}</span></p>
+      <p class="about-note__date"><time datetime="{{note-date-iso}}">{{note-date}}</time></p>
+    </div>
+    <div class="about-note__letter">
+      <p class="about-note__greeting">{{note-greeting}}</p>
+      <p class="about-note__letter-p">{{note-1}}</p>
+      <p class="about-note__letter-p">{{note-2}}</p>
+      <p class="about-note__letter-p">{{note-3}}</p>
+      <p class="about-note__off">{{note-sign-off}}</p>
+      <p class="about-note__sign">{{note-name}}</p>
+    </div>
+  </div>
+</section>

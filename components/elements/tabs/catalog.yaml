@@ -1,0 +1,15 @@
+# Synthetic copy for the slots of the tabs, shown by lazuli show-catalog. label names the row of tabs for assistive
+# tech; each tab has its words and an id, each panel an id and its text. The ids are one per tabs on a page.
+label: About the brake service
+tab-1: What we do
+tab-1-id: brake-tab-work
+panel-1-id: brake-panel-work
+panel-1: "New pads, fresh fluid and both rotors trued. The mechanic rides the bike round the yard before calling you, so the lever feels right the first time you pull it."
+tab-2: Price
+tab-2-id: brake-tab-price
+panel-2-id: brake-panel-price
+panel-2: "$48 for both wheels, pads extra. We call you before any work that costs more than the quote."
+tab-3: Before you come
+tab-3-id: brake-tab-before
+panel-3-id: brake-panel-before
+panel-3: "Bring the bike in before ten and it is usually ready the same day. Leave the lights and the bags at home."

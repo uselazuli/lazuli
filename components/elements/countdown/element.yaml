@@ -1,0 +1,25 @@
+# The countdown has one state, default: the time left is words, written from the visitor's clock when the script starts
+# and again when the person comes back to the page, never on a timer, so nothing updates on its own while it is read
+# (WCAG 2.2.2), nothing moves and nothing is announced. The block form leads with the date and has a
+# rule of the line color above it; the line form keeps the date and the time left on one line, for a heading or a card.
+kind: element
+id: countdown
+name: Countdown
+family: display
+rules: [RV2, RV3, TR1]
+tokens: [border-w, font-display, font-text, ink, line, measure, numerals, scale, space, track-display, weight-display, weight-text]
+slots: [starts-iso, ends-iso, date, zone, left-asof, left-days, left-day, left-hours, left-hour, left-minutes, left-minute, left-now, left-passed]
+forms: [line, block]
+sizes: [s, m, l]
+states: [default]
+script: true
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one countdown alone has no composition to measure (scale contrast)" }
+    - { rule: TC5, reason: "the longest text on a page holding one countdown in its block form is the date, which check-design reads as body text; it is set in the display face a few steps up the scale on purpose, as the fact the block leads with, and holds no running text; next to running text the body size is the page's own" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one countdown alone has no composition to measure (empty space is all leftover around one line of words)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one countdown alone has no composition to measure (the date and the time left are the only blocks)" }
+    - { rule: PA11, reason: "a countdown tells the time left and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a countdown tells the time left and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

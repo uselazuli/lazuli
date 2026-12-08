@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>Drawing of the Brewer in moss green seen from the side, plump, with a short sharp-lipped spout and a looped handle</title>
+<rect width="1200" height="900" fill="#e9e4da"/>
+<rect y="700" width="1200" height="200" fill="#d4cbbb"/>
+<ellipse cx="600" cy="712" rx="300" ry="28" fill="#bcb2a1"/>
+<g transform="translate(600 520) scale(1.5)"><path d="M-140 -50 Q-240 -60 -232 20 Q-224 92 -128 64" fill="none" stroke="#5f7d4a" stroke-width="26" stroke-linecap="round"/><path d="M118 -20 Q190 -36 214 -112 L238 -118 Q232 -14 142 44 Z" fill="#5f7d4a"/><ellipse rx="152" ry="122" fill="#5f7d4a"/><path d="M-148 30 Q0 140 148 30 Q120 122 0 122 Q-120 122 -148 30 Z" fill="#4b6639"/><ellipse cy="-110" rx="82" ry="18" fill="#4b6639"/><circle cy="-136" r="18" fill="#5f7d4a"/></g>
+<path d="M470 420 Q450 520 500 610" fill="none" stroke="#7e9a68" stroke-width="12" stroke-linecap="round"/>
+</svg>

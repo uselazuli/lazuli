@@ -1,0 +1,87 @@
+/*
+  catalog, the list: the heading and the lede over one table across the band. The coffee's name is the row head at
+  a heavier weight; origin and roast in the text face; the two bag prices set right in lining tabular figures so each
+  column lines up by its last figure; stock in words in the last column, the words of a coffee that is out in the
+  quiet ink. Under the table, how many coffees show beside the pages.
+*/
+[data-layout="list"] .cat-list__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cat-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="list"] .cat-list__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="list"] .cat-list__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cat-t2), 3vw, var(--cat-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="list"] .cat-list__lede {
+  grid-column: 8 / -1;
+  max-width: 44ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="list"] .cat-list__table,
+[data-layout="list"] .cat-list__empty,
+[data-layout="list"] .cat-list__foot {
+  grid-column: 1 / -1;
+}
+
+[data-layout="list"] .cat-list__table {
+  inline-size: 100%;
+}
+
+[data-layout="list"] .cat-list__table tbody th {
+  min-inline-size: 11rem;
+}
+
+[data-layout="list"] .cat-list__table tbody td:nth-child(2) {
+  min-inline-size: 14rem;
+}
+
+[data-layout="list"] .cat-list__table td[data-type="number"] {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+[data-layout="list"] .cat-list__table td[data-stock] {
+  min-inline-size: 11rem;
+}
+
+[data-layout="list"] .cat-list__table td[data-stock="out"] {
+  color: var(--cat-quiet);
+}
+
+[data-layout="list"] .cat-list__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+}
+
+[data-layout="list"] .cat-list__count {
+  margin: 0;
+  color: var(--cat-quiet);
+  font-size: 0.9375rem;
+}

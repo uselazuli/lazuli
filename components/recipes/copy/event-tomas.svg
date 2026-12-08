@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Tomas in a red walking jacket and a rucksack, on the river path by the water</title>
+<rect width="480" height="600" fill="#dbe7ea"/>
+<path d="M0 250 Q120 220 240 246 Q360 270 480 236 L480 330 L0 330 Z" fill="#9ab79a"/>
+<rect y="320" width="480" height="120" fill="#7fa6b8"/>
+<path d="M30 370 H150 M220 400 H380 M300 352 H440" stroke="#b9d0da" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 430 L480 410 L480 600 L0 600 Z" fill="#c9b48e"/>
+<g stroke="#5f7d4a" stroke-width="6" stroke-linecap="round"><path d="M30 440 L22 380 M46 440 L50 372 M62 436 L74 390 M420 420 L410 360 M436 418 L440 352 M452 416 L466 372"/></g>
+<path d="M150 260 L330 260 L344 420 L136 420 Z" fill="#4c5a3a"/>
+<path d="M124.5 596.5 L137.1 428.5 Q149.7 350.8 208.5 342.4 L271.5 342.4 Q330.3 350.8 342.9 428.5 L355.5 596.5 Z" fill="#b8402e"/>
+<rect x="219" y="292" width="42" height="60.9" rx="14.7" fill="#e3b897"/>
+<ellipse cx="240" cy="250" rx="56.7" ry="69.3" fill="#e3b897"/>
+<path d="M177 243.7 Q174.9 161.8 240 159.7 Q305.1 161.8 303 243.7 Z" fill="#2e3a52"/><rect x="172.8" y="226.9" width="134.4" height="23.1" rx="8.4" fill="#e0a43a"/>
+<path d="M196 350 L184 600 M284 350 L296 600" stroke="#4c5a3a" stroke-width="16"/>
+<path d="M226 346 V600" stroke="#8f2f22" stroke-width="5"/>
+</svg>

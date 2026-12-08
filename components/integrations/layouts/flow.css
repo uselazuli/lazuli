@@ -1,0 +1,174 @@
+/*
+  integrations, flow: the heading, the lede and the action on the first four of twelve columns, and on the other
+  seven the book's mark at the head of a trunk line that runs down the rows. Each row branches off the trunk: what
+  moves along the branch is written on it, in words that also say the way it goes, and an arrowhead of the ink at
+  the branch's end points the same way (to the tool, back to the book, or both). The tool stands at the end of its
+  branch with its mark and its name, and what it does follows in a line. On a phone the branch keeps its words and
+  arrow over the tool, and what it does runs under it.
+*/
+[data-layout="flow"] .intg-flow__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--intg-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="flow"] .intg-flow__head {
+  grid-column: 1 / 5;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="flow"] .intg-flow__title {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--intg-t3), 3vw, var(--intg-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="flow"] .intg-flow__lede {
+  max-width: min(100%, 36ch);
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The action fills its column, up to 32rem; the headline stays at full ink and weight beside it. */
+[data-layout="flow"] .intg-flow__act {
+  justify-self: stretch;
+  max-width: min(100%, 32rem);
+  margin: 0;
+}
+
+[data-layout="flow"] .intg-flow__act > [data-element="button"] {
+  inline-size: 100%;
+}
+
+[data-layout="flow"] .intg-flow__map {
+  --trunk: calc(2 * max(1px, var(--lz-border-w)));
+  --arrow: calc(0.5 * var(--lz-space) + 0.25rem);
+  grid-column: 5 / -1;
+  min-width: 0;
+}
+
+[data-layout="flow"] .intg-flow__source {
+  display: flex;
+  align-items: center;
+  column-gap: var(--lz-space);
+  margin: 0;
+}
+
+[data-layout="flow"] .intg-flow__brand {
+  font-family: var(--lz-font-display);
+  font-size: var(--intg-t2);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+}
+
+/* The trunk runs down from under the book's mark. */
+[data-layout="flow"] .intg-flow__list {
+  margin: 0 0 0 calc(var(--lz-control-h) - var(--trunk) / 2);
+  padding: 0;
+  list-style: none;
+  border-inline-start: var(--trunk) solid var(--lz-ink);
+}
+
+[data-layout="flow"] .intg-flow__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 13rem) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--intg-gap);
+  padding-block: calc(0.875 * var(--lz-space));
+}
+
+[data-layout="flow"] .intg-flow__item + .intg-flow__item {
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+/* The branch: its words sit on a line of the ink that leaves the trunk and ends in an arrowhead. */
+[data-layout="flow"] .intg-flow__moves {
+  position: relative;
+  margin: 0;
+  padding: 0 calc(var(--arrow) + 0.5 * var(--lz-space)) calc(0.5 * var(--lz-space)) calc(var(--arrow) + var(--lz-space));
+  border-bottom: var(--trunk) solid var(--lz-ink);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="flow"] .intg-flow__moves::before,
+[data-layout="flow"] .intg-flow__moves::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(var(--trunk) / 2 - var(--arrow) / 2 - var(--trunk));
+  inline-size: var(--arrow);
+  block-size: var(--arrow);
+  background: var(--lz-ink);
+}
+
+/* Out: the arrowhead at the tool's end. In: at the book's end. Both: one at each end. */
+[data-layout="flow"] .intg-flow__item:is([data-way="out"], [data-way="both"]) .intg-flow__moves::after {
+  inset-inline-end: 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+[data-layout="flow"] .intg-flow__item:is([data-way="in"], [data-way="both"]) .intg-flow__moves::before {
+  inset-inline-start: 0;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+[data-layout="flow"] .intg-flow__item:not([data-way="in"], [data-way="both"]) .intg-flow__moves::before,
+[data-layout="flow"] .intg-flow__item[data-way="in"] .intg-flow__moves::after {
+  content: none;
+}
+
+[data-layout="flow"] .intg-flow__to {
+  display: flex;
+  align-items: center;
+  column-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  margin: 0;
+}
+
+[data-layout="flow"] .intg-flow__name {
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: clamp(550, calc(var(--lz-weight-text) + 200), 750);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="flow"] .intg-flow__does {
+  margin: 0;
+  color: var(--intg-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="flow"] .intg-flow__head,
+  [data-layout="flow"] .intg-flow__map {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 48rem) {
+  [data-layout="flow"] .intg-flow__item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(0.5 * var(--lz-space));
+  }
+}

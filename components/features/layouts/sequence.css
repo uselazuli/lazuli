@@ -1,0 +1,100 @@
+/*
+  features, sequence: the headline holds the left five columns and stays at the top while the steps run down the
+  right seven on the timeline item's spine, one step under the next with no box around any of them. Each step's
+  number hangs in the gutter before its spine in the display face, large and quiet, so the order is read before the
+  words. One column on a phone, the numbers kept.
+*/
+[data-layout="sequence"] .features-day__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="sequence"] .features-day__head {
+  grid-column: 1 / 6;
+  align-self: start;
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="sequence"] .features-day__title {
+  color: var(--ft-head);
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ft-t3), 4.4vw, var(--ft-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sequence"] .features-day__lede {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ft-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sequence"] .features-day__steps {
+  grid-column: 7 / -1;
+  display: grid;
+  row-gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: features-day;
+}
+
+[data-layout="sequence"] .features-day__step {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: var(--ft-gap);
+  counter-increment: features-day;
+}
+
+[data-layout="sequence"] .features-day__step::before {
+  content: counter(features-day);
+  color: color-mix(in oklab, var(--lz-ink) 55%, var(--lz-paper));
+  font-family: var(--lz-font-display);
+  font-size: var(--ft-t3);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+  text-align: end;
+}
+
+[data-layout="sequence"] .features-day__step [data-element="timeline-item"] {
+  min-width: 0;
+  max-width: 40rem;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="sequence"] .features-day__head,
+  [data-layout="sequence"] .features-day__steps {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="sequence"] .features-day__step {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  [data-layout="sequence"] .features-day__step::before {
+    font-size: var(--ft-t2);
+  }
+}
+
+/* The one action of the band is a control at its own size; the headline leads the band by its type size. */
+[data-layout="sequence"] .features-day__act {
+  margin: 0;
+}

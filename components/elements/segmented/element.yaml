@@ -1,0 +1,22 @@
+# Any number of options with the script. With no script the CSS places the plate under the first six options only:
+# a seventh or later chosen option shows the pressed ghost under an ink label instead of the plate.
+kind: element
+id: segmented
+name: Segmented control
+family: actions
+rules: [AO1, AO3, RV2, US3, UR9, UR10, UR11, MR1, MR10]
+tokens: [ink, paper, action, line, font-text, weight-display, track-label, case-label, numerals, radius-s, radius-pill, cut, corner, border-w, elev-1, inset, control-h, space, surface-1, surface-2, surface-3, dur-1, dur-2, ease-out, ease-in-out, ease-spring]
+slots: [legend, name, first, first-value, second, second-value, third, third-value]
+forms: [track]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, selected, disabled]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (empty space is all leftover around one control)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one control alone has no composition to measure (no block can lead when the control is the only block)" }
+    - { rule: PA11, reason: "a segmented control is a choice between peers, not an action, so a page holding only it shows no main action; the main action of the page is a solid button" }
+    - { rule: RV9, reason: "a segmented control is a choice between peers, not an action, so a page holding only it shows no main action; the main action of the page is a solid button" }

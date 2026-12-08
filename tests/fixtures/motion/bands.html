@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands</title>
+<style>
+  body { margin: 0; padding: 24px; background: #fff; }
+  div { height: 120px; margin: 0 0 24px; }
+  /* Planted: eight hard-stop bands of 100 px, one level apart from #101010. */
+  #bands {
+    width: 800px;
+    background-image: linear-gradient(to right,
+      #101010 0 100px, #111111 100px 200px, #121212 200px 300px, #131313 300px 400px,
+      #141414 400px 500px, #151515 500px 600px, #161616 600px 700px, #171717 700px 800px);
+  }
+  /* A smooth 256 px gradient from #000000 to #ffffff: about one level a pixel. */
+  #smooth { width: 256px; background-image: linear-gradient(to right, #000000, #ffffff); }
+  /* Room to scroll, so the scroll step moves the page. */
+  #room { height: 2000px; }
+</style>
+</head>
+<body>
+<div id="bands"></div>
+<div id="smooth"></div>
+<div id="room"></div>
+</body>
+</html>

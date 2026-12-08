@@ -1,0 +1,265 @@
+/*
+  bento: tiles on a twelve column grid, each spanning what its content weighs. The head runs the full width on the
+  paper, not in a tile: the headline takes seven columns at the look's largest step in a softer ink, so it is the
+  largest block, and the one solid action under the lede in the other five is a control at its own size. Under it the week
+  leads, a tall tile of seven columns, its title over the definition list at its large size and a note under it;
+  beside it the member count with its source, then a member's words. The first view holds no picture, so nothing
+  outweighs the action; the other layouts carry the pictures. A tile is the first surface step of the paper with the
+  medium radius and the look's corner, so the tiles read as one family drawn by the look. Nothing moves on its own:
+  the action answers a hover, nothing else. Type steps on the look's scale. On a tablet the lede and the action keep
+  to the right of the headline and the week takes the whole width; on a phone the tiles stack, the week first.
+*/
+section[data-piece="bento"] {
+  --bt-t1: calc(1rem * var(--lz-scale));
+  --bt-t2: calc(var(--bt-t1) * var(--lz-scale));
+  --bt-t3: calc(var(--bt-t2) * var(--lz-scale));
+  --bt-t4: calc(var(--bt-t3) * var(--lz-scale));
+  --bt-t5: calc(var(--bt-t4) * var(--lz-scale));
+  --bt-t6: calc(var(--bt-t5) * var(--lz-scale));
+  --bt-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --bt-gap: clamp(calc(0.75 * var(--lz-space)), 1.5vw, calc(1.25 * var(--lz-space)));
+  --bt-pad: clamp(var(--lz-space), 2vw, calc(1.75 * var(--lz-space)));
+  --bt-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-surface-1));
+  /* The headline is the largest block in an ink a step softer, still read as text at 7:1 on the paper, the step
+     the features headline takes. */
+  --bt-head: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  box-sizing: border-box;
+  padding: clamp(calc(3 * var(--lz-space)), 4vw, calc(5 * var(--lz-space))) var(--bt-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="bento"] *,
+section[data-piece="bento"] *::before,
+section[data-piece="bento"] *::after {
+  box-sizing: border-box;
+}
+
+.bento__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--bt-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.bento__head {
+  grid-column: 1 / 5;
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+  min-width: 0;
+  padding-block: calc(0.5 * var(--lz-space)) var(--bt-pad);
+}
+
+.bento__title {
+  margin: 0;
+  color: var(--bt-head);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--bt-t4), 4.4vw, var(--bt-t6));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.bento__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.bento__act {
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+.bento__tile {
+  display: grid;
+  align-content: start;
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding: var(--bt-pad);
+  background: var(--lz-surface-1);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  box-shadow: var(--lz-elev-1);
+}
+
+.bento__source {
+  margin: 0;
+  padding-top: calc(0.5 * var(--lz-space));
+  border-top: var(--lz-border-w) dotted var(--lz-line);
+  color: var(--bt-quiet);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.bento__tile-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bt-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+.bento__week {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.bento__week li {
+  padding-top: calc(0.5 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  overflow-wrap: anywhere;
+}
+
+.bento__day {
+  display: block;
+  color: var(--bt-quiet);
+  font-size: 0.8125rem;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.bento__lead {
+  grid-column: 1 / -1;
+  align-content: space-between;
+  row-gap: calc(1.25 * var(--lz-space));
+  padding: clamp(calc(1.25 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+}
+
+.bento__lead-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--bt-t2), 2.2vw, var(--bt-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.bento__lead [data-element="definition-list"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.bento__note {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--bt-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bento__figure [data-element="stat"] {
+  max-inline-size: none;
+}
+
+.bento__quote {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 64.0625rem) {
+  .bento__head--wide {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+
+  .bento__head--wide .bento__title {
+    grid-column: 1 / 8;
+    grid-row: 1 / span 2;
+  }
+
+  .bento__head--wide .bento__lede,
+  .bento__head--wide .bento__act {
+    grid-column: 8 / -1;
+  }
+
+  .bento__lead {
+    grid-column: 1 / 8;
+    grid-row: 2 / span 2;
+  }
+
+  .bento__figure {
+    grid-column: 8 / -1;
+    grid-row: 2;
+  }
+
+  .bento__quote {
+    grid-column: 8 / -1;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 64rem) {
+  .bento__frame {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+  }
+
+  .bento__head {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* On a tablet the lede and the action keep to the right of the full-width headline, so the space beside them gathers
+   on the left. */
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  .bento__head--wide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--bt-gap);
+    align-items: end;
+  }
+
+  .bento__head--wide .bento__title {
+    grid-column: 1 / -1;
+  }
+
+  .bento__head--wide .bento__lede,
+  .bento__head--wide .bento__act {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .bento__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The headline steps down a size on a tablet and holds it on a phone, so it stays the largest block there too. */
+@media (max-width: 64rem) {
+  .bento__title {
+    font-size: clamp(var(--bt-t4), 6.4vw, var(--bt-t5));
+  }
+}
+
+@media (max-width: 40rem) {
+  .bento__title {
+    font-size: clamp(var(--bt-t4), 11vw, var(--bt-t5));
+  }
+}

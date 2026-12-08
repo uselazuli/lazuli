@@ -1,0 +1,221 @@
+/*
+  features: one feature leads and the others follow it as a ruled list. The headline takes seven of twelve columns at the
+  look's largest step in an ink one step softer, still at 7:1 on the paper, so it is the largest block while the one
+  solid action, a control at its own size under the lede in the other five, stays the one filled mark. Under them the
+  lead feature takes the seven columns under a heavy rule, its name in the display face over two sentences a step
+  over the list's, at the kit measure, and its specifics on the definition list's leader lines across its columns;
+  the list takes the other five, one ruled row per feature, the name over its sentence, set close so a row reads as
+  one entry. Nothing is a card: rows are rules of the look's line,
+  so six features weigh less than the lead together. Type steps on the look's scale (t1 to t6 from 1rem). On a tablet
+  the headline runs the full width and the lede, the action and the lead keep to the right of it, the list one
+  column under them; on a phone everything stacks, the lead first.
+*/
+section[data-piece="features"] {
+  --ft-t1: calc(1rem * var(--lz-scale));
+  --ft-t2: calc(var(--ft-t1) * var(--lz-scale));
+  --ft-t3: calc(var(--ft-t2) * var(--lz-scale));
+  --ft-t4: calc(var(--ft-t3) * var(--lz-scale));
+  --ft-t5: calc(var(--ft-t4) * var(--lz-scale));
+  --ft-t6: calc(var(--ft-t5) * var(--lz-scale));
+  --ft-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --ft-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --ft-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  /* The headline is the largest block in an ink a step softer, still read as text at 7:1 on the paper. */
+  --ft-head: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  box-sizing: border-box;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--ft-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="features"] *,
+section[data-piece="features"] *::before,
+section[data-piece="features"] *::after {
+  box-sizing: border-box;
+}
+
+.features__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ft-gap);
+  row-gap: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.features__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+}
+
+.features__title {
+  grid-column: 1 / 8;
+  grid-row: span 2;
+  margin: 0;
+  color: var(--ft-head);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ft-t4), 4.4vw, var(--ft-t6));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.features__lede {
+  grid-column: 8 / -1;
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--ft-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.features__lead {
+  grid-column: 1 / 8;
+  display: grid;
+  align-content: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+  padding-top: calc(1.25 * var(--lz-space));
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.features__lead-name {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ft-t2), 2.4vw, var(--ft-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.features__lead-detail {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.features__lead-more {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--ft-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.features__rest {
+  grid-column: 9 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.5 * var(--lz-space));
+  min-width: 0;
+}
+
+.features__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.features__item {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block: calc(1 * var(--lz-space)) calc(1.125 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+.features__name {
+  margin: 0;
+  font-family: var(--lz-font-text);
+  font-size: 1.125rem;
+  font-weight: clamp(550, calc(var(--lz-weight-text) + 200), 750);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.features__detail {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--ft-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.features__act {
+  grid-column: 8 / -1;
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+}
+
+@media (max-width: 64rem) {
+  .features__title,
+  .features__lede,
+  .features__act {
+    grid-column: 1 / -1;
+  }
+
+  .features__title {
+    grid-row: auto;
+  }
+
+  .features__lead {
+    grid-column: 1 / -1;
+  }
+
+  .features__rest {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* On a tablet the lede, the action and the lead keep to the right of the full-width headline, so the space beside
+   them gathers on the left. */
+@media (min-width: 40.0625rem) and (max-width: 64rem) {
+  .features__lede,
+  .features__act,
+  .features__lead {
+    grid-column: 6 / -1;
+  }
+}
+
+/* The headline steps down a size on a tablet and holds it on a phone, so it stays the largest block there too. */
+@media (max-width: 64rem) {
+  .features__title {
+    font-size: clamp(var(--ft-t4), 6.4vw, var(--ft-t5));
+  }
+}
+
+@media (max-width: 40rem) {
+  .features__title {
+    font-size: clamp(var(--ft-t4), 11vw, var(--ft-t5));
+  }
+}
+
+/* The lead's specifics run the full width of its column on the definition list's leader lines, one line to a
+   pair, so the lead reaches down beside the list with its own facts. */
+.features__lead [data-element="definition-list"] {
+  --dl-term: minmax(6em, 15em);
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+}

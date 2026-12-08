@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Ines, a joiner in a canvas apron with a pencil behind her ear, carrying a plank of oak on her shoulder</title>
+<rect width="480" height="600" fill="#d9e3d3"/>
+<rect y="480" width="480" height="120" fill="#b49a78"/>
+<g fill="#e8d7b8"><rect x="20" y="430" width="60" height="50"/><rect x="390" y="440" width="70" height="40"/></g>
+<path d="M90 600 L102 420 Q114 340 190 330 L272 330 Q346 340 356 420 L368 600 Z" fill="#4f6b5a"/>
+<path d="M156 600 L162 380 L300 380 L306 600 Z" fill="#c9b48a"/>
+<rect x="208" y="410" width="46" height="40" rx="4" fill="#b29c72"/>
+<rect x="212" y="276" width="38" height="64" rx="12" fill="#c58d6a"/>
+<ellipse cx="231" cy="226" rx="60" ry="70" fill="#c58d6a"/>
+<path d="M168 250 Q154 150 232 146 Q310 148 296 246 Q286 194 234 190 Q186 192 176 270 Q172 300 160 316 Q148 280 168 250 Z" fill="#b8462e"/>
+<rect x="282" y="190" width="10" height="60" rx="3" fill="#e2b33c" transform="rotate(20 287 220)"/>
+<rect x="-20" y="288" width="520" height="40" rx="4" fill="#a8763f" transform="rotate(-8 240 308)"/>
+<g stroke="#8e6130" stroke-width="3"><line x1="40" y1="316" x2="200" y2="294"/><line x1="260" y1="286" x2="440" y2="262"/></g>
+</svg>

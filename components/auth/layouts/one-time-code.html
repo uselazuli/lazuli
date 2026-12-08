@@ -1,0 +1,18 @@
+<!-- auth, one-time-code: the second step of signing in. Beside the form, set large, where the code went (the last digits of the phone) and how long it lasts, so a person knows which device to pick up; then the code in one field the phone can fill by itself, the button that confirms it, a button that sends a new code, and another way in. It posts with no script. -->
+<section data-piece="auth" data-layout="one-time-code" class="auth-code" aria-labelledby="{{code-title-id}}">
+  <div class="auth-code__sheet">
+    <div class="auth-code__sent">
+      <p class="auth-code__sent-label">{{sent-label}}</p>
+      <p class="auth-code__where">{{sent-to}}</p>
+      <p class="auth-code__when">{{sent-when}}</p>
+    </div>
+    <div class="auth-code__main">
+      <h1 class="auth-code__title" id="{{code-title-id}}">{{code-title}}</h1>
+      <form class="auth-code__form" action="{{code-action}}" method="post">
+        <div data-element="code-input" data-form="one-time" data-size="l" data-length="{{code-length}}"><label data-part="label" for="{{code-id}}">{{code-label}}</label><span data-part="box"><span data-part="cells" aria-hidden="true"><span data-part="cell"></span><span data-part="cell"></span><span data-part="cell"></span><span data-part="cell"></span><span data-part="cell"></span><span data-part="cell"></span><span data-part="cell"></span><span data-part="cell"></span></span><input data-part="input" id="{{code-id}}" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required maxlength="{{code-length}}" pattern="[0-9]{{{code-length}}}" spellcheck="false" aria-describedby="{{code-id}}-message"></span><p data-element="field-message" data-form="under" data-state="help" id="{{code-id}}-message" data-error="{{code-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{code-help}}</span></p></div>
+        <div class="auth-code__send"><button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{code-submit}}</span><span data-part="busy" aria-hidden="true"></span></button><button type="submit" formaction="{{resend-action}}" formnovalidate data-element="button" data-form="outline" data-size="m"><span data-part="label">{{resend}}</span><span data-part="busy" aria-hidden="true"></span></button></div>
+      </form>
+      <p class="auth-code__other">{{other-way}} <a data-element="link" data-form="underline" href="{{other-href}}">{{other-link}}</a></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+kind: element
+id: progress
+name: Progress
+family: feedback
+rules: [RV2, RV3, US6, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-2, ease-out, font-text, ink, measure, numerals, paper, radius-pill, radius-s, space, surface-3, track-label, weight-display, weight-text]
+slots: [label-id, label, value, max, value-text]
+forms: [bar, segments, ring]
+sizes: [s, m, l]
+states: [default, indeterminate]
+script: false
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one progress alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one progress alone has no composition to measure (empty space is all leftover around one bar)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one progress alone has no composition to measure (no block can lead when the ring and its label are the only blocks)" }
+    - { rule: PA11, reason: "a progress reports and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a progress reports and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

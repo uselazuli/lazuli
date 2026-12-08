@@ -1,0 +1,21 @@
+<!-- contact, channels first: the ways to reach the workshop come first, fastest first, each as a wide row with the way, who answers and how soon, and the number or address to use. The form comes last, short, for whoever would rather leave a message, with when the reply comes beside its button. -->
+<section data-piece="contact" data-layout="channels-first" class="ct-ways" aria-labelledby="contact-ways-title">
+  <div class="ct-ways__frame">
+    <div class="ct-ways__head">
+      <h2 class="ct-ways__title" id="contact-ways-title">{{ways-title}}</h2>
+      <p class="ct-ways__lede">{{ways-lede}}</p>
+    </div>
+    <ul class="ct-ways__list">
+      <li class="ct-ways__row"><h3 class="ct-ways__name">{{ring-title}}</h3><p class="ct-ways__who">{{ring-who}}</p><div class="ct-ways__reach"><a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a></div></li>
+      <li class="ct-ways__row"><h3 class="ct-ways__name">{{write-title}}</h3><p class="ct-ways__who">{{write-who}}</p><div class="ct-ways__reach"><a data-element="link" data-form="underline" href="{{email-href}}">{{email-address}}</a></div></li>
+      <li class="ct-ways__row"><h3 class="ct-ways__name">{{come-title}}</h3><p class="ct-ways__who">{{come-who}}</p><div class="ct-ways__reach"><address>{{street}}<br>{{town}}</address></div></li>
+    </ul>
+    <form class="ct-ways__form" action="{{action}}" method="post" aria-labelledby="contact-ways-form-title">
+      <h3 class="ct-ways__form-title" id="contact-ways-form-title">{{leave-title}}</h3>
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="contact-ways-name">{{name-label}}</label><span data-part="box"><input data-part="input" id="contact-ways-name" name="name" type="text" autocomplete="name" required spellcheck="false" placeholder=" " aria-describedby="contact-ways-name-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-ways-name-message" data-error="{{name-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{name-help}}</span></p></div>
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="contact-ways-email">{{email-label}}</label><span data-part="box"><input data-part="input" id="contact-ways-email" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="contact-ways-email-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-ways-email-message" data-error="{{email-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+      <div data-element="textarea" data-form="grows" data-size="m"><label data-part="label" for="contact-ways-message">{{message-label}}</label><span data-part="box"><textarea data-part="input" id="contact-ways-message" name="message" rows="4" minlength="10" required aria-describedby="contact-ways-message-message"></textarea></span><p data-element="field-message" data-form="under" data-state="help" id="contact-ways-message-message" data-error="{{message-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{message-help}}</span></p></div>
+      <div class="ct-ways__send"><button type="submit" data-element="button" data-form="solid" data-size="m" data-primary aria-describedby="contact-ways-promise"><span data-part="label">{{submit}}</span><span data-part="busy" aria-hidden="true"></span></button><p class="ct-ways__promise" id="contact-ways-promise">{{promise}}</p></div>
+    </form>
+  </div>
+</section>

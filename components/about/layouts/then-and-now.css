@@ -1,0 +1,112 @@
+/*
+  about, then and now: the heading over a table that reads across, one measure a row. The measure sits on the left
+  at the text size; the first year's number follows in the quieter ink at a step above the text; today's number
+  closes the row in the display face at the look's t4, so each row reads as the distance between two figures. The
+  rows are rules of the line, the head a heavy rule of the ink. A last line under the table names what has not
+  changed. On a phone the measure keeps its column and the figures shrink a step.
+*/
+[data-layout="then-and-now"] .about-tn__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--about-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="then-and-now"] .about-tn__title {
+  grid-column: 1 / 8;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--about-t3), 3vw, var(--about-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="then-and-now"] .about-tn__table {
+  grid-column: 1 / 10;
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="then-and-now"] .about-tn__table thead th {
+  padding-block: 0 calc(0.5 * var(--lz-space));
+  border-bottom: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  color: var(--about-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-align: end;
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="then-and-now"] .about-tn__table thead td {
+  border-bottom: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="then-and-now"] .about-tn__table tbody th {
+  inline-size: 56%;
+  padding-block: var(--lz-space);
+  padding-inline-end: var(--about-gap);
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+  font-size: var(--about-t1);
+  font-weight: var(--lz-weight-text);
+  text-align: start;
+  vertical-align: baseline;
+}
+
+[data-layout="then-and-now"] .about-tn__table tbody td {
+  padding-block: var(--lz-space);
+  padding-inline-start: var(--about-gap);
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+  text-align: end;
+  vertical-align: baseline;
+}
+
+[data-layout="then-and-now"] .about-tn__table tbody td.about-tn__then {
+  color: var(--about-quiet);
+  font-family: var(--lz-font-display);
+  font-size: var(--about-t2);
+  line-height: 1.1;
+}
+
+[data-layout="then-and-now"] .about-tn__table tbody td.about-tn__now {
+  font-family: var(--lz-font-display);
+  font-size: var(--about-t4);
+  font-weight: var(--lz-weight-display);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="then-and-now"] .about-tn__note {
+  grid-column: 1 / 8;
+  max-width: 52ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="then-and-now"] .about-tn__table {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="then-and-now"] .about-tn__title,
+  [data-layout="then-and-now"] .about-tn__note {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="then-and-now"] .about-tn__table tbody td.about-tn__then {
+    font-size: var(--about-t1);
+  }
+
+  [data-layout="then-and-now"] .about-tn__table tbody td.about-tn__now {
+    font-size: var(--about-t3);
+  }
+}

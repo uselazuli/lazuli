@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>A hand-painted arrow sign on a brick wall, with a brush and a pot of paint on a ladder step below it</title>
+<rect x="0" y="0" width="640" height="640" fill="#b9634a"/>
+<g stroke="#9c4f39" stroke-width="4">
+<path d="M0 60 H640 M0 120 H640 M0 180 H640 M0 240 H640 M0 300 H640 M0 360 H640 M0 420 H640 M0 480 H640 M0 540 H640 M0 600 H640"/>
+<path d="M80 0 V60 M240 0 V60 M400 0 V60 M560 0 V60 M160 60 V120 M320 60 V120 M480 60 V120 M80 360 V420 M240 360 V420 M400 360 V420 M560 360 V420 M160 420 V480 M320 420 V480 M480 420 V480"/>
+</g>
+<rect x="80" y="110" width="480" height="230" rx="8" fill="#1f3b4d"/>
+<rect x="96" y="126" width="448" height="198" rx="4" fill="none" stroke="#e0a43a" stroke-width="4"/>
+<path d="M140 225 H400 V185 L480 225 L400 265 V225" fill="#f6f1e6" stroke="#f6f1e6" stroke-width="6" stroke-linejoin="round"/>
+<path d="M140 160 H300 M140 290 H260" stroke="#e0a43a" stroke-width="10" stroke-linecap="round"/>
+<path d="M200 640 L240 420 M440 640 L400 420" stroke="#8c6444" stroke-width="16"/>
+<path d="M226 500 H414 M214 570 H426" stroke="#8c6444" stroke-width="14"/>
+<rect x="250" y="452" width="56" height="48" rx="6" fill="#f6f1e6"/>
+<ellipse cx="278" cy="454" rx="28" ry="7" fill="#e0a43a"/>
+<path d="M330 498 L388 430" stroke="#3c4248" stroke-width="8" stroke-linecap="round"/>
+<path d="M388 430 L402 412" stroke="#e0a43a" stroke-width="12" stroke-linecap="round"/>
+</svg>

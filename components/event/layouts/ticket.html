@@ -1,0 +1,23 @@
+<!-- event, ticket: the event set out as the ticket a person will hold. The body of the ticket names the day, says what it is and lists who speaks with their talk; the stub, past a perforated edge, holds when (a time element with the time zone in words), the doors, where, the price, and the one way to register. -->
+<section data-piece="event" data-layout="ticket" class="event ev-ticket" aria-labelledby="ev-ticket-title">
+  <div class="ev-ticket__frame">
+    <div class="ev-ticket__sheet">
+      <div class="ev-ticket__body">
+        <h2 class="ev-ticket__title" id="ev-ticket-title">{{ticket-title}}</h2>
+        <p class="ev-ticket__lede">{{lede}}</p>
+        <h3 class="ev-ticket__who-title" id="ev-ticket-who">{{who-title}}</h3>
+        <ul class="ev-ticket__speakers" aria-labelledby="ev-ticket-who">
+          <li class="ev-ticket__speaker"><span class="ev-ticket__name">{{talk-1-speaker}}</span> <span class="ev-ticket__talk">{{talk-1-title}}</span></li>
+          <li class="ev-ticket__speaker"><span class="ev-ticket__name">{{talk-2-speaker}}</span> <span class="ev-ticket__talk">{{talk-2-title}}</span></li>
+          <li class="ev-ticket__speaker"><span class="ev-ticket__name">{{talk-3-speaker}}</span> <span class="ev-ticket__talk">{{talk-3-title}}</span></li>
+          <li class="ev-ticket__speaker"><span class="ev-ticket__name">{{talk-4-speaker}}</span> <span class="ev-ticket__talk">{{talk-4-title}}</span></li>
+        </ul>
+      </div>
+      <div class="ev-ticket__stub">
+        <dl data-element="definition-list" data-form="leaders" data-size="s"><div data-part="pair"><dt>{{when-term}}</dt><dd><time datetime="{{when-iso}}">{{when}}</time>, {{zone}}</dd></div><div data-part="pair"><dt>{{doors-term}}</dt><dd><time datetime="{{doors-iso}}">{{doors}}</time></dd></div><div data-part="pair"><dt>{{where-term}}</dt><dd>{{where}}</dd></div><div data-part="pair"><dt>{{cost-term}}</dt><dd>{{cost}}</dd></div></dl>
+        <p class="ev-ticket__act"><a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+        <p class="ev-ticket__note">{{book-note}}</p>
+      </div>
+    </div>
+  </div>
+</section>

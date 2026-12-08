@@ -1,0 +1,88 @@
+/*
+  contact, split with hours: two halves of the band. The start half is a panel on the first surface holding the
+  workshop's name as the heading, its address set a step up, the week's hours with leaders and real times, and the
+  phone and the email as sentences. The other half is the form, at its own reading width: name, email, the optional
+  phone, the message, and the button with the reply promise under it. Below 56rem the panel sits over the form.
+*/
+[data-layout="split-hours"] .ct-hours__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+[data-layout="split-hours"] .ct-hours__panel {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  padding: clamp(calc(1.25 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  background: var(--lz-surface-1);
+  border-radius: var(--lz-radius-m);
+}
+
+[data-layout="split-hours"] .ct-hours__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ct-t2), 2.6vw, var(--ct-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="split-hours"] .ct-hours__address {
+  font-size: var(--ct-t1);
+  line-height: 1.4;
+}
+
+[data-layout="split-hours"] .ct-hours__sub,
+[data-layout="split-hours"] .ct-hours__form-title {
+  margin: 0;
+  margin-block-start: calc(0.5 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--ct-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="split-hours"] .ct-hours__week {
+  inline-size: 100%;
+}
+
+[data-layout="split-hours"] .ct-hours__reach {
+  margin: 0;
+}
+
+[data-layout="split-hours"] .ct-hours__form {
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  max-inline-size: 36rem;
+}
+
+[data-layout="split-hours"] .ct-hours__form-title {
+  margin-block-start: 0;
+  font-size: var(--ct-t2);
+}
+
+[data-layout="split-hours"] .ct-hours__send {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="split-hours"] .ct-hours__promise {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--ct-quiet);
+}
+
+@media (max-width: 56rem) {
+  [data-layout="split-hours"] .ct-hours__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

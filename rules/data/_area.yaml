@@ -1,0 +1,7 @@
+area: data
+title: Data
+summary: "Charts and dashboards whose message shows at first look: bars from zero, readable labels, series named at the data, few colors, and colors that stay apart for color vision deficiencies."
+order: 90
+prefixes: [DC, DD, DR]
+skills:
+  - lazuli-data-charts-and-dashboards

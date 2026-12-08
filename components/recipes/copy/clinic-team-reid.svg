@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Callum Reid, a sports physiotherapist, with curly red hair, in a teal polo shirt with a whistle on a cord</title>
+<rect width="480" height="480" fill="#e8e0c8"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#2f6f68"/>
+<path d="M196 312 L240 350 L284 312 L276 300 L240 330 L204 300 Z" fill="#25584f"/><rect x="236" y="344" width="8" height="40" fill="#25584f"/><path d="M208 318 Q240 400 272 318" fill="none" stroke="#e8e2d6" stroke-width="5"/><rect x="226" y="390" width="34" height="18" rx="8" fill="#c9cdd2"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#f0c3a4"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#f0c3a4"/>
+<g fill="#b5562b"><circle cx="176" cy="150" r="34"/><circle cx="216" cy="122" r="36"/><circle cx="264" cy="122" r="36"/><circle cx="304" cy="150" r="34"/><circle cx="320" cy="190" r="24"/><circle cx="160" cy="190" r="24"/></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Piotr Nowak, a tutor, with fair hair and a beard, in a blue knitted jumper, a paintbrush behind his ear</title>
+<rect width="480" height="480" fill="#efe6d4"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#3b5f86"/>
+<path d="M196 312 Q240 340 284 312 L284 326 Q240 356 196 326 Z" fill="#2f4d6e"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#e6b99a"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#e6b99a"/>
+<path d="M166 232 Q170 312 240 316 Q310 312 314 232 Q302 282 240 286 Q178 282 166 232 Z" fill="#b08e57"/>
+<path d="M156 210 Q148 114 240 110 Q332 114 324 210 Q318 160 286 150 Q244 172 196 150 Q166 162 156 210 Z" fill="#c9a46a"/>
+<path d="M318 160 L362 92" stroke="#8c6444" stroke-width="9" stroke-linecap="round"/><path d="M362 92 L376 70 L368 96 Z" fill="#2f2a26"/>
+</svg>

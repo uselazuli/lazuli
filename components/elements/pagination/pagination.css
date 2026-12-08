@@ -1,0 +1,241 @@
+/* Pagination. A nav of plain links, so it works with no script: Previous, the page numbers, Next. The numbers stand
+   on the look's rule in the look's numerals, and the current page (aria-current="page") is that rule drawn thick in
+   ink, the family's mark. Hover draws a thin line on the rule under a number, pressed darkens it with a ground. Each
+   number carries a hidden word, so it reads as "Page 5"; a gap is a quiet ellipsis hidden from assistive tech. On the
+   first or the last page (the forms first-page and last-page) that end has no href and carries role="link" with
+   aria-disabled="true", so it is still read as a link, a disabled one; its word drops to the quieter ink
+   of the page numbers (still readable), its arrow fades and it draws no line under it, so it never reads as a live link.
+   Under 30rem of width the numbers take the first row and Previous and Next share the row under them, at its two
+   ends; any label wraps rather than overlap its neighbor. */
+[data-element="pagination"]:is([data-form="numbers"], [data-form="first-page"], [data-form="last-page"]) {
+  --pg-h: var(--lz-control-h);
+  --pg-rule: max(1px, var(--lz-border-w));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5) calc(var(--lz-space) * 0.75);
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.2;
+  container: pagination / inline-size;
+}
+[data-element="pagination"][data-size="s"] {
+  --pg-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="pagination"][data-size="l"] {
+  --pg-h: calc(var(--lz-control-h) * 1.15);
+  font-size: 1.125rem;
+}
+[data-element="pagination"] > [data-part="pages"] {
+  display: flex;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="pagination"] > [data-part="pages"] > li {
+  display: flex;
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-line);
+}
+[data-element="pagination"] > [data-part="pages"] > [data-part="gap"] {
+  align-items: center;
+  justify-content: center;
+  min-inline-size: calc(var(--pg-h) * 0.6);
+  color: color-mix(in oklab, var(--lz-ink) 60%, var(--lz-paper));
+}
+[data-element="pagination"] [data-part="word"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A number: a square target as tall as a control. */
+[data-element="pagination"] > [data-part="pages"] a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--pg-h);
+  min-block-size: var(--pg-h);
+  padding-inline: calc(var(--lz-space) * 0.35);
+  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > [data-part="pages"] a::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--lz-space) * 0.3);
+  inset-block-end: 0;
+  block-size: calc(var(--pg-rule) * 3);
+  background-color: var(--lz-ink);
+  transform: scaleX(0);
+  transition:
+    transform var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > [data-part="pages"] a:hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="pagination"] > [data-part="pages"] a:hover::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  transform: none;
+}
+[data-element="pagination"] > [data-part="pages"] a:active:not([aria-current="page"]) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="pagination"] > [data-part="pages"] a:active:not([aria-current="page"])::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 70%, transparent);
+  transform: none;
+}
+[data-element="pagination"] > [data-part="pages"] a[aria-current="page"] {
+  color: var(--lz-ink);
+  font-weight: clamp(600, var(--lz-weight-display), 750);
+  cursor: default;
+}
+[data-element="pagination"] > [data-part="pages"] a[aria-current="page"]:active {
+  background-color: var(--lz-surface-2);
+}
+[data-element="pagination"] > [data-part="pages"] a[aria-current="page"]::after {
+  background-color: var(--lz-ink);
+  transform: none;
+}
+
+/* Previous and Next: the words and a small stroke arrow, the arrow leading out. */
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.35);
+  box-sizing: border-box;
+  min-block-size: var(--pg-h);
+  padding-inline: calc(var(--lz-space) * 0.5);
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--pg-rule);
+  text-underline-offset: 0.35em;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    text-decoration-color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+[data-element="pagination"] [data-part="arrow"] {
+  flex: 0 0 auto;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="pagination"] > [data-part="next"] [data-part="arrow"] {
+  scale: -1 1;
+}
+[data-element="pagination"]:dir(rtl) > [data-part="previous"] [data-part="arrow"] {
+  scale: -1 1;
+}
+[data-element="pagination"]:dir(rtl) > [data-part="next"] [data-part="arrow"] {
+  scale: 1 1;
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"])[href]:hover {
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+}
+[data-element="pagination"] > [data-part="previous"][href]:hover [data-part="arrow"] {
+  translate: calc(var(--lz-space) * -0.15) 0;
+}
+[data-element="pagination"] > [data-part="next"][href]:hover [data-part="arrow"] {
+  translate: calc(var(--lz-space) * 0.15) 0;
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"])[href]:active {
+  background-color: var(--lz-surface-2);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(var(--pg-rule) * 2);
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]):not([href]),
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"])[aria-disabled="true"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  text-decoration-line: none;
+  cursor: not-allowed;
+}
+[data-element="pagination"] > :is([data-part="previous"], [data-part="next"]):is(:not([href]), [aria-disabled="true"]) [data-part="arrow"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 35%, var(--lz-paper));
+}
+[data-element="pagination"] a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+  z-index: 1;
+}
+
+@container pagination (inline-size < 30rem) {
+  [data-element="pagination"] > [data-part="pages"] > [data-part="gap"] {
+    min-inline-size: 1.25rem;
+  }
+  [data-element="pagination"] > [data-part="pages"] {
+    order: -1;
+    flex-basis: 100%;
+  }
+  [data-element="pagination"] > [data-part="pages"] a {
+    min-inline-size: max(1.5rem, calc(var(--pg-h) * 0.62));
+    padding-inline: calc(var(--lz-space) * 0.2);
+  }
+  [data-element="pagination"] > [data-part="previous"] {
+    padding-inline-start: 0;
+  }
+  [data-element="pagination"] > [data-part="next"] {
+    margin-inline-start: auto;
+    padding-inline-end: 0;
+  }
+}
+
+/* Reduced motion: the line and the arrow change at once, nothing travels. */
+/* Forced colors drop the ground the current page's rule is drawn with: it takes the system Highlight, as does the
+   number. */
+@media (forced-colors: active) {
+  [data-element="pagination"] > [data-part="pages"] a[aria-current="page"] {
+    color: Highlight;
+  }
+  [data-element="pagination"] > [data-part="pages"] a[aria-current="page"]::after {
+    background-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="pagination"] a,
+  [data-element="pagination"] a::after,
+  [data-element="pagination"] [data-part="arrow"] {
+    transition: none !important;
+  }
+  [data-element="pagination"] [data-part="arrow"] {
+    translate: none !important;
+  }
+}

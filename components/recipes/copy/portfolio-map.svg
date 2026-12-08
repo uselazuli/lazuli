@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Map of the valley with Ashby at its middle, the roads out of town and square markers at public places Ada has signed</title>
+<rect width="1200" height="800" fill="#ebe6d8"/>
+<path d="M-10 640 C220 580 380 700 600 560 C800 440 980 520 1210 420" fill="none" stroke="#8fb0c0" stroke-width="26" stroke-linecap="round"/>
+<g fill="none" stroke="#c9b997" stroke-width="10" stroke-linecap="round"><path d="M600 420 L220 220 M600 420 L1040 230 M600 420 L560 760 M600 420 L1180 600 M600 420 L40 420"/></g>
+<circle cx="600" cy="420" r="70" fill="#d6c3a0"/>
+<circle cx="600" cy="420" r="16" fill="#7a5534"/>
+<g fill="#c4532f"><rect x="207" y="207" width="26" height="26" rx="3"/><rect x="327" y="507" width="26" height="26" rx="3"/><rect x="467" y="287" width="26" height="26" rx="3"/><rect x="547" y="597" width="26" height="26" rx="3"/><rect x="627" y="347" width="26" height="26" rx="3"/><rect x="687" y="187" width="26" height="26" rx="3"/><rect x="747" y="467" width="26" height="26" rx="3"/><rect x="867" y="287" width="26" height="26" rx="3"/><rect x="967" y="547" width="26" height="26" rx="3"/><rect x="1027" y="217" width="26" height="26" rx="3"/><rect x="137" y="587" width="26" height="26" rx="3"/><rect x="407" y="127" width="26" height="26" rx="3"/></g>
+</svg>

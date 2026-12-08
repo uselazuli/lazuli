@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Ines with gray curls, speaking at a lectern, a slide of a plumb bob on its line behind her</title>
+<rect width="480" height="600" fill="#2f3439"/>
+<rect x="40" y="40" width="400" height="250" fill="#eef0f2"/>
+<path d="M330 70 V200" stroke="#3c4248" stroke-width="4"/>
+<path d="M330 200 L350 222 L330 270 L310 222 Z" fill="#c9a227"/>
+<path d="M90 120 L110 140 L150 96" fill="none" stroke="#7fa65a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 200 H250 M90 236 H210" stroke="#9aa3ad" stroke-width="10" stroke-linecap="round"/>
+<path d="M100 600 L112 440 Q124 356 196 346 L284 346 Q356 356 368 440 L380 600 Z" fill="#7a3f52"/>
+<path d="M200 348 L240 400 L280 348 Z" fill="#e9e2d4"/>
+<rect x="222" y="292" width="36" height="62" rx="12" fill="#9a6346"/>
+<ellipse cx="240" cy="244" rx="60" ry="70" fill="#9a6346"/>
+<g fill="#b9b6b0"><circle cx="190" cy="196" r="28"/><circle cx="226" cy="176" r="30"/><circle cx="262" cy="176" r="30"/><circle cx="294" cy="198" r="28"/><circle cx="182" cy="234" r="20"/><circle cx="300" cy="234" r="20"/></g>
+<path d="M140 470 H340 L320 600 H160 Z" fill="#8c6444"/>
+<rect x="128" y="456" width="224" height="22" fill="#6b4a2e"/>
+<path d="M300 456 Q296 420 270 400" fill="none" stroke="#1f2428" stroke-width="5"/>
+<ellipse cx="266" cy="396" rx="10" ry="14" fill="#1f2428"/>
+<path d="M200 538 H280" stroke="#c9a227" stroke-width="6"/>
+</svg>

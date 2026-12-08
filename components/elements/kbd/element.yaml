@@ -1,0 +1,20 @@
+kind: element
+id: kbd
+name: Keyboard keys
+family: display
+rules: [RV2]
+tokens: [border-w, corner, cut, elev-1, font-text, ink, line, numerals, paper, radius-s, surface-1, weight-display]
+slots: [key-1, key-2]
+forms: [keys]
+sizes: []
+states: [default]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one set of keyboard keys alone has no composition to measure (scale contrast)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one set of keyboard keys alone has no composition to measure (empty space is all leftover around two keycaps)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one set of keyboard keys alone has no composition to measure (no block can lead when the keycaps are the only blocks)" }
+    - { rule: PA11, reason: "keyboard keys name keys to press and hold no action, so a page holding only them shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "keyboard keys name keys to press and hold no action, so a page holding only them shows no main action; the main action of a page is its solid button" }

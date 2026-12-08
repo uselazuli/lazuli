@@ -1,0 +1,166 @@
+/*
+  offer, comparison table: the services as columns and the work as rows, read across like the price board on the
+  workshop wall. The table element gives the rules, the head labels and the numerals; this layout widens it to the
+  band, sets the heading beside it on wide screens, and marks the recommended column with the first surface step down
+  its whole length and its name followed by "recommended" in words. A cell says included or not in words; a cell that
+  is not included is set in a quieter ink, so the column of the bigger service reads fuller at a glance. The price row
+  closes the table in the display face, and the action row under it holds a text button per service and the one filled
+  button in the recommended column. The heading is the largest type of the band, set at the text weight in a quieter
+  ink so the filled button stays the strongest mark. Sizes step on the look's scale (--lz-scale) from 1rem.
+*/
+.offer.offer--compare {
+  --compare-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --compare-t1: calc(1rem * var(--lz-scale));
+  --compare-t2: calc(var(--compare-t1) * var(--lz-scale));
+  --compare-t3: calc(var(--compare-t2) * var(--lz-scale));
+  --compare-quiet: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  --compare-heading: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  display: block;
+  min-height: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--compare-gutter);
+}
+
+.offer-compare {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.offer-compare__head {
+  grid-column: 1 / 4;
+  min-width: 0;
+}
+
+.offer-compare__eyebrow {
+  margin: 0 0 var(--lz-space);
+  color: var(--compare-quiet);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer-compare__title {
+  margin: 0;
+  color: var(--compare-heading);
+  font-family: var(--lz-font-display);
+  font-size: var(--compare-t3);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.offer-compare > [data-element="table"] {
+  grid-column: 5 / -1;
+  inline-size: 100%;
+  min-width: 0;
+}
+
+.offer-compare [data-element="table"] :is(th, td) {
+  vertical-align: top;
+}
+
+.offer-compare [data-element="table"] thead th:not(:first-child) {
+  color: var(--lz-ink);
+  font-size: 1em;
+}
+
+.offer-compare__lead {
+  display: block;
+  color: var(--compare-quiet);
+  font-weight: var(--lz-weight-text);
+}
+
+/* The recommended column: one surface step from its head to its button. */
+.offer-compare [data-element="table"] [data-lead] {
+  background-color: var(--lz-surface-1);
+}
+
+.offer-compare [data-element="table"] tbody tr:hover > [data-lead] {
+  background-color: var(--lz-surface-2);
+}
+
+.offer-compare [data-element="table"] td[data-has="no"] {
+  color: var(--compare-quiet);
+}
+
+.offer-compare [data-element="table"] td[data-has="yes"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.offer-compare__price > * {
+  border-block-start: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+.offer-compare__price > td {
+  font-family: var(--lz-font-display);
+  font-size: var(--compare-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  text-align: start;
+}
+
+.offer-compare__act > td {
+  padding-block: var(--lz-space) calc(1.25 * var(--lz-space));
+}
+
+.offer-compare__act [data-element="button"] {
+  max-width: 100%;
+}
+
+/* Narrower screens: the heading over the table, a step smaller, and the rows closer, so the price and the actions
+   still close the first view. */
+@media (max-width: 64rem) {
+  .offer.offer--compare {
+    padding-top: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  }
+
+  .offer-compare {
+    row-gap: calc(1.5 * var(--lz-space));
+  }
+
+  .offer-compare__head,
+  .offer-compare > [data-element="table"] {
+    grid-column: 1 / -1;
+  }
+
+  .offer-compare__head {
+    max-width: 36rem;
+  }
+
+  .offer-compare__eyebrow {
+    margin-bottom: calc(0.5 * var(--lz-space));
+  }
+
+  .offer-compare > [data-element="table"] {
+    --table-pad-block: calc(var(--lz-space) * 0.4);
+  }
+}
+
+/* A phone: the table keeps its columns and scrolls inside its own box. Each column takes half the box less the
+   table's fade at its inline end (the table element's --table-fade), so the work column and the recommended one beside it,
+   with its one main action, fill the view, and the fade falls on the next service, which reads as going on. */
+@media (max-width: 40rem) {
+
+  .offer-compare [data-element="table"] table {
+    inline-size: max-content;
+  }
+
+  .offer-compare [data-element="table"] thead th {
+    box-sizing: border-box;
+    inline-size: calc((100cqi - var(--table-fade)) / 2);
+  }
+
+  .offer-compare__price > td {
+    font-size: var(--compare-t1);
+  }
+
+  /* The heading keeps its size but steps further back in tone, so the one filled action still outweighs it. */
+  .offer-compare__title {
+    color: color-mix(in oklab, var(--lz-ink) 62%, var(--lz-paper));
+  }
+}

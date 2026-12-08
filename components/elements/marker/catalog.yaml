@@ -1,0 +1,6 @@
+# Synthetic copy for the slot of the marker, shown by lazuli show-catalog. text is the few words of a paragraph that
+# matter most; the marker sits inside running text and takes its size. At rest it is drawn; the first time it comes
+# into view from below, it draws itself from the start of the words to their end. The underline band sits at a fixed
+# share of the line (0.3em from its foot), set for common text faces: on a face with a high or a low baseline, check
+# that the band still covers the lower half of the letters and none of the descenders.
+text: a free safety check with every service

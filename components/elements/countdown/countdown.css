@@ -1,0 +1,84 @@
+/* Countdown. The date of something to come and the time left to it, both in words. The date is the fact that never
+   goes stale, so it comes first, in a time element with its time zone in words; the time left follows in the look's
+   numerals, a step heavier than the text. At rest it is the as-of phrase the markup carries; the script rewrites only
+   its words, on load and when the person comes back to the page, so nothing on it moves and reduced motion has
+   nothing to stop.
+   The line form keeps both on one line, for a heading, a card or a sentence: the time left set off from the date by a
+   short upright hairline of the line color, the mark a printed timetable uses between columns. The block form
+   leads with the date in the display face, under a rule of the line color, and the time left under it a step up from
+   the text. Sizes s, m and l step both along the look's scale; on a phone the block's date at l steps down once. */
+[data-element="countdown"] {
+  --countdown-date: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  --countdown-left: calc(1rem * var(--lz-scale));
+  --countdown-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="countdown"][data-size="s"] {
+  --countdown-date: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  --countdown-left: 1rem;
+  font-size: 0.875rem;
+}
+[data-element="countdown"][data-size="l"] {
+  --countdown-date: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  --countdown-left: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-size: 1.125rem;
+}
+[data-element="countdown"] > p {
+  margin: 0;
+}
+[data-element="countdown"] [data-part="left"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+}
+
+/* The line form: date, hairline, time left, wrapping as words do. */
+[data-element="countdown"][data-form="line"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75em;
+  row-gap: calc(var(--lz-space) * 0.25);
+}
+[data-element="countdown"][data-form="line"] > [data-part="left"] {
+  padding-inline-start: 0.75em;
+  border-inline-start: var(--countdown-rule) solid var(--lz-line);
+}
+
+/* The block form: a rule, the date leading in the display face, the time left under it. */
+[data-element="countdown"][data-form="block"] {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.75);
+  padding-block-start: calc(var(--lz-space) * 1.5);
+  border-top: var(--countdown-rule) solid var(--lz-line);
+}
+[data-element="countdown"][data-form="block"] > [data-part="date"] {
+  max-inline-size: 24ch;
+  font-family: var(--lz-font-display);
+  font-size: var(--countdown-date);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+[data-element="countdown"][data-form="block"] > [data-part="left"] {
+  max-inline-size: var(--lz-measure);
+  font-size: var(--countdown-left);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+@media (max-width: 40rem) {
+  [data-element="countdown"][data-size="l"] {
+    --countdown-date: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  }
+}

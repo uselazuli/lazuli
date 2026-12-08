@@ -1,0 +1,8 @@
+node_modules/
+.lazuli/
+evals/behavior/out/
+tests/fixtures/options/**/thumbs/
+tests/fixtures/options/**/sheet-*.png
+tests/fixtures/options/**/options.json
+.local/
+!tests/fixtures/licenses/node_modules/

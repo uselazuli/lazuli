@@ -1,0 +1,180 @@
+/*
+  articles, featured and list: the lead piece takes the first eight of twelve columns, its picture over its words,
+  and the others stand in a narrow list on the last four, under an ink rule two lines thick. The lead title is the
+  largest type in the band after the heading, in the display face; the paragraph that opens the piece runs under it
+  at a reading measure, and the byline closes it in the quiet ink. Each title of the list carries its date and its
+  reading time under it. The list is short by design: the link to every piece ends it. Below a laptop the list
+  falls under the lead.
+*/
+[data-layout="featured"] .arts-feat__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--arts-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="featured"] .arts-feat__head,
+[data-layout="featured"] .arts-feat__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+[data-layout="featured"] .arts-feat__head {
+  margin-bottom: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+}
+
+[data-layout="featured"] .arts-feat__title {
+  grid-column: 1 / 9;
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--arts-t3), 3vw, var(--arts-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="featured"] .arts-feat__lead {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: calc(1.5 * var(--lz-space));
+  align-content: start;
+}
+
+[data-layout="featured"] .arts-feat__picture {
+  max-inline-size: none;
+}
+
+[data-layout="featured"] .arts-feat__words {
+  display: grid;
+  row-gap: var(--lz-space);
+  max-width: 44rem;
+}
+
+/* The lead title stays one scale step under the band heading at every width: the heading's size divided by the scale. */
+[data-layout="featured"] .arts-feat__lead-name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--arts-t2), calc(3vw / var(--lz-scale)), var(--arts-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="featured"] .arts-feat__lead-name [data-element="link"],
+[data-layout="featured"] .arts-feat__name [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+[data-layout="featured"] .arts-feat__standfirst {
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="featured"] .arts-feat__byline {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  margin: 0;
+  color: var(--arts-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="featured"] .arts-feat__author {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="featured"] .arts-feat__side {
+  grid-column: 9 / -1;
+  align-self: start;
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+}
+
+[data-layout="featured"] .arts-feat__also {
+  margin: 0;
+  padding-block: calc(0.75 * var(--lz-space));
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="featured"] .arts-feat__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="featured"] .arts-feat__item {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  padding-block: var(--lz-space);
+  border-top: var(--arts-rule) solid var(--lz-line);
+}
+
+[data-layout="featured"] .arts-feat__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--arts-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: pretty;
+}
+
+[data-layout="featured"] .arts-feat__when {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  margin: 0;
+  color: var(--arts-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="featured"] .arts-feat__empty {
+  display: none;
+  margin: 0;
+  padding-block: var(--lz-space);
+  border-top: var(--arts-rule) solid var(--lz-line);
+  text-wrap: pretty;
+}
+
+[data-layout="featured"] .arts-feat__list:not(:has(> li)) {
+  display: none;
+}
+
+[data-layout="featured"] .arts-feat__list:not(:has(> li)) ~ .arts-feat__empty {
+  display: block;
+}
+
+[data-layout="featured"] .arts-feat__foot {
+  margin: 0;
+  padding-top: var(--lz-space);
+  border-top: var(--arts-rule) solid var(--lz-line);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="featured"] .arts-feat__title,
+  [data-layout="featured"] .arts-feat__lead,
+  [data-layout="featured"] .arts-feat__side {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="featured"] .arts-feat__side {
+    margin-top: calc(2.5 * var(--lz-space));
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="featured"] .arts-feat__standfirst {
+    font-size: 1rem;
+  }
+}

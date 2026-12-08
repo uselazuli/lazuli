@@ -1,0 +1,96 @@
+/*
+  cta, closing statement: the last words of the page set across the whole frame, the largest type of the section, in
+  an ink a step lighter than the text so the filled action under it still leads the band. Under a rule of the line, a
+  foot of three parts: who answers and when (the definition list), the note and the one filled button, and the link
+  back to the top at the end edge. The foot stacks on a tablet and a phone, the action first after the statement. Type
+  steps on the look's scale.
+*/
+section[data-piece="cta"][data-layout="closing-statement"] {
+  --close-t1: calc(1rem * var(--lz-scale));
+  --close-t2: calc(var(--close-t1) * var(--lz-scale));
+  --close-t3: calc(var(--close-t2) * var(--lz-scale));
+  --close-t4: calc(var(--close-t3) * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="closing-statement"] .cta-close__frame {
+  display: grid;
+  row-gap: clamp(calc(2.5 * var(--lz-space)), 6vw, calc(5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="closing-statement"] .cta-close__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--close-t3), 4.5vw, var(--close-t4));
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-weight: var(--lz-weight-display);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="closing-statement"] .cta-close__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(4 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  align-items: end;
+  padding-top: calc(1.75 * var(--lz-space));
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="closing-statement"] .cta-close__foot [data-element="definition-list"] {
+  align-self: start;
+  max-width: 32rem;
+}
+
+[data-layout="closing-statement"] .cta-close__act {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="closing-statement"] .cta-close__note {
+  max-width: 36ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="closing-statement"] .cta-close__act [data-element="button"] {
+  min-width: min(100%, 26rem);
+}
+
+[data-layout="closing-statement"].cta--quiet .cta__note {
+  max-width: 34ch;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="closing-statement"] .cta-close__foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  [data-layout="closing-statement"] .cta-close__act {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="closing-statement"] .cta-close__foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="closing-statement"] .cta-close__act [data-element="button"] {
+    width: 100%;
+  }
+}

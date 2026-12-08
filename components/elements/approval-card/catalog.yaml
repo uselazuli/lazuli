@@ -1,0 +1,24 @@
+# Synthetic copy for the slots of the approval card, shown by lazuli show-catalog. The card is a form posted to action
+# with the field name and the value of the button pressed (keep-value or confirm-value). asker says who asks; title is
+# the decision as a question and title-id its id (the form is named by it); warning is the badge's word and
+# consequence says in a sentence what happens and what cannot be taken back, consequence-id the id of that sentence
+# (the form is described by it). term-1 to term-3 and detail-1 to detail-3 sum up what will be done. keep is the safe
+# choice, first in the order; confirm is the choice that acts, last. Nothing is focused when the card appears.
+action: /bookings/decision
+name: decision
+asker: The workshop assistant asks
+title-id: cancel-booking-title
+title: Cancel Dana's Saturday booking?
+consequence-id: cancel-booking-consequence
+warning: Cannot be undone
+consequence: The 9:00 slot goes back on sale and Dana gets a text saying the booking is off.
+term-1: Booking
+detail-1: Brake service, BK-4821
+term-2: Customer
+detail-2: Dana Reyes
+term-3: When
+detail-3: Saturday, 9:00 to 10:00
+keep: Keep booking
+keep-value: keep
+confirm: Cancel booking
+confirm-value: cancel

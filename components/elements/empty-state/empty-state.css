@@ -1,0 +1,94 @@
+/* Empty state. A space set aside for content that is not there yet, marked only by crop marks outside its four
+   corners, as on a print sheet before trimming: no box, no tint. Inside, the family layout of the callout: a mark in a
+   narrow gutter (an empty tray), a title in the display face one step of the type scale up, one sentence that says
+   what will appear here and how, and one solid action from the button element (a link: where the person goes to
+   fill the space). Left-aligned on the content edge. A group (role="group") named by its title. No script, no
+   motion, no sizes: it follows the text size around it (em). */
+[data-element="empty-state"] {
+  --empty-crop: min(var(--lz-space) * 1.25, 5vw);
+  --empty-arm: calc(var(--empty-crop) * 0.7);
+  --empty-w: max(1px, var(--lz-border-w));
+  --empty-ink: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  --empty-line: linear-gradient(var(--empty-ink), var(--empty-ink));
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr);
+  column-gap: min(var(--lz-space) * 0.9, 3vw);
+  row-gap: calc(var(--lz-space) * 0.35);
+  align-items: start;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--lz-measure) + 1.5em + var(--lz-space) * 5.4));
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The frame form: the crop marks, and the content inside the trim they mark. */
+[data-element="empty-state"][data-form="frame"] {
+  padding-block: calc(var(--empty-crop) + var(--lz-space) * 1.4);
+  /* On a narrow screen the side room gives way to the text (3 per cent of the view width at most). */
+  padding-inline: calc(var(--empty-crop) + min(var(--lz-space) * 1.6, 3vw));
+  background:
+    var(--empty-line) left 0 top var(--empty-crop) / var(--empty-arm) var(--empty-w) no-repeat,
+    var(--empty-line) left var(--empty-crop) top 0 / var(--empty-w) var(--empty-arm) no-repeat,
+    var(--empty-line) right 0 top var(--empty-crop) / var(--empty-arm) var(--empty-w) no-repeat,
+    var(--empty-line) right var(--empty-crop) top 0 / var(--empty-w) var(--empty-arm) no-repeat,
+    var(--empty-line) left 0 bottom var(--empty-crop) / var(--empty-arm) var(--empty-w) no-repeat,
+    var(--empty-line) left var(--empty-crop) bottom 0 / var(--empty-w) var(--empty-arm) no-repeat,
+    var(--empty-line) right 0 bottom var(--empty-crop) / var(--empty-arm) var(--empty-w) no-repeat,
+    var(--empty-line) right var(--empty-crop) bottom 0 / var(--empty-w) var(--empty-arm) no-repeat;
+}
+
+/* The mark: an empty tray, drawn in the line weight of the family's marks, on the title's line. */
+[data-element="empty-state"] > [data-part="mark"] {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+[data-element="empty-state"] > :not([data-part="mark"]) {
+  grid-column: 2;
+}
+[data-element="empty-state"] > [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1em * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+[data-element="empty-state"] > [data-part="body"] {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  text-wrap: pretty;
+}
+[data-element="empty-state"] > [data-part="action"] {
+  justify-self: start;
+  margin-block-start: calc(var(--lz-space) * 0.85);
+}
+
+/* A narrow screen (the narrow step the carousel and the lightbox use): the mark sits above the title on the content
+   edge, so the gutter's width goes back to the text. */
+@media (max-width: 40rem) {
+  [data-element="empty-state"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-element="empty-state"] > [data-part="mark"] {
+    align-self: start;
+  }
+  [data-element="empty-state"] > :not([data-part="mark"]) {
+    grid-column: 1;
+  }
+}

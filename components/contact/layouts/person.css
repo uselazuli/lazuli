@@ -1,0 +1,100 @@
+/*
+  contact, the person who answers: the start column is the person, her face large on the look's shape, the heading
+  that names her, what she does, and two facts with their terms (when she answers, her direct line). The other column
+  is the letter to her, on the first surface: the message comes first and is the largest field, then the name and the
+  email side by side, then the button that names her with the reply promise under it. Below 56rem the person sits
+  over the letter, her face beside the heading.
+*/
+[data-layout="person"] .ct-who__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+}
+
+[data-layout="person"] .ct-who__person {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="person"] .ct-who__face {
+  inline-size: calc(6 * var(--lz-space));
+  block-size: calc(6 * var(--lz-space));
+}
+
+[data-layout="person"] .ct-who__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ct-t2), 2.8vw, var(--ct-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="person"] .ct-who__about {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--ct-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="person"] .ct-who__facts {
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+  inline-size: 100%;
+  padding-block-start: var(--lz-space);
+  border-block-start: var(--ct-rule) solid var(--lz-line);
+}
+
+[data-layout="person"] .ct-who__fact {
+  display: grid;
+  row-gap: calc(0.15 * var(--lz-space));
+}
+
+[data-layout="person"] .ct-who__fact dt {
+  color: var(--ct-quiet);
+}
+
+[data-layout="person"] .ct-who__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  column-gap: var(--ct-gap);
+  row-gap: calc(1.25 * var(--lz-space));
+  padding: clamp(calc(1.25 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  background: var(--lz-surface-1);
+  border-radius: var(--lz-radius-m);
+}
+
+[data-layout="person"] .ct-who__form > [data-element="textarea"],
+[data-layout="person"] .ct-who__send {
+  grid-column: 1 / -1;
+}
+
+[data-layout="person"] .ct-who__send {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="person"] .ct-who__promise {
+  max-width: 44ch;
+  margin: 0;
+}
+
+@media (max-width: 56rem) {
+  [data-layout="person"] .ct-who__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="person"] .ct-who__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

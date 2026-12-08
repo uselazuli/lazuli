@@ -1,0 +1,30 @@
+<!-- locations: a drawn map of the town with a lettered pin for each practice, and beside it the list of practices, each with its letter, address, opening hours as real times, what to know before coming, its phone number and a link that opens the address in the person's own map. The map is a drawing, not a map service: nothing is fetched. Its pins and the caption are the project's own drawing and must follow the list: a pin and a letter for each practice, the caption a key naming each by its letter. A line shows in place of the list when there is no practice open, and the map goes with the list. -->
+<section data-piece="locations" class="loc" aria-labelledby="locations-title">
+  <div class="loc__frame">
+    <div class="loc__head">
+      <h2 class="loc__title" id="locations-title">{{headline}}</h2>
+      <p class="loc__lede">{{lede}}</p>
+    </div>
+    <figure class="loc__map">
+      <svg class="loc__map-art" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect class="loc__ground" width="640" height="440"/>
+        <path class="loc__park" d="M392 36h150l22 96-116 30-56-70z"/>
+        <path class="loc__river" d="M-10 330c90-30 150 10 240-20s170-110 260-96 120 40 160 30"/>
+        <path class="loc__road loc__road--main" d="M40 -10 130 450M-10 196h660M300 -10l40 460"/>
+        <path class="loc__road" d="M-10 92h330M190 196l-30 254M420 196l80 254M520 -10l-60 206M340 300h310M70 300h260M230 -10l-30 206"/>
+        <g class="loc__pin" transform="translate(150 186)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><text x="0" y="-36" text-anchor="middle">A</text></g>
+        <g class="loc__pin" transform="translate(470 182)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><text x="0" y="-36" text-anchor="middle">B</text></g>
+        <g class="loc__pin" transform="translate(300 292)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><text x="0" y="-36" text-anchor="middle">C</text></g>
+      </svg>
+      <figcaption class="loc__caption"><ul class="loc__key"><li>{{map-a}}</li><li>{{map-b}}</li><li>{{map-c}}</li></ul></figcaption>
+    </figure>
+    <div class="loc__list">
+      <ul class="loc__places">
+        <li class="loc__place"><span class="loc__mark" aria-hidden="true">A</span><h3 class="loc__name">{{place-1-name}}</h3><address class="loc__address">{{place-1-street}}<br>{{place-1-town}}</address><p class="loc__hours">{{place-1-days}} <time datetime="{{place-1-opens-iso}}">{{place-1-opens}}</time> {{to}} <time datetime="{{place-1-closes-iso}}">{{place-1-closes}}</time></p><p class="loc__note">{{place-1-note}}</p><p class="loc__links"><a data-element="link" data-form="underline" href="{{place-1-phone-href}}">{{place-1-phone}}</a> <a data-element="link" data-form="underline" class="loc__out" href="{{place-1-map-href}}">{{open-map}}</a></p></li>
+        <li class="loc__place"><span class="loc__mark" aria-hidden="true">B</span><h3 class="loc__name">{{place-2-name}}</h3><address class="loc__address">{{place-2-street}}<br>{{place-2-town}}</address><p class="loc__hours">{{place-2-days}} <time datetime="{{place-2-opens-iso}}">{{place-2-opens}}</time> {{to}} <time datetime="{{place-2-closes-iso}}">{{place-2-closes}}</time></p><p class="loc__note">{{place-2-note}}</p><p class="loc__links"><a data-element="link" data-form="underline" href="{{place-2-phone-href}}">{{place-2-phone}}</a> <a data-element="link" data-form="underline" class="loc__out" href="{{place-2-map-href}}">{{open-map}}</a></p></li>
+        <li class="loc__place"><span class="loc__mark" aria-hidden="true">C</span><h3 class="loc__name">{{place-3-name}}</h3><address class="loc__address">{{place-3-street}}<br>{{place-3-town}}</address><p class="loc__hours">{{place-3-days}} <time datetime="{{place-3-opens-iso}}">{{place-3-opens}}</time> {{to}} <time datetime="{{place-3-closes-iso}}">{{place-3-closes}}</time></p><p class="loc__note">{{place-3-note}}</p><p class="loc__links"><a data-element="link" data-form="underline" href="{{place-3-phone-href}}">{{place-3-phone}}</a> <a data-element="link" data-form="underline" class="loc__out" href="{{place-3-map-href}}">{{open-map}}</a></p></li>
+      </ul>
+      <p class="loc__empty">{{empty-note}}</p>
+    </div>
+  </div>
+</section>

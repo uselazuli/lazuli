@@ -1,0 +1,19 @@
+kind: element
+id: tree
+name: Tree
+family: data
+rules: [AO1, AO2, AO3, AR1, RV2, US3, UR9, UR10, MR1, MR10]
+tokens: [action, border-w, control-h, corner, cut, dur-1, ease-out, font-text, ink, inset, line, radius-pill, radius-s, space, surface-1, surface-2, surface-3, weight-display, weight-text]
+slots: [label, item-1, item-1-1, item-1-1-1, item-1-1-2, item-1-1-3, item-1-2, item-1-2-1, item-1-2-2, item-2, item-2-1, item-2-2, item-2-3, item-3, item-3-1, item-3-2, item-4]
+forms: [guides]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, selected, open, closed]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one tree alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one tree alone has no composition to measure (no block can lead when it is the only block)" }
+    - { rule: PA11, reason: "choosing in a tree is a way through the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "choosing in a tree is a way through the content, never the main action of a page, so a page holding only it shows no main action; the main action of a page is its solid button" }

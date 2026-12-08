@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Map of the valley with the river running through it, the studio in Calder marked by a blue square and the towns of its clients marked as dots along the river</title>
+<rect width="1200" height="800" fill="#eceae4"/>
+<path d="M0 0 H1200 V160 Q900 230 600 180 Q300 130 0 220 Z" fill="#d6dccb"/>
+<path d="M0 800 H1200 V640 Q900 580 600 630 Q300 690 0 600 Z" fill="#d6dccb"/>
+<path d="M-20 560 Q200 460 400 470 Q600 480 760 380 Q920 280 1220 290" fill="none" stroke="#8fb4c6" stroke-width="30" stroke-linecap="round"/>
+<path d="M-20 520 Q260 380 520 420 Q760 440 1000 330 L1220 250" fill="none" stroke="#b7aa92" stroke-width="8" stroke-dasharray="20 12"/>
+<g fill="#cfc9bb"><rect x="380" y="400" width="44" height="34"/><rect x="430" y="390" width="34" height="44"/><rect x="740" y="320" width="44" height="34"/><rect x="200" y="450" width="40" height="30"/><rect x="980" y="270" width="40" height="30"/></g>
+<rect x="408" y="430" width="40" height="40" fill="#2a5db0"/>
+<g fill="#c8462c"><circle cx="220" cy="430" r="14"/><circle cx="290" cy="500" r="14"/><circle cx="380" cy="380" r="14"/><circle cx="500" cy="470" r="14"/><circle cx="560" cy="400" r="14"/><circle cx="700" cy="300" r="14"/><circle cx="770" cy="380" r="14"/><circle cx="820" cy="300" r="14"/><circle cx="960" cy="320" r="14"/><circle cx="1040" cy="260" r="14"/><circle cx="640" cy="520" r="14"/><circle cx="120" cy="520" r="14"/></g>
+</svg>

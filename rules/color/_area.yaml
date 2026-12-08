@@ -1,0 +1,10 @@
+area: color
+title: Color
+summary: Palette by intent, review on the rendered screen, culture and sector, states and signals.
+order: 10
+prefixes: [PA, RV, CX, ES]
+skills:
+  - lazuli-color-palette-by-intent
+  - lazuli-color-screen-review
+  - lazuli-color-context-and-culture
+  - lazuli-color-states-and-signals

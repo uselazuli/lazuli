@@ -1,0 +1,21 @@
+# Synthetic copy for the slots of the avatar, shown by lazuli show-catalog. name is the person's name (the avatar is
+# an image named by it), initials are one or two letters shown under the photo and in its place when it cannot load,
+# src is the photo (here a drawn stand-in). group: group-label names the list; the second and fourth people have no
+# photo and show their initials; more is the overflow shown (+ and a number) and more-label says it in words. In a
+# project each person is one list item: leave out the photo where there is none, repeat the item for more people,
+# and keep more and more-label at the same count (or leave out the more item when everyone is shown). The group's
+# rings (and the badge dot's halo) are drawn in the paper, so set the group on the paper ground; on a card or a tinted
+# band they show as paper rings.
+name: Marta Ruiz
+initials: MR
+src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23c8bba8'/%3E%3Cpath d='M14 96c2-19 16-29 34-29s32 10 34 29z' fill='%232f4a5c'/%3E%3Cpath d='M40 58h16v12a8 8 0 0 1-16 0z' fill='%23a8775a'/%3E%3Cellipse cx='48' cy='42' rx='15' ry='18' fill='%23b98566'/%3E%3Cpath d='M32 40c0-14 7-20 17-20 11 0 16 7 16 18-4-6-11-9-19-9-6 0-10 4-14 11z' fill='%233b2a22'/%3E%3C/svg%3E"
+group-label: Riders on this booking
+name-2: Tomas Becker
+initials-2: TB
+name-3: Ana Lima
+initials-3: AL
+src-3: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23a9b9a4'/%3E%3Cpath d='M12 96c3-20 17-30 36-30s33 10 36 30z' fill='%23d9cfc0'/%3E%3Cpath d='M41 57h14v12a7 7 0 0 1-14 0z' fill='%23e0b394'/%3E%3Cellipse cx='48' cy='41' rx='14' ry='17' fill='%23ecc3a5'/%3E%3Cpath d='M30 48c-2-20 6-30 18-30s21 9 18 30c-2-11-6-18-18-19-11 1-16 8-18 19z' fill='%238c4f2b'/%3E%3C/svg%3E"
+name-4: Sam Okafor
+initials-4: SO
+more: "+5"
+more-label: and 5 more riders

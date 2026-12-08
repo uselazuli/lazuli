@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the stepper, shown by lazuli show-catalog. label names the steps for assistive tech;
+# each step has its words, and the steps done lead back to their page. done is the word assistive tech reads after a
+# step done (the check mark shows it on screen). The current step carries aria-current="step".
+label: Booking steps
+done: done
+step-1: Choose a service
+step-1-href: "#booking-service"
+step-2: Pick a day
+step-2-href: "#booking-day"
+step-3: Your details
+step-4: Confirm the booking

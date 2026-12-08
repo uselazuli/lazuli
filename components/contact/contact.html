@@ -1,0 +1,32 @@
+<!-- contact: write to the workshop. The heading says what to write about and the lede who reads it; the form asks for a name, an email, a phone number only if you want a call, and the message, and the line beside the button says when the reply comes. Beside the form, in order, what happens after you send. At the foot, the three direct ways in: a phone number that rings, an email address that opens your mail, and the address of the workshop. It posts with no script. -->
+<section data-piece="contact" class="ct" aria-labelledby="contact-title">
+  <div class="ct__frame">
+    <div class="ct__head">
+      <h2 class="ct__title" id="contact-title">{{headline}}</h2>
+      <p class="ct__lede">{{lede}}</p>
+    </div>
+    <form class="ct__form" action="{{action}}" method="post">
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="contact-name">{{name-label}}</label><span data-part="box"><input data-part="input" id="contact-name" name="name" type="text" autocomplete="name" required spellcheck="false" placeholder=" " aria-describedby="contact-name-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-name-message" data-error="{{name-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{name-help}}</span></p></div>
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="contact-email">{{email-label}}</label><span data-part="box"><input data-part="input" id="contact-email" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="contact-email-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-email-message" data-error="{{email-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+      <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="contact-phone">{{phone-label}}</label><span data-part="box"><input data-part="input" id="contact-phone" name="phone" type="tel" autocomplete="tel" spellcheck="false" placeholder=" " aria-describedby="contact-phone-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-phone-message" data-error="{{phone-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{phone-help}}</span></p></div>
+      <div data-element="textarea" data-form="grows" data-size="m"><label data-part="label" for="contact-message">{{message-label}}</label><span data-part="box"><textarea data-part="input" id="contact-message" name="message" rows="4" minlength="10" required aria-describedby="contact-message-message"></textarea></span><p data-element="field-message" data-form="under" data-state="help" id="contact-message-message" data-error="{{message-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{message-help}}</span></p></div>
+      <div class="ct__send"><button type="submit" data-element="button" data-form="solid" data-size="l" data-primary aria-describedby="contact-promise"><span data-part="label">{{submit}}</span><span data-part="busy" aria-hidden="true"></span></button><p class="ct__promise" id="contact-promise">{{promise}}</p></div>
+    </form>
+    <div class="ct__next">
+      <h3 class="ct__next-title">{{next-title}}</h3>
+      <ol class="ct__steps">
+        <li class="ct__step"><span class="ct__when">{{step-1-when}}</span> <span class="ct__what">{{step-1}}</span></li>
+        <li class="ct__step"><span class="ct__when">{{step-2-when}}</span> <span class="ct__what">{{step-2}}</span></li>
+        <li class="ct__step"><span class="ct__when">{{step-3-when}}</span> <span class="ct__what">{{step-3}}</span></li>
+      </ol>
+    </div>
+    <div class="ct__direct">
+      <h3 class="ct__direct-title">{{direct-title}}</h3>
+      <dl class="ct__ways">
+        <div class="ct__way"><dt class="ct__way-name">{{phone-way}}</dt><dd class="ct__way-reach"><a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a></dd><dd class="ct__way-note">{{phone-note}}</dd></div>
+        <div class="ct__way"><dt class="ct__way-name">{{email-way}}</dt><dd class="ct__way-reach"><a data-element="link" data-form="underline" href="{{email-href}}">{{email-address}}</a></dd><dd class="ct__way-note">{{email-note}}</dd></div>
+        <div class="ct__way"><dt class="ct__way-name">{{visit-way}}</dt><dd class="ct__way-reach"><address>{{street}}<br>{{town}}</address></dd><dd class="ct__way-note">{{visit-note}}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

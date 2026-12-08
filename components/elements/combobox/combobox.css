@@ -1,0 +1,379 @@
+/* Combobox. The well of the inputs family (see text-field.css) around a text input with a list of suggestions.
+   With no script it is a native <input list>; combobox.js makes it the WAI-ARIA combobox and builds the listbox in a
+   floating sheet of the look under the well (paper, the look's line and elevation, radius-m with the cut). The part
+   of each option that matches the typed text is underlined by the writing line in the action color; the active
+   option sits on the second surface with the focus ring; the option that holds the value carries a check. The
+   chevron at the end turns over while the list is open. Form: list. */
+[data-element="combobox"] {
+  --field-h: var(--lz-control-h);
+  --field-pad: calc(var(--field-h) * 0.3);
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="combobox"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="combobox"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="combobox"] [data-part="label"] {
+  display: block;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The well. Its edges read --field-edge and --field-rule, so a state changes the frame by changing those two. */
+[data-element="combobox"] [data-part="box"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--field-h);
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--field-rule);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  cursor: text;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="combobox"] [data-part="box"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--field-h) / 2));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="combobox"]:dir(rtl) [data-part="box"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="combobox"] [data-part="input"] {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+  margin: 0;
+  padding: 0 var(--field-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration-line: none;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
+  outline: none;
+}
+[data-element="combobox"] [data-part="input"]::placeholder {
+  color: transparent;
+}
+
+/* Hover: the frame steps toward the ink (not on an invalid field: its alert frame stays). */
+[data-element="combobox"] [data-part="box"]:hover:not(:has(> [data-part="input"]:is(:focus, :disabled, [readonly]))):not(:has(> [aria-invalid="true"])) {
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --field-rule: var(--lz-ink);
+}
+/* Focus: the well lifts to the paper, the frame goes to the ink, the writing line is drawn. */
+[data-element="combobox"] [data-part="box"]:has(> [data-part="input"]:focus) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --field-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="combobox"] [data-part="box"]:has(> [data-part="input"]:focus)::after,
+[data-element="combobox"] [data-part="box"]:has(> [aria-invalid="true"])::after {
+  scale: 1 1;
+}
+
+/* Invalid: a heavy start edge (the padding gives back what the edge takes), the frame in the action color, a faint
+   wash, and a wavy line under the value. The words are the field message's. */
+[data-element="combobox"] [data-part="box"]:has(> [aria-invalid="true"]) {
+  --field-edge: var(--field-alert);
+  --field-rule: var(--field-alert);
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+[data-element="combobox"] [data-part="box"]:has(> [aria-invalid="true"]) > :is([data-part="input"], [data-part="label"]) {
+  padding-inline-start: calc(var(--field-pad) - var(--lz-border-w) * 3);
+}
+[data-element="combobox"] [data-part="input"][aria-invalid="true"] {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--lz-action);
+}
+
+/* Disabled: a dashed frame with no well, the label and the value at 45%. */
+[data-element="combobox"]:has([data-part="input"]:disabled) [data-part="label"],
+[data-element="combobox"] [data-part="input"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="combobox"] [data-part="box"]:has(> [data-part="input"]:disabled) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-element="combobox"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+/* Read-only: no frame and no well, only the writing line, dotted: the value reads as printed. A lone line has no
+   corner to round or cut. */
+[data-element="combobox"] [data-part="box"]:has(> [data-part="input"][readonly]) {
+  --field-edge: transparent;
+  --field-rule: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+  border-block-end-style: dotted;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* The cut shape where corner-shape is missing: the well is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="combobox"] [data-part="box"]:not(:has(> [data-part="input"][readonly])) {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+/* The label over the well, a short step apart. */
+[data-element="combobox"] > [data-part="label"] {
+  margin-block-end: calc(var(--lz-space) * 0.4);
+}
+/* The input leaves room for the chevron; the browser's own datalist arrow is hidden (the chevron stands for it). */
+[data-element="combobox"] [data-part="input"] {
+  padding-inline-end: calc(var(--field-pad) + 1.5em);
+}
+[data-element="combobox"] [data-part="input"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+[data-element="combobox"] [data-part="chevron"] {
+  position: absolute;
+  inset-inline-end: calc(var(--field-pad) * 0.7);
+  inset-block-start: 50%;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: -0.625em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--lz-border-w) * 1.5 + 0.75px);
+  stroke-linecap: square;
+  cursor: pointer;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="combobox"][data-state="open"] [data-part="chevron"] {
+  rotate: 180deg;
+}
+[data-element="combobox"]:has([data-part="input"][readonly]) [data-part="chevron"] {
+  display: none;
+}
+[data-element="combobox"]:has([data-part="input"]:disabled) [data-part="chevron"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  cursor: not-allowed;
+}
+/* The datalist is never drawn; the status is read, not seen. */
+[data-element="combobox"] > datalist {
+  display: none;
+}
+[data-element="combobox"] > [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The list: a floating sheet of the look, as wide as the well, under it (over it when there is no room below). */
+[data-element="combobox"] > [data-part="popup"] {
+  box-sizing: border-box;
+  max-block-size: calc(var(--field-h) * 6.5);
+  /* The gap under the well; where anchor positioning is missing the script sets the list at the well's foot and
+     this margin still makes the gap. */
+  margin-block-start: calc(var(--lz-space) * 0.5);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--lz-space) * 0.375);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: inherit;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="combobox"] > [data-part="popup"]:popover-open,
+[data-element="combobox"] > [data-part="popup"]:not([popover], [hidden]) {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="combobox"] > [data-part="popup"]:popover-open,
+  [data-element="combobox"] > [data-part="popup"]:not([popover], [hidden]) {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+/* Without the popover API the closed list is hidden, so it takes no room and no click. */
+[data-element="combobox"] > [data-part="popup"][hidden] {
+  display: none;
+  pointer-events: none;
+}
+@supports (anchor-name: --a) {
+  [data-element="combobox"] {
+    anchor-scope: --combobox-box;
+  }
+  [data-element="combobox"] [data-part="box"] {
+    anchor-name: --combobox-box;
+  }
+  [data-element="combobox"] > [data-part="popup"] {
+    position-anchor: --combobox-box;
+    inset: auto;
+    inline-size: anchor-size(inline);
+    margin: calc(var(--lz-space) * 0.5) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block;
+  }
+}
+/* list: the suggestions in one column. */
+[data-element="combobox"][data-form="list"] [data-part="list"] {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+}
+[data-element="combobox"] [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: calc(var(--field-h) * 0.9);
+  padding-block: calc(var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="combobox"] [role="option"][hidden] {
+  display: none;
+}
+/* The match: the writing line under the letters that were typed, the letters in the label weight. */
+[data-element="combobox"] [data-part="match"] {
+  background: transparent;
+  color: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: calc(var(--lz-border-w) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+}
+[data-element="combobox"] [role="option"]:hover {
+  background-color: var(--lz-surface-1);
+}
+[data-element="combobox"] [role="option"][aria-selected="true"] {
+  background-color: var(--lz-surface-2);
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+[data-element="combobox"] [role="option"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+/* The option that holds the value: a check at the end, drawn from the border width. */
+[data-element="combobox"] [role="option"][data-state="chosen"]::after {
+  content: "";
+  flex: none;
+  margin-inline-start: auto;
+  inline-size: 0.6em;
+  block-size: 0.32em;
+  border-block-end: calc(var(--lz-border-w) * 1.5 + 0.75px) solid var(--lz-action);
+  border-inline-start: calc(var(--lz-border-w) * 1.5 + 0.75px) solid var(--lz-action);
+  rotate: -45deg;
+  translate: 0 -0.12em;
+}
+/* No match: the words of data-empty in place of the options. */
+[data-element="combobox"] [data-part="empty"] {
+  margin: 0;
+  padding: calc(var(--lz-space) * 0.5) calc(var(--lz-space) * 0.75);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+[data-element="combobox"] [data-part="empty"][hidden] {
+  display: none;
+}
+
+/* The cut shape where corner-shape is missing: the list is clipped to the bevel too. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="combobox"] > [data-part="popup"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Reduced motion: the line, the chevron and the list change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="combobox"] [data-part="box"],
+  [data-element="combobox"] [data-part="box"]::after,
+  [data-element="combobox"] [data-part="label"],
+  [data-element="combobox"] [data-part="chevron"],
+  [data-element="combobox"] > [data-part="popup"],
+  [data-element="combobox"] [role="option"] {
+    transition: none !important;
+  }
+}

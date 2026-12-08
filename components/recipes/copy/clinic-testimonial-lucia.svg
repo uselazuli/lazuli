@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Lucia in a red cycling jersey and a teal helmet, standing beside her road bike at the top of a hill lane</title>
+<rect width="480" height="600" fill="#dfe8e4"/>
+<path d="M0 300 Q120 250 240 280 T480 260 V600 H0 Z" fill="#a9c095"/>
+<path d="M0 380 Q140 340 260 372 T480 350 V600 H0 Z" fill="#7f9f6c"/>
+<path d="M300 600 Q280 520 340 470 Q400 420 380 360 Q366 320 410 290 L430 296 Q396 324 408 364 Q428 430 366 482 Q316 526 340 600 Z" fill="#e9e1cc"/>
+<path d="M80 600 L92 432 Q104 350 180 340 L250 340 Q326 350 336 432 L348 600 Z" fill="#b8452f"/>
+<path d="M150 344 L150 600 M280 344 L280 600" stroke="#f1e6cf" stroke-width="10"/>
+<path d="M180 340 L214 384 L250 340 Z" fill="#f1e6cf"/>
+<rect x="196" y="284" width="36" height="62" rx="12" fill="#e3b48f"/>
+<ellipse cx="214" cy="236" rx="60" ry="70" fill="#e3b48f"/>
+<path d="M262 226 Q300 236 296 300" fill="none" stroke="#c9c7c2" stroke-width="22" stroke-linecap="round"/>
+<path d="M146 222 Q146 150 214 146 Q284 150 284 222 Q250 206 214 206 Q176 206 146 222 Z" fill="#2f6f68"/>
+<path d="M180 160 L188 200 M214 150 L214 200 M248 160 L240 200" stroke="#9fc9c1" stroke-width="6" stroke-linecap="round"/>
+<g fill="none" stroke="#3b3f45" stroke-width="4"><circle cx="192" cy="246" r="14"/><circle cx="236" cy="246" r="14"/><line x1="206" y1="246" x2="222" y2="246"/></g>
+<circle cx="392" cy="516" r="84" fill="none" stroke="#25292e" stroke-width="12"/>
+<g stroke="#6d757e" stroke-width="3"><path d="M392 434 V598 M310 516 H474 M334 458 L450 574 M334 574 L450 458"/></g>
+<circle cx="392" cy="516" r="10" fill="#25292e"/>
+<path d="M392 516 L364 446 L320 446" fill="none" stroke="#8c2f2f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 446 Q294 446 296 468 Q298 488 320 486" fill="none" stroke="#25292e" stroke-width="10" stroke-linecap="round"/>
+<path d="M318 366 Q340 406 322 440" fill="none" stroke="#b8452f" stroke-width="30" stroke-linecap="round"/>
+<ellipse cx="320" cy="448" rx="18" ry="14" fill="#e3b48f"/>
+</svg>

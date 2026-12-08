@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Entrances, all the same</title>
+<style>
+  body { margin: 0; padding: 32px; font: 18px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  /* Planted: every block enters with the same fade-up, 600 ms, ease-out, on load. */
+  @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .block { margin: 0 0 16px; padding: 24px; background: #eef2f6; animation: fade-up 600ms ease-out both; }
+</style>
+</head>
+<body>
+<div class="block" id="b1">First block</div>
+<div class="block" id="b2">Second block</div>
+<div class="block" id="b3">Third block</div>
+<div class="block" id="b4">Fourth block</div>
+</body>
+</html>

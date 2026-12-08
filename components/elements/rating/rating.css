@@ -1,0 +1,271 @@
+/* Rating. A native radio group of five stars in a fieldset named by its legend: Tab reaches the chosen star (the
+   first star when none is chosen), the arrow keys move and choose, the form sends the number. Each radio lies over its
+   star's cell, which is at least 24 px, and is named by the word of its value (read with its place, "3 of 6": the
+   "no rating" radio comes last, so a star's place is its value).
+   The stars up to the chosen one fill with the action color by CSS alone (:has and ~), so it works with no script;
+   the chosen star pops on the spring curve (--lz-dur-2). Under the pointer the stars up to the pointer preview in a
+   lighter step and the caption beside them names the value under the pointer, then returns to the chosen word (or
+   "not rated" when none is chosen). The caption is aria-hidden: the radios carry the words. A last radio with no
+   value, "no rating", lets a person take a rating back (by arrow keys or by its text option). Invalid (aria-invalid on
+   the fieldset, written by field-message.js when a required rating is sent empty) gives the empty stars an edge in
+   the action color pulled toward the ink. */
+[data-element="rating"] {
+  --rt-h: var(--lz-control-h);
+  --rt-edge: color-mix(in oklab, var(--lz-ink) 62%, var(--lz-paper));
+  --rt-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.35;
+}
+[data-element="rating"][data-size="s"] {
+  --rt-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="rating"][data-size="l"] {
+  --rt-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="rating"] > legend {
+  margin-block-end: calc(var(--lz-space) * 0.25);
+  padding: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="rating"][data-form="stars"] > [data-part="row"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.5);
+  max-inline-size: 100%;
+}
+/* No gap between the cells, so the pointer never falls between two stars. */
+[data-element="rating"] [data-part="stars"] {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: calc(var(--rt-h) * -0.14);
+}
+
+/* A cell: the star in the middle, the radio over all of it, the word read but not shown. */
+[data-element="rating"] [data-part="star"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: max(1.5rem, calc(var(--rt-h) * 0.82));
+  block-size: max(1.5rem, calc(var(--rt-h) * 0.82));
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="rating"] [data-part="input"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+[data-element="rating"] [data-part="word"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-element="rating"] [data-part="shape"] {
+  inline-size: 66%;
+  block-size: 66%;
+  overflow: visible;
+  fill: transparent;
+  stroke: var(--rt-edge);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition:
+    fill var(--lz-dur-1) var(--lz-ease-out),
+    stroke var(--lz-dur-1) var(--lz-ease-out),
+    scale var(--lz-dur-1) var(--lz-ease-out);
+}
+
+/* Chosen: the stars up to the chosen one filled; the chosen one pops while the person is in the stars (never on
+   load, so a rating that starts chosen is still in its first frame). */
+[data-element="rating"] [data-part="star"]:is(:has(> input:checked), :has(~ [data-part="star"] > input:checked)) > [data-part="shape"] {
+  fill: var(--lz-action);
+  stroke: var(--lz-action);
+}
+[data-element="rating"] [data-part="stars"]:focus-within > [data-part="star"] > input:checked ~ [data-part="shape"] {
+  animation: lz-rating-pop var(--lz-dur-2) var(--lz-ease-spring);
+}
+@keyframes lz-rating-pop {
+  from { scale: 0.72; }
+  to { scale: 1; }
+}
+
+/* Under the pointer: the stars up to the pointer in a lighter step, the others empty, the pointed one larger. */
+[data-element="rating"]:not(:disabled) [data-part="stars"]:hover > [data-part="star"] > [data-part="shape"] {
+  fill: transparent;
+  stroke: var(--rt-edge);
+}
+[data-element="rating"]:not(:disabled) [data-part="stars"]:hover > [data-part="star"]:is(:hover, :has(~ [data-part="star"]:hover)) > [data-part="shape"] {
+  fill: color-mix(in oklab, var(--lz-action) 45%, var(--lz-paper));
+  stroke: var(--lz-action);
+}
+[data-element="rating"]:not(:disabled) [data-part="star"]:hover > [data-part="shape"] {
+  scale: 1.12;
+}
+/* Pressed: the pointed star sinks, and fills fully. */
+[data-element="rating"]:not(:disabled) [data-part="stars"] > [data-part="star"]:active > [data-part="shape"] {
+  fill: var(--lz-action);
+  scale: 0.86;
+}
+[data-element="rating"] [data-part="star"]:has(> input:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The caption: every word in one cell, the one that applies shown. */
+[data-element="rating"] [data-part="caption"] {
+  display: grid;
+  min-inline-size: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.9375em;
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  letter-spacing: var(--lz-track-label);
+}
+/* At rest (or disabled) the chosen word, or the "not rated" words; under the pointer the pointed star's word. */
+[data-element="rating"] [data-part="caption"] > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+[data-element="rating"] [data-part="stars"]:is(:not(:hover), :disabled *):not(:has(input:checked)) + [data-part="caption"] > span:nth-child(1),
+[data-element="rating"] [data-part="stars"]:is(:not(:hover), :disabled *):has(> :nth-child(1) > input:checked) + [data-part="caption"] > span:nth-child(2),
+[data-element="rating"] [data-part="stars"]:is(:not(:hover), :disabled *):has(> :nth-child(2) > input:checked) + [data-part="caption"] > span:nth-child(3),
+[data-element="rating"] [data-part="stars"]:is(:not(:hover), :disabled *):has(> :nth-child(3) > input:checked) + [data-part="caption"] > span:nth-child(4),
+[data-element="rating"] [data-part="stars"]:is(:not(:hover), :disabled *):has(> :nth-child(4) > input:checked) + [data-part="caption"] > span:nth-child(5),
+[data-element="rating"] [data-part="stars"]:is(:not(:hover), :disabled *):has(> :nth-child(5) > input:checked) + [data-part="caption"] > span:nth-child(6) {
+  visibility: visible;
+}
+[data-element="rating"] [data-part="stars"]:has(input:checked) + [data-part="caption"] {
+  color: var(--lz-ink);
+}
+[data-element="rating"]:not(:disabled) [data-part="stars"]:has(> :nth-child(1):hover) + [data-part="caption"] > span:nth-child(2),
+[data-element="rating"]:not(:disabled) [data-part="stars"]:has(> :nth-child(2):hover) + [data-part="caption"] > span:nth-child(3),
+[data-element="rating"]:not(:disabled) [data-part="stars"]:has(> :nth-child(3):hover) + [data-part="caption"] > span:nth-child(4),
+[data-element="rating"]:not(:disabled) [data-part="stars"]:has(> :nth-child(4):hover) + [data-part="caption"] > span:nth-child(5),
+[data-element="rating"]:not(:disabled) [data-part="stars"]:has(> :nth-child(5):hover) + [data-part="caption"] > span:nth-child(6) {
+  visibility: visible;
+}
+
+/* Invalid: the empty stars take the alert edge, and keep it under the pointer (the preview fill still shows). */
+[data-element="rating"][aria-invalid="true"] [data-part="shape"],
+[data-element="rating"][aria-invalid="true"]:not(:disabled) [data-part="stars"]:hover > [data-part="star"] > [data-part="shape"] {
+  stroke: var(--rt-alert);
+  stroke-width: 2.2;
+  fill: color-mix(in oklab, var(--lz-action) 10%, var(--lz-paper));
+}
+[data-element="rating"][aria-invalid="true"]:not(:disabled) [data-part="stars"]:hover > [data-part="star"]:is(:hover, :has(~ [data-part="star"]:hover)) > [data-part="shape"] {
+  stroke: var(--rt-alert);
+}
+
+/* Disabled: dashed star edges and the words at 45%; a chosen value keeps its filled stars, in the disabled ink. */
+[data-element="rating"]:disabled,
+[data-element="rating"]:disabled [data-part="caption"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="rating"]:disabled [data-part="star"] {
+  cursor: not-allowed;
+}
+[data-element="rating"]:disabled [data-part="shape"] {
+  stroke: currentColor;
+  stroke-dasharray: 2 2;
+}
+[data-element="rating"]:disabled [data-part="star"]:is(:has(> input:checked), :has(~ [data-part="star"] > input:checked)) > [data-part="shape"] {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-dasharray: none;
+}
+
+/* No rating: the last radio of the group, so the arrow keys reach it after the last star (and wrap to it before the
+   first). It sends no value. It sits after the caption as a small text option, shown once a star is chosen so a
+   person can take the rating back, and while it has keyboard focus. Otherwise it is hidden from sight but kept in the
+   accessibility tree. */
+[data-element="rating"] [data-part="clear"] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: 1.5rem;
+  padding-inline: 0.45em;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.875em;
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="rating"] [data-part="clear"]:hover {
+  color: var(--lz-ink);
+}
+[data-element="rating"] [data-part="clear"]:has(> input:focus-visible) {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(1px, var(--lz-border-w));
+}
+[data-element="rating"]:not(:has([data-part="stars"] input:checked)) [data-part="clear"]:not(:has(> input:focus-visible)),
+[data-element="rating"]:disabled [data-part="clear"] {
+  position: absolute;
+  inline-size: 1px;
+  min-block-size: 0;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+[data-element="rating"] > [data-element="field-message"] {
+  margin-block-start: calc(var(--lz-space) * 0.15);
+}
+
+/* The cut shape where corner-shape is missing: the cell's focus ring is drawn inside it, so it is only squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="rating"] [data-part="star"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: no pop, no growth, the fill changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="rating"] [data-part="shape"] {
+    transition: none !important;
+    animation: none !important;
+    scale: none !important;
+  }
+  [data-element="rating"] [data-part="clear"] {
+    transition: none !important;
+  }
+}

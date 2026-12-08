@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>The side of a plumber's van with his name painted along a curve and a phone number band below it</title>
+<rect width="1200" height="900" fill="#d9e0e3"/>
+<rect y="720" width="1200" height="180" fill="#8f8a80"/>
+<path d="M80 700 L80 280 Q80 220 140 220 L840 220 L1000 340 L1120 380 L1120 700 Z" fill="#f4f2ec"/>
+<path d="M860 240 L990 350 L860 350 Z" fill="#9fb6c0"/>
+<path d="M840 220 V700" stroke="#c9c6bd" stroke-width="6"/>
+<path d="M180 470 Q450 340 720 470" fill="none" stroke="#2f4f73" stroke-width="56" stroke-dasharray="40 14"/>
+<rect x="200" y="530" width="500" height="50" rx="6" fill="#c4532f"/>
+<g fill="#f4f2ec"><rect x="230" y="542" width="30" height="26"/><rect x="290" y="542" width="30" height="26"/><rect x="350" y="542" width="30" height="26"/><rect x="410" y="542" width="30" height="26"/><rect x="470" y="542" width="30" height="26"/><rect x="530" y="542" width="30" height="26"/><rect x="590" y="542" width="30" height="26"/><rect x="640" y="542" width="30" height="26"/></g>
+<circle cx="300" cy="720" r="86" fill="#26292e"/><circle cx="300" cy="720" r="36" fill="#9aa3ab"/>
+<circle cx="940" cy="720" r="86" fill="#26292e"/><circle cx="940" cy="720" r="36" fill="#9aa3ab"/>
+</svg>

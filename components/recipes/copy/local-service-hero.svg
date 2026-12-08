@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>A bicycle upside down on a workbench, a pump and a tyre lever beside it</title>
+<rect x="40" y="420" width="560" height="36" rx="6" fill="#8c6a48"/>
+<rect x="70" y="456" width="24" height="140" fill="#5b4632"/>
+<rect x="546" y="456" width="24" height="140" fill="#5b4632"/>
+<rect x="70" y="540" width="500" height="14" fill="#5b4632"/>
+<g fill="none" stroke="#3c4248" stroke-width="12">
+<circle cx="190" cy="250" r="110"/>
+<circle cx="440" cy="250" r="110"/>
+</g>
+<g stroke="#9aa3ab" stroke-width="3">
+<path d="M190 140 V360 M80 250 H300 M112 172 L268 328 M112 328 L268 172"/>
+<path d="M440 140 V360 M330 250 H550 M362 172 L518 328 M362 328 L518 172"/>
+</g>
+<circle cx="190" cy="250" r="12" fill="#3c4248"/>
+<circle cx="440" cy="250" r="12" fill="#3c4248"/>
+<g fill="none" stroke="#c4532f" stroke-width="14" stroke-linejoin="round">
+<path d="M190 250 L285 330 L390 330 L440 250"/>
+<path d="M285 330 L330 250 L440 250"/>
+<path d="M190 250 L330 250"/>
+</g>
+<path d="M285 330 V404 M245 404 H325" stroke="#3c4248" stroke-width="12" stroke-linecap="round"/>
+<path d="M390 330 L404 386 M372 398 Q404 380 436 398" fill="none" stroke="#3c4248" stroke-width="10" stroke-linecap="round"/>
+<rect x="500" y="300" width="18" height="120" rx="4" fill="#2f6f68"/>
+<rect x="486" y="290" width="46" height="14" rx="6" fill="#3c4248"/>
+<path d="M84 408 L150 396" stroke="#e0a43a" stroke-width="12" stroke-linecap="round"/>
+</svg>

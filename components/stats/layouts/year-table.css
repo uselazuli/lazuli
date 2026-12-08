@@ -1,0 +1,92 @@
+/*
+  stats, year on year: the heading and the lede over the table, the table across the band at its own width. The
+  year columns hold lining tabular figures whatever the look's numerals, so each column of figures lines up by its
+  last digit; the year of the band (the last year column) is set heavier in the text face, the years before it in the
+  text weight, so the latest reading is found first and read against the ones before it. The source column is the
+  quiet ink. How the figures were counted and the link to the report close the band.
+*/
+[data-layout="year-table"] .sts-year__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--sts-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="year-table"] .sts-year__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="year-table"] .sts-year__title {
+  grid-column: 1 / 7;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--sts-t2), 2.6vw, var(--sts-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="year-table"] .sts-year__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+[data-layout="year-table"] .sts-year__table {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+[data-layout="year-table"] .sts-year__table :is(th, td)[data-type="number"] {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* The latest year in the text face at a heavier weight, so its figures keep the lining digits of the column. */
+[data-layout="year-table"] .sts-year__table tbody td:nth-child(4) {
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+}
+
+[data-layout="year-table"] .sts-year__table tbody td:last-child {
+  min-inline-size: 16rem;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="year-table"] .sts-year__foot {
+  grid-column: 1 / 10;
+  max-width: 64ch;
+  margin: 0;
+  color: var(--sts-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+[data-layout="year-table"] .sts-year__foot [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="year-table"] .sts-year__title,
+  [data-layout="year-table"] .sts-year__lede,
+  [data-layout="year-table"] .sts-year__foot {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="year-table"] .sts-year__lede {
+    font-size: 1rem;
+  }
+}

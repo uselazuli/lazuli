@@ -1,0 +1,110 @@
+/*
+  about, values with evidence: the heading and the lede over a list of ruled rows. Each row reads across: the value
+  on the left, in the display face as a plain claim at t2, so it stays at least a step under the heading (t3 to t4) at
+  every width; on the right, behind a rule of the ink, the record that shows it: the figure at the claim's own step
+  (t2) in the look's numerals, one sentence on what it counts, and the source as a link. The figure is evidence, not
+  decoration, so it sits with its sentence and its source, never alone. On a phone each row stacks, the record under
+  the claim.
+*/
+[data-layout="evidence"] .about-ev__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--about-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="evidence"] .about-ev__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="evidence"] .about-ev__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--about-t3), 3vw, var(--about-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="evidence"] .about-ev__lede {
+  max-width: 50ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="evidence"] .about-ev__rows {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="evidence"] .about-ev__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--about-gap);
+  padding-block: calc(1.5 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+}
+
+[data-layout="evidence"] .about-ev__value {
+  grid-column: 1 / 6;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--about-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="evidence"] .about-ev__proof {
+  grid-column: 7 / -1;
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  align-content: start;
+  padding-inline-start: var(--about-gap);
+  border-inline-start: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  min-width: 0;
+}
+
+[data-layout="evidence"] .about-ev__figure {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--about-t2);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.1;
+}
+
+[data-layout="evidence"] .about-ev__says {
+  max-width: 48ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="evidence"] .about-ev__source {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 52rem) {
+  [data-layout="evidence"] .about-ev__head,
+  [data-layout="evidence"] .about-ev__value,
+  [data-layout="evidence"] .about-ev__proof {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="evidence"] .about-ev__value {
+    margin-block-end: var(--lz-space);
+  }
+}

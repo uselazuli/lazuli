@@ -1,0 +1,10 @@
+# Synthetic copy for the slots of the accordion, shown by lazuli show-catalog. Each item is a question a rider asks the
+# workshop, and its answer is read in full when the item is open; the first item is open at rest. group (single form
+# only) names the group, so opening one item closes the others; it is one name per accordion on a page.
+item-1: Do I need to book a service?
+answer-1: "Not for a first look. Bring the bike to the bench any weekday from 8 and a mechanic checks it while you wait, then books the work in if it needs more than ten minutes."
+item-2: How long will I be without my bike?
+answer-2: "Most services are done the same day if the bike is in before ten. A wheel build or a full strip-down takes two to three days, and we tell you which before you leave."
+item-3: What if the parts cost more than the quote?
+answer-3: "We call you first. Nothing that costs more than the quote is fitted until you say yes, and you can always take the bike back as it was."
+group: workshop-questions

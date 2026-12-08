@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Leela Sharma, a tutor, with long dark hair, in a green smock spotted with paint and a leaf pinned to it</title>
+<rect width="480" height="480" fill="#e6ecd8"/>
+<path d="M150 200 Q144 108 240 104 Q336 108 330 200 L338 372 Q298 384 286 340 L194 340 Q182 384 142 372 Z" fill="#1f1714"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#5f8a52"/>
+<path d="M206 314 L240 366 L274 314 Z" fill="#e9e2d4"/><g><circle cx="150" cy="420" r="8" fill="#c4532f"/><circle cx="330" cy="440" r="7" fill="#3b6f9a"/><circle cx="180" cy="460" r="6" fill="#e0b13a"/><circle cx="300" cy="400" r="5" fill="#2f6f68"/></g><path d="M330 380 Q350 350 372 360 Q360 390 330 380 Z" fill="#4f7a3a"/><path d="M330 380 L360 364" stroke="#2f4f22" stroke-width="3"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#a8704e"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#a8704e"/>
+<path d="M154 214 Q150 118 240 116 Q330 118 326 214 Q300 154 212 160 Q178 170 154 214 Z" fill="#1f1714"/>
+</svg>

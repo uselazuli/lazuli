@@ -1,0 +1,279 @@
+/*
+  product-detail: two columns read side by side. The pot's column takes the first six of twelve: the name in the
+  display face, what the pot is in a sentence, then the whole pot at four by three and two square details side by
+  side; the seventh column is left as air. The buying column takes the last five and opens on what decides first:
+  the price large in the look's numerals and under it the rating in words, how many buyers gave it and where. Then
+  the choices through the kit's labelled fields (the size and the quantity sharing a row), the one action at full
+  width of the column, and under a rule what is in the box and the plain words on delivery, returns and where it is
+  made. Nothing counts down and nothing says how few are left. On a tablet the name, the sentence, the price and the
+  rating run across the band, and under them the pictures and the choices halve it, so the price and the action
+  come up; on a phone the pot's column stands over the buying column.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="product-detail"] {
+  --pd-t1: calc(1rem * var(--lz-scale));
+  --pd-t2: calc(var(--pd-t1) * var(--lz-scale));
+  --pd-t3: calc(var(--pd-t2) * var(--lz-scale));
+  --pd-t4: calc(var(--pd-t3) * var(--lz-scale));
+  --pd-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --pd-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --pd-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --pd-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--pd-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="product-detail"] *,
+section[data-piece="product-detail"] *::before,
+section[data-piece="product-detail"] *::after {
+  box-sizing: border-box;
+}
+
+/* In every layout: a form's fields stand one under another at the room they need, and a list of what is in the box
+   is ruled like a packing slip. */
+section[data-piece="product-detail"] form {
+  display: grid;
+  justify-items: stretch;
+  row-gap: calc(1.25 * var(--lz-space));
+  margin: 0;
+}
+
+section[data-piece="product-detail"] [class$="__included"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--pd-rule) solid var(--lz-line);
+}
+
+section[data-piece="product-detail"] [class$="__included"] > li {
+  padding-block: calc(0.4 * var(--lz-space));
+  border-bottom: var(--pd-rule) solid var(--lz-line);
+}
+
+section[data-piece="product-detail"] [class$="__included-label"] {
+  margin: 0 0 calc(0.25 * var(--lz-space));
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+/* The rating: the score in the text face at a heavier weight, where it comes from in the quiet ink, the link to
+   the reviews after it. */
+section[data-piece="product-detail"] [class$="__rating"] {
+  margin: 0;
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+section[data-piece="product-detail"] [class$="__rating-score"] {
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+}
+
+section[data-piece="product-detail"] [class$="__rating-source"] {
+  color: var(--pd-quiet);
+}
+
+section[data-piece="product-detail"] [class$="__stock"] {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.pd__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pd-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+/* The pot's column: the name and the sentence, then the pictures. */
+.pd__show {
+  grid-column: 1 / 7;
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.pd__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pd-t2), 3vw, var(--pd-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+.pd__about {
+  max-width: var(--lz-measure);
+  margin: 0;
+  font-size: var(--pd-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.pd__pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pd-gap);
+  margin-block-start: var(--lz-space);
+}
+
+/* The pictures fill their column: the frame's own cap is for a picture standing alone in running text. */
+.pd__main,
+.pd__detail {
+  max-inline-size: none;
+  margin: 0;
+}
+
+.pd__main {
+  grid-column: 1 / -1;
+}
+
+.pd__buy,
+.pd__decide {
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.pd__buy {
+  grid-column: 8 / -1;
+  align-self: start;
+}
+
+/* The price opens the buying column; the rating stands under it, a rule's width from the choices. */
+.pd__rating {
+  padding-block-end: calc(1.25 * var(--lz-space));
+  border-block-end: var(--pd-rule) solid var(--lz-line);
+}
+
+/* The glaze takes the full width of the column; the size and the quantity are short answers and share a row, the
+   quantity at the width of its steppers; the action runs the full width under them. */
+.pd__form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--pd-gap);
+  padding-block-end: calc(1.25 * var(--lz-space));
+  border-block-end: var(--pd-rule) solid var(--lz-line);
+}
+
+.pd__form > * {
+  grid-column: 1 / -1;
+}
+
+.pd__form > .pd__size {
+  grid-column: 1;
+}
+
+.pd__form > .pd__qty {
+  grid-column: 2;
+}
+
+.pd__form > [data-element="button"] {
+  inline-size: 100%;
+}
+
+.pd__facts {
+  inline-size: 100%;
+}
+
+/* On a tablet both columns give their parts to the band: the name, the sentence, the price and the rating run across
+   it, the sentence and the rating's words at their measure (its rule runs the band), so the price comes up under the
+   sentence; under them the pictures and the choices with the action halve the band, every field at the width of the
+   column, and the pictures stay in view beside the longer buying column as it scrolls. On a phone the pot's column
+   stands over the buying column. */
+@media (max-width: 64rem) {
+  .pd__show,
+  .pd__buy {
+    display: contents;
+  }
+
+  .pd__title,
+  .pd__about,
+  .pd__price,
+  .pd__rating {
+    grid-column: 1 / -1;
+  }
+
+  /* The rows are named in the order read; the markup keeps the pot's parts together. */
+  .pd__title {
+    grid-row: 1;
+  }
+
+  .pd__about {
+    grid-row: 2;
+  }
+
+  .pd__price {
+    grid-row: 3;
+  }
+
+  .pd__rating {
+    grid-row: 4;
+  }
+
+  .pd__pictures,
+  .pd__decide {
+    grid-row: 5;
+  }
+
+  .pd__rating {
+    padding-inline-end: max(0rem, calc(100% - var(--lz-measure)));
+  }
+
+  .pd__pictures {
+    position: sticky;
+    inset-block-start: var(--lz-space);
+    grid-column: 1 / 7;
+    align-self: start;
+    margin-block-start: 0rem;
+  }
+
+  .pd__decide {
+    grid-column: 7 / -1;
+    align-self: start;
+  }
+
+  .pd__form > .pd__size,
+  .pd__form > .pd__qty {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pd__show,
+  .pd__buy {
+    display: grid;
+    grid-column: 1 / -1;
+  }
+
+  .pd__title,
+  .pd__about,
+  .pd__price,
+  .pd__rating,
+  .pd__pictures,
+  .pd__decide {
+    grid-row: auto;
+  }
+
+  .pd__pictures,
+  .pd__decide {
+    grid-column: auto;
+  }
+
+  .pd__pictures {
+    position: static;
+    margin-block-start: var(--lz-space);
+  }
+}

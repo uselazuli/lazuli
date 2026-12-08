@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>A hanging inn sign on an iron bracket, a heron painted on the board</title>
+<rect width="480" height="600" fill="#cdd9e0"/>
+<rect x="0" y="0" width="70" height="600" fill="#b5a68c"/>
+<path d="M70 90 H400 M70 170 L200 90" stroke="#26292e" stroke-width="12" stroke-linecap="round"/>
+<path d="M380 90 V140 M200 90 V140" stroke="#26292e" stroke-width="6"/>
+<rect x="150" y="140" width="290" height="380" rx="10" fill="#7a5534"/>
+<rect x="166" y="156" width="258" height="348" fill="#2f4f5a"/>
+<path d="M166 440 Q300 410 424 446 V504 H166 Z" fill="#7fa6b8"/>
+<path d="M300 440 L292 330 M316 440 L312 336" stroke="#c9c6bd" stroke-width="6"/>
+<ellipse cx="306" cy="300" rx="52" ry="34" fill="#c9c6bd"/>
+<path d="M280 280 Q250 240 270 210 Q284 192 300 206" fill="none" stroke="#c9c6bd" stroke-width="14" stroke-linecap="round"/>
+<path d="M300 206 L346 216 L302 218 Z" fill="#d9a441"/>
+<path d="M330 296 L380 320 L336 310 Z" fill="#8f8c84"/>
+</svg>

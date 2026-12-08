@@ -1,0 +1,91 @@
+/*
+  comparison, before and after: the heading across the band, then the compare slider on seven columns, the window
+  seen through a heat camera before and after, and beside it on five: the lede, the readings that changed on the
+  definition list's leader lines, their source, what the work does not change, and the action. With no script the
+  two pictures stand side by side, whole. On a tablet and a phone the slider comes first and the rest under it.
+*/
+[data-layout="before-after"] .cmp-pair__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--cmp-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="before-after"] .cmp-pair__title {
+  grid-column: 1 / 10;
+  max-width: 22ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--cmp-t3), 3vw, var(--cmp-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="before-after"] .cmp-pair__slider {
+  grid-column: 1 / 8;
+  align-self: start;
+  max-inline-size: none;
+}
+
+[data-layout="before-after"] .cmp-pair__side {
+  grid-column: 8 / -1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="before-after"] .cmp-pair__side > * {
+  max-width: 100%;
+}
+
+[data-layout="before-after"] .cmp-pair__lede {
+  margin: 0;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="before-after"] .cmp-pair__readings {
+  inline-size: 100%;
+}
+
+[data-layout="before-after"] .cmp-pair__source {
+  margin: 0;
+  color: var(--cmp-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="before-after"] .cmp-pair__cost {
+  margin: 0;
+  padding-top: var(--lz-space);
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="before-after"] .cmp-pair__cost-label {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="before-after"] .cmp-pair__act {
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="before-after"] .cmp-pair__title,
+  [data-layout="before-after"] .cmp-pair__slider,
+  [data-layout="before-after"] .cmp-pair__side {
+    grid-column: 1 / -1;
+  }
+}

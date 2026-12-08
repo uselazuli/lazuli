@@ -1,0 +1,151 @@
+/* Aurora. A surface with three tall curtains of light at the end side, leaning like the bands of a night sky: each
+   curtain is a band of the action mixed into the first surface step (one lifted toward the paper), brightest near
+   its lower edge, with a long fade below it and a longer one above, soft at its sides; each leans and reaches its
+   own way, as real curtains do. Linear bands, never a radial glow. The share of the action is bounded, so text keeps
+   its contrast where a curtain crosses it (narrow surfaces), even for a Brand whose action sits close to its ink.
+   The layer is decoration (aria-hidden, no pointer, no selection) and mirrors in right-to-left pages. The surface is
+   a size container: the title and the inset follow its width.
+   still (the default): the curtains rest. drift: when the surface rises past the bottom fifth of the view the
+   curtains drift in from the start side and rise to full height, one after the other (one --lz-dur-3 each, a
+   --lz-stagger apart, so the move ends within 1000 ms on every motion value), then rest; nothing loops. The script
+   holds a surface below the view at the first pose (drawn, never hidden) until then; with no script the curtains
+   rest. Reduced motion and the still motion look: no drift, the curtains rest. Print and forced colors drop the layer.
+   The kit never picks the aurora on its own: a person asks for it. */
+[data-element="aurora"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+
+[data-element="aurora"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="aurora"] [data-part="curtain"] {
+  position: absolute;
+  inset-block: -40% 10%;
+  inline-size: 13%;
+  background-image: linear-gradient(to top, transparent, color-mix(in oklab, var(--curtain) 35%, transparent) 12%, var(--curtain) 26%, color-mix(in oklab, var(--curtain) 40%, transparent) 55%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--lz-ink) 42% 58%, transparent);
+  transform: skewX(var(--lean));
+  transform-origin: 50% 100%;
+}
+[data-element="aurora"] [data-part="curtain"]:nth-child(1) {
+  --curtain: color-mix(in oklab, var(--lz-action) 34%, var(--lz-surface-1));
+  --lean: -16deg;
+  inset-inline-start: 56%;
+}
+[data-element="aurora"] [data-part="curtain"]:nth-child(2) {
+  --curtain: color-mix(in oklab, var(--lz-action) 24%, var(--lz-surface-1));
+  --lean: -26deg;
+  inset-block: -20% 0%;
+  inset-inline-start: 67%;
+  inline-size: 17%;
+}
+[data-element="aurora"] [data-part="curtain"]:nth-child(3) {
+  --curtain: color-mix(in oklab, color-mix(in oklab, var(--lz-action) 55%, var(--lz-paper)) 40%, var(--lz-surface-1));
+  --lean: -9deg;
+  inset-block: -60% 24%;
+  inset-inline-start: 83%;
+  inline-size: 9%;
+}
+[data-element="aurora"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+[data-element="aurora"][data-form="still"] [data-part="curtain"] {
+  animation: none;
+}
+/* The script sets data-state: waiting below the view (held at the first pose), shown once in view (plays). */
+[data-element="aurora"][data-form="drift"]:is([data-state="waiting"], [data-state="shown"]) [data-part="curtain"] {
+  animation: aurora-drift var(--lz-dur-3) var(--lz-ease-out) both;
+}
+[data-element="aurora"][data-form="drift"][data-state="waiting"] [data-part="curtain"] {
+  animation-play-state: paused;
+}
+[data-element="aurora"][data-form="drift"] [data-part="curtain"]:nth-child(2) {
+  animation-delay: var(--lz-stagger);
+}
+[data-element="aurora"][data-form="drift"] [data-part="curtain"]:nth-child(3) {
+  animation-delay: calc(var(--lz-stagger) * 2);
+}
+@keyframes aurora-drift {
+  from {
+    translate: -40% 0;
+    scale: 1 0.85;
+    opacity: 0.35;
+  }
+  to {
+    translate: 0 0;
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+
+[data-element="aurora"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 4);
+}
+[data-element="aurora"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="aurora"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the curtains at the edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="aurora"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="aurora"] [data-part="curtain"] {
+    animation: none !important;
+  }
+}
+:root[data-lz-motion="still"] [data-element="aurora"] [data-part="curtain"] {
+  animation: none !important;
+}
+@media print {
+  [data-element="aurora"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="aurora"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="aurora"] > [data-part="layer"] {
+    display: none;
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Tomas on a lane between fields, his bike loaded with two full panniers</title>
+<rect width="480" height="600" fill="#d9e4ea"/>
+<path d="M0 300 Q160 250 300 290 Q400 316 480 280 L480 420 L0 420 Z" fill="#b6c79a"/>
+<path d="M0 360 Q200 330 480 370 L480 440 L0 440 Z" fill="#d9c27a"/>
+<path d="M140 600 L220 420 L280 420 L400 600 Z" fill="#9b968c"/>
+<path d="M135.5 523.5 L146.9 371.5 Q158.3 301.2 211.5 293.6 L268.5 293.6 Q321.7 301.2 333.1 371.5 L344.5 523.5 Z" fill="#3f6b8a"/>
+<rect x="221" y="248" width="38" height="55.1" rx="13.3" fill="#e3b897"/>
+<ellipse cx="240" cy="210" rx="51.3" ry="62.7" fill="#e3b897"/>
+<path d="M184.9 213.8 Q183 143.5 240 139.7 Q297 143.5 295.1 213.8 Q283.7 175.8 240 172 Q196.3 175.8 184.9 213.8 Z" fill="#5a4632"/>
+<circle cx="60" cy="500" r="92" fill="none" stroke="#24282e" stroke-width="11"/>
+<g stroke="#6d747c" stroke-width="2.3"><line x1="-24.6" y1="500" x2="144.6" y2="500"/><line x1="-13.3" y1="457.7" x2="133.3" y2="542.3"/><line x1="17.7" y1="426.7" x2="102.3" y2="573.3"/><line x1="60" y1="415.4" x2="60" y2="584.6"/><line x1="102.3" y1="426.7" x2="17.7" y2="573.3"/><line x1="133.3" y1="457.7" x2="-13.3" y2="542.3"/></g>
+<circle cx="60" cy="500" r="9.2" fill="#24282e"/>
+<circle cx="420" cy="500" r="92" fill="none" stroke="#24282e" stroke-width="11"/>
+<g stroke="#6d747c" stroke-width="2.3"><line x1="335.4" y1="500" x2="504.6" y2="500"/><line x1="346.7" y1="457.7" x2="493.3" y2="542.3"/><line x1="377.7" y1="426.7" x2="462.3" y2="573.3"/><line x1="420" y1="415.4" x2="420" y2="584.6"/><line x1="462.3" y1="426.7" x2="377.7" y2="573.3"/><line x1="493.3" y1="457.7" x2="346.7" y2="542.3"/></g>
+<circle cx="420" cy="500" r="9.2" fill="#24282e"/>
+
+<path d="M60 500 L211.2 511 L182.4 389.6 Z M211.2 511 L373.2 428.2 L362.4 398.8 L182.4 389.6 M373.2 428.2 L420 500" fill="none" stroke="#4a4f57" stroke-width="8.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182.4 389.6 L178.7 371.2" stroke="#8a9096" stroke-width="5.8"/>
+<rect x="158.5" y="362" width="42.3" height="11" rx="5.5" fill="#2b2622"/>
+<path d="M362.4 398.8 L373.4 387.8 Q393.7 389.6 390 409.8 Q384.5 426.4 371.6 420.9" fill="none" stroke="#24282e" stroke-width="6.6" stroke-linecap="round"/>
+<rect x="40" y="380" width="96" height="110" rx="14" fill="#5f6b3a"/>
+<rect x="96" y="372" width="70" height="20" fill="#3a3e45"/>
+<rect x="150" y="390" width="70" height="96" rx="12" fill="#4f5a32"/>
+</svg>

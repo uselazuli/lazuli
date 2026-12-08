@@ -1,0 +1,118 @@
+/*
+  articles, in a line: the heading on the start side with the lede beside it, then the pieces in two columns that
+  read down, each a sentence from the piece set as a quotation in the display face, the title under it as the link
+  and the date and reading time in the quiet ink. Pieces part on the look's line with room above and below, so each
+  sentence reads alone. On a tablet and a phone the pieces run in one column.
+*/
+[data-layout="lines"] .arts-line__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--arts-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="lines"] .arts-line__head,
+[data-layout="lines"] .arts-line__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+[data-layout="lines"] .arts-line__head {
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+[data-layout="lines"] .arts-line__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--arts-t3), 3vw, var(--arts-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="lines"] .arts-line__lede {
+  grid-column: 7 / -1;
+  max-width: 46ch;
+  margin: 0;
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="lines"] .arts-line__list {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: calc(2 * var(--arts-gap));
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+}
+
+[data-layout="lines"] .arts-line__item {
+  padding-block: calc(1.5 * var(--lz-space));
+  border-bottom: var(--arts-rule) solid var(--lz-line);
+  break-inside: avoid;
+}
+
+[data-layout="lines"] .arts-line__quote {
+  max-inline-size: none;
+}
+
+[data-layout="lines"] .arts-line__quote [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+[data-layout="lines"] .arts-line__quote [data-part="role"] {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+}
+
+[data-layout="lines"] .arts-line__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="lines"] .arts-line__list:not(:has(> li)) {
+  display: none;
+}
+
+[data-layout="lines"] .arts-line__list:not(:has(> li)) ~ .arts-line__empty {
+  display: block;
+}
+
+[data-layout="lines"] .arts-line__foot {
+  grid-column: 1 / -1;
+  margin: calc(1.5 * var(--lz-space)) 0 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="lines"] .arts-line__title,
+  [data-layout="lines"] .arts-line__lede,
+  [data-layout="lines"] .arts-line__empty {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="lines"] .arts-line__list {
+    columns: 1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="lines"] .arts-line__lede {
+    font-size: 1rem;
+  }
+}

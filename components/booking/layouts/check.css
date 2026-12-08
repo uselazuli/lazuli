@@ -1,0 +1,127 @@
+/*
+  booking, check and confirm: the steps run across the top. Under them two columns. The first holds the heading and
+  the booking itself as one sentence a step up from the text, in the display face, with the day and time in it; the
+  links that change the service or the time; then what it costs in leaders, what is paid now and what on the day, and
+  the cancelling terms. The second column is the person's details on the first surface, ending on the button with
+  what happens after it. Below 56rem the details follow the booking.
+*/
+[data-layout="check"] .bk-check__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(1.5 * var(--lz-space));
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+}
+
+[data-layout="check"] .bk-check__steps {
+  grid-column: 1 / -1;
+  margin-block-end: var(--lz-space);
+}
+
+[data-layout="check"] .bk-check__title {
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--bk-t3), 3.4vw, var(--bk-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="check"] .bk-check__sentence {
+  grid-column: 1;
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bk-t2);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+[data-layout="check"] .bk-check__sentence time {
+  font-weight: var(--lz-weight-display);
+}
+
+[data-layout="check"] .bk-check__change {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  list-style: none;
+}
+
+[data-layout="check"] .bk-check__cost {
+  grid-column: 1;
+  display: grid;
+  row-gap: var(--lz-space);
+  max-inline-size: 34rem;
+  margin-block-start: var(--lz-space);
+}
+
+/* The cost lines share one term column as wide as the longest term, up to half the list, so each term holds one line
+   beside its leader and the amounts start on one edge; under 24rem each term sits over its amount, as in any list. */
+[data-layout="check"] .bk-check__lines {
+  display: grid;
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+}
+
+[data-layout="check"] .bk-check__lines > [data-part="pair"] {
+  grid-column: 1 / -1;
+}
+
+@container (width > 24rem) {
+  [data-layout="check"] .bk-check__lines > [data-part="pair"] {
+    grid-template-columns: subgrid;
+  }
+}
+
+[data-layout="check"] .bk-check__sub {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bk-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="check"] .bk-check__terms {
+  margin: 0;
+  color: var(--bk-quiet);
+}
+
+[data-layout="check"] .bk-check__form {
+  grid-column: 2;
+  grid-row: 2 / span 4;
+  align-self: start;
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  padding: clamp(calc(1.25 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  background: var(--lz-surface-1);
+  border-radius: var(--lz-radius-m);
+}
+
+[data-layout="check"] .bk-check__send {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="check"] .bk-check__after {
+  margin: 0;
+  color: var(--bk-quiet);
+}
+
+@media (max-width: 56rem) {
+  [data-layout="check"] .bk-check__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="check"] .bk-check__form {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

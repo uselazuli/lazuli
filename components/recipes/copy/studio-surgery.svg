@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Drawing of a hospital corridor where a large wall sign points to the surgery's reception, consulting rooms and nurses, each in its own colour</title>
+<rect width="1200" height="800" fill="#eef0ec"/>
+<path d="M0 640 L420 480 L780 480 L1200 640 V800 H0 Z" fill="#c9cdc4"/>
+<path d="M0 0 L420 140 V480 L0 640 Z" fill="#dde1d8"/>
+<path d="M1200 0 L780 140 V480 L1200 640 Z" fill="#d3d8ce"/>
+<rect x="420" y="140" width="360" height="340" fill="#f6f7f3"/>
+<rect x="470" y="400" width="90" height="80" fill="#b9bfb3"/><rect x="640" y="400" width="90" height="80" fill="#b9bfb3"/>
+<rect x="80" y="170" width="280" height="300" fill="#24476b" transform="skewY(18) translate(0 -40)"/>
+<g transform="skewY(18) translate(0 -40)"><rect x="104" y="200" width="22" height="60" fill="#e0a73a"/><rect x="140" y="214" width="180" height="22" fill="#f6f7f3"/><rect x="104" y="290" width="22" height="60" fill="#5aa27c"/><rect x="140" y="304" width="150" height="22" fill="#f6f7f3"/><rect x="104" y="380" width="22" height="60" fill="#d2603f"/><rect x="140" y="394" width="190" height="22" fill="#f6f7f3"/></g>
+<g stroke-width="16" fill="none"><path d="M0 700 L460 520" stroke="#e0a73a"/><path d="M0 740 L500 540" stroke="#5aa27c"/></g>
+</svg>

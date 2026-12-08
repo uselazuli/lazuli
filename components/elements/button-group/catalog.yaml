@@ -1,0 +1,15 @@
+# Synthetic copy for the slots of the button group, shown by lazuli show-catalog. label names the group (it is
+# read, not shown); split-more names the menu button and the menu; split-menu-id is the id of the menu, which the
+# menu button points at: fill it with a different id for each split on a page, as with no script two splits that
+# share one open the same menu.
+label: Booking
+first: Reschedule
+second: Add a note
+third: Cancel booking
+split-label: Booking a service
+split-main: Book a service
+split-more: More ways to book
+split-first: Book a tune-up
+split-second: Book a wheel true
+split-third: Ask for a quote first
+split-menu-id: booking-more-menu

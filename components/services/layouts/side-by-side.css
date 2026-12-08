@@ -1,0 +1,141 @@
+/*
+  services, side by side: the heading and the lede over a comparison across the band. Each job is a column, its name
+  set in the text face at the larger step over a heavy rule; the rows compare what the person gets, the time in the
+  quiet ink, and the price, each row named by a label head on the left. The price row closes the table over a heavy
+  rule like the line of a sum: the quiet "from" before each figure, the figure at a heavier weight in lining tabular
+  figures so it stands out from the word, its unit under it. The table has no sortable head, so it takes no form of
+  the element; its region scrolls sideways on its own on a narrow screen. What the
+  prices cover and the one action close the band in two columns, one over the other on a phone.
+*/
+[data-layout="side-by-side"] .svc-table__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--svc-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="side-by-side"] .svc-table__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="side-by-side"] .svc-table__title {
+  grid-column: 1 / 7;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--svc-t2), 3vw, var(--svc-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="side-by-side"] .svc-table__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--svc-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="side-by-side"] .svc-table__table {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+[data-layout="side-by-side"] .svc-table__table > [data-part="scroll"] {
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+}
+
+[data-layout="side-by-side"] .svc-table__table thead th {
+  min-inline-size: 13rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: var(--svc-t1);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: normal;
+  line-height: 1.3;
+  text-transform: none;
+  text-wrap: balance;
+  vertical-align: bottom;
+}
+
+[data-layout="side-by-side"] .svc-table__table tbody th {
+  min-inline-size: 8rem;
+  vertical-align: top;
+}
+
+[data-layout="side-by-side"] .svc-table__table tbody td {
+  vertical-align: top;
+  text-wrap: pretty;
+}
+
+[data-layout="side-by-side"] .svc-table__time {
+  color: var(--svc-quiet);
+}
+
+[data-layout="side-by-side"] .svc-table__prices > * {
+  border-block-start: calc(2 * var(--svc-rule)) solid var(--lz-ink);
+}
+
+[data-layout="side-by-side"] .svc-table__table td[data-type="number"] {
+  text-align: start;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+[data-layout="side-by-side"] .svc-table__from {
+  color: var(--svc-quiet);
+  font-size: 0.875rem;
+}
+
+[data-layout="side-by-side"] .svc-table__amount {
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+  white-space: nowrap;
+}
+
+[data-layout="side-by-side"] .svc-table__unit {
+  display: block;
+  color: var(--svc-quiet);
+  font-size: 0.875rem;
+  white-space: normal;
+}
+
+[data-layout="side-by-side"] .svc-table__foot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: calc(1.5 * var(--lz-space));
+}
+
+[data-layout="side-by-side"] .svc-table__terms {
+  grid-column: 1 / 8;
+  max-width: 58ch;
+  margin: 0;
+  color: var(--svc-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="side-by-side"] .svc-table__foot > [data-element="button"] {
+  grid-column: 9 / -1;
+  justify-self: end;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="side-by-side"] .svc-table__title,
+  [data-layout="side-by-side"] .svc-table__lede,
+  [data-layout="side-by-side"] .svc-table__terms,
+  [data-layout="side-by-side"] .svc-table__foot > [data-element="button"] {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

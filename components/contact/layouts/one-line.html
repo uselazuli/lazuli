@@ -1,0 +1,11 @@
+<!-- contact, one line: the whole band is one offer and one field. The heading says what you get (a call back, and by when); the form is the phone number and the button on one line; under it, in a sentence, the other ways in for someone who would rather not be rung. -->
+<section data-piece="contact" data-layout="one-line" class="ct-line" aria-labelledby="contact-line-title">
+  <div class="ct-line__frame">
+    <h2 class="ct-line__title" id="contact-line-title">{{line-title}}</h2>
+    <form class="ct-line__form" action="{{line-action}}" method="post">
+      <div data-element="text-field" data-form="inline" data-size="l"><label data-part="label" for="contact-line-phone">{{line-phone-label}}</label><div data-part="column"><span data-part="box"><input data-part="input" id="contact-line-phone" name="line-phone" type="tel" autocomplete="tel" required spellcheck="false" placeholder=" " aria-describedby="contact-line-phone-message"></span><p data-element="field-message" data-form="under" data-state="help" id="contact-line-phone-message" data-error="{{line-phone-error}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{line-phone-help}}</span></p></div></div>
+      <button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{line-submit}}</span><span data-part="busy" aria-hidden="true"></span></button>
+    </form>
+    <p class="ct-line__other">{{line-ring}} <a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a>. {{line-other-1}} <a data-element="link" data-form="underline" href="{{email-href}}">{{email-address}}</a> {{line-other-2}} <span class="ct-line__address">{{street}}, {{town}}</span>{{line-other-3}}</p>
+  </div>
+</section>

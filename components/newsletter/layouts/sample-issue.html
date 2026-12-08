@@ -1,0 +1,23 @@
+<!-- newsletter, sample issue: the last letter itself leads the band, set as the letter is read (its name, number and date, the opening, the low tides as a list and the walk), so a person sees what arrives before giving an address. Beside it, the heading, what the letter is, the email field and the button, and the date of the next letter. The form posts with no script. -->
+<section data-piece="newsletter" data-layout="sample-issue" class="newsletter nl-issue" aria-labelledby="nl-issue-title">
+  <div class="nl-issue__frame">
+    <div class="nl-issue__ask">
+      <h2 class="nl-issue__title" id="nl-issue-title">{{issue-title}}</h2>
+      <p class="nl-issue__lede">{{issue-lede}}</p>
+      <form class="nl-issue__form" action="{{action}}" method="post">
+        <div data-element="text-field" data-form="above" data-size="m"><label data-part="label" for="{{email-id}}">{{email-label}}</label><span data-part="box"><input data-part="input" id="{{email-id}}" name="email" type="email" autocomplete="email" required spellcheck="false" placeholder=" " aria-describedby="{{email-id}}-message"></span><p data-element="field-message" data-form="under" data-state="help" id="{{email-id}}-message" data-error="{{email-error}}" data-success="{{email-success}}" aria-live="polite"><svg data-part="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="invalid-mark" d="M8 1.4 14.6 8 8 14.6 1.4 8z"/><path data-part="invalid-stroke" d="M8 4.9v3.6M8 10.9v.2"/><path data-part="success-mark" d="M2.9 8.6l3.2 3.1 7-7.4"/></svg><span data-part="text">{{email-help}}</span></p></div>
+        <button type="submit" data-element="button" data-form="solid" data-size="l" data-primary><span data-part="label">{{send}}</span><span data-part="busy" aria-hidden="true"></span></button>
+      </form>
+      <p class="nl-issue__next">{{issue-next}} <time datetime="{{next-iso}}">{{next-date}}</time></p>
+    </div>
+    <article class="nl-issue__letter" aria-labelledby="nl-issue-name">
+      <header class="nl-issue__mast"><h3 class="nl-issue__name" id="nl-issue-name">{{issue-name}}</h3><p class="nl-issue__dateline">{{issue-number}}, <time datetime="{{sample-iso}}">{{sample-date}}</time></p></header>
+      <p class="nl-issue__opening">{{issue-opening}}</p>
+      <h4 class="nl-issue__part">{{issue-tides-title}}</h4>
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{tide-1}}</dt><dd>{{tide-1-time}}</dd></div><div data-part="pair"><dt>{{tide-2}}</dt><dd>{{tide-2-time}}</dd></div><div data-part="pair"><dt>{{tide-3}}</dt><dd>{{tide-3-time}}</dd></div><div data-part="pair"><dt>{{tide-4}}</dt><dd>{{tide-4-time}}</dd></div><div data-part="pair"><dt>{{tide-5}}</dt><dd>{{tide-5-time}}</dd></div></dl>
+      <h4 class="nl-issue__part">{{issue-walk-title}}</h4>
+      <p class="nl-issue__walk">{{issue-walk}}</p>
+      <p class="nl-issue__foot">{{issue-foot}}</p>
+    </article>
+  </div>
+</section>

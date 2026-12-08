@@ -1,0 +1,81 @@
+/*
+  cta, split with image: the picture of the work (the image frame element, cropped 4:5) on the start half and the ask
+  on the end half, set low so the action lands at the height of the picture's lower third, where the eye leaves the
+  picture. The statement, what to send, then the one filled button at the large size. On a phone the picture goes
+  over the ask, cropped shorter so the action stays near the first screen. Type steps on the look's scale.
+*/
+section[data-piece="cta"][data-layout="split-image"] {
+  --split-t1: calc(1rem * var(--lz-scale));
+  --split-t2: calc(var(--split-t1) * var(--lz-scale));
+  --split-t3: calc(var(--split-t2) * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="split-image"] .cta-split__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2 * var(--lz-space));
+  align-items: end;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="split-image"] [data-element="image-frame"] {
+  max-inline-size: none;
+}
+
+[data-layout="split-image"] .cta-split__text {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(1.5 * var(--lz-space));
+  min-width: 0;
+  padding-bottom: clamp(0rem, 6vw, calc(5 * var(--lz-space)));
+}
+
+[data-layout="split-image"] .cta-split__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--split-t2), 2.6vw, var(--split-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="split-image"] .cta-split__note {
+  max-width: 38ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="split-image"] .cta-split__text [data-element="button"] {
+  min-inline-size: min(100%, 20rem);
+  margin-top: calc(0.5 * var(--lz-space));
+}
+
+/* With cta-quiet, the closing sentence carries the link at the size of the text around it. */
+[data-layout="split-image"].cta--quiet .cta__note {
+  max-width: 34ch;
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  [data-layout="split-image"] .cta-split__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="split-image"] [data-element="image-frame"] {
+    --image-frame-ratio: 3 / 2;
+  }
+
+  [data-layout="split-image"] .cta-split__text {
+    padding-bottom: 0;
+  }
+}

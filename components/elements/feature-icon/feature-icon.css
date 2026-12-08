@@ -1,0 +1,87 @@
+/* Feature icon. A glyph the kit draws itself (no icon set), set on a plate beside a feature's title. Each glyph is
+   printed in two passes, like a two-color stamp visibly out of register: a filled facet in a tint of the action
+   color, then the ink outline over it, the facet slipped down and to the end so it stands partly outside the line.
+   The markup holds three workshop glyphs (clock, shield, route) and data-glyph on the root picks one, as the badge
+   picks its tone mark; a missing or unknown glyph shows the clock. The plate follows the look's depth: the paper
+   edged in the look's line where the look has shadows, a label the stamp is printed on, flush with the page (raised,
+   it would read as a key or a button, and it is no control; never a tile tinted with the action color); a ruled plate, like an index card, where the look draws hairlines or rules; no plate at all
+   on a flat look, where the stamp stands on the paper alone. It
+   is decoration (the title says the feature), so it is hidden from assistive technology. Sizes s, m, l follow the
+   control height. */
+[data-element="feature-icon"] {
+  --fi: calc(var(--lz-control-h) * 1.15);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--fi);
+  block-size: var(--fi);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--lz-ink);
+}
+[data-element="feature-icon"][data-form="plate"] {
+  background-color: var(--lz-paper);
+  border: var(--lz-border-w) solid var(--lz-line);
+}
+/* Hairline and ruled looks (no small shadow): the plate is ruled across in the look's line, like an index card. */
+@container style(--lz-elev-1: none) {
+  [data-element="feature-icon"][data-form="plate"] {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--fi) / 5 - var(--lz-border-w)), color-mix(in oklab, var(--lz-line) 70%, transparent) calc(var(--fi) / 5 - var(--lz-border-w)), color-mix(in oklab, var(--lz-line) 70%, transparent) calc(var(--fi) / 5));
+    border-color: var(--lz-line);
+  }
+}
+/* Flat looks (no shadow and a single-pixel line): no plate; the stamp stands on the paper. */
+@container style(--lz-elev-2: none) and style(--lz-border-w: 1px) {
+  [data-element="feature-icon"][data-form="plate"] {
+    background-image: none;
+    border-color: transparent;
+  }
+}
+[data-element="feature-icon"][data-size="s"] {
+  --fi: calc(var(--lz-control-h) * 0.9);
+}
+[data-element="feature-icon"][data-size="l"] {
+  --fi: calc(var(--lz-control-h) * 1.6);
+}
+[data-element="feature-icon"] > svg {
+  inline-size: 66%;
+  block-size: 66%;
+  overflow: visible;
+}
+[data-element="feature-icon"] [data-part$="-glyph"] {
+  display: none;
+}
+[data-element="feature-icon"]:not([data-glyph="shield"], [data-glyph="route"]) [data-part="clock-glyph"],
+[data-element="feature-icon"][data-glyph="shield"] [data-part="shield-glyph"],
+[data-element="feature-icon"][data-glyph="route"] [data-part="route-glyph"] {
+  display: inline;
+}
+/* The first pass: the facet, a tint of the action color, out of register by about an eighth of the glyph. */
+[data-element="feature-icon"] [data-part="facet"] {
+  fill: color-mix(in oklab, var(--lz-action) 78%, var(--lz-paper));
+  stroke: none;
+  translate: 2.75px 2.75px;
+}
+/* The second pass: the ink outline. */
+[data-element="feature-icon"] [data-part="line"] {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="feature-icon"]:dir(rtl) [data-part="facet"] {
+  translate: -2.75px 2.75px;
+}
+
+/* The cut shape where corner-shape is missing: the plate is a small part, so it squares to the look's medium radius
+   instead of being clipped (a clip would cut its edge line on the bevels). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="feature-icon"] {
+      border-radius: var(--lz-radius-m);
+    }
+  }
+}

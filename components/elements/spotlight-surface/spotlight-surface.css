@@ -1,0 +1,127 @@
+/* Spotlight surface. A wide surface for a featured passage, lit by a lamp. The light is two steps of the Brand action
+   thinned into the surface (a wide pool and a tighter core) painted in the surface's own background, so nothing lies
+   over the words and the text is selectable everywhere; near the lamp the edge line warms toward the action too. At
+   rest the lamp is parked near the top start corner (data-state="still"), which is all touch, coarse pointers, reduced
+   motion, the still look and a page with no script ever see. With a fine pointer over it (data-state="lit") the lamp
+   glides after the pointer: its position is a registered property eased over --lz-dur-2 along --lz-ease-out, so it
+   trails a moment behind and settles back to its corner the same way when the pointer leaves. The surface takes the
+   second surface step, the large radius with the corner shape of the look and the first elevation; the title is the
+   display face a step up the scale, the text the text face at the look's measure; in a narrow surface the text steps
+   down to the base size, so a phone line still holds a readable run of words.
+   At rest the lamp is small and faint (a tight core, a thin pool), so the parked light reads as a hint of warmth and
+   never as a stain; lit, the core widens and strengthens, eased the same way as the lamp's position.
+   The title is an h2: the surface stands as a featured passage under the page's h1. A layout that sets it at another
+   depth changes the tag of the title to keep the outline (the styles hang on data-part, never on the tag). */
+@property --spotlight-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 14%;
+}
+@property --spotlight-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --spotlight-reach {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --spotlight-strength {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+[data-element="spotlight-surface"] {
+  --spotlight-x: 14%;
+  --spotlight-y: 0%;
+  --spotlight-ground: var(--lz-surface-1);
+  --spotlight-reach: calc(var(--lz-space) * 4);
+  --spotlight-strength: 9%;
+  /* The core at its center, the brightest ground the words can lie on. */
+  --spotlight-core: color-mix(in oklab, var(--lz-action) var(--spotlight-strength), var(--spotlight-ground));
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 56rem;
+  padding: clamp(calc(var(--lz-space) * 1.25), 5vw, calc(var(--lz-space) * 2.5));
+  color: var(--lz-ink);
+  border: max(1px, var(--lz-border-w)) solid transparent;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background:
+    radial-gradient(circle var(--spotlight-reach) at var(--spotlight-x) var(--spotlight-y), var(--spotlight-core), transparent) padding-box,
+    radial-gradient(circle calc(var(--spotlight-reach) * 3) at var(--spotlight-x) var(--spotlight-y), color-mix(in oklab, var(--lz-action) calc(var(--spotlight-strength) * 0.55), var(--spotlight-ground)), var(--spotlight-ground)) padding-box,
+    radial-gradient(circle calc(var(--lz-space) * 12) at var(--spotlight-x) var(--spotlight-y), color-mix(in oklab, var(--lz-action) 70%, var(--lz-line)), var(--lz-line)) border-box;
+  box-shadow: var(--lz-elev-1);
+  transition:
+    --spotlight-x var(--lz-dur-2) var(--lz-ease-out),
+    --spotlight-y var(--lz-dur-2) var(--lz-ease-out),
+    --spotlight-reach var(--lz-dur-2) var(--lz-ease-out),
+    --spotlight-strength var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="spotlight-surface"][data-form="lamp"] {
+  --spotlight-ground: var(--lz-surface-1);
+}
+[data-element="spotlight-surface"][data-state="lit"] {
+  --spotlight-reach: calc(var(--lz-space) * 7);
+  --spotlight-strength: 18%;
+}
+[data-element="spotlight-surface"][data-state="lit"][style*="--lz-px"] {
+  --spotlight-x: calc(var(--lz-px) * 100%);
+  --spotlight-y: calc(var(--lz-py) * 100%);
+}
+[data-element="spotlight-surface"] [data-part="title"] {
+  margin: 0;
+  max-inline-size: 28ch;
+  font-family: var(--lz-font-display);
+  font-size: min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7vw);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="spotlight-surface"] [data-part="text"] {
+  margin: 0;
+  max-inline-size: min(100%, var(--lz-measure));
+  font-family: var(--lz-font-text);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+/* In a narrow surface the text steps down to the base size and the title and text take back part of the surface's own
+   padding (half a space step each side), since a container query cannot restyle its own container: a phone line keeps a
+   readable run of words. */
+@container (inline-size < 30rem) {
+  [data-element="spotlight-surface"] [data-part="title"],
+  [data-element="spotlight-surface"] [data-part="text"] {
+    margin-inline: calc(var(--lz-space) * -0.5);
+  }
+  [data-element="spotlight-surface"] [data-part="text"] {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="spotlight-surface"] {
+    transition: none;
+  }
+}
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the edge line). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="spotlight-surface"] {
+      border-radius: 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  [data-element="spotlight-surface"] {
+    border-color: CanvasText;
+  }
+}

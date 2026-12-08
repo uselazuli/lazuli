@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Drawing of the bread oven with its door open, and six domed loaves on a long wooden peel in front of it</title>
+<rect width="1200" height="800" fill="#e9dcc6"/>
+<rect y="610" width="1200" height="190" fill="#b98b5e"/>
+<path d="M300 610 V300 Q300 120 600 120 Q900 120 900 300 V610 Z" fill="#c9a27c"/>
+<g fill="#b48a62"><rect x="330" y="200" width="90" height="44" rx="6"/><rect x="430" y="170" width="110" height="44" rx="6"/><rect x="550" y="160" width="110" height="44" rx="6"/><rect x="670" y="174" width="110" height="44" rx="6"/><rect x="790" y="206" width="80" height="44" rx="6"/><rect x="320" y="270" width="70" height="44" rx="6"/><rect x="820" y="270" width="60" height="44" rx="6"/></g>
+<path d="M430 520 V380 Q430 280 600 280 Q770 280 770 380 V520 Z" fill="#2b1d16"/>
+<path d="M470 520 V400 Q470 320 600 320 Q730 320 730 400 V520 Z" fill="#e07a2f"/>
+<path d="M500 520 Q540 430 600 470 Q650 410 700 520 Z" fill="#f3b04a"/>
+<rect x="400" y="520" width="400" height="26" rx="6" fill="#8a6545"/>
+<rect x="120" y="600" width="960" height="34" rx="17" fill="#8a5a33"/>
+<rect x="1040" y="608" width="140" height="18" rx="9" fill="#8a5a33"/>
+<g fill="#c88a45"><ellipse cx="220" cy="575" rx="70" ry="40"/><ellipse cx="370" cy="575" rx="70" ry="40"/><ellipse cx="520" cy="575" rx="70" ry="40"/><ellipse cx="670" cy="575" rx="70" ry="40"/><ellipse cx="820" cy="575" rx="70" ry="40"/><ellipse cx="970" cy="575" rx="70" ry="40"/></g>
+<g fill="none" stroke="#f1dcb8" stroke-width="7" stroke-linecap="round"><path d="M190 562 Q220 548 250 562"/><path d="M340 562 Q370 548 400 562"/><path d="M490 562 Q520 548 550 562"/><path d="M640 562 Q670 548 700 562"/><path d="M790 562 Q820 548 850 562"/><path d="M940 562 Q970 548 1000 562"/></g>
+</svg>

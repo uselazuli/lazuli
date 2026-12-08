@@ -1,0 +1,3410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlays, Swiss</title>
+<style>
+@font-face { font-family: "Lora"; src: url("../components/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+:root {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+html { background: var(--lz-paper); }
+body { margin: 0; font-family: var(--lz-font-text); color: var(--lz-ink); }
+.fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.fixture-family { display: grid; gap: calc(var(--lz-space) * 3); justify-items: start; padding: calc(var(--lz-space) * 4); }
+</style>
+<style>
+/* Keyboard keys. Nested kbd elements, the HTML meaning of keys pressed together, each drawn as a keycap: a surface-1
+   face, the look's raised shadow, and a ledge, a heavier bottom edge printed over the face in multiply, so it is a
+   shade of the face in both schemes: darker than the face on a light page and on a dark one (a mix toward the ink
+   would turn light on a dark page and read as a highlight). The key takes the look's small radius with a squircle
+   corner, so where the browser draws corner-shape a pill or round look gets a rounded square, a key, and not a pill
+   that reads as a button or a tag; on the cut look it keeps the bevel. A browser without corner-shape (Firefox and
+   Safari today) draws the radius alone, so there a pill look still draws round-ended keys. In forced colors, where
+   the ledge band is dropped, the bottom border grows to the ledge's height. A single letter gets a square cap. The joiner is quieter ink. It follows
+   the text size around it (em). */
+[data-element="kbd"] {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  line-height: 1;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="kbd"][data-form="keys"] > [data-part="key"] {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 2em;
+  min-block-size: 2em;
+  padding: 0.3em 0.5em calc(0.2em + 0.16em);
+  --kbd-ledge: calc(var(--lz-border-w) + 0.16em);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: squircle;
+  background-color: var(--lz-surface-1);
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper)) var(--kbd-ledge), transparent var(--kbd-ledge));
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  box-shadow: var(--lz-elev-1);
+  max-inline-size: 100%;
+  font: inherit;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+[data-element="kbd"] > [data-part="joiner"] {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-weight: inherit;
+}
+
+/* Forced colors drop the ledge band; the bottom border carries it, in the system color. */
+@media (forced-colors: active) {
+  [data-element="kbd"][data-form="keys"] > [data-part="key"] {
+    border-block-end-width: var(--kbd-ledge);
+  }
+}
+
+/* The cut look keeps its bevel. */
+@container style(--lz-corner: bevel) {
+  [data-element="kbd"][data-form="keys"] > [data-part="key"] {
+    corner-shape: bevel;
+  }
+}
+
+/* The cut look where corner-shape is missing: keys are small, so they are squared instead of clipped. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="kbd"][data-form="keys"] > [data-part="key"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Command palette. The trigger is a quiet search well (the glass, the words, the kbd element's keycaps at the end).
+   It opens a modal dialog in the upper third of the view, where the eye already is: the page recedes into its own
+   paper (as the dialog's veil), and the sheet holds a small label, the query set large in the display face (a
+   question being typed, not a form box), and the options in named groups. The matching letters take the writing
+   underline of the combobox; the active option sits on the second surface and shows a keycap of the Enter key at
+   its end, so the row says what Enter does there. A key legend closes the sheet. The sheet grows out of the trigger
+   and goes back into it (command-palette.js measures where the trigger is); reduced motion keeps an opacity change. */
+[data-element="command-palette"] {
+  --palette-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  --palette-quiet: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* The trigger: a well of the first surface, as wide as a short search. */
+[data-element="command-palette"] > [data-part="trigger"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.6);
+  box-sizing: border-box;
+  inline-size: min(22rem, 100%);
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: calc(var(--lz-control-h) * 0.12);
+  padding-inline: calc(var(--lz-control-h) * 0.3) calc(var(--lz-control-h) * 0.18);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--palette-quiet);
+  font: inherit;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="glass"] {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+[data-element="command-palette"] [data-part="trigger-label"] {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="command-palette"] > [data-part="trigger"] > [data-part="shortcut"] {
+  flex: none;
+  margin-inline-start: auto;
+}
+[data-element="command-palette"] > [data-part="trigger"] > [data-part="shortcut"][hidden] {
+  display: none;
+}
+[data-element="command-palette"] > [data-part="trigger"]:hover {
+  border-color: var(--palette-edge);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+}
+[data-element="command-palette"] > [data-part="trigger"]:active {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+  color: var(--lz-ink);
+}
+[data-element="command-palette"] :is([data-part="trigger"], [data-part="close"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The sheet, in the upper third. Closed it is display: none (the user agent's) and stays drawn while it fades. */
+[data-element="command-palette"] > dialog {
+  box-sizing: border-box;
+  inline-size: min(40rem, 100% - var(--lz-space) * 2);
+  max-inline-size: none;
+  max-block-size: calc(100dvh - min(14dvh, 8rem) - var(--lz-space));
+  margin: min(14dvh, 8rem) auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: var(--lz-border-w) solid var(--palette-edge);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  opacity: 0;
+  scale: 0.96;
+  translate: calc(var(--palette-from-x, 0px) * 0.2) calc(var(--palette-from-y, 0px) * 0.2);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="command-palette"] > dialog[open] {
+  display: grid;
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="command-palette"] > dialog[open] {
+    opacity: 0;
+    scale: 0.96;
+    translate: calc(var(--palette-from-x, 0px) * 0.2) calc(var(--palette-from-y, 0px) * 0.2);
+  }
+}
+[data-element="command-palette"] > dialog::backdrop {
+  background-color: color-mix(in oklab, var(--lz-paper) 86%, transparent);
+  backdrop-filter: blur(var(--lz-blur));
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="command-palette"] > dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="command-palette"] > dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+[data-element="command-palette"] [data-part="sheet"] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-block-size: 0;
+  max-block-size: inherit;
+}
+[data-element="command-palette"] [data-part="head"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-block: calc(var(--lz-space) * 0.75) 0;
+  padding-inline: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 0.75);
+}
+[data-element="command-palette"] [data-part="head"] > form {
+  display: contents;
+}
+[data-element="command-palette"] [data-part="label"] {
+  color: var(--palette-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="command-palette"] [data-part="close"] {
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.75);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.6);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="command-palette"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The query: large, in the display face, over a rule that turns to the action, twice as thick, while it is focused. */
+[data-element="command-palette"] [data-part="query"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.6);
+  padding-block: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.75);
+  padding-inline: calc(var(--lz-space) * 1.25);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  transition: border-color var(--lz-dur-1) var(--lz-ease-out), box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="query"][hidden] {
+  display: none;
+}
+[data-element="command-palette"] [data-part="query"]:has(> [data-part="input"]:focus-visible) {
+  border-block-end-color: var(--lz-action);
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-action);
+}
+[data-element="command-palette"] [data-part="query"] > [data-part="glass"] {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  color: var(--palette-quiet);
+}
+[data-element="command-palette"] [data-part="input"] {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lz-ink);
+  caret-color: var(--lz-action);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+/* The rule under the query is the focus mark of the field (it turns to the action), so the field draws no ring. */
+[data-element="command-palette"] [data-part="input"]:focus-visible {
+  outline: 0;
+}
+
+/* The options, in groups, the list alone scrolling. */
+[data-element="command-palette"] [data-part="list"] {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--lz-space) * 0.5);
+  min-block-size: 0;
+  max-block-size: 22rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--lz-space) * 0.5);
+}
+/* With nothing to show the list keeps no room of its own above the empty words. */
+[data-element="command-palette"][data-empty-list] [data-part="list"] {
+  padding: 0;
+}
+[data-element="command-palette"] [data-part="group"][hidden],
+[data-element="command-palette"] [data-part="group"] li[hidden],
+[data-element="command-palette"] :is([data-part="empty"], [data-part="keys-help"])[hidden] {
+  display: none;
+}
+[data-element="command-palette"] [data-part="group"] > ul {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="command-palette"] [data-part="group-label"] {
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.4) calc(var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  color: var(--palette-quiet);
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="command-palette"] [data-part="option"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--lz-space);
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.95);
+  padding-block: calc(var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--lz-ink);
+  line-height: 1.3;
+  text-decoration: none;
+  font-variant-numeric: var(--lz-numerals);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="option-text"] {
+  overflow-wrap: anywhere;
+}
+[data-element="command-palette"] [data-part="detail"] {
+  color: var(--palette-quiet);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+[data-element="command-palette"] [data-part="option"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-1);
+}
+[data-element="command-palette"] [data-part="option"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+/* The active option: the second surface, the label weight, the Enter keycap. */
+[data-element="command-palette"] [data-part="option"][aria-selected="true"] {
+  background-color: var(--lz-surface-2);
+}
+[data-element="command-palette"] [data-part="option"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="command-palette"] [data-part="option"][aria-selected="true"] > [data-part="option-text"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="command-palette"] [data-part="option"] > [data-part="enter"] {
+  opacity: 0;
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="option"][aria-selected="true"] > [data-part="enter"] {
+  opacity: 1;
+}
+[data-element="command-palette"] [data-part="match"] {
+  background: transparent;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: calc(var(--lz-border-w) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+}
+[data-element="command-palette"] [data-part="empty"] {
+  margin: 0;
+  padding: calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 1.25);
+  color: var(--palette-quiet);
+  line-height: 1.5;
+}
+[data-element="command-palette"] [data-part="keys-help"] {
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.6);
+  padding-inline: calc(var(--lz-space) * 1.25);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  background-color: var(--lz-surface-1);
+  color: var(--palette-quiet);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+[data-element="command-palette"] [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* list: the options in one column of named groups. */
+[data-element="command-palette"][data-form="list"] [data-part="group"]:not([hidden]) {
+  display: grid;
+}
+
+/* The cut shape where corner-shape is missing: the sheet and the trigger are clipped to the bevel, each cut corner
+   drawing its line inside the clip; the small buttons, the options and the keycaps are squared (a clip would cut
+   their rings). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="command-palette"] > :is(dialog, [data-part="trigger"]) {
+      --palette-line: var(--palette-edge);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="command-palette"] > [data-part="trigger"] {
+      --palette-line: color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+    }
+    /* The key legend's surface covers the sheet's lower corners, so it draws their lines itself. */
+    [data-element="command-palette"] [data-part="keys-help"] {
+      background-image:
+        linear-gradient(to top right, transparent 50%, var(--palette-edge) 50%, var(--palette-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--palette-edge) 50%, var(--palette-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left bottom, right bottom;
+      background-size: calc(var(--lz-cut) - var(--lz-border-w) * 2) calc(var(--lz-cut) - var(--lz-border-w) * 2);
+      background-repeat: no-repeat;
+    }
+    [data-element="command-palette"] > [data-part="trigger"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+    [data-element="command-palette"] :is([data-part="close"], [data-part="option"]),
+    [data-element="command-palette"] [data-element="kbd"] > [data-part="key"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the sheet and the veil only fade, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="command-palette"] > dialog,
+  [data-element="command-palette"] > dialog[open] {
+    scale: none;
+    translate: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="command-palette"] > dialog::backdrop {
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="command-palette"] :is([data-part="trigger"], [data-part="close"], [data-part="query"], [data-part="option"], [data-part="enter"]) {
+    transition: none !important;
+  }
+}
+
+/* Context menu. One booking row that holds its own actions: the day and the hour on the start side, set apart by a
+   rule, the service and the bike after it, and a quiet more button at the end. A right-click, Shift+F10 or the
+   ContextMenu key opens the menu element's sheet and rows; the more button opens the same menu for touch, for the
+   pointer and with no script. While the menu is open the row it acts on stays marked (the first surface and an ink
+   edge), so it is clear what each action acts on. The menu grows from the point that opened it (a short scale from
+   that corner and a fade, --lz-dur-2); reduced motion keeps only the fade. context-menu.js places it inside the
+   view; with no script it hangs under the more button by CSS anchor positioning. */
+[data-element="context-menu"] {
+  --context-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  display: grid;
+  gap: calc(var(--lz-space) * 0.5);
+  inline-size: min(34rem, 100%);
+  container-type: inline-size;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* item: the row of one booking. */
+[data-element="context-menu"][data-form="item"] > [data-part="target"] {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--lz-space);
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 1.6);
+  padding-block: calc(var(--lz-space) * 0.75);
+  padding-inline: var(--lz-space) calc(var(--lz-space) * 0.5);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  cursor: context-menu;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="context-menu"] > [data-part="target"]:hover {
+  border-color: var(--context-edge);
+  background-color: color-mix(in oklab, var(--lz-surface-1) 50%, var(--lz-paper));
+}
+[data-element="context-menu"] > [data-part="target"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* Open: the row the menu acts on stays marked. */
+[data-element="context-menu"][data-state="open"] > [data-part="target"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="context-menu"] [data-part="when"] {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline-end: var(--lz-space);
+  border-inline-end: var(--lz-border-w) solid var(--lz-line);
+  line-height: 1.3;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+[data-element="context-menu"] [data-part="day"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="context-menu"] [data-part="time"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="context-menu"] [data-part="text"] {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.125);
+  min-inline-size: 0;
+}
+[data-element="context-menu"] :is([data-part="title"], [data-part="detail"]) {
+  margin: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[data-element="context-menu"] [data-part="title"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="context-menu"] [data-part="detail"] {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+}
+
+/* A narrow row: the day and the hour on one line over the text, the more button beside them. */
+@container (max-width: 26rem) {
+  [data-element="context-menu"][data-form="item"] > [data-part="target"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: calc(var(--lz-space) * 0.5);
+  }
+  [data-element="context-menu"] [data-part="when"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: calc(var(--lz-space) * 0.5);
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+  [data-element="context-menu"] [data-part="text"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  [data-element="context-menu"] [data-part="more"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* The more button: a square of the control height, quiet until the pointer is on it or its menu is open. */
+[data-element="context-menu"] [data-part="more"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--lz-control-h) * 0.85);
+  block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="context-menu"] [data-part="more"] > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: currentColor;
+}
+[data-element="context-menu"] [data-part="more"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="context-menu"] [data-part="more"]:active,
+[data-element="context-menu"] [data-part="more"][aria-expanded="true"] {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="context-menu"] [data-part="more"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* The hint line, shown by the script: how to open the menu without the more button. */
+[data-element="context-menu"] > [data-part="hint"] {
+  margin: 0;
+  padding-inline: calc(var(--lz-space) * 0.25);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+[data-element="context-menu"] > [data-part="hint"][hidden] {
+  display: none;
+}
+
+/* The menu: the menu element's sheet, placed by the script at the point that opened it. */
+[data-element="context-menu"] > [data-part="menu"] {
+  box-sizing: border-box;
+  min-inline-size: 13rem;
+  inset: auto;
+  margin: 0;
+  padding: calc(var(--lz-space) * 0.375);
+  border: var(--lz-border-w) solid var(--context-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  transform-origin: var(--context-origin, left top);
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="context-menu"] > [data-part="menu"]:popover-open {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  [data-element="context-menu"] > [data-part="menu"]:popover-open {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+/* With no script: under the more button, its end edge, flipped where there is no room. */
+@supports (anchor-name: --a) {
+  [data-element="context-menu"] {
+    anchor-scope: --context-more;
+  }
+  [data-element="context-menu"] [data-part="more"] {
+    anchor-name: --context-more;
+  }
+  [data-element="context-menu"] > [data-part="menu"]:not([data-placed]) {
+    position-anchor: --context-more;
+    margin: calc(var(--lz-space) * 0.375) 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    transform-origin: right top;
+  }
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="context-menu"] > [data-part="menu"] > [role="menuitem"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+[data-element="context-menu"] > [data-part="menu"] > [data-part="separator"] {
+  block-size: 0;
+  margin-block: calc(var(--lz-space) * 0.25);
+  margin-inline: calc(var(--lz-space) * 0.375);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+}
+
+/* The cut shape where corner-shape is missing: the row and the menu are clipped to the bevel, each cut corner
+   drawing its line inside the clip, so the frames stay closed; the button and the rows are squared (their rings
+   would be clipped). The row's focus ring is drawn inside it there. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="context-menu"] > :is([data-part="target"], [data-part="menu"]) {
+      --context-line: color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--context-line) 50%, var(--context-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="context-menu"] > [data-part="menu"],
+    [data-element="context-menu"] > [data-part="target"]:hover {
+      --context-line: var(--context-edge);
+    }
+    [data-element="context-menu"][data-state="open"] > [data-part="target"] {
+      --context-line: var(--lz-ink);
+    }
+    [data-element="context-menu"] > [data-part="target"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+    [data-element="context-menu"] [data-part="more"],
+    [data-element="context-menu"] > [data-part="menu"] > [role="menuitem"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the menu only fades, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="context-menu"] > [data-part="menu"],
+  [data-element="context-menu"] > [data-part="menu"]:popover-open {
+    scale: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="context-menu"] > [data-part="target"],
+  [data-element="context-menu"] [data-part="more"],
+  [data-element="context-menu"] > [data-part="menu"] > [role="menuitem"] {
+    transition: none !important;
+  }
+}
+
+/* Dialog. A native modal <dialog>: the page behind is inert, Escape closes it and focus stays inside. The sheet is a
+   form with method="dialog", so the close mark and both actions close it with no script and leave returnValue.
+   The sheet grows out of the opener and goes back into it (dialog.js measures where the opener is); the page
+   behind does not go under a dark film, it recedes into its own paper (blurred by the look's glass blur where the
+   look has one), and the sheet keeps its ink, its line and its shadow. Reduced motion: an opacity change only. */
+[data-element="dialog"] {
+  --dialog-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  --dialog-pad: calc(var(--lz-space) * 1.5);
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* The opener: a solid button of the kit (the dialog asks the page's main question). */
+[data-element="dialog"] > [data-part="opener"] {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  max-inline-size: 100%;
+  margin: 0;
+  padding-block: calc(var(--lz-control-h) * 0.14);
+  padding-inline: calc(var(--lz-control-h) * 0.5);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-wrap: balance;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="dialog"] > [data-part="opener"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+  box-shadow: var(--lz-elev-2);
+}
+/* Pressed is a full step past hover (the flat looks have no inset shadow to tell them apart). */
+[data-element="dialog"] > [data-part="opener"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="dialog"] :is([data-part="opener"], [data-part="close"], [data-part="secondary"], [data-part="primary"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The sheet. Closed it is display: none (the user agent's), and it stays drawn while it fades out. */
+[data-element="dialog"] > dialog {
+  box-sizing: border-box;
+  max-inline-size: none;
+  max-block-size: calc(100dvh - var(--lz-space) * 2);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--lz-border-w) solid var(--dialog-edge);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  container-type: inline-size;
+  opacity: 0;
+  scale: 0.94;
+  translate: calc(var(--dialog-from-x, 0px) * 0.25) calc(var(--dialog-from-y, 0px) * 0.25);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+/* confirm: a question with two answers, as wide as a short paragraph. */
+[data-element="dialog"][data-form="confirm"] > dialog {
+  inline-size: min(32rem, 100% - var(--lz-space) * 2);
+}
+[data-element="dialog"] > dialog[open] {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="dialog"] > dialog[open] {
+    opacity: 0;
+    scale: 0.94;
+    translate: calc(var(--dialog-from-x, 0px) * 0.25) calc(var(--dialog-from-y, 0px) * 0.25);
+  }
+}
+[data-element="dialog"] > dialog::backdrop {
+  background-color: color-mix(in oklab, var(--lz-paper) 86%, transparent);
+  backdrop-filter: blur(var(--lz-blur));
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="dialog"] > dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="dialog"] > dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+[data-element="dialog"] [data-part="sheet"] {
+  display: grid;
+  gap: var(--lz-space);
+  margin: 0;
+  padding: var(--dialog-pad);
+}
+[data-element="dialog"] [data-part="head"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--lz-space);
+}
+[data-element="dialog"] [data-part="title"] {
+  margin: 0;
+  padding-block-start: calc(var(--lz-space) * 0.25);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+[data-element="dialog"] [data-part="body"] {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.55;
+  text-wrap: pretty;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+/* The close mark: a square of the control height, quiet until the pointer is on it. */
+[data-element="dialog"] [data-part="close"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--lz-control-h) * 0.8);
+  block-size: calc(var(--lz-control-h) * 0.8);
+  margin-block-start: calc(var(--lz-space) * -0.25);
+  margin-inline-end: calc(var(--lz-space) * -0.5);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="dialog"] [data-part="close"] > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="dialog"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="dialog"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The actions, at the end edge: the one that keeps things as they are, then the one the title asks for. */
+[data-element="dialog"] [data-part="actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: calc(var(--lz-space) * 0.5);
+  margin-block-start: calc(var(--lz-space) * 0.5);
+}
+[data-element="dialog"] :is([data-part="secondary"], [data-part="primary"]) {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: calc(var(--lz-control-h) * 0.14);
+  padding-inline: calc(var(--lz-control-h) * 0.45);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  cursor: pointer;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="dialog"] [data-part="secondary"] {
+  border-color: color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  background-color: transparent;
+  color: var(--lz-ink);
+}
+[data-element="dialog"] [data-part="secondary"]:hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="dialog"] [data-part="secondary"]:active {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="dialog"] [data-part="primary"] {
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="dialog"] [data-part="primary"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+}
+[data-element="dialog"] [data-part="primary"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+/* A narrow sheet stacks the actions full width, the one the title asks for on top, nearest the thumb's reach. */
+@container (max-width: 26rem) {
+  [data-element="dialog"] [data-part="actions"] {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the sheet is clipped to the bevel (its border sits inside the clip,
+   so the straight edges keep their line, and each cut corner draws its line inside the clip, so the frame stays
+   closed); the buttons are squared, since a clip would cut their focus ring. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="dialog"] > dialog {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--dialog-edge) 50%, var(--dialog-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--dialog-edge) 50%, var(--dialog-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--dialog-edge) 50%, var(--dialog-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--dialog-edge) 50%, var(--dialog-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="dialog"] :is([data-part="opener"], [data-part="close"], [data-part="secondary"], [data-part="primary"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the sheet and the veil only fade, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="dialog"] > dialog,
+  [data-element="dialog"] > dialog[open] {
+    scale: none;
+    translate: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="dialog"] > dialog::backdrop {
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="dialog"] > [data-part="opener"],
+  [data-element="dialog"] :is([data-part="close"], [data-part="secondary"], [data-part="primary"]) {
+    transition: none !important;
+  }
+}
+
+/* Drawer. A native modal <dialog> that lives on an edge of the view: side (the inline end, full height, mirrored
+   in right-to-left) or bottom (a sheet up to 40 rem wide, centered). closedby="any" closes it on a press on the
+   backdrop as well as on Escape; the sheet is a form with method="dialog", so the close mark and Done close it with
+   no script. The head and the actions stay put and the body alone scrolls. The body reads like the workshop's work
+   order: facts as a ruled list of terms and values, then a note. It slides in from its own edge and back out
+   (--lz-dur-2, ease-out); the page behind recedes into its paper, as under the dialog. Reduced motion: an opacity
+   change only. */
+[data-element="drawer"] {
+  --drawer-pad: calc(var(--lz-space) * 1.25);
+  --drawer-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* The opener: an outline button of the kit. */
+[data-element="drawer"] > [data-part="opener"],
+[data-element="drawer"] [data-part="secondary"],
+[data-element="drawer"] [data-part="done"] {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  max-inline-size: 100%;
+  margin: 0;
+  padding-block: calc(var(--lz-control-h) * 0.14);
+  padding-inline: calc(var(--lz-control-h) * 0.45);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-decoration: none;
+  text-wrap: balance;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="drawer"] > [data-part="opener"]:hover,
+[data-element="drawer"] [data-part="secondary"]:hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="drawer"] > [data-part="opener"]:active,
+[data-element="drawer"] [data-part="secondary"]:active {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="drawer"] [data-part="done"] {
+  border-color: transparent;
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-1);
+}
+[data-element="drawer"] [data-part="done"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+}
+/* Pressed is a full step past hover (the flat looks have no inset shadow to tell them apart). */
+[data-element="drawer"] [data-part="done"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+[data-element="drawer"] :is([data-part="opener"], [data-part="close"], [data-part="secondary"], [data-part="done"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="drawer"] [data-part="body"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The sheet. Closed it is display: none (the user agent's), and it stays drawn while it slides out. */
+[data-element="drawer"] > dialog {
+  --drawer-out: 0 100%;
+  box-sizing: border-box;
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0 solid var(--drawer-edge);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  opacity: 0;
+  translate: var(--drawer-out);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="drawer"] > dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="drawer"] > dialog[open] {
+    opacity: 0;
+    translate: var(--drawer-out);
+  }
+}
+/* side: the inline end edge, the full height; only the two inner corners take the look's large radius. */
+[data-element="drawer"][data-form="side"] > dialog {
+  --drawer-out: 100% 0;
+  inline-size: min(26rem, 100% - var(--lz-space) * 3);
+  block-size: 100dvh;
+  margin-block: 0;
+  margin-inline: auto 0;
+  border-inline-start-width: var(--lz-border-w);
+  border-start-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  border-end-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  /* Clear of a rounded screen corner or a notch on the edge it lives on: its rows pad their words in from it (see
+     --drawer-safe-end below), so their grounds still reach the edge. */
+  --drawer-safe-end: env(safe-area-inset-right);
+}
+[data-element="drawer"][data-form="side"] > dialog:dir(rtl) {
+  --drawer-out: -100% 0;
+  --drawer-safe-end: env(safe-area-inset-left);
+}
+/* bottom: a sheet on the bottom edge, centered, its top corners rounded, as tall as its content up to the cap. */
+[data-element="drawer"][data-form="bottom"] > dialog {
+  inline-size: min(40rem, 100%);
+  block-size: fit-content;
+  max-block-size: min(85dvh, 44rem);
+  margin-block: auto 0;
+  margin-inline: auto;
+  border-width: var(--lz-border-w) var(--lz-border-w) 0;
+  border-start-start-radius: max(var(--lz-radius-l), var(--lz-cut));
+  border-start-end-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  /* On a phone narrower than the sheet, held on its side, its notch and rounded corners sit on both inline edges. */
+  --drawer-safe-start: env(safe-area-inset-left);
+  --drawer-safe-end: env(safe-area-inset-right);
+}
+[data-element="drawer"][data-form="bottom"] > dialog:dir(rtl) {
+  --drawer-safe-start: env(safe-area-inset-right);
+  --drawer-safe-end: env(safe-area-inset-left);
+}
+[data-element="drawer"] > dialog::backdrop {
+  background-color: color-mix(in oklab, var(--lz-paper) 86%, transparent);
+  backdrop-filter: blur(var(--lz-blur));
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="drawer"] > dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="drawer"] > dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+[data-element="drawer"] [data-part="sheet"] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: 0;
+}
+[data-element="drawer"] [data-part="head"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--lz-space);
+  padding: var(--drawer-pad);
+  padding-inline: calc(var(--drawer-pad) + var(--drawer-safe-start, 0px)) calc(var(--drawer-pad) + var(--drawer-safe-end, 0px));
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="drawer"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+[data-element="drawer"] [data-part="subtitle"] {
+  margin: calc(var(--lz-space) * 0.35) 0 0;
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="drawer"] [data-part="close"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--lz-control-h) * 0.8);
+  block-size: calc(var(--lz-control-h) * 0.8);
+  margin-block-start: calc(var(--lz-space) * -0.25);
+  margin-inline-end: calc(var(--lz-space) * -0.5);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="drawer"] [data-part="close"] > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="drawer"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="drawer"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The body scrolls alone. The facts are a ruled list: the term in the label voice, the value at the end edge in
+   the look's numerals. */
+[data-element="drawer"] [data-part="body"] {
+  display: grid;
+  align-content: start;
+  gap: var(--lz-space);
+  padding: calc(var(--drawer-pad) * 0.5) var(--drawer-pad) var(--drawer-pad);
+  padding-inline: calc(var(--drawer-pad) + var(--drawer-safe-start, 0px)) calc(var(--drawer-pad) + var(--drawer-safe-end, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+[data-element="drawer"] [data-part="facts"] {
+  display: grid;
+  margin: 0;
+}
+[data-element="drawer"] [data-part="facts"] > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: var(--lz-space);
+  row-gap: calc(var(--lz-space) * 0.15);
+  padding-block: calc(var(--lz-space) * 0.6);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+}
+[data-element="drawer"] [data-part="facts"] dt {
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875rem;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="drawer"] [data-part="facts"] dd {
+  margin: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: end;
+}
+[data-element="drawer"] [data-part="note"] {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+[data-element="drawer"] [data-part="actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: calc(var(--lz-space) * 0.5);
+  padding: calc(var(--drawer-pad) * 0.75) var(--drawer-pad);
+  padding-inline: calc(var(--drawer-pad) + var(--drawer-safe-start, 0px)) calc(var(--drawer-pad) + var(--drawer-safe-end, 0px));
+  padding-block-end: max(calc(var(--drawer-pad) * 0.75), env(safe-area-inset-bottom));
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  background-color: var(--lz-surface-1);
+}
+[data-element="drawer"] [data-part="actions"] > * {
+  flex: 1 1 auto;
+}
+
+/* The cut shape where corner-shape is missing: the sheet is clipped to the bevel on its inner corners (its border
+   sits inside the clip, so the straight edge keeps its line, and each cut corner draws its line inside the clip; the
+   actions row, which covers the lower one, draws it too); the buttons are squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="drawer"][data-form="side"] > dialog {
+      clip-path: polygon(var(--lz-cut) 0, 100% 0, 100% 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, left bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="drawer"][data-form="side"] > dialog:dir(rtl) {
+      clip-path: polygon(0 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, 0 100%);
+      background-image:
+        linear-gradient(to bottom left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: right top, right bottom;
+    }
+    [data-element="drawer"][data-form="bottom"] > dialog {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% 100%, 0 100%, 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="drawer"][data-form="side"] [data-part="actions"] {
+      background-image: linear-gradient(to top right, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: calc(var(--lz-border-w) * -1) bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+    }
+    [data-element="drawer"][data-form="side"] [data-part="actions"]:dir(rtl) {
+      background-image: linear-gradient(to top left, transparent 50%, var(--drawer-edge) 50%, var(--drawer-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: calc(100% + var(--lz-border-w)) bottom;
+    }
+    [data-element="drawer"] :is([data-part="opener"], [data-part="close"], [data-part="secondary"], [data-part="done"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the sheet and the veil only fade, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="drawer"] > dialog,
+  [data-element="drawer"] > dialog[open] {
+    translate: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="drawer"] > dialog::backdrop {
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="drawer"] > [data-part="opener"],
+  [data-element="drawer"] :is([data-part="close"], [data-part="secondary"], [data-part="done"]) {
+    transition: none !important;
+  }
+}
+
+/* Lightbox. A row of linked thumbnails, each with its words under it, that opens a viewer over the whole view. The
+   viewer's ground is the look's own paper, the page gone behind it (no black cinema box and no busy page), so
+   on every look the picture sits on the look's ground. A bar holds the place in the set and the close mark; the
+   previous and next buttons stand at the sides; under the picture its words and a row of ticks, one per picture,
+   the current one longer and in the ink. The picture grows out of its thumbnail and goes back into it, and moves
+   slide in from the side they come from (lightbox.js sets the start, the transitions here carry it, --lz-dur-2).
+   Reduced motion: the picture and the viewer only fade. */
+[data-element="lightbox"] {
+  --lightbox-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  --lightbox-quiet: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  display: grid;
+  inline-size: min(60rem, 100%);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* grid: the thumbnails in columns that fold to fewer on a narrow screen. */
+[data-element="lightbox"][data-form="grid"] > [data-part="grid"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--lz-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="lightbox"] [data-part="item"] {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.5);
+  margin: 0;
+}
+[data-element="lightbox"] [data-part="thumb"] {
+  display: block;
+  overflow: hidden;
+  border: var(--lz-border-w) solid var(--lightbox-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="thumb"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="thumb"]:hover {
+  border-color: var(--lz-ink);
+}
+[data-element="lightbox"] [data-part="thumb"]:hover > img {
+  scale: 1.03;
+}
+/* Pressed: the picture settles back and the frame takes the action color. */
+[data-element="lightbox"] [data-part="thumb"]:active {
+  border-color: var(--lz-action);
+}
+[data-element="lightbox"] [data-part="thumb"]:active > img {
+  scale: 1;
+}
+[data-element="lightbox"] [data-part="thumb"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="lightbox"] [data-part="caption"] {
+  color: var(--lightbox-quiet);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The viewer: the whole view. Closed it is display: none (the user agent's), and it stays drawn while it fades. */
+[data-element="lightbox"] > dialog {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: calc(var(--lz-space) * 0.75);
+  border: 0;
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="lightbox"] > dialog[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  opacity: 1;
+}
+@starting-style {
+  [data-element="lightbox"] > dialog[open] {
+    opacity: 0;
+  }
+}
+[data-element="lightbox"] > dialog::backdrop {
+  background-color: transparent;
+}
+
+[data-element="lightbox"] [data-part="bar"] {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-inline: calc(var(--lz-space) * 0.5) 0;
+}
+[data-element="lightbox"] [data-part="bar"] > form {
+  display: contents;
+}
+[data-element="lightbox"] [data-part="counter"] {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+}
+/* The picture and its words are packed at the center together, so the words sit right under the picture on any
+   shape of view; the picture keeps its own proportions inside the room (never stretched, never past its size). */
+[data-element="lightbox"] [data-part="figure"] {
+  display: grid;
+  grid-template-rows: minmax(0, auto) auto;
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--lz-space) * 0.75);
+  block-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+}
+/* A hairline inside the picture's edge keeps a light picture apart from the paper it sits on. */
+[data-element="lightbox"] [data-part="picture"] {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+  outline: var(--lz-border-w) solid var(--lz-line);
+  outline-offset: calc(var(--lz-border-w) * -1);
+  transform-origin: center;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    opacity var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="viewer-caption"] {
+  max-inline-size: var(--lz-measure);
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="lightbox"] [data-part="ticks"] {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0px;
+  min-block-size: calc(var(--lz-space) * 1.25);
+}
+[data-element="lightbox"] [data-part="tick"] {
+  inline-size: calc(var(--lz-space) * 2);
+  block-size: max(2px, calc(var(--lz-border-w) * 2));
+  background-color: color-mix(in oklab, var(--lz-ink) 30%, var(--lz-paper));
+  scale: 0.375 1;
+  transition:
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="lightbox"] [data-part="tick"][data-state="current"] {
+  background-color: var(--lz-ink);
+  scale: 1 1;
+}
+
+/* The viewer's buttons: squares of the control height on the first surface, so they stand out over any picture. */
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--lz-control-h);
+  block-size: var(--lz-control-h);
+  margin: 0;
+  padding: 0;
+  border: var(--lz-border-w) solid var(--lightbox-edge);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]) > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]):hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]):active {
+  background-color: var(--lz-surface-3);
+  box-shadow: var(--lz-inset);
+}
+[data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* The previous and next arrows mirror in right-to-left. */
+[data-element="lightbox"]:dir(rtl) :is([data-part="previous"], [data-part="next"]) > svg {
+  scale: -1 1;
+}
+[data-element="lightbox"] [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A narrow view: the arrows move under the picture, beside the ticks. */
+@media (max-width: 40rem) {
+  [data-element="lightbox"] > dialog[open] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  [data-element="lightbox"] [data-part="figure"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  [data-element="lightbox"] [data-part="previous"] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  [data-element="lightbox"] [data-part="next"] {
+    grid-column: 3;
+    grid-row: 3;
+  }
+  [data-element="lightbox"] [data-part="ticks"] {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the thumbnails are clipped to the bevel, each cut corner drawing its
+   line inside the clip (over the picture); the buttons are squared (a clip would cut their rings), and the
+   thumbnails draw their focus ring inside. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="lightbox"] [data-part="thumb"] {
+      --lightbox-line: var(--lightbox-edge);
+      position: relative;
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="lightbox"] [data-part="thumb"]:hover {
+      --lightbox-line: var(--lz-ink);
+    }
+    [data-element="lightbox"] [data-part="thumb"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--lightbox-line) 50%, var(--lightbox-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: calc(var(--lz-cut) - var(--lz-border-w)) calc(var(--lz-cut) - var(--lz-border-w));
+      background-repeat: no-repeat;
+    }
+    [data-element="lightbox"] [data-part="thumb"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+    [data-element="lightbox"] :is([data-part="close"], [data-part="previous"], [data-part="next"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the viewer and the picture only fade, in the short duration; nothing travels or grows. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="lightbox"] > dialog {
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="lightbox"] [data-part="picture"] {
+    translate: none !important;
+    scale: none !important;
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="lightbox"] [data-part="thumb"]:hover > img {
+    scale: none;
+  }
+  [data-element="lightbox"] :is([data-part="thumb"], [data-part="thumb"] > img, [data-part="tick"], [data-part="close"], [data-part="previous"], [data-part="next"]) {
+    transition: none !important;
+  }
+}
+
+/* Menu. A WAI-ARIA menu button over a native popover, in the voice of the split button's menu: the same floating
+   sheet and the same item rows. The button is an outline button of the kit with a chevron that turns while the
+   menu is open. A separator sets the item that undoes things apart, by place and words. The menu unfolds from the
+   button's edge (a short drop and a fade, --lz-dur-2) and folds back; reduced motion keeps only the fade. Anchored
+   by CSS anchor positioning with a flip; menu.js places it where anchoring is missing. */
+[data-element="menu"] {
+  --menu-h: var(--lz-control-h);
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="menu"][data-size="s"] {
+  --menu-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="menu"][data-size="l"] {
+  --menu-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="menu"] > [data-part="button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--menu-h) * 0.18);
+  box-sizing: border-box;
+  min-block-size: var(--menu-h);
+  max-inline-size: 100%;
+  margin: 0;
+  padding-block: calc(var(--menu-h) * 0.14);
+  padding-inline: calc(var(--menu-h) * 0.42) calc(var(--menu-h) * 0.3);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="menu"] > [data-part="button"] > svg {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="menu"] > [data-part="button"][aria-expanded="true"] > svg {
+  rotate: 0.5turn;
+}
+[data-element="menu"] > [data-part="button"]:hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="menu"] > [data-part="button"]:active,
+[data-element="menu"] > [data-part="button"][aria-expanded="true"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="menu"] > [data-part="button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The menu: a floating layer of the look, under the button, aligned to its start edge. */
+[data-element="menu"] > [data-part="menu"] {
+  --menu-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  box-sizing: border-box;
+  min-inline-size: 12rem;
+  padding: calc(var(--lz-space) * 0.375);
+  border: var(--lz-border-w) solid var(--menu-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  transform-origin: top center;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="menu"][data-size="s"] > [data-part="menu"] {
+  font-size: 0.875rem;
+}
+[data-element="menu"][data-size="l"] > [data-part="menu"] {
+  font-size: 1.125rem;
+}
+[data-element="menu"] > [data-part="menu"]:popover-open {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="menu"] > [data-part="menu"]:popover-open {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+@supports (anchor-name: --a) {
+  [data-element="menu"] {
+    anchor-scope: --menu-button;
+  }
+  [data-element="menu"] > [data-part="button"] {
+    anchor-name: --menu-button;
+  }
+  [data-element="menu"] > [data-part="menu"] {
+    position-anchor: --menu-button;
+    min-inline-size: max(12rem, anchor-size(inline));
+    inset: auto;
+    margin: calc(var(--lz-space) * 0.375) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+/* list: one list of actions; a line sets apart the one that undoes the booking. */
+[data-element="menu"][data-form="list"] > [data-part="menu"] > [data-part="separator"] {
+  block-size: 0;
+  margin-block: calc(var(--lz-space) * 0.25);
+  margin-inline: calc(var(--lz-space) * 0.375);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+}
+
+/* The cut shape where corner-shape is missing: the menu is clipped to the bevel (its border sits inside the
+   clip, so the straight edges keep their line, and each cut corner draws its line inside the clip); the button and the rows are squared (their rings would be clipped). The open menu sits in the top layer. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="menu"] > [data-part="menu"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="menu"] > [data-part="button"],
+    [data-element="menu"] > [data-part="menu"] > [role="menuitem"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the menu only fades, in the short duration; the chevron snaps. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="menu"] > [data-part="menu"],
+  [data-element="menu"] > [data-part="menu"]:popover-open {
+    translate: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="menu"] > [data-part="button"],
+  [data-element="menu"] > [data-part="button"] > svg,
+  [data-element="menu"] > [data-part="menu"] > [role="menuitem"] {
+    transition: none !important;
+  }
+}
+
+/* Popover. A native popover (auto) under its button: popovertarget opens and closes it, a press outside or Escape
+   closes it, and its own close mark does too, all with no script. The panel answers a small question beside its
+   button (here the pick-up hours) as a ruled table. It unfolds from the button's edge (a short drop and a fade,
+   --lz-dur-2) and folds back; reduced motion keeps only the fade. Anchored by CSS anchor positioning with a flip
+   above when there is no room below; popover.js places it where anchoring is missing. A flat look gives the panel
+   its edge from the line alone. */
+[data-element="popover"] {
+  --popover-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* The opener: an outline button with a clock mark, which takes the action color while the panel is open. */
+[data-element="popover"] > [data-part="opener"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  max-inline-size: 100%;
+  margin: 0;
+  padding-block: calc(var(--lz-control-h) * 0.14);
+  padding-inline: calc(var(--lz-control-h) * 0.36) calc(var(--lz-control-h) * 0.45);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="popover"] > [data-part="opener"] > [data-part="glyph"] {
+  flex: none;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="popover"] > [data-part="opener"]:hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="popover"] > [data-part="opener"]:active,
+[data-element="popover"] > [data-part="opener"][aria-expanded="true"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="popover"] > [data-part="opener"][aria-expanded="true"] > [data-part="glyph"] {
+  color: color-mix(in oklab, var(--lz-action) 75%, var(--lz-ink));
+}
+[data-element="popover"] :is([data-part="opener"], [data-part="close"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The panel: a floating sheet of the look. Closed it is display: none (the user agent's), and it stays drawn
+   while it folds back. */
+[data-element="popover"] > [data-part="panel"] {
+  box-sizing: border-box;
+  padding: var(--lz-space);
+  border: var(--lz-border-w) solid var(--popover-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  transform-origin: top center;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.5);
+  scale: 0.98;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+/* panel: a small reference card, as wide as its table needs. */
+[data-element="popover"][data-form="panel"] > [data-part="panel"] {
+  inline-size: min(20rem, 100vw - var(--lz-space) * 2);
+}
+[data-element="popover"] > [data-part="panel"]:popover-open {
+  display: grid;
+  gap: calc(var(--lz-space) * 0.75);
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+@starting-style {
+  [data-element="popover"] > [data-part="panel"]:popover-open {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.5);
+    scale: 0.98;
+  }
+}
+@supports (anchor-name: --a) {
+  [data-element="popover"] {
+    anchor-scope: --popover-opener;
+  }
+  [data-element="popover"] > [data-part="opener"] {
+    anchor-name: --popover-opener;
+  }
+  [data-element="popover"] > [data-part="panel"] {
+    position-anchor: --popover-opener;
+    inset: auto;
+    margin: calc(var(--lz-space) * 0.375) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+[data-element="popover"] [data-part="head"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+}
+[data-element="popover"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="popover"] [data-part="close"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--lz-control-h) * 0.7);
+  block-size: calc(var(--lz-control-h) * 0.7);
+  margin-inline-end: calc(var(--lz-space) * -0.35);
+  padding: 0;
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="popover"] [data-part="close"] > svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+[data-element="popover"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="popover"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The table: the day in the label voice, the hours at the end edge in the look's numerals, ruled between rows. */
+[data-element="popover"] [data-part="hours"] {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="popover"] [data-part="hours"] :is(th, td) {
+  padding-block: calc(var(--lz-space) * 0.45);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  line-height: 1.35;
+  vertical-align: baseline;
+}
+[data-element="popover"] [data-part="hours"] th {
+  padding-inline-end: var(--lz-space);
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875rem;
+  font-weight: inherit;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-align: start;
+}
+[data-element="popover"] [data-part="hours"] td {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  text-align: end;
+  white-space: nowrap;
+}
+[data-element="popover"] [data-part="note"] {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* The cut shape where corner-shape is missing: the panel is clipped to the bevel (its border sits inside the
+   clip, so the straight edges keep their line, and each cut corner draws its line inside the clip); the buttons are squared (their focus ring would be clipped). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="popover"] > [data-part="panel"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--popover-edge) 50%, var(--popover-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--popover-edge) 50%, var(--popover-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--popover-edge) 50%, var(--popover-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--popover-edge) 50%, var(--popover-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="popover"] :is([data-part="opener"], [data-part="close"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the panel only fades, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="popover"] > [data-part="panel"],
+  [data-element="popover"] > [data-part="panel"]:popover-open {
+    translate: none;
+    scale: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="popover"] :is([data-part="opener"], [data-part="glyph"], [data-part="close"]) {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="fixture-family">
+<h1 class="fixture-title">Overlays</h1>
+<div data-element="command-palette" data-form="list" data-empty="Nothing matches. Try a booking number, like 2041." data-count="Matches: {n}" data-enter="Enter"><button type="button" data-part="trigger" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" commandfor="workshop-palette" command="show-modal"><svg data-part="glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span data-part="trigger-label">Search the workshop</span><kbd data-element="kbd" data-form="keys" data-part="shortcut" data-mac-key="Cmd" aria-hidden="true" hidden><kbd data-part="key">Ctrl</kbd><span data-part="joiner">+</span><kbd data-part="key">K</kbd></kbd></button><dialog id="workshop-palette" data-part="dialog" aria-labelledby="workshop-palette-label" closedby="any"><div data-part="sheet"><div data-part="head"><label data-part="label" id="workshop-palette-label" for="workshop-palette-input">Jump to a booking, page or action</label><form method="dialog"><button type="submit" value="close" data-part="close" formnovalidate>Close</button></form></div><div data-part="query" hidden><svg data-part="glass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input data-part="input" id="workshop-palette-input" type="text" autocomplete="off" spellcheck="false" autofocus></div><div data-part="list" id="workshop-palette-list"><div data-part="group"><p data-part="group-label">Bookings</p><ul><li><a href="#booking-2041" data-part="option"><span data-part="option-text">Booking 2041, tune-up</span><span data-part="detail">Thursday 10:00</span></a></li><li><a href="#booking-2038" data-part="option"><span data-part="option-text">Booking 2038, brake service</span><span data-part="detail">Monday 8:30</span></a></li></ul></div><div data-part="group"><p data-part="group-label">Pages</p><ul><li><a href="#opening-hours" data-part="option"><span data-part="option-text">Opening hours</span><span data-part="detail">Closed on Sundays</span></a></li><li><a href="#price-list" data-part="option"><span data-part="option-text">Price list</span><span data-part="detail">Tune-ups from $65</span></a></li></ul></div><div data-part="group"><p data-part="group-label">Actions</p><ul><li><a href="#book" data-part="option"><span data-part="option-text">Book a repair</span><span data-part="detail">Takes 2 minutes</span></a></li><li><a href="#message" data-part="option"><span data-part="option-text">Message the workshop</span><span data-part="detail">Replies the same day</span></a></li></ul></div></div><p data-part="empty" hidden>Nothing matches. Try a booking number, like 2041.</p><p data-part="keys-help" hidden>Arrow keys move, Enter opens, Escape closes</p><span data-part="status" role="status"></span></div></dialog></div>
+<div data-element="context-menu" data-form="item" data-state="closed"><div data-part="target" tabindex="0" role="group" aria-labelledby="booking-2041-title"><p data-part="when"><span data-part="day">Thu 4 Dec</span><span data-part="time">10:00</span></p><div data-part="text"><p data-part="title" id="booking-2041-title">Tune-up and brake bleed</p><p data-part="detail">Steel commuter, with Marta Ruiz</p></div><button type="button" data-part="more" aria-label="Actions for this booking" aria-haspopup="menu" aria-controls="booking-2041-actions" popovertarget="booking-2041-actions"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="3.5" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.5" cy="8" r="1.25"/></svg></button></div><p data-part="hint" id="booking-2041-hint" data-hint="Right-click the booking or press Shift+F10 for its actions." hidden></p><div popover id="booking-2041-actions" role="menu" data-part="menu" aria-labelledby="booking-2041-title"><button type="button" role="menuitem">Open booking</button><button type="button" role="menuitem">Message the mechanic</button><button type="button" role="menuitem">Copy booking link</button><div role="separator" data-part="separator"></div><button type="button" role="menuitem">Cancel booking</button></div></div>
+<div data-element="dialog" data-form="confirm"><button type="button" data-part="opener" aria-haspopup="dialog" commandfor="move-drop-off" command="show-modal">Move drop-off</button><dialog id="move-drop-off" data-part="dialog" aria-labelledby="move-drop-off-title" aria-describedby="move-drop-off-body"><form method="dialog" data-part="sheet"><div data-part="head"><h2 id="move-drop-off-title" data-part="title">Move your drop-off to Thursday?</h2><button type="submit" value="close" data-part="close" aria-label="Close" formnovalidate><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><p id="move-drop-off-body" data-part="body">Thursday at 10:00 is free. Your mechanic, the quote and the parts on order stay the same.</p><div data-part="actions"><button type="submit" value="cancel" data-part="secondary" formnovalidate>Keep Tuesday</button><button type="submit" value="confirm" data-part="primary" autofocus>Move to Thursday</button></div></form></dialog></div>
+<div data-element="drawer" data-form="side"><button type="button" data-part="opener" aria-haspopup="dialog" commandfor="booking-details" command="show-modal">Booking details</button><dialog id="booking-details" data-part="drawer" closedby="any" aria-labelledby="booking-details-title"><form method="dialog" data-part="sheet"><div data-part="head"><div data-part="heading"><h2 id="booking-details-title" data-part="title">Tune-up for your commuter</h2><p data-part="subtitle">Booking 2041, made on 2 December</p></div><button type="submit" value="close" data-part="close" aria-label="Close" formnovalidate><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><div data-part="body"><dl data-part="facts"><div><dt>Bike</dt><dd>Steel commuter, 2019</dd></div><div><dt>Service</dt><dd>Tune-up and brake bleed</dd></div><div><dt>Drop-off</dt><dd>Thursday 4 December, 10:00</dd></div><div><dt>Mechanic</dt><dd>Marta Ruiz</dd></div><div><dt>Quote</dt><dd>$113</dd></div></dl><p data-part="note">We call you before any work that costs more than the quote.</p></div><div data-part="actions"><a data-part="secondary" href="#reschedule">Reschedule</a><button type="submit" value="done" data-part="done">Done</button></div></form></dialog></div>
+<div data-element="lightbox" data-form="grid" data-counter="{n} of {total}"><ul data-part="grid" aria-label="Photos from your repair"><li><figure data-part="item"><a href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23d9d1c4'/%3E%3Crect y='690' width='1200' height='210' fill='%23b9ad9b'/%3E%3Ccircle cx='470' cy='430' r='262' fill='%23505a63'/%3E%3Ccircle cx='732.0' cy='430.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='728.0' cy='475.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='716.2' cy='519.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='696.9' cy='561.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='670.7' cy='598.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='638.4' cy='630.7' r='11' fill='%23505a63'/%3E%3Ccircle cx='601.0' cy='656.9' r='11' fill='%23505a63'/%3E%3Ccircle cx='559.6' cy='676.2' r='11' fill='%23505a63'/%3E%3Ccircle cx='515.5' cy='688.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='470.0' cy='692.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='424.5' cy='688.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='380.4' cy='676.2' r='11' fill='%23505a63'/%3E%3Ccircle cx='339.0' cy='656.9' r='11' fill='%23505a63'/%3E%3Ccircle cx='301.6' cy='630.7' r='11' fill='%23505a63'/%3E%3Ccircle cx='269.3' cy='598.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='243.1' cy='561.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='223.8' cy='519.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='212.0' cy='475.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='208.0' cy='430.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='212.0' cy='384.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='223.8' cy='340.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='243.1' cy='299.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='269.3' cy='261.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='301.6' cy='229.3' r='11' fill='%23505a63'/%3E%3Ccircle cx='339.0' cy='203.1' r='11' fill='%23505a63'/%3E%3Ccircle cx='380.4' cy='183.8' r='11' fill='%23505a63'/%3E%3Ccircle cx='424.5' cy='172.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='470.0' cy='168.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='515.5' cy='172.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='559.6' cy='183.8' r='11' fill='%23505a63'/%3E%3Ccircle cx='601.0' cy='203.1' r='11' fill='%23505a63'/%3E%3Ccircle cx='638.4' cy='229.3' r='11' fill='%23505a63'/%3E%3Ccircle cx='670.7' cy='261.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='696.9' cy='299.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='716.2' cy='340.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='728.0' cy='384.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='470' cy='430' r='215' fill='%23707b85'/%3E%3Ccircle cx='470' cy='430' r='170' fill='%23505a63'/%3E%3Ccircle cx='470' cy='430' r='125' fill='%23707b85'/%3E%3Ccircle cx='470' cy='430' r='70' fill='%232d3338'/%3E%3Ccircle cx='470' cy='430' r='26' fill='%23a7b0b8'/%3E%3Cpath d='M760 160 L860 150 L905 420 L960 610 L880 640 L815 430 Z' fill='%232d3338'/%3E%3Ccircle cx='905' cy='600' r='34' fill='%23a7b0b8'/%3E%3Cpath d='M870 120 L870 780' stroke='%23e0a33a' stroke-width='10' stroke-dasharray='34 22'/%3E%3Cpath d='M760 160 L870 150' stroke='%23e0a33a' stroke-width='6'/%3E%3C/svg%3E" data-part="thumb"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23d9d1c4'/%3E%3Crect y='690' width='1200' height='210' fill='%23b9ad9b'/%3E%3Ccircle cx='470' cy='430' r='262' fill='%23505a63'/%3E%3Ccircle cx='732.0' cy='430.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='728.0' cy='475.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='716.2' cy='519.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='696.9' cy='561.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='670.7' cy='598.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='638.4' cy='630.7' r='11' fill='%23505a63'/%3E%3Ccircle cx='601.0' cy='656.9' r='11' fill='%23505a63'/%3E%3Ccircle cx='559.6' cy='676.2' r='11' fill='%23505a63'/%3E%3Ccircle cx='515.5' cy='688.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='470.0' cy='692.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='424.5' cy='688.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='380.4' cy='676.2' r='11' fill='%23505a63'/%3E%3Ccircle cx='339.0' cy='656.9' r='11' fill='%23505a63'/%3E%3Ccircle cx='301.6' cy='630.7' r='11' fill='%23505a63'/%3E%3Ccircle cx='269.3' cy='598.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='243.1' cy='561.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='223.8' cy='519.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='212.0' cy='475.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='208.0' cy='430.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='212.0' cy='384.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='223.8' cy='340.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='243.1' cy='299.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='269.3' cy='261.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='301.6' cy='229.3' r='11' fill='%23505a63'/%3E%3Ccircle cx='339.0' cy='203.1' r='11' fill='%23505a63'/%3E%3Ccircle cx='380.4' cy='183.8' r='11' fill='%23505a63'/%3E%3Ccircle cx='424.5' cy='172.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='470.0' cy='168.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='515.5' cy='172.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='559.6' cy='183.8' r='11' fill='%23505a63'/%3E%3Ccircle cx='601.0' cy='203.1' r='11' fill='%23505a63'/%3E%3Ccircle cx='638.4' cy='229.3' r='11' fill='%23505a63'/%3E%3Ccircle cx='670.7' cy='261.6' r='11' fill='%23505a63'/%3E%3Ccircle cx='696.9' cy='299.0' r='11' fill='%23505a63'/%3E%3Ccircle cx='716.2' cy='340.4' r='11' fill='%23505a63'/%3E%3Ccircle cx='728.0' cy='384.5' r='11' fill='%23505a63'/%3E%3Ccircle cx='470' cy='430' r='215' fill='%23707b85'/%3E%3Ccircle cx='470' cy='430' r='170' fill='%23505a63'/%3E%3Ccircle cx='470' cy='430' r='125' fill='%23707b85'/%3E%3Ccircle cx='470' cy='430' r='70' fill='%232d3338'/%3E%3Ccircle cx='470' cy='430' r='26' fill='%23a7b0b8'/%3E%3Cpath d='M760 160 L860 150 L905 420 L960 610 L880 640 L815 430 Z' fill='%232d3338'/%3E%3Ccircle cx='905' cy='600' r='34' fill='%23a7b0b8'/%3E%3Cpath d='M870 120 L870 780' stroke='%23e0a33a' stroke-width='10' stroke-dasharray='34 22'/%3E%3Cpath d='M760 160 L870 150' stroke='%23e0a33a' stroke-width='6'/%3E%3C/svg%3E" alt="The rear derailleur hanger bent inward, next to a straight edge that shows how far it is out of line" width="1200" height="900" decoding="async"></a><figcaption data-part="caption">The bent hanger that made the chain slip</figcaption></figure></li><li><figure data-part="item"><a href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23cfc6b6'/%3E%3Crect y='700' width='1200' height='200' fill='%239c8f7c'/%3E%3Crect x='120' y='690' width='960' height='26' fill='%237d715f'/%3E%3Crect x='250' y='250' width='280' height='420' rx='40' fill='%23686e73'/%3E%3Crect x='280' y='280' width='220' height='300' rx='22' fill='%23332b26'/%3E%3Crect x='378' y='290' width='24' height='280' fill='%23686e73'/%3E%3Ccircle cx='390' cy='610' r='26' fill='%23c9cdd1'/%3E%3Crect x='670' y='250' width='280' height='420' rx='40' fill='%23686e73'/%3E%3Crect x='700' y='280' width='220' height='60' rx='22' fill='%23332b26'/%3E%3Ccircle cx='810' cy='610' r='26' fill='%23c9cdd1'/%3E%3Cpath d='M650 320 L650 600' stroke='%23e0a33a' stroke-width='8' stroke-dasharray='24 18'/%3E%3C/svg%3E" data-part="thumb"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23cfc6b6'/%3E%3Crect y='700' width='1200' height='200' fill='%239c8f7c'/%3E%3Crect x='120' y='690' width='960' height='26' fill='%237d715f'/%3E%3Crect x='250' y='250' width='280' height='420' rx='40' fill='%23686e73'/%3E%3Crect x='280' y='280' width='220' height='300' rx='22' fill='%23332b26'/%3E%3Crect x='378' y='290' width='24' height='280' fill='%23686e73'/%3E%3Ccircle cx='390' cy='610' r='26' fill='%23c9cdd1'/%3E%3Crect x='670' y='250' width='280' height='420' rx='40' fill='%23686e73'/%3E%3Crect x='700' y='280' width='220' height='60' rx='22' fill='%23332b26'/%3E%3Ccircle cx='810' cy='610' r='26' fill='%23c9cdd1'/%3E%3Cpath d='M650 320 L650 600' stroke='%23e0a33a' stroke-width='8' stroke-dasharray='24 18'/%3E%3C/svg%3E" alt="A brake pad worn almost down to its metal plate, next to a new pad with its full groove" width="1200" height="900" decoding="async"></a><figcaption data-part="caption">Old pad and new pad, side by side</figcaption></figure></li><li><figure data-part="item"><a href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23dde3e6'/%3E%3Crect x='150' y='90' width='40' height='760' fill='%232f5d8a'/%3E%3Crect x='1010' y='90' width='40' height='760' fill='%232f5d8a'/%3E%3Crect x='150' y='810' width='900' height='40' fill='%232f5d8a'/%3E%3Ccircle cx='600' cy='450' r='330' fill='none' stroke='%232d3338' stroke-width='46'/%3E%3Ccircle cx='600' cy='450' r='300' fill='none' stroke='%23a7b0b8' stroke-width='14'/%3E%3Cpath d='M637.6 436.3 L900.0 450.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M634.2 470.8 L894.2 508.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M640.0 451.7 L877.2 564.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M623.6 482.3 L849.4 616.7' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M636.3 466.9 L812.1 662.1' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M609.5 488.9 L766.7 699.4' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M627.1 479.5 L714.8 727.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M593.9 489.5 L658.5 744.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M613.7 487.6 L600.0 750.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M579.2 484.2 L541.5 744.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M598.3 490.0 L485.2 727.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M567.7 473.6 L433.3 699.4' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M583.1 486.3 L387.9 662.1' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M561.1 459.5 L350.6 616.7' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M570.5 477.1 L322.8 564.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M560.5 443.9 L305.8 508.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M562.4 463.7 L300.0 450.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M565.8 429.2 L305.8 391.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M560.0 448.3 L322.8 335.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M576.4 417.7 L350.6 283.3' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M563.7 433.1 L387.9 237.9' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M590.5 411.1 L433.3 200.6' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M572.9 420.5 L485.2 172.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M606.1 410.5 L541.5 155.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M586.3 412.4 L600.0 150.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M620.8 415.8 L658.5 155.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M601.7 410.0 L714.8 172.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M632.3 426.4 L766.7 200.6' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M616.9 413.7 L812.1 237.9' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M638.9 440.5 L849.4 283.3' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M629.5 422.9 L877.2 335.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M639.5 456.1 L894.2 391.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Ccircle cx='600' cy='450' r='48' fill='%232d3338'/%3E%3Crect x='190' y='432' width='362' height='36' fill='%232f5d8a'/%3E%3Crect x='648' y='432' width='362' height='36' fill='%232f5d8a'/%3E%3Crect x='560' y='70' width='18' height='70' fill='%23e0a33a'/%3E%3Crect x='622' y='70' width='18' height='70' fill='%23e0a33a'/%3E%3C/svg%3E" data-part="thumb"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23dde3e6'/%3E%3Crect x='150' y='90' width='40' height='760' fill='%232f5d8a'/%3E%3Crect x='1010' y='90' width='40' height='760' fill='%232f5d8a'/%3E%3Crect x='150' y='810' width='900' height='40' fill='%232f5d8a'/%3E%3Ccircle cx='600' cy='450' r='330' fill='none' stroke='%232d3338' stroke-width='46'/%3E%3Ccircle cx='600' cy='450' r='300' fill='none' stroke='%23a7b0b8' stroke-width='14'/%3E%3Cpath d='M637.6 436.3 L900.0 450.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M634.2 470.8 L894.2 508.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M640.0 451.7 L877.2 564.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M623.6 482.3 L849.4 616.7' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M636.3 466.9 L812.1 662.1' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M609.5 488.9 L766.7 699.4' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M627.1 479.5 L714.8 727.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M593.9 489.5 L658.5 744.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M613.7 487.6 L600.0 750.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M579.2 484.2 L541.5 744.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M598.3 490.0 L485.2 727.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M567.7 473.6 L433.3 699.4' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M583.1 486.3 L387.9 662.1' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M561.1 459.5 L350.6 616.7' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M570.5 477.1 L322.8 564.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M560.5 443.9 L305.8 508.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M562.4 463.7 L300.0 450.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M565.8 429.2 L305.8 391.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M560.0 448.3 L322.8 335.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M576.4 417.7 L350.6 283.3' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M563.7 433.1 L387.9 237.9' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M590.5 411.1 L433.3 200.6' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M572.9 420.5 L485.2 172.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M606.1 410.5 L541.5 155.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M586.3 412.4 L600.0 150.0' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M620.8 415.8 L658.5 155.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M601.7 410.0 L714.8 172.8' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M632.3 426.4 L766.7 200.6' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M616.9 413.7 L812.1 237.9' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M638.9 440.5 L849.4 283.3' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M629.5 422.9 L877.2 335.2' stroke='%23a7b0b8' stroke-width='4'/%3E%3Cpath d='M639.5 456.1 L894.2 391.5' stroke='%23a7b0b8' stroke-width='4'/%3E%3Ccircle cx='600' cy='450' r='48' fill='%232d3338'/%3E%3Crect x='190' y='432' width='362' height='36' fill='%232f5d8a'/%3E%3Crect x='648' y='432' width='362' height='36' fill='%232f5d8a'/%3E%3Crect x='560' y='70' width='18' height='70' fill='%23e0a33a'/%3E%3Crect x='622' y='70' width='18' height='70' fill='%23e0a33a'/%3E%3C/svg%3E" alt="The rear wheel in the truing stand, its rim running straight between the two gauge arms" width="1200" height="900" decoding="async"></a><figcaption data-part="caption">The rear wheel, trued to within half a millimetre</figcaption></figure></li></ul><dialog id="repair-photos-viewer" data-part="dialog" aria-label="Repair photos"><div data-part="bar"><p data-part="counter"></p><form method="dialog"><button type="submit" value="close" data-part="close" aria-label="Close" formnovalidate><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></form></div><button type="button" data-part="previous" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button><figure data-part="figure"><img data-part="picture" alt=""><figcaption data-part="viewer-caption"></figcaption></figure><button type="button" data-part="next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button><div data-part="ticks" aria-hidden="true"></div><span data-part="status" role="status"></span></dialog></div>
+<div data-element="menu" data-form="list" data-size="m"><button type="button" data-part="button" aria-haspopup="menu" aria-controls="booking-actions" popovertarget="booking-actions"><span data-part="label">Booking</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6.25l4 4 4-4"/></svg></button><div popover id="booking-actions" role="menu" data-part="menu" aria-label="Booking"><button type="button" role="menuitem">Reschedule</button><button type="button" role="menuitem">Add a note</button><button type="button" role="menuitem">Copy booking link</button><div role="separator" data-part="separator"></div><button type="button" role="menuitem">Cancel booking</button></div></div>
+<div data-element="popover" data-form="panel"><button type="button" data-part="opener" popovertarget="pick-up-hours"><svg data-part="glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.5V8l2.5 1.75"/></svg><span data-part="label">Pick-up hours</span></button><div popover id="pick-up-hours" data-part="panel" role="dialog" aria-labelledby="pick-up-hours-title"><div data-part="head"><h2 id="pick-up-hours-title" data-part="title">Pick-up hours</h2><button type="button" data-part="close" popovertarget="pick-up-hours" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button></div><table data-part="hours"><tbody><tr><th scope="row">Monday to Friday</th><td>8:00 to 18:00</td></tr><tr><th scope="row">Saturday</th><td>8:00 to 12:00</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></tbody></table><p data-part="note">A bike that is ready after closing waits in the locked rack until the morning.</p></div></div>
+</main>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// The command palette. With no script the trigger opens a modal dialog of plain links by the invoker command
+// show-modal (where the browser has it), and the dialog closes on Escape, on a press on the backdrop and on its close
+// button. The script makes the list the WAI-ARIA combobox inside a dialog: the search field takes role combobox with
+// aria-autocomplete="list", aria-expanded="true" and aria-controls; the links become options of a grouped listbox
+// (each group labelled by its name). Typing filters the options (the matching part in a mark; a group with no match
+// is hidden), and the first match is active at once (aria-activedescendant and aria-selected), so Enter opens it.
+// Arrow Down and Arrow Up move and wrap; Enter opens the active option; Escape clears the field, and closes the
+// dialog when the field is empty; a press on an option opens it; the pointer over an option makes it active. Focus
+// stays in the field. No match shows the data-empty words and says them; a filter that leaves options says how many
+// a moment after the last key (data-count, "{n}"). The shortcut (Control+K, or Meta+K) opens and closes it from
+// anywhere: it is read from the trigger's aria-keyshortcuts at each key press, so removing that attribute turns it
+// off (WCAG 2.1.4). On Apple systems only Meta+K counts (there Control+K deletes to the line end in a field); the K
+// is also read from its place on the keyboard, so a layout with no Latin K still has it. The keycaps (Cmd on Apple
+// systems) and the key legend are shown here, as only the script makes them true. The sheet grows out of the trigger, as the dialog does, and focus goes back to where it was.
+{
+  const commands = typeof HTMLButtonElement !== "undefined" && "commandForElement" in HTMLButtonElement.prototype;
+  const lightDismiss = typeof HTMLDialogElement !== "undefined" && "closedBy" in HTMLDialogElement.prototype;
+  const apple = /Mac|iPhone|iPad/i.test(navigator.userAgentData?.platform ?? navigator.platform ?? "");
+  const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  // How long the status waits after the last key before it says the count (our claim, as the combobox).
+  const SETTLE = 400;
+  let count = 0;
+
+  for (const root of document.querySelectorAll('[data-element="command-palette"]')) {
+    const trigger = root.querySelector(':scope > [data-part="trigger"]');
+    const dialog = root.querySelector(":scope > dialog");
+    const input = dialog?.querySelector('[data-part="input"]');
+    const list = dialog?.querySelector('[data-part="list"]');
+    if (root.hasAttribute("data-lz-ready") || !trigger || !dialog || !input || !list || typeof dialog.showModal !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    const base = `${list.id || "lz-palette"}-${++count}`;
+    const empty = dialog.querySelector('[data-part="empty"]');
+    const status = dialog.querySelector('[data-part="status"]');
+    const label = dialog.querySelector('[data-part="label"]');
+
+    // The keycaps and the key legend, true from here on.
+    const shortcut = trigger.querySelector('[data-part="shortcut"]');
+    if (shortcut) {
+      const first = shortcut.querySelector('[data-part="key"]');
+      if (apple && first && shortcut.dataset.macKey) first.textContent = shortcut.dataset.macKey;
+      shortcut.hidden = false;
+    }
+    const help = dialog.querySelector('[data-part="keys-help"]');
+    if (help) help.hidden = false;
+    const query = dialog.querySelector('[data-part="query"]');
+    if (query) query.hidden = false;
+
+    // The links become a grouped listbox.
+    list.id ||= `${base}-list`;
+    list.setAttribute("role", "listbox");
+    if (label?.id) list.setAttribute("aria-labelledby", label.id);
+    const groups = [...list.querySelectorAll('[data-part="group"]')];
+    groups.forEach((g, i) => {
+      g.setAttribute("role", "group");
+      const name = g.querySelector('[data-part="group-label"]');
+      if (name) {
+        name.id ||= `${base}-group-${i}`;
+        name.setAttribute("role", "presentation");
+        g.setAttribute("aria-labelledby", name.id);
+      }
+      for (const el of g.querySelectorAll("ul, li")) el.setAttribute("role", "none");
+    });
+    const options = [...list.querySelectorAll('[data-part="option"]')].map((el, i) => {
+      el.id ||= `${base}-option-${i}`;
+      el.setAttribute("role", "option");
+      el.setAttribute("aria-selected", "false");
+      el.tabIndex = -1;
+      const text = el.querySelector('[data-part="option-text"]');
+      el.dataset.value = text?.textContent ?? el.textContent;
+      if (root.dataset.enter) {
+        const cap = document.createElement("kbd");
+        cap.setAttribute("data-element", "kbd");
+        cap.setAttribute("data-form", "keys");
+        cap.setAttribute("data-part", "enter");
+        cap.setAttribute("aria-hidden", "true");
+        const key = document.createElement("kbd");
+        key.setAttribute("data-part", "key");
+        key.textContent = root.dataset.enter;
+        cap.append(key);
+        el.append(cap);
+      }
+      return { el, text };
+    });
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "true");
+    input.setAttribute("aria-controls", list.id);
+
+    let active = null;
+    let settle = 0;
+    let back = null;
+    const shown = () => options.filter((o) => !o.el.hidden);
+    const setActive = (o) => {
+      if (active) active.el.setAttribute("aria-selected", "false");
+      active = o;
+      if (o) {
+        o.el.setAttribute("aria-selected", "true");
+        input.setAttribute("aria-activedescendant", o.el.id);
+        o.el.scrollIntoView({ block: "nearest" });
+      } else input.removeAttribute("aria-activedescendant");
+    };
+    const paint = (o, q) => {
+      if (!o.text) return;
+      const value = o.el.dataset.value;
+      const at = q ? fold(value).indexOf(fold(q)) : -1;
+      if (at < 0) o.text.textContent = value;
+      else {
+        const mark = document.createElement("mark");
+        mark.setAttribute("data-part", "match");
+        mark.textContent = value.slice(at, at + q.length);
+        o.text.replaceChildren(value.slice(0, at), mark, value.slice(at + q.length));
+      }
+    };
+    const tell = (words) => {
+      if (status && status.textContent !== words) status.textContent = words;
+    };
+    const filter = () => {
+      const q = input.value.trim();
+      for (const o of options) {
+        const hit = q === "" || fold(o.el.dataset.value).includes(fold(q));
+        o.el.hidden = !hit;
+        o.el.parentElement.hidden = !hit;
+        paint(o, hit ? q : "");
+      }
+      for (const g of groups) g.hidden = !g.querySelector('[role="option"]:not([hidden])');
+      const seen = shown();
+      if (empty) empty.hidden = seen.length > 0;
+      root.toggleAttribute("data-empty-list", seen.length === 0);
+      setActive(seen[0] ?? null);
+      clearTimeout(settle);
+      if (seen.length === 0) tell(empty?.textContent ?? "");
+      else if (q === "" || !root.dataset.count) tell("");
+      else {
+        const words = root.dataset.count.replace("{n}", String(seen.length));
+        settle = setTimeout(() => tell(words), SETTLE);
+      }
+    };
+    const step = (dir) => {
+      const seen = shown();
+      if (seen.length === 0) return;
+      const at = seen.indexOf(active);
+      setActive(seen[at < 0 ? (dir > 0 ? 0 : seen.length - 1) : (at + dir + seen.length) % seen.length]);
+    };
+
+    // Where the trigger is, from the center of the view, so the sheet grows out of it and goes back into it.
+    const measure = () => {
+      const box = trigger.getBoundingClientRect();
+      if (!box.width) return;
+      dialog.style.setProperty("--palette-from-x", `${Math.round(box.left + box.width / 2 - innerWidth / 2)}px`);
+      dialog.style.setProperty("--palette-from-y", `${Math.round(box.top + box.height / 2 - innerHeight / 3)}px`);
+    };
+    const show = () => {
+      if (dialog.open) return;
+      back = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : trigger;
+      measure();
+      input.value = "";
+      filter();
+      dialog.showModal();
+      input.focus();
+    };
+    trigger.addEventListener("click", (e) => {
+      if (commands) {
+        // The command opens it; this only prepares the list and where it comes from.
+        back = trigger;
+        measure();
+        input.value = "";
+        filter();
+      } else {
+        e.preventDefault();
+        show();
+        back = trigger;
+      }
+    });
+    dialog.addEventListener("beforetoggle", measure);
+    dialog.addEventListener("toggle", (e) => {
+      if (e.newState === "open") input.focus();
+    });
+    dialog.addEventListener("close", () => {
+      clearTimeout(settle);
+      const at = document.activeElement;
+      if (!at || at === document.body || dialog.contains(at)) (back?.isConnected ? back : trigger).focus({ preventScroll: true });
+    });
+    if (!lightDismiss) {
+      dialog.addEventListener("click", (e) => {
+        if (e.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+      });
+    }
+
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        step(e.key === "ArrowDown" ? 1 : -1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        active?.el.click();
+      } else if (e.key === "Escape" && input.value !== "") {
+        e.preventDefault();
+        input.value = "";
+        filter();
+      }
+    });
+    list.addEventListener("pointermove", (e) => {
+      const el = e.target instanceof Element ? e.target.closest('[role="option"]') : null;
+      const o = el && options.find((x) => x.el === el);
+      if (o && o !== active) setActive(o);
+    });
+    list.addEventListener("mousedown", (e) => e.preventDefault());
+    // A press on an option (or Enter) follows its link and closes the palette.
+    list.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest('[role="option"]')) dialog.close();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.isComposing || e.altKey || e.shiftKey || (e.key.toLowerCase() !== "k" && e.code !== "KeyK")) return;
+      if (!e.ctrlKey && !e.metaKey) return;
+      if (apple && !e.metaKey) return;
+      const keys = (trigger.getAttribute("aria-keyshortcuts") ?? "").split(/\s+/);
+      if (!keys.includes(e.ctrlKey ? "Control+K" : "Meta+K") || trigger.disabled || !trigger.isConnected) return;
+      e.preventDefault();
+      if (dialog.open) dialog.close();
+      else show();
+    });
+  }
+}
+</script>
+<script>
+// The context menu: the actions of one row, in the menu element's WAI-ARIA menu over a native popover. With no
+// script the row's more button opens the menu by popovertarget (light dismiss and Escape included). This adds the
+// ways a context menu opens: a right-click on the row opens it at the pointer; Shift+F10 or the ContextMenu key on
+// the focused row opens it under the row's start edge; the more button opens it under itself, at its end edge. The
+// menu opens on its first item; Arrow Down and Arrow Up move (and wrap), Home and End jump, a printable character
+// moves to the next item that starts with it, Escape closes it and gives focus back to where it was opened from (the
+// row or the more button), and leaving it with Tab closes it. Choosing an item closes it the same way. The root's
+// data-state and the more button's aria-expanded follow the menu. The menu is always placed by this script, inside
+// the view: to the end and below the point where there is room, flipped to the start or above where there is not,
+// and it grows from the corner at that point. Opened from the row or the more button it follows them when the page
+// scrolls; opened at the pointer it closes on scroll (the point no longer means anything). The page's scroll and
+// resize are listened to only while the menu is open. The row gets aria-keyshortcuts and its hint line (while a
+// fine pointer can right-click, following a mouse that comes or goes), both only true here.
+{
+  const GAP = 6;
+  const EDGE = 8;
+  for (const root of document.querySelectorAll('[data-element="context-menu"]')) {
+    const target = root.querySelector('[data-part="target"]');
+    const more = root.querySelector('[data-part="more"]');
+    const menu = root.querySelector(':scope > [data-part="menu"]');
+    const hint = root.querySelector(':scope > [data-part="hint"]');
+    if (root.hasAttribute("data-lz-ready") || !target || !menu || typeof menu.showPopover !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    menu.setAttribute("data-placed", "");
+    target.setAttribute("aria-keyshortcuts", "Shift+F10");
+    if (hint && hint.dataset.hint) {
+      const fine = matchMedia("(pointer: fine)");
+      const show = (on) => {
+        hint.textContent = on ? hint.dataset.hint : "";
+        hint.hidden = !on;
+        if (!hint.id) return;
+        if (on) target.setAttribute("aria-describedby", hint.id);
+        else target.removeAttribute("aria-describedby");
+      };
+      show(fine.matches);
+      fine.addEventListener?.("change", (e) => show(e.matches));
+    }
+    more?.setAttribute("aria-expanded", "false");
+    for (const item of menu.querySelectorAll('[role="menuitem"]')) item.tabIndex = -1;
+
+    const items = () => [...menu.querySelectorAll('[role="menuitem"]:not(:disabled)')];
+    const isOpen = () => menu.matches(":popover-open");
+    // Where focus goes back to when the menu closes.
+    let from = target;
+    // The point the menu opens from, and whether it may hang to the start of it (the more button's end edge).
+    let at = { x: 0, y: 0, start: false };
+    // How to measure the point again when the page scrolls (null when it was the pointer).
+    let measure = null;
+    // Whether this script opened the menu (else a project's code did, by popovertarget).
+    let ours = false;
+
+    const place = () => {
+      if (!isOpen()) return;
+      const w = menu.offsetWidth;
+      const h = menu.offsetHeight;
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const endFits = at.x + w <= vw - EDGE;
+      const startFits = at.x - w >= EDGE;
+      const toStart = at.start ? startFits || !endFits : !endFits && startFits;
+      const belowFits = at.y + h <= vh - EDGE;
+      const aboveFits = at.y - h - (at.above ?? 0) >= EDGE;
+      const up = !belowFits && aboveFits;
+      const left = Math.max(EDGE, Math.min(toStart ? at.x - w : at.x, vw - w - EDGE));
+      const top = up ? at.y - h - (at.above ?? 0) : belowFits ? at.y : Math.max(EDGE, vh - h - EDGE);
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+      menu.style.setProperty("--context-origin", `${toStart ? "right" : "left"} ${up ? "bottom" : "top"}`);
+    };
+    const open = (point, back, again = null) => {
+      measure = again;
+      at = point;
+      from = back;
+      if (!isOpen()) {
+        ours = true;
+        menu.showPopover();
+      }
+      place();
+      items()[0]?.focus();
+    };
+    const close = (back) => {
+      if (isOpen()) menu.hidePopover();
+      if (back) from.focus({ preventScroll: true });
+    };
+    // Under the row's start edge (the keys), or under the more button's end edge.
+    const fromRow = () => {
+      const box = target.getBoundingClientRect();
+      return { x: box.left + EDGE * 2, y: box.bottom + GAP, above: box.height + GAP * 2 };
+    };
+    const fromMore = () => {
+      const box = more.getBoundingClientRect();
+      return { x: box.right, y: box.bottom + GAP, above: box.height + GAP * 2, start: true };
+    };
+
+    const onResize = () => close(false);
+    const onScroll = (e) => {
+      if (!isOpen() || (e.target instanceof Node && menu.contains(e.target))) return;
+      if (measure) {
+        at = measure();
+        place();
+      } else close(menu.contains(document.activeElement));
+    };
+    // The page is listened to from the moment the menu opens to the moment it closes: beforetoggle runs then, and
+    // the toggle event comes later.
+    menu.addEventListener("beforetoggle", (e) => {
+      const opening = e.newState === "open";
+      root.setAttribute("data-state", opening ? "open" : "closed");
+      more?.setAttribute("aria-expanded", String(opening));
+      if (opening) {
+        addEventListener("resize", onResize);
+        addEventListener("scroll", onScroll, { capture: true, passive: true });
+      } else {
+        removeEventListener("resize", onResize);
+        removeEventListener("scroll", onScroll, { capture: true });
+        // A close drops the mark at once: when it comes before the open's toggle event has run, the two events
+        // merge into one that never says open, and the mark must not carry over to an open by a project's code.
+        ours = false;
+      }
+    });
+    // Opened by popovertarget without the script's own click (a project's code): placed under the more button, even
+    // after the script once placed it elsewhere.
+    menu.addEventListener("toggle", (e) => {
+      if (e.newState !== "open") return;
+      if (!ours && more) {
+        at = fromMore();
+        from = more;
+        measure = fromMore;
+        place();
+      }
+      ours = false;
+    });
+
+    // A keyboard context menu fires keydown first and then (in some browsers) contextmenu; the second is ignored.
+    let keyed = false;
+    target.addEventListener("keydown", (e) => {
+      if ((e.key === "F10" && e.shiftKey) || e.key === "ContextMenu") {
+        e.preventDefault();
+        keyed = true;
+        setTimeout(() => (keyed = false), 0);
+        const back = e.target === more ? more : target;
+        const again = back === more ? fromMore : fromRow;
+        open(again(), back, again);
+      }
+    });
+    target.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (keyed) return;
+      // A contextmenu with no pointer position came from a key the keydown did not see.
+      if (e.button !== 2 && e.clientX === 0 && e.clientY === 0) open(fromRow(), target, fromRow);
+      else open({ x: e.clientX, y: e.clientY }, target);
+    });
+    menu.addEventListener("contextmenu", (e) => e.preventDefault());
+    more?.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (isOpen()) close(true);
+      else open(fromMore(), more, fromMore);
+    });
+    menu.addEventListener("keydown", (e) => {
+      const list = items();
+      const now = list.indexOf(document.activeElement);
+      const to = { ArrowDown: now + 1, ArrowUp: now - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (to !== undefined && list.length > 0) {
+        e.preventDefault();
+        list[(to + list.length) % list.length].focus();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        close(true);
+      } else if (e.key === "Tab") {
+        // Tab leaves the menu: it closes, and the move goes on from where it was opened.
+        close(true);
+      } else if (e.key.length === 1 && e.key.trim() && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
+        const ch = e.key.toLocaleLowerCase();
+        const next = [...list.slice(now + 1), ...list.slice(0, now + 1)].find((i) => i.textContent.trim().toLocaleLowerCase().startsWith(ch));
+        if (next) {
+          e.preventDefault();
+          next.focus();
+        }
+      }
+    });
+    menu.addEventListener("focusout", (e) => {
+      if (isOpen() && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== from) close(false);
+    });
+    menu.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest('[role="menuitem"]')) close(true);
+    });
+  }
+}
+</script>
+<script>
+// The dialog. The opener shows it as a modal with the invoker command show-modal; where a browser has no invoker
+// commands, this script calls showModal() itself. Before the sheet opens or closes it is told where the opener is
+// (--dialog-from-x and --dialog-from-y, the opener's center from the center of the view), so it grows out of the
+// opener and goes back into it. When it closes, focus goes back to the opener without scrolling the page.
+{
+  const commands = typeof HTMLButtonElement !== "undefined" && "commandForElement" in HTMLButtonElement.prototype;
+  for (const root of document.querySelectorAll('[data-element="dialog"]')) {
+    const opener = root.querySelector(':scope > [data-part="opener"]');
+    const dialog = root.querySelector(":scope > dialog");
+    if (root.hasAttribute("data-lz-ready") || !opener || !dialog || typeof dialog.showModal !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    const measure = () => {
+      const box = opener.getBoundingClientRect();
+      if (!box.width) return;
+      dialog.style.setProperty("--dialog-from-x", `${Math.round(box.left + box.width / 2 - innerWidth / 2)}px`);
+      dialog.style.setProperty("--dialog-from-y", `${Math.round(box.top + box.height / 2 - innerHeight / 2)}px`);
+    };
+    opener.addEventListener("click", () => {
+      measure();
+      if (!commands && !dialog.open) dialog.showModal();
+    });
+    dialog.addEventListener("beforetoggle", measure);
+    dialog.addEventListener("close", () => {
+      const at = document.activeElement;
+      if (!at || at === document.body || dialog.contains(at)) opener.focus({ preventScroll: true });
+    });
+  }
+}
+</script>
+<script>
+// The drawer. The opener shows it as a modal with the invoker command show-modal, and closedby="any" closes it on a
+// press on the backdrop; where a browser has neither, this script does both itself. When it closes, focus goes
+// back to the opener without scrolling the page.
+{
+  const commands = typeof HTMLButtonElement !== "undefined" && "commandForElement" in HTMLButtonElement.prototype;
+  const lightDismiss = typeof HTMLDialogElement !== "undefined" && "closedBy" in HTMLDialogElement.prototype;
+  for (const root of document.querySelectorAll('[data-element="drawer"]')) {
+    const opener = root.querySelector(':scope > [data-part="opener"]');
+    const drawer = root.querySelector(":scope > dialog");
+    if (root.hasAttribute("data-lz-ready") || !opener || !drawer || typeof drawer.showModal !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    if (!commands) opener.addEventListener("click", () => drawer.open || drawer.showModal());
+    if (!lightDismiss) {
+      // A press on the dialog itself, outside its box, is a press on the backdrop.
+      drawer.addEventListener("click", (e) => {
+        if (e.target !== drawer) return;
+        const box = drawer.getBoundingClientRect();
+        if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) drawer.close();
+      });
+    }
+    drawer.addEventListener("close", () => {
+      const at = document.activeElement;
+      if (!at || at === document.body || drawer.contains(at)) opener.focus({ preventScroll: true });
+    });
+  }
+}
+</script>
+<script>
+// The lightbox. With no script each thumbnail is a link to its picture. The script opens the pictures in a modal
+// viewer instead (a native <dialog>: the page behind is inert, Escape closes it, focus stays inside): the picture of
+// the thumbnail that was pressed, its words, the place in the set ("{n} of {total}" from data-counter, said with the
+// picture's text in a polite status) and a tick for each picture, the current one marked. Arrow Right and Arrow Left
+// move to the next and the previous picture (mirrored in right-to-left) and wrap, Home and End jump to the first and
+// the last, the previous and next buttons do the same, and a press on the ground around the picture closes it, as
+// the close button does. When it closes, focus goes back to the thumbnail of the picture shown last, with no scroll.
+// Motion: the picture grows out of its thumbnail and goes back into it, and a move slides the next picture in from
+// the side it comes from while it fades in; the timing is the CSS transition's (tokens). Under reduced motion or the
+// still look the picture only fades in, and nothing travels.
+{
+  const still = () =>
+    window.lazuliMotion?.prefersStill?.() ??
+    (document.documentElement.getAttribute("data-lz-motion") === "still" || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  for (const root of document.querySelectorAll('[data-element="lightbox"]')) {
+    const thumbs = [...root.querySelectorAll('[data-part="thumb"]')];
+    const dialog = root.querySelector(":scope > dialog");
+    const picture = dialog?.querySelector('[data-part="picture"]');
+    if (root.hasAttribute("data-lz-ready") || thumbs.length === 0 || !dialog || !picture || typeof dialog.showModal !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    const figure = dialog.querySelector('[data-part="figure"]');
+    const caption = dialog.querySelector('[data-part="viewer-caption"]');
+    const counter = dialog.querySelector('[data-part="counter"]');
+    const status = dialog.querySelector('[data-part="status"]');
+    const ticks = dialog.querySelector('[data-part="ticks"]');
+    const previous = dialog.querySelector('[data-part="previous"]');
+    const next = dialog.querySelector('[data-part="next"]');
+    const format = root.dataset.counter || "{n} / {total}";
+    const marks = thumbs.map(() => {
+      const tick = document.createElement("span");
+      tick.setAttribute("data-part", "tick");
+      ticks?.append(tick);
+      return tick;
+    });
+    for (const thumb of thumbs) thumb.setAttribute("aria-haspopup", "dialog");
+    let index = 0;
+
+    const imageOf = (i) => thumbs[i].querySelector("img");
+    const set = (i) => {
+      index = (i + thumbs.length) % thumbs.length;
+      root.dataset.index = String(index);
+      const img = imageOf(index);
+      picture.src = thumbs[index].getAttribute("href");
+      picture.alt = img?.alt ?? "";
+      const words = thumbs[index].closest("figure")?.querySelector("figcaption")?.textContent ?? "";
+      if (caption) caption.textContent = words;
+      const place = format.replace("{n}", String(index + 1)).replace("{total}", String(thumbs.length));
+      if (counter) counter.textContent = place;
+      marks.forEach((m, at) => (at === index ? m.setAttribute("data-state", "current") : m.removeAttribute("data-state")));
+      if (status) status.textContent = `${place}: ${picture.alt}`;
+    };
+    // Sets a starting state with no transition, then lets the CSS transition carry the picture to its rest.
+    const from = (start) => {
+      picture.style.transition = "none";
+      picture.style.translate = start.translate ?? "";
+      picture.style.scale = start.scale ?? "";
+      picture.style.opacity = start.opacity ?? "";
+      getComputedStyle(picture).opacity;
+      for (const p of ["transition", "translate", "scale", "opacity"]) picture.style.removeProperty(p);
+    };
+    // Where the thumbnail is, as a move and a scale of the drawn picture (object-fit: contain in its box).
+    const toThumb = () => {
+      const img = imageOf(index);
+      const t = img?.getBoundingClientRect();
+      const box = picture.getBoundingClientRect();
+      if (!t?.width || !box.width) return null;
+      const ratio = (img.naturalWidth || Number(img.getAttribute("width")) || 4) / (img.naturalHeight || Number(img.getAttribute("height")) || 3);
+      const w = Math.min(box.width, box.height * ratio);
+      const dx = t.left + t.width / 2 - (box.left + box.width / 2);
+      const dy = t.top + t.height / 2 - (box.top + box.height / 2);
+      return { translate: `${Math.round(dx)}px ${Math.round(dy)}px`, scale: String(Math.max(0.05, t.width / w)) };
+    };
+    const open = (i) => {
+      set(i);
+      if (!dialog.open) dialog.showModal();
+      if (still()) from({ opacity: "0" });
+      else from(toThumb() ?? { opacity: "0" });
+    };
+    const move = (dir) => {
+      set(index + dir);
+      const rtl = getComputedStyle(root).direction === "rtl";
+      if (still()) from({ opacity: "0" });
+      else from({ translate: `${dir * (rtl ? -6 : 6)}% 0px`, opacity: "0" });
+    };
+
+    thumbs.forEach((thumb, i) =>
+      thumb.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(i);
+      }),
+    );
+    previous?.addEventListener("click", () => move(-1));
+    next?.addEventListener("click", () => move(1));
+    dialog.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const rtl = getComputedStyle(root).direction === "rtl";
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        move((e.key === "ArrowRight") !== rtl ? 1 : -1);
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault();
+        move(e.key === "Home" ? -index : thumbs.length - 1 - index);
+      }
+    });
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog || e.target === figure) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      // The picture goes back into its thumbnail while the viewer fades.
+      const back = still() ? null : toThumb();
+      if (back) Object.assign(picture.style, back);
+      thumbs[index].focus({ preventScroll: true });
+    });
+  }
+}
+</script>
+<script>
+// The menu: a WAI-ARIA menu button over a native popover, in the voice of the split button's menu. The popover opens,
+// closes on Escape and on a press outside with no script; this adds the keys of the pattern: Enter, Space or Arrow
+// Down opens the menu on its first item, Arrow Up on its last; in the menu Arrow Down and Arrow Up move (and wrap),
+// Home and End jump, a printable character moves to the next item that starts with it, Escape closes it and gives
+// focus back to the menu button, and leaving it with Tab closes it. Choosing an item closes the menu and gives focus
+// back to the button. aria-expanded follows the menu. Where CSS anchor positioning is missing, the menu is placed
+// under its button, above it where there is no room below (again on scroll and resize). The items are
+// out of the Tab order (the arrows move between them); the markup leaves them in it, so with no script they stay
+// reachable.
+{
+  const anchored = typeof CSS !== "undefined" && CSS.supports("anchor-name: --a");
+  for (const root of document.querySelectorAll('[data-element="menu"]')) {
+    const button = root.querySelector(':scope > [data-part="button"]');
+    const menu = root.querySelector(':scope > [data-part="menu"]');
+    if (root.hasAttribute("data-lz-ready") || !button || !menu || typeof menu.showPopover !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    button.setAttribute("aria-expanded", "false");
+    for (const item of menu.querySelectorAll('[role="menuitem"]')) item.tabIndex = -1;
+
+    const items = () => [...menu.querySelectorAll('[role="menuitem"]:not(:disabled)')];
+    const isOpen = () => menu.matches(":popover-open");
+    const place = () => {
+      if (anchored || !isOpen()) return;
+      const box = button.getBoundingClientRect();
+      const height = menu.offsetHeight;
+      const left = Math.max(8, Math.min(box.left, document.documentElement.clientWidth - menu.offsetWidth - 8));
+      // Under the button; above it where below does not fit and above does; else as low as the view allows.
+      const below = box.bottom + 6;
+      const above = box.top - 6 - height;
+      const top = below + height <= innerHeight - 8 ? below : above >= 8 ? above : Math.max(8, innerHeight - height - 8);
+      menu.style.margin = "0";
+      menu.style.inset = "auto";
+      menu.style.top = `${top}px`;
+      menu.style.left = `${left}px`;
+    };
+
+    menu.addEventListener("beforetoggle", (e) => button.setAttribute("aria-expanded", String(e.newState === "open")));
+    menu.addEventListener("toggle", place);
+    if (!anchored) {
+      addEventListener("scroll", place, { passive: true, capture: true });
+      addEventListener("resize", place);
+    }
+    const open = (at) => {
+      if (!isOpen()) menu.showPopover();
+      items().at(at)?.focus();
+    };
+    const close = (back) => {
+      if (isOpen()) menu.hidePopover();
+      if (back) button.focus();
+    };
+
+    // The script opens and closes the menu itself (Enter and Space click the button), so the first item takes focus
+    // at once; with no script popovertarget still opens it.
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (isOpen()) close(true);
+      else open(0);
+    });
+    button.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        open(e.key === "ArrowDown" ? 0 : -1);
+      }
+    });
+    menu.addEventListener("keydown", (e) => {
+      const list = items();
+      const at = list.indexOf(document.activeElement);
+      const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (to !== undefined && list.length > 0) {
+        e.preventDefault();
+        list[(to + list.length) % list.length].focus();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        close(true);
+      } else if (e.key === "Tab") {
+        // Tab leaves the menu: it closes, and the move goes on from the button, to the next stop or (Shift) the one before.
+        close(true);
+      } else if (e.key.length === 1 && e.key.trim() && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
+        // Type to move: the next item after the focused one whose text starts with the character.
+        const ch = e.key.toLocaleLowerCase();
+        const next = [...list.slice(at + 1), ...list.slice(0, at + 1)].find((i) => i.textContent.trim().toLocaleLowerCase().startsWith(ch));
+        if (next) {
+          e.preventDefault();
+          next.focus();
+        }
+      }
+    });
+    menu.addEventListener("focusout", (e) => {
+      // Only a move of focus to somewhere else closes it (a press on a button does not focus it in every browser,
+      // so a null target says nothing).
+      if (isOpen() && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== button) close(false);
+    });
+    menu.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest('[role="menuitem"]')) close(true);
+    });
+  }
+}
+</script>
+<script>
+// The popover. popovertarget opens and closes it with no script (light dismiss and Escape included); this keeps the
+// opener's aria-expanded in step, gives focus back to the opener when the panel closes with focus inside it, and
+// places the panel under the opener (above it where there is no room below) where CSS anchor positioning is missing (again on scroll and resize).
+{
+  const anchored = typeof CSS !== "undefined" && CSS.supports("anchor-name: --a");
+  for (const root of document.querySelectorAll('[data-element="popover"]')) {
+    const opener = root.querySelector(':scope > [data-part="opener"]');
+    const panel = root.querySelector(':scope > [data-part="panel"]');
+    if (root.hasAttribute("data-lz-ready") || !opener || !panel || typeof panel.showPopover !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    opener.setAttribute("aria-expanded", "false");
+    const place = () => {
+      if (anchored || !panel.matches(":popover-open")) return;
+      const box = opener.getBoundingClientRect();
+      const width = panel.offsetWidth;
+      const height = panel.offsetHeight;
+      const left = Math.max(8, Math.min(box.left, document.documentElement.clientWidth - width - 8));
+      // Under the opener; above it where below does not fit and above does; else as low as the view allows.
+      const below = box.bottom + 6;
+      const above = box.top - 6 - height;
+      const top = below + height <= innerHeight - 8 ? below : above >= 8 ? above : Math.max(8, innerHeight - height - 8);
+      panel.style.margin = "0";
+      panel.style.inset = "auto";
+      panel.style.top = `${top}px`;
+      panel.style.left = `${left}px`;
+    };
+    panel.addEventListener("beforetoggle", (e) => {
+      opener.setAttribute("aria-expanded", String(e.newState === "open"));
+      if (e.newState === "closed" && panel.contains(document.activeElement)) opener.focus({ preventScroll: true });
+    });
+    panel.addEventListener("toggle", place);
+    if (!anchored) {
+      addEventListener("scroll", place, { passive: true, capture: true });
+      addEventListener("resize", place);
+    }
+  }
+}
+</script>
+</body>
+</html>

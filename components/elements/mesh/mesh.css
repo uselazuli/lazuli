@@ -1,0 +1,88 @@
+/* Mesh. A surface where color pools in from one corner: three soft fields of the action, strongest at the corner,
+   overlap at the end top corner and thin out toward the words at the start, as light gathers in a corner of
+   a room. Only the Brand's action is used, so the mesh is the Brand's own and never a stock violet glow. Each field
+   is the action mixed into the first surface step, never toward transparent, and its share is bounded so that text
+   keeps its contrast where the fields reach it, even for a Brand whose action sits close to its ink. The layer is
+   decoration (aria-hidden, no pointer, no selection) and mirrors in right-to-left pages. The surface is a size
+   container: the title and the inset follow its width.
+   corner: the pool at the end top. Print and forced colors drop the layer. Nothing moves. */
+[data-element="mesh"] {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-space) * 14);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+}
+
+[data-element="mesh"] > [data-part="layer"] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+[data-element="mesh"][data-form="corner"] > [data-part="layer"] {
+  background-image:
+    radial-gradient(55% 80% at 100% 0%, color-mix(in oklab, var(--lz-action) 36%, var(--lz-surface-1)), transparent 72%),
+    radial-gradient(50% 70% at 70% 30%, color-mix(in oklab, var(--lz-action) 22%, var(--lz-surface-1)), transparent 70%),
+    radial-gradient(60% 55% at 92% 100%, color-mix(in oklab, var(--lz-action) 20%, var(--lz-surface-1)), transparent 72%);
+}
+[data-element="mesh"]:dir(rtl) > [data-part="layer"] {
+  scale: -1 1;
+}
+
+[data-element="mesh"] > [data-part="content"] {
+  position: relative;
+  z-index: 1;
+  max-inline-size: var(--lz-measure);
+  padding: calc(var(--lz-space) * 3) min(calc(var(--lz-space) * 3), 7cqi) calc(var(--lz-space) * 4);
+}
+[data-element="mesh"] [data-part="title"] {
+  margin: 0 0 var(--lz-space);
+  font-family: var(--lz-font-display);
+  font-size: clamp(1.375rem, min(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 7cqi), 2.5rem);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+[data-element="mesh"] [data-part="text"] {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: break-word;
+}
+
+/* The cut look where corner-shape is missing: the corners are squared (a clip would cut the fields at the edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="mesh"] {
+      border-radius: 0;
+    }
+  }
+}
+@media print {
+  [data-element="mesh"] > [data-part="layer"] {
+    display: none;
+  }
+  [data-element="mesh"] {
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-element="mesh"] > [data-part="layer"] {
+    display: none;
+  }
+}

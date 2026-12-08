@@ -1,0 +1,26 @@
+<!-- offer, monthly or yearly: two care plans as ruled rows, and one switch that sets every price to a month or a year. The switch is a native radio group (the segmented element), and the price shown follows the checked radio by CSS alone, so it works with no script; each price reads as words, amount and period. The plan most riders choose is named so in words, its price is set largest and it holds the one filled button. -->
+<section data-piece="offer" class="offer offer--period" aria-labelledby="offer-period-title">
+  <div class="offer-period">
+    <div class="offer-period__head">
+      <p class="offer-period__eyebrow">{{period-eyebrow}}</p>
+      <h2 class="offer-period__title" id="offer-period-title">{{period-headline}}</h2>
+      <fieldset data-element="segmented" data-form="track" data-size="m"><legend>{{period-legend}}</legend><div data-part="track"><span data-part="thumb" aria-hidden="true"></span><label><input type="radio" name="{{period-name}}" value="monthly" checked><span>{{period-monthly}}</span></label><label><input type="radio" name="{{period-name}}" value="yearly"><span>{{period-yearly}}</span></label></div></fieldset>
+      <p class="offer-period__note">{{period-note}}</p>
+    </div>
+    <ul class="offer-period__plans">
+      <li class="offer-period__plan offer-period__plan--lead">
+        <p class="offer-period__lead">{{period-lead}}</p>
+        <h3 class="offer-period__name">{{plan-a-name}}</h3>
+        <p class="offer-period__covers">{{plan-a-covers}}</p>
+        <div class="offer-period__price"><p data-element="price" data-form="inline" data-size="l" data-period="monthly"><span data-part="currency">{{currency}}</span><span data-part="amount">{{plan-a-monthly}}</span> <span data-part="period">{{per-month}}</span></p><p data-element="price" data-form="inline" data-size="l" data-period="yearly"><span data-part="currency">{{currency}}</span><span data-part="amount">{{plan-a-yearly}}</span> <span data-part="period">{{per-year}}</span></p></div>
+        <a data-element="button" data-form="solid" data-size="m" href="{{plan-a-action-href}}" data-primary><span data-part="label">{{plan-a-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      </li>
+      <li class="offer-period__plan">
+        <h3 class="offer-period__name">{{plan-b-name}}</h3>
+        <p class="offer-period__covers">{{plan-b-covers}}</p>
+        <div class="offer-period__price"><p data-element="price" data-form="inline" data-size="m" data-period="monthly"><span data-part="currency">{{currency}}</span><span data-part="amount">{{plan-b-monthly}}</span> <span data-part="period">{{per-month}}</span></p><p data-element="price" data-form="inline" data-size="m" data-period="yearly"><span data-part="currency">{{currency}}</span><span data-part="amount">{{plan-b-yearly}}</span> <span data-part="period">{{per-year}}</span></p></div>
+        <a data-element="button" data-form="outline" data-size="m" href="{{plan-b-action-href}}"><span data-part="label">{{plan-b-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+      </li>
+    </ul>
+  </div>
+</section>

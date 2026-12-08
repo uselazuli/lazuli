@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+<title>Phone screen of the Crossing app: a notice at the top saying the 7:40 is forty minutes late for weather, over the day's sailings</title>
+<rect width="390" height="844" fill="#f4f6f7"/>
+<rect width="390" height="132" fill="#14475c"/>
+<rect x="24" y="64" width="150" height="22" rx="4" fill="#ffffff"/>
+<rect x="24" y="96" width="96" height="12" rx="3" fill="#8fb4c4"/>
+<rect x="20" y="156" width="350" height="150" rx="12" fill="#f3d9a8" stroke="#c48a22"/>
+<circle cx="56" cy="196" r="16" fill="#c48a22"/>
+<rect x="84" y="186" width="190" height="20" rx="4" fill="#5a3b06"/>
+<rect x="40" y="232" width="300" height="12" rx="3" fill="#8a6420"/>
+<rect x="40" y="256" width="240" height="12" rx="3" fill="#8a6420"/>
+<rect x="20" y="330" width="350" height="96" rx="10" fill="#ffffff" stroke="#d6dde1"/>
+<rect x="40" y="352" width="64" height="22" rx="4" fill="#14475c"/>
+<rect x="40" y="386" width="150" height="12" rx="3" fill="#9aa8b0"/>
+<rect x="300" y="360" width="50" height="36" rx="6" fill="#c48a22"/>
+<rect x="20" y="442" width="350" height="96" rx="10" fill="#ffffff" stroke="#d6dde1"/>
+<rect x="40" y="464" width="64" height="22" rx="4" fill="#14475c"/>
+<rect x="40" y="498" width="120" height="12" rx="3" fill="#9aa8b0"/>
+<rect x="300" y="472" width="50" height="36" rx="6" fill="#3d8a5f"/>
+<rect x="20" y="554" width="350" height="96" rx="10" fill="#ffffff" stroke="#d6dde1"/>
+<rect x="40" y="576" width="64" height="22" rx="4" fill="#14475c"/>
+<rect x="40" y="610" width="170" height="12" rx="3" fill="#9aa8b0"/>
+<rect x="300" y="584" width="50" height="36" rx="6" fill="#3d8a5f"/>
+<rect x="20" y="666" width="350" height="96" rx="10" fill="#ffffff" stroke="#d6dde1"/>
+<rect x="40" y="688" width="64" height="22" rx="4" fill="#14475c"/>
+<rect x="40" y="722" width="130" height="12" rx="3" fill="#9aa8b0"/>
+<rect x="300" y="696" width="50" height="36" rx="6" fill="#3d8a5f"/>
+</svg>

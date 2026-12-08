@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Option, one composition</title>
+<!-- A format, not a layout. One option is one composition on one canvas: the first view only, 900 px tall.
+     The canvas is 1440 px wide by default (render-options --width 1440). When the audience in LAZULI.md
+     names a phone as the main device, set body to 390px wide and render with --width 390.
+     Read each option at its own canvas width only: a narrower width shows a crop.
+     The blocks below are only declared, stacked in source order with no positioning. Each option decides
+     where they go (and which to drop or repeat) with a composition move, and sets its own sizes.
+     The measurer reads each block's box: give title and text blocks their own width, or they count as full-width.
+     Mark each block with data-block. The kinds the measurer reads:
+       title   the main heading or a huge word or number (its font size counts for scale)
+       text    running copy (the longest one sets the body size)
+       image   a picture or a gray box standing for one
+       action  a button or link
+       figure  a diagram, chart or number set apart
+       space   a deliberate gap you want to see; it is left out of coverage and only named in notes
+     Use real headline text from the brief, not "Lorem ipsum". Two grays at most, so the sheet shows
+     structure, not palette. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: sans-serif; width: 1440px; /* 390px for a phone audience */ height: 900px; overflow: hidden; background: #fff; color: #444; }
+  [data-block] { margin: 0; }
+  [data-block="title"] { font-size: 32px; }
+  [data-block="text"] { font-size: 16px; }
+  [data-block="image"], [data-block="figure"] { width: 80px; height: 40px; background: #bbb; }
+</style></head>
+<body>
+<h1 data-block="title">Headline from the brief</h1>
+<p data-block="text">Copy from the brief.</p>
+<div data-block="image"></div>
+<a data-block="action" href="#">Action label</a>
+<div data-block="figure"></div>
+<div data-block="space"></div>
+</body></html>

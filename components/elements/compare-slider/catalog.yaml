@@ -1,0 +1,20 @@
+# Synthetic copy for the slots of the compare slider, shown by lazuli show-catalog. label names the slider and
+# captions the pair (true with no script too, when the two pictures stand side by side); field-id is the slider's id,
+# one per slider on a page. before and after are the tags on the pictures; before-src and after-src are the two
+# pictures (drawings of one frame before and after a respray, beside this file), the same size (width and height),
+# and before-alt and after-alt say what each shows. value is where the seam starts, from 0 (all after) to 100 (all
+# before); value-text says the same in words and format is how the script writes it ({before} and {after} are the
+# shares of each picture shown).
+label: The frame before and after the respray
+field-id: respray-compare
+before: Before
+after: After
+before-src: catalog/respray-before.svg
+before-alt: The steel frame before the respray, its grey paint scratched and spotted with rust
+after-src: catalog/respray-after.svg
+after-alt: The same frame after the respray, in a deep racing green with a clear gloss
+width: "1200"
+height: "900"
+value: "50"
+value-text: "50% before, 50% after"
+format: "{before}% before, {after}% after"

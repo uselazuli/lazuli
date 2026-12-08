@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media, Swiss</title>
+<style>
+@font-face { font-family: "Lora"; src: url("../components/fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+:root {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0rem;
+  --lz-radius-m: 0rem;
+  --lz-radius-l: 0rem;
+  --lz-radius-pill: 0rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 1px;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 22%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.25;
+  --lz-scale-steep: no;
+  --lz-weight-display: 600;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.025em;
+  --lz-track-label: 0.01em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 44px;
+  --lz-measure: 66ch;
+  --lz-dur-1: 80ms;
+  --lz-dur-2: 160ms;
+  --lz-dur-3: 240ms;
+  --lz-stagger: 30ms;
+  --lz-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --lz-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --lz-ease-spring: linear(0, 0.6 30%, 0.92 60%, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+html { background: var(--lz-paper); }
+body { margin: 0; font-family: var(--lz-font-text); color: var(--lz-ink); }
+.fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.fixture-family { display: grid; gap: calc(var(--lz-space) * 3); justify-items: start; padding: calc(var(--lz-space) * 4); }
+</style>
+<style>
+/* Icon button. A square from the control height, the corner of the look, an icon drawn for the kit. Its name is
+   aria-label, and the same name shows as a small tip under it on hover and on keyboard focus, so nobody has to
+   guess the icon. Press and release move like the button: quick down, a spring back. */
+[data-element="icon-button"] {
+  --icon-button-h: var(--lz-control-h);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--icon-button-h);
+  block-size: var(--icon-button-h);
+  margin: 0;
+  padding: 0;
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="icon-button"] > [data-part="icon"] {
+  inline-size: calc(var(--icon-button-h) * 0.5);
+  block-size: calc(var(--icon-button-h) * 0.5);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="icon-button"][data-size="s"] {
+  --icon-button-h: calc(var(--lz-control-h) * 0.8);
+}
+[data-element="icon-button"][data-size="l"] {
+  --icon-button-h: calc(var(--lz-control-h) * 1.2);
+}
+
+/* The tip: the accessible name, shown after a short wait on hover, at once on keyboard focus (WCAG 1.4.13). It is
+   hoverable: its clear top border bridges the gap to the button, so the pointer can move onto it and it stays.
+   It is dismissible: Escape hides it (icon-button.js sets data-tip="hidden" until the pointer leaves or focus
+   moves). It is persistent: it stays while hover or focus does. */
+[data-element="icon-button"]::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.5);
+  border-block-start: calc(var(--lz-space) * 0.375) solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--lz-radius-s);
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  white-space: nowrap;
+  /* Hidden, not only clear, so the unseen tip never takes the pointer while a hover waits to show it. */
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-1) var(--lz-ease-out),
+    visibility var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="icon-button"]:hover:not(:disabled, [aria-disabled="true"])::after {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: var(--lz-dur-2);
+}
+[data-element="icon-button"]:focus-visible::after {
+  visibility: visible;
+  opacity: 1;
+}
+[data-element="icon-button"][data-tip="hidden"]:is(:hover, :focus-visible)::after {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* soft: a surface step from the ground. */
+[data-element="icon-button"][data-form="soft"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--lz-surface-3);
+}
+[data-element="icon-button"][data-form="soft"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 8%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="icon-button"]:active:not(:disabled, [aria-disabled="true"]) > [data-part="icon"] {
+  translate: 0 var(--lz-border-w);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="icon-button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* Disabled: no surface, a dashed line, the icon at 45%. */
+[data-element="icon-button"]:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel, and the clip runs on below the
+   button so the tip still shows; the focus ring is drawn just inside the edge, where the clip keeps it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="icon-button"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, calc(100% + 100vw) 100%, calc(100% + 100vw) calc(100% + 100vh), -100vw calc(100% + 100vh), -100vw 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="icon-button"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the icon and the tip snap; nothing slides. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="icon-button"],
+  [data-element="icon-button"]::after,
+  [data-element="icon-button"] > [data-part="icon"] {
+    transition: none !important;
+  }
+}
+
+/* Carousel. The WAI-ARIA carousel pattern on a native scroll-snap track: each slide (a picture, a title and a line
+   of text) fills most of the width, so the edge of the next one shows and says there is more. With no script the
+   track is a plain horizontal scroller with its scroll bar, and the controls are not shown. carousel.js adds the
+   control row under the track (above it in the rotating form, where the pause control leads): the place in the set in the look's numerals, a rail of short rules (the current one
+   in the action color) and previous and next as the kit's icon buttons. The rotating form adds the pause control at
+   the start of the row, and the current rule fills over the time to the next slide. Forms: slides (no rotation) and
+   rotating. */
+[data-element="carousel"] {
+  --gap: calc(var(--lz-space) * 2);
+  --slide: 86%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--lz-space) * 1.5);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  container: lz-carousel / inline-size;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.45;
+}
+
+/* The track. */
+[data-element="carousel"] [data-part="track"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--slide);
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-block-end: calc(var(--lz-space) * 0.5);
+  outline: none;
+}
+[data-element="carousel"] [data-part="track"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+/* A glide the script runs sets the snap aside until it lands. */
+[data-element="carousel"] [data-part="track"][data-state="moving"] {
+  scroll-snap-type: none;
+}
+[data-element="carousel"][data-lz-ready] [data-part="track"] {
+  scrollbar-width: none;
+}
+[data-element="carousel"][data-lz-ready] [data-part="track"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* A slide. */
+[data-element="carousel"] [data-part="slide"] {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--lz-space) * 0.5);
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+[data-element="carousel"] [data-part="picture"] {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-end: calc(var(--lz-space) * 0.5);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  object-fit: cover;
+}
+[data-element="carousel"] [data-part="title"] {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+[data-element="carousel"] [data-part="text"] {
+  max-inline-size: var(--lz-measure);
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+/* The control row. */
+[data-element="carousel"] [data-part="controls"]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 1.5);
+  row-gap: var(--lz-space);
+}
+[data-element="carousel"] [data-part="counter"] {
+  min-inline-size: 6ch;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  overflow-wrap: anywhere;
+}
+/* The rail: one short rule per slide, the current one thicker and in the action color. */
+[data-element="carousel"] [data-part="rail"] {
+  display: flex;
+  flex: 1 1 2.5rem;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  max-inline-size: 16rem;
+  min-block-size: 0.5rem;
+}
+/* Under a narrow carousel the rail takes a row of its own, so each rule keeps a readable length. */
+@container lz-carousel (max-width: 30rem) {
+  [data-element="carousel"] [data-part="rail"] {
+    flex-basis: 100%;
+    order: 1;
+    max-inline-size: none;
+  }
+}
+[data-element="carousel"] [data-part="tick"] {
+  position: relative;
+  flex: 1;
+  min-inline-size: 1.5rem;
+  block-size: max(4px, calc(var(--lz-border-w) * 3));
+  overflow: hidden;
+  scale: 1 0.5;
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: color-mix(in oklab, var(--lz-ink) 28%, var(--lz-paper));
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="carousel"] [data-part="fill"] {
+  position: absolute;
+  inset: 0;
+  background-color: var(--lz-action);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+[data-element="carousel"] [data-part="fill"]:dir(rtl) {
+  transform-origin: 100% 50%;
+}
+[data-element="carousel"] [data-part="tick"][data-state="current"] {
+  scale: 1 1;
+}
+[data-element="carousel"] [data-part="tick"][data-state="current"] [data-part="fill"] {
+  transform: none;
+}
+/* Rotating: the current rule fills over the time to the next slide (the script animates it). */
+[data-element="carousel"][data-form="rotating"][data-state="playing"] [data-part="tick"][data-state="current"] [data-part="fill"] {
+  transform: scaleX(0);
+}
+/* Previous and next stay together at the end of the row. */
+[data-element="carousel"]:is([data-form="slides"], [data-form="rotating"]) [data-part="steps"] {
+  display: flex;
+  flex: none;
+  gap: calc(var(--lz-space) * 0.5);
+  margin-inline-start: auto;
+}
+[data-element="carousel"] [data-part="controls"] [data-part="icon"]:dir(rtl) {
+  scale: -1 1;
+}
+/* The pause control shows the mark of what a press does. */
+[data-element="carousel"] [data-part="rotate"] [data-part="icon"]:dir(rtl) {
+  scale: 1 1;
+}
+[data-element="carousel"][data-form="rotating"] [data-part="play-icon"],
+[data-element="carousel"][data-form="rotating"][data-state="paused"] [data-part="pause-icon"] {
+  display: none;
+}
+[data-element="carousel"][data-form="rotating"][data-state="paused"] [data-part="play-icon"] {
+  display: inline;
+}
+
+/* The cut shape where corner-shape is missing: the pictures are clipped to the bevel and the rules squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="carousel"] [data-part="picture"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="carousel"] [data-part="tick"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Narrow: a slide takes more of the width, still showing the next one's edge. */
+@media (max-width: 40rem) {
+  [data-element="carousel"] {
+    --gap: calc(var(--lz-space) * 1.5);
+    --slide: 82%;
+  }
+}
+
+/* Reduced motion: the rules change at once (slides change at once too, in the script). */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="carousel"] [data-part="tick"] {
+    transition: none !important;
+  }
+}
+
+/* Compare slider. Two pictures of one subject laid over each other, the after picture cut at a seam, and a native
+   range input over the whole stage that moves the seam: a click anywhere puts it there, the arrow keys step it,
+   Page Up and Page Down jump, Home and End go to the ends. The seam is a line of the paper with an ink keyline, so it
+   holds over light and dark pictures, and its grip is an upright plate with two notches, the marker of the range
+   element at picture size. Before and after are small tags in the label voice in the outer corners, cut by the seam
+   with their picture. The seam's place is --compare on the root (0 to 100, the share of the before picture shown):
+   the markup starts it, compare-slider.js keeps it in step. With no script (no data-lz-ready) the two pictures stand
+   side by side, each whole, and the seam and the slider are not shown. */
+[data-element="compare-slider"] {
+  --grip-w: max(1.5rem, calc(var(--lz-control-h) * 0.62));
+  --grip-h: max(2.75rem, calc(var(--lz-control-h) * 1.25));
+  --at: calc(var(--grip-w) / 2 + (100% - var(--grip-w)) * var(--compare, 50) / 100);
+  display: grid;
+  gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+
+/* The stage holds both pictures in one cell, cropped to their own ratio, on a surface step while they load. */
+[data-element="compare-slider"] [data-part="stage"] {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  isolation: isolate;
+}
+/* A pane holds its picture and its tag in one cell, so a long tag makes the pane taller instead of being cut. */
+[data-element="compare-slider"] [data-part="pane"] {
+  display: grid;
+  grid-area: 1 / 1;
+  align-items: start;
+  min-inline-size: 0;
+}
+[data-element="compare-slider"] [data-part="picture"] {
+  display: block;
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* The after picture shows from the seam to the end. */
+[data-element="compare-slider"][data-form="before-after"] [data-side="after"] {
+  clip-path: inset(0 0 0 var(--at));
+}
+[data-element="compare-slider"]:dir(rtl) [data-side="after"] {
+  clip-path: inset(0 var(--at) 0 0);
+}
+
+/* The tags: the word of each picture in its outer corner, on the paper. */
+[data-element="compare-slider"] [data-part="tag"] {
+  grid-area: 1 / 1;
+  justify-self: start;
+  max-inline-size: calc(50% - var(--lz-space) * 2);
+  margin: var(--lz-space);
+  padding: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.625);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-size: 0.75rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+[data-element="compare-slider"] [data-side="after"] [data-part="tag"] {
+  justify-self: end;
+}
+
+/* The seam: a paper line with an ink keyline on both sides, at the place of the slider. */
+[data-element="compare-slider"] [data-part="seam"] {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: var(--at);
+  inline-size: max(2px, calc(var(--lz-border-w) * 2));
+  translate: -50% 0;
+  background-color: var(--lz-paper);
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-ink);
+  pointer-events: none;
+}
+[data-element="compare-slider"]:dir(rtl) [data-part="seam"] {
+  translate: 50% 0;
+}
+/* The grip: an upright plate with two notches, standing on the middle of the seam. */
+[data-element="compare-slider"] [data-part="grip"] {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  box-sizing: border-box;
+  inline-size: var(--grip-w);
+  block-size: var(--grip-h);
+  translate: -50% -50%;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  background-image: linear-gradient(var(--lz-ink), var(--lz-ink)), linear-gradient(var(--lz-ink), var(--lz-ink));
+  background-repeat: no-repeat;
+  background-size: max(2px, var(--lz-border-w)) 38%;
+  background-position: calc(50% - 0.25rem) 50%, calc(50% + 0.25rem) 50%;
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-ink), var(--lz-elev-1);
+  transition:
+    scale var(--lz-dur-1) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="compare-slider"]:dir(rtl) [data-part="grip"] {
+  translate: 50% -50%;
+}
+
+/* The slider: a native range over the whole stage that paints nothing; its thumb is as wide as the grip, so a
+   press anywhere puts the seam under the pointer. */
+[data-element="compare-slider"] [data-part="input"] {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: ew-resize;
+  appearance: none;
+  outline: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="compare-slider"] [data-part="input"]::-webkit-slider-runnable-track {
+  block-size: 100%;
+  background: transparent;
+}
+[data-element="compare-slider"] [data-part="input"]::-moz-range-track {
+  block-size: 100%;
+  background: transparent;
+}
+[data-element="compare-slider"] [data-part="input"]::-webkit-slider-thumb {
+  inline-size: var(--grip-w);
+  block-size: 100%;
+  border: 0;
+  background: transparent;
+  appearance: none;
+}
+[data-element="compare-slider"] [data-part="input"]::-moz-range-thumb {
+  inline-size: var(--grip-w);
+  block-size: 100%;
+  border: 0;
+  background: transparent;
+}
+
+/* Hover: the plate stands taller. Pressed: a full step past it, the plate in the action color and wider. Focus: a
+   ring in the action color around the plate. */
+[data-element="compare-slider"]:has([data-part="input"]:hover) [data-part="grip"] {
+  scale: 1 1.12;
+}
+[data-element="compare-slider"]:has([data-part="input"]:active) [data-part="grip"] {
+  scale: 1.2 1.2;
+  background-color: var(--lz-action);
+  background-image: linear-gradient(var(--lz-action-ink), var(--lz-action-ink)), linear-gradient(var(--lz-action-ink), var(--lz-action-ink));
+}
+[data-element="compare-slider"]:has([data-part="input"]:focus-visible) [data-part="grip"] {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) + var(--lz-border-w));
+}
+
+/* The caption: the slider's name under the stage. */
+[data-element="compare-slider"] [data-part="caption"] {
+  margin: 0;
+}
+[data-element="compare-slider"] [data-part="label"] {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+/* With no script: the two pictures side by side, each whole, and no seam or slider. */
+[data-element="compare-slider"]:not([data-lz-ready]) [data-part="stage"] {
+  grid-template-columns: 1fr 1fr;
+  gap: max(2px, calc(var(--lz-border-w) * 2));
+  background-color: var(--lz-paper);
+}
+[data-element="compare-slider"]:not([data-lz-ready]) [data-part="pane"] {
+  grid-area: auto;
+}
+[data-element="compare-slider"]:not([data-lz-ready]) [data-side="after"] {
+  clip-path: none;
+}
+/* Each tag has its whole pane, so its words break only between words. */
+[data-element="compare-slider"]:not([data-lz-ready]) [data-part="tag"] {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - var(--lz-space) * 2);
+  overflow-wrap: break-word;
+}
+[data-element="compare-slider"]:not([data-lz-ready]) :is([data-part="seam"], [data-part="input"]) {
+  display: none;
+}
+
+/* High contrast: the seam and the plate in the system colors. */
+@media (forced-colors: active) {
+  [data-element="compare-slider"] :is([data-part="seam"], [data-part="grip"]) {
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the stage is clipped to the bevel; the plate and the tags are squared
+   (a clip would cut the plate's keyline and focus ring). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="compare-slider"] [data-part="stage"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="compare-slider"] :is([data-part="grip"], [data-part="tag"]) {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the plate changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="compare-slider"] [data-part="grip"] {
+    transition: none !important;
+  }
+}
+
+/* Device frame. A screen shown flat, facing the reader: never tilted, turned or put in perspective, in any form (a
+   product shown in 3D is a cliche the kit does not pick). The device carries the second elevation of the look where
+   the look has one, and always the line of the look as a keyline drawn inside its edge, so on flat looks it still
+   stands clear of what lies under it. Corners come from the shape axis, so a straight look shows a straight window
+   and a soft look a soft device; a phone body is rounded on every look (the shape axis sets how round, from a floor of
+   two spaces), since a square phone reads as no phone.
+   Forms: browser (a window: a slim bar of the second surface step with three neutral marks, never traffic-light
+   colors, and an address field in the numerals of the look, above the screen); phone (a body of the ink color with even
+   bezels, a speaker slot in the top bezel, and the screen inset by the bezel with the matching inner radius and a
+   keyline of the paper inside its edge, so the screen's edge reads on a pale body in the dark theme); minimal
+   (the screen alone on a thin mat of the second surface step). The screen's picture is cropped from its top. */
+[data-element="device-frame"] {
+  container: device-frame / inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 52rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* The keyline, over everything inside the device, so no part and no clip hides it. */
+[data-element="device-frame"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+[data-element="device-frame"] [data-part="screen"] {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--lz-surface-2);
+}
+/* The wide screen of the browser and minimal forms is 16:10. */
+[data-element="device-frame"]:is([data-form="browser"], [data-form="minimal"]) [data-part="screen"] {
+  aspect-ratio: 16 / 10;
+}
+[data-element="device-frame"] [data-part="screen"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* browser: the bar. The address stays real text (not hidden from assistive technology): it names the page shown. */
+[data-element="device-frame"] [data-part="bar"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 1.5);
+  min-inline-size: 0;
+  padding: calc(var(--lz-space) * 0.625) calc(var(--lz-space) * 1);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  background-color: var(--lz-surface-2);
+}
+[data-element="device-frame"] [data-part="marks"] {
+  display: flex;
+  flex: none;
+  gap: calc(var(--lz-space) * 0.5);
+}
+[data-element="device-frame"] [data-part="mark"] {
+  inline-size: calc(var(--lz-space) * 0.75);
+  aspect-ratio: 1;
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: color-mix(in oklab, var(--lz-ink) 30%, var(--lz-surface-2));
+}
+[data-element="device-frame"] [data-part="address"] {
+  flex: 0 1 28rem;
+  min-inline-size: 0;
+  padding: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.875);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+/* A narrow window: the marks leave and the bar and the address take less room at their sides, so the address keeps
+   one line. It is never cut with an ellipsis (text spaced wider for reading would lose its end); an address longer
+   than the bar breaks onto a second line, at any character, only when the line is full. */
+@container device-frame (inline-size < 24rem) {
+  [data-element="device-frame"] [data-part="bar"] {
+    padding-inline: calc(var(--lz-space) * 0.5);
+  }
+  [data-element="device-frame"] [data-part="marks"] {
+    display: none;
+  }
+  [data-element="device-frame"] [data-part="address"] {
+    flex: 1 1 auto;
+    padding-inline: calc(var(--lz-space) * 0.5);
+  }
+}
+
+/* phone: the body is the bezel; the screen's radius is the body's less the bezel. */
+[data-element="device-frame"][data-form="phone"] {
+  --device-bezel: calc(var(--lz-space) * 0.75);
+  max-inline-size: 18rem;
+  border-radius: max(calc(var(--lz-radius-l) * 1.75), calc(var(--lz-space) * 2), var(--lz-cut));
+  padding: calc(var(--device-bezel) * 2.5) var(--device-bezel) calc(var(--device-bezel) * 2.5);
+  background-color: color-mix(in oklab, var(--lz-ink) 92%, var(--lz-paper));
+}
+[data-element="device-frame"][data-form="phone"] [data-part="speaker"] {
+  position: absolute;
+  inset-block-start: calc(var(--device-bezel) * 1.0625);
+  inset-inline-start: 50%;
+  inline-size: calc(var(--lz-space) * 4);
+  block-size: calc(var(--lz-space) * 0.375);
+  translate: -50% 0;
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  background-color: color-mix(in oklab, var(--lz-paper) 30%, var(--lz-ink));
+}
+[data-element="device-frame"][data-form="phone"] [data-part="screen"] {
+  aspect-ratio: 390 / 844;
+  border-radius: max(calc(var(--lz-radius-l) * 1.75 - var(--lz-space) * 0.75), calc(var(--lz-space) * 1.25), var(--lz-cut), 0rem);
+  corner-shape: var(--lz-corner);
+}
+[data-element="device-frame"][data-form="phone"] [data-part="screen"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-paper);
+  pointer-events: none;
+}
+
+/* minimal: the screen on a thin mat. */
+[data-element="device-frame"][data-form="minimal"] {
+  padding: calc(var(--lz-space) * 0.5);
+  background-color: var(--lz-surface-2);
+}
+[data-element="device-frame"][data-form="minimal"] [data-part="screen"] {
+  border-radius: max(calc(var(--lz-radius-l) - var(--lz-space) * 0.5), var(--lz-cut), 0rem);
+  corner-shape: var(--lz-corner);
+  box-shadow: 0 0 0 var(--lz-border-w) var(--lz-line);
+}
+
+/* The cut shape where corner-shape is missing: the device and its screen are clipped to the bevel. The keyline is
+   drawn inside the clip, and across each cut corner a line of the same weight closes the edge. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="device-frame"],
+    [data-element="device-frame"]::after,
+    [data-element="device-frame"]:is([data-form="phone"], [data-form="minimal"]) [data-part="screen"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="device-frame"]::after {
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 100% / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 100% / var(--lz-cut) var(--lz-cut) no-repeat;
+    }
+  }
+}
+
+/* Image frame. A print mounted on the page: the picture is cropped into a set ratio (data-ratio: 16:9, 3:2, 4:3, 1:1
+   or 4:5; 3:2 when the value is missing or unknown) over the second surface step, so a picture still on its way never
+   leaves a hole in the page, and it carries an inner keyline in the line of the look, so a pale picture keeps its
+   edge on pale paper. The corners are the large radius with the corner shape of the look. Which part of the picture
+   the crop keeps is --image-frame-focus (an object-position, the middle by default), set on the root by the page.
+   Forms: ratios (the picture alone); caption (a caption under the picture in the text face, hung from a short tick of
+   the action color at the picture's start edge, with the credit in the label voice of the look); reveal (the caption
+   form, uncovered from its lower edge when the reader reaches it, the picture settling from a slight enlargement and
+   the caption following one stagger step later). Only a frame below the first view is ever covered, and only once its
+   script is watching it (data-state="waiting", then "shown"); with no script, at the top of the page, in print and
+   at rest the picture is whole. Reduced motion makes the reveal a short fade; the still axis leaves it out. */
+[data-element="image-frame"] {
+  --image-frame-ratio: 3 / 2;
+  --image-frame-focus: 50% 50%;
+  display: grid;
+  row-gap: calc(var(--lz-space) * 1.25);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 44rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* ratios: the picture alone, nothing under it. */
+[data-element="image-frame"][data-form="ratios"] {
+  row-gap: 0;
+}
+[data-element="image-frame"][data-ratio="16:9"] {
+  --image-frame-ratio: 16 / 9;
+}
+[data-element="image-frame"][data-ratio="4:3"] {
+  --image-frame-ratio: 4 / 3;
+}
+[data-element="image-frame"][data-ratio="1:1"] {
+  --image-frame-ratio: 1 / 1;
+}
+[data-element="image-frame"][data-ratio="4:5"] {
+  --image-frame-ratio: 4 / 5;
+}
+
+[data-element="image-frame"] > [data-part="picture"] {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--image-frame-ratio);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+[data-element="image-frame"] > [data-part="picture"] > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--image-frame-focus);
+}
+/* The keyline: inside the frame, over the picture, so no clip can hide it. */
+[data-element="image-frame"] > [data-part="picture"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+
+/* The caption: the tick hangs from the picture's start edge, then the text, then the credit. */
+[data-element="image-frame"] > [data-part="caption"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.375);
+  max-inline-size: var(--lz-measure);
+  padding-inline-start: calc(var(--lz-space) * 1.5);
+  position: relative;
+  font-size: 0.9375rem;
+}
+[data-element="image-frame"] > [data-part="caption"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--lz-space) * -1.25);
+  inset-inline-start: 0;
+  inline-size: calc(var(--lz-border-w) * 2);
+  block-size: calc(var(--lz-space) * 1.25 + 0.75lh);
+  background-color: var(--lz-action);
+}
+[data-element="image-frame"] [data-part="text"] {
+  color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+  text-wrap: pretty;
+}
+[data-element="image-frame"] [data-part="credit"] {
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  font-size: 0.8125rem;
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+/* reveal: waiting below the view, the picture file is covered from the top down to its lower edge and slightly
+   enlarged inside its frame (the frame, its ground and its keyline stay, so the room is held), and the caption is
+   out; shown, the cover lifts and the picture settles, the caption one stagger step later. */
+[data-element="image-frame"][data-form="reveal"] > [data-part="picture"] > img {
+  clip-path: inset(0 0 0 0);
+}
+/* Only the way in moves: taking the waiting state below the view is instant. */
+[data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="picture"] > img {
+  transition:
+    clip-path var(--lz-dur-3) var(--lz-ease-out),
+    scale var(--lz-dur-3) var(--lz-ease-out);
+}
+[data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="caption"] {
+  transition: opacity var(--lz-dur-3) var(--lz-ease-out) var(--lz-stagger);
+}
+[data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="picture"] > img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.06;
+}
+[data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="caption"] {
+  opacity: 0;
+}
+
+/* The cut shape where corner-shape is missing: the picture's corners are clipped to the bevel, the keyline with them
+   (it is drawn inside the clip, so it follows the cut edge). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="image-frame"] > [data-part="picture"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="image-frame"] > [data-part="picture"]::after {
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 100% / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 100% / var(--lz-cut) var(--lz-cut) no-repeat;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+    }
+  }
+}
+
+/* Reduced motion: no cover and no enlargement; a frame waiting below the view is only faded out, and comes in with a
+   short fade. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="picture"] > img {
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="image-frame"][data-form="reveal"][data-state="shown"] > [data-part="caption"] {
+    transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="image-frame"][data-form="reveal"][data-state="waiting"] > [data-part="picture"] > img {
+    clip-path: inset(0 0 0 0);
+    scale: none;
+    opacity: 0;
+  }
+}
+
+/* In print every frame is whole, whatever the script left. */
+@media print {
+  [data-element="image-frame"][data-form="reveal"] > [data-part="caption"],
+  [data-element="image-frame"][data-form="reveal"] > [data-part="picture"] > img {
+    clip-path: none !important;
+    opacity: 1 !important;
+    scale: none !important;
+  }
+}
+
+/* Logo tile. A partner's or customer's logo printed in the ink of the look: the logo file (the --logo custom
+   property on the root, set in its style attribute) is a mask over the ink, so any logo with a transparent ground
+   follows light and dark and the look instead of bringing its own colors into the page. The tile is a quiet surface
+   step with registration ticks in its four corners, the marks of a print proof, in place of a border, so a row of
+   tiles reads as a proof sheet and not a grid of cards. The tile is an image named by the company. Sizes s, m, l
+   follow the control height. */
+[data-element="logo-tile"] {
+  --lt-h: calc(var(--lz-control-h) * 2);
+  --tick: calc(var(--lz-space) * 0.75);
+  --tick-w: max(1px, var(--lz-border-w));
+  --tick-in: calc(var(--lz-space) * 0.5);
+  --tick-ink: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+  /* Holds the visually hidden name, so it stays inside any clipping or scrolling parent. */
+  position: relative;
+  display: inline-grid;
+  box-sizing: border-box;
+  inline-size: calc(var(--lt-h) * 2.25);
+  max-inline-size: 100%;
+  block-size: var(--lt-h);
+  padding: calc(var(--lt-h) * 0.27) calc(var(--lt-h) * 0.3);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  background-image:
+    linear-gradient(var(--tick-ink), var(--tick-ink)), linear-gradient(var(--tick-ink), var(--tick-ink)),
+    linear-gradient(var(--tick-ink), var(--tick-ink)), linear-gradient(var(--tick-ink), var(--tick-ink)),
+    linear-gradient(var(--tick-ink), var(--tick-ink)), linear-gradient(var(--tick-ink), var(--tick-ink)),
+    linear-gradient(var(--tick-ink), var(--tick-ink)), linear-gradient(var(--tick-ink), var(--tick-ink));
+  background-repeat: no-repeat;
+  background-size:
+    var(--tick) var(--tick-w), var(--tick-w) var(--tick),
+    var(--tick) var(--tick-w), var(--tick-w) var(--tick),
+    var(--tick) var(--tick-w), var(--tick-w) var(--tick),
+    var(--tick) var(--tick-w), var(--tick-w) var(--tick);
+  background-position:
+    left var(--tick-in) top var(--tick-in), left var(--tick-in) top var(--tick-in),
+    right var(--tick-in) top var(--tick-in), right var(--tick-in) top var(--tick-in),
+    left var(--tick-in) bottom var(--tick-in), left var(--tick-in) bottom var(--tick-in),
+    right var(--tick-in) bottom var(--tick-in), right var(--tick-in) bottom var(--tick-in);
+  color: var(--lz-ink);
+}
+[data-element="logo-tile"][data-size="s"] {
+  --lt-h: calc(var(--lz-control-h) * 1.5);
+  --tick: calc(var(--lz-space) * 0.5);
+  --tick-in: calc(var(--lz-space) * 0.375);
+}
+[data-element="logo-tile"][data-size="l"] {
+  --lt-h: calc(var(--lz-control-h) * 2.75);
+}
+[data-element="logo-tile"][data-form="mark"] > [data-part="logo"] {
+  display: block;
+  min-inline-size: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+/* The name, printed for search, copy and reader views, but not drawn (the logo shows it). */
+[data-element="logo-tile"] > [data-part="name"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* High contrast: the mask paints in the system text color. */
+@media (forced-colors: active) {
+  [data-element="logo-tile"] > [data-part="logo"] {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the tile is clipped to the bevel; the ticks sit inside it. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="logo-tile"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Marquee. A band that runs, between two rules of the look's line, with its edges cut clean (never faded). The
+   motion runtime's marquee builds the loop inside the belt and puts its pause control at the start of the band
+   (WCAG 2.2.2): a soft button with the mark of what a press does and its word. The loop pauses while the pointer is
+   over the band or focus is inside it; under reduced motion or the still axis it starts paused and the items wrap in
+   rows, so all of it reads standing still. With no script the items wrap the same way. Forms: logos (the kit's logo
+   tiles, small, printed in the ink of the look) and text (short lines in the display face, a small mark in the action
+   color after each). marquee.js says on the root whether the band plays (data-state). */
+[data-element="marquee"] {
+  --seam: calc(var(--lz-space) * 3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--lz-space) * 0.75);
+  box-sizing: border-box;
+  inline-size: 100%;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+[data-element="marquee"] [data-part="title"] {
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The band: two rules, the control, then the running view. */
+[data-element="marquee"] [data-part="belt"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 1.5);
+  min-inline-size: 0;
+  padding-block: var(--lz-space);
+  border-block: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="marquee"] [data-part="items"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lz-space) var(--seam);
+  margin: 0;
+  padding: 0;
+  padding-inline-end: calc(var(--seam) - var(--lz-space));
+  list-style: none;
+}
+[data-element="marquee"] [data-part="item"] {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The running view starts after a rule of its own, so a cut item reads as passing behind it. It scrolls sideways
+   (with no bar) instead of only clipping, so an item past its edge can be reached by hand too, not only by waiting. */
+[data-element="marquee"] .lz-marquee-view {
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+[data-element="marquee"] .lz-marquee-view::-webkit-scrollbar {
+  display: none;
+}
+
+/* The pause control the runtime adds. */
+[data-element="marquee"] .lz-marquee-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.5);
+  box-sizing: border-box;
+  min-block-size: max(1.75rem, calc(var(--lz-control-h) * 0.8));
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0 calc(var(--lz-space) * 0.875);
+  border: var(--lz-border-w) solid transparent;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The mark: two bars while it plays (a press pauses), a triangle while it is paused (a press plays). */
+[data-element="marquee"] .lz-marquee-toggle::before {
+  content: "";
+  flex: none;
+  inline-size: 0.625rem;
+  block-size: 0.75rem;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 34% 100%;
+  background-position: 0 0, 100% 0;
+}
+[data-element="marquee"][data-state="paused"] .lz-marquee-toggle::before {
+  background-color: currentColor;
+  background-image: none;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+[data-element="marquee"]:dir(rtl) .lz-marquee-toggle::before {
+  scale: -1 1;
+}
+[data-element="marquee"] .lz-marquee-toggle:hover {
+  background-color: var(--lz-surface-3);
+}
+[data-element="marquee"] .lz-marquee-toggle:active {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 10%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="marquee"] .lz-marquee-toggle:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* text: short lines in the display face, a small square mark in the action color after each. */
+[data-element="marquee"][data-form="text"] [data-part="item"] {
+  gap: var(--seam);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.3;
+}
+[data-element="marquee"][data-form="text"] [data-part="item"]::after {
+  content: "";
+  flex: none;
+  inline-size: 0.3em;
+  block-size: 0.3em;
+  background-color: var(--lz-action);
+  rotate: 45deg;
+}
+[data-element="marquee"][data-form="text"] [data-part="items"] {
+  gap: var(--lz-space) var(--seam);
+}
+
+/* logos: the tiles sit close, their own ground marks each one. */
+[data-element="marquee"][data-form="logos"] [data-part="items"] {
+  --seam: calc(var(--lz-space) * 1.5);
+}
+/* Narrow: the control stands above the band, so the band keeps the whole width. */
+@media (max-width: 30rem) {
+  [data-element="marquee"] [data-part="belt"] {
+    display: grid;
+    justify-items: start;
+  }
+  [data-element="marquee"] .lz-marquee-view {
+    justify-self: stretch;
+    border-inline-start: 0;
+  }
+}
+
+/* High contrast: the control keeps an edge. */
+@media (forced-colors: active) {
+  [data-element="marquee"] .lz-marquee-toggle {
+    border-color: ButtonText;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the control is clipped to the bevel and its focus ring drawn inside. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="marquee"] .lz-marquee-toggle {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="marquee"] .lz-marquee-toggle:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: currentColor;
+    }
+  }
+}
+
+/* Reduced motion: the band starts paused (the runtime) and the control changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="marquee"] .lz-marquee-toggle {
+    transition: none !important;
+  }
+}
+
+/* Video frame. A poster and an honest play control. The film sits on a 16:9 stage with the large radius and the
+   corner shape of the look; the poster fills it. The play control is a plate at the lower start corner of the poster
+   (never a large disc in the middle): a disc of the action color holding the triangle, then the words that say what
+   plays and the length in the numerals of the look, so the control's name says what it starts and how long it runs.
+   The whole poster is the control's target, and keyboard focus rings the whole poster in the action color. Hover
+   lifts the plate and grows the disc a little along the spring curve; a press lowers the plate by the border weight
+   and steps its ground again.
+   It never plays by itself and never plays sound by itself: there is no autoplay, the film loads nothing until it is
+   asked to play, and it plays only when a person presses play. With no script the browser's own controls show and
+   work, and the plate stays hidden; the script shows the plate in place of the native controls on the poster
+   (data-state="poster"), and on play hands over to the native controls, where the captions track can be turned on
+   (data-state="playing"). The caption under the stage names the film, and the video takes its name from it.
+   Under a narrow frame the plate shows the disc alone; its words stay in the button's name, only out of sight.
+   Reduced motion: the plate's lift, press and disc change show at once. */
+[data-element="video-frame"] {
+  container: video-frame / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "caption";
+  row-gap: calc(var(--lz-space) * 0.875);
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 48rem;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+[data-element="video-frame"] > [data-part="stage"] {
+  grid-area: stage;
+  align-self: start;
+  position: relative;
+  overflow: hidden;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+/* poster: the film is 16:9. */
+[data-element="video-frame"][data-form="poster"] > [data-part="stage"] {
+  aspect-ratio: 16 / 9;
+}
+[data-element="video-frame"] [data-part="video"] {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  background-color: transparent;
+}
+/* The keyline over the film, inside the stage, so a pale poster keeps its edge. */
+[data-element="video-frame"] > [data-part="stage"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+  pointer-events: none;
+}
+[data-element="video-frame"][data-state="playing"] > [data-part="stage"]::after {
+  content: none;
+}
+
+/* The control shares the stage's cell and covers the poster; the plate sits at its lower start corner. A plate taller
+   than a narrow poster (long words) grows the cell downward, so no word is ever cut. */
+[data-element="video-frame"] > [data-part="play"] {
+  grid-area: stage;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  min-block-size: 100%;
+  align-content: end;
+  justify-items: start;
+  margin: 0;
+  padding: clamp(var(--lz-space), 3%, calc(var(--lz-space) * 2));
+  border: 0;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background: none;
+  color: var(--lz-ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="video-frame"] [data-part="play"][hidden] {
+  display: none;
+}
+/* Positioned, so the words it hides under a narrow frame hang on it. */
+[data-element="video-frame"] [data-part="plate"] {
+  --plate-ground: var(--lz-paper);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.75);
+  min-block-size: var(--lz-control-h);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-block: calc(var(--lz-space) * 0.375);
+  padding-inline: calc(var(--lz-space) * 0.375) calc(var(--lz-space) * 1.25);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--plate-ground);
+  box-shadow: var(--lz-elev-1);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  text-align: start;
+  overflow-wrap: break-word;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="video-frame"] [data-part="disc"] {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: calc(var(--lz-control-h) - var(--lz-space) * 0.75);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  transition: scale var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="video-frame"] [data-part="disc"] svg {
+  inline-size: 45%;
+  block-size: 45%;
+  fill: currentColor;
+  translate: 6% 0;
+}
+[data-element="video-frame"] [data-part="length"] {
+  padding-inline-start: calc(var(--lz-space) * 0.75);
+  border-inline-start: var(--lz-border-w) solid var(--lz-line);
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--plate-ground));
+  font-weight: var(--lz-weight-text);
+  font-variant-numeric: var(--lz-numerals);
+  white-space: nowrap;
+}
+[data-element="video-frame"] [data-part="label"] {
+  min-inline-size: 0;
+}
+/* A narrow frame: the disc alone on a round plate; the words leave the view but stay the button's name. */
+@container video-frame (inline-size < 24rem) {
+  [data-element="video-frame"] [data-part="plate"] {
+    gap: 0;
+    padding-inline: calc(var(--lz-space) * 0.375);
+  }
+  [data-element="video-frame"] [data-part="plate"] > :is([data-part="label"], [data-part="length"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+[data-element="video-frame"] [data-part="play"]:hover [data-part="plate"] {
+  --plate-ground: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+  translate: 0 calc(var(--lz-border-w) * -2);
+}
+[data-element="video-frame"] [data-part="play"]:hover [data-part="disc"] {
+  scale: 1.08;
+}
+[data-element="video-frame"] [data-part="play"]:active [data-part="plate"] {
+  --plate-ground: var(--lz-surface-3);
+  box-shadow: none;
+  translate: 0 var(--lz-border-w);
+}
+[data-element="video-frame"] [data-part="play"]:active [data-part="disc"] {
+  scale: 0.94;
+}
+[data-element="video-frame"] [data-part="play"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+}
+[data-element="video-frame"] [data-part="play"]:focus-visible [data-part="plate"] {
+  border-color: var(--lz-action);
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* A film that cannot load: its download link under the caption, so the frame is never a dead player. */
+[data-element="video-frame"] > [data-part="fallback"] {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+[data-element="video-frame"] > [data-part="fallback"] a {
+  color: var(--lz-action);
+}
+[data-element="video-frame"] > [data-part="caption"] {
+  grid-area: caption;
+  max-inline-size: var(--lz-measure);
+  color: color-mix(in oklab, var(--lz-ink) 86%, var(--lz-paper));
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+/* The cut shape where corner-shape is missing: the stage is clipped to the bevel, its keyline drawn inside the clip
+   with a line of the same weight across each cut corner; the small plate is squared instead, so its edge and its
+   focus ring are never cut away. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="video-frame"] > [data-part="stage"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+    [data-element="video-frame"] > [data-part="stage"]::after {
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 0 / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 0 100% / var(--lz-cut) var(--lz-cut) no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--lz-line) 0 calc(50% + var(--lz-border-w)), transparent 0) 100% 100% / var(--lz-cut) var(--lz-cut) no-repeat;
+    }
+    [data-element="video-frame"] [data-part="plate"] {
+      border-radius: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-element="video-frame"] [data-part="plate"],
+  [data-element="video-frame"] [data-part="disc"] {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+<main class="fixture-family">
+<h1 class="fixture-title">Media</h1>
+<section data-element="carousel" data-form="slides" aria-roledescription="carousel" aria-label="Bikes we built this season" data-counter="{n} of {total}"><div data-part="track" id="season-builds" tabindex="0"><div data-part="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img data-part="picture" src="img/build-commuter.svg" alt="A blue steel commuter bike against a workshop wall, a pannier on its rear rack" width="1200" height="800" decoding="async"><p data-part="title">The commuter, rebuilt</p><p data-part="text">A 1990s steel frame with new wheels, hub gears and a rack that takes two panniers.</p></div><div data-part="slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img data-part="picture" src="img/build-touring.svg" alt="An ochre touring bike on a sandy path by the sea, with bags at the front and back" width="1200" height="800" decoding="async"><p data-part="title">Ready for the coast road</p><p data-part="text">Wide tyres and low gears for a two-week tour with everything carried on the bike.</p></div><div data-part="slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img data-part="picture" src="img/build-kids.svg" alt="Two small bikes for children, one red and one yellow, leaning under a shelf" width="1200" height="800" decoding="async"><p data-part="title">Two bikes for the school run</p><p data-part="text">Brakes sized for small hands and gears set low enough for the hill by the school.</p></div><div data-part="slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img data-part="picture" src="img/build-cargo.svg" alt="A green cargo bike with a long wooden box in front of the rider" width="1200" height="800" decoding="async"><p data-part="title">A cargo bike for the bakery</p><p data-part="text">Hydraulic brakes and a stand that holds 80 kg of bread steady at the kerb.</p></div></div><div data-part="controls" hidden><p data-part="counter" aria-atomic="true"></p><span data-part="rail" aria-hidden="true"></span><span data-part="steps"><button type="button" data-element="icon-button" data-form="soft" data-size="m" data-part="previous" aria-label="Previous bike" aria-controls="season-builds"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" data-element="icon-button" data-form="soft" data-size="m" data-part="next" aria-label="Next bike" aria-controls="season-builds"><svg data-part="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button></span></div></section>
+<figure data-element="compare-slider" data-form="before-after" data-format="{before}% before, {after}% after" style="--compare: 50"><div data-part="stage"><div data-part="pane" data-side="before"><img data-part="picture" src="img/respray-before.svg" alt="The steel frame before the respray, its grey paint scratched and spotted with rust" width="1200" height="900" decoding="async"><span data-part="tag">Before</span></div><div data-part="pane" data-side="after"><img data-part="picture" src="img/respray-after.svg" alt="The same frame after the respray, in a deep racing green with a clear gloss" width="1200" height="900" decoding="async"><span data-part="tag">After</span></div><span data-part="seam" aria-hidden="true"><span data-part="grip"></span></span><input data-part="input" id="respray-compare" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50% before, 50% after"></div><figcaption data-part="caption"><label data-part="label" for="respray-compare">The frame before and after the respray</label></figcaption></figure>
+<figure data-element="device-frame" data-form="browser"><div data-part="bar"><span data-part="marks" aria-hidden="true"><span data-part="mark"></span><span data-part="mark"></span><span data-part="mark"></span></span><span data-part="address">northgate-bikes.example/book</span></div><div data-part="screen"><img src="img/booking-screen.svg" alt="The booking page of the workshop: a heading, a calendar with two free slots marked and a Book a repair button" width="1440" height="900" loading="lazy" decoding="async"></div></figure>
+<figure data-element="image-frame" data-form="ratios" data-ratio="3:2"><div data-part="picture"><img src="img/frame-doorway.svg" alt="The side door of the workshop at dusk, open onto the bench, with two bikes hanging on hooks inside" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+<section data-element="marquee" data-form="logos" aria-labelledby="parts-makers"><p data-part="title" id="parts-makers">Parts we fit every week</p><div data-part="belt" data-lz-pause="Pause" data-lz-play="Play"><ul data-part="items" role="list"><li data-part="item"><span data-element="logo-tile" data-form="mark" data-size="s" role="img" aria-label="Talve" style="--logo: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='48' viewBox='0 0 165 48'%3E%3Ccircle cx='14' cy='24' r='11' fill='none' stroke='black' stroke-width='6'/%3E%3Cpolygon points='40,10 60,10 60,16 40,16'/%3E%3Cpolygon points='47,16 53,16 53,38 47,38'/%3E%3Cpolygon points='65,38 74,10 80,10 89,38 83,38 77,19 71,38'/%3E%3Cpolygon points='72,27 82,27 82,32 72,32'/%3E%3Cpolygon points='94,10 100,10 100,38 94,38'/%3E%3Cpolygon points='100,32 112,32 112,38 100,38'/%3E%3Cpolygon points='117,10 123,10 129,30 135,10 141,10 132,38 126,38'/%3E%3Cpolygon points='146,10 152,10 152,38 146,38'/%3E%3Cpolygon points='152,10 163,10 163,16 152,16'/%3E%3Cpolygon points='152,21 161,21 161,27 152,27'/%3E%3Cpolygon points='152,32 163,32 163,38 152,38'/%3E%3C/svg%3E&quot;)"><span data-part="logo"></span><span data-part="name">Talve</span></span></li><li data-part="item"><span data-element="logo-tile" data-form="mark" data-size="s" role="img" aria-label="Zenta" style="--logo: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='48' viewBox='0 0 165 48'%3E%3Cpath d='M14 8 L28 24 L14 40 L0 24 Z'/%3E%3Cpolygon points='40,10 60,10 60,16 40,16'/%3E%3Cpolygon points='40,32 60,32 60,38 40,38'/%3E%3Cpolygon points='54,16 60,16 46,32 40,32'/%3E%3Cpolygon points='65,10 71,10 71,38 65,38'/%3E%3Cpolygon points='71,10 82,10 82,16 71,16'/%3E%3Cpolygon points='71,21 80,21 80,27 71,27'/%3E%3Cpolygon points='71,32 82,32 82,38 71,38'/%3E%3Cpolygon points='87,10 93,10 93,38 87,38'/%3E%3Cpolygon points='103,10 109,10 109,38 103,38'/%3E%3Cpolygon points='87,10 93,10 109,38 103,38'/%3E%3Cpolygon points='114,10 134,10 134,16 114,16'/%3E%3Cpolygon points='121,16 127,16 127,38 121,38'/%3E%3Cpolygon points='139,38 148,10 154,10 163,38 157,38 151,19 145,38'/%3E%3Cpolygon points='146,27 156,27 156,32 146,32'/%3E%3C/svg%3E&quot;)"><span data-part="logo"></span><span data-part="name">Zenta</span></span></li><li data-part="item"><span data-element="logo-tile" data-form="mark" data-size="s" role="img" aria-label="Kiln" style="--logo: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='48' viewBox='0 0 126 48'%3E%3Cpath d='M14 8 L28 38 L0 38 Z'/%3E%3Cpolygon points='40,10 46,10 46,38 40,38'/%3E%3Cpolygon points='46,21 56,10 63,10 50,25'/%3E%3Cpolygon points='49,22 63,38 56,38 46,27'/%3E%3Cpolygon points='68,10 74,10 74,38 68,38'/%3E%3Cpolygon points='79,10 85,10 85,38 79,38'/%3E%3Cpolygon points='85,32 97,32 97,38 85,38'/%3E%3Cpolygon points='102,10 108,10 108,38 102,38'/%3E%3Cpolygon points='118,10 124,10 124,38 118,38'/%3E%3Cpolygon points='102,10 108,10 124,38 118,38'/%3E%3C/svg%3E&quot;)"><span data-part="logo"></span><span data-part="name">Kiln</span></span></li><li data-part="item"><span data-element="logo-tile" data-form="mark" data-size="s" role="img" aria-label="Hewn" style="--logo: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='48' viewBox='0 0 150 48'%3E%3Cpath d='M0 12h28v7H0zM0 25h28v7H0z'/%3E%3Cpolygon points='40,10 46,10 46,38 40,38'/%3E%3Cpolygon points='56,10 62,10 62,38 56,38'/%3E%3Cpolygon points='46,21 56,21 56,27 46,27'/%3E%3Cpolygon points='67,10 73,10 73,38 67,38'/%3E%3Cpolygon points='73,10 84,10 84,16 73,16'/%3E%3Cpolygon points='73,21 82,21 82,27 73,27'/%3E%3Cpolygon points='73,32 84,32 84,38 73,38'/%3E%3Cpolygon points='89,10 95,10 99,28 103,14 107,14 111,28 115,10 121,10 114,38 108,38 105,25 102,38 96,38'/%3E%3Cpolygon points='126,10 132,10 132,38 126,38'/%3E%3Cpolygon points='142,10 148,10 148,38 142,38'/%3E%3Cpolygon points='126,10 132,10 148,38 142,38'/%3E%3C/svg%3E&quot;)"><span data-part="logo"></span><span data-part="name">Hewn</span></span></li><li data-part="item"><span data-element="logo-tile" data-form="mark" data-size="s" role="img" aria-label="Vaxt" style="--logo: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='147' height='48' viewBox='0 0 147 48'%3E%3Cpath d='M14 6 L26 20 L14 42 L2 20 Z M14 14 L19 20 L14 30 L9 20 Z' fill-rule='evenodd'/%3E%3Cpolygon points='40,10 46,10 52,30 58,10 64,10 55,38 49,38'/%3E%3Cpolygon points='69,38 78,10 84,10 93,38 87,38 81,19 75,38'/%3E%3Cpolygon points='76,27 86,27 86,32 76,32'/%3E%3Cpolygon points='98,10 104,10 120,38 114,38'/%3E%3Cpolygon points='114,10 120,10 104,38 98,38'/%3E%3Cpolygon points='125,10 145,10 145,16 125,16'/%3E%3Cpolygon points='132,16 138,16 138,38 132,38'/%3E%3C/svg%3E&quot;)"><span data-part="logo"></span><span data-part="name">Vaxt</span></span></li></ul></div></section>
+<figure data-element="video-frame" data-form="poster"><div data-part="stage"><video data-part="video" controls preload="none" playsinline poster="img/tour-poster.svg" width="1280" height="720" aria-labelledby="workshop-tour"><source src="img/workshop-tour.webm" type="video/webm"><track kind="captions" src="img/workshop-tour.en.vtt" srclang="en" label="English"><a href="img/workshop-tour.webm">Download the workshop tour (WebM, 1 minute 42 seconds)</a></video></div><button type="button" data-part="play" hidden><span data-part="plate"><span data-part="disc" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 3.2v9.6L12.8 8z"/></svg></span><span data-part="label">Play the tour</span> <span data-part="length">1:42</span></span></button><figcaption data-part="caption" id="workshop-tour">A walk round the workshop: where you leave the bike, how a tune-up runs, and where you pick it up.</figcaption></figure>
+</main>
+<script>
+// Generated from lazuli-motion.js by scripts/build-runtime.mjs: edit the module, then run that script.
+(function () {
+"use strict";
+
+const ENTRANCE_CAP = 1000;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+let uid = 0;
+const hidden = new Set();
+let printing;
+
+function make(tag, css = "", cls = "") {
+  const e = document.createElement(tag);
+  e.style.cssText = css;
+  if (cls) e.className = cls;
+  return e;
+}
+
+const token = (el, name) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
+
+function dur(el, name) {
+  const m = /^(-?[\d.]+)(m?s)$/.exec(token(el, name));
+  return m ? Math.max(0, parseFloat(m[1]) * (m[2] == "s" ? 1000 : 1)) : 0;
+}
+
+function play(el, frames, opts) {
+  for (const easing of [opts.easing || "ease-out", "ease-out"]) {
+    try {
+      return el.animate(frames, { ...opts, easing });
+    } catch {}
+  }
+  return null;
+}
+
+const done = (anims) => Promise.allSettled(anims.map((a) => a?.finished));
+
+const fade = (el, from = 0) => play(el, { opacity: [from, 1] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+
+function prefersStill() {
+  return document.documentElement.dataset.lzMotion == "still" || matchMedia(REDUCE).matches;
+}
+
+function stagger(i, count, el) {
+  if (count < 2 || prefersStill()) return 0;
+  const room = Math.max(0, ENTRANCE_CAP - dur(el, "--lz-dur-3"));
+  return Math.floor(i * Math.min(dur(el, "--lz-stagger"), room / (count - 1)));
+}
+
+function words(el) {
+  const out = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  for (const node of nodes) {
+    if (!node.data.trim()) continue;
+    const frag = document.createDocumentFragment();
+    for (const bit of node.data.split(/(\s+)/)) {
+      if (!bit) continue;
+      if (/^\s/.test(bit)) {
+        frag.append(bit);
+        continue;
+      }
+      const span = make("span", "display:inline-block", "lz-word");
+      span.textContent = bit;
+      frag.append(span);
+      out.push(span);
+    }
+    node.replaceWith(frag);
+  }
+  return out;
+}
+
+function groups(el, ws, by) {
+  if (!ws.length) return [[el]];
+  if (by == "word") return ws.map((w) => [w]);
+  const lines = [];
+  let top = -Infinity;
+  for (const w of ws) {
+    const t = w.getBoundingClientRect().top;
+    if (t > top + w.offsetHeight / 2) {
+      lines.push([]);
+      top = t;
+    }
+    lines.at(-1).push(w);
+  }
+  return lines;
+}
+
+function enter(el, by) {
+  hidden.delete(el);
+  const anims = [];
+  let ws = [];
+  try {
+    const still = prefersStill();
+    if (!still && (by == "line" || by == "word")) ws = words(el);
+    const parts = still ? [[el]] : groups(el, ws, by);
+    const duration = dur(el, still ? "--lz-dur-1" : "--lz-dur-3");
+    const easing = token(el, "--lz-ease-out");
+    const frames = still ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(0.6em)", "none"] };
+    parts.forEach((group, i) => {
+      const delay = stagger(i, parts.length, el);
+      for (const part of group) anims.push(play(part, frames, { duration, delay, easing, fill: "backwards" }));
+    });
+  } finally {
+    el.style.opacity = "";
+  }
+  if (ws.length) done(anims).then(() => {
+    for (const w of ws) w.replaceWith(w.textContent);
+    el.normalize();
+  });
+}
+
+function reveal(el, { by = "block" } = {}) {
+  if (!el || !("IntersectionObserver" in window) || !("animate" in el) || el.getBoundingClientRect().top < innerHeight) return;
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    enter(el, by);
+  });
+  io.observe(el);
+  el.style.opacity = "0";
+  hidden.add(el);
+  if (!printing) addEventListener("beforeprint", () => hidden.forEach((h) => (h.style.opacity = "")));
+  printing = true;
+}
+
+function spring(el, props) {
+  const now = getComputedStyle(el);
+  const from = {};
+  let on;
+  for (const k in props) from[k] = now[k];
+  for (const a of el.getAnimations()) if (a.id == "lz-spring") {
+    a.currentTime += 16;
+    on = { offset: .1 };
+    for (const k in props) on[k] = now[k];
+    a.cancel();
+  }
+  Object.assign(el.style, props);
+  let a = null;
+  if (!prefersStill()) a = play(el, on ? [from, on, props] : [from, props], { duration: dur(el, "--lz-dur-2"), easing: token(el, "--lz-ease-spring") });
+  else if ("opacity" in props) a = play(el, { opacity: [from.opacity, props.opacity] }, { duration: dur(el, "--lz-dur-1"), easing: token(el, "--lz-ease-out") });
+  if (a) a.id = "lz-spring";
+  return a;
+}
+
+function delta(r, n) {
+  return { x: r.left + r.width / 2 - (n.left + n.width / 2), y: r.top + r.height / 2 - (n.top + n.height / 2), sx: r.width / n.width, sy: r.height / n.height };
+}
+const idle = (d) => Math.abs(d.x) < .5 && Math.abs(d.y) < .5 && Math.abs(d.sx - 1) < .01 && Math.abs(d.sy - 1) < .01;
+
+async function flip(el, mutate) {
+  if (prefersStill()) {
+    await mutate();
+    await done([fade(el, .5)]);
+    return;
+  }
+  const boxes = [el, ...el.children];
+  const duration = dur(el, "--lz-dur-2");
+  const easing = token(el, "--lz-ease-in-out");
+  if (typeof document.startViewTransition == "function") {
+    const id = ++uid;
+    const names = new Map(boxes.map((b, i) => [b, (b.style.viewTransitionName = `lz-flip-${id}-${i}`)]));
+    try {
+      const t = document.startViewTransition(mutate);
+      t.ready
+        .then(() => {
+          for (const a of document.getAnimations()) {
+            if (a.effect?.pseudoElement?.startsWith("::view-transition")) a.effect.updateTiming({ duration, easing });
+          }
+        })
+        .catch(() => {});
+      await t.updateCallbackDone;
+      await t.finished;
+    } finally {
+      for (const [b, n] of names) if (b.style.viewTransitionName == n) b.style.viewTransitionName = "";
+    }
+    return;
+  }
+  const first = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
+  for (const b of boxes) for (const a of b.getAnimations()) if (a.id == "lz-flip") a.cancel();
+  await mutate();
+  const last = el.getBoundingClientRect();
+  const own = delta(first.get(el), last);
+  const moves = [];
+  for (const [b, r] of first) {
+    if (!b.isConnected) continue;
+    const n = b.getBoundingClientRect();
+    if (!n.width || !n.height) continue;
+    let d = delta(r, n);
+    if (b != el) {
+      if (!idle({ ...own, x: 0, y: 0 })) continue;
+      d = { ...d, x: d.x - own.x, y: d.y - own.y };
+    }
+    if (idle(d)) continue;
+    const a = play(b, { translate: [`${d.x}px ${d.y}px`, "0 0"], scale: [`${d.sx} ${d.sy}`, "1 1"] }, { duration, easing });
+    if (a) a.id = "lz-flip";
+    moves.push(a);
+  }
+  await done(moves);
+}
+
+async function ticker(el, to) {
+  const text = String(to);
+  const strips = [...el.querySelectorAll(".lz-strip")];
+  const prev = strips.length
+    ? strips.map((s) => (new DOMMatrixReadOnly(getComputedStyle(s).transform).m42 / s.offsetHeight) * 100).reverse()
+    : (el.dataset.lzTicker ?? el.textContent).replace(/\D/g, "").split("").reverse().map((d) => -d * 10);
+  el.dataset.lzTicker = text;
+  if (prefersStill()) {
+    el.textContent = text;
+    return;
+  }
+  const spoken = make("span", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+  spoken.textContent = text;
+  const shown = make("span", "white-space:nowrap;font-variant-numeric:tabular-nums");
+  shown.setAttribute("aria-hidden", "true");
+  const duration = dur(el, "--lz-dur-3");
+  const easing = token(el, "--lz-ease-out");
+  const runs = [];
+  let place = text.replace(/\D/g, "").length;
+  for (const ch of text) {
+    if (!/\d/.test(ch)) {
+      shown.append(ch);
+      continue;
+    }
+    place--;
+    const col = make("span", "display:inline-block;height:1lh;overflow:hidden;vertical-align:top");
+    const strip = make("span", "display:block;white-space:pre", "lz-strip");
+    strip.textContent = "0123456789".split("").join("\n");
+    col.append(strip);
+    shown.append(col);
+    runs.push(play(strip, { transform: [`translateY(${prev[place] ?? 0}%)`, `translateY(${-ch * 10}%)`] }, { duration, easing, fill: "forwards" }));
+  }
+  el.replaceChildren(spoken, shown);
+  await done(runs);
+  if (shown.isConnected) el.textContent = text;
+}
+
+function pointer(el) {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const clamp = (v) => Math.min(1, Math.max(0, v)).toFixed(3);
+  const write = () => {
+    frame = 0;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty("--lz-px", clamp((x - r.left) / r.width));
+    el.style.setProperty("--lz-py", clamp((y - r.top) / r.height));
+  };
+  const move = (e) => {
+    if (e.pointerType == "touch" || prefersStill()) return;
+    x = e.clientX;
+    y = e.clientY;
+    frame ||= requestAnimationFrame(write);
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    el.style.removeProperty("--lz-px");
+    el.style.removeProperty("--lz-py");
+  };
+  const query = matchMedia(REDUCE);
+  const change = () => query.matches && leave();
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  query.addEventListener("change", change);
+  return () => {
+    leave();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    query.removeEventListener("change", change);
+  };
+}
+
+function marquee(el) {
+  const labels = { pause: el.dataset.lzPause || "Pause", play: el.dataset.lzPlay || "Play" };
+  const button = make("button", "", "lz-marquee-toggle");
+  button.type = "button";
+  const view = make("div", "flex:1;min-width:0", "lz-marquee-view");
+  view.id = `lz-marquee-${++uid}`;
+  button.setAttribute("aria-controls", view.id);
+  const track = make("div", "", "lz-marquee-track");
+  const gap = "var(--lz-marquee-gap,var(--lz-space))";
+  const group = make("div", `display:flex;flex-wrap:wrap;gap:${gap};padding-inline-end:${gap}`);
+  group.append(...el.childNodes);
+  track.append(group);
+  view.append(track);
+  el.append(button, view);
+
+  let loop;
+  let chosen = prefersStill();
+  const held = {};
+  const fit = () => {
+    const w = group.offsetWidth;
+    if (!w) return;
+    while (track.children.length < 1 + Math.ceil(view.clientWidth / w)) {
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      for (const e of copy.querySelectorAll("[id]")) e.removeAttribute("id");
+      track.append(copy);
+    }
+    const ms = (w / parseFloat(getComputedStyle(el).fontSize) / 3) * dur(el, "--lz-dur-3");
+    if (!loop || !ms) return ms;
+    const p = (loop.currentTime % loop.effect.getTiming().duration) / loop.effect.getTiming().duration || 0;
+    loop.effect.setKeyframes({ transform: ["translateX(0)", `translateX(${-w}px)`] });
+    loop.effect.updateTiming({ duration: ms });
+    loop.currentTime = p * ms;
+    return ms;
+  };
+  const sync = () => {
+    button.textContent = chosen ? labels.play : labels.pause;
+    const stop = chosen || held.pointer || held.focus;
+    if (!stop && !loop) {
+      view.style.overflow = "hidden";
+      track.style.cssText = "display:flex;width:max-content";
+      group.style.flexWrap = "nowrap";
+      group.style.flex = "none";
+      const ms = fit();
+      if (ms) loop = play(track, { transform: ["translateX(0)", `translateX(${-group.offsetWidth}px)`] }, { duration: ms, iterations: Infinity, easing: "linear" });
+    }
+    if (loop) stop ? loop.pause() : loop.play();
+  };
+  button.addEventListener("click", () => {
+    chosen = !chosen;
+    sync();
+  });
+  const hold = (kind, on) => () => {
+    held[kind] = on;
+    sync();
+  };
+  view.addEventListener("pointerenter", hold("pointer", true));
+  view.addEventListener("pointerleave", hold("pointer", false));
+  view.addEventListener("focusin", hold("focus", true));
+  view.addEventListener("focusout", hold("focus", false));
+  matchMedia(REDUCE).addEventListener("change", (e) => {
+    if (!e.matches) return;
+    chosen = true;
+    sync();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => (loop ? fit() : sync())).observe(view);
+  sync();
+  return button;
+}
+window.lazuliMotion = Object.freeze({ prefersStill, stagger, reveal, spring, flip, ticker, pointer, marquee });
+})();
+</script>
+<script>
+// The tip of the icon button shows its name on hover and keyboard focus (WCAG 1.4.13). Escape hides a shown tip
+// without moving the pointer or the focus: the button gets data-tip="hidden", which the CSS reads, until the pointer
+// leaves it or the focus moves away, so the next hover or focus shows the tip again.
+const shown = '[data-element="icon-button"]:is(:hover, :focus-visible):not([data-tip="hidden"])';
+for (const el of document.querySelectorAll('[data-element="icon-button"]')) {
+  if (el.hasAttribute("data-lz-ready")) continue;
+  el.setAttribute("data-lz-ready", "");
+  const reset = () => el.removeAttribute("data-tip");
+  el.addEventListener("pointerleave", reset);
+  el.addEventListener("blur", reset);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  for (const el of document.querySelectorAll(shown)) el.setAttribute("data-tip", "hidden");
+});
+</script>
+<script>
+// The carousel follows the WAI-ARIA carousel pattern: the section is a carousel with a name, each slide a group named
+// by its place ("n of m"). The script shows the control row (under the track; above it in the rotating form, so the
+// pause control comes first in reading and Tab order): previous and next (Enter or Space; each
+// is aria-disabled at its end in the slides form, and wraps round in the rotating form), the place in the set
+// (data-counter: {n} and {total}, a polite live region from after the first place is written, so the start is not
+// announced; off while the slides rotate) and the rail. A slide glides into
+// place over --lz-dur-3 along --lz-ease-in-out; under reduced motion or the still axis it changes at once. Scrolling
+// the track by hand, by touch or with the arrow keys moves the place along with it.
+// The rotating form moves on by itself every ROTATE ms; its first control pauses and plays (named by data-pause and
+// data-play, the root's data-state says which). The rotation stops for as long as the pointer is over the carousel,
+// stops for good when keyboard focus comes in from outside (until the play control is pressed), and starts paused
+// under reduced motion or the still axis. With no script the track scrolls and the controls are not shown.
+{
+  // How long a slide shows in the rotating form, in ms (our claim: long enough to read a title and a line).
+  const ROTATE = 7000;
+  const REDUCE = "(prefers-reduced-motion: reduce)";
+  const still = () => window.lazuliMotion?.prefersStill?.() ?? (matchMedia(REDUCE).matches || document.documentElement.getAttribute("data-lz-motion") === "still");
+  const ms = (el, name) => {
+    const m = /^(-?[\d.]+)(m?s)$/.exec(getComputedStyle(el).getPropertyValue(name).trim());
+    return m ? Math.max(0, parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1)) : 0;
+  };
+  // A timing with the curve of a token and no target: its progress drives a glide or a rotation.
+  const timing = (duration, easing, target = null, frames = null) => {
+    for (const ease of [easing, "ease-in-out"]) {
+      try {
+        const a = new Animation(new KeyframeEffect(target, frames, { duration, easing: ease || "linear", fill: "none" }), document.timeline);
+        a.play();
+        return a;
+      } catch {}
+    }
+    return null;
+  };
+
+  for (const root of document.querySelectorAll('[data-element="carousel"]')) {
+    const track = root.querySelector('[data-part="track"]');
+    const slides = track ? [...track.querySelectorAll('[data-part="slide"]')] : [];
+    const controls = root.querySelector('[data-part="controls"]');
+    if (root.hasAttribute("data-lz-ready") || slides.length === 0 || !controls) continue;
+    root.setAttribute("data-lz-ready", "");
+    controls.hidden = false;
+    const counter = root.querySelector('[data-part="counter"]');
+    const rail = root.querySelector('[data-part="rail"]');
+    const previous = root.querySelector('[data-part="previous"]');
+    const next = root.querySelector('[data-part="next"]');
+    const rotate = root.querySelector('[data-part="rotate"]');
+    const ticks = slides.map(() => {
+      const tick = document.createElement("span");
+      tick.setAttribute("data-part", "tick");
+      const fill = document.createElement("span");
+      fill.setAttribute("data-part", "fill");
+      tick.append(fill);
+      rail?.append(tick);
+      return tick;
+    });
+    const rtl = () => getComputedStyle(track).direction === "rtl";
+    // Whether the page sets the slides to snap to the center (scroll-snap-align: center), read on the first slide.
+    const centered = () => getComputedStyle(slides[0]).scrollSnapAlign.split(" ").pop() === "center";
+    // How far the track scrolls to bring slide i to its start edge, from where it is; to the middle of the track
+    // when the slides snap to the center, so a press lands where a swipe snaps. A caller reading many slides passes
+    // the alignment and the direction, read once.
+    const offset = (i, mid = centered(), back = rtl()) => {
+      const t = track.getBoundingClientRect();
+      const s = slides[i].getBoundingClientRect();
+      const end = track.scrollWidth - track.clientWidth;
+      const to = track.scrollLeft + (mid ? (s.left + s.right - t.left - t.right) / 2 : back ? s.right - t.right : s.left - t.left);
+      return back ? Math.min(0, Math.max(-end, to)) : Math.min(end, Math.max(0, to));
+    };
+    const nearest = () => {
+      const mid = centered();
+      const back = rtl();
+      const away = slides.map((_, i) => Math.abs(offset(i, mid, back) - track.scrollLeft));
+      let best = 0;
+      away.forEach((d, i) => {
+        if (d < away[best]) best = i;
+      });
+      // At the end of the track the last slide is the place, even when it cannot reach the start edge.
+      const end = track.scrollWidth - track.clientWidth;
+      if (end > 0 && Math.abs(Math.abs(track.scrollLeft) - end) < 2) best = slides.length - 1;
+      return best;
+    };
+
+    let current = -1;
+    let glide = null;
+    let frame = 0;
+    const rotating = root.dataset.form === "rotating" && rotate !== null;
+    let paused = still();
+    let hovered = false;
+    let clock = null;
+
+    const show = (i) => {
+      const moved = i !== current;
+      current = i;
+      slides.forEach((s, n) => s.toggleAttribute("data-current", n === i));
+      ticks.forEach((t, n) => (n === i ? t.setAttribute("data-state", "current") : t.removeAttribute("data-state")));
+      if (counter) counter.textContent = (root.dataset.counter || "{n} of {total}").replace("{n}", i + 1).replace("{total}", slides.length);
+      if (!rotating) {
+        previous?.setAttribute("aria-disabled", String(i === 0));
+        next?.setAttribute("aria-disabled", String(i === slides.length - 1));
+      }
+      if (moved && rotating) restart();
+    };
+
+    const land = () => {
+      track.removeAttribute("data-state");
+      glide = null;
+    };
+    const go = (i) => {
+      const count = slides.length;
+      const to = rotating ? (i + count) % count : Math.min(count - 1, Math.max(0, i));
+      if (to === current) return;
+      const from = track.scrollLeft;
+      const target = offset(to);
+      glide?.cancel();
+      cancelAnimationFrame(frame);
+      show(to);
+      const t = still() ? null : timing(ms(root, "--lz-dur-3"), getComputedStyle(root).getPropertyValue("--lz-ease-in-out").trim());
+      if (!t) {
+        track.scrollLeft = target;
+        land();
+        return;
+      }
+      glide = t;
+      track.setAttribute("data-state", "moving");
+      const step = () => {
+        if (glide !== t) return;
+        const p = t.effect.getComputedTiming().progress;
+        if (p === null || t.playState === "finished") {
+          track.scrollLeft = target;
+          land();
+          return;
+        }
+        track.scrollLeft = from + (target - from) * p;
+        frame = requestAnimationFrame(step);
+      };
+      step();
+    };
+
+    // The rotation: the current rule's fill runs for ROTATE ms (a timing with no target under reduced motion), and
+    // when it ends the next slide comes.
+    const running = () => rotating && !paused && !hovered;
+    const restart = () => {
+      clock?.cancel();
+      clock = null;
+      if (!rotating) return;
+      const fill = ticks[current]?.querySelector('[data-part="fill"]');
+      clock = timing(ROTATE, "linear", still() ? null : fill, still() ? null : { transform: ["scaleX(0)", "scaleX(1)"] });
+      if (!clock) return;
+      clock.onfinish = () => go(current + 1);
+      if (!running()) clock.pause();
+    };
+    const sync = () => {
+      if (!rotating) return;
+      root.setAttribute("data-state", paused ? "paused" : "playing");
+      rotate.setAttribute("aria-label", (paused ? root.dataset.play : root.dataset.pause) || rotate.getAttribute("aria-label"));
+      counter?.setAttribute("aria-live", paused ? "polite" : "off");
+      if (!clock) return;
+      if (running()) clock.play();
+      else clock.pause();
+    };
+
+    previous?.addEventListener("click", () => {
+      if (previous.getAttribute("aria-disabled") !== "true") go(current - 1);
+    });
+    next?.addEventListener("click", () => {
+      if (next.getAttribute("aria-disabled") !== "true") go(current + 1);
+    });
+    // A scroll by hand moves the place once it settles; a glide's own scroll is left alone.
+    let settle = 0;
+    track.addEventListener("scroll", () => {
+      if (glide) return;
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        // The glide's last scroll lands after it ends: on the same slide nothing moved, and nothing is written.
+        if (glide) return;
+        const at = nearest();
+        if (at !== current) show(at);
+      }, 80);
+    });
+    if (rotating) {
+      rotate.addEventListener("click", () => {
+        paused = !paused;
+        sync();
+      });
+      root.addEventListener("pointerenter", () => {
+        hovered = true;
+        sync();
+      });
+      root.addEventListener("pointerleave", () => {
+        hovered = false;
+        sync();
+      });
+      // Keyboard focus coming in from outside stops the rotation; moving focus inside, or a click, does not.
+      root.addEventListener("focusin", (e) => {
+        if ((e.relatedTarget && root.contains(e.relatedTarget)) || !e.target.matches(":focus-visible")) return;
+        paused = true;
+        sync();
+      });
+      matchMedia(REDUCE).addEventListener("change", (e) => {
+        if (!e.matches) return;
+        paused = true;
+        restart();
+        sync();
+      });
+    }
+    show(nearest());
+    if (!rotating) counter?.setAttribute("aria-live", "polite");
+    restart();
+    sync();
+  }
+}
+</script>
+<script>
+// The compare slider is a native <input type="range"> over the stage, so the keys are the browser's: Arrow Left and
+// Arrow Down move the seam toward the start, Arrow Right and Arrow Up toward the end, Page Up and Page Down take
+// bigger steps, Home and End go to the ends, and a press anywhere on the stage puts the seam there. The script lays
+// the two pictures over each other (data-lz-ready), keeps the seam in step (--compare on the root, read by the CSS)
+// and writes how much of each picture shows into aria-valuetext (data-format: {before} and {after}). Nothing here
+// animates: the seam follows the hand, and the grip's lift and press are CSS transitions with a reduced-motion
+// version. With no script the two pictures stand side by side and no slider is shown.
+{
+  for (const root of document.querySelectorAll('[data-element="compare-slider"]')) {
+    const input = root.querySelector('input[data-part="input"]');
+    if (root.hasAttribute("data-lz-ready") || !input) continue;
+    root.setAttribute("data-lz-ready", "");
+    const update = () => {
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 100);
+      const before = Math.round(((Number(input.value) - min) / Math.max(1, max - min)) * 100);
+      root.style.setProperty("--compare", String(before));
+      const format = root.dataset.format;
+      if (format) input.setAttribute("aria-valuetext", format.replace("{before}", before).replace("{after}", 100 - before));
+    };
+    input.addEventListener("input", update);
+    update();
+  }
+}
+</script>
+<script>
+// The image frame. The reveal form only: a frame that is below the view when the script runs is watched, and only
+// once the observer exists does it take data-state="waiting" (covered, or under reduced motion faded out); when a
+// fifth of it comes into view it takes data-state="shown" and the CSS uncovers it with the motion tokens. A frame
+// that touches the view at that moment, a browser with no IntersectionObserver and the still axis are left whole
+// (no state). Before printing every waiting frame is shown.
+{
+  const still = () => document.documentElement.getAttribute("data-lz-motion") === "still";
+  const waiting = new Set();
+  const show = (el) => {
+    waiting.delete(el);
+    el.setAttribute("data-state", "shown");
+  };
+  for (const el of document.querySelectorAll('[data-element="image-frame"][data-form="reveal"]')) {
+    if (el.hasAttribute("data-lz-ready")) continue;
+    el.setAttribute("data-lz-ready", "");
+    if (still() || !("IntersectionObserver" in window) || el.getBoundingClientRect().top < innerHeight) continue;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        show(el);
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    el.setAttribute("data-state", "waiting");
+    waiting.add(el);
+  }
+  addEventListener("beforeprint", () => waiting.forEach(show));
+}
+</script>
+<script>
+// The marquee runs through the motion runtime's marquee: it builds the loop in the belt and adds the pause control at
+// its start (a button: Enter or Space pauses and plays; its word comes from data-lz-pause and data-lz-play). The loop
+// pauses while the pointer is over the band or focus is inside it, and starts paused under reduced motion or the still
+// axis. This script starts it and says on the root whether the band plays (data-state="playing" or "paused"), so the
+// control can show its mark. With no runtime or no script the items wrap in rows and nothing moves.
+{
+  for (const root of document.querySelectorAll('[data-element="marquee"]')) {
+    const belt = root.querySelector('[data-part="belt"]');
+    if (root.hasAttribute("data-lz-ready") || !belt || typeof window.lazuliMotion?.marquee !== "function") continue;
+    root.setAttribute("data-lz-ready", "");
+    const button = window.lazuliMotion.marquee(belt);
+    const play = belt.dataset.lzPlay || "Play";
+    const sync = () => root.setAttribute("data-state", button.textContent === play ? "paused" : "playing");
+    new MutationObserver(sync).observe(button, { childList: true, characterData: true, subtree: true });
+    sync();
+  }
+}
+</script>
+<script>
+// The video frame. With no script the native controls show on the poster and the plate stays hidden. The script shows
+// the plate in their place (data-state="poster"); pressing it (click, Enter or Space, the browser's own) turns the
+// native controls back on, moves focus to the film and plays it, with sound only because a person asked
+// (data-state="playing"). Nothing plays by itself: the film has no autoplay and loads nothing before that press. If
+// the browser refuses to play, the native controls stay, so the person can try them. A film started from the native
+// controls (a script that ran late) hides the plate too. A film that cannot load puts its download link (the video's
+// own fallback) in a line under the frame, so the person is never left with a dead player.
+for (const el of document.querySelectorAll('[data-element="video-frame"]')) {
+  if (el.hasAttribute("data-lz-ready")) continue;
+  const video = el.querySelector('[data-part="video"]');
+  const play = el.querySelector('[data-part="play"]');
+  if (!video || !play) continue;
+  el.setAttribute("data-lz-ready", "");
+  const handOver = () => {
+    video.controls = true;
+    play.hidden = true;
+    el.setAttribute("data-state", "playing");
+  };
+  const failed = () => {
+    handOver();
+    const link = video.querySelector("a[href]");
+    if (!link || el.querySelector('[data-part="fallback"]')) return;
+    const line = document.createElement("p");
+    line.setAttribute("data-part", "fallback");
+    line.append(link.cloneNode(true));
+    el.append(line);
+  };
+  video.addEventListener("play", handOver);
+  video.addEventListener("error", failed);
+  const sources = video.querySelectorAll("source");
+  sources[sources.length - 1]?.addEventListener("error", failed);
+  if (!video.paused) {
+    handOver();
+    continue;
+  }
+  video.controls = false;
+  play.hidden = false;
+  el.setAttribute("data-state", "poster");
+  play.addEventListener("click", () => {
+    const hadFocus = document.activeElement === play;
+    handOver();
+    if (!video.hasAttribute("tabindex")) video.tabIndex = 0;
+    if (hadFocus || document.activeElement === document.body) video.focus({ preventScroll: true });
+    video.play()?.catch?.(() => {});
+  });
+}
+</script>
+</body>
+</html>

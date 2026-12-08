@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Reflow</title>
+<style>
+  body { margin: 0; padding: 8px; font: 16px sans-serif; }
+  .wide { width: 600px; background: #eee; }
+  table { width: 700px; border-collapse: collapse; }
+  td { border: 1px solid #888; padding: 4px; }
+  .scroller { width: 200px; overflow-x: auto; white-space: nowrap; }
+  .scroller span { display: inline-block; width: 500px; }
+</style></head>
+<body>
+<h1>Reflow</h1>
+<div class="wide">A block of text with a fixed width of six hundred pixels.</div>
+<table><tr><td>Data table</td><td>wider than a phone</td></tr></table>
+<div class="scroller"><span class="inside">Scrolls inside its own box</span></div>
+</body></html>

@@ -1,0 +1,89 @@
+# Synthetic copy for every slot of the stats section, shown by lazuli show-catalog: a community tool library reporting
+# its year. Each figure has the text shown (…-figure), the plain value for machines (…-value, written to the data
+# element), what it counts (…-what) and its source in words (…-source); source-label introduces a source. method says
+# how the figures were counted. The run-N slots of the trend layout give each sparkline its twelve monthly readings as
+# x,y pairs in a box 100 wide and 32 high (a higher count has a smaller y) and the y of the last reading (end-y).
+headline: What a year of lending tools did for Kettle Lane
+lede: Every figure here comes from our own loan desk or a count of members, and each one says which.
+lead-value: "14212"
+lead-figure: "14,212"
+lead-what: tools lent in 2025, about one every nine minutes the library was open.
+source-label: "Source:"
+lead-source: loan desk records, 1 January to 31 December 2025.
+stat-1-what: members who borrowed at least once
+stat-1-value: "1140"
+stat-1-figure: "1,140"
+stat-1-source: membership list on 31 December 2025.
+stat-2-what: saved on an average loan, against buying the same tool new
+stat-2-value: "41"
+stat-2-figure: "£41"
+stat-2-source: shop prices of 300 tools checked in March 2025.
+stat-3-what: of tools came back on or before the day they were due
+stat-3-value: "0.96"
+stat-3-figure: "96%"
+stat-3-source: loan desk records, 2025.
+method: A loan counts each time a tool leaves the shelf, so a drill lent twice counts twice.
+report-href: "#report-2025"
+report: Read the 2025 report
+sentence-title: Our year, in one paragraph
+say-1: In 2025 we lent
+say-2: tools
+say-3: to
+say-4: members.
+say-5: Borrowing instead of buying saved each of them
+say-6: on an average loan,
+say-7: and
+say-8: of the tools came back on or before the day they were due.
+notes-title: Where each figure comes from
+year-title: Three years of the library, side by side
+year-lede: The same four counts for each year we have kept records, so this year reads against the two before it.
+year-caption: Loans, members, savings and returns at Kettle Lane Tool Library, 2023 to 2025
+col-measure: What we count
+col-2023: "2023"
+col-2024: "2024"
+col-2025: "2025"
+col-source: Source
+row-1: Tools lent
+row-1-2023: "6,480"
+row-1-2024: "10,935"
+row-1-2025: "14,212"
+row-1-source: Loan desk records
+row-2: Members who borrowed
+row-2-2023: "512"
+row-2-2024: "866"
+row-2-2025: "1,140"
+row-2-source: Membership list on 31 December
+row-3: Saved on an average loan
+row-3-2023: "£36"
+row-3-2024: "£39"
+row-3-2025: "£41"
+row-3-source: Shop prices of 300 tools, checked each March
+row-4: Tools back on time
+row-4-2023: "89%"
+row-4-2024: "93%"
+row-4-2025: "96%"
+row-4-source: Loan desk records
+trend-title: How 2025 went, month by month
+trend-lede: Each figure is where the year ended, with the twelve months that led there and what moved them.
+run-1-label: Tools lent each month
+run-1-value: "1,486"
+run-1-unit: in December
+run-1-points: "0,26 9.1,25 18.2,22 27.3,17 36.4,12 45.5,10 54.5,11 63.6,13 72.7,9 81.8,7 90.9,5 100,4"
+run-1-end-y: "4"
+run-1-summary: Up from 702 in January. Loans climbed through the spring decorating season and peaked in December.
+run-1-source: loan desk records, 2025.
+run-2-label: Members who borrowed that month
+run-2-value: "604"
+run-2-unit: in December
+run-2-points: "0,24 9.1,23 18.2,21 27.3,18 36.4,15 45.5,14 54.5,14 63.6,13 72.7,11 81.8,10 90.9,8 100,7"
+run-2-end-y: "7"
+run-2-summary: Up from 318 in January, rising every month but July, when many members were away.
+run-2-source: loan desk records, 2025.
+run-3-label: Tools back on time each month
+run-3-value: "97%"
+run-3-unit: in December
+run-3-points: "0,14 9.1,13 18.2,12 27.3,12 36.4,11 45.5,13 54.5,16 63.6,12 72.7,10 81.8,9 90.9,9 100,8"
+run-3-end-y: "8"
+run-3-summary: Between 93% and 97% all year; August dipped to 91% while the text reminders were down for a week.
+run-3-source: loan desk records, 2025.
+one-title: The number we are proudest of this year

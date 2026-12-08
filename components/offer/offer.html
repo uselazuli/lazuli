@@ -1,0 +1,38 @@
+<!-- offer: price and plans. One recommended plan carries the main action; the other plans stay beside it, quieter, each with its own way to book. Old price, new price and discount must agree. -->
+<section data-piece="offer" class="offer" aria-labelledby="offer-title">
+  <div class="offer__frame">
+    <div class="offer__head">
+      <p class="offer__eyebrow">{{eyebrow}}</p>
+      <h2 class="offer__title" id="offer-title">{{headline}}</h2>
+    </div>
+    <article class="offer__pick" aria-labelledby="offer-plan-2">
+      <p class="offer__why">{{plan-2-why}}</p>
+      <h3 class="offer__name" id="offer-plan-2">{{plan-2-name}}</h3>
+      <p class="offer__price">
+        <span class="offer__now">{{plan-2-price}}</span>
+        <span class="offer__deal"><span class="offer__hidden">{{was-label}} </span><s class="offer__was">{{plan-2-old-price}}</s> <span class="offer__off">{{plan-2-discount}}</span></span>
+      </p>
+      <a class="offer__action" href="{{plan-2-action-href}}" data-primary>{{plan-2-action-label}}</a>
+      <ul class="offer__covers">
+        <li>{{plan-2-item-1}}</li>
+        <li>{{plan-2-item-2}}</li>
+        <li>{{plan-2-item-3}}</li>
+        <li>{{plan-2-item-4}}</li>
+      </ul>
+    </article>
+    <ul class="offer__others">
+      <li class="offer__line">
+        <h3 class="offer__line-name">{{plan-1-name}}</h3>
+        <p class="offer__line-price">{{plan-1-price}}</p>
+        <p class="offer__line-covers">{{plan-1-covers}}</p>
+        <a class="offer__line-action" href="{{plan-1-action-href}}">{{plan-1-action-label}}</a>
+      </li>
+      <li class="offer__line">
+        <h3 class="offer__line-name">{{plan-3-name}}</h3>
+        <p class="offer__line-price">{{plan-3-price}}</p>
+        <p class="offer__line-covers">{{plan-3-covers}}</p>
+        <a class="offer__line-action" href="{{plan-3-action-href}}">{{plan-3-action-label}}</a>
+      </li>
+    </ul>
+  </div>
+</section>

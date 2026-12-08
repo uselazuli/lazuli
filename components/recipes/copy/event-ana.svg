@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Ana writing in a notebook on her knee, in a row of seats in the hall</title>
+<rect width="480" height="600" fill="#e8dcc6"/>
+<path d="M300 40 L440 40 L440 250 L300 250 Z" fill="#cfdde0"/>
+<path d="M300 40 Q370 0 440 40 Z" fill="#cfdde0"/>
+<path d="M370 20 V250 M300 145 H440" stroke="#e8dcc6" stroke-width="8"/>
+<rect x="60" y="300" width="360" height="200" rx="18" fill="#8d3d33"/>
+<path d="M120 580 L132 420 Q144 346 200 338 L260 338 Q316 346 328 420 L340 580 Z" fill="#3b5b7a"/>
+<rect x="210" y="290" width="40" height="58" rx="14" fill="#c08a66"/>
+<ellipse cx="230" cy="250" rx="54" ry="66" fill="#c08a66"/>
+<path d="M168 340 L170 242 Q170 174 230 172 Q290 174 290 242 L292 340 L270 340 L270 230 Q240 206 190 230 L190 340 Z" fill="#3a2418"/>
+<path d="M120 470 L360 450 L380 520 L130 560 Z" fill="#2d3a4a"/>
+<path d="M200 440 L296 424 L318 488 L218 506 Z" fill="#fbf8f1"/>
+<path d="M258 432 L268 498" stroke="#d6cbb8" stroke-width="3"/>
+<path d="M216 452 L252 446 M220 466 L254 460 M224 480 L248 476 M276 440 L298 436 M280 454 L302 450" stroke="#a7b2bf" stroke-width="3"/>
+<path d="M150 400 Q200 470 250 474" fill="none" stroke="#3b5b7a" stroke-width="34" stroke-linecap="round"/>
+<path d="M330 400 Q330 460 300 470" fill="none" stroke="#3b5b7a" stroke-width="34" stroke-linecap="round"/>
+<circle cx="296" cy="470" r="17" fill="#c08a66"/>
+<path d="M292 470 L330 430" stroke="#e0a43a" stroke-width="8" stroke-linecap="round"/>
+<rect y="560" width="480" height="40" fill="#6d3029"/>
+</svg>

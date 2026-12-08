@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type hidden text</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: monospace; font-size: 16px; }
+  .wrap { width: 40ch; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style></head>
+<body>
+<div class="wrap">
+  <style>.never-used { color: red; } /* a long comment that is style text and must not count as copy, repeated to be longer than the visible paragraph below: lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua */</style>
+  <script>var neverShown = "this is script text and must not count as copy, repeated to be longer than the visible paragraph below: lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod";</script>
+  <noscript>Noscript text that must not count as copy, repeated to be longer than the visible paragraph below: lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor</noscript>
+  <span style="display:none">Hidden text that must not count as copy, repeated to be longer than the visible paragraph below: lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor</span>
+  <span class="sr">Screen reader only words that are long enough to wrap one word per line inside a one pixel box and must not count as copy at all lorem ipsum dolor sit amet</span>
+  Visible words in a wrapper div that wrap over a few lines in a narrow box.
+</div>
+<a class="sr" href="#main">Skip to the main content of this page and keep reading all of these words without any visible box</a>
+<p class="sr">A hidden paragraph with several words that would wrap one word per line in a box of one pixel and must not become the body block of the page</p>
+</body></html>

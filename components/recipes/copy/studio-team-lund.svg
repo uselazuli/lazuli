@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Ingrid Lund, a developer, with a fair bob, in a green jumper</title>
+<rect width="480" height="480" fill="#e3ebe6"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#4f7a5a"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#f2d0b4"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#f2d0b4"/>
+<path d="M150 260 Q140 112 240 106 Q340 112 330 260 L304 260 Q306 160 240 150 Q174 160 176 260 Z" fill="#e2c37a"/>
+</svg>

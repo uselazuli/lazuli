@@ -1,0 +1,215 @@
+/* Menu. A WAI-ARIA menu button over a native popover, in the voice of the split button's menu: the same floating
+   sheet and the same item rows. The button is an outline button of the kit with a chevron that turns while the
+   menu is open. A separator sets the item that undoes things apart, by place and words. The menu unfolds from the
+   button's edge (a short drop and a fade, --lz-dur-2) and folds back; reduced motion keeps only the fade. Anchored
+   by CSS anchor positioning with a flip; menu.js places it where anchoring is missing. */
+[data-element="menu"] {
+  --menu-h: var(--lz-control-h);
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+[data-element="menu"][data-size="s"] {
+  --menu-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="menu"][data-size="l"] {
+  --menu-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="menu"] > [data-part="button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--menu-h) * 0.18);
+  box-sizing: border-box;
+  min-block-size: var(--menu-h);
+  max-inline-size: 100%;
+  margin: 0;
+  padding-block: calc(var(--menu-h) * 0.14);
+  padding-inline: calc(var(--menu-h) * 0.42) calc(var(--menu-h) * 0.3);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 40%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="menu"] > [data-part="button"] > svg {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="menu"] > [data-part="button"][aria-expanded="true"] > svg {
+  rotate: 0.5turn;
+}
+[data-element="menu"] > [data-part="button"]:hover {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-1);
+}
+[data-element="menu"] > [data-part="button"]:active,
+[data-element="menu"] > [data-part="button"][aria-expanded="true"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+}
+[data-element="menu"] > [data-part="button"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The menu: a floating layer of the look, under the button, aligned to its start edge. */
+[data-element="menu"] > [data-part="menu"] {
+  --menu-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  box-sizing: border-box;
+  min-inline-size: 12rem;
+  padding: calc(var(--lz-space) * 0.375);
+  border: var(--lz-border-w) solid var(--menu-edge);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  transform-origin: top center;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="menu"][data-size="s"] > [data-part="menu"] {
+  font-size: 0.875rem;
+}
+[data-element="menu"][data-size="l"] > [data-part="menu"] {
+  font-size: 1.125rem;
+}
+[data-element="menu"] > [data-part="menu"]:popover-open {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="menu"] > [data-part="menu"]:popover-open {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+@supports (anchor-name: --a) {
+  [data-element="menu"] {
+    anchor-scope: --menu-button;
+  }
+  [data-element="menu"] > [data-part="button"] {
+    anchor-name: --menu-button;
+  }
+  [data-element="menu"] > [data-part="menu"] {
+    position-anchor: --menu-button;
+    min-inline-size: max(12rem, anchor-size(inline));
+    inset: auto;
+    margin: calc(var(--lz-space) * 0.375) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.85);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-2);
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="menu"] > [data-part="menu"] > [role="menuitem"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+/* list: one list of actions; a line sets apart the one that undoes the booking. */
+[data-element="menu"][data-form="list"] > [data-part="menu"] > [data-part="separator"] {
+  block-size: 0;
+  margin-block: calc(var(--lz-space) * 0.25);
+  margin-inline: calc(var(--lz-space) * 0.375);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+}
+
+/* The cut shape where corner-shape is missing: the menu is clipped to the bevel (its border sits inside the
+   clip, so the straight edges keep their line, and each cut corner draws its line inside the clip); the button and the rows are squared (their rings would be clipped). The open menu sits in the top layer. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="menu"] > [data-part="menu"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--menu-edge) 50%, var(--menu-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="menu"] > [data-part="button"],
+    [data-element="menu"] > [data-part="menu"] > [role="menuitem"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the menu only fades, in the short duration; the chevron snaps. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="menu"] > [data-part="menu"],
+  [data-element="menu"] > [data-part="menu"]:popover-open {
+    translate: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="menu"] > [data-part="button"],
+  [data-element="menu"] > [data-part="button"] > svg,
+  [data-element="menu"] > [data-part="menu"] > [role="menuitem"] {
+    transition: none !important;
+  }
+}

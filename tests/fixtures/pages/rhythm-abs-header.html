@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm absolute header</title>
+<!-- A header set absolute over the top of a hero, then a second band. The header leaves the flow, so it shares no
+     rows with the hero: the hero and the band are not merged into one beat with it. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  p, h1 { margin: 0; }
+  .top { position: absolute; top: 0; left: 0; right: 0; height: 64px; }
+  .hero { height: 100vh; padding-top: 80px; box-sizing: border-box; }
+  .hero h1 { font-size: 64px; line-height: 72px; }
+  .next { height: 100vh; }
+</style></head>
+<body>
+<header class="top"><p>Brand</p></header>
+<section class="hero"><h1>Opening</h1></section>
+<section class="next"><p>Second band.</p></section>
+</body></html>

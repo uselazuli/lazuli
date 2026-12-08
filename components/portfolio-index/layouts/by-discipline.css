@@ -1,0 +1,170 @@
+/*
+  portfolio-index, by discipline: each group opens on an ink rule two lines thick. Its discipline stands on the first
+  four of twelve columns in the display face, with a sentence on what it covers and a picture of one of its projects
+  under them; its projects fill the last seven, from the sixth, each with its name as the link, client and year, and
+  what changed, parted on the look's line. A group with no project leaves the page. On a phone the discipline and
+  its picture stand over the list.
+*/
+[data-layout="by-discipline"] .pfx-kind__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pfx-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="by-discipline"] .pfx-kind__head,
+[data-layout="by-discipline"] .pfx-kind__body,
+[data-layout="by-discipline"] .pfx-kind__group {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+[data-layout="by-discipline"] .pfx-kind__head {
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+[data-layout="by-discipline"] .pfx-kind__title {
+  grid-column: 1 / 7;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--pfx-t3), 3vw, var(--pfx-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="by-discipline"] .pfx-kind__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="by-discipline"] .pfx-kind__group {
+  align-items: start;
+  padding-block: var(--lz-space) calc(2 * var(--lz-space));
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+}
+
+[data-layout="by-discipline"] .pfx-kind__group:not(:has(li)) {
+  display: none;
+}
+
+[data-layout="by-discipline"] .pfx-kind__label {
+  grid-column: 1 / 5;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="by-discipline"] .pfx-kind__group-name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--pfx-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="by-discipline"] .pfx-kind__group-note {
+  margin: 0;
+  color: var(--pfx-quiet);
+  text-wrap: pretty;
+}
+
+[data-layout="by-discipline"] .pfx-kind__picture {
+  max-inline-size: none;
+  margin-top: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="by-discipline"] .pfx-kind__list {
+  grid-column: 6 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="by-discipline"] .pfx-kind__item {
+  display: grid;
+  row-gap: calc(0.375 * var(--lz-space));
+  padding-block: var(--lz-space);
+  border-bottom: var(--pfx-rule) solid var(--lz-line);
+}
+
+[data-layout="by-discipline"] .pfx-kind__item:first-child {
+  padding-top: 0;
+}
+
+[data-layout="by-discipline"] .pfx-kind__name {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--pfx-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="by-discipline"] .pfx-kind__changed {
+  max-width: 60ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="by-discipline"] .pfx-kind__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--pfx-rule)) solid var(--lz-ink);
+  font-size: var(--pfx-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="by-discipline"] .pfx-kind__body:not(:has(li)) .pfx-kind__empty {
+  display: block;
+}
+
+[data-layout="by-discipline"] .pfx-kind__foot {
+  grid-column: 6 / -1;
+  margin: 0;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="by-discipline"] .pfx-kind__title,
+  [data-layout="by-discipline"] .pfx-kind__lede,
+  [data-layout="by-discipline"] .pfx-kind__empty {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="by-discipline"] .pfx-kind__label {
+    grid-column: 1 / 6;
+  }
+
+  [data-layout="by-discipline"] .pfx-kind__list,
+  [data-layout="by-discipline"] .pfx-kind__foot {
+    grid-column: 7 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="by-discipline"] .pfx-kind__lede {
+    font-size: 1rem;
+  }
+
+  [data-layout="by-discipline"] .pfx-kind__label,
+  [data-layout="by-discipline"] .pfx-kind__list,
+  [data-layout="by-discipline"] .pfx-kind__foot {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="by-discipline"] .pfx-kind__list {
+    margin-top: calc(1.5 * var(--lz-space));
+  }
+}

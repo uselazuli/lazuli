@@ -1,0 +1,121 @@
+# Synthetic copy for every slot of the team section, shown by lazuli show-catalog: a health centre in a small town.
+# Each person has a name (pN-name), the letters of their initials (pN-initials), a real role (pN-role), one sentence on
+# what they do for the person who comes in (pN-does), when they are in (pN-days) and a drawn portrait (pN-src).
+title: Who you will see at Wenlow
+lede: Two doctors, a nurse, a pharmacist and a physiotherapist, with a manager who reads every complaint. Ask for the right one when you book.
+all-href: "#directory"
+all-text: Everyone at the centre, by name
+person-1-name: Dr Amara Osei
+person-1-initials: AO
+person-1-role: GP partner
+person-1-does: Looks after long-term conditions such as diabetes and high blood pressure, and reviews your medicines once a year.
+person-1-days: In on Mondays, Tuesdays and Thursdays
+person-1-src: catalog/team-osei.svg
+person-2-name: Dr Tomasz Wilk
+person-2-initials: TW
+person-2-role: GP
+person-2-does: Takes the same-day appointments, so when you ring at eight with something new it is usually him you see.
+person-2-days: In every weekday morning
+person-2-src: catalog/team-wilk.svg
+person-3-name: Rina Patel
+person-3-initials: RP
+person-3-role: Practice nurse
+person-3-does: Does smear tests, travel jabs and wound dressings, and talks you through a new diagnosis at your own pace.
+person-3-days: In Tuesday to Friday
+person-3-src: catalog/team-patel.svg
+person-4-name: Joel Hartley
+person-4-initials: JH
+person-4-role: Clinical pharmacist
+person-4-does: Answers questions about side effects and sorts out a repeat prescription that will not go through.
+person-4-days: In on Mondays, Wednesdays and Fridays
+person-4-src: catalog/team-hartley.svg
+person-5-name: Bea Lindqvist
+person-5-initials: BL
+person-5-role: Physiotherapist
+person-5-does: Sees backs, knees and shoulders without a doctor's referral first, so you can book her directly.
+person-5-days: In on Wednesday and Thursday evenings
+person-5-src: catalog/team-lindqvist.svg
+person-6-name: Sunil Mehra
+person-6-initials: SM
+person-6-role: Practice manager
+person-6-does: Reads every complaint himself and replies to you in writing within ten working days.
+person-6-days: In every weekday
+person-6-src: catalog/team-mehra.svg
+# The group portrait: the front desk in one drawing, named from left to right by their number.
+group-title: The front desk, who answers when you ring
+group-lede: Five people take every call and every visit. Say what you need and they find the right person for it.
+group-key: From left to right
+group-src: catalog/team-front-desk.svg
+group-alt: The five people of the front desk standing in a row behind the reception counter, a clock on the wall behind them.
+person-7-name: Carys Bell
+person-7-role: Reception lead
+person-7-does: Plans the rota so the phones are answered from eight, and sorts out a booking that went wrong.
+person-8-name: Femi Adeyemi
+person-8-role: Care navigator
+person-8-does: Listens to what is wrong on the phone and books you with the person who can help soonest.
+person-9-name: Ingrid Saar
+person-9-role: Prescriptions clerk
+person-9-does: Checks each repeat request against your record and sends it to the pharmacy you chose.
+person-10-name: Priya Nair
+person-10-role: Medical secretary
+person-10-does: Types the doctors' referral letters and tells you when the hospital has received yours.
+person-11-name: Gareth Pryce
+person-11-role: Receptionist
+person-11-does: Checks you in at the desk, finds you a quiet room if you need one and calls you through.
+# The directory: every member of staff in a table that sorts by any column, and the way to reach anyone not listed.
+dir-title: Everyone at Wenlow Health Centre
+dir-lede: The eight people you are most likely to see. Sort the table by role, or by the first day of the week someone is in, to find who to ask for.
+caption: Staff at Wenlow Health Centre, by surname
+caption-id: team-directory-caption
+sort-note: Choose a column head to sort the table by it.
+sort-rising: rising
+sort-falling: falling
+sort-status: "Sorted by {column}, {order}."
+col-name: Name
+col-role: Role
+col-does: What they do for you
+col-days: When they are in
+dir-missing: Looking for someone who is not listed?
+reception-href: "tel:+441632960214"
+reception-text: Ring reception on 01632 960214
+# On duty: who is in on one day, by the part of the day, with the room each person works from.
+duty-title: Who is in on
+duty-date: Thursday 10 December
+duty-date-iso: "2026-12-10"
+shift-1: Morning
+shift-2: Afternoon
+shift-3: Evening clinic
+to: to
+person-1-room: Room 2
+person-2-room: Room 1
+person-3-room: Treatment room
+person-4-room: Room 4
+person-5-room: Physio room, first floor
+person-6-room: Office by the lift
+# The lead: one person in full, her own words on how she works, and the rest of the team beside her.
+lead-title: Dr Amara Osei leads the clinical team
+lead-lede: She has been a GP partner here for eleven years and sees most of the centre's patients with long-term conditions.
+lead-alt: Dr Amara Osei in a teal cardigan, smiling, against a pale green wall.
+lead-words: Come in early with something small.
+lead-words-why: I would much rather spend ten minutes on a worry than an hour on what it turned into.
+lead-with: Working with her
+# The directory sorts people by surname (pN-sort); the two from the front desk carry their days too.
+person-1-sort: Osei, Amara
+person-2-sort: Wilk, Tomasz
+person-3-sort: Patel, Rina
+person-4-sort: Hartley, Joel
+person-5-sort: Lindqvist, Bea
+person-6-sort: Mehra, Sunil
+person-7-sort: Bell, Carys
+person-8-sort: Adeyemi, Femi
+person-7-days: In every weekday
+person-8-days: In on Mondays, Tuesdays and Fridays
+# The days sort by the first day of the week each person is in, Monday 1 to Sunday 7 (pN-day).
+person-1-day: 1
+person-2-day: 1
+person-3-day: 2
+person-4-day: 1
+person-5-day: 3
+person-6-day: 1
+person-7-day: 1
+person-8-day: 1

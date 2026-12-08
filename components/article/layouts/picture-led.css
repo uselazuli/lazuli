@@ -1,0 +1,187 @@
+/*
+  article, the picture first: the opening figure spans the band, then the heading on the first six of twelve
+  columns with the opening paragraph and the byline beside it on the last six, both resting on one baseline. The
+  text runs at the reading measure from the second column, and the table of contents stands on the last three,
+  sticking near the top while the text scrolls. The inner figure stays as wide as the text. Notes and sources close
+  the piece under a rule. On a tablet and a phone the heading stands over the opening paragraph and the table of
+  contents over the text.
+*/
+[data-layout="picture-led"] .art-pl__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--art-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="picture-led"] .art-pl__opening {
+  grid-column: 1 / -1;
+  max-inline-size: none;
+  margin-bottom: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+}
+
+[data-layout="picture-led"] .art-pl__head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+  align-items: end;
+  margin-bottom: clamp(calc(2.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space)));
+}
+
+[data-layout="picture-led"] .art-pl__title {
+  grid-column: 1 / 7;
+  grid-row: 1 / span 2;
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--art-t3), 4vw, var(--art-t5));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="picture-led"] .art-pl__standfirst,
+[data-layout="picture-led"] .art-pl__byline {
+  grid-column: 7 / -1;
+}
+
+[data-layout="picture-led"] .art-pl__standfirst {
+  margin: 0;
+  font-size: var(--art-t1);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+[data-layout="picture-led"] .art-pl__byline {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  margin: 0;
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: var(--art-rule) solid var(--lz-line);
+  color: var(--art-quiet);
+  font-size: 0.9375rem;
+}
+
+[data-layout="picture-led"] .art-pl__author {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="picture-led"] .art-pl__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+[data-layout="picture-led"] .art-pl__story {
+  grid-column: 2 / 10;
+  font-size: var(--art-read);
+}
+
+[data-layout="picture-led"] .art-pl__toc {
+  grid-column: 10 / -1;
+  grid-row: 1;
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+}
+
+[data-layout="picture-led"] .art-pl__part {
+  margin: calc(2 * var(--lz-space)) 0 calc(0.75 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--art-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="picture-led"] .art-pl__part:first-child {
+  margin-top: 0;
+}
+
+[data-layout="picture-led"] .art-pl__text {
+  max-width: var(--art-line);
+  margin: 0 0 var(--lz-space);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+[data-layout="picture-led"] .art-pl__figure,
+[data-layout="picture-led"] .art-pl__quote {
+  max-inline-size: var(--art-line);
+  margin-block: calc(1.5 * var(--lz-space)) calc(2 * var(--lz-space));
+  font-size: 1rem;
+}
+
+[data-layout="picture-led"] .art-pl__write {
+  margin: var(--lz-space) 0 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="picture-led"] .art-pl__notes,
+[data-layout="picture-led"] .art-pl__sources {
+  max-width: var(--art-line);
+  margin-top: calc(2.5 * var(--lz-space));
+  padding-top: var(--lz-space);
+  border-top: calc(2 * var(--art-rule)) solid var(--lz-ink);
+  font-size: 0.9375rem;
+}
+
+[data-layout="picture-led"] .art-pl__sources {
+  margin-top: calc(1.5 * var(--lz-space));
+  border-top: var(--art-rule) solid var(--lz-line);
+}
+
+[data-layout="picture-led"] .art-pl__end-title {
+  margin: 0 0 calc(0.5 * var(--lz-space));
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="picture-led"] .art-pl__note-list,
+[data-layout="picture-led"] .art-pl__source-list {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding-inline-start: calc(1.5 * var(--lz-space));
+  color: var(--art-quiet);
+}
+
+[data-layout="picture-led"] .art-pl__note-list li:target {
+  color: var(--lz-ink);
+  background: var(--lz-surface-1);
+}
+
+@media (max-width: 64rem) {
+  [data-layout="picture-led"] .art-pl__title,
+  [data-layout="picture-led"] .art-pl__standfirst,
+  [data-layout="picture-led"] .art-pl__byline,
+  [data-layout="picture-led"] .art-pl__story,
+  [data-layout="picture-led"] .art-pl__toc {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  [data-layout="picture-led"] .art-pl__toc {
+    grid-row: 1;
+    position: static;
+    margin-bottom: calc(2 * var(--lz-space));
+  }
+
+  [data-layout="picture-led"] .art-pl__story {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="picture-led"] .art-pl__standfirst {
+    font-size: var(--art-read);
+  }
+}

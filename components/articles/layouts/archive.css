@@ -1,0 +1,103 @@
+/*
+  articles, archive: the heading and the lede over the table, the table across the band at its own width. The title
+  column is the row head and the link; what the piece argues is the widest column, in the text face; the day and the
+  minutes are lining tabular figures in the quiet ink, the minutes right-aligned so they line up by their last digit.
+  When the table holds no row it leaves, and a line says nothing is published yet.
+*/
+[data-layout="archive"] .arts-arch__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--arts-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3.5vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="archive"] .arts-arch__head,
+[data-layout="archive"] .arts-arch__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="archive"] .arts-arch__head {
+  align-items: end;
+}
+
+[data-layout="archive"] .arts-arch__title {
+  grid-column: 1 / 7;
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--arts-t3), 3vw, var(--arts-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="archive"] .arts-arch__lede {
+  grid-column: 7 / -1;
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="archive"] .arts-arch__table {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+[data-layout="archive"] .arts-arch__table tbody th {
+  min-inline-size: 14rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="archive"] .arts-arch__table tbody th [data-element="link"] {
+  color: var(--lz-ink);
+}
+
+[data-layout="archive"] .arts-arch__table tbody td:nth-child(2) {
+  min-inline-size: 18rem;
+}
+
+[data-layout="archive"] .arts-arch__table tbody td:nth-child(n + 3) {
+  color: var(--arts-quiet);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+[data-layout="archive"] .arts-arch__empty {
+  display: none;
+  grid-column: 1 / 9;
+  margin: 0;
+  padding-block: calc(1.5 * var(--lz-space));
+  border-top: calc(2 * var(--arts-rule)) solid var(--lz-ink);
+  font-size: var(--arts-t1);
+  text-wrap: pretty;
+}
+
+[data-layout="archive"] .arts-arch__body:not(:has(tbody tr)) .arts-arch__table {
+  display: none;
+}
+
+[data-layout="archive"] .arts-arch__body:not(:has(tbody tr)) .arts-arch__empty {
+  display: block;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="archive"] .arts-arch__title,
+  [data-layout="archive"] .arts-arch__lede,
+  [data-layout="archive"] .arts-arch__empty {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="archive"] .arts-arch__lede {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,17 @@
+<!-- cta, card, cta-quiet: the ticket with no button; the action is a plain link in the sentence on the ticket, still marked data-primary, and the stub keeps what comes back. -->
+<section data-piece="cta" data-layout="card" class="cta cta-ticket cta--quiet" aria-labelledby="cta-ticket-title">
+  <div class="cta-ticket__card">
+    <div class="cta-ticket__main">
+      <h2 class="cta-ticket__title" id="cta-ticket-title">{{headline}}</h2>
+      <p class="cta__note">{{note}} <a class="cta__link" href="{{action-href}}" data-primary>{{action-label}}</a>.</p>
+    </div>
+    <div class="cta-ticket__stub">
+      <p class="cta-ticket__label">{{ticket-label}}</p>
+      <ul class="cta-ticket__list" role="list">
+        <li>{{ticket-1}}</li>
+        <li>{{ticket-2}}</li>
+        <li>{{ticket-3}}</li>
+      </ul>
+    </div>
+  </div>
+</section>

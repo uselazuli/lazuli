@@ -1,0 +1,104 @@
+/* Back to top. An in-flow link at the end of long content, complete and visible at rest (never a floating circle that
+   appears on scroll): a small ruled square holding an upward stroke, then the words. Hover fills the square in ink and
+   lifts the stroke a step; pressed sets it down a shade lighter. back-to-top.js scrolls to the target smoothly
+   (instantly under reduced motion or the still axis) and moves focus there; with no script the browser jumps there.
+   Sizes s, m (the default) and l, each at least 24 px tall. */
+[data-element="back-to-top"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.625);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  padding-inline-end: calc(var(--lz-space) * 0.25);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: var(--lz-case-label);
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="back-to-top"][data-size="s"] {
+  min-block-size: calc(var(--lz-control-h) * 0.75);
+  font-size: 0.875rem;
+}
+[data-element="back-to-top"][data-size="l"] {
+  min-block-size: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+[data-element="back-to-top"] > [data-part="mark"] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 2em;
+  block-size: 2em;
+  border: max(1px, var(--lz-border-w)) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="back-to-top"] > [data-part="mark"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--lz-dur-2) var(--lz-ease-spring);
+}
+[data-element="back-to-top"][data-form="link"] > [data-part="text"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+[data-element="back-to-top"]:hover > [data-part="mark"] {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+}
+[data-element="back-to-top"]:hover > [data-part="mark"] > svg {
+  translate: 0 -0.125em;
+}
+[data-element="back-to-top"]:hover > [data-part="text"] {
+  text-decoration-color: currentColor;
+}
+[data-element="back-to-top"]:active > [data-part="mark"] {
+  border-color: var(--lz-ink);
+  background-color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  color: var(--lz-paper);
+}
+[data-element="back-to-top"]:active > [data-part="mark"] > svg {
+  translate: 0 0;
+}
+[data-element="back-to-top"]:active > [data-part="text"] {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="back-to-top"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="back-to-top"] > [data-part="mark"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the square still fills, the stroke does not move. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="back-to-top"] > [data-part="mark"] > svg {
+    translate: none !important;
+    transition: none !important;
+  }
+}

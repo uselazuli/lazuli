@@ -1,0 +1,21 @@
+# The state of a timeline item is data: data-state="done", "current" or "upcoming" (the state slot) picks the mark on
+# the spine, and the status slot says it in a word.
+kind: element
+id: timeline-item
+name: Timeline item
+family: data
+rules: [RV2, RV3, TR1]
+tokens: [action, border-w, case-label, font-text, ink, line, measure, numerals, paper, space, track-label, weight-display, weight-text]
+slots: [time, datetime, state, status, title, detail]
+forms: [spine]
+sizes: [s, m, l]
+states: [done, current, upcoming]
+script: false
+motion: false
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one timeline item alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one timeline item alone has no composition to measure (no block can lead when it is the only block)" }
+    - { rule: PA11, reason: "a timeline item reports what happened and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "a timeline item reports what happened and holds no action, so a page holding only it shows no main action; the main action of a page is its solid button" }

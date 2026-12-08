@@ -1,0 +1,135 @@
+/*
+  how-it-works, sentence: the service told as one run of phrases. The steps of the ordered list are set inline, one
+  after another, in the body size of the text face. Each opens with what the person does, in the display face a step
+  under the heading with its number raised before it and a full stop after it; what they get follows as the next
+  sentence at the body size in a quieter ink, and when it happens closes the step in the label voice, so the doing
+  can be skimmed and the getting read. The heading leads above the run; the whole time, the action and the price sit
+  in one row under it.
+*/
+[data-layout="sentence"] .hiw-run__frame {
+  display: grid;
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+[data-layout="sentence"] .hiw-run__title {
+  margin: 0;
+  padding-bottom: calc(0.75 * var(--lz-space));
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--hiw-t3), 3vw, var(--hiw-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sentence"] .hiw-run__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: hiw-run;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="sentence"] .hiw-run__step {
+  display: inline;
+  counter-increment: hiw-run;
+}
+
+/* The number opens what the person does, held to its first word by a no-break space so it never ends a line. */
+[data-layout="sentence"] .hiw-run__do::before {
+  content: counter(hiw-run) "\00a0";
+  color: var(--hiw-quiet);
+  font-family: var(--lz-font-text);
+  font-size: 0.45em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  vertical-align: 0.9em;
+}
+
+[data-layout="sentence"] .hiw-run__step + .hiw-run__step {
+  margin-inline-start: 0.5em;
+}
+
+[data-layout="sentence"] .hiw-run__do {
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--hiw-t2), 2.4vw, var(--hiw-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="sentence"] .hiw-run__get {
+  color: var(--hiw-quiet);
+  font-family: var(--lz-font-text);
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="sentence"] .hiw-run__get-label {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="sentence"] .hiw-run__when {
+  font-family: var(--lz-font-text);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="sentence"] .hiw-run__when::before {
+  content: "(";
+}
+
+[data-layout="sentence"] .hiw-run__when::after {
+  content: ")";
+}
+
+[data-layout="sentence"] .hiw-run__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: var(--lz-space);
+  padding-top: calc(1.25 * var(--lz-space));
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="sentence"] .hiw-run__total {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--hiw-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+/* The action fills the room left in the row, up to 32rem. */
+[data-layout="sentence"] .hiw-run__act {
+  flex: 1 1 18rem;
+  max-width: min(100%, 32rem);
+  margin: 0;
+}
+
+[data-layout="sentence"] .hiw-run__act > [data-element="button"] {
+  inline-size: 100%;
+}
+
+[data-layout="sentence"] .hiw-run__price {
+  max-width: 28ch;
+  margin: 0;
+  color: var(--hiw-quiet);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}

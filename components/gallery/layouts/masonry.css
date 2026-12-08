@@ -1,0 +1,286 @@
+/*
+  gallery, masonry: the heading holds a rail at the start side and stays in view while the work scrolls past it on
+  wide screens. The work runs in columns, each picture at the shape of its drawing (the image frame at the drawing's
+  own ratio), packed down its column, so the columns end at different heights instead of on one line. Under each
+  picture its name and what was done. One piece keeps a reading width instead of a third of the rail; no piece shows
+  the empty line. The columns read down, one after the other, as the list is written. Pictures are shown as drawn.
+  Type steps on the look's scale.
+*/
+section[data-piece="gallery"][data-layout="masonry"] {
+  --mason-t1: calc(1rem * var(--lz-scale));
+  --mason-t2: calc(var(--mason-t1) * var(--lz-scale));
+  --mason-t3: calc(var(--mason-t2) * var(--lz-scale));
+  --mason-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --mason-gap: clamp(var(--lz-space), 2vw, calc(2 * var(--lz-space)));
+  font-weight: var(--lz-weight-text);
+}
+
+[data-layout="masonry"] .gallery-mason__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  align-items: start;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+/* The rail: the heading, what the band holds and how many pieces, held in view while the columns pass. */
+[data-layout="masonry"] .gallery-mason__head {
+  grid-column: 1 / 5;
+  grid-row: 1 / span 3;
+  position: sticky;
+  top: calc(2 * var(--lz-space));
+  display: grid;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+  padding-right: var(--lz-space);
+}
+
+[data-layout="masonry"] .gallery-mason__eyebrow,
+[data-layout="masonry"] .gallery-mason__lede,
+[data-layout="masonry"] .gallery-mason__count {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="masonry"] .gallery-mason__eyebrow {
+  color: var(--mason-quiet);
+  font-size: 0.9375rem;
+  letter-spacing: var(--lz-track-label);
+}
+
+[data-layout="masonry"] .gallery-mason__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--mason-t3);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="masonry"] .gallery-mason__lede {
+  max-width: 30ch;
+  font-size: var(--mason-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* How many pieces, under a short rule, so the rail ends on a fact. */
+[data-layout="masonry"] .gallery-mason__count {
+  max-width: 28ch;
+  padding-top: calc(0.75 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--lz-line);
+  color: var(--mason-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* The columns. */
+[data-layout="masonry"] .gallery-mason__works {
+  grid-column: 5 / -1;
+  grid-row: 1;
+  columns: 3;
+  column-gap: var(--mason-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="masonry"] .gallery-mason__work {
+  display: grid;
+  row-gap: calc(0.375 * var(--lz-space));
+  break-inside: avoid;
+  margin: 0 0 calc(2 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="masonry"] .gallery-mason__work [data-element="image-frame"] {
+  max-inline-size: none;
+  margin-bottom: calc(0.375 * var(--lz-space));
+}
+
+/* The long tandem keeps its own long shape, which the frame has no ratio name for. */
+[data-layout="masonry"] .gallery-mason__work [data-ratio="12:5"] {
+  --image-frame-ratio: 12 / 5;
+}
+
+[data-layout="masonry"] .gallery-mason__name,
+[data-layout="masonry"] .gallery-mason__done {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="masonry"] .gallery-mason__name {
+  font-weight: clamp(600, var(--lz-weight-display), 700);
+  line-height: 1.35;
+}
+
+[data-layout="masonry"] .gallery-mason__done {
+  color: var(--mason-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* One piece takes a reading width of the rail's other side, not a third of it. */
+[data-layout="masonry"] .gallery-mason__works:not(:has(> li:nth-child(2))) {
+  columns: 1;
+  max-width: 40rem;
+}
+
+[data-layout="masonry"] .gallery-mason__empty {
+  display: none;
+  grid-column: 5 / -1;
+  grid-row: 1;
+  max-width: 34rem;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--mason-t1);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="masonry"] .gallery-mason__works:not(:has(> li)) {
+  display: none;
+}
+
+[data-layout="masonry"] .gallery-mason__works:not(:has(> li)) ~ .gallery-mason__empty {
+  display: block;
+}
+
+[data-layout="masonry"] .gallery-mason__foot {
+  grid-column: 5 / -1;
+  grid-row: 2;
+  max-width: 40rem;
+  margin: var(--lz-space) 0 0;
+  color: var(--mason-quiet);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-layout="masonry"] .gallery-mason__frame:not(:has(.gallery-mason__work)) .gallery-mason__foot {
+  display: none;
+}
+
+/* Narrower: the heading across the top, the work in two columns under it. */
+@media (max-width: 64rem) {
+  [data-layout="masonry"] .gallery-mason__head {
+    grid-column: 1 / 10;
+    grid-row: 1;
+    position: static;
+    margin-bottom: calc(2.5 * var(--lz-space));
+  }
+
+  [data-layout="masonry"] .gallery-mason__works,
+  [data-layout="masonry"] .gallery-mason__empty {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    columns: 2;
+  }
+
+  [data-layout="masonry"] .gallery-mason__foot {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  [data-layout="masonry"] .gallery-mason__title {
+    font-size: var(--mason-t2);
+  }
+}
+
+/* A phone: still two columns, so the pictures keep their different heights side by side. */
+@media (max-width: 40rem) {
+  [data-layout="masonry"] .gallery-mason__head {
+    grid-column: 1 / -1;
+    padding-right: 18%;
+  }
+
+  [data-layout="masonry"] .gallery-mason__works {
+    column-gap: var(--lz-space);
+  }
+
+  [data-layout="masonry"] .gallery-mason__work {
+    margin-bottom: calc(1.5 * var(--lz-space));
+  }
+
+  [data-layout="masonry"] .gallery-mason__name {
+    font-size: 0.9375rem;
+  }
+
+  [data-layout="masonry"] .gallery-mason__done {
+    font-size: 0.875rem;
+  }
+}
+
+/* With gallery-wall (breaks UR2): the columns run edge to edge across the screen with hairline gaps and fill the
+   first view; the rail drops under the wall as a heading row. */
+[data-layout="masonry"].gallery--wall .gallery-mason__frame {
+  max-width: none;
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__works {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  columns: 4;
+  column-gap: calc(0.25 * var(--lz-space));
+  margin-inline: calc(0.25 * var(--lz-space) - var(--gallery-gutter));
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__work {
+  row-gap: 0;
+  margin-bottom: calc(0.25 * var(--lz-space));
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__work [data-element="image-frame"] {
+  margin-bottom: 0;
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__work [data-part="picture"] {
+  border-radius: 0;
+}
+
+[data-layout="masonry"].gallery--wall :is(.gallery-mason__name, .gallery-mason__done) {
+  padding-inline: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__name {
+  padding-top: calc(0.375 * var(--lz-space));
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__done {
+  padding-bottom: calc(0.5 * var(--lz-space));
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__head {
+  grid-column: 1 / 9;
+  grid-row: 2;
+  position: static;
+  margin-top: clamp(calc(2 * var(--lz-space)), 4vw, calc(3 * var(--lz-space)));
+}
+
+[data-layout="masonry"].gallery--wall .gallery-mason__foot {
+  grid-column: 9 / -1;
+  grid-row: 2;
+  align-self: end;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="masonry"].gallery--wall .gallery-mason__works {
+    columns: 3;
+  }
+
+  [data-layout="masonry"].gallery--wall .gallery-mason__head,
+  [data-layout="masonry"].gallery--wall .gallery-mason__foot {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="masonry"].gallery--wall .gallery-mason__works {
+    columns: 2;
+  }
+}

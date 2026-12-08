@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Lucia, gray haired, in a blue coat, beside her touring bike with a name painted along the top tube</title>
+<rect width="480" height="600" fill="#e7dcc8"/>
+<rect x="300" y="60" width="150" height="210" fill="#c8d4cf"/>
+<path d="M375 60 V270 M300 165 H450" stroke="#e7dcc8" stroke-width="8"/>
+<rect y="490" width="480" height="110" fill="#9a8f80"/>
+<path d="M70 520 L82 360 Q94 286 150 278 L210 278 Q266 286 278 360 L290 520 Z" fill="#2f4f73"/>
+<rect x="160" y="230" width="40" height="58" rx="14" fill="#e3b897"/>
+<ellipse cx="180" cy="190" rx="54" ry="66" fill="#e3b897"/>
+<path d="M118 220 Q110 116 180 110 Q250 116 242 220 Q232 156 180 150 Q128 156 118 220 Z" fill="#c4c0b8"/>
+<circle cx="60" cy="500" r="92" fill="none" stroke="#24282e" stroke-width="11"/>
+<g stroke="#6d747c" stroke-width="2.3"><line x1="-24.6" y1="500" x2="144.6" y2="500"/><line x1="-13.3" y1="457.7" x2="133.3" y2="542.3"/><line x1="17.7" y1="426.7" x2="102.3" y2="573.3"/><line x1="60" y1="415.4" x2="60" y2="584.6"/><line x1="102.3" y1="426.7" x2="17.7" y2="573.3"/><line x1="133.3" y1="457.7" x2="-13.3" y2="542.3"/></g>
+<circle cx="60" cy="500" r="9.2" fill="#24282e"/>
+<circle cx="400" cy="500" r="92" fill="none" stroke="#24282e" stroke-width="11"/>
+<g stroke="#6d747c" stroke-width="2.3"><line x1="315.4" y1="500" x2="484.6" y2="500"/><line x1="326.7" y1="457.7" x2="473.3" y2="542.3"/><line x1="357.7" y1="426.7" x2="442.3" y2="573.3"/><line x1="400" y1="415.4" x2="400" y2="584.6"/><line x1="442.3" y1="426.7" x2="357.7" y2="573.3"/><line x1="473.3" y1="457.7" x2="326.7" y2="542.3"/></g>
+<circle cx="400" cy="500" r="9.2" fill="#24282e"/>
+
+<path d="M60 500 L202.8 511 L175.6 389.6 Z M202.8 511 L355.8 428.2 L345.6 398.8 L175.6 389.6 M355.8 428.2 L400 500" fill="none" stroke="#6b2f2a" stroke-width="8.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175.6 389.6 L171.9 371.2" stroke="#8a9096" stroke-width="5.8"/>
+<rect x="151.7" y="362" width="42.3" height="11" rx="5.5" fill="#2b2622"/>
+<path d="M345.6 398.8 L341 371.2 L316.2 365.7" fill="none" stroke="#24282e" stroke-width="6.6" stroke-linecap="round"/>
+<path d="M196 395 L334 386" stroke="#e7c98a" stroke-width="5" stroke-dasharray="12 6"/>
+<path d="M260 330 Q300 360 330 380" fill="none" stroke="#2f4f73" stroke-width="28" stroke-linecap="round"/>
+<circle cx="334" cy="384" r="14" fill="#e3b897"/>
+</svg>

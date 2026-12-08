@@ -1,0 +1,41 @@
+- id: LR3
+  name: Learned three
+  area: project
+  moment: review
+  skill: lazuli
+  rule: Keep the fixture simple.
+  why: Valid rule.
+  origin: project
+  source: "2026-11-26: person said keep it simple"
+  when_to_break: When the fixture needs another shape.
+  break_effect: The fixture loses its meaning.
+  test: Read the fixture back.
+  example: A fixture page.
+  counterexample: A page that is not a fixture.
+- id: LR4
+  name: Missing why
+  area: project
+  moment: review
+  skill: lazuli
+  rule: Keep the fixture simple.
+  origin: project
+  source: "2026-11-26: person said keep it simple"
+  when_to_break: When the fixture needs another shape.
+  break_effect: The fixture loses its meaning.
+  test: Read the fixture back.
+  example: A fixture page.
+  counterexample: A page that is not a fixture.
+- id: PA9
+  name: Wrong prefix
+  area: project
+  moment: review
+  skill: lazuli
+  rule: Keep the fixture simple.
+  why: Prefix is not LR.
+  origin: project
+  source: "2026-11-26: person said keep it simple"
+  when_to_break: When the fixture needs another shape.
+  break_effect: The fixture loses its meaning.
+  test: Read the fixture back.
+  example: A fixture page.
+  counterexample: A page that is not a fixture.

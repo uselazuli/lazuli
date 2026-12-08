@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of a customer with gray hair in a blue raincoat holding the back wheel of her bike</title>
+<rect width="480" height="600" fill="#e6cf8f"/>
+<rect x="40" y="56" width="176" height="128" fill="#c9a865"/>
+<g fill="#8a6f3a">
+<circle cx="72" cy="88" r="6"/><circle cx="112" cy="88" r="6"/><circle cx="152" cy="88" r="6"/><circle cx="192" cy="88" r="6"/>
+<circle cx="72" cy="128" r="6"/><circle cx="112" cy="128" r="6"/><circle cx="152" cy="128" r="6"/><circle cx="192" cy="128" r="6"/>
+<circle cx="72" cy="160" r="6"/><circle cx="112" cy="160" r="6"/><circle cx="152" cy="160" r="6"/><circle cx="192" cy="160" r="6"/>
+</g>
+<path d="M104 80 L104 150 M98 150 L110 150" stroke="#3b3f45" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M146 76 Q160 96 146 116 L146 150" stroke="#3b3f45" stroke-width="6" stroke-linecap="round" fill="none"/>
+<rect y="470" width="480" height="130" fill="#a98a52"/>
+<path d="M120 600 L132 438 Q144 352 224 342 L292 342 Q372 352 382 438 L394 600 Z" fill="#3f6286"/>
+<path d="M224 342 L258 420 L292 342 Z" fill="#e9e2d4"/>
+<line x1="258" y1="430" x2="258" y2="600" stroke="#2d4a68" stroke-width="5"/>
+<circle cx="270" cy="470" r="5" fill="#2d4a68"/><circle cx="270" cy="520" r="5" fill="#2d4a68"/>
+<rect x="240" y="288" width="36" height="62" rx="12" fill="#e3b48f"/>
+<ellipse cx="258" cy="240" rx="60" ry="70" fill="#e3b48f"/>
+<path d="M194 246 Q186 158 260 156 Q332 158 322 246 Q314 196 280 186 Q240 196 214 190 Q204 214 206 262 Q196 262 194 246 Z" fill="#c9c7c2"/>
+<g fill="none" stroke="#3b3f45" stroke-width="4">
+<circle cx="236" cy="244" r="15"/><circle cx="282" cy="244" r="15"/><line x1="251" y1="244" x2="267" y2="244"/>
+</g>
+<circle cx="150" cy="470" r="112" fill="none" stroke="#25292e" stroke-width="16"/>
+<circle cx="150" cy="470" r="96" fill="none" stroke="#9aa3ad" stroke-width="6"/>
+<g stroke="#6d757e" stroke-width="3" stroke-linecap="round">
+<line x1="150" y1="376" x2="150" y2="564"/>
+<line x1="56" y1="470" x2="244" y2="470"/>
+<line x1="84" y1="404" x2="216" y2="536"/>
+<line x1="84" y1="536" x2="216" y2="404"/>
+<line x1="114" y1="382" x2="186" y2="558"/>
+<line x1="62" y1="434" x2="238" y2="506"/>
+</g>
+<circle cx="150" cy="470" r="22" fill="#25292e"/>
+<g fill="#5d6670"><circle cx="150" cy="470" r="13"/></g>
+<path d="M300 470 Q300 420 252 410" stroke="#3f6286" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path d="M300 500 Q300 532 254 528" stroke="#3f6286" stroke-width="34" stroke-linecap="round" fill="none"/>
+<ellipse cx="244" cy="412" rx="20" ry="15" fill="#e3b48f" transform="rotate(-30 244 412)"/>
+<ellipse cx="244" cy="528" rx="20" ry="15" fill="#e3b48f" transform="rotate(30 244 528)"/>
+</svg>

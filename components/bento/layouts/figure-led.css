@@ -1,0 +1,102 @@
+/*
+  bento, figure led: the number leads down the left. The head runs across the top with its headline set small, two
+  steps under the default's, so the figure, set far past the ticker's own large size, is the largest type in the
+  band. Under the head the number takes seven columns over two rows, as wide as its tile, with its label, its source
+  and the note for the firing shelf under it; beside it the studio at a glance and the opening hours stack in the
+  other five. A member's words at the middle quote size and the week's firings share the row under them. No picture
+  competes with the figure. The ticker is the one moving tile; the CSS here moves nothing. On a tablet the number
+  takes the whole width under the head and the rest pair up; on a phone they stack.
+*/
+[data-layout="figure-led"] .bento__title {
+  font-size: clamp(var(--bt-t2), 2.4vw, var(--bt-t3));
+}
+
+[data-layout="figure-led"] .bento-figure__lead {
+  grid-column: 1 / -1;
+  align-content: start;
+  row-gap: var(--lz-space);
+  container-type: inline-size;
+}
+
+/* The figure is drawn for up to six characters, as 12,400. With tabular figures no character runs wider than 0.6em,
+   so the figure is set at its tile's width over six such characters: any figure up to six keeps to one line inside
+   the tile at every width, and a shorter one leaves the rest of the line. */
+[data-layout="figure-led"] .bento-figure__lead [data-element="number-ticker"] {
+  --figure-chars: 6;
+  max-inline-size: none;
+}
+
+[data-layout="figure-led"] .bento-figure__lead [data-element="number-ticker"] > [data-part="value"] {
+  font-size: calc(100cqi / (var(--figure-chars) * 0.6));
+  line-height: 1.12;
+}
+
+[data-layout="figure-led"] .bento-figure__lead [data-element="number-ticker"] > [data-part="label"] {
+  font-size: var(--bt-t1);
+}
+
+[data-layout="figure-led"] .bento-figure__glance [data-element="definition-list"] {
+  max-inline-size: none;
+  inline-size: 100%;
+}
+
+[data-layout="figure-led"] .bento-figure__book {
+  align-content: center;
+}
+
+[data-layout="figure-led"] .bento-figure__open {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bt-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 64.0625rem) {
+  [data-layout="figure-led"] .bento-figure__head {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-items: end;
+  }
+
+  [data-layout="figure-led"] .bento-figure__head .bento__title {
+    grid-column: 1 / 8;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  [data-layout="figure-led"] .bento-figure__head .bento__lede,
+  [data-layout="figure-led"] .bento-figure__head .bento__act {
+    grid-column: 8 / -1;
+  }
+
+  [data-layout="figure-led"] .bento-figure__lead {
+    grid-column: 1 / 8;
+    grid-row: 2 / span 2;
+  }
+
+  [data-layout="figure-led"] .bento-figure__glance {
+    grid-column: 8 / -1;
+    grid-row: 2;
+  }
+
+  [data-layout="figure-led"] .bento-figure__book {
+    grid-column: 8 / -1;
+    grid-row: 3;
+  }
+
+  [data-layout="figure-led"] .bento-figure__quote {
+    grid-column: 1 / 7;
+    grid-row: 4;
+  }
+
+  [data-layout="figure-led"] .bento-figure__list {
+    grid-column: 7 / -1;
+    grid-row: 4;
+  }
+}

@@ -1,0 +1,14 @@
+id: ZZ1
+name: Fixture rule ZZ1
+area: alpha
+moment: review
+skill: fixture-skill
+rule: Keep the fixture simple.
+why: A fixture needs one valid rule.
+origin: source
+source: Fixture source
+when_to_break: When the fixture needs another shape.
+break_effect: The fixture loses its meaning.
+test: Read the fixture back.
+example: A fixture page.
+counterexample: A page that is not a fixture.

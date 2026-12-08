@@ -1,0 +1,72 @@
+/* Keyboard keys. Nested kbd elements, the HTML meaning of keys pressed together, each drawn as a keycap: a surface-1
+   face, the look's raised shadow, and a ledge, a heavier bottom edge printed over the face in multiply, so it is a
+   shade of the face in both schemes: darker than the face on a light page and on a dark one (a mix toward the ink
+   would turn light on a dark page and read as a highlight). The key takes the look's small radius with a squircle
+   corner, so where the browser draws corner-shape a pill or round look gets a rounded square, a key, and not a pill
+   that reads as a button or a tag; on the cut look it keeps the bevel. A browser without corner-shape (Firefox and
+   Safari today) draws the radius alone, so there a pill look still draws round-ended keys. In forced colors, where
+   the ledge band is dropped, the bottom border grows to the ledge's height. A single letter gets a square cap. The joiner is quieter ink. It follows
+   the text size around it (em). */
+[data-element="kbd"] {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 600);
+  line-height: 1;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="kbd"][data-form="keys"] > [data-part="key"] {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 2em;
+  min-block-size: 2em;
+  padding: 0.3em 0.5em calc(0.2em + 0.16em);
+  --kbd-ledge: calc(var(--lz-border-w) + 0.16em);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: squircle;
+  background-color: var(--lz-surface-1);
+  background-image: linear-gradient(to top, color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper)) var(--kbd-ledge), transparent var(--kbd-ledge));
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  box-shadow: var(--lz-elev-1);
+  max-inline-size: 100%;
+  font: inherit;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+[data-element="kbd"] > [data-part="joiner"] {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  font-weight: inherit;
+}
+
+/* Forced colors drop the ledge band; the bottom border carries it, in the system color. */
+@media (forced-colors: active) {
+  [data-element="kbd"][data-form="keys"] > [data-part="key"] {
+    border-block-end-width: var(--kbd-ledge);
+  }
+}
+
+/* The cut look keeps its bevel. */
+@container style(--lz-corner: bevel) {
+  [data-element="kbd"][data-form="keys"] > [data-part="key"] {
+    corner-shape: bevel;
+  }
+}
+
+/* The cut look where corner-shape is missing: keys are small, so they are squared instead of clipped. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="kbd"][data-form="keys"] > [data-part="key"] {
+      border-radius: 0;
+    }
+  }
+}

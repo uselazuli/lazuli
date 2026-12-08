@@ -1,0 +1,27 @@
+# Synthetic copy for the slots of the prompt field, shown by lazuli show-catalog. label names the field; field-id and
+# message-id are the ids of the text and of its field message, one pair per field on a page; help says what to ask;
+# error replaces it when a file was refused, and names the fix; action is the address the form posts to (method
+# post, multipart, so the attached files go with it); name and files-name are the form names of the text
+# and of the attached files; accept lists the file types taken (as the accept attribute); files-label names the list
+# of attached files; attach is the words on the key that attaches files; keys says how Enter works with a
+# keyboard and a mouse (the script swaps it in); keys-touch says how it works on a touch screen and with no
+# script, where Enter adds a line and only the send key sends; send is the
+# words on the send key; remove starts the name of each file's remove key ("Remove brakes.jpg"); added and removed
+# start what the status says when files are attached or one is removed.
+label: Ask the workshop
+field-id: workshop-question
+message-id: workshop-question-message
+help: Ask about a repair, a part or your booking. A photo of the problem helps.
+error: That file was not attached. Attach JPG or PNG photos.
+action: /workshop/questions
+name: question
+files-name: question-photos
+accept: "image/jpeg,image/png"
+files-label: Attached photos
+attach: Attach photos
+keys: Enter sends, Shift+Enter adds a line
+keys-touch: The send key sends, Enter adds a line
+send: Send question
+remove: Remove
+added: "Attached:"
+removed: "Removed:"

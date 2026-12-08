@@ -1,0 +1,14 @@
+# Synthetic copy for the slots of the sparkline, shown by lazuli show-catalog. label says what is counted and label-id
+# is its id (the sparkline is a group named by it, one per sparkline on a page); value and unit are the latest
+# figure, and summary says in words how the line moved and where it peaked, since the line itself is hidden from
+# assistive tech and only repeats those words. points are the line's x,y pairs in a box 100 wide and 32 high (x from
+# 0 to 100, y from 0 at the top to 32 at the bottom, so a higher count has a smaller y); end-x and end-y repeat the last
+# pair, which places the dot on the last reading.
+label-id: bookings-week
+label: Bookings this week
+value: "38"
+unit: bookings
+points: "0,22 16.7,24 33.3,17 50,19 66.7,12 83.3,4 100,9"
+end-x: "100"
+end-y: "9"
+summary: "Up from 29 last week. Saturday was the busiest day, with 9."

@@ -1,0 +1,157 @@
+/*
+  header, breadcrumb: for a page deep in a site. The name, a short rule standing up, then the trail from the top of
+  the site to this page in the breadcrumb element, and at the end the menu with every destination, at every width.
+  The trail is the widest part of the line, so where you are reads before where you could go.
+  With no script the menu button leaves and the destinations show as a line of links under the trail.
+  At 48rem and below the trail takes its own line under the name and the menu button.
+*/
+[data-layout="breadcrumb"] .header-trail__bar {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-areas:
+    "name trail menu"
+    "plain plain plain";
+  align-items: center;
+  column-gap: calc(1.5 * var(--lz-space));
+  margin: 0;
+  padding-block: calc(0.75 * var(--lz-space));
+  padding-inline: clamp(var(--lz-space), 3vw, calc(2.5 * var(--lz-space)));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="breadcrumb"] .header-trail__name {
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="breadcrumb"] .header-trail__name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.12em;
+}
+
+[data-layout="breadcrumb"] .header-trail__name:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-action));
+}
+
+[data-layout="breadcrumb"] .header-trail__name:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="breadcrumb"] .header-trail__name {
+  grid-area: name;
+  font-size: calc(1rem * var(--lz-scale));
+}
+
+[data-layout="breadcrumb"] [data-element="breadcrumb"] {
+  grid-area: trail;
+  padding-inline-start: calc(1.5 * var(--lz-space));
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="breadcrumb"] .header-trail__bar > [data-element="mobile-menu"] {
+  grid-area: menu;
+}
+
+[data-layout="breadcrumb"] .header-trail__plain {
+  grid-area: plain;
+  display: none;
+}
+
+[data-layout="breadcrumb"] .header-trail__plain ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.25 * var(--lz-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--lz-control-h);
+  color: var(--lz-ink);
+  text-decoration: none;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(50% - 0.95em);
+  block-size: max(1px, var(--lz-border-w));
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a:hover::after {
+  opacity: 1;
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a:active {
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+/* The page you are on is where you stand, not a way to go: no underline, only the weight and the full ink. */
+[data-layout="breadcrumb"] [data-element="breadcrumb"] a[aria-current="page"],
+[data-layout="breadcrumb"] [data-element="breadcrumb"] a[aria-current="page"]:active {
+  text-decoration-line: none;
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a[aria-current="page"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a[aria-current="page"]:hover {
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a[aria-current="page"]::after {
+  block-size: calc(3 * max(1px, var(--lz-border-w)));
+  opacity: 1;
+}
+
+[data-layout="breadcrumb"] .header-trail__plain a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+@media (scripting: none) {
+  [data-layout="breadcrumb"] .header-trail__bar > [data-element="mobile-menu"] {
+    display: none;
+  }
+
+  [data-layout="breadcrumb"] .header-trail__plain {
+    display: block;
+  }
+}
+
+@media (max-width: 48rem) {
+  [data-layout="breadcrumb"] .header-trail__bar {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas:
+      "name menu"
+      "trail trail"
+      "plain plain";
+    row-gap: calc(0.5 * var(--lz-space));
+  }
+
+  [data-layout="breadcrumb"] [data-element="breadcrumb"] {
+    padding-block-start: calc(0.5 * var(--lz-space));
+    padding-inline-start: 0;
+    border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+    border-inline-start: 0;
+  }
+}

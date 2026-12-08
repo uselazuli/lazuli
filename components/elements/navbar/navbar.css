@@ -1,0 +1,598 @@
+/* Navbar. The wordmark (the display face, a link home), the top destinations, and the one main action of the site at
+   the end. The bar stands on one rule, the look's line; the current page is that same rule drawn thick in ink under
+   its link (aria-current="page"), so "you are here" is part of the bar. Hover draws a thin line in from the reading
+   edge, pressed fills it toward the ink. Below 40rem of bar width the links drop to their own row under the wordmark
+   and wrap, so nothing scrolls sideways and the bar needs no script.
+   Forms: simple (the default), centered (a masthead: the wordmark centered over a row of links), floating-pill (asked
+   for, never the default: the bar lifts off the page as one object, as round as the look's shape), transparent (no
+   ground and no rule, to sit on a hero; data-on="media" on the bar adds a scrim when the hero is a picture) and
+   mega-menu (the first link opens a wide panel of grouped links under the bar: a native popover, so it opens with no
+   script; navbar.js adds the disclosure keys and aria-expanded). */
+[data-element="navbar"] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  column-gap: calc(var(--lz-space) * 1.5);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: calc(var(--lz-control-h) + var(--lz-space) * 1.25);
+  margin: 0;
+  padding-inline: calc(var(--lz-space) * 1.25);
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  container: navbar / inline-size;
+  anchor-name: --navbar-bar;
+  anchor-scope: --navbar-bar;
+}
+
+/* The wordmark: the display face at one step of the look's scale. */
+[data-element="navbar"] > [data-part="brand"] {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  min-block-size: var(--lz-control-h);
+  color: inherit;
+  font-family: var(--lz-font-display);
+  overflow-wrap: anywhere;
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.25;
+  text-decoration: none;
+}
+[data-element="navbar"] > [data-part="brand"]:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+[data-element="navbar"] > [data-part="brand"]:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+  text-underline-offset: 0.2em;
+}
+
+/* simple: the links start a little after the wordmark. */
+[data-element="navbar"][data-form="simple"] > [data-part="brand"] {
+  margin-inline-end: calc(var(--lz-space) * 0.5);
+}
+
+/* The links: one row on the reading edge, each as tall as the bar so its mark lands on the rule. */
+[data-element="navbar"] > [data-part="links"] {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+[data-element="navbar"] > [data-part="links"] > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="navbar"] > [data-part="links"] > ul > li {
+  display: flex;
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.3);
+  box-sizing: border-box;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.75);
+  border: 0;
+  background-color: transparent;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--lz-dur-1) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The mark: a bar on the bar's rule, as wide as the words, drawn in from the reading edge. */
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--lz-space) * 0.75);
+  inset-block-end: calc(max(1px, var(--lz-border-w)) * -1);
+  block-size: calc(max(1px, var(--lz-border-w)) * 3);
+  background-color: var(--lz-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform var(--lz-dur-2) var(--lz-ease-out),
+    background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="navbar"]:dir(rtl) > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+  transform-origin: right center;
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover {
+  background-color: var(--lz-surface-1);
+  color: var(--lz-ink);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  transform: scaleX(1);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active {
+  background-color: var(--lz-surface-2);
+  color: var(--lz-ink);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active::after {
+  background-color: color-mix(in oklab, var(--lz-ink) 70%, transparent);
+  transform: scaleX(1);
+}
+/* The current page, and in the mega menu the section that holds it: full ink, the thick rule. */
+[data-element="navbar"] > [data-part="links"] > ul > li > a[aria-current="page"],
+[data-element="navbar"] > [data-part="links"] > ul > li:has([aria-current="page"]) > [data-part="trigger"] {
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > a[aria-current="page"]::after,
+[data-element="navbar"] > [data-part="links"] > ul > li:has([aria-current="page"]) > [data-part="trigger"]::after {
+  background-color: var(--lz-ink);
+  transform: scaleX(1);
+}
+[data-element="navbar"] :is(a, button):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+[data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):focus-visible {
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+
+/* The main action: a compact solid button at the end of the bar. */
+[data-element="navbar"] > [data-part="action"] {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: calc(var(--lz-control-h) * 0.8);
+  margin-inline-start: auto;
+  padding-inline: var(--lz-space);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="navbar"] > [data-part="action"]:hover {
+  background-color: color-mix(in oklab, var(--lz-action) 86%, var(--lz-ink));
+}
+/* Pressed is a full step past hover; on a dark ground the step reads lighter, as designed. */
+[data-element="navbar"] > [data-part="action"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 72%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+}
+
+/* Narrow bars: the wordmark and the action share the first row while they fit (the wordmark takes the room, so the
+   action ends the row); when they do not, the action drops under the wordmark on the reading edge. The links take
+   their own row and may wrap onto more, so the current mark leaves the bar's rule and becomes the short line under
+   the words (as on the transparent bar), which stays with its link on any row. */
+@container navbar (inline-size < 40rem) {
+  [data-element="navbar"] > [data-part="brand"] {
+    flex: 1 1 auto;
+  }
+  [data-element="navbar"] > [data-part="action"] {
+    margin-inline-start: 0;
+    margin-block-end: calc(var(--lz-space) * 0.25);
+  }
+  [data-element="navbar"] > [data-part="links"] {
+    order: 3;
+    flex-basis: 100%;
+  }
+  [data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]) {
+    padding-inline: calc(var(--lz-space) * 0.5);
+  }
+  [data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+    inset-inline: calc(var(--lz-space) * 0.5);
+    inset-block-end: calc(50% - 1.05em);
+    block-size: calc(max(1px, var(--lz-border-w)) * 2);
+  }
+  [data-element="navbar"] > [data-part="links"] > ul {
+    margin-inline: calc(var(--lz-space) * -0.5);
+  }
+}
+
+/* centered: a masthead. The wordmark in the middle of the first row with the action at its end, the links centered
+   on a second row under a thin line. */
+[data-element="navbar"][data-form="centered"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+  align-items: center;
+  padding-block-start: calc(var(--lz-space) * 0.5);
+}
+[data-element="navbar"][data-form="centered"] > [data-part="brand"] {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: center;
+  text-align: center;
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+}
+[data-element="navbar"][data-form="centered"] > [data-part="action"] {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+[data-element="navbar"][data-form="centered"] > [data-part="links"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-content: center;
+  align-self: stretch;
+  margin-block-start: calc(var(--lz-space) * 0.5);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+[data-element="navbar"][data-form="centered"] > [data-part="links"] > ul {
+  justify-content: center;
+}
+@container navbar (inline-size < 40rem) {
+  [data-element="navbar"][data-form="centered"] > [data-part="brand"] {
+    grid-column: 1 / -1;
+    font-size: calc(1rem * var(--lz-scale));
+  }
+  [data-element="navbar"][data-form="centered"] > [data-part="action"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  [data-element="navbar"][data-form="centered"] > [data-part="links"] {
+    grid-row: 3;
+  }
+  [data-element="navbar"][data-form="centered"] > [data-part="links"] > ul {
+    margin-inline: 0;
+  }
+}
+
+/* floating-pill (asked for, never the default): the bar lifts off the page, a token edge and the look's second
+   elevation, the ends as round as the shape axis allows (square on a straight look). The current link sits in a
+   filled capsule instead of on a rule. The ground, edge and shadow are drawn by ::before, so the narrow query below
+   (which can reach the bar's own pseudo-element, not the bar) can trade the capsule for a panel corner. */
+[data-element="navbar"][data-form="floating-pill"] {
+  isolation: isolate;
+  inline-size: min(100%, 64rem);
+  min-block-size: calc(var(--lz-control-h) + var(--lz-space) * 0.75 + max(1px, var(--lz-border-w)) * 2);
+  margin-inline: auto;
+  margin-block-start: var(--lz-space);
+  padding-inline: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 0.375);
+  padding-block: max(1px, var(--lz-border-w));
+  border: 0;
+  background-color: transparent;
+}
+[data-element="navbar"][data-form="floating-pill"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  border-radius: max(min(var(--lz-radius-pill), calc((var(--lz-control-h) + var(--lz-space) * 0.75) / 2)), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-2);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul {
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.125);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a {
+  min-block-size: calc(var(--lz-control-h) * 0.8);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a::after {
+  display: none;
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a:hover {
+  background-color: var(--lz-surface-3);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a:active {
+  background-color: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 12%);
+  box-shadow: var(--lz-inset);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a[aria-current="page"] {
+  background-color: var(--lz-ink);
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="floating-pill"] > [data-part="action"] {
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+}
+/* Wrapped onto rows, the bar is a panel and no longer a capsule: the look's large corner. */
+@container navbar (inline-size < 40rem) {
+  [data-element="navbar"][data-form="floating-pill"]::before {
+    border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  }
+  [data-element="navbar"][data-form="floating-pill"] > [data-part="action"] {
+    border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  }
+  [data-element="navbar"][data-form="floating-pill"] > [data-part="brand"] {
+    margin-inline-end: calc(var(--lz-space) * 0.875);
+  }
+  [data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul {
+    margin-inline: calc(var(--lz-space) * -0.5) 0;
+    padding-block-end: calc(var(--lz-space) * 0.375);
+  }
+}
+
+/* transparent: no ground and no rule, to sit on a hero; the current mark is a short line under the words. */
+[data-element="navbar"][data-form="transparent"] {
+  border-block-end: 0;
+  background-color: transparent;
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a {
+  color: var(--lz-ink);
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a::after {
+  inset-block-end: calc(50% - 1.05em);
+  block-size: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a:hover {
+  background-color: color-mix(in oklab, var(--lz-ink) 6%, transparent);
+}
+[data-element="navbar"][data-form="transparent"] > [data-part="links"] > ul > li > a:active {
+  background-color: color-mix(in oklab, var(--lz-ink) 12%, transparent);
+}
+/* transparent over a photo or a video (data-on="media" on the bar): the words turn to the paper color and stand on
+   a scrim of the ink laid from the top edge, even under the words and fading out below the bar, so they keep their
+   contrast whatever the picture shows under them (even a patch of the paper color itself). The scrim is the ink
+   and the words the paper, so on a dark theme (light ink, dark paper) it is a pale band with dark words: no token
+   holds a dark color in both themes, and a color function would be a literal. */
+[data-element="navbar"][data-form="transparent"][data-on="media"] {
+  isolation: isolate;
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: -1;
+  block-size: calc(100% + var(--lz-space) * 2.5);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--lz-ink) 74%, transparent),
+    color-mix(in oklab, var(--lz-ink) 74%, transparent) calc(100% - var(--lz-space) * 2.5),
+    color-mix(in oklab, var(--lz-ink) 46%, transparent) calc(100% - var(--lz-space) * 1.75),
+    color-mix(in oklab, var(--lz-ink) 16%, transparent) calc(100% - var(--lz-space) * 0.875),
+    transparent
+  );
+  pointer-events: none;
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]) {
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after {
+  background-color: var(--lz-paper);
+}
+/* Hover and pressed lighten the scrim a little: past 14% of the paper the words would fall under 4.5:1 on a patch of
+   their own color, so pressed stops there and also draws the mark in full. */
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover {
+  background-color: color-mix(in oklab, var(--lz-paper) 9%, transparent);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):hover::after {
+  background-color: color-mix(in oklab, var(--lz-paper) 55%, transparent);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active {
+  background-color: color-mix(in oklab, var(--lz-paper) 14%, transparent);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"]):active::after {
+  background-color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="links"] > ul > li > a[aria-current="page"]::after {
+  background-color: var(--lz-paper);
+}
+/* The wordmark pressed keeps the paper color (a mix toward the ink falls under 4.5:1 on the scrim); its thicker
+   underline is the pressed step. */
+[data-element="navbar"][data-form="transparent"][data-on="media"] > [data-part="brand"]:active {
+  color: var(--lz-paper);
+}
+[data-element="navbar"][data-form="transparent"][data-on="media"] :is(a, button):focus-visible {
+  outline-color: var(--lz-paper);
+}
+
+/* mega-menu: the first link is a disclosure button; its chevron turns when the panel is open. */
+[data-element="navbar"] [data-part="trigger"] > svg {
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="navbar"] [data-part="trigger"][aria-expanded="true"] {
+  color: var(--lz-ink);
+}
+[data-element="navbar"] [data-part="trigger"][aria-expanded="true"] > svg {
+  rotate: 180deg;
+}
+[data-element="navbar"] [data-part="trigger"][aria-expanded="true"]::after {
+  background-color: var(--lz-ink);
+  transform: scaleX(1);
+}
+
+/* The panel: as wide as the bar, right under it, on the first surface with the look's edge and top elevation (a
+   flat look keeps the edge, so it reads over content). Groups of links in columns, and a quiet note at the end.
+   It stays on screen: it ends a space short of the bottom edge and scrolls inside when the room under the bar is
+   short, and turns to open above the bar only when it does not fit under it and fits above (a bar low in the
+   view); a panel that fits under the bar stays there, wherever the bar sits. */
+[data-element="navbar"] [data-part="panel"] {
+  position-anchor: --navbar-bar;
+  position-try-fallbacks: flip-block;
+  inset: auto;
+  top: anchor(bottom);
+  bottom: var(--lz-space);
+  left: anchor(left);
+  right: anchor(right);
+  align-self: start;
+  box-sizing: border-box;
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: 70dvh;
+  margin: 0;
+  padding: calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 1.25);
+  overflow: auto;
+  border: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  border-block-start: 0;
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-elev-3);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  opacity: 0;
+  translate: 0 calc(var(--lz-space) * -0.375);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="navbar"] [data-part="panel"]:popover-open {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 2.5);
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="navbar"] [data-part="panel"]:popover-open {
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+  }
+}
+[data-element="navbar"] [data-part="group-title"] {
+  margin: 0 0 calc(var(--lz-space) * 0.5);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-surface-1));
+  font-size: 0.8125rem;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="navbar"] [data-part="group"] > ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="navbar"] [data-part="group"] a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.8);
+  margin-inline: calc(var(--lz-space) * -0.5);
+  padding-inline: calc(var(--lz-space) * 0.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="navbar"] [data-part="group"] a:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="navbar"] [data-part="group"] a:active {
+  background-color: var(--lz-surface-3);
+}
+/* The current page in the panel: full weight, the thick rule standing on its reading edge. */
+[data-element="navbar"] [data-part="group"] a[aria-current="page"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="navbar"] [data-part="group"] a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 22%;
+  inset-inline-start: 0;
+  inline-size: calc(max(1px, var(--lz-border-w)) * 3);
+  background-color: var(--lz-ink);
+}
+[data-element="navbar"] [data-part="note"] {
+  align-self: start;
+  display: grid;
+  align-content: start;
+  gap: calc(var(--lz-space) * 0.375);
+  padding: var(--lz-space);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+[data-element="navbar"] [data-part="note"] > p {
+  margin: 0;
+  max-inline-size: 34ch;
+}
+[data-element="navbar"] [data-part="note-title"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+[data-element="navbar"] [data-part="note"] > a {
+  justify-self: start;
+  margin-block-start: calc(var(--lz-space) * 0.25);
+  padding-block: calc(var(--lz-space) * 0.25);
+  color: var(--lz-ink);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.22em;
+}
+[data-element="navbar"] [data-part="note"] > a:hover {
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+[data-element="navbar"] [data-part="note"] > a:active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-surface-2));
+  text-decoration-thickness: calc(max(1px, var(--lz-border-w)) * 2);
+}
+
+/* The cut look where corner-shape is missing: the small parts are squared. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="navbar"] :is([data-part="action"], [data-part="note"], [data-part="group"] a),
+    [data-element="navbar"][data-form="floating-pill"]::before,
+    [data-element="navbar"][data-form="floating-pill"] > [data-part="links"] > ul > li > a {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the marks and the panel change at once or by a short fade, and nothing slides or turns. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="navbar"] > [data-part="links"] > ul > li > :is(a, [data-part="trigger"])::after,
+  [data-element="navbar"] [data-part="trigger"] > svg {
+    transition: none !important;
+  }
+  [data-element="navbar"] [data-part="panel"] {
+    translate: none !important;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete !important;
+  }
+}

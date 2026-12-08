@@ -1,0 +1,85 @@
+/*
+  contact, by reason: the heading and its lede over the band; under them the form in two parts side by side. The
+  question of what the message is about leads on the first five columns, its answers set large, each with who reads
+  it and how soon they reply under it; the fields follow on the other seven, past a rule of the ink, with the button
+  at the end. A line closes the band with the other ways in: the phone for anything urgent, the email and the address
+  of the workshop. Below 56rem the question sits over the fields.
+*/
+[data-layout="by-reason"] .ct-why__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--ct-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="by-reason"] .ct-why__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="by-reason"] .ct-why__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--ct-t3), 3.4vw, var(--ct-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="by-reason"] .ct-why__lede {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ct-quiet);
+  font-size: var(--ct-t1);
+  line-height: 1.45;
+}
+
+[data-layout="by-reason"] .ct-why__form {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: calc(2 * var(--lz-space));
+}
+
+[data-layout="by-reason"] .ct-why__reasons {
+  grid-column: 1 / 6;
+  align-self: start;
+}
+
+[data-layout="by-reason"] .ct-why__fields {
+  grid-column: 7 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  padding-inline-start: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  border-inline-start: var(--ct-rule) solid var(--lz-ink);
+}
+
+[data-layout="by-reason"] .ct-why__urgent {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ct-quiet);
+}
+
+[data-layout="by-reason"] .ct-why__address {
+  color: var(--lz-ink);
+}
+
+@media (max-width: 56rem) {
+  [data-layout="by-reason"] .ct-why__head,
+  [data-layout="by-reason"] .ct-why__reasons,
+  [data-layout="by-reason"] .ct-why__fields {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="by-reason"] .ct-why__fields {
+    padding-inline-start: 0;
+    padding-block-start: calc(1.5 * var(--lz-space));
+    border-inline-start: 0;
+    border-block-start: var(--ct-rule) solid var(--lz-ink);
+  }
+}

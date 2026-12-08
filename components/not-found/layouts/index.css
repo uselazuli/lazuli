@@ -1,0 +1,175 @@
+/*
+  not-found, index: the heading runs across the band on one or two lines; under it the reason and the search share a
+  line, and under a thick rule the whole site is laid out as an index: each main part named in the display face with
+  its few pages under it, read across the band. Nothing is boxed: the index is text on the page, ruled like the
+  contents of a printed guide. The code is at the foot.
+  The index takes four parts across at full width, two on a tablet and one on a phone.
+*/
+[data-layout="index"] .not-found-index__sheet {
+  --index-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "why search"
+    "map map"
+    "code code";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(1.5 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="index"] .not-found-index__title {
+  grid-area: title;
+  max-width: 20em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4.4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="index"] .not-found-index__why {
+  grid-area: why;
+  max-width: min(var(--lz-measure), 34em);
+  margin: 0;
+  color: var(--index-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-layout="index"] .not-found-index__search {
+  grid-area: search;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: calc(0.75 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  min-width: 0;
+  margin: 0;
+}
+
+[data-layout="index"] .not-found-index__search [data-element="search-field"] {
+  flex: 1 1 16rem;
+  min-width: 0;
+  max-inline-size: 28rem;
+}
+
+[data-layout="index"] .not-found-index__search > [data-element="button"] {
+  margin-block-start: calc(1.5em + 0.375rem);
+}
+
+[data-layout="index"] .not-found-index__map {
+  grid-area: map;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: calc(2 * var(--lz-space));
+  row-gap: calc(1.5 * var(--lz-space));
+  margin-block-start: var(--lz-space);
+  padding-block-start: calc(1.25 * var(--lz-space));
+  border-block-start: calc(3 * max(1px, var(--lz-border-w))) solid var(--lz-ink);
+}
+
+[data-layout="index"] .not-found-index__map-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="index"] .not-found-index__group {
+  min-width: 0;
+}
+
+[data-layout="index"] .not-found-index__group h3 {
+  margin: 0;
+  padding-block-end: calc(0.5 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="index"] .not-found-index__group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="index"] .not-found-index__group li {
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+[data-layout="index"] .not-found-index__group a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--lz-control-h);
+  color: var(--lz-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out), color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="index"] .not-found-index__group a:hover {
+  background: var(--lz-surface-1);
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, var(--lz-border-w));
+  text-underline-offset: 0.2em;
+}
+
+[data-layout="index"] .not-found-index__group a:active {
+  background: var(--lz-surface-2);
+  color: color-mix(in oklab, var(--lz-ink) 65%, var(--lz-action));
+}
+
+[data-layout="index"] .not-found-index__group a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="index"] .not-found-index__code {
+  grid-area: code;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  color: var(--index-quiet);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="index"] .not-found-index__map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="index"] .not-found-index__sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "why"
+      "search"
+      "map"
+      "code";
+  }
+
+  [data-layout="index"] .not-found-index__map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

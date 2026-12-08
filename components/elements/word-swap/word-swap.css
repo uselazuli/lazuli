@@ -1,0 +1,84 @@
+/* Word swap. A display sentence whose last words change in place a few times, then rest. The resting words are the
+   ones in the markup: the first frame, a page with no script, reduced motion and print all read the whole sentence
+   with them. When it plays (data-state="swapping", once, a few seconds, never more than five), the words on the way
+   share one cell that wraps as one unit, as the resting words do, so the sentence keeps its shape and nothing around
+   it moves; the word leaving rises out and fades as the next rises in from below the baseline, along --lz-ease-out
+   over --lz-dur-2. The swap is the only accent: the words keep the face, weight and color of the sentence, never a highlight of one word. The
+   moving words are hidden from assistive technology, which reads the resting sentence once. Sizes s, m and l step
+   along the look's scale. */
+[data-element="word-swap"] {
+  --swap-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 26ch);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: min(var(--swap-size), calc(1rem + 5vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.12;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-element="word-swap"][data-size="s"] {
+  --swap-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+}
+[data-element="word-swap"][data-size="l"] {
+  --swap-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  max-inline-size: min(100%, 22ch);
+}
+/* Read by assistive technology, out of sight: the resting words while the others move. */
+[data-element="word-swap"] [data-part="spoken"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The swapping words wrap as one unit, at rest and while they move, so the sentence breaks the same way in both. */
+[data-element="word-swap"] [data-part="word"] {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+/* The words on the way, stacked in one cell. */
+[data-element="word-swap"] [data-part="stack"] {
+  display: grid;
+  justify-items: start;
+}
+[data-element="word-swap"][data-form="rise"] [data-part="option"] {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity var(--lz-dur-2) var(--lz-ease-out), transform var(--lz-dur-2) var(--lz-ease-out), visibility 0s linear var(--lz-dur-2);
+}
+[data-element="word-swap"][data-form="rise"] [data-part="option"][data-state="in"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+[data-element="word-swap"][data-form="rise"] [data-part="option"][data-state="out"] {
+  transform: translateY(-0.45em);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-element="word-swap"] [data-part="option"] {
+    transition: none;
+  }
+}
+/* Print shows the resting sentence, even when it is printed mid-swap: the words on the way are left out and the
+   resting words print in their place. */
+@media print {
+  [data-element="word-swap"] [data-part="stack"] {
+    display: none;
+  }
+  [data-element="word-swap"] [data-part="spoken"] {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}

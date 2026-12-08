@@ -1,0 +1,191 @@
+/* Stepper. The steps of one task in order, on one rule: each step is a column whose top edge is a length of the rule.
+   Steps done carry that length in ink and a check in place of their number (with the word for done, hidden, for
+   assistive tech) and stay links back; the current step (aria-current="step") carries the family's thick ink rule,
+   its number and label in full ink at the heavier weight; steps to come keep the look's thin line and a quieter
+   label. The numbers are a CSS counter (the content is a sequence). Under 36rem the steps stack and the rule turns to
+   the reading edge. data-state on each step is done, current or upcoming. */
+[data-element="stepper"] {
+  --st-rule: max(1px, var(--lz-border-w));
+  --st-gap: calc(var(--lz-space) * 0.5);
+  inline-size: 100%;
+  max-inline-size: 52rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.3;
+  container: stepper / inline-size;
+}
+[data-element="stepper"][data-size="s"] {
+  font-size: 0.875rem;
+}
+[data-element="stepper"][data-size="l"] {
+  font-size: 1.125rem;
+  --st-gap: calc(var(--lz-space) * 0.75);
+}
+[data-element="stepper"][data-form="rule"] > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--st-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lz-step;
+}
+[data-element="stepper"] > ol > li {
+  --st-w: var(--st-rule);
+  --st-c: var(--lz-line);
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  counter-increment: lz-step;
+}
+/* The step's length of the rule. */
+[data-element="stepper"] > ol > li::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: var(--st-w);
+  background-color: var(--st-c);
+}
+[data-element="stepper"] > ol > li[data-state="done"] {
+  --st-w: calc(var(--st-rule) * 2);
+  --st-c: var(--lz-ink);
+}
+[data-element="stepper"] > ol > li[aria-current="step"] {
+  --st-w: calc(var(--st-rule) * 4);
+  --st-c: var(--lz-ink);
+}
+
+/* The body of a step: its number over its label; for a step done, the whole body is the link back. */
+[data-element="stepper"] > ol > li > a {
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.3);
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: max(1.5rem, var(--lz-control-h));
+  padding-block: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.4);
+  padding-inline-end: calc(var(--lz-space) * 0.25);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-element="stepper"] > ol > li:not([data-state="done"]) {
+  display: grid;
+  align-content: start;
+  row-gap: calc(var(--lz-space) * 0.3);
+  padding-block: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.4);
+}
+[data-element="stepper"] [data-part="number"] {
+  display: flex;
+  align-items: center;
+  block-size: 1.25em;
+  font-size: 0.8125em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+[data-element="stepper"] li:not([data-state="done"]) > [data-part="number"]::before {
+  content: counter(lz-step, decimal-leading-zero) / "";
+}
+[data-element="stepper"] [data-part="check"] {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  fill: none;
+  stroke: var(--lz-ink);
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+[data-element="stepper"] [data-part="label"] {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+}
+[data-element="stepper"] li[data-state="done"] [data-part="label"] {
+  color: color-mix(in oklab, var(--lz-ink) 85%, var(--lz-paper));
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--st-rule);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="stepper"] li[aria-current="step"] :is([data-part="number"], [data-part="label"]) {
+  color: var(--lz-ink);
+}
+[data-element="stepper"] li[aria-current="step"] [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="stepper"] [data-part="state"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Back to a step done: hover underlines its label, pressed thickens the line and shows a ground. */
+[data-element="stepper"] li[data-state="done"] > a:hover [data-part="label"] {
+  color: var(--lz-ink);
+  text-decoration-color: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+}
+[data-element="stepper"] li[data-state="done"] > a:active {
+  background-color: var(--lz-surface-1);
+}
+[data-element="stepper"] li[data-state="done"] > a:active [data-part="label"] {
+  color: var(--lz-ink);
+  text-decoration-color: var(--lz-ink);
+  text-decoration-thickness: calc(var(--st-rule) * 2);
+}
+[data-element="stepper"] li > a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+/* Narrow: the steps stack, the rule runs down the reading edge. Every row has the same block padding and least height
+   (the link of a step done and the item of any other step are both border boxes), and the number or check sits in a
+   box one label line tall at the row's start, so it lines up with the label's first line. */
+@container stepper (inline-size < 36rem) {
+  [data-element="stepper"][data-form="rule"] > ol {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    row-gap: 0;
+  }
+  [data-element="stepper"] > ol > li::before {
+    inset-block: 0;
+    inset-inline: 0 auto;
+    block-size: auto;
+    inline-size: var(--st-w);
+  }
+  [data-element="stepper"] > ol > li > a,
+  [data-element="stepper"] > ol > li:not([data-state="done"]) {
+    display: flex;
+    align-items: flex-start;
+    column-gap: calc(var(--lz-space) * 0.75);
+    min-block-size: max(1.5rem, var(--lz-control-h));
+    padding-block: calc(var(--lz-space) * 0.6);
+    padding-inline: calc(var(--lz-space) * 1) calc(var(--lz-space) * 0.25);
+  }
+  [data-element="stepper"] [data-part="number"] {
+    flex: 0 0 auto;
+    min-inline-size: 1.6em;
+    /* One label line (line-height 1.3 at the label's size), in the number's own smaller em. */
+    block-size: calc(1.3em / 0.8125);
+  }
+}
+
+/* Reduced motion: the line under a label changes at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="stepper"] [data-part="label"] {
+    transition: none !important;
+  }
+}

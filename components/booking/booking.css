@@ -1,0 +1,304 @@
+/*
+  booking: one sheet. The heading and its lede over the band; under them the form in two parts. The choices take the
+  first eight columns, one fieldset after another on a rule of the look's line, each led by its question in the
+  display face: the services as choice cards with price and length, the six days of the week as a row of day tiles
+  (the weekday small over the date in the display face), the times as a row of tiles, a taken time drawn dashed and
+  saying so in words, then who is coming. The last four columns hold the booking as it stands on the first surface:
+  what, when and what it costs in leaders, how paying and cancelling work, and the button that confirms it; from a
+  laptop up it keeps in view while the choices scroll. A day or time tile is its own radio: the whole tile is the
+  target, the chosen one turns to the ink, focus draws the action ring around it. Below 64rem the booking follows
+  the choices; on a phone the days stand three by two.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="booking"] {
+  --bk-t1: calc(1rem * var(--lz-scale));
+  --bk-t2: calc(var(--bk-t1) * var(--lz-scale));
+  --bk-t3: calc(var(--bk-t2) * var(--lz-scale));
+  --bk-t4: calc(var(--bk-t3) * var(--lz-scale));
+  --bk-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --bk-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --bk-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --bk-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--bk-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="booking"] *,
+section[data-piece="booking"] *::before,
+section[data-piece="booking"] *::after {
+  box-sizing: border-box;
+}
+
+section[data-piece="booking"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+section[data-piece="booking"] :is(form, fieldset, dl, dd, ol, ul) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+section[data-piece="booking"] fieldset {
+  border: 0;
+}
+
+section[data-piece="booking"] form [data-element="text-field"] {
+  max-inline-size: none;
+}
+
+/* A day or time tile of any layout: the radio is the whole tile, drawn by the tile, its ring on focus. */
+section[data-piece="booking"] :is(.bk__day, .bk__time, .bk-week__slot) {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-block-size: var(--lz-control-h);
+  padding: calc(0.5 * var(--lz-space)) calc(0.75 * var(--lz-space));
+  border: var(--bk-rule) solid var(--lz-line);
+  border-radius: var(--lz-radius-s);
+  background: var(--lz-paper);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out), border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+section[data-piece="booking"] :is(.bk__day, .bk__time, .bk-week__slot) input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border-radius: var(--lz-radius-s);
+  appearance: none;
+  cursor: inherit;
+}
+
+section[data-piece="booking"] :is(.bk__day, .bk__time, .bk-week__slot) input:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 2px;
+}
+
+section[data-piece="booking"] :is(.bk__day, .bk__time, .bk-week__slot):hover {
+  border-color: var(--lz-ink);
+  background: var(--lz-surface-1);
+}
+
+section[data-piece="booking"] :is(.bk__day, .bk__time, .bk-week__slot):active {
+  background: var(--lz-surface-3);
+}
+
+section[data-piece="booking"] :is(.bk__day, .bk__time, .bk-week__slot):has(input:checked) {
+  border-color: var(--lz-ink);
+  background: var(--lz-ink);
+  color: var(--lz-paper);
+}
+
+section[data-piece="booking"] :is(.bk__day, .bk__time):has(input:disabled) {
+  border-style: dashed;
+  background: transparent;
+  color: var(--bk-quiet);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section[data-piece="booking"] :is(.bk__day, .bk__time, .bk-week__slot) {
+    transition: none;
+  }
+}
+
+/* On a phone the main button of every layout takes the full width of the form, under the thumb. */
+@media (max-width: 40rem) {
+  section[data-piece="booking"] [data-element="button"][data-primary] {
+    inline-size: 100%;
+  }
+}
+
+.bk__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--bk-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.bk__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.bk__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--bk-t3), 3.4vw, var(--bk-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+.bk__lede {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--bk-quiet);
+  font-size: var(--bk-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.bk__form {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: calc(2 * var(--lz-space));
+}
+
+.bk__choose {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: calc(2 * var(--lz-space));
+}
+
+.bk__choose > fieldset {
+  padding-block-start: calc(1.25 * var(--lz-space));
+  border-block-start: var(--bk-rule) solid var(--lz-line);
+}
+
+.bk__choose > fieldset:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.bk__choose > fieldset > legend {
+  float: left;
+  inline-size: 100%;
+  margin-block-end: var(--lz-space);
+  padding: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bk-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+  text-transform: none;
+}
+
+.bk__who > legend {
+  grid-column: 1 / -1;
+}
+
+.bk__day-list {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(0.5 * var(--lz-space));
+  list-style: none;
+}
+
+.bk__day {
+  row-gap: calc(0.15 * var(--lz-space));
+}
+
+.bk__weekday {
+  color: inherit;
+}
+
+.bk__date {
+  font-family: var(--lz-font-display);
+  font-size: var(--bk-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+}
+
+.bk__closed {
+  margin: calc(0.75 * var(--lz-space)) 0 0;
+  color: var(--bk-quiet);
+}
+
+.bk__time-list {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(0.5 * var(--lz-space));
+  list-style: none;
+}
+
+.bk__time {
+  grid-auto-flow: column;
+  column-gap: calc(0.4 * var(--lz-space));
+  min-inline-size: calc(5 * var(--lz-space));
+}
+
+.bk__clock {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+.bk__who {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--bk-gap);
+  row-gap: calc(1.25 * var(--lz-space));
+}
+
+.bk__summary {
+  grid-column: 9 / -1;
+  position: sticky;
+  inset-block-start: var(--lz-space);
+  align-self: start;
+  display: grid;
+  row-gap: var(--lz-space);
+  padding: clamp(calc(1.25 * var(--lz-space)), 2.5vw, calc(2 * var(--lz-space)));
+  background: var(--lz-surface-1);
+  border-radius: var(--lz-radius-m);
+}
+
+.bk__summary-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--bk-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-display);
+}
+
+.bk__terms,
+.bk__note {
+  margin: 0;
+  color: var(--bk-quiet);
+}
+
+.bk__summary [data-element="button"] {
+  inline-size: 100%;
+}
+
+@media (max-width: 64rem) {
+  .bk__head,
+  .bk__choose,
+  .bk__summary {
+    grid-column: 1 / -1;
+  }
+
+  .bk__summary {
+    position: static;
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .bk__day-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bk__who {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

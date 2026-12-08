@@ -1,0 +1,389 @@
+/* Select. The well of the inputs family (see text-field.css) around a real <select>: the value sits on the writing
+   line, a chevron drawn from the border width sits at the end and turns over while the list is open. Forms: native
+   (the browser's own list) and styled (appearance: base-select where the browser has it: the picker is a floating
+   sheet of the look, each option a name and a quiet second line, the chosen one underlined by the writing line in
+   the action color and checked; where base-select is missing the native list stays, styled as the native form). */
+[data-element="select"] {
+  --field-h: var(--lz-control-h);
+  --field-pad: calc(var(--field-h) * 0.3);
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 38%);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  --field-alert: color-mix(in oklab, var(--lz-action) 78%, var(--lz-ink));
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 20rem;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+/* Sizes: s and l step from the control height; s stays above 24 px on the compact density (36 px x 0.8). */
+[data-element="select"][data-size="s"] {
+  --field-h: calc(var(--lz-control-h) * 0.8);
+  font-size: 0.875rem;
+}
+[data-element="select"][data-size="l"] {
+  --field-h: calc(var(--lz-control-h) * 1.2);
+  font-size: 1.125rem;
+}
+
+[data-element="select"] [data-part="label"] {
+  display: block;
+  margin: 0;
+  color: var(--lz-ink);
+  font-size: 0.875em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.3;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+
+/* The well. Its edges read --field-edge and --field-rule, so a state changes the frame by changing those two. */
+[data-element="select"] [data-part="box"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--field-h);
+  border: var(--lz-border-w) solid var(--field-edge);
+  border-block-end: calc(var(--lz-border-w) * 2) solid var(--field-rule);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  box-shadow: var(--lz-inset);
+  cursor: text;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+/* The writing line drawn in the action color over the straight part of the bottom edge. */
+[data-element="select"] [data-part="box"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: min(max(var(--lz-radius-s), var(--lz-cut)), calc(var(--field-h) / 2));
+  inset-block-end: calc(var(--lz-border-w) * -2);
+  block-size: calc(var(--lz-border-w) * 2);
+  background-color: var(--lz-action);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="select"]:dir(rtl) [data-part="box"]::after {
+  transform-origin: 100% 50%;
+}
+[data-element="select"] [data-part="input"] {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+  margin: 0;
+  padding: 0 var(--field-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration-line: none;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
+  outline: none;
+}
+[data-element="select"] [data-part="input"]::placeholder {
+  color: transparent;
+}
+
+/* Hover: the frame steps toward the ink (not on an invalid field: its alert frame stays). */
+[data-element="select"] [data-part="box"]:hover:not(:has(> [data-part="input"]:is(:focus, :disabled, [readonly]))):not(:has(> [aria-invalid="true"])) {
+  --field-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 72%);
+  --field-rule: var(--lz-ink);
+}
+/* Focus: the well lifts to the paper, the frame goes to the ink, the writing line is drawn. */
+[data-element="select"] [data-part="box"]:has(> [data-part="input"]:focus) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  --field-rule: var(--lz-ink);
+  background-color: var(--lz-paper);
+}
+[data-element="select"] [data-part="box"]:has(> [data-part="input"]:focus)::after,
+[data-element="select"] [data-part="box"]:has(> [aria-invalid="true"])::after {
+  scale: 1 1;
+}
+
+/* Invalid: a heavy start edge (the padding gives back what the edge takes), the frame in the action color, a faint
+   wash, and a wavy line under the value. The words are the field message's. */
+[data-element="select"] [data-part="box"]:has(> [aria-invalid="true"]) {
+  --field-edge: var(--field-alert);
+  --field-rule: var(--field-alert);
+  border-inline-start-width: calc(var(--lz-border-w) * 4);
+  background-color: color-mix(in oklab, var(--lz-action) 7%, var(--lz-surface-1));
+}
+[data-element="select"] [data-part="box"]:has(> [aria-invalid="true"]) > :is([data-part="input"], [data-part="label"]) {
+  padding-inline-start: calc(var(--field-pad) - var(--lz-border-w) * 3);
+}
+[data-element="select"] [data-part="input"][aria-invalid="true"] {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--lz-action);
+}
+
+/* Disabled: a dashed frame with no well, the label and the value at 45%. */
+[data-element="select"]:has([data-part="input"]:disabled) [data-part="label"],
+[data-element="select"] [data-part="input"]:disabled {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+[data-element="select"] [data-part="box"]:has(> [data-part="input"]:disabled) {
+  --field-edge: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  --field-rule: color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+[data-element="select"] [data-part="input"]:disabled {
+  cursor: not-allowed;
+}
+/* Read-only: no frame and no well, only the writing line, dotted: the value reads as printed. A lone line has no
+   corner to round or cut. */
+[data-element="select"] [data-part="box"]:has(> [data-part="input"][readonly]) {
+  --field-edge: transparent;
+  --field-rule: color-mix(in oklab, var(--lz-ink) 45%, transparent);
+  border-block-end-style: dotted;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* The cut shape where corner-shape is missing: the well is clipped to the bevel and each cut corner draws its edge
+   inside the clip, in the edge color of the state, so the frame stays closed. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="select"] [data-part="box"]:not(:has(> [data-part="input"][readonly])) {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--field-edge) 50%, var(--field-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2)),
+        linear-gradient(to top left, transparent 50%, var(--field-rule) 50%, var(--field-rule) calc(50% + var(--lz-border-w) * 2), transparent calc(50% + var(--lz-border-w) * 2));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+  }
+}
+
+/* The label over the well, a short step apart. */
+[data-element="select"] > [data-part="label"] {
+  margin-block-end: calc(var(--lz-space) * 0.4);
+}
+/* The whole well opens the list. */
+[data-element="select"] [data-part="box"] {
+  cursor: pointer;
+}
+/* The select fills the well; its own arrow is gone, the chevron takes its place. */
+[data-element="select"] [data-part="input"] {
+  appearance: none;
+  padding-inline-end: calc(var(--field-pad) + 1.5em);
+  font-variant-numeric: var(--lz-numerals);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: inherit;
+}
+[data-element="select"] [data-part="input"]:disabled {
+  opacity: 1;
+}
+[data-element="select"] [data-part="chevron"] {
+  position: absolute;
+  inset-inline-end: calc(var(--field-pad) * 0.7);
+  inset-block-start: 50%;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: -0.625em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--lz-border-w) * 1.5 + 0.75px);
+  stroke-linecap: square;
+  pointer-events: none;
+  transition: rotate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="select"] [data-part="input"]:open + [data-part="chevron"] {
+  rotate: 180deg;
+}
+[data-element="select"] [data-part="input"]:disabled + [data-part="chevron"] {
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+}
+
+/* native: the browser draws the list; its rows take the paper and the ink of the look where the system lets them. */
+[data-element="select"][data-form="native"] option {
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+}
+
+/* styled: the base-select picker. The select keeps the well; its button shows the name of the chosen option only. */
+@supports (appearance: base-select) {
+  [data-element="select"][data-form="styled"] [data-part="input"],
+  [data-element="select"][data-form="styled"] [data-part="input"]::picker(select) {
+    appearance: base-select;
+  }
+  /* A long name wraps onto a second line and the well grows, never cut. */
+  [data-element="select"][data-form="styled"] [data-part="input"] {
+    display: flex;
+    align-items: center;
+    block-size: auto;
+    min-block-size: calc(var(--field-h) - var(--lz-border-w) * 3);
+    padding-block: calc(var(--field-h) * 0.12);
+    border: 0;
+    background: transparent;
+    white-space: normal;
+  }
+  [data-element="select"][data-form="styled"] [data-part="input"]::picker-icon {
+    display: none;
+  }
+  [data-element="select"][data-form="styled"] [data-part="trigger"] {
+    display: contents;
+  }
+  [data-element="select"][data-form="styled"] selectedcontent {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-element="select"][data-form="styled"] selectedcontent [data-part="option-detail"] {
+    display: none;
+  }
+  /* The picker hangs from the well's outer edge (not the select inside its border), as wide as the well. */
+  [data-element="select"][data-form="styled"] {
+    anchor-scope: --select-box;
+  }
+  [data-element="select"][data-form="styled"] [data-part="box"] {
+    anchor-name: --select-box;
+  }
+  [data-element="select"][data-form="styled"] [data-part="input"]::picker(select) {
+    position-anchor: --select-box;
+    inset: auto;
+    box-sizing: border-box;
+    min-inline-size: anchor-size(inline);
+    margin-block: calc(var(--lz-space) * 0.5);
+    padding: calc(var(--lz-space) * 0.375);
+    border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+    border-radius: max(var(--lz-radius-m), var(--lz-cut));
+    corner-shape: var(--lz-corner);
+    background-color: var(--lz-paper);
+    color: var(--lz-ink);
+    box-shadow: var(--lz-elev-3);
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block;
+    opacity: 0;
+    translate: 0 calc(var(--lz-space) * -0.375);
+    transition:
+      opacity var(--lz-dur-2) var(--lz-ease-out),
+      translate var(--lz-dur-2) var(--lz-ease-out),
+      display var(--lz-dur-2) allow-discrete,
+      overlay var(--lz-dur-2) allow-discrete;
+  }
+  [data-element="select"][data-form="styled"] [data-part="input"]:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    [data-element="select"][data-form="styled"] [data-part="input"]:open::picker(select) {
+      opacity: 0;
+      translate: 0 calc(var(--lz-space) * -0.375);
+    }
+  }
+  /* An option: the name, the second line under it, the check at the end. */
+  [data-element="select"][data-form="styled"] option {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: var(--lz-space);
+    box-sizing: border-box;
+    min-block-size: var(--field-h);
+    padding-block: calc(var(--lz-space) * 0.4);
+    padding-inline: calc(var(--lz-space) * 0.75);
+    border-radius: max(var(--lz-radius-s), var(--lz-cut));
+    corner-shape: var(--lz-corner);
+    background-color: transparent;
+    color: var(--lz-ink);
+    font-variant-numeric: var(--lz-numerals);
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+  }
+  [data-element="select"][data-form="styled"] option [data-part="option-name"] {
+    grid-column: 1;
+    justify-self: start;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: calc(var(--lz-border-w) * 2);
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color var(--lz-dur-1) var(--lz-ease-out);
+  }
+  /* The second line is drawn from data-text: where base-select is missing the option is plain text, so the native
+     list shows the name alone (a label attribute would do that too, but base-select then hides the option's
+     children). */
+  [data-element="select"][data-form="styled"] option [data-part="option-detail"]::before {
+    content: attr(data-text);
+  }
+  [data-element="select"][data-form="styled"] option [data-part="option-detail"] {
+    grid-column: 1;
+    color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+    font-size: 0.8125em;
+  }
+  [data-element="select"][data-form="styled"] option::checkmark {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    order: 1;
+    color: var(--lz-action);
+    font-weight: var(--lz-weight-display);
+  }
+  [data-element="select"][data-form="styled"] option:is(:hover, :focus-visible) {
+    background-color: var(--lz-surface-2);
+  }
+  [data-element="select"][data-form="styled"] option:focus-visible {
+    outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+    outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+  }
+  [data-element="select"][data-form="styled"] option:active {
+    background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+  }
+  /* The chosen option is underlined by the writing line and set in the weight of the labels. */
+  [data-element="select"][data-form="styled"] option:checked [data-part="option-name"] {
+    font-weight: clamp(500, var(--lz-weight-display), 650);
+    text-decoration-color: var(--lz-action);
+  }
+  [data-element="select"][data-form="styled"] option:disabled {
+    color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+    cursor: not-allowed;
+  }
+}
+
+/* The cut shape where corner-shape is missing: the picker is clipped to the bevel too. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="select"][data-form="styled"] [data-part="input"]::picker(select) {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}
+
+/* Reduced motion: the line, the chevron and the picker change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="select"] [data-part="box"],
+  [data-element="select"] [data-part="box"]::after,
+  [data-element="select"] [data-part="label"],
+  [data-element="select"] [data-part="chevron"],
+  [data-element="select"] option,
+  [data-element="select"] option [data-part="option-name"] {
+    transition: none !important;
+  }
+  /* On its own: a browser that does not know ::picker drops only this rule. */
+  [data-element="select"] [data-part="input"]::picker(select) {
+    transition: none !important;
+  }
+}

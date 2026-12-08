@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of Ana with short dark hair, in a green hoodie, holding her laptop with a plumb bob sticker on its lid</title>
+<rect width="480" height="600" fill="#d9d2c4"/>
+<g fill="#c4baa8"><rect x="0" y="60" width="110" height="40"/><rect x="120" y="60" width="110" height="40"/><rect x="240" y="60" width="110" height="40"/><rect x="360" y="60" width="120" height="40"/><rect x="60" y="110" width="110" height="40"/><rect x="180" y="110" width="110" height="40"/><rect x="300" y="110" width="110" height="40"/></g>
+<path d="M96 600 L108 430 Q120 344 196 334 L262 334 Q336 344 346 430 L358 600 Z" fill="#4f7a5a"/>
+<path d="M180 336 Q228 300 278 336 Q262 384 228 386 Q196 384 180 336 Z" fill="#3e6248"/>
+<path d="M214 380 L206 450 M244 380 L252 450" stroke="#e9e2d4" stroke-width="5" stroke-linecap="round"/>
+<rect x="212" y="282" width="34" height="60" rx="12" fill="#c58b64"/>
+<ellipse cx="229" cy="236" rx="60" ry="72" fill="#c58b64"/>
+<path d="M168 236 Q160 150 232 146 Q302 148 294 226 Q280 186 246 184 Q226 200 190 196 Q178 210 178 250 Z" fill="#241a16"/>
+<g transform="rotate(-8 300 470)"><rect x="210" y="400" width="200" height="136" rx="10" fill="#3c4248"/>
+<circle cx="250" cy="438" r="14" fill="#e0a43a"/><rect x="342" y="420" width="44" height="26" rx="6" fill="#c4532f"/><rect x="234" y="490" width="56" height="22" rx="11" fill="#7fa65a"/>
+<path d="M330 470 V492" stroke="#e8eef2" stroke-width="3"/><path d="M330 492 L342 504 L330 528 L318 504 Z" fill="#c9a227"/></g>
+<ellipse cx="214" cy="470" rx="20" ry="16" fill="#c58b64"/>
+</svg>

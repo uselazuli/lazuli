@@ -1,0 +1,23 @@
+kind: element
+id: navbar
+name: Navbar
+family: navigation
+rules: [AO1, AO2, AO3, AP2, AR1, AU2, RV2, US3, UR9, UR10, MR1, MR2, MR4, MR10]
+tokens: [action, action-ink, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-out, elev-2, elev-3, font-display, font-text, ink, inset, line, paper, radius-m, radius-l, radius-pill, radius-s, scale, space, surface-1, surface-2, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [label, brand, home-href, link-1, href-1, link-2, href-2, link-3, href-3, link-4, href-4, action, action-href, panel-id, group-1, group-1-id, sub-1, sub-href-1, sub-2, sub-href-2, sub-3, sub-href-3, sub-4, sub-href-4, group-2, group-2-id, sub-5, sub-href-5, sub-6, sub-href-6, sub-7, sub-href-7, note-title, note, note-link, note-href]
+# transparent takes data-on="media" on the bar when it sits on a photo or a video: the words turn to the paper color
+# on a scrim of the ink. On a dark theme the ink is light, so the scrim is a pale band with dark words (no token is
+# dark in both themes, and the kit's CSS reads only tokens).
+forms: [simple, centered, floating-pill, transparent, mega-menu]
+sizes: []
+states: [current, open, closed]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR1, reason: "UR1 is a page rule: it reads the first view as a page; a page that holds one navigation bar alone has no composition to measure (scale contrast needs a heading and the content under the bar)" }
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one navigation bar alone has no composition to measure (empty space is all leftover under one bar)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one navigation bar alone has no composition to measure (no block can lead when the bar is the only block)" }
+    - { rule: PA11, reason: "the action at the end of the bar repeats the site's main action on every page and stays out of each page's own choice, so it carries no data-primary and a page holding only the bar shows no main action; the main action of a page is the solid button of its own section" }
+    - { rule: RV9, reason: "the action at the end of the bar repeats the site's main action on every page and stays out of each page's own choice, so it carries no data-primary and a page holding only the bar shows no main action; the main action of a page is the solid button of its own section" }

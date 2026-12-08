@@ -1,0 +1,104 @@
+/* Live dot. A status (role="status"): a dot and the words that say what is live. data-state on the root: live, paused
+   or off, drawn by shape as well as by the words: live is a disc in the action, paused two bars, off a dash (none is
+   an outlined square or a ring, so none reads as a checkbox or a radio).
+   When it turns live, live-dot.js sets data-moving for a few cycles: a soft disc of the action beats out of the dot
+   twice a cycle, a heartbeat (four steps of --lz-dur-3 eased by --lz-ease-out), and the script stops it on a whole
+   cycle at or before 4.8 s (WCAG 2.2.2), where the halo is gone. JavaScript off, reduced motion and the still
+   motion look: the dot stands. Sizes s, m, l set the words and, with them, the dot (em). */
+[data-element="live-dot"] {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 0.9375rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.35;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+}
+/* inline: the dot on the center of the words' first line, beside them. */
+[data-element="live-dot"][data-form="inline"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+[data-element="live-dot"][hidden] {
+  display: none;
+}
+[data-element="live-dot"][data-size="s"] {
+  font-size: 0.8125rem;
+}
+[data-element="live-dot"][data-size="l"] {
+  font-size: 1.125rem;
+}
+[data-element="live-dot"] [data-part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The dot holds the beat's whole reach (so what moves stays inside its box), pulled in by negative margins so it
+   takes only the glyph's room; the glyph is its ::after, the beat its ::before, both centered. Each state draws
+   its own glyph. */
+[data-element="live-dot"] [data-part="dot"] {
+  position: relative;
+  flex: none;
+  inline-size: 1.75em;
+  block-size: 1.75em;
+  margin: -0.5625em;
+}
+[data-element="live-dot"] [data-part="dot"]::after,
+[data-element="live-dot"] [data-part="dot"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 0.625em;
+  block-size: 0.625em;
+  border-radius: 50%;
+  background-color: var(--lz-action);
+}
+[data-element="live-dot"][data-state="paused"] [data-part="dot"]::after {
+  inline-size: 0.55em;
+  block-size: 0.7em;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: linear-gradient(to right, currentColor 0 34%, transparent 0 66%, currentColor 0);
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+}
+[data-element="live-dot"][data-state="off"] [data-part="dot"]::after {
+  inline-size: 0.7em;
+  block-size: 0.18em;
+  border-radius: 0;
+  background-color: color-mix(in oklab, var(--lz-ink) 55%, var(--lz-paper));
+}
+[data-element="live-dot"]:is([data-state="paused"], [data-state="off"]) [data-part="label"] {
+  color: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+}
+
+/* The beat: a disc of the action swells out of the dot and fades, twice a cycle (scale 2.8 fills the box). */
+[data-element="live-dot"] [data-part="dot"]::before {
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="live-dot"][data-state="live"][data-moving] [data-part="dot"]::before {
+  animation: live-dot-beat calc(var(--lz-dur-3) * 4) var(--lz-ease-out) infinite;
+}
+@keyframes live-dot-beat {
+  from { scale: 1; opacity: 0.5; }
+  20% { scale: 2.3; opacity: 0; }
+  21% { scale: 1; opacity: 0.4; }
+  45% { scale: 2.7; opacity: 0; }
+  to { scale: 2.7; opacity: 0; }
+}
+
+/* Reduced motion: no beat, even if a project sets data-moving itself. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="live-dot"] [data-part="dot"]::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,11 @@
+# Synthetic copy for the slots of the timeline item, shown by lazuli show-catalog. One entry of a timeline: it goes in
+# the li of a project's own ordered list, one item per entry, and the spines of the entries join into one line.
+# time is when it happened in words and datetime the same moment as an ISO date and time; title says what happened
+# and detail adds what a reader needs. state (done, current or upcoming, written to data-state) picks the mark on the
+# spine, and status says the same in a word for assistive tech, so the two must agree.
+time: "8 Dec, 9:40"
+datetime: "2026-12-08T09:40"
+state: done
+status: "Done:"
+title: Brakes bled and new pads fitted
+detail: "Front and rear. The lever now bites at half its travel, and we rode the bike round the yard twice to bed the pads in."

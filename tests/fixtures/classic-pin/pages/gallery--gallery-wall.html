@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../components/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery, gallery-wall, light</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Gallery, gallery-wall</h1>
+<section data-piece="gallery" class="gallery gallery--wall" aria-labelledby="gallery-title">
+<style>
+section[data-piece="gallery"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="gallery"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="gallery"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/*
+  gallery: finished work, each piece at the size of what was done, never a grid of equal thumbnails. The heading
+  holds the left half of the opening row and leaves the right half clear. The works follow a five-step beat set by
+  position: a wide lead, a small upright piece on the same floor line at the far edge, two pieces one row down at
+  different heights, and a long low piece across the middle. The beat repeats with the list, so one entry keeps
+  its place and three hundred keep the pace; an empty list shows the empty line. Pictures are shown as drawn: no
+  filter and no blend mode touches them (CR14).
+  Type steps on a 1.333 scale from 1rem (the hero's scale): 1, 1.333, 2.369 and 3.157 rem.
+*/
+section[data-piece="gallery"] {
+  --gallery-gutter: clamp(1.25rem, 5vw, 5rem);
+  --gallery-rule: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  --gallery-quiet: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  box-sizing: border-box;
+  padding: clamp(3rem, 7vw, 6rem) var(--gallery-gutter) clamp(3rem, 6vw, 5rem);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+section[data-piece="gallery"] *,
+section[data-piece="gallery"] *::before {
+  box-sizing: border-box;
+}
+
+.gallery__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.gallery__head {
+  grid-column: 1 / 7;
+  min-width: 0;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.gallery__eyebrow {
+  position: relative;
+  margin: 0 0 1.75rem;
+  padding-left: 3.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gallery__eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 2.5rem;
+  height: 0.1875rem;
+  background: var(--lz-action);
+}
+
+.gallery__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 3.157rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.gallery__lede {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.333rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* The works: each entry takes its columns by position in the beat; the rows follow on their own. */
+.gallery__works {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: clamp(3rem, 7vw, 6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__work {
+  grid-column: 1 / 9;
+  min-width: 0;
+}
+
+.gallery__work:nth-child(5n + 2) {
+  grid-column: 10 / 13;
+  align-self: end;
+}
+
+.gallery__work:nth-child(5n + 3) {
+  grid-column: 2 / 6;
+  align-self: start;
+}
+
+.gallery__work:nth-child(5n + 4) {
+  grid-column: 7 / 13;
+  margin-top: clamp(4rem, 10vw, 9rem);
+}
+
+.gallery__work:nth-child(5n) {
+  grid-column: 3 / 11;
+}
+
+.gallery__work figure {
+  margin: 0;
+}
+
+.gallery__work img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery__work figcaption {
+  padding-top: 0.875rem;
+  border-top: 0.125rem solid var(--gallery-rule);
+  margin-top: 0.875rem;
+}
+
+.gallery__name,
+.gallery__done {
+  display: block;
+  max-width: 34rem;
+  overflow-wrap: anywhere;
+}
+
+.gallery__name {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gallery__done {
+  color: var(--gallery-quiet);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Shown only when the list holds no entry, so the band says so instead of leaving a hole. */
+.gallery__empty {
+  display: none;
+  grid-column: 1 / 7;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 1.333rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gallery__works:not(:has(> li)) {
+  display: none;
+}
+
+.gallery__works:not(:has(> li)) ~ .gallery__empty {
+  display: block;
+}
+
+/* With no entry, the note on where the pictures come from has nothing to speak of. */
+.gallery__frame:not(:has(.gallery__work)) .gallery__foot {
+  display: none;
+}
+
+.gallery__foot {
+  grid-column: 1 / 7;
+  margin: clamp(3rem, 7vw, 6rem) 0 0;
+  color: var(--gallery-quiet);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Narrower: six columns; the lead takes the whole measure, the next two share a row at different heights. */
+@media (max-width: 64rem) {
+  .gallery__frame {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .gallery__head {
+    grid-column: 1 / 6;
+  }
+
+  .gallery__title {
+    font-size: 2.369rem;
+  }
+
+  .gallery__work {
+    grid-column: 1 / -1;
+  }
+
+  .gallery__work:nth-child(5n + 2) {
+    grid-column: 1 / 3;
+    align-self: start;
+  }
+
+  .gallery__work:nth-child(5n + 3) {
+    grid-column: 4 / 7;
+    align-self: end;
+  }
+
+  .gallery__work:nth-child(5n + 4) {
+    grid-column: 2 / 7;
+    margin-top: 0;
+  }
+
+  .gallery__work:nth-child(5n) {
+    grid-column: 1 / 6;
+  }
+
+  .gallery__empty,
+  .gallery__foot {
+    grid-column: 1 / 6;
+  }
+}
+
+/* A phone: one column, the entries change width and side so the scroll keeps a beat. */
+@media (max-width: 40rem) {
+  .gallery__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery__head,
+  .gallery__work,
+  .gallery__work:nth-child(n),
+  .gallery__empty,
+  .gallery__foot {
+    grid-column: 1;
+  }
+
+  .gallery__head {
+    padding-right: 3rem;
+  }
+
+  .gallery__lede {
+    font-size: 1rem;
+  }
+
+  /* The lead runs to both edges of the screen, so it outweighs the heading. */
+  .gallery__work:nth-child(5n + 1) img {
+    width: calc(100% + 2 * var(--gallery-gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gallery-gutter));
+  }
+
+  .gallery__work:nth-child(5n + 2) {
+    width: 62%;
+    justify-self: end;
+  }
+
+  .gallery__work:nth-child(5n + 3) {
+    width: 80%;
+  }
+
+  .gallery__work:nth-child(5n) {
+    width: 88%;
+    justify-self: end;
+  }
+}
+
+/*
+  gallery-wall (breaks UR2): every piece of work packed edge to edge in a mosaic that covers the first view, each
+  tile shaped to its drawing (the long tandem on a long tile, the upright hub on a tall one) and its caption on a
+  strip of paper at its foot. No clearing is left in the first view, on purpose: a catalog wall that reads as
+  abundance. The heading comes first in the markup and is set under the wall by grid placement. The lead piece
+  takes the largest tile, so the wall has a place to start. Pictures are cropped to their tiles, each crop kept on
+  its subject, never recolored. Only --lz-* tokens give the color, and the same lines serve light and dark.
+*/
+section[data-piece="gallery"].gallery--wall {
+  padding-top: 0.25rem;
+}
+
+/* The wall reaches the screen edges at any width, so the frame drops its widest measure; the heading keeps it. */
+.gallery--wall .gallery__frame {
+  max-width: none;
+}
+
+/* The wall first, the heading under it, the empty line under both. */
+.gallery--wall .gallery__works {
+  grid-row: 1;
+}
+
+.gallery--wall .gallery__head {
+  grid-row: 2;
+}
+
+.gallery--wall .gallery__empty {
+  grid-row: 3;
+}
+
+/* Wide screens: four columns that fill the screen. The lead on three columns and two rows, the hub on a tall tile,
+   the wheel and the cargo bike one tile each, the tandem on two; the pattern repeats by position. */
+.gallery--wall .gallery__works {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(auto, 1fr);
+  grid-auto-flow: row dense;
+  gap: 0.25rem;
+  margin-inline: calc(0.25rem - var(--gallery-gutter));
+}
+
+/* A full wall (five entries or more) fills the screen; a shorter one gives each picture its own shape (below). */
+.gallery--wall .gallery__works:has(> li:nth-child(5)) {
+  min-height: calc(100svh - 0.5rem);
+}
+
+.gallery--wall .gallery__work,
+.gallery--wall .gallery__work:nth-child(n) {
+  grid-column: auto;
+  grid-row: auto;
+  align-self: stretch;
+  justify-self: stretch;
+  width: auto;
+  margin: 0;
+}
+
+.gallery--wall .gallery__work:nth-child(5n + 1) {
+  grid-column: span 3;
+  grid-row: span 2;
+}
+
+.gallery--wall .gallery__work:nth-child(5n + 2) {
+  grid-row: span 2;
+}
+
+.gallery--wall .gallery__work:nth-child(5n) {
+  grid-column: span 2;
+}
+
+/* The picture fills the tile above its caption, at least 16rem or a fifth of the screen width tall, and gives the
+   tile no height of its own, so the rows share the screen; the caption sits on a strip of paper at the foot. */
+.gallery--wall .gallery__work figure {
+  display: grid;
+  grid-template-rows: minmax(max(16rem, 20vw), 1fr) auto;
+  height: 100%;
+}
+
+.gallery--wall .gallery__work img {
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+/* Each crop stays on its subject: the bikes stand on the floor of their drawings, so the crop keeps the wheels. */
+.gallery--wall .gallery__work:nth-child(5n + 1) img {
+  object-position: 50% 65%;
+}
+
+.gallery--wall .gallery__work:nth-child(5n + 4) img {
+  object-position: 50% 75%;
+}
+
+.gallery--wall .gallery__work:nth-child(5n) img {
+  object-position: 50% 85%;
+}
+
+.gallery--wall .gallery__work figcaption {
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.625rem;
+  border-top: 0;
+  line-height: 1.4;
+}
+
+.gallery--wall .gallery__name,
+.gallery--wall .gallery__done {
+  display: inline;
+  max-width: none;
+}
+
+/* Under the wall: the heading across two thirds, the eyebrow, the lede and the note on where the pictures come
+   from beside it. */
+.gallery--wall .gallery__head {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  align-content: start;
+  width: 100%;
+  max-width: 90rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+}
+
+.gallery--wall .gallery__title {
+  grid-column: 1 / 9;
+  grid-row: 1 / span 3;
+  max-width: none;
+  font-size: 4.209rem;
+  line-height: 1.04;
+}
+
+.gallery--wall .gallery__eyebrow,
+.gallery--wall .gallery__lede,
+.gallery--wall .gallery__foot {
+  grid-column: 9 / -1;
+  max-width: none;
+  margin: 0;
+}
+
+.gallery--wall .gallery__lede,
+.gallery--wall .gallery__foot {
+  margin-top: 1rem;
+}
+
+.gallery--wall .gallery__empty {
+  grid-column: 1 / 9;
+  margin-top: 2rem;
+}
+
+/* Narrower: tiles at the shape of their drawings, the long ones across the wall. Tablet: the lead across, then
+   hub, wheel and cargo bike side by side, then the tandem across. */
+/* A short wall (one to four entries) on a wide screen does not fill the screen, so each picture takes the shape
+   of its drawing instead of a share of it. */
+@media (min-width: 64.0625rem) {
+  .gallery--wall .gallery__works:not(:has(> li:nth-child(5))) {
+    grid-auto-rows: auto;
+  }
+
+  .gallery--wall .gallery__works:not(:has(> li:nth-child(5))) figure {
+    grid-template-rows: auto 1fr;
+  }
+
+  .gallery--wall .gallery__works:not(:has(> li:nth-child(5))) img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+
+  .gallery--wall .gallery__works:not(:has(> li:nth-child(5))) .gallery__work:nth-child(5n + 1) img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery--wall .gallery__works:not(:has(> li:nth-child(5))) .gallery__work:nth-child(5n + 2) img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery--wall .gallery__works:not(:has(> li:nth-child(5))) .gallery__work:nth-child(5n + 4) img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 64rem) {
+  .gallery--wall .gallery__head {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .gallery--wall .gallery__works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .gallery--wall .gallery__works:has(> li:nth-child(5)) {
+    min-height: 0;
+  }
+
+  .gallery--wall .gallery__work figure {
+    grid-template-rows: auto 1fr;
+  }
+
+  .gallery--wall .gallery__work img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n + 1) {
+    grid-column: span 3;
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n + 1) img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n + 2) {
+    grid-row: auto;
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n) {
+    grid-column: span 3;
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n) img {
+    aspect-ratio: 12 / 5;
+  }
+
+  .gallery--wall .gallery__title {
+    grid-column: 1 / 5;
+    font-size: 3.157rem;
+  }
+
+  .gallery--wall .gallery__empty {
+    grid-column: 1 / -1;
+  }
+
+  .gallery--wall .gallery__eyebrow,
+  .gallery--wall .gallery__lede,
+  .gallery--wall .gallery__foot {
+    grid-column: 5 / -1;
+  }
+}
+
+/* A phone: two columns. The lead across on a square tile, hub and wheel side by side on upright tiles, then the
+   cargo bike and the tandem each across, so the long drawings keep both wheels. */
+@media (max-width: 40rem) {
+  .gallery--wall .gallery__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery--wall .gallery__works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n + 1),
+  .gallery--wall .gallery__work:nth-child(5n + 4),
+  .gallery--wall .gallery__work:nth-child(5n) {
+    grid-column: span 2;
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n + 1) img {
+    width: 100%;
+    margin-inline: 0;
+    aspect-ratio: 1;
+  }
+
+  .gallery--wall .gallery__work:nth-child(5n + 2) img,
+  .gallery--wall .gallery__work:nth-child(5n + 3) img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery--wall .gallery__work figcaption {
+    padding: 0.375rem 0.5rem 0.5rem;
+  }
+
+  .gallery--wall .gallery__title,
+  .gallery--wall .gallery__eyebrow,
+  .gallery--wall .gallery__lede,
+  .gallery--wall .gallery__foot {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .gallery--wall .gallery__empty {
+    grid-column: 1;
+  }
+
+  .gallery--wall .gallery__title {
+    margin-top: 1rem;
+    font-size: 2.369rem;
+    line-height: 1.1;
+  }
+}
+</style>
+  <div class="gallery__frame">
+    <div class="gallery__head">
+      <p class="gallery__eyebrow">This year at the bench, on one wall</p>
+      <h2 class="gallery__title" id="gallery-title">Bikes, wheels and hubs that left our bench this year</h2>
+      <p class="gallery__lede">Every job of the year side by side, with the most room for the full restoration.</p>
+      <p class="gallery__foot">Every picture is drawn from a photo the owner let us take at pick-up.</p>
+    </div>
+    <ul class="gallery__works">
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-roadbike.svg" alt="Drawing of a green steel road bike from 1984, side view, rebuilt on the workshop floor" width="1200" height="800">
+          <figcaption><span class="gallery__name">Steel road bike, 1984</span> <span class="gallery__done">Stripped to the frame, rust treated, rebuilt on its own gears.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-hub.svg" alt="Drawing of a rebuilt rear hub with its cassette and new spokes, close up" width="480" height="600">
+          <figcaption><span class="gallery__name">Rear hub, touring bike</span> <span class="gallery__done">New bearings and 32 new spokes.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-wheel.svg" alt="Drawing of a front wheel clamped in a truing stand after its spokes were evened out" width="600" height="600">
+          <figcaption><span class="gallery__name">Front wheel, commuter bike</span> <span class="gallery__done">Trued in the stand after a kerb.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-cargo.svg" alt="Drawing of a cargo bike with an orange front box and new red disc brakes" width="1200" height="900">
+          <figcaption><span class="gallery__name">Cargo bike, family of four</span> <span class="gallery__done">New disc brakes, and a box hinge that no longer rattles.</span></figcaption>
+        </figure>
+      </li>
+      <li class="gallery__work">
+        <figure>
+          <img src="img/gallery-tandem.svg" alt="Drawing of a red tandem bike, long and low, with two saddles" width="1200" height="500">
+          <figcaption><span class="gallery__name">Tandem, from the nineties</span> <span class="gallery__done">New chains and both saddles, ready for a long weekend.</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+    <p class="gallery__empty">No finished work to show this month yet. Bikes appear here once their owners collect them.</p>
+  </div>
+</section>
+</main>
+</body>
+</html>

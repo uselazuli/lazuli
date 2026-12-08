@@ -1,0 +1,17 @@
+id: single-product
+name: Single product
+matches: [single product, one product, gadget, bottle, device, supplement, headphones, preorder, pre order, produto unico, dispositivo, suplemento, pre venda, garrafa, one pair, one item, single item, unico produto, um produto]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: false }
+  - { id: product-detail, optional: false }
+  - { id: features, optional: false }
+  - { id: gallery, optional: true }
+  - { id: proof, optional: true }
+  - { id: testimonial, optional: false }
+  - { id: comparison, optional: true }
+  - { id: offer, optional: false }
+  - { id: faq, optional: false }
+  - { id: cta, optional: false }
+  - { id: footer, optional: false }

@@ -1,0 +1,57 @@
+/* Number ticker. A figure that counts. At rest it is plain text, the final figure in the display face: the runtime's
+   ticker turns each digit into a column that rolls to its place only while it counts (data-state="counting"), then
+   puts the plain figure back. Each column shows through a window as tall as one line, cut by a hairline of the line
+   color at its foot, the vernacular of a mechanical counter, and only while it rolls; at rest the figure carries no
+   frame. The digits keep one width (tabular) on every look, so the figure never shifts as it counts or when it
+   stops; the look's numerals still choose lining or old-style figures. A display face without tabular figures (no
+   tnum) shifts once, when the plain figure returns. The label reads after it in the text face.
+   Sizes s, m and l step the figure along the look's scale. */
+[data-element="number-ticker"] {
+  --ticker-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  box-sizing: border-box;
+  max-inline-size: min(100%, 24rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+/* The figure form: the figure over what it counts. */
+[data-element="number-ticker"][data-form="figure"] {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.25);
+}
+[data-element="number-ticker"][data-size="s"] {
+  --ticker-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 0.875rem;
+}
+[data-element="number-ticker"][data-size="l"] {
+  --ticker-figure: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-size: 1.125rem;
+}
+[data-element="number-ticker"] > [data-part="value"] {
+  position: relative;
+  font-family: var(--lz-font-display);
+  font-size: min(var(--ticker-figure), calc(1rem + 9vw));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  font-feature-settings: "tnum" 1;
+}
+/* The runtime writes tabular figures on the counting copy; it keeps the look's figure style instead. */
+[data-element="number-ticker"] > [data-part="value"] > [aria-hidden="true"] {
+  font-variant-numeric: var(--lz-numerals) !important;
+}
+/* The window of each rolling digit: a hairline at its foot while it counts. */
+[data-element="number-ticker"] > [data-part="value"] > [aria-hidden="true"] > span {
+  background: linear-gradient(var(--lz-line), var(--lz-line)) bottom / 100% max(1px, var(--lz-border-w)) no-repeat;
+}
+[data-element="number-ticker"] > [data-part="label"] {
+  max-inline-size: 22em;
+  color: color-mix(in oklab, var(--lz-ink) 84%, var(--lz-paper));
+  text-wrap: pretty;
+}

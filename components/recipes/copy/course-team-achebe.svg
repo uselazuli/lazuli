@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Hannah Achebe, the lead tutor, in a yellow rain jacket with a paintbrush pushed through her bun</title>
+<rect width="480" height="480" fill="#cfe1ea"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#e0b13a"/>
+<path d="M120 360 Q150 300 214 300 L266 300 Q330 300 360 360 Q330 330 266 326 L214 326 Q150 330 120 360 Z" fill="#c99a28"/><path d="M206 314 L240 366 L274 314 Z" fill="#2f3a44"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#6b4430"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#6b4430"/>
+<circle cx="240" cy="96" r="42" fill="#1d1512"/><path d="M152 222 Q150 126 240 124 Q330 126 328 222 Q316 170 240 166 Q166 170 152 222 Z" fill="#1d1512"/>
+<path d="M196 70 L300 116" stroke="#8c6444" stroke-width="8" stroke-linecap="round"/><path d="M300 116 L326 126 L298 124 Z" fill="#3b6f9a"/>
+</svg>

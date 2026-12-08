@@ -1,0 +1,31 @@
+# Synthetic copy for the slots of the code block, shown by lazuli show-catalog. file names the file the code comes
+# from and lang its language; code is the code, shown as written. The copy button: copy names it, done shows on it
+# for a moment after a copy, copied is read out after a copy, failed when the browser refuses (the code is then
+# selected). tabs: tabs-label names the row of tabs, tab-1 and tab-2 name the two versions (shown on the tabs, and
+# over each panel when there is no script), code and code-2 are their code; lang-1 and lang-2 (optional, leave
+# empty to drop) name each version's language over its code; the ids are one per code block on a page.
+file: book-a-repair.js
+lang: JavaScript
+code: |-
+  const booking = await fetch("/api/bookings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ service: "tune-up", day: "2026-12-10" }),
+  });
+copy: Copy code
+done: Copied
+copied: Code copied
+failed: "Could not copy. The code is selected, so press Ctrl+C or Cmd+C."
+tabs-label: Ways to book a repair
+tab-1: book-a-repair.js
+lang-1: JavaScript
+tab-1-id: book-js-tab
+panel-1-id: book-js
+tab-2: book-a-repair.sh
+lang-2: Shell
+tab-2-id: book-curl-tab
+panel-2-id: book-curl
+code-2: |-
+  curl -X POST https://workshop.example/api/bookings \
+    -H "Content-Type: application/json" \
+    -d '{"service": "tune-up", "day": "2026-12-10"}'

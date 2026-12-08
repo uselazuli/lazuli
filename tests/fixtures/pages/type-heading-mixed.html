@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heading with a smaller run on its line</title>
+<style>
+  body { margin: 2rem; font-family: sans-serif; font-size: 16px; }
+  h1 { font-size: 48px; line-height: 1.1; margin: 0 0 2rem; }
+  h1 small { font-size: 0.5em; font-weight: 400; }
+  h2 { font-size: 32px; line-height: 1.02; width: 9ch; margin: 0; }
+</style>
+</head>
+<body>
+  <main>
+    <!-- One line: the smaller run sits on the baseline, its words' boxes start well below the large words'. -->
+    <h1>Floor sanders <small>from forty a day</small></h1>
+    <!-- Two lines set tight: they stay two. -->
+    <h2>Book the pair today</h2>
+  </main>
+</body>
+</html>

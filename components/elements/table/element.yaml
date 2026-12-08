@@ -1,0 +1,20 @@
+kind: element
+id: table
+name: Table
+family: data
+rules: [AO1, AO2, AO3, AR1, RV2, RV3, US3, UR9, UR10, TR1, MR1, MR10]
+tokens: [action, border-w, case-label, control-h, corner, cut, dur-1, dur-2, ease-in-out, ease-out, font-display, font-text, ink, inset, line, measure, numerals, paper, radius-s, scale, space, surface-1, surface-2, surface-3, track-display, track-label, weight-display, weight-text]
+slots: [caption, caption-id, sort-note, sort-rising, sort-falling, sort-status, col-1, col-1-sort, col-2, col-2-sort, col-3, col-3-sort, col-4, col-4-sort, row-1-col-1, row-1-col-2, row-1-col-3, row-1-col-3-value, row-1-col-4, row-1-col-4-value, row-2-col-1, row-2-col-2, row-2-col-3, row-2-col-3-value, row-2-col-4, row-2-col-4-value, row-3-col-1, row-3-col-2, row-3-col-3, row-3-col-3-value, row-3-col-4, row-3-col-4-value, row-4-col-1, row-4-col-2, row-4-col-3, row-4-col-3-value, row-4-col-4, row-4-col-4-value, row-5-col-1, row-5-col-2, row-5-col-3, row-5-col-3-value, row-5-col-4, row-5-col-4-value, row-6-col-1, row-6-col-2, row-6-col-3, row-6-col-3-value, row-6-col-4, row-6-col-4-value]
+forms: [sort, sticky-header, plain]
+no-script-forms: [plain]
+sizes: [s, m, l]
+states: [default, hover, focus-visible, pressed, selected]
+script: true
+motion: true
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "UR2 is a page rule: it reads the first view as a page; a page that holds one table alone has no composition to measure (empty space is all leftover around it)" }
+    - { rule: UR3, reason: "UR3 is a page rule: it reads the first view as a page; a page that holds one table alone has no composition to measure (no block can lead when it is the only block)" }
+    - { rule: PA11, reason: "sorting a table orders what it shows and is never the main action of a page, so a page holding only it shows no main action; the main action of a page is its solid button" }
+    - { rule: RV9, reason: "sorting a table orders what it shows and is never the main action of a page, so a page holding only it shows no main action; the main action of a page is its solid button" }

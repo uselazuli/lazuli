@@ -1,0 +1,28 @@
+id: not-found
+name: Not found
+effect: The visitor who reaches a page that is not there knows what happened, does not feel at fault, and is one move from what they came for.
+hypothesis: CH10
+rules: [AO1, AO3, AR1, RV2, TR1, US3, UR9, UR10, XR1, XR5]
+tokens: [space, paper, ink, font-text, weight-text, font-display, scale, weight-display, track-display, measure, radius-m, corner, surface-1, border-w, line, track-label, case-label, numerals, action, control-h, dur-1, ease-out, surface-2]
+slots: [title-id, title, why, search-action, search-id, search-label, search-help, search-error, search-min, search-key, search-submit, paths-id, paths-title, path-1, path-href-1, path-detail-1, path-2, path-href-2, path-detail-2, path-3, path-href-3, path-detail-3, path-4, path-href-4, path-detail-4, code, report, report-href]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a not-found rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a not-found rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a not-found rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a not-found rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Search and paths
+    elements: [search-field, button, list-item, link]
+    variants: []
+  - id: best-guess
+    name: Best guess
+    elements: [card, search-field, button, link]
+    variants: []
+  - id: index
+    name: Site index
+    elements: [search-field, button, link]
+    variants: []

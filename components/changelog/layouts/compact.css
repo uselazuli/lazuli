@@ -1,0 +1,57 @@
+/*
+  changelog, compact: the heading on the reading edge and a sentence on how to read the table beside it; under them
+  the table element across the band, one row per change, its kind a tag, the date and version sortable. The first
+  column takes the most room, since it says what changed. Below 48rem the sentence goes under the heading and the
+  table scrolls sideways inside its own region.
+*/
+[data-layout="compact"] .changelog-log__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(2 * var(--lz-space));
+  max-width: 72rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="compact"] .changelog-log__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: var(--lz-space);
+  align-items: end;
+}
+
+[data-layout="compact"] .changelog-log__title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="compact"] .changelog-log__lede {
+  max-width: min(var(--lz-measure), 36em);
+  margin: 0;
+  color: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  text-wrap: pretty;
+}
+
+[data-layout="compact"] [data-element="table"] {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+[data-layout="compact"] [data-element="table"] table {
+  inline-size: 100%;
+}
+
+[data-layout="compact"] [data-element="table"] tbody th {
+  inline-size: 50%;
+}
+
+@media (max-width: 48rem) {
+  [data-layout="compact"] .changelog-log__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

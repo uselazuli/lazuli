@@ -1,0 +1,16 @@
+id: event
+name: Event
+matches: [event, conference, festival, meetup, summit, congress, speaker, tickets, evento, conferencia, congresso, palestrante, ingressos, encontro, workshop, seminar, seminario, fair, feira, exhibition]
+sections:
+  - { id: header, optional: false }
+  - { id: announcement, optional: true }
+  - { id: hero, optional: false }
+  - { id: event, optional: false }
+  - { id: team, optional: true }
+  - { id: offer, optional: false }
+  - { id: locations, optional: true }
+  - { id: proof, optional: true }
+  - { id: faq, optional: false }
+  - { id: newsletter, optional: true }
+  - { id: cta, optional: false }
+  - { id: footer, optional: false }

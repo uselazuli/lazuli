@@ -1,0 +1,4 @@
+[data-element="stamp"][data-form="plain"] {
+  border-radius: var(--lz-radius-s);
+  color: var(--lz-ink);
+}

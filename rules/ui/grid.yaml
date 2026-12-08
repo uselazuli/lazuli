@@ -1,0 +1,75 @@
+# The grid as a decision. Which grid a page uses is chosen for the idea and logged,
+# never inherited without a word.
+
+- id: UG1
+  name: Choose the grid for the idea and log it
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    Choose the grid from the idea of the piece before placing anything: modular (equal fields that hold many items with the same weight), asymmetric (unequal columns that give one side the lead) or broken on purpose (a grid kept so that chosen elements can leave it). Log the choice with record-decision, naming the idea it serves and the alternative it rejects.
+  why: >-
+    A grid is a tool for an idea, not a mandatory starting point; used by habit it gives every page the same corporate look, and chosen for the idea it gives the page its structure and its character.
+  origin: source
+  source: >-
+    Wikipedia, "Grid (graphic design)", https://en.wikipedia.org/wiki/Grid_(graphic_design) (section "Reaction and reassessment", opened 2026-11-25): designers reacted against rigid, dogmatic use of the grid, which had become a corporate look, and it is now taught as a useful tool rather than a required starting point. The three kinds named in the rule, the logging, and that a grid chosen for the idea gives the page its structure and its character are our claim.
+  when_to_break: >-
+    Work without a declared grid for a piece that must look made by hand (a collage, a poster, a zine page); that choice is still logged with record-decision, and leaving a grid already chosen is a break declared with break-a-rule.
+  break_effect: >-
+    The viewer feels spontaneity and a personal hand, so the piece reads as made rather than assembled from a system.
+  test: >-
+    The Decisions log in LAZULI.md has an entry, marked followed and citing UG1, that names the grid, the idea it serves and the rejected alternative. Fail if the grid is justified only as what the tool or framework gave.
+  example: >-
+    A catalog of tools, all of equal weight: a modular grid, chosen over an asymmetric one because no item should lead.
+  counterexample: >-
+    A page built in whatever columns the starter template had, with no entry that says why.
+
+- id: UG2
+  name: A default container is a choice only when logged
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    A framework's default container and columns count as a design choice only when they are logged as one with record-decision, with the reason they fit this idea. Unlogged, they are an inherited default and the grid decision is still open.
+  why: >-
+    The default container gives every site built on the same framework the same width, margins and columns, so pages that never chose their grid look alike before any content is placed.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H8
+  measure: layout.grid
+  threshold: { minViewport: 768 }
+  source: >-
+    Our claim, not verified yet. Context only: the CSS Design Awards page https://www.cssdesignawards.com/about (opened 2026-11-25) says templates may be entered but winning depends on the originality of the design and the code; it says nothing about containers.
+  when_to_break: >-
+    Ship the inherited default with no design reason only when the piece is a throwaway or an internal tool where the grid carries no idea. That is a break: declare it with break-a-rule first, and log its broken decision only after the break is kept after review. Keeping the default for a stated reason (for example continuity with a product around it) follows this rule and is logged with record-decision as followed.
+  break_effect: >-
+    The page looks like every other page built on the same framework, so it reads as neutral and disposable, which is acceptable only where no one needs to remember it.
+  test: >-
+    If the rendered page uses the framework's default container width and columns, the Decisions log has an entry citing UG2 that says why. The reviewer asks for the entry when it is missing. The layout measurer helps: it gives a hint when every section of the render sits between the same edges, centered in the viewport (the hint is a hypothesis, not a verdict). Sections are the children of the page below its single wrappers (or the elements marked data-section): a fixed child is no section, and an absolute child is no section unless every child is (then they are read as they are), a sticky child beside no sibling in the flow is no section, in-flow children that sit side by side and share rows are read as one section, a child set to display: contents is read through to its own children, and a main, also one held in div wrappers, is read through the div wrappers inside it to its own sections. The hint is read only at viewports of minViewport px and wider: at a phone width almost every page is one column between two margins, so a phone width is never judged.
+  example: >-
+    A marketing page inside a dashboard product keeps the product's container, logged as "kept for continuity with the app".
+  counterexample: >-
+    A brand launch page that uses the default centered container because it was there.
+
+- id: UG3
+  name: A grid broken on purpose names what it breaks
+  area: ui
+  moment: create
+  skill: lazuli-ui-composition
+  rule: >-
+    When an element leaves the chosen grid on purpose, name the grid line or field it breaks and the effect the break is meant to cause. Declare it with break-a-rule first; log its broken decision only after the break is kept after review. A grid chosen normally is logged with record-decision as followed.
+  why: >-
+    An element not aligned to the grid creates tension and dynamism and draws attention to itself, which only works when the rest keeps the grid and the break is chosen; unnamed breaks read as mistakes.
+  origin: source
+  source: >-
+    data.europa.eu data visualisation guide, "Breaking the grid", https://data.europa.eu/apps/data-visualisation-guide/breaking-the-grid (section "Breaking the grid", opened 2026-11-25): an element not aligned to the grid creates tension and dynamism, and breaking the grid can draw attention to outliers in the data. Applying it from data points to any element of a page, that it only works when the rest keeps the grid, that unnamed breaks read as mistakes, declaring the break and logging it after review are our claim and follow the kit's break-a-rule procedure.
+  when_to_break: >-
+    Leave breaks unnamed only in an exploratory sketch that will not ship; before the piece ships, each break is named and declared with break-a-rule.
+  break_effect: >-
+    The sketch stays fast and loose, so ideas come quickly; the cost is that nobody can tell yet which breaks were chosen and which were accidents.
+  test: >-
+    For each element that leaves the grid, the Breaks log has an entry with the line or field broken and the effect, and its broken decision exists only after the break is marked kept. Fail if elements leave the grid with no entry.
+  example: >-
+    A headline that runs out of the text column into the margin, logged as breaking the right edge of column two so the claim feels too big for the page.
+  counterexample: >-
+    Elements off the columns by a few pixels here and there, with no entry, because the spacing was eyeballed.

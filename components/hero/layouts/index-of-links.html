@@ -1,0 +1,19 @@
+<!-- hero, index of links: the opening is a contents page. The headline holds the left column; the right column is the index of where to go next, one large link and one line on what is there per row. -->
+<section data-piece="hero" class="hero hero--index-of-links" aria-labelledby="hero-title">
+  <div class="hero-index">
+    <div class="hero-index__copy">
+      <p class="hero__eyebrow">{{eyebrow}}</p>
+      <h1 class="hero-index__title" id="hero-title">{{headline}}</h1>
+      <p class="hero-index__lede">{{lede}}</p>
+      <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+    </div>
+    <nav class="hero-index__nav" aria-label="{{index-label}}">
+      <ul class="hero-index__list">
+        <li class="hero-index__entry"><a data-element="link" data-form="underline" href="{{index-1-href}}">{{index-1-text}}</a><span class="hero-index__detail">{{index-1-detail}}</span></li>
+        <li class="hero-index__entry"><a data-element="link" data-form="underline" href="{{index-2-href}}">{{index-2-text}}</a><span class="hero-index__detail">{{index-2-detail}}</span></li>
+        <li class="hero-index__entry"><a data-element="link" data-form="underline" href="{{index-3-href}}">{{index-3-text}}</a><span class="hero-index__detail">{{index-3-detail}}</span></li>
+        <li class="hero-index__entry"><a data-element="link" data-form="underline" href="{{index-4-href}}">{{index-4-text}}</a><span class="hero-index__detail">{{index-4-detail}}</span></li>
+      </ul>
+    </nav>
+  </div>
+</section>

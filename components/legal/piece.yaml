@@ -1,0 +1,24 @@
+id: legal
+name: Legal
+effect: The visitor knows what they agree to from a short version in plain words, can check which version applies by its dates, and can still read and cite every clause.
+hypothesis: CH11
+rules: [AO1, AO3, RV2, TR1, TR2, US3, UR9, UR10]
+tokens: [space, paper, ink, font-text, weight-text, measure, font-display, scale, weight-display, track-display, border-w, action, surface-1, line]
+slots: [title-id, title, dates-label, effective-label, effective, effective-iso, changed-label, changed, changed-iso, what-changed-label, what-changed, ask, ask-link, ask-href, summary-id, summary-title, point-1, point-2, point-3, point-4, full-title, clause-1, clause-1-text, clause-2, clause-2-text, clause-3, clause-3-text, clause-4, clause-4-text, clause-5, clause-5-text, clause-1-id, clause-2-id, clause-3-id, clause-4-id, clause-5-id]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a legal rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a legal rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a legal rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a legal rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Summary first
+    elements: [definition-list, link]
+    variants: []
+  - id: long-read
+    name: Long read
+    elements: [toc, definition-list, link]
+    variants: []

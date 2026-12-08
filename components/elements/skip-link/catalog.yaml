@@ -1,0 +1,5 @@
+# Synthetic copy for the slots of the skip link, shown by lazuli show-catalog. Put it first in the page, before the
+# header, so it is the first Tab stop. href points at the id of the main content (give that element tabindex="-1" so
+# it can take focus); text says where the link goes.
+href: "#main-content"
+text: Skip to main content

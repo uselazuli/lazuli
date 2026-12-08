@@ -1,0 +1,232 @@
+/* Progress. A label and the value in words over a track (role="progressbar", named by the label, with
+   aria-valuenow, -max and -valuetext). The share drawn comes from --progress on the root (value / max, written in
+   the markup), so it is complete with no script; a project that moves it changes --progress, aria-valuenow and
+   aria-valuetext together, and the fill follows over the transition duration.
+   bar: a track whose fill is clipped, not scaled, so its end keeps the look's radius, with a short cursor tick of
+   the ink at the end of the fill, as on a ruler: the reading point is exact and does not rest on color.
+   segments: the same track cut into --steps cells (one per step), so 3 of 5 fills three cells.
+   ring: a thick arc filling clockwise from the top, with the value inside it and the label beside it (the figure in
+   the middle tells it from a radio or a spinner).
+   data-state="indeterminate" (no aria-valuenow): a still hatched track (the ring's track in short dashes, with an
+   ellipsis in the middle); nothing moves without end, so there is nothing to pause (the loader element is the one
+   that moves). Sizes s, m, l set the track and the ring. */
+[data-element="progress"] {
+  --progress-h: calc(var(--lz-space) * 0.375);
+  --progress-ring: calc(var(--lz-control-h) * 1.45);
+  --progress-edge: color-mix(in oklab, var(--lz-ink) 14%, transparent);
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.35;
+}
+[data-element="progress"][data-size="s"] {
+  --progress-h: calc(var(--lz-space) * 0.25);
+  --progress-ring: calc(var(--lz-control-h) * 1.1);
+  font-size: 0.875rem;
+}
+[data-element="progress"][data-size="l"] {
+  --progress-h: calc(var(--lz-space) * 0.6);
+  --progress-ring: calc(var(--lz-control-h) * 1.9);
+  font-size: 1.125rem;
+}
+[data-element="progress"] [data-part="label"] {
+  min-inline-size: 0;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+}
+[data-element="progress"] [data-part="value"] {
+  color: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  font-size: 0.875em;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+/* bar and segments: label and value on one line, the track under them across the width. */
+[data-element="progress"]:is([data-form="bar"], [data-form="segments"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--lz-space);
+  row-gap: calc(var(--lz-space) * 0.5);
+  inline-size: min(100%, var(--lz-measure));
+}
+[data-element="progress"]:is([data-form="bar"], [data-form="segments"]) > [data-part="label"] {
+  font-size: 0.875em;
+}
+[data-element="progress"]:is([data-form="bar"], [data-form="segments"]) > [data-part="value"] {
+  max-inline-size: 16em;
+  text-align: end;
+}
+[data-element="progress"]:is([data-form="bar"], [data-form="segments"]) > [data-part="track"] {
+  position: relative;
+  grid-column: 1 / -1;
+  display: block;
+  block-size: var(--progress-h);
+  border-radius: max(var(--lz-radius-pill), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-3);
+  /* An inset edge of the ink, faint: on a dark ground the third surface step sits close to the paper, so the empty
+     track keeps its outline; on a light ground it only firms the edge. */
+  outline: max(1px, var(--lz-border-w)) solid var(--progress-edge);
+  outline-offset: calc(max(1px, var(--lz-border-w)) * -1);
+  container-type: inline-size;
+}
+[data-element="progress"] [data-part="fill"] {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background-color: var(--lz-action);
+  clip-path: inset(0 calc((1 - var(--progress, 0)) * 100%) 0 0 round max(var(--lz-radius-pill), var(--lz-cut)));
+  transition: clip-path var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="progress"]:dir(rtl) [data-part="fill"] {
+  clip-path: inset(0 0 0 calc((1 - var(--progress, 0)) * 100%) round max(var(--lz-radius-pill), var(--lz-cut)));
+}
+
+/* The cursor tick of the bar: a short line of the ink through the end of the fill. */
+[data-element="progress"][data-form="bar"] > [data-part="track"]::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--progress-h) * -0.9 - 0.15em);
+  inset-inline-start: 0;
+  inline-size: max(2px, var(--lz-border-w));
+  background-color: var(--lz-ink);
+  translate: calc(var(--progress, 0) * 100cqi - 50%) 0;
+  transition: translate var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="progress"][data-form="bar"]:dir(rtl) > [data-part="track"]::after {
+  translate: calc(var(--progress, 0) * -100cqi + 50%) 0;
+}
+
+/* segments: one cell per step, cut by a mask with a gap of a quarter space; a thicker track, so each cell reads. The
+   mask keeps the inner edge on the top and bottom of each cell; the background draws its two sides. */
+[data-element="progress"][data-form="segments"] > [data-part="track"] {
+  --progress-gap: calc(var(--lz-space) * 0.25);
+  block-size: calc(var(--progress-h) * 1.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  background-image: repeating-linear-gradient(to right, var(--progress-edge) 0 max(1px, var(--lz-border-w)), transparent 0 calc(100% / var(--steps, 1) - var(--progress-gap) - max(1px, var(--lz-border-w))), var(--progress-edge) 0 calc(100% / var(--steps, 1) - var(--progress-gap)), transparent 0 calc(100% / var(--steps, 1)));
+  background-size: calc(100% + var(--progress-gap)) 100%;
+  -webkit-mask-image: repeating-linear-gradient(to right, var(--lz-ink) 0 calc(100% / var(--steps, 1) - var(--progress-gap)), transparent 0 calc(100% / var(--steps, 1)));
+  mask-image: repeating-linear-gradient(to right, var(--lz-ink) 0 calc(100% / var(--steps, 1) - var(--progress-gap)), transparent 0 calc(100% / var(--steps, 1)));
+  -webkit-mask-size: calc(100% + var(--progress-gap)) 100%;
+  mask-size: calc(100% + var(--progress-gap)) 100%;
+}
+[data-element="progress"][data-form="segments"]:dir(rtl) > [data-part="track"] {
+  -webkit-mask-image: repeating-linear-gradient(to left, var(--lz-ink) 0 calc(100% / var(--steps, 1) - var(--progress-gap)), transparent 0 calc(100% / var(--steps, 1)));
+  mask-image: repeating-linear-gradient(to left, var(--lz-ink) 0 calc(100% / var(--steps, 1) - var(--progress-gap)), transparent 0 calc(100% / var(--steps, 1)));
+  background-image: repeating-linear-gradient(to left, var(--progress-edge) 0 max(1px, var(--lz-border-w)), transparent 0 calc(100% / var(--steps, 1) - var(--progress-gap) - max(1px, var(--lz-border-w))), var(--progress-edge) 0 calc(100% / var(--steps, 1) - var(--progress-gap)), transparent 0 calc(100% / var(--steps, 1)));
+  background-position: right;
+  -webkit-mask-position: right;
+  mask-position: right;
+}
+[data-element="progress"][data-form="segments"] [data-part="fill"] {
+  clip-path: inset(0 calc((1 - var(--progress, 0)) * 100%) 0 0);
+}
+[data-element="progress"][data-form="segments"]:dir(rtl) [data-part="fill"] {
+  clip-path: inset(0 0 0 calc((1 - var(--progress, 0)) * 100%));
+}
+
+/* ring: the arc and the value in it, the label beside it. */
+[data-element="progress"][data-form="ring"] {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 0.75);
+  max-inline-size: 100%;
+}
+[data-element="progress"][data-form="ring"] > [data-part="track"] {
+  display: grid;
+  place-items: center;
+  inline-size: var(--progress-ring);
+  block-size: var(--progress-ring);
+}
+[data-element="progress"][data-form="ring"] svg {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  rotate: -0.25turn;
+}
+[data-element="progress"][data-form="ring"]:dir(rtl) svg {
+  scale: 1 -1;
+}
+[data-element="progress"] :is([data-part="ring-track"], [data-part="ring-fill"]) {
+  fill: none;
+  stroke-width: 5;
+}
+/* The ring's track: the third surface firmed by the faint ink of the bar's edge, so it holds on a dark ground too
+   (a stroke has no outline to draw that edge with). */
+[data-element="progress"] [data-part="ring-track"] {
+  stroke: color-mix(in oklab, var(--lz-surface-3), var(--lz-ink) 14%);
+}
+[data-element="progress"] [data-part="ring-fill"] {
+  stroke: var(--lz-action);
+  stroke-linecap: butt;
+  /* The dash is the share (a butt end draws nothing at 0); a hair over 1 when full, so no seam shows at the top. */
+  stroke-dasharray: calc(var(--progress, 0) * 1.004) 2;
+  transition: stroke-dasharray var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="progress"][data-form="ring"] [data-part="value"] {
+  grid-area: 1 / 1;
+  max-inline-size: calc(var(--progress-ring) * 0.72);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--lz-ink);
+  font-size: 0.8em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+
+/* Indeterminate: no share is known, so no fill and no tick; the track is hatched with the action, and stands still. */
+[data-element="progress"][data-state="indeterminate"] [data-part="fill"],
+[data-element="progress"][data-state="indeterminate"] > [data-part="track"]::after {
+  display: none;
+}
+[data-element="progress"][data-state="indeterminate"]:not([data-form="ring"]) > [data-part="track"] {
+  background-image: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--lz-action) 70%, var(--lz-surface-3)) 0 0.3em, transparent 0 0.6em);
+}
+/* The ring with no known share: its whole track in short butt dashes of the bar's hatching tint, so it reads as a
+   gauge waiting, not as an empty radio, and an ellipsis in the middle (the middle is too small for a sentence: the
+   words of the state stay in aria-valuetext, and the bar shows them). The dashes stand at once: nothing slides from
+   the share into them. */
+[data-element="progress"][data-form="ring"][data-state="indeterminate"] [data-part="ring-fill"] {
+  stroke: color-mix(in oklab, var(--lz-action) 70%, var(--lz-surface-3));
+  stroke-dasharray: 0.025 0.025;
+  transition: none;
+}
+[data-element="progress"][data-form="ring"][data-state="indeterminate"] [data-part="value"] {
+  display: none;
+}
+[data-element="progress"][data-form="ring"][data-state="indeterminate"] > [data-part="track"]::after {
+  content: "\2026" / "";
+  display: block;
+  grid-area: 1 / 1;
+  color: var(--lz-ink);
+  font-size: 1.1em;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1;
+}
+
+/* The cut look where corner-shape is missing: the track is squared (a clip would cut its ends). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="progress"] > [data-part="track"],
+    [data-element="progress"] [data-part="fill"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the fill, the tick and the arc jump to the new value. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="progress"] [data-part="fill"],
+  [data-element="progress"] > [data-part="track"]::after,
+  [data-element="progress"] [data-part="ring-fill"] {
+    transition: none !important;
+  }
+}

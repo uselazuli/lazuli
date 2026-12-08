@@ -1,0 +1,33 @@
+id: comparison
+name: Comparison
+effect: The visitor can say where the brand's option wins, where the usual way wins and what the brand's option costs them, and believes the comparison is fair.
+hypothesis: CH16
+rules: [AP5, RV2, ES2, TR1, CR12, CR13]
+tokens: [border-w, case-label, font-display, font-text, ink, line, numerals, paper, scale, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, ours, usual, q1-ahead, q1, q1-ours, q1-usual, q1-verdict, q2-ahead, q2, q2-ours, q2-usual, q2-verdict, q3-ahead, q3, q3-ours, q3-usual, q3-verdict, q4-ahead, q4, q4-ours, q4-usual, q4-verdict, q5-ahead, q5, q5-ours, q5-usual, q5-verdict, own-cost-label, own-cost, action-href, action, source]
+expected:
+  fail: []
+  hint:
+    - { rule: PA11, reason: "PA11 is not a comparison rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: RV9, reason: "RV9 is not a comparison rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: TR1, widths: [390], reason: "at 390 the phone column (350 px) holds 47 characters, and the Portuguese lede wraps ragged to 42.3 characters per line over 4 lines, its last line left out, under the 45-character floor; at 768 and 1440 it keeps to 45 to 90" }
+    - { rule: UR2, reason: "UR2 is not a comparison rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR3, reason: "UR3 is not a comparison rule; it reads the first view of a fixture page that holds only this band" }
+variants: []
+layouts:
+  - id: default
+    name: Question by question
+    elements: [button]
+    variants: []
+  - id: feature-table
+    name: Feature table
+    elements: [table, button]
+    variants: []
+  - id: before-after
+    name: Before and after
+    elements: [compare-slider, definition-list, button]
+    variants: []
+  - id: two-options
+    name: Two options side by side
+    elements: [button]
+    variants: []

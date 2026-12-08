@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Identity filters</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; }
+  img { display: inline-block; vertical-align: top; background: #ddd; }
+  /* Every function at its identity value: the image is shown as it is. */
+  .identity { filter: grayscale(0) brightness(1) saturate(100%) contrast(1) sepia(0%) invert(0) hue-rotate(0deg); }
+  /* One identity value next to one that recolors. */
+  .mixed { filter: grayscale(0) sepia(0.4); }
+  /* An SVG filter always counts, whatever it does. */
+  .svg { filter: url(#keep); }
+</style></head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="keep"><feColorMatrix type="identity"/></filter></svg>
+  <section>
+    <img class="identity" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Identity" width="300" height="300">
+    <img class="mixed" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Mixed" width="300" height="300">
+    <img class="svg" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Svg" width="300" height="300">
+  </section>
+</body></html>

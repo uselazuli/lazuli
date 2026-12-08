@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Leela Sharma, a poet and editor, with a long plait and a red scarf</title>
+<rect width="480" height="480" fill="#efe0d4"/>
+<path d="M300 200 Q350 260 330 330 Q324 380 344 420 L322 428 Q302 380 306 330 Q318 270 286 214 Z" fill="#16110f"/>
+<path d="M58 480 C66 384 136 332 240 330 C344 332 414 384 422 480 Z" fill="#3d3a4f"/>
+<rect x="212" y="268" width="56" height="78" rx="22" fill="#9a6446"/>
+<circle cx="164" cy="226" r="15" fill="#9a6446"/><circle cx="316" cy="226" r="15" fill="#9a6446"/>
+<ellipse cx="240" cy="212" rx="78" ry="92" fill="#9a6446"/>
+<path d="M158 216 Q156 114 240 110 Q324 114 322 216 Q314 158 250 150 Q190 154 158 216 Z" fill="#16110f"/>
+<path d="M190 312 Q240 352 290 312 L300 346 Q240 386 180 346 Z" fill="#b8412e"/><path d="M254 352 L276 440 L244 444 L236 360 Z" fill="#b8412e"/>
+<circle cx="164" cy="262" r="8" fill="#b8412e"/><circle cx="316" cy="262" r="8" fill="#b8412e"/>
+</svg>

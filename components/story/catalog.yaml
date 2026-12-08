@@ -1,0 +1,76 @@
+# Synthetic copy for every slot of the story section, shown by lazuli show-catalog: a family boatyard on a river in
+# the west that has built wooden crabbers for four generations. Each moment has its year in words (eN-year) and as a
+# machine date (eN-iso), what happened (eN-title) and a sentence on it (eN-detail); years in running text are left
+# out, so every date on the page sits in a time element.
+title: Ninety-five years of boats built to the same lines
+lede: Four generations of one family, one river and four hundred boats, most of them still fishing or sailing.
+done: "Done:"
+now: "Latest:"
+next: "Next:"
+e1-year: "1931"
+e1-iso: "1931"
+e1-title: Edwin Penhallow builds his first crabber on the beach
+e1-detail: There was no shed yet. He built the hull on the shingle above the tide line and sold it to his brother.
+e1-short: No shed yet, and he sold her to his brother.
+e2-year: "1947"
+e2-iso: "1947"
+e2-title: The yard moves into the old pilchard cellar
+e2-detail: The long stone floor holds two hulls side by side, and its slipway runs straight down into the river.
+e2-short: A stone floor for two hulls, a slipway into the river.
+e3-year: "1962"
+e3-iso: "1962"
+e3-title: The first engine goes in, and the sail stays
+e3-detail: Owners wanted engines. Edwin fitted them under a box aft and kept every mast, so a boat can still come home without fuel.
+e3-short: So a boat can still come home without fuel.
+e4-year: "1988"
+e4-iso: "1988"
+e4-title: Ruth Penhallow takes over the yard
+e4-detail: Edwin's granddaughter, the first woman to run a yard on the river, starts drawing every boat's lines into one book.
+e4-short: Every boat's lines go into one book.
+e5-year: "2009"
+e5-iso: "2009"
+e5-title: The owners buy the slipway
+e5-detail: When the cellar was put up for sale, the people who owned a Penhallow boat clubbed together and bought it for the yard.
+e5-short: The cellar was for sale, and the yard stayed.
+e6-year: "2024"
+e6-iso: "2024"
+e6-title: Boat number four hundred is launched
+e6-detail: A crabber for a family in the next village, built to the lines of the first one with a little more room in her.
+e6-short: For a family in the next village, with a little more room.
+e7-year: "2027"
+e7-iso: "2027"
+e7-title: Two apprentices build a boat of their own
+e7-detail: Mia and Tobias have both been at the yard four years. Their first boat goes on the slip next spring.
+e7-short: Mia and Tobias, four years at the yard, will lay her keel.
+first-src: catalog/story-first.svg
+first-alt: The first Penhallow crabber on the beach, an open wooden boat under a brown lugsail.
+shed-src: catalog/story-shed.svg
+shed-alt: The boat shed on the river with its doors open and a half-planked hull on the slipway inside.
+engine-src: catalog/story-engine.svg
+engine-alt: A crabber of the engine years with a small wheelhouse aft and its mast and sail still standing.
+# Chapters: the story told in three parts, each with its years, a title, a paragraph and its moments.
+to: to
+chapter-1-title: Sail and the beach
+chapter-1-text: Edwin learned on other men's boats and built his own the way they did, by eye, in larch on oak frames. Every boat of these years was sailed home by the person who bought it.
+chapter-2-title: Engines, and a book of lines
+chapter-2-text: The boats changed less than the people who bought them. Engines came, the masts stayed, and when Ruth took over she wrote down what her grandfather had kept in his head.
+chapter-3-title: Kept by the people who sail them
+chapter-3-text: The yard nearly closed and did not, because the owners would not let it. Today it builds two boats a year and mends the rest of the fleet every winter.
+chapter-label-1: Part one
+chapter-label-2: Part two
+chapter-label-3: Part three
+# The keyed drawing: one boat with numbered marks on the parts that changed, and the key with the year of each.
+keyed-title: One boat, and the years you can see in her
+keyed-lede: Every Penhallow crabber carries the yard's history in its parts. Here is where to look.
+keyed-src: catalog/story-keyed.svg
+keyed-alt: A Penhallow crabber drawn from the side with five numbered marks, 1 on the hull planks, 2 on the keel, 3 on the engine box, 4 on the mast and sail, 5 on the slipway she is launched from.
+part-1: The planks
+part-1-is: Larch on oak frames, as Edwin built the first one on the beach.
+part-2: The keel
+part-2-is: Laid on the cellar's stone floor, where every keel since has been laid.
+part-3: The engine box
+part-3-is: A box aft that hides the engine, the way the first engine went in.
+part-4: The mast and sail
+part-4-is: Kept on every boat after engines came, so she can come home without fuel.
+part-5: The slipway
+part-5-is: Bought by the owners of the fleet so the yard could stay on the river.

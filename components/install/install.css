@@ -1,0 +1,179 @@
+/*
+  install: three steps. The heading, a sentence on what the package does and what it needs stand at the reading
+  edge, in the display face. Beside them the install is an ordered list, because it is a sequence: each step has its
+  number set large in the display face, in a gutter of its own, on a rule that runs down to the next number, then
+  the step's name, one sentence and its code. The code is the code block element (the code font, a copy button);
+  the first step shows two package managers as its tabs. The last step names what to read next.
+  Nothing moves but the elements' own state changes. Below 56rem the steps go under the heading.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="install"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="install"] *,
+section[data-piece="install"] *::before,
+section[data-piece="install"] *::after {
+  box-sizing: border-box;
+}
+
+section[data-piece="install"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+/* A code block takes the width of its column, never more. */
+section[data-piece="install"] [data-element="code-block"] {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.install__sheet {
+  --install-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 6vw, calc(6 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.install__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: start;
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.install__title {
+  max-width: 12em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4.4vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+}
+
+.install__lede {
+  max-width: min(var(--lz-measure), 34em);
+  margin: 0;
+  color: var(--install-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.install__head [data-element="definition-list"] {
+  max-inline-size: 26rem;
+  margin: 0;
+  margin-block-start: calc(0.5 * var(--lz-space));
+}
+
+.install__steps {
+  counter-reset: install-step;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+/* One step: its number in the gutter, on a rule that runs down to the next number. */
+.install__step {
+  --install-gutter: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * 1.15);
+  counter-increment: install-step;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.75 * var(--lz-space));
+  min-width: 0;
+  padding-inline-start: calc(var(--install-gutter) + var(--lz-space));
+  padding-block-end: calc(2.25 * var(--lz-space));
+}
+
+.install__step::before {
+  content: counter(install-step);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--install-gutter);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1;
+  letter-spacing: var(--lz-track-display);
+}
+
+.install__step::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) + 0.75 * var(--lz-space)) calc(0.5 * var(--lz-space));
+  inset-inline-start: calc(0.3em);
+  border-inline-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.install__step:last-child {
+  padding-block-end: 0;
+}
+
+.install__step:last-child::after {
+  content: none;
+}
+
+.install__step-title {
+  margin: 0;
+  padding-block-start: calc(0.35 * var(--lz-space));
+  font-family: var(--lz-font-text);
+  font-size: calc(1rem * var(--lz-scale));
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1.25;
+}
+
+.install__step-text {
+  max-width: min(var(--lz-measure), 38em);
+  margin: 0;
+  color: var(--install-quiet);
+  text-wrap: pretty;
+}
+
+/* A command in a sentence: set in the code face and kept whole on one line, so it is read and copied as one; only a
+   command longer than the line itself breaks. */
+.install__step-text code {
+  display: inline-block;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-code);
+  font-size: 0.9375em;
+  overflow-wrap: anywhere;
+}
+
+.install__next {
+  margin: 0;
+  font-size: calc(1rem * var(--lz-scale));
+}
+
+@media (max-width: 56rem) {
+  .install__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A phone gives its width to the commands and their lines: narrower gutters. */
+@media (max-width: 40rem) {
+  section[data-piece="install"] {
+    padding-inline: calc(0.75 * var(--lz-space));
+  }
+}

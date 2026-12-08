@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof, proof-duotone, light</title>
+<style>@font-face { font-family: "Lora"; src: url("fonts/lora-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; } @font-face { font-family: "Geist"; src: url("fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; } body { margin: 0; font-family: Geist, sans-serif; } html { background: #e8ebee; } @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #121518; } } html[data-theme="dark"] { background: #121518; } .fixture-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }</style>
+</head>
+<body>
+<main>
+<h1 class="fixture-title">Proof, proof-duotone</h1>
+<section data-piece="proof" class="proof proof--duotone" aria-labelledby="proof-title">
+<style>
+section[data-piece="proof"] {
+  --lz-ink: #15191d;
+  --lz-paper: #e8ebee;
+  --lz-action: #c2381b;
+  --lz-action-ink: #e8ebee;
+  --lz-accent: #2449a8;
+  --lz-font-display: Lora, serif;
+  --lz-font-text: Geist, sans-serif;
+  --lz-font-code: ui-monospace, monospace;
+  --lz-radius-s: 0.25rem;
+  --lz-radius-m: 0.25rem;
+  --lz-radius-l: 0.25rem;
+  --lz-radius-pill: 999rem;
+  --lz-corner: round;
+  --lz-cut: 0rem;
+  --lz-border-w: 0.125rem;
+  --lz-line: color-mix(in oklab, var(--lz-ink) 35%, transparent);
+  --lz-elev-1: none;
+  --lz-elev-2: none;
+  --lz-elev-3: none;
+  --lz-inset: none;
+  --lz-blur: 0px;
+  --lz-scale: 1.333;
+  --lz-scale-steep: no;
+  --lz-weight-display: 400;
+  --lz-weight-text: 400;
+  --lz-track-display: -0.02em;
+  --lz-track-label: 0em;
+  --lz-case-label: none;
+  --lz-numerals: lining-nums tabular-nums;
+  --lz-space: 1rem;
+  --lz-control-h: 3.75rem;
+  --lz-measure: 58ch;
+  --lz-dur-1: 0ms;
+  --lz-dur-2: 0ms;
+  --lz-dur-3: 0ms;
+  --lz-stagger: 0ms;
+  --lz-ease-out: linear;
+  --lz-ease-in-out: linear;
+  --lz-ease-spring: linear(0, 1);
+  --lz-texture: none;
+  --lz-surface-1: color-mix(in oklab, var(--lz-paper) 96%, var(--lz-ink));
+  --lz-surface-2: color-mix(in oklab, var(--lz-paper) 92%, var(--lz-ink));
+  --lz-surface-3: color-mix(in oklab, var(--lz-paper) 88%, var(--lz-ink));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) section[data-piece="proof"] {
+    --lz-ink: #e4e7ea;
+    --lz-paper: #121518;
+    --lz-action: #f06a48;
+    --lz-action-ink: #121518;
+    --lz-accent: #7c9bea;
+  }
+}
+:root[data-theme="dark"] section[data-piece="proof"] {
+  --lz-ink: #e4e7ea;
+  --lz-paper: #121518;
+  --lz-action: #f06a48;
+  --lz-action-ink: #121518;
+  --lz-accent: #7c9bea;
+}
+/*
+  proof: evidence, set as a ruled log and a row of customer pictures.
+  Type steps on a 1.333 scale from 1rem (the hero's scale): 1, 1.333, 1.777, 2.369, 3.157, 4.209 rem.
+  Each figure is one log row: the figure on the left, what it counts and where it was read from on the right,
+  so a figure without a source leaves a visible gap. The pictures stand on one ground line at three widths, in
+  their own colors: no filter and no blend mode touches them (CR14).
+*/
+section[data-piece="proof"] {
+  --proof-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --proof-rule: var(--lz-line);
+  box-sizing: border-box;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--proof-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+section[data-piece="proof"] *,
+section[data-piece="proof"] *::before {
+  box-sizing: border-box;
+}
+
+.proof__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: clamp(calc(3.5 * var(--lz-space)), 8vw, calc(7.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.proof__head {
+  grid-column: 1 / 6;
+  align-self: start;
+  min-width: 0;
+}
+
+.proof__eyebrow {
+  position: relative;
+  margin: 0 0 calc(1.75 * var(--lz-space));
+  padding-left: calc(2.5rem + 0.75 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proof__eyebrow::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 2.5rem;
+  height: 0.1875rem;
+  background: var(--lz-action);
+}
+
+.proof__title {
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 4.209rem;
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  /* The look's display tracking, never tighter than -0.02em, the tracking the lines were drawn at (so they
+     break as drawn). */
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* The log: one ruled row per figure; the figure column is as wide as the widest figure. */
+.proof__log {
+  grid-column: 7 / -1;
+  align-self: start;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--lz-border-w) solid var(--proof-rule);
+}
+
+.proof__entry {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto auto;
+  padding: calc(1.5 * var(--lz-space)) 0 calc(1.75 * var(--lz-space));
+  border-top: var(--lz-border-w) solid var(--proof-rule);
+}
+
+.proof__value {
+  grid-row: 1 / span 2;
+  max-width: 9ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: 3.157rem;
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+.proof__label {
+  grid-column: 2;
+  max-width: 30ch;
+  margin: 0;
+  font-size: 1.333rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.proof__source {
+  grid-column: 2;
+  max-width: 48ch;
+  margin: calc(0.5 * var(--lz-space)) 0 0;
+  color: color-mix(in oklab, var(--lz-ink) 78%, var(--lz-paper));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* The pictures: three widths on one ground line, the note hanging from the top of the band to their left. */
+.proof__band {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+.proof__note {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  max-width: 24ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proof__people {
+  grid-column: 4 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  row-gap: 0;
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proof__person {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.proof__person figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin: 0;
+}
+
+.proof__shot {
+  align-self: end;
+  border-bottom: var(--lz-border-w) solid var(--proof-rule);
+}
+
+.proof__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.proof__person figcaption {
+  max-width: 32ch;
+  padding: calc(0.875 * var(--lz-space)) 0 calc(2.5 * var(--lz-space));
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+  .proof__title {
+    font-size: 3.157rem;
+  }
+
+  .proof__value {
+    font-size: 2.369rem;
+  }
+
+  .proof__head,
+  .proof__log,
+  .proof__note,
+  .proof__people {
+    grid-column: 1 / -1;
+  }
+
+  .proof__note {
+    max-width: 40ch;
+    padding-bottom: calc(1.5 * var(--lz-space));
+  }
+
+  .proof__people {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .proof__title {
+    font-size: 2.369rem;
+  }
+
+  .proof__value {
+    font-size: 1.777rem;
+  }
+
+  .proof__label {
+    font-size: 1rem;
+  }
+
+  .proof__people {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: calc(2 * var(--lz-space));
+  }
+
+  .proof__person,
+  .proof__person figure {
+    display: block;
+    grid-row: auto;
+  }
+
+  .proof__person:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .proof__person figcaption {
+    padding-bottom: 0;
+  }
+}
+
+/*
+  proof-duotone (breaks CR14): every customer picture is put through one brand duotone. The picture turns gray and
+  is multiplied over the accent mixed with the paper, so its lights take a pale accent, its middle tones the accent
+  and its darks stay dark; only --lz-* tokens
+  give the color, and the same lines serve light and dark. The band ends with a link to the originals, the case
+  the rule names for this break: the treatment is the idea of the section, and the pictures as taken are one
+  click away (in the press quotes layout, through the link element).
+*/
+.proof--duotone .proof__shot {
+  isolation: isolate;
+  background: color-mix(in oklab, var(--lz-accent) 55%, var(--lz-paper));
+}
+
+.proof--duotone .proof__shot img {
+  filter: grayscale(1) contrast(1.3) brightness(1.1);
+  mix-blend-mode: multiply;
+}
+
+.proof--duotone .proof__originals {
+  grid-column: 4 / -1;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proof--duotone .proof__originals a:not([data-element]) {
+  color: inherit;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.25em;
+}
+
+.proof--duotone .proof__originals a:not([data-element]):hover {
+  text-decoration-color: currentColor;
+}
+
+.proof--duotone .proof__originals a:not([data-element]):active {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+  text-decoration-thickness: 0.25rem;
+}
+
+.proof--duotone .proof__originals a:not([data-element]):focus-visible {
+  outline: 0.1875rem solid var(--lz-ink);
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 64rem) {
+  .proof--duotone .proof__originals {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .proof--duotone .proof__originals {
+    margin-top: calc(2 * var(--lz-space));
+  }
+}
+</style>
+  <div class="proof__frame">
+    <div class="proof__head">
+      <p class="proof__eyebrow">From our repair tickets and our pick-up survey</p>
+      <h2 class="proof__title" id="proof-title">Counted from our own records, not guessed</h2>
+    </div>
+    <ul class="proof__log">
+      <li class="proof__entry">
+        <p class="proof__value">1,184</p>
+        <p class="proof__label">repairs finished and collected</p>
+        <p class="proof__source">Source: our repair tickets, January to October 2026</p>
+      </li>
+      <li class="proof__entry">
+        <p class="proof__value">4.1 days</p>
+        <p class="proof__label">from drop-off to pick-up, on average</p>
+        <p class="proof__source">Source: the drop-off and pick-up dates on the same tickets</p>
+      </li>
+      <li class="proof__entry">
+        <p class="proof__value">9 in 10</p>
+        <p class="proof__label">would bring their bike back to us</p>
+        <p class="proof__source">Source: our pick-up survey, October 2026, answered by 312 customers</p>
+      </li>
+    </ul>
+    <div class="proof__band">
+      <p class="proof__note">Customers at pick-up, drawn from the photos they let us take.</p>
+      <ul class="proof__people">
+        <li class="proof__person">
+          <figure>
+            <div class="proof__shot"><img src="img/proof-ana.svg" alt="Drawing of Ana in a mustard jacket holding her commuter bike" width="480" height="600"></div>
+            <figcaption>Ana R., commuter bike. Both wheels trued and a new chain.</figcaption>
+          </figure>
+        </li>
+        <li class="proof__person">
+          <figure>
+            <div class="proof__shot"><img src="img/proof-tomas.svg" alt="Drawing of Tomas in a navy jersey and an orange helmet beside his road bike" width="480" height="600"></div>
+            <figcaption>Tomas B., road bike. Hydraulic brakes bled and new pads.</figcaption>
+          </figure>
+        </li>
+        <li class="proof__person">
+          <figure>
+            <div class="proof__shot"><img src="img/proof-ines.svg" alt="Drawing of Ines in a green raincoat leaning on the box of her cargo bike" width="480" height="600"></div>
+            <figcaption>Ines C., cargo bike. Rear hub rebuilt before the school run.</figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="proof__originals"><a href="#originals">See the drawings in their own colors</a></p>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

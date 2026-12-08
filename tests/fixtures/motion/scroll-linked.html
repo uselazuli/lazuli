@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scroll linked</title>
+<style>
+  body { margin: 0; padding: 48px; height: 3000px; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  /* A scroll-linked move: its curve is the scroll position, not a timing function. */
+  .bar { position: fixed; top: 0; left: 0; width: 100%; height: 8px; background: #0b5cad; transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll(root); }
+  @keyframes grow { from { transform: scaleX(0.2); } to { transform: scaleX(1); } }
+  /* A move on the document timeline, constant speed. */
+  .time { display: inline-block; animation: slide 800ms linear 1 both; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(40px); } }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<p class="time">Moves at constant speed.</p>
+<p>Scroll to grow the bar.</p>
+</body>
+</html>

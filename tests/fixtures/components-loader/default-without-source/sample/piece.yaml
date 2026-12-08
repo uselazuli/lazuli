@@ -1,0 +1,19 @@
+id: sample
+name: Sample
+effect: One line leads the view.
+hypothesis: CH1
+rules: [UR1, UR3, RV2]
+tokens: [ink, paper, action, action-ink, font-display, font-text]
+slots: [headline, lede, action-label, action-href]
+defaults:
+  scale-ratio: { value: 1.333 }
+expected:
+  fail: []
+  hint:
+    - { rule: UR2, reason: "the sample has no empty space to shape" }
+variants:
+  - id: sample-standoff
+    breaks: UR3
+    effect: from the rule's break_effect, unless written here
+    check: "check-design on the page (UR3 at level break), plus a separate reviewer"
+    measured_by: [UR3]

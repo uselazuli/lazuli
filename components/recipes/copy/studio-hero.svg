@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>Drawing of a long studio table with a laptop, printed proofs and a cutting mat, under a tall north-facing window</title>
+<rect x="0" y="0" width="640" height="640" fill="#ece8e0"/>
+<rect x="190" y="40" width="260" height="330" fill="#cfe3ec" stroke="#6b6f74" stroke-width="10"/>
+<path d="M320 40 V370 M190 150 H450 M190 260 H450" stroke="#6b6f74" stroke-width="8"/>
+<path d="M200 330 L260 300 L300 320 L360 280 L440 320 V360 H200 Z" fill="#a9c7b0"/>
+<rect x="30" y="400" width="580" height="24" fill="#8c6444"/>
+<path d="M70 424 V620 M570 424 V620" stroke="#6b4a32" stroke-width="16"/>
+<rect x="80" y="360" width="160" height="40" fill="#2f6f68"/>
+<g stroke="#9ed0c3" stroke-width="2"><path d="M100 360 V400 M120 360 V400 M140 360 V400 M160 360 V400 M180 360 V400 M200 360 V400 M220 360 V400 M80 380 H240"/></g>
+<path d="M270 398 L300 300 H420 L440 398 Z" fill="#3c4248"/>
+<rect x="306" y="310" width="108" height="76" fill="#e8eef2"/>
+<rect x="318" y="322" width="50" height="10" fill="#c4532f"/>
+<path d="M318 346 H400 M318 360 H392 M318 374 H380" stroke="#9aa3ad" stroke-width="4"/>
+<path d="M250 398 H460 V404 H250 Z" fill="#1f2428"/>
+<path d="M470 400 L490 340 L570 350 L555 400 Z" fill="#fbf8f1" stroke="#9aa3ad" stroke-width="2"/>
+<path d="M480 395 L500 345 L585 360 L575 398 Z" fill="#fbf8f1" stroke="#9aa3ad" stroke-width="2"/>
+<rect x="505" y="362" width="40" height="8" fill="#e0a43a"/>
+<path d="M500 380 H560" stroke="#9aa3ad" stroke-width="3"/>
+</svg>

@@ -1,0 +1,153 @@
+- id: AP1
+  name: Images have a text alternative
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Give every content image a text alternative that says what the image is for. Mark purely decorative images as decorative (an empty alt attribute) so assistive technology skips them.
+  why: >-
+    A person who cannot see the image gets nothing from it unless the page says what it carries. An image with no alternative is announced as a file name or skipped without a word.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 1.1.1 Non-text Content (level A). Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.alt
+  when_to_break: >-
+    The norm itself exempts decorative content, and the way to use that exemption is to mark the image decorative, not to leave it unmarked. A declared break never waives this norm. What a designer can vary is how the requirement is met: a short alternative, a longer description nearby, or the text of the surrounding link or caption when it already says everything.
+  break_effect: >-
+    No effect is bought by skipping the alternative. Varying the wording changes only how much a screen reader user hears: a short alternative keeps the flow, a long one gives the full picture.
+  test: >-
+    The measurer lists the images in the accessibility tree that have no text alternative and are not marked decorative. Fail if any. It checks that an alternative exists, not that the words are right: a person or the agent reads the alternatives and judges them.
+  example: >-
+    A product photo with alt "Blue ceramic mug, 300 ml, on a wooden table", and a flourish divider with alt="".
+  counterexample: >-
+    A hero photo with no alt attribute, announced as its file name.
+
+- id: AP2
+  name: Content reflows at 320 px
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Make the content usable in one column at a viewport 320 CSS px wide, without scrolling sideways to read text. Parts that need a two-dimensional layout (maps, diagrams, video, games, data tables) may scroll in both directions.
+  why: >-
+    People who zoom in or use a narrow window need to read line by line. A page that forces sideways scrolling at that width makes every line a trip back and forth.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 1.4.10 Reflow (level AA): content presented without loss of information or functionality and without two-dimensional scrolling at a width equivalent to 320 CSS pixels for vertical scrolling. Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.reflow
+  threshold: { width: 320 }
+  when_to_break: >-
+    The norm itself exempts content that needs two-dimensional layout, so a wide data table or a map may scroll. A declared break never waives this norm. What a designer can vary is how it is met: stack columns, wrap or truncate with a way to see the rest, or put only the table in a scrolling container while the text around it reflows.
+  break_effect: >-
+    No effect is bought by letting the page scroll sideways. Varying the layout changes the reading rhythm: a single column reads as a list, a collapsed table trades density for a tap to expand.
+  test: >-
+    The measurer opens the page at a 320 px wide viewport and reports whether the page scrolls sideways and which elements reach past the edge, leaving out tables, images, code, canvas, video and frames. Fail if content other than those exceptions overflows. The 256 px height rule for horizontal scrolling is not measured.
+  example: >-
+    A card grid that becomes a single column at 320 px, with a wide price table inside its own scrolling box.
+  counterexample: >-
+    A fixed 960 px wrapper that makes the whole page scroll sideways on a phone.
+
+- id: AP3
+  name: Text survives the spacing override
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Make sure no text is cut off or overlapped when a reader sets line height to at least 1.5 times the font size, paragraph spacing to 2 times, letter spacing to 0.12 times and word spacing to 0.16 times. Do not size boxes so tightly that more space breaks them.
+  why: >-
+    Readers with dyslexia or low vision often set their own spacing. Fixed-height boxes and clipped containers then hide words or stack them on top of each other.
+  origin: norm
+  status: active
+  source: >-
+    WCAG 2.2, success criterion 1.4.12 Text Spacing (level AA): line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16, all times the font size. Opened 2026-11-25: https://www.w3.org/TR/WCAG22/
+  measure: a11y.text-spacing
+  threshold: { lineHeight: 1.5, paragraphSpacing: 2, letterSpacing: 0.12, wordSpacing: 0.16 }
+  when_to_break: >-
+    The norm itself lets a language or script that does not use one of these properties conform using only the ones it does use. A declared break never waives this norm. What a designer can vary is the design around it: let boxes grow with their text (min-height instead of height), use a layout that wraps, and keep clipping for purely decorative overflow.
+  break_effect: >-
+    No effect is bought by clipping text under the override. Varying how boxes grow changes the page's rhythm: containers that grow keep the content whole at the cost of a less rigid grid.
+  test: >-
+    The measurer applies the four values with an injected style on a copy of the page and lists text that is cut off by its box or overlaps another text block. Fail if any.
+  example: >-
+    A card whose height follows its text, which just gets taller when spacing grows.
+  counterexample: >-
+    A banner with a fixed height of 80 px and overflow hidden, where the second line disappears.
+
+- id: AP4
+  name: Headings outline the page
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Use heading elements to give the page an outline: one h1 for the page, and sections under it at the next level down without skipping levels.
+  why: >-
+    Screen reader users jump from heading to heading to find their way. Gaps in the outline make the structure harder to read, and a page with no h1 does not say what it is about.
+  origin: source
+  status: active
+  source: >-
+    W3C WCAG 2 Techniques, G141 Organizing a page using headings (opened 2026-11-25: https://www.w3.org/WAI/WCAG22/Techniques/general/G141): headings should be properly nested, for example h1 followed by h2, h2 followed by h2 or h3. The page lists it as related to 1.3.1 (advisory) and 2.4.10 Section Headings (sufficient, AAA). It is not a requirement of its own, and it does not forbid skipped levels or several h1 elements, so findings are hints.
+  measure: a11y.headings
+  when_to_break: >-
+    Several h1 elements or a skipped level can be a legitimate choice, for example a visual size that does not match the document level. Level jumps are only a hint here: the technique is advisory for 1.3.1 and sufficient for 2.4.10 (AAA), and neither makes a skipped level a failure. What a designer can vary is the visual size: style an h2 to look like an h1 instead of choosing the element by size.
+  break_effect: >-
+    Choosing the element by its look gives the page the exact size it wants and gives up a clean outline for people who navigate by headings. Keep size and level separate to have both.
+  test: >-
+    The measurer lists the headings in document order. Hint if there is no h1 or a level is skipped going down. It does not judge whether the heading text describes its section (that belongs to 2.4.6 and needs a reader).
+  example: >-
+    h1 for the page title, h2 for sections, h3 inside a section.
+  counterexample: >-
+    An h1 followed directly by an h4 chosen because it looks the right size.
+
+- id: AP5
+  name: The page does not scroll sideways at any checked width
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    Make the page fit the viewport at every width you check, not only at 320 px: no content past the right edge that makes the whole page scroll sideways.
+  why: >-
+    When lines run past the edge of the viewport, people scroll back and forth to read each line, lose their place and spend more effort. A phone at 390 px meets this as surely as a zoomed window at 320 px.
+  origin: source
+  status: active
+  source: >-
+    W3C, Understanding SC 1.4.10 Reflow (WCAG 2.2), https://www.w3.org/WAI/WCAG22/Understanding/reflow.html, section "Intent", opened 2026-11-27: the criterion lets users enlarge content without scrolling in two dimensions, and when lines of text extend beyond the edge of a viewport, users are forced to scroll back and forth to read line by line. The section "Why specifically 320px and 256px?" says 320 CSS px was chosen as a reasonable minimum size. Applying the same reading at widths other than 320 px is our claim, so findings are hints; AP2 stays the norm at 320 px.
+  measure: layout.sideways
+  when_to_break: >-
+    Content that needs two-dimensional layout (a map, a wide data table, a diagram) may scroll inside its own box. The break that is not worth taking is the whole page scrolling sideways because one block is a few pixels too wide. Log a break when a width is consciously left out of the audience's devices.
+  break_effect: >-
+    Letting the page scroll sideways at a width keeps a decorative block wider than the screen there, and readers at that width scroll back and forth along text lines that run past the edge.
+  test: >-
+    At each checked width the layout measurer compares the document's scroll width with the viewport width, within the composition tolerance (2 px), and leaves out pages whose html or body hides horizontal overflow. Hint if the page scrolls sideways, with the content width. It does not say which block causes it; AP2 lists offenders at 320 px.
+  example: >-
+    A 398 px wide promo strip that becomes 100% wide under the phone breakpoint.
+  counterexample: >-
+    A strip set to 398 px below a 768 px breakpoint, so a 390 px phone scrolls sideways by 8 px.
+
+- id: AP6
+  name: Large images are not all marked decorative
+  area: accessibility
+  moment: check
+  skill: lazuli-accessibility-check
+  rule: >-
+    When a page has large images, check that the ones carrying content (a product, a person, a proof) have a text alternative. Marking every image decorative passes AP1 and still tells a screen reader user nothing about them.
+  why: >-
+    An empty alt attribute tells assistive technology to skip the image. On a page where the product shot and the customer photos all carry alt="", a person who cannot see them hears none of what they show.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Related to WCAG 2.2, success criterion 1.1.1 Non-text Content (level A), which exempts only images that are pure decoration (see AP1). Whether a given image is decorative needs a reader; the size cutoff that picks the images worth asking about is our claim (H2), so findings are hints.
+  measure: a11y.decorative-images
+  threshold: { minSidePx: 120 }
+  when_to_break: >-
+    A page whose large images really are decoration (a texture, a mood photo that the text beside it already describes) can leave them all decorative. Record it with break-a-rule (`record-break --rule AP6`) so the report shows a kept break, or log `--rule "AP6 accepted"` so the memo says it was left open on purpose; the hint still shows.
+  break_effect: >-
+    Keeping every image decorative gives a shorter screen reader flow; it costs the content of any image that carried more than mood.
+  test: >-
+    The measurer lists the visible img elements whose rendered width and height are both at least minSidePx, and whether each is marked decorative (alt="", role presentation or none, or inside aria-hidden). An image marked so inside a wrapper with role img and a name (aria-label, or aria-labelledby pointing at text) is the named image, not decorative: the name sits on the wrapper so it is read once. An image inside aria-hidden stays decorative, with or without a named wrapper. Hint if every one of them is decorative. With no large image there is no finding. It does not judge whether an image carries content; a person or the agent looks at them.
+  example: >-
+    A product photo with alt "Blue ceramic mug, 300 ml", beside decorative leaf ornaments with alt="".
+  counterexample: >-
+    A sales page whose product shot and four customer portraits all have alt="".

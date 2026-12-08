@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Self-reloading page</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: Arial, sans-serif; }
+  .bar { inline-size: 120px; block-size: 8px; background: #234; animation: grow 10s linear both; }
+  @keyframes grow { from { inline-size: 0; } to { inline-size: 120px; } }
+</style>
+<script>
+  // The first load replaces itself once while the opener is still settling it (its long animation keeps the opener
+  // waiting); the second load stays.
+  if (!location.search) addEventListener("load", () => setTimeout(() => location.replace("?again"), 2500));
+</script>
+</head>
+<body>
+<h1>Account</h1>
+<div class="bar"></div>
+</body>
+</html>

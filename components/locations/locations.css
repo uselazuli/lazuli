@@ -1,0 +1,263 @@
+/*
+  locations: practices and a map. The heading and its lede over the band; under them the drawn map of the town on
+  the first seven columns, on the first surface at the look's shape, with a lettered pin in the ink for each practice;
+  the list on the last five columns, each practice on a rule of the look's line: its letter in an ink disc in a column of its
+  own beside its name in the display face, the address, the hours as real times, what to know before coming in a quieter ink, then
+  the phone and the link that opens the address in a map. The map is drawn from the look's colors: nothing is
+  fetched. With no practice the list gives way to one line saying what to do, and the map goes, since it would point
+  at nothing; with many, the list runs on down the page beside the map. Below 60rem the map sits over the list.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="locations"] {
+  --loc-t1: calc(1rem * var(--lz-scale));
+  --loc-t2: calc(var(--loc-t1) * var(--lz-scale));
+  --loc-t3: calc(var(--loc-t2) * var(--lz-scale));
+  --loc-t4: calc(var(--loc-t3) * var(--lz-scale));
+  --loc-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --loc-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  --loc-quiet: color-mix(in oklab, var(--lz-ink) 76%, var(--lz-paper));
+  --loc-rule: max(1px, var(--lz-border-w));
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--loc-gutter);
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+section[data-piece="locations"] *,
+section[data-piece="locations"] *::before,
+section[data-piece="locations"] *::after {
+  box-sizing: border-box;
+}
+
+section[data-piece="locations"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+section[data-piece="locations"] :is(figure, address, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+section[data-piece="locations"] address {
+  font-style: normal;
+}
+
+/* The drawn map of every layout: ground, park, river and streets from the look's colors, pins in the ink. */
+section[data-piece="locations"] svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+section[data-piece="locations"] svg [class$="__ground"] {
+  fill: var(--lz-surface-1);
+}
+
+section[data-piece="locations"] svg [class$="__park"] {
+  fill: color-mix(in oklab, var(--lz-accent) 20%, var(--lz-surface-1));
+}
+
+section[data-piece="locations"] svg [class$="__river"] {
+  fill: none;
+  stroke: color-mix(in oklab, var(--lz-action) 30%, var(--lz-surface-1));
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+
+section[data-piece="locations"] svg [class*="__road"] {
+  fill: none;
+  stroke: var(--lz-surface-3);
+  stroke-width: 8;
+  stroke-linecap: square;
+}
+
+section[data-piece="locations"] svg [class*="__road--main"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 24%, var(--lz-surface-1));
+  stroke-width: 14;
+}
+
+section[data-piece="locations"] svg [class$="__pin"] path {
+  fill: var(--lz-ink);
+}
+
+section[data-piece="locations"] svg [class$="__pin"] :is(text, circle) {
+  fill: var(--lz-paper);
+  font-family: var(--lz-font-display);
+  font-size: 22px;
+  font-weight: var(--lz-weight-display);
+}
+
+.loc__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--loc-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.loc__head {
+  grid-column: 1 / 9;
+  display: grid;
+  row-gap: var(--lz-space);
+}
+
+.loc__title {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--loc-t3), 3.4vw, var(--loc-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+.loc__lede {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--loc-quiet);
+  font-size: var(--loc-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.loc__map {
+  grid-column: 1 / 8;
+  align-self: start;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+.loc__map svg {
+  border-radius: var(--lz-radius-m);
+}
+
+.loc__caption {
+  max-width: 60ch;
+  color: var(--loc-quiet);
+}
+
+/* The key of the map: one line for each pin, its letter and the practice it marks. */
+.loc__key {
+  display: grid;
+  row-gap: calc(0.25 * var(--lz-space));
+  list-style: none;
+}
+
+.loc__list {
+  grid-column: 8 / -1;
+  min-width: 0;
+}
+
+.loc__places {
+  list-style: none;
+  border-block-end: var(--loc-rule) solid var(--lz-line);
+}
+
+.loc__place {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  column-gap: calc(0.5 * var(--lz-space));
+  row-gap: calc(0.35 * var(--lz-space));
+  padding-block: calc(1.25 * var(--lz-space));
+  border-block-start: var(--loc-rule) solid var(--lz-line);
+}
+
+.loc__place:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.loc__name {
+  margin: 0 0 calc(0.25 * var(--lz-space));
+  font-family: var(--lz-font-display);
+  font-size: var(--loc-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+}
+
+.loc__place > :not(.loc__mark) {
+  grid-column: 2;
+}
+
+.loc__mark {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  inline-size: calc(2 * var(--lz-space));
+  block-size: calc(2 * var(--lz-space));
+  border-radius: 50%;
+  background: var(--lz-ink);
+  color: var(--lz-paper);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.loc__note {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--loc-quiet);
+}
+
+.loc__hours,
+.loc__links {
+  margin: 0;
+}
+
+.loc__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  margin-block-start: calc(0.25 * var(--lz-space));
+}
+
+.loc__empty {
+  display: none;
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--loc-t1);
+}
+
+.loc__places:not(:has(> li)) {
+  display: none;
+}
+
+.loc__places:not(:has(> li)) + .loc__empty {
+  display: block;
+}
+
+.loc__frame:not(:has(.loc__places > li)) .loc__map {
+  display: none;
+}
+
+.loc__frame:not(:has(.loc__places > li)) .loc__list {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 60rem) {
+  .loc__head,
+  .loc__map,
+  .loc__list {
+    grid-column: 1 / -1;
+  }
+}
+
+/* On a phone the map is cropped square around the three pins, so it stands taller in the narrow column. */
+@media (max-width: 40rem) {
+  .loc__map svg {
+    aspect-ratio: 1;
+  }
+}

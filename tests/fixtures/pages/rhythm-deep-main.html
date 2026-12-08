@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rhythm main one level deeper</title>
+<!-- body > div.grid > a side nav beside div.content, which holds the main alone; the main holds div.container, which
+     holds three bands. The tallest child of the grid holds the main through a wrapper, and the main holds its bands
+     through another: the bands are the beats, as with rhythm-wrap-nav-main.html. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  p { margin: 0; }
+  .grid { display: grid; grid-template-columns: 200px 1fr; }
+  .nav { align-self: start; }
+  .b { height: 100vh; }
+</style></head>
+<body>
+<div class="grid">
+  <nav class="nav"><p>Home</p><p>About</p></nav>
+  <div class="content"><main><div class="container"><section class="b b1"><p>One.</p></section><section class="b b2"><p>Two.</p></section><section class="b b3"><p>Three.</p></section></div></main></div>
+</div>
+</body></html>

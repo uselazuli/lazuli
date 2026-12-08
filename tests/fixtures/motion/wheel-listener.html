@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wheel listener</title>
+<style>
+  /* A page shorter than the view that moves its content on the wheel; nothing clips. */
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; }
+  #track { transition: transform 300ms ease-out; }
+  section { height: 200px; padding: 48px; box-sizing: border-box; }
+  section + section { background: #e8eef8; }
+</style>
+</head>
+<body>
+<div id="track">
+  <section><h1>First panel</h1></section>
+  <section><h1>Second panel</h1></section>
+</div>
+<script>
+  addEventListener("wheel", (e) => {
+    if (e.deltaY > 0) document.getElementById("track").style.transform = "translateY(-200px)";
+  });
+</script>
+</body>
+</html>

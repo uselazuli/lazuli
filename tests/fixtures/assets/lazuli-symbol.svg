@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lazuli">
+  <defs>
+    <!-- contorno da pedra (mesmo formato de antes) -->
+    <clipPath id="pedra">
+      <polygon points="32,4 49.2,16.1 49.2,47.9 32,60 14.8,47.9 14.8,16.1"/>
+    </clipPath>
+
+    <!-- textura mineral: manchas escuras e claras do lápis-lazúli -->
+    <filter id="mineral" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="4" seed="11" result="ruido"/>
+      <feColorMatrix in="ruido" type="matrix" result="escuras"
+        values="0 0 0 0 0.05  0 0 0 0 0.09  0 0 0 0 0.30  2.6 0 0 0 -1.25"/>
+      <feColorMatrix in="ruido" type="matrix" result="claras"
+        values="0 0 0 0 0.55  0 0 0 0 0.64  0 0 0 0 0.92  -2.4 0 0 0 0.95"/>
+      <feComposite in="escuras" in2="SourceGraphic" operator="in" result="escurasDentro"/>
+      <feComposite in="claras" in2="SourceGraphic" operator="in" result="clarasDentro"/>
+      <feComponentTransfer in="escurasDentro" result="e"><feFuncA type="linear" slope="0.6"/></feComponentTransfer>
+      <feComponentTransfer in="clarasDentro" result="c"><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="e"/><feMergeNode in="c"/></feMerge>
+    </filter>
+
+    <filter id="suave" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.18"/></filter>
+
+    <!-- brilho fino sobre o ouro -->
+    <filter id="granulado" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="r"/>
+      <feColorMatrix in="r" type="matrix" result="g"
+        values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.7  3 0 0 0 -1.7"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gd"/>
+      <feComponentTransfer in="gd" result="gs"><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gs"/></feMerge>
+    </filter>
+
+    <!-- facetas: luz do alto à esquerda -->
+    <linearGradient id="fTE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C93DC"/><stop offset="1" stop-color="#5770C6"/></linearGradient>
+    <linearGradient id="fTD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4460BC"/><stop offset="1" stop-color="#2D47A3"/></linearGradient>
+    <linearGradient id="fE"  x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D57B4"/><stop offset="1" stop-color="#2A429C"/></linearGradient>
+    <linearGradient id="fBE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22378C"/><stop offset="1" stop-color="#172A70"/></linearGradient>
+    <linearGradient id="fBD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16276A"/><stop offset="1" stop-color="#0D1A4C"/></linearGradient>
+    <linearGradient id="mesa" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#3550B6"/><stop offset="0.5" stop-color="#253D9F"/><stop offset="1" stop-color="#192D80"/>
+    </linearGradient>
+    <radialGradient id="reflexoMesa" cx="0.32" cy="0.22" r="0.6">
+      <stop offset="0" stop-color="#AFC0F2" stop-opacity="0.35"/><stop offset="1" stop-color="#AFC0F2" stop-opacity="0"/>
+    </radialGradient>
+    <!-- a regra quebrada: lado direito em ouro, com faixa de luz -->
+    <linearGradient id="ouroFora" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C38E2A"/><stop offset="0.35" stop-color="#F6DC93"/><stop offset="0.6" stop-color="#E2B24A"/><stop offset="1" stop-color="#93651B"/>
+    </linearGradient>
+    <linearGradient id="ouroDentro" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7E5A1E"/><stop offset="0.55" stop-color="#C99A3C"/><stop offset="1" stop-color="#E8C46E"/>
+    </linearGradient>
+    <linearGradient id="ouroV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF4D6" stop-opacity="0.45"/><stop offset="0.45" stop-color="#FFF4D6" stop-opacity="0"/><stop offset="1" stop-color="#3A2508" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="pirita" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBE6A6"/><stop offset="0.5" stop-color="#DDB04F"/><stop offset="1" stop-color="#9A6B1F"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#pedra)">
+    <!-- pedra azul com textura (facetas e mesa) -->
+    <g filter="url(#mineral)">
+      <polygon points="14.8,16.1 32,4 32,17.4 23.1,23.7" fill="url(#fTE)"/>
+      <polygon points="32,4 49.2,16.1 40.9,23.7 32,17.4" fill="url(#fTD)"/>
+      <polygon points="49.2,47.9 32,60 32,46.6 40.9,40.3" fill="url(#fBD)"/>
+      <polygon points="32,60 14.8,47.9 23.1,40.3 32,46.6" fill="url(#fBE)"/>
+      <polygon points="14.8,47.9 14.8,16.1 23.1,23.7 23.1,40.3" fill="url(#fE)"/>
+      <!-- mesa -->
+      <polygon points="32,17.4 40.9,23.7 40.9,40.3 32,46.6 23.1,40.3 23.1,23.7" fill="url(#mesa)"/>
+    </g>
+    <polygon points="32,17.4 40.9,23.7 40.9,40.3 32,46.6 23.1,40.3 23.1,23.7" fill="url(#reflexoMesa)"/>
+
+    <!-- veios de calcita -->
+    <g fill="none" stroke="#D6DEF6" stroke-linecap="round" filter="url(#suave)">
+      <path d="M41.5,6.5 C39.8,10.2 37.9,12.6 36.4,16.8 C35.6,19.1 34.1,20.4 33.4,22.6" stroke-width="0.5" opacity="0.32"/>
+      <path d="M36.4,16.8 C37.6,17.9 38.4,19.6 39.6,20.3" stroke-width="0.18" opacity="0.35"/>
+      <path d="M17.2,36.5 C19.4,38.9 20.6,42.4 23.4,45.1 C25.1,46.8 26.0,49.6 28.2,51.8" stroke-width="0.45" opacity="0.24"/>
+      <path d="M26.5,28.2 C28.1,29.0 29.4,30.9 31.2,31.4" stroke-width="0.16" opacity="0.28"/>
+    </g>
+
+    <!-- lado direito em ouro -->
+    <g filter="url(#granulado)">
+      <polygon points="49.2,16.1 49.2,47.9 40.9,40.3 40.9,23.7" fill="url(#ouroFora)"/>
+    </g>
+    <polygon points="49.2,16.1 49.2,47.9 40.9,40.3 40.9,23.7" fill="url(#ouroV)"/>
+
+    <!-- pirita: grãos irregulares, em faixa diagonal como na pedra real -->
+    <g fill="url(#pirita)">
+      <polygon points="35.1,24.6 35.9,24.3 36.2,25.0 35.5,25.5"/>
+      <polygon points="37.2,27.4 37.7,27.2 37.9,27.8 37.4,28.0"/>
+      <polygon points="36.3,29.6 36.6,29.4 36.8,29.8 36.4,30.0"/>
+      <polygon points="33.9,31.6 34.8,31.2 35.0,32.0 34.3,32.4 33.8,32.1"/>
+      <polygon points="38.6,32.9 39.0,32.8 39.1,33.2 38.7,33.3"/>
+      <polygon points="31.0,35.0 31.5,34.8 31.6,35.3 31.2,35.4"/>
+      <polygon points="27.0,37.1 27.8,36.8 28.0,37.5 27.3,37.8"/>
+      <polygon points="29.3,39.6 29.6,39.5 29.7,39.9 29.4,40.0"/>
+      <polygon points="25.4,33.0 25.8,32.9 25.9,33.3 25.5,33.4"/>
+      <polygon points="20.3,30.4 20.9,30.2 21.0,30.8 20.5,30.9"/>
+      <polygon points="16.4,27.2 16.7,27.1 16.8,27.4 16.5,27.5"/>
+      <polygon points="21.5,46.1 22.1,45.9 22.3,46.4 21.7,46.6"/>
+      <polygon points="25.8,50.6 26.2,50.4 26.3,50.8 25.9,50.9"/>
+      <polygon points="38.8,49.3 39.4,49.0 39.6,49.6 39.0,49.8"/>
+      <polygon points="42.6,45.8 42.9,45.7 43.0,46.0 42.7,46.1"/>
+      <polygon points="27.5,9.8 28.0,9.6 28.1,10.0 27.6,10.2"/>
+      <polygon points="38.4,13.1 38.8,13.0 38.9,13.3 38.5,13.4"/>
+      <polygon points="23.6,17.2 24.0,17.0 24.1,17.4 23.7,17.5"/>
+      <polygon points="33.2,42.6 33.6,42.4 33.7,42.8 33.3,42.9"/>
+    </g>
+    <!-- duas faíscas na pirita maior -->
+    <g fill="#FFF8E2">
+      <circle cx="35.4" cy="24.7" r="0.18"/>
+      <circle cx="34.3" cy="31.5" r="0.2"/>
+    </g>
+
+    <!-- arestas: luz nas de cima à esquerda, sombra nas de baixo à direita -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23.1,40.3 23.1,23.7 32,17.4 40.9,23.7" stroke="#C3D0F6" stroke-width="0.3" opacity="0.65"/>
+      <polyline points="40.9,40.3 32,46.6 23.1,40.3" stroke="#0B1645" stroke-width="0.3" opacity="0.45"/>
+      <line x1="40.9" y1="23.7" x2="40.9" y2="40.3" stroke="#5A3D0E" stroke-width="0.3" opacity="0.5"/>
+      <!-- arestas diagonais entre facetas -->
+      <path d="M14.8,16.1 L23.1,23.7 M32,4 L32,17.4 M49.2,16.1 L40.9,23.7" stroke="#B9C8F3" stroke-width="0.22" opacity="0.5"/>
+      <path d="M49.2,47.9 L40.9,40.3 M32,60 L32,46.6 M14.8,47.9 L23.1,40.3" stroke="#0B1645" stroke-width="0.22" opacity="0.4"/>
+      <!-- contorno com brilho na borda de cima -->
+      <polyline points="14.8,47.9 14.8,16.1 32,4 49.2,16.1" stroke="#DCE4FA" stroke-width="0.35" opacity="0.55"/>
+    </g>
+  </g>
+</svg>

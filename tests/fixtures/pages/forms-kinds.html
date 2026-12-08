@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; padding: 24px; }
+  label { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+  <h1>Order</h1>
+  <input id="search" name="q" type="search" aria-label="Search">
+  <form id="order" action="/order" method="post">
+    <!-- Email by name, typed as text: no autocomplete, no email keyboard. -->
+    <label for="o-email">Email</label>
+    <input id="o-email" name="email" type="text">
+    <!-- An accepted equivalent among several tokens; a numeric keyboard is not the phone keyboard. -->
+    <label for="o-phone">Phone</label>
+    <input id="o-phone" name="phone" type="text" autocomplete="shipping tel-national" inputmode="numeric">
+    <label for="o-zip">ZIP code</label>
+    <input id="o-zip" name="zip" type="text" autocomplete="off" inputmode="numeric">
+    <!-- Takes no typed text: never checked for autocomplete or a keyboard. -->
+    <label><input id="o-news" type="checkbox" name="news"> Email me the news</label>
+    <label for="o-qty">Quantity</label>
+    <select id="o-qty" name="quantity"><option>1</option><option>2</option></select>
+    <label for="o-name">Name *</label>
+    <input id="o-name" name="name" type="text" autocomplete="given-name">
+    <label for="o-note">Note</label>
+    <input id="o-note" name="note" type="text" required>
+    <label for="o-gift">Gift message</label>
+    <input id="o-gift" name="gift" type="text" required>
+    <label for="o-extra">Extra</label>
+    <input id="o-extra" name="extra" type="text">
+    <label for="o-card">Card note</label>
+    <input id="o-card" name="cardnote" type="text" aria-invalid="true">
+    <label for="o-ref">Reference</label>
+    <input id="o-ref" name="ref" type="text" aria-invalid="true" aria-describedby="nowhere">
+    <button type="submit">Order</button>
+  </form>
+  <label for="news-email">Newsletter</label>
+  <input id="news-email" name="newsletter" type="email" autocomplete="email">
+</body>
+</html>

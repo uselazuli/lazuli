@@ -1,0 +1,15 @@
+<!-- about: who the company is, in facts and on the map. The heading says what the company does and why it matters to the visitor; the lede and one paragraph say how; a list of plain facts reads down one edge, with the way to every farm by name; and the place itself, a map of the valley with every farm marked, takes the other side of the band. -->
+<section data-piece="about" class="about" aria-labelledby="about-title">
+  <div class="about__frame">
+    <h2 class="about__title" id="about-title">{{title}}</h2>
+    <div class="about__text">
+      <p class="about__lede">{{lede}}</p>
+      <p class="about__body">{{body}}</p>
+    </div>
+    <div class="about__facts">
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{fact-1}}</dt><dd>{{fact-1-is}}</dd></div><div data-part="pair"><dt>{{fact-2}}</dt><dd>{{fact-2-is}}</dd></div><div data-part="pair"><dt>{{fact-3}}</dt><dd>{{fact-3-is}}</dd></div><div data-part="pair"><dt>{{fact-4}}</dt><dd>{{fact-4-is}}</dd></div></dl>
+      <p class="about__farms"><a data-element="link" data-form="underline" href="{{farms-href}}">{{farms-text}}</a></p>
+    </div>
+    <figure data-element="image-frame" data-form="caption" data-ratio="3:2" class="about__place"><div data-part="picture"><img src="{{map-src}}" alt="{{map-alt}}" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{map-caption}}</span> <span data-part="credit">{{map-credit}}</span></figcaption></figure>
+  </div>
+</section>

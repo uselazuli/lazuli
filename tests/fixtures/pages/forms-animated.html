@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animated form</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; padding: 24px; }
+  label { display: block; margin: 8px 0; }
+  /* An endless animation that holds the label at opacity 0 on every frame: read while it runs, the
+     label paints nothing; read at rest (the animation cancelled), it shows its resting opacity 1. */
+  @keyframes hold { from { opacity: 0; } to { opacity: 0; } }
+  .fade { opacity: 1; animation: hold 1s linear infinite; }
+</style>
+</head>
+<body>
+  <form id="join">
+    <label class="fade" for="your-name">Your name</label>
+    <input id="your-name" name="yourname" type="text">
+  </form>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# STUB RULES for scripts/run-measurer.mjs and tests/measure-layout.test.mjs. Not kit data: the
+# thresholds below are fixture-level values so the layout evaluators have something to compare
+# against while the ui area has no measured rules. Each one only has to separate the fixtures
+# tests/fixtures/pages/layout-flat.html (text ratio 1, area ratio 1, dominance 1, empty spread 0.11 at
+# 1400 px) and layout-tension.html (text ratio 12.5, area ratio 16.32, dominance 16.32, empty spread 1).
+# They say nothing about good composition. The kit's real thresholds arrive with rules/ui/ and carry
+# their hypothesis ids.
+- id: STUB-L1
+  name: Stub scale contrast
+  area: ui
+  measure: layout.scale-contrast
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minTextRatio: 2, minAreaRatio: 2 }
+- id: STUB-L2
+  name: Stub empty space
+  area: ui
+  measure: layout.empty-space
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minSpread: 0.5 }
+- id: STUB-L3
+  name: Stub focal point
+  area: ui
+  measure: layout.focal-point
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minDominance: 2 }
+- id: STUB-L4
+  name: Stub grid
+  area: ui
+  measure: layout.grid
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minViewport: 768 }

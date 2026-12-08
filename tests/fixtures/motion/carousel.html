@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carousel</title>
+<style>
+  body { margin: 0; padding: 48px 0; font: 18px/1.5 system-ui, sans-serif; background: #fff; }
+  .frame { width: 600px; height: 360px; margin: 0 48px; overflow: hidden; }
+  /* Planted: an auto carousel, three contrasting slides, one slide in 600 ms every 2 s, endless. */
+  @keyframes advance {
+    0%, 20% { transform: translateX(0); }
+    30%, 53% { transform: translateX(-600px); }
+    63%, 87% { transform: translateX(-1200px); }
+    97%, 100% { transform: translateX(-1800px); }
+  }
+  #track { display: flex; width: 2400px; height: 360px; animation: advance 6s ease-in-out infinite; }
+  .slide { width: 600px; height: 360px; flex: none; }
+  .s1 { background: #111111; }
+  .s2 { background: #f4f4f4; }
+  .s3 { background: #0b5cad; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div id="track"><div class="slide s1"></div><div class="slide s2"></div><div class="slide s3"></div><div class="slide s1"></div></div>
+</div>
+</body>
+</html>

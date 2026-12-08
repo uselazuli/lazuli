@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600">
+<title>Drawing of a gray-haired woman in a blue raincoat at a table by a stove, with a bowl of soup and a slice of bread in front of her</title>
+<rect width="480" height="600" fill="#e9dcc6"/>
+<rect x="330" y="150" width="120" height="290" fill="#2b2b30"/>
+<rect x="352" y="250" width="76" height="70" rx="8" fill="#e07a2f"/>
+<rect x="374" y="60" width="32" height="90" fill="#2b2b30"/>
+<path d="M90 600 L100 420 Q112 340 190 330 L270 330 Q346 340 356 420 L366 600 Z" fill="#3d6a9c"/>
+<path d="M190 330 L228 392 L268 330 Z" fill="#2c5078"/>
+<rect x="210" y="276" width="38" height="64" rx="12" fill="#d6a184"/>
+<ellipse cx="229" cy="226" rx="62" ry="72" fill="#d6a184"/>
+<path d="M164 240 Q150 140 230 136 Q312 138 296 236 Q288 186 232 178 Q180 182 172 250 Z" fill="#c9c6c2"/>
+<rect y="470" width="480" height="130" fill="#8a5a33"/>
+<path d="M140 470 Q140 520 200 520 Q260 520 260 470 Z" fill="#2f6f68"/>
+<ellipse cx="200" cy="470" rx="60" ry="10" fill="#e9d8a8"/>
+<ellipse cx="330" cy="488" rx="46" ry="22" fill="#c88a45"/>
+<ellipse cx="330" cy="482" rx="34" ry="14" fill="#f1dcb8"/>
+</svg>

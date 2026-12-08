@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>The front of Calder Market Hall with a long painted sign in dark green and gold over three arched doors</title>
+<rect width="1200" height="800" fill="#e9e1d1"/>
+<rect x="80" y="180" width="1040" height="540" fill="#c58b62"/>
+<path d="M60 180 L600 90 L1140 180 Z" fill="#8a5a3e"/>
+<rect x="160" y="220" width="880" height="110" fill="#23422f"/>
+<rect x="176" y="236" width="848" height="78" fill="none" stroke="#d9b25a" stroke-width="4"/>
+<g fill="#d9b25a"><rect x="230" y="252" width="44" height="48"/><rect x="300" y="262" width="44" height="38"/><rect x="370" y="262" width="44" height="38"/><rect x="440" y="262" width="44" height="38"/><rect x="510" y="252" width="44" height="48"/><rect x="580" y="262" width="44" height="38"/><rect x="650" y="262" width="44" height="38"/><rect x="720" y="262" width="44" height="38"/><rect x="790" y="252" width="44" height="48"/><rect x="860" y="262" width="44" height="38"/><rect x="930" y="262" width="44" height="38"/></g>
+<path d="M200 720 V490 Q300 390 400 490 V720 Z" fill="#3a2a20"/><path d="M220 720 V500 Q300 420 380 500 V720 Z" fill="#e0b45a"/><path d="M220 600 H380" stroke="#b8402e" stroke-width="22"/><path d="M500 720 V490 Q600 390 700 490 V720 Z" fill="#3a2a20"/><path d="M520 720 V500 Q600 420 680 500 V720 Z" fill="#e0b45a"/><path d="M520 600 H680" stroke="#b8402e" stroke-width="22"/><path d="M800 720 V490 Q900 390 1000 490 V720 Z" fill="#3a2a20"/><path d="M820 720 V500 Q900 420 980 500 V720 Z" fill="#e0b45a"/><path d="M820 600 H980" stroke="#b8402e" stroke-width="22"/>
+<rect y="720" width="1200" height="80" fill="#9a9184"/>
+</svg>

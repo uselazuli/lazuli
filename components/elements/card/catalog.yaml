@@ -1,0 +1,21 @@
+# Synthetic copy for the slots of the card, shown by lazuli show-catalog. title names the card and title-id is its
+# id (the card is named by it, one per card on a page); href is where the card leads; body says what it is in a
+# sentence or two; meta is the foot (time and price here). The media form adds a picture (media-src, a drawing
+# beside this file, and media-alt). The flip form's back holds back-title, three items and back-link; the turn button
+# reads turn on the front and turn-back on the back, each true where it is read; the expand form's disclosure holds
+# more (its summary) and the same three items.
+title-id: spring-tune-up
+title: Spring tune-up
+href: "#spring-tune-up"
+body: Gears indexed, brakes set, the chain cleaned and every bolt checked to torque, so the first warm ride feels like a new bike.
+meta: About an hour, $65
+media-src: catalog/card-bench.svg
+media-alt: Drawing of a bicycle wheel clamped in a truing stand on the workshop bench, with a spoke key beside it
+back-title: What the tune-up covers
+item-1: Gears indexed and both derailleurs set
+item-2: Brake pads checked and the cables tensioned
+item-3: Chain cleaned, measured and oiled
+back-link: Book a tune-up
+turn: See what is included
+turn-back: Back to the summary
+more: What the tune-up covers

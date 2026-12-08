@@ -1,0 +1,9 @@
+# Synthetic copy for the slots of the scroll reveal, shown by lazuli show-catalog. Three steps in the order they
+# happen (an ordered list, so the numbers mean something): each has a short title and one sentence. The steps enter
+# one after another the first time they come into view from below; at rest they are all there.
+title-1: Drop it off
+text-1: Leave the bike at the bench any weekday from 8. A first check needs no booking.
+title-2: Hear the quote
+text-2: We call within two hours with the price and the time it takes, before any work starts.
+title-3: Ride it home
+text-3: Collect it the same week, cleaned and tested, with a note of everything we changed.

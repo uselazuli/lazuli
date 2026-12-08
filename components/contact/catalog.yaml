@@ -1,0 +1,106 @@
+# Synthetic copy for every slot of the contact section, shown by lazuli show-catalog: an upholstery workshop that
+# recovers chairs and sofas. Every layout shares the same ways in (a phone number as a tel: link, an email address as
+# a mailto: link, the address of the workshop), and every form says who reads it and how soon the reply comes. help
+# shows under a field until it is wrong; error replaces it and names the field and the fix.
+headline: Tell us about the chair or sofa you want recovered
+lede: Ines reads every message herself. A photo of the piece and the fabric you have in mind is enough to start.
+action: "#send"
+name-label: Your name
+name-help: So Ines knows who to write back to.
+name-error: Enter your name, so Ines knows who to write back to.
+email-label: Email address
+email-help: The reply comes to this address.
+email-error: Enter your email address in the form name@example.com.
+phone-label: Phone number (optional)
+phone-help: Only if you would rather be rung than written to.
+phone-error: Enter a phone number with its area code, like 01632 960734.
+message-label: About the piece
+message-help: What it is, how big, and what you would like done.
+message-error: Tell us a little about the piece, at least a sentence, so we can give you a rough price.
+submit: Send to Ines
+promise: Ines replies within one working day, usually the same afternoon.
+next-title: After you send
+step-1-when: Today
+step-1: Ines reads your message and checks the workshop diary.
+step-2-when: Within a working day
+step-2: She writes back with a rough price and how soon we could start.
+step-3-when: If it needs seeing
+step-3: We book a visit, or you bring the piece in, and the price is fixed before any work starts.
+direct-title: Or reach us directly
+phone-way: Ring the workshop
+phone-href: tel:+441632960734
+phone: 01632 960734
+phone-note: Answered 8:30 to 17:30 on weekdays.
+email-way: Email
+email-href: mailto:workshop@ostlerpike.example
+email-address: workshop@ostlerpike.example
+email-note: Read by Ines, the same as the form.
+visit-way: Visit the workshop
+street: Unit 4, Mill Yard, Tanner Street
+town: Bradwell BR4 7QT
+visit-note: Open to visitors Saturday mornings, 9:00 to 13:00.
+ways-title: Ring, write or come in, whichever suits you
+ways-lede: Listed fastest first. Whichever way you choose, the same two people answer.
+ring-title: Ring the workshop
+ring-who: Ines answers on weekdays from 8:30 to 17:30, and usually picks up at once.
+write-title: Write an email
+write-who: Ines replies within one working day, with a rough price if you send a photo.
+come-title: Bring the piece in
+come-who: Tomasz, our foreman, looks at it with you on Saturday mornings from 9:00 to 13:00.
+leave-title: Or leave a message here
+hours-title: Ostler and Pike, upholsterers
+hours-sub: When someone is here to answer
+days-1: Monday to Friday
+days-1-opens: "8:30"
+days-1-opens-iso: "08:30"
+days-1-closes: "17:30"
+days-1-closes-iso: "17:30"
+days-2: Saturday
+days-2-opens: "9:00"
+days-2-opens-iso: "09:00"
+days-2-closes: "13:00"
+days-2-closes-iso: "13:00"
+days-3: Sunday
+closed: Closed
+to: to
+call-lead: Ring
+mail-lead: or write to
+form-title: Write to the workshop
+line-title: Leave your number and Ines rings you back before 17:30 today.
+line-action: "#call-back"
+line-phone-label: Your phone number
+line-phone-help: A mobile or a landline, with its area code.
+line-phone-error: Enter a phone number with its area code, like 01632 960734.
+line-submit: Ring me back
+line-ring: In a hurry? Ring the workshop on
+line-other-1: Rather not be rung? Write to
+line-other-2: or come to the workshop at
+line-other-3: ", on a Saturday morning."
+why-title: What would you like to ask?
+why-lede: Pick what it is about and you will know who reads it and when they reply, before you write a word.
+reason-legend: Your message is about
+reason-1: A price for recovering a piece
+reason-1-detail: Ines replies within one working day.
+reason-2: A piece already in the workshop
+reason-2-detail: Tomasz, the foreman, replies the same day.
+reason-3: Bringing a piece in to show us
+reason-3-detail: We confirm a Saturday time by email within a day.
+reason-help: You can change this before you send.
+why-submit: Send the message
+urgent: Something urgent, like a delivery today? Ring
+why-other-1: Anything else can come by email to
+why-other-2: or by post to the workshop at
+person: Ines Varga
+person-initials: IV
+person-src: catalog/ct-ines.svg
+who-title: Write to Ines, who runs the front desk
+who-about: She reads every message that reaches the workshop, prices the work with Tomasz, and keeps the diary.
+who-answers-label: Answers
+who-answers: Weekdays, 8:30 to 17:30, within one working day
+who-line-label: Direct line
+who-mail-label: Email
+who-message-label: Your message to Ines
+who-message-help: What the piece is and what you would like done. Photos can follow in the reply.
+who-message-error: Write a sentence or two about the piece, so Ines can price it.
+who-submit: Send to Ines
+who-promise: She replies within one working day, usually the same afternoon.

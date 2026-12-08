@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Callum Reid, a tutor, with curly red hair under a flat cap, in a dark jacket with a sketchbook bag strap across it</title>
+<rect width="480" height="480" fill="#e2ddd6"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#3c4248"/>
+<path d="M200 312 L226 360 L240 330 L254 360 L280 312 L262 300 L240 326 L218 300 Z" fill="#d8cfc2"/><path d="M150 330 L330 480" stroke="#8c6444" stroke-width="22"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#f0c3a4"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#f0c3a4"/>
+<g fill="#b5562b"><circle cx="176" cy="150" r="34"/><circle cx="216" cy="122" r="36"/><circle cx="264" cy="122" r="36"/><circle cx="304" cy="150" r="34"/><circle cx="320" cy="190" r="24"/><circle cx="160" cy="190" r="24"/></g>
+<path d="M150 176 Q160 104 240 100 Q320 104 330 176 Z" fill="#6d5a46"/><path d="M150 172 Q240 150 338 168 L346 186 Q240 168 150 190 Z" fill="#6d5a46"/>
+</svg>

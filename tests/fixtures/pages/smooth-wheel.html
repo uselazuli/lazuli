@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Smooth wheel</title>
+<style>
+  body { margin: 0; }
+  .tall { height: 3000px; background: linear-gradient(#ffffff, #d0d0d0); }
+</style></head>
+<body><div class="tall"></div>
+<script>
+  // A smooth scroller as scroll libraries make one: each wheel starts a 1500 ms ease-out from where the page is
+  // to the wheel's target, so the page still moves for a while after the wheel, and an outside scroll to the top
+  // in that time is carried back down by the next frame.
+  let from = 0;
+  let to = 0;
+  let start = 0;
+  let running = false;
+  const DURATION = 1500;
+  const room = () => document.documentElement.scrollHeight - innerHeight;
+  function frame(now) {
+    const t = Math.min(1, (now - start) / DURATION);
+    scrollTo(0, from + (to - from) * (1 - (1 - t) ** 3));
+    if (t < 1) requestAnimationFrame(frame);
+    else running = false;
+  }
+  addEventListener("wheel", (e) => {
+    e.preventDefault();
+    from = scrollY;
+    to = Math.max(0, Math.min(room(), to + e.deltaY));
+    start = performance.now();
+    if (!running) {
+      running = true;
+      requestAnimationFrame(frame);
+    }
+  }, { passive: false });
+</script>
+</body></html>

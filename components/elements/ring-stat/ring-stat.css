@@ -1,0 +1,128 @@
+/* Ring stat. A share read as a figure: the figure sits in the middle of a dial, in the display face with the look's
+   numerals, and the words beside it say what is counted (the label, in the look's label case and tracking) and the
+   share in full with what it is out of (the detail). The dial is the stat's ruler bent round: an arc of the action
+   color fills clockwise from the top over a track of the third surface step, and outside it ten graduations of the
+   line color mark every tenth, so the eye can read the share against a scale and not only as an amount of color.
+   The arc only repeats the figure and the words. The share drawn is --share on the root (value / max, written in the
+   markup), so it is complete with no script; a project that changes it changes --share, the figure and the detail
+   together, and the arc follows over the transition duration. It is not a progress bar: it reports a measured share,
+   and the figure in the middle tells it from a radio or a spinner. Sizes s, m, l set the dial and the text. */
+[data-element="ring-stat"] {
+  --ring: calc(var(--lz-control-h) * 2.6);
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(var(--lz-space) * 1.1);
+  box-sizing: border-box;
+  max-inline-size: min(100%, 30rem);
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.4;
+}
+[data-element="ring-stat"][data-size="s"] {
+  --ring: calc(var(--lz-control-h) * 2);
+  font-size: 0.875rem;
+}
+[data-element="ring-stat"][data-size="l"] {
+  --ring: calc(var(--lz-control-h) * 3.3);
+  font-size: 1.125rem;
+}
+[data-element="ring-stat"] p {
+  margin: 0;
+}
+[data-element="ring-stat"] > [data-part="dial"] {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ring);
+  min-block-size: var(--ring);
+}
+[data-element="ring-stat"] > [data-part="dial"] > svg {
+  grid-area: 1 / 1;
+  inline-size: var(--ring);
+  block-size: var(--ring);
+  overflow: visible;
+  rotate: -0.25turn;
+}
+[data-element="ring-stat"]:dir(rtl) > [data-part="dial"] > svg {
+  scale: 1 -1;
+}
+[data-element="ring-stat"] :is([data-part="ring-track"], [data-part="ring-fill"], [data-part="ring-ticks"]) {
+  fill: none;
+}
+[data-element="ring-stat"] :is([data-part="ring-track"], [data-part="ring-fill"]) {
+  stroke-width: 3.5;
+}
+[data-element="ring-stat"] [data-part="ring-track"] {
+  stroke: var(--lz-surface-3);
+}
+/* Ten graduations, one every tenth, the first at the top. */
+[data-element="ring-stat"][data-form="dial"] [data-part="ring-ticks"] {
+  stroke: color-mix(in oklab, var(--lz-ink) 55%, var(--lz-paper));
+  stroke-width: 1.5;
+  stroke-dasharray: 0.006 0.094;
+  /* Turned back by half a graduation, so the first sits across the top in one piece (a dash offset would split it at
+     the seam of the circle). */
+  transform-box: fill-box;
+  transform-origin: center;
+  rotate: -0.003turn;
+}
+[data-element="ring-stat"] [data-part="ring-fill"] {
+  stroke: var(--lz-action);
+  stroke-linecap: butt;
+  /* The dash is the share (a butt end draws nothing at 0); a hair over 1 when full, so no seam shows at the top. */
+  stroke-dasharray: calc(var(--share, 0) * 1.004) 2;
+  transition: stroke-dasharray var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="ring-stat"] [data-part="value"] {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  max-inline-size: calc(var(--ring) * 0.74);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+[data-element="ring-stat"] [data-part="number"] {
+  font-family: var(--lz-font-display);
+  font-size: calc(var(--ring) * 0.28);
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-display);
+}
+[data-element="ring-stat"] [data-part="unit"] {
+  margin-inline-start: 0.08em;
+  color: color-mix(in oklab, var(--lz-ink) 80%, var(--lz-paper));
+  font-size: calc(var(--ring) * 0.13);
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="ring-stat"] > [data-part="text"] {
+  display: grid;
+  row-gap: calc(var(--lz-space) * 0.35);
+  min-inline-size: 0;
+}
+[data-element="ring-stat"] [data-part="label"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-element="ring-stat"] [data-part="detail"] {
+  max-inline-size: 26em;
+  color: color-mix(in oklab, var(--lz-ink) 82%, var(--lz-paper));
+  font-size: 0.9375em;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Reduced motion: the arc jumps to the new share. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="ring-stat"] [data-part="ring-fill"] {
+    transition: none !important;
+  }
+}

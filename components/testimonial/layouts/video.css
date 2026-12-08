@@ -1,0 +1,69 @@
+/*
+  testimonial, video: a rider tells his story on film, and one line of it is quoted beside the film. The film takes
+  most of the band on the start side, in the video-frame element (a poster with an honest play control, the length
+  in words, a caption naming the film; it never plays by itself). The quote stands on the end side, low, so the eye
+  goes from his face on the poster to his words; his name and the work done are under it. A small heading above the
+  film names the band. On a tablet and a phone the quote follows the film. Sizes step on the look's scale
+  (--lz-scale) from 1rem.
+*/
+.testimonial.testimonial--video {
+  --video-gutter: clamp(calc(1.25 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  --video-t1: calc(1rem * var(--lz-scale));
+  --video-t2: calc(var(--video-t1) * var(--lz-scale));
+  --video-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  padding: clamp(calc(3 * var(--lz-space)), 7vw, calc(7 * var(--lz-space))) var(--video-gutter);
+}
+
+.testimonial-video {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(var(--lz-space), 2.5vw, calc(2 * var(--lz-space)));
+  row-gap: calc(1.5 * var(--lz-space));
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.testimonial-video__label {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--video-quiet);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.testimonial-video > [data-element="video-frame"] {
+  grid-column: 1 / 9;
+  grid-row: 2;
+  min-width: 0;
+  max-inline-size: none;
+}
+
+.testimonial-video > [data-element="quote"] {
+  --quote-size: min(var(--video-t2), 1.5rem);
+  grid-column: 9 / -1;
+  grid-row: 2;
+  align-self: end;
+  min-width: 0;
+  padding-bottom: calc(3 * var(--lz-space));
+}
+
+@media (max-width: 64rem) {
+  .testimonial-video > [data-element="video-frame"],
+  .testimonial-video > [data-element="quote"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .testimonial-video > [data-element="quote"] {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .testimonial-video > [data-element="quote"] {
+    --quote-size: var(--video-t1);
+  }
+}

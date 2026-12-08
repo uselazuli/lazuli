@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazuli options</title>
+<link rel="icon" href="simbolo-simples.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <p class="brand"><img src="stone-128.png" alt="" width="36" height="36"><span class="brand-name">Lazuli</span><span class="brand-tool" id="tool">options</span></p>
+  <button type="button" class="quiet" id="theme" aria-pressed="false">Dark page</button>
+</header>
+<main id="main">
+  <section class="desk" aria-labelledby="piece">
+    <div class="desk-text">
+      <h1 id="piece">Options</h1>
+      <p class="lead" id="lead">Reading the options.</p>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="decide">
+      <button type="button" class="send" id="send" data-primary><span class="send-label">Send the decision</span><span class="send-summary" id="summary">Nothing chosen yet.</span></button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <div class="viewbar" id="viewbar">
+    <div class="segment" role="group" aria-labelledby="width-label">
+      <span class="segment-label" id="width-label">Frame width</span>
+      <span class="segment-buttons" data-widths></span>
+    </div>
+    <div class="segment" role="group" aria-labelledby="scheme-label">
+      <span class="segment-label" id="scheme-label">Frames in</span>
+      <span class="segment-buttons" data-schemes></span>
+    </div>
+    <p class="viewbar-note" id="compare-note"></p>
+    <button type="button" class="send-small" id="send-again" hidden>Send</button>
+  </div>
+  <section class="overview" aria-labelledby="overview-title">
+    <h2 class="visually-hidden" id="overview-title">Every option</h2>
+    <ol class="cards" id="cards"></ol>
+  </section>
+</main>
+<dialog class="sheet" id="focus" aria-labelledby="focus-title">
+  <div class="sheet-head">
+    <h2 id="focus-title" tabindex="-1">Option</h2>
+    <div class="sheet-nav">
+      <button type="button" class="quiet" id="focus-prev">Previous option</button>
+      <button type="button" class="quiet" id="focus-next">Next option</button>
+      <button type="button" class="secondary" id="focus-close">Close</button>
+    </div>
+  </div>
+  <div class="sheet-view">
+    <div class="segment" role="group" aria-label="Frame width in this view"><span class="segment-label">Frame width</span><span class="segment-buttons" data-widths></span></div>
+    <div class="segment" role="group" aria-label="Frames in this view"><span class="segment-label">Frames in</span><span class="segment-buttons" data-schemes></span></div>
+  </div>
+  <div id="focus-body"></div>
+  <p class="status sheet-status" role="status" aria-live="polite"></p>
+</dialog>
+<dialog class="sheet" id="compare" aria-labelledby="compare-title">
+  <div class="sheet-head">
+    <h2 id="compare-title" tabindex="-1">Comparing</h2>
+    <div class="sheet-nav">
+      <button type="button" class="quiet" id="compare-stop">Stop comparing</button>
+      <button type="button" class="secondary" id="compare-close">Close</button>
+    </div>
+  </div>
+  <div class="sheet-view">
+    <div class="segment" role="group" aria-label="Frame width while comparing"><span class="segment-label">Frame width</span><span class="segment-buttons" data-widths></span></div>
+    <div class="segment" role="group" aria-label="Frames while comparing"><span class="segment-label">Frames in</span><span class="segment-buttons" data-schemes></span></div>
+  </div>
+  <div class="compare-frames" id="compare-frames"></div>
+  <p class="status sheet-status" role="status" aria-live="polite"></p>
+</dialog>
+</body>
+</html>

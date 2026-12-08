@@ -1,0 +1,11 @@
+<!-- stats, year on year: the same four figures over three years in a real table, so a figure is read against the years before it and never alone. A caption names the table; the measures are the row heads and the years the column heads, the figures right-aligned in lining tabular figures so each column lines up by its last digit, and the last column gives the source of each row. The table scrolls sideways inside its own region on a narrow screen, a region named by the caption, so the page itself never does. -->
+<section data-piece="stats" data-layout="year-table" class="sts-year" aria-labelledby="stats-year-title">
+  <div class="sts-year__frame">
+    <div class="sts-year__head">
+      <h2 class="sts-year__title" id="stats-year-title">{{year-title}}</h2>
+      <p class="sts-year__lede">{{year-lede}}</p>
+    </div>
+    <div data-element="table" data-form="sort" data-size="m" class="sts-year__table"><div data-part="scroll" role="region" aria-labelledby="stats-year-caption" tabindex="0"><table><caption><span id="stats-year-caption">{{year-caption}}</span></caption><thead><tr><th scope="col">{{col-measure}}</th><th scope="col" data-type="number">{{col-2023}}</th><th scope="col" data-type="number">{{col-2024}}</th><th scope="col" data-type="number">{{col-2025}}</th><th scope="col">{{col-source}}</th></tr></thead><tbody><tr><th scope="row">{{row-1}}</th><td data-type="number">{{row-1-2023}}</td><td data-type="number">{{row-1-2024}}</td><td data-type="number">{{row-1-2025}}</td><td>{{row-1-source}}</td></tr><tr><th scope="row">{{row-2}}</th><td data-type="number">{{row-2-2023}}</td><td data-type="number">{{row-2-2024}}</td><td data-type="number">{{row-2-2025}}</td><td>{{row-2-source}}</td></tr><tr><th scope="row">{{row-3}}</th><td data-type="number">{{row-3-2023}}</td><td data-type="number">{{row-3-2024}}</td><td data-type="number">{{row-3-2025}}</td><td>{{row-3-source}}</td></tr><tr><th scope="row">{{row-4}}</th><td data-type="number">{{row-4-2023}}</td><td data-type="number">{{row-4-2024}}</td><td data-type="number">{{row-4-2025}}</td><td>{{row-4-source}}</td></tr></tbody></table></div></div>
+    <p class="sts-year__foot">{{method}} <a data-element="link" data-form="underline" href="{{report-href}}">{{report}}</a></p>
+  </div>
+</section>

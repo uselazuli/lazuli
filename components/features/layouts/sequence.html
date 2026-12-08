@@ -1,0 +1,16 @@
+<!-- features, sequence: the features in the order a survey day meets them, on the timeline item's spine, each step with the moment of the day it happens; the order is real, so the steps are numbered. The headline stands beside the spine and stays the largest thing. -->
+<section data-piece="features" data-layout="sequence" class="features features-day" aria-labelledby="features-day-title">
+  <div class="features-day__frame">
+    <header class="features-day__head">
+      <h2 class="features-day__title" id="features-day-title">{{day-headline}}</h2>
+      <p class="features-day__lede">{{day-lede}}</p>
+      <p class="features-day__act"><a data-element="button" data-form="solid" data-size="l" href="{{more-href}}" data-primary><span data-part="label">{{more-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </header>
+    <ol class="features-day__steps">
+      <li class="features-day__step"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{step-1-status}}</span> <time datetime="{{step-1-datetime}}">{{step-1-time}}</time></p><p data-part="title">{{step-1-title}}</p><p data-part="detail">{{step-1-detail}}</p></div></li>
+      <li class="features-day__step"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{step-2-status}}</span> <time datetime="{{step-2-datetime}}">{{step-2-time}}</time></p><p data-part="title">{{step-2-title}}</p><p data-part="detail">{{step-2-detail}}</p></div></li>
+      <li class="features-day__step"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{step-3-status}}</span> <time datetime="{{step-3-datetime}}">{{step-3-time}}</time></p><p data-part="title">{{step-3-title}}</p><p data-part="detail">{{step-3-detail}}</p></div></li>
+      <li class="features-day__step"><div data-element="timeline-item" data-form="spine" data-size="m" data-state="done"><p data-part="when"><span data-part="status">{{step-4-status}}</span> <time datetime="{{step-4-datetime}}">{{step-4-time}}</time></p><p data-part="title">{{step-4-title}}</p><p data-part="detail">{{step-4-detail}}</p></div></li>
+    </ol>
+  </div>
+</section>

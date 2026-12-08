@@ -1,0 +1,77 @@
+/*
+  event, countdown: the heading and the lede on the first seven of twelve columns. Under them the countdown element in
+  its block form at size l takes the full width: past one rule of the look's line, the date leads the band in the
+  display face at the scale's fourth step (the third on a phone), with its time zone in words; under it the line of
+  time left a step up from the text, in the look's numerals. Nothing on the clock moves, and the element's script only
+  changes its words. Under the clock, the definition list of where, who speaks and what it costs, and the button to
+  book with when booking closes.
+*/
+[data-layout="countdown"] .ev-count__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--event-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(2.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="countdown"] .ev-count__head {
+  grid-column: 1 / 8;
+  display: grid;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="countdown"] .ev-count__title {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--event-t2), 3vw, var(--event-t3));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+}
+
+[data-layout="countdown"] .ev-count__lede {
+  max-width: var(--lz-measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+[data-layout="countdown"] .ev-count__clock {
+  grid-column: 1 / -1;
+}
+
+[data-layout="countdown"] .ev-count__frame > [data-element="definition-list"] {
+  grid-column: 1 / 8;
+  inline-size: 100%;
+}
+
+[data-layout="countdown"] .ev-count__act {
+  grid-column: 9 / -1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: var(--lz-space);
+}
+
+[data-layout="countdown"] .ev-count__button {
+  margin: 0;
+}
+
+[data-layout="countdown"] .ev-count__note {
+  max-width: var(--lz-measure);
+  margin: 0;
+  color: var(--event-quiet);
+  text-wrap: pretty;
+}
+
+@media (max-width: 64rem) {
+  [data-layout="countdown"] .ev-count__head,
+  [data-layout="countdown"] .ev-count__frame > [data-element="definition-list"],
+  [data-layout="countdown"] .ev-count__act {
+    grid-column: 1 / -1;
+  }
+}

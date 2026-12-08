@@ -1,0 +1,15 @@
+<!-- faq, top three: the three questions asked most are answered in full and large, one to a row, the question on one side and its answer beside it, since most visitors leave with one of them answered. The rest of the questions follow in a short plain accordion under a heading of their own, so they are listed without taking the room of the three. What to do when the question is not here closes the band. -->
+<section data-piece="faq" data-layout="top-three" class="faq-top" aria-labelledby="faq-top-title">
+  <div class="faq-top__frame">
+    <div class="faq-top__head">
+      <h2 class="faq-top__title" id="faq-top-title">{{top-title}}</h2>
+      <p class="faq-top__lede">{{top-lede}}</p>
+    </div>
+    <ol class="faq-top__list"><li class="faq-top__item"><h3 class="faq-top__q">{{q1}}</h3><p class="faq-top__a">{{a1}}</p></li><li class="faq-top__item"><h3 class="faq-top__q">{{q2}}</h3><p class="faq-top__a">{{a2}}</p></li><li class="faq-top__item"><h3 class="faq-top__q">{{q3}}</h3><p class="faq-top__a">{{a3}}</p></li></ol>
+    <div class="faq-top__more">
+      <h3 class="faq-top__more-title">{{more-title}}</h3>
+      <div data-element="accordion" data-form="plain" data-size="s"><details data-part="item"><summary data-part="toggle"><h4 data-part="title">{{q4}}</h4><svg data-part="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="across" d="M3 8h10"/><path data-part="upright" d="M8 3v10"/></svg></summary><div data-part="answer"><p>{{a4}}</p></div></details><details data-part="item"><summary data-part="toggle"><h4 data-part="title">{{q5}}</h4><svg data-part="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="across" d="M3 8h10"/><path data-part="upright" d="M8 3v10"/></svg></summary><div data-part="answer"><p>{{a5}}</p></div></details><details data-part="item"><summary data-part="toggle"><h4 data-part="title">{{q6}}</h4><svg data-part="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path data-part="across" d="M3 8h10"/><path data-part="upright" d="M8 3v10"/></svg></summary><div data-part="answer"><p>{{a6}}</p></div></details></div>
+    </div>
+    <p class="faq-top__ask"><strong class="faq-top__ask-lead">{{ask-lead}}</strong> {{ask-text}} <a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a>.</p>
+  </div>
+</section>

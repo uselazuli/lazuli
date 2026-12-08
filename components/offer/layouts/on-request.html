@@ -1,0 +1,27 @@
+<!-- offer, on request: no price list, because every build is priced after a fitting. How the price is set runs across the band first, three steps in the order they happen; the statement stands under them at the largest size with the one action, and the builds of the last months give the range of real prices, with their source. -->
+<section data-piece="offer" class="offer offer--request" aria-labelledby="offer-request-title">
+  <div class="offer-request">
+    <h2 class="offer-request__title" id="offer-request-title">{{request-eyebrow}}</h2>
+    <div class="offer-request__how">
+      <h3 class="offer-request__label">{{request-steps-label}}</h3>
+      <ol class="offer-request__steps">
+        <li>{{request-step-1}}</li>
+        <li>{{request-step-2}}</li>
+        <li>{{request-step-3}}</li>
+      </ol>
+    </div>
+    <div class="offer-request__say">
+      <p class="offer-request__statement">{{request-headline}}</p>
+      <p class="offer-request__lede">{{request-lede}}</p>
+      <div class="offer-request__act">
+        <a data-element="button" data-form="solid" data-size="l" href="{{request-action-href}}" data-primary><span data-part="label">{{request-action-label}}</span><span data-part="busy" aria-hidden="true"></span></a>
+        <p class="offer-request__call"><a data-element="button" data-form="link" data-size="l" href="{{request-call-href}}"><span data-part="label">{{request-call}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      </div>
+    </div>
+    <div class="offer-request__recent">
+      <h3 class="offer-request__label">{{request-recent-label}}</h3>
+      <dl data-element="definition-list" data-form="leaders" data-size="m"><div data-part="pair"><dt>{{request-build-1}}</dt><dd>{{request-cost-1}}</dd></div><div data-part="pair"><dt>{{request-build-2}}</dt><dd>{{request-cost-2}}</dd></div><div data-part="pair"><dt>{{request-build-3}}</dt><dd>{{request-cost-3}}</dd></div><div data-part="pair"><dt>{{request-build-4}}</dt><dd>{{request-cost-4}}</dd></div><div data-part="pair"><dt>{{request-build-5}}</dt><dd>{{request-cost-5}}</dd></div></dl>
+      <p class="offer-request__source">{{request-source}}</p>
+    </div>
+  </div>
+</section>

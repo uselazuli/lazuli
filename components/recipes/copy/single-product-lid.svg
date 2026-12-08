@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>Drawing of the Brewer's lid seen from above, beside the steel infuser that drops into its neck</title>
+<rect width="1200" height="900" fill="#8c6a4c"/>
+<g stroke="#7d5d41" stroke-width="6"><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="660" x2="1200" y2="660"/></g>
+<circle cx="400" cy="450" r="200" fill="#4b6639"/>
+<circle cx="400" cy="450" r="170" fill="#5f7d4a"/>
+<circle cx="400" cy="450" r="56" fill="#4b6639"/>
+<circle cx="400" cy="450" r="40" fill="#7e9a68"/>
+<circle cx="470" cy="370" r="8" fill="#3c5230"/>
+<circle cx="820" cy="450" r="170" fill="#b9bfc4"/>
+<circle cx="820" cy="450" r="140" fill="#8f979e"/>
+<g fill="#b9bfc4"><circle cx="760" cy="400" r="9"/><circle cx="820" cy="390" r="9"/><circle cx="880" cy="400" r="9"/><circle cx="740" cy="450" r="9"/><circle cx="800" cy="450" r="9"/><circle cx="860" cy="450" r="9"/><circle cx="900" cy="450" r="9"/><circle cx="760" cy="500" r="9"/><circle cx="820" cy="510" r="9"/><circle cx="880" cy="500" r="9"/></g>
+<rect x="960" y="436" width="120" height="28" rx="14" fill="#b9bfc4"/>
+</svg>

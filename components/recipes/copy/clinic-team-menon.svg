@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Ravi Menon, the clinic manager, with short dark hair and glasses, in a gray jumper over a white shirt</title>
+<rect width="480" height="480" fill="#dfe3e6"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#6d747b"/>
+<path d="M200 312 L226 360 L240 330 L254 360 L280 312 L262 300 L240 326 L218 300 Z" fill="#f4f2ee"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#8a5a3c"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#8a5a3c"/>
+<g fill="none" stroke="#2b2b2e" stroke-width="5"><circle cx="210" cy="222" r="20"/><circle cx="270" cy="222" r="20"/><path d="M230 222 H250 M190 218 L160 210 M290 218 L320 210"/></g>
+<path d="M160 186 Q166 120 240 116 Q314 120 320 186 Q306 150 240 146 Q174 150 160 186 Z" fill="#1d1a18"/>
+</svg>

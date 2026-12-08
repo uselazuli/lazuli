@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Proof named</title>
+<style>
+  body { margin: 0; font: 16px/1.5 sans-serif; }
+  img { display: inline-block; vertical-align: top; background: #ddd; }
+  .deep { filter: url("a(b(c)).svg#f") grayscale(1); }
+  .tint { filter: sepia(1); }
+  .quoted { filter: url("a(b.svg") grayscale(1); }
+  .shaded { filter: drop-shadow(0 0 calc(2px + 1px) rgb(0 0 0 / 50%)) grayscale(1); }
+</style></head>
+<body>
+  <section>
+    <img style="filter: sepia(1)" src="photos/first.jpg" alt="  Maria   at the   studio " width="300" height="300">
+    <img style="filter: sepia(1)" src="photos/team%20photo.jpg?v=2#top" alt="" width="300" height="300">
+    <img class="shaded" src="photos/shade.jpg" alt="Shaded" width="300" height="300">
+    <img class="deep" src="photos/deep.jpg" alt="Deep" width="300" height="300">
+    <img class="datauri tint" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="" width="300" height="300">
+    <img class="rootonly tint" src="file:///" alt="" width="300" height="300">
+    <img class="longpath tint" src="photos/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/long-name.jpg" alt="" width="300" height="300">
+    <img class="spaced tint" src="photos/a%20%20%20b.jpg" alt="" width="300" height="300">
+    <img class="nosrc tint" style="width:300px;height:300px" alt="">
+    <img class="quoted" src="photos/q.jpg" alt="Quoted" width="300" height="300">
+  </section>
+</body></html>

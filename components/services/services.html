@@ -1,0 +1,23 @@
+<!-- services: a price list, read down the page like the list pinned in the workshop window. Each service is a row: its name, what the person gets for it in one sentence, how long the work takes, and what it costs, a price from which with its unit, in one right-hand column so the prices line up. Under the list, what the prices include and leave out, and the one action that starts every job. -->
+<section data-piece="services" class="svc" aria-labelledby="services-title">
+  <div class="svc__frame">
+    <div class="svc__head">
+      <h2 class="svc__title" id="services-title">{{headline}}</h2>
+      <p class="svc__lede">{{lede}}</p>
+    </div>
+    <ol class="svc__list" role="list">
+      <li class="svc__row"><h3 class="svc__name">{{service-1-name}}</h3><p class="svc__gets">{{service-1-gets}}</p><p class="svc__time">{{service-1-time}}</p><div class="svc__cost"><p class="svc__from">{{service-1-from}}</p><p data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-1-amount}}</span> <span data-part="period">{{service-1-unit}}</span></p></div></li>
+      <li class="svc__row"><h3 class="svc__name">{{service-2-name}}</h3><p class="svc__gets">{{service-2-gets}}</p><p class="svc__time">{{service-2-time}}</p><div class="svc__cost"><p class="svc__from">{{service-2-from}}</p><p data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-2-amount}}</span> <span data-part="period">{{service-2-unit}}</span></p></div></li>
+      <li class="svc__row"><h3 class="svc__name">{{service-3-name}}</h3><p class="svc__gets">{{service-3-gets}}</p><p class="svc__time">{{service-3-time}}</p><div class="svc__cost"><p class="svc__from">{{service-3-from}}</p><p data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-3-amount}}</span> <span data-part="period">{{service-3-unit}}</span></p></div></li>
+      <li class="svc__row"><h3 class="svc__name">{{service-4-name}}</h3><p class="svc__gets">{{service-4-gets}}</p><p class="svc__time">{{service-4-time}}</p><div class="svc__cost"><p class="svc__from">{{service-4-from}}</p><p data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-4-amount}}</span> <span data-part="period">{{service-4-unit}}</span></p></div></li>
+      <li class="svc__row"><h3 class="svc__name">{{service-5-name}}</h3><p class="svc__gets">{{service-5-gets}}</p><p class="svc__time">{{service-5-time}}</p><div class="svc__cost"><p class="svc__from">{{service-5-from}}</p><p data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-5-amount}}</span> <span data-part="period">{{service-5-unit}}</span></p></div></li>
+    </ol>
+    <div class="svc__foot">
+      <p class="svc__terms">{{terms}}</p>
+      <div class="svc__act">
+        <a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book}}</span><span data-part="busy" aria-hidden="true"></span></a>
+        <p class="svc__call">{{call-lead}} <a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

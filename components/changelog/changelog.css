@@ -1,0 +1,188 @@
+/*
+  changelog: dated releases, set as a register. The heading and the way to follow new releases sit at the top, the
+  heading in the display face. Under them each release is a row ruled above: in the gutter its date, set large in
+  the display face and the look's numerals, where the eye runs down the page; beside it the version in the label
+  voice before the release's name, then each change in a sentence, marked by a tag that says new, better or fixed.
+  The date stays beside its release while the release scrolls past. Below 48rem the date goes over its release.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="changelog"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="changelog"] *,
+section[data-piece="changelog"] *::before,
+section[data-piece="changelog"] *::after {
+  box-sizing: border-box;
+}
+
+section[data-piece="changelog"] :is(h2, h3) {
+  text-wrap: balance;
+}
+
+.changelog__sheet {
+  --changelog-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(2.5 * var(--lz-space));
+  max-width: 72rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.changelog__head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "title lede"
+    "title follow";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(0.75 * var(--lz-space));
+  align-items: end;
+}
+
+.changelog__title {
+  grid-area: title;
+  max-width: 10em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 4.2vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--lz-track-display);
+}
+
+.changelog__lede {
+  grid-area: lede;
+  max-width: min(var(--lz-measure), 36em);
+  margin: 0;
+  color: var(--changelog-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.changelog__follow {
+  grid-area: follow;
+  margin: 0;
+}
+
+.changelog__releases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changelog__release {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block: calc(1.5 * var(--lz-space)) calc(2 * var(--lz-space));
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+}
+
+.changelog__when {
+  align-self: start;
+  position: sticky;
+  inset-block-start: var(--lz-space);
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  font-variant-numeric: var(--lz-numerals);
+  line-height: 1.1;
+  letter-spacing: var(--lz-track-display);
+}
+
+.changelog__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+.changelog__name {
+  margin: 0;
+  font-family: var(--lz-font-text);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: clamp(500, var(--lz-weight-display), 700);
+  line-height: 1.2;
+}
+
+.changelog__version {
+  display: block;
+  margin-block-end: calc(0.25 * var(--lz-space));
+  color: var(--changelog-quiet);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  font-variant-numeric: var(--lz-numerals);
+  letter-spacing: var(--lz-track-label);
+}
+
+.changelog__changes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(0.75 * var(--lz-space));
+  max-width: min(var(--lz-measure), 40em);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The tag in a column of its own, so the sentences start on one line. */
+.changelog__change {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: var(--lz-space);
+  align-items: baseline;
+}
+
+.changelog__change [data-element="tag"] {
+  justify-self: start;
+}
+
+.changelog__what {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 48rem) {
+  .changelog__head,
+  .changelog__release {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .changelog__head {
+    grid-template-areas:
+      "title"
+      "lede"
+      "follow";
+  }
+
+  .changelog__when {
+    position: static;
+  }
+
+  .changelog__change {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(0.25 * var(--lz-space));
+  }
+}
+
+/* A phone gives its width to the text: narrower gutters. */
+@media (max-width: 40rem) {
+  section[data-piece="changelog"] {
+    padding-inline: calc(0.75 * var(--lz-space));
+  }
+}

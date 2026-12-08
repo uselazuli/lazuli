@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+<title>A terminal window listing checked pages with green ticks and one red cross, a plumb bob hanging beside it on a line</title>
+<rect x="0" y="0" width="640" height="640" fill="#eef0f2"/>
+<rect x="40" y="110" width="440" height="420" rx="14" fill="#1f2428"/>
+<rect x="40" y="110" width="440" height="40" rx="14" fill="#3c4248"/>
+<rect x="40" y="136" width="440" height="14" fill="#3c4248"/>
+<circle cx="70" cy="130" r="7" fill="#c4532f"/><circle cx="94" cy="130" r="7" fill="#e0a43a"/><circle cx="118" cy="130" r="7" fill="#7fa65a"/>
+<g stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M76 200 L86 210 L104 190" stroke="#7fa65a"/>
+<path d="M76 250 L86 260 L104 240" stroke="#7fa65a"/>
+<path d="M76 300 L86 310 L104 290" stroke="#7fa65a"/>
+<path d="M78 342 L102 366 M102 342 L78 366" stroke="#c4532f"/>
+<path d="M76 400 L86 410 L104 390" stroke="#7fa65a"/>
+<path d="M76 450 L86 460 L104 440" stroke="#7fa65a"/>
+</g>
+<g stroke="#9aa3ad" stroke-width="6" stroke-linecap="round">
+<path d="M124 200 H300 M124 250 H340 M124 300 H270 M124 400 H320 M124 450 H290"/>
+</g>
+<path d="M124 354 H360" stroke="#e8a08a" stroke-width="6" stroke-linecap="round"/>
+<path d="M76 496 H96" stroke="#e8eef2" stroke-width="6" stroke-linecap="round"/>
+<path d="M560 40 V420" stroke="#3c4248" stroke-width="3"/>
+<rect x="540" y="30" width="40" height="14" rx="4" fill="#8c6444"/>
+<path d="M560 420 L590 450 L560 540 L530 450 Z" fill="#c9a227"/>
+<path d="M560 420 L575 450 L560 540 Z" fill="#a8861c"/>
+</svg>

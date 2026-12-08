@@ -1,0 +1,130 @@
+/* Floating action button. The one action a long page keeps in reach: an icon and a visible label (nobody has to
+   guess the icon), the action color, the large radius of the look. It floats by position: sticky at the bottom end
+   of the area it closes: put it last in that area. At rest it sits in the flow at the end, so it covers nothing on
+   a short page; on a long one it stays in view at the bottom while the area scrolls. A halo of the paper (its own
+   border) keeps it apart from what passes under it, and a line of the look just outside the halo draws its edge
+   over text and over the paper, so it reads as floating on the flat looks too.
+   Hover lifts it by the border width, a press lands it a full step darker; the release springs back. */
+[data-element="fab"] {
+  --fab-h: calc(var(--lz-control-h) * 1.25);
+  position: sticky;
+  z-index: 2;
+  inset-block-end: var(--lz-space);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fab-h) * 0.2);
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--fab-h);
+  margin-block: 0;
+  margin-inline: auto 0;
+  padding-block: calc(var(--fab-h) * 0.12);
+  padding-inline: calc(var(--fab-h) * 0.12) calc(var(--fab-h) * 0.46);
+  border: calc(var(--lz-border-w) * 3) solid var(--lz-paper);
+  background-clip: padding-box;
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-action);
+  color: var(--lz-action-ink);
+  box-shadow: var(--lz-elev-2);
+  outline: var(--lz-border-w) solid var(--lz-line);
+  outline-offset: 0;
+  font-family: var(--lz-font-text);
+  font-size: 1.0625rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  line-height: 1.2;
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  font-variant-numeric: var(--lz-numerals);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--lz-dur-2) var(--lz-ease-spring),
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    box-shadow var(--lz-dur-2) var(--lz-ease-out);
+}
+[data-element="fab"][data-size="s"] {
+  --fab-h: var(--lz-control-h);
+  font-size: 0.9375rem;
+}
+[data-element="fab"][data-size="l"] {
+  --fab-h: calc(var(--lz-control-h) * 1.5);
+  font-size: 1.1875rem;
+}
+/* extended: the icon on a tile of the action ink, its corner the large radius scaled down, so the icon and the
+   label read as two parts of one control. */
+[data-element="fab"][data-form="extended"] > [data-part="icon"] {
+  flex: none;
+  box-sizing: content-box;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  padding: 0.4em;
+  border-radius: max(calc(var(--lz-radius-l) * 0.6), calc(var(--lz-cut) * 0.5));
+  corner-shape: var(--lz-corner);
+  background-color: color-mix(in oklab, var(--lz-action-ink) 16%, transparent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover: it rises by the border width and its shadow grows; pressed: it lands, a full step darker, with the inset.
+   On a dark ground the press mixes toward the ink, which is light there, so pressed reads lighter than hover: a
+   full step apart all the same, as in the button (left as designed). */
+[data-element="fab"]:hover:not(:disabled, [aria-disabled="true"]) {
+  translate: 0 calc(var(--lz-border-w) * -2);
+  background-color: color-mix(in oklab, var(--lz-action) 88%, var(--lz-ink));
+  box-shadow: var(--lz-elev-3);
+}
+[data-element="fab"]:active:not(:disabled, [aria-disabled="true"]) {
+  translate: 0 0;
+  background-color: color-mix(in oklab, var(--lz-action) 68%, var(--lz-ink));
+  box-shadow: var(--lz-inset);
+  transition-duration: var(--lz-dur-1);
+  transition-timing-function: var(--lz-ease-out);
+}
+[data-element="fab"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: 0;
+}
+
+/* Disabled is drawn, not faded: the face drops to a surface with a dashed line inside the halo. */
+[data-element="fab"]:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  background-color: var(--lz-surface-2);
+  color: color-mix(in oklab, var(--lz-ink) 45%, var(--lz-paper));
+  box-shadow: none;
+  outline: var(--lz-border-w) dashed color-mix(in oklab, var(--lz-ink) 30%, transparent);
+  outline-offset: calc(var(--lz-border-w) * -4);
+}
+
+/* The cut shape where corner-shape is missing: the corners are clipped to the bevel. The edge line moves inside the
+   clip, onto the outer edge of the halo (it leaves the bevels bare), and the focus ring is drawn on the halo, inside
+   the clip, in the ink. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="fab"] {
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      outline-offset: calc(var(--lz-border-w) * -1);
+    }
+    [data-element="fab"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+      outline-color: var(--lz-ink);
+    }
+  }
+}
+
+/* Reduced motion: no rise and no landing; the colors and the shadow change at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="fab"] {
+    transition: none !important;
+  }
+  [data-element="fab"]:hover:not(:disabled, [aria-disabled="true"]) {
+    translate: 0 0;
+  }
+}

@@ -1,0 +1,148 @@
+/*
+  locations, the way there: the heading across the band, then the map large on the first seven columns with the walk
+  drawn on it as a dashed line in the action color, from a ring at the station to the pin on the door. The last five
+  columns hold the walk in numbered steps, each number in the display face in a column of its own and how long the
+  step takes under its sentence; the steps end on the address, the hours as real times, the phone and the link that
+  opens the address in a map, past a rule of the ink. Below 60rem the map sits over the steps.
+*/
+[data-layout="route"] .loc-way__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--loc-gap);
+  row-gap: clamp(calc(1.5 * var(--lz-space)), 3vw, calc(3 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="route"] .loc-way__title {
+  grid-column: 1 / 10;
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--loc-t3), 3.4vw, var(--loc-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.08;
+  letter-spacing: max(var(--lz-track-display), -0.02em);
+}
+
+[data-layout="route"] .loc-way__map {
+  grid-column: 1 / 8;
+  align-self: start;
+  display: grid;
+  row-gap: calc(0.75 * var(--lz-space));
+}
+
+[data-layout="route"] .loc-way__map svg {
+  border-radius: var(--lz-radius-m);
+}
+
+[data-layout="route"] .loc-way__walk {
+  fill: none;
+  stroke: var(--lz-action);
+  stroke-width: 6;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-layout="route"] .loc-way__station {
+  fill: var(--lz-ink);
+}
+
+[data-layout="route"] .loc-way__start {
+  fill: var(--lz-paper);
+  stroke: var(--lz-action);
+  stroke-width: 6;
+}
+
+[data-layout="route"] .loc-way__caption {
+  color: var(--loc-quiet);
+}
+
+[data-layout="route"] .loc-way__steps {
+  grid-column: 8 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="route"] .loc-way__from {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--loc-t1);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.25;
+  letter-spacing: var(--lz-track-display);
+}
+
+[data-layout="route"] .loc-way__walk-list {
+  display: grid;
+  row-gap: var(--lz-space);
+  list-style: none;
+  counter-reset: walk;
+}
+
+[data-layout="route"] .loc-way__step {
+  display: grid;
+  grid-template-columns: calc(2.25 * var(--lz-space)) minmax(0, 1fr);
+  column-gap: calc(0.75 * var(--lz-space));
+  counter-increment: walk;
+}
+
+[data-layout="route"] .loc-way__step::before {
+  grid-row: span 2;
+  content: counter(walk);
+  font-family: var(--lz-font-display);
+  font-size: var(--loc-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.1;
+}
+
+[data-layout="route"] .loc-way__do {
+  text-wrap: pretty;
+}
+
+[data-layout="route"] .loc-way__time {
+  color: var(--loc-quiet);
+}
+
+[data-layout="route"] .loc-way__arrive {
+  display: grid;
+  justify-items: start;
+  row-gap: calc(0.5 * var(--lz-space));
+  padding-block-start: var(--lz-space);
+  border-block-start: calc(2 * var(--loc-rule)) solid var(--lz-ink);
+}
+
+[data-layout="route"] .loc-way__address {
+  font-size: var(--loc-t1);
+  line-height: 1.35;
+}
+
+[data-layout="route"] :is(.loc-way__hours, .loc-way__links) {
+  margin: 0;
+}
+
+[data-layout="route"] .loc-way__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(1.5 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+}
+
+@media (max-width: 60rem) {
+  [data-layout="route"] .loc-way__title,
+  [data-layout="route"] .loc-way__map,
+  [data-layout="route"] .loc-way__steps {
+    grid-column: 1 / -1;
+  }
+}
+
+/* On a phone the map is cropped square around the walk, from the station to the door, so it stands taller. */
+@media (max-width: 40rem) {
+  [data-layout="route"] .loc-way__map svg {
+    aspect-ratio: 1;
+  }
+}

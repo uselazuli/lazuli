@@ -1,0 +1,209 @@
+/*
+  integrations, spotlight: one tool in depth. Its mark stands large on the first three of twelve columns; beside it
+  on six, the heading, what the tool does, what moves between it and the book on the definition list's leader lines,
+  and, under a heavy rule, the three moves to connect it and the action that does it. The other tools stand on the
+  last three columns as a quiet list of marks and names, each a link to its own page, with the way to ask for a
+  missing one under them. On a tablet the others run under the rest; on a phone the mark sits over the heading.
+*/
+[data-layout="spotlight"] .intg-spot__frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--intg-gap);
+  row-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(3.5 * var(--lz-space)));
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+[data-layout="spotlight"] .intg-spot__mark {
+  grid-column: 1 / 4;
+  min-width: 0;
+}
+
+[data-layout="spotlight"] .intg-spot__mark > [data-element="logo-tile"] {
+  --lt-h: min(100%, calc(5 * var(--lz-control-h)));
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  padding: 22%;
+}
+
+[data-layout="spotlight"] .intg-spot__body {
+  grid-column: 4 / 10;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+[data-layout="spotlight"] .intg-spot__body > * {
+  max-width: 100%;
+}
+
+[data-layout="spotlight"] .intg-spot__title {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-display);
+  font-size: clamp(var(--intg-t3), 3vw, var(--intg-t4));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.06;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="spotlight"] .intg-spot__does {
+  max-width: 48ch;
+  margin: 0;
+  font-size: var(--intg-t1);
+  line-height: 1.45;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="spotlight"] .intg-spot__moves {
+  inline-size: min(100%, 34rem);
+}
+
+[data-layout="spotlight"] .intg-spot__connect {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--lz-space);
+  inline-size: 100%;
+  padding-top: var(--lz-space);
+  border-top: calc(2 * var(--lz-border-w)) solid var(--lz-ink);
+}
+
+[data-layout="spotlight"] .intg-spot__connect-title {
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: var(--intg-t2);
+  font-weight: var(--lz-weight-display);
+  line-height: 1.15;
+  letter-spacing: var(--lz-track-display);
+  overflow-wrap: anywhere;
+}
+
+[data-layout="spotlight"] .intg-spot__steps {
+  display: grid;
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  padding-inline-start: 1.5em;
+  font-variant-numeric: var(--lz-numerals);
+}
+
+[data-layout="spotlight"] .intg-spot__steps > li {
+  padding-inline-start: calc(0.25 * var(--lz-space));
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+[data-layout="spotlight"] .intg-spot__act {
+  max-width: 100%;
+  margin: calc(0.25 * var(--lz-space)) 0 0;
+}
+
+[data-layout="spotlight"] .intg-spot__rest {
+  grid-column: 10 / -1;
+  display: grid;
+  align-content: start;
+  row-gap: var(--lz-space);
+  min-width: 0;
+}
+
+[data-layout="spotlight"] .intg-spot__rest-title {
+  margin: 0;
+  color: var(--intg-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+[data-layout="spotlight"] .intg-spot__others {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-layout="spotlight"] .intg-spot__other > a {
+  display: flex;
+  align-items: center;
+  column-gap: calc(0.75 * var(--lz-space));
+  min-block-size: max(1.5rem, var(--lz-control-h));
+  padding-block: calc(0.375 * var(--lz-space));
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+/* The rule under each tool sits on the list item, so the link stays a link and not a drawn button. */
+[data-layout="spotlight"] .intg-spot__other {
+  border-bottom: var(--lz-border-w) solid var(--lz-line);
+  transition: border-color var(--lz-dur-1) var(--lz-ease-out);
+}
+
+[data-layout="spotlight"] .intg-spot__other:has(> a:hover) {
+  border-bottom-color: var(--lz-ink);
+}
+
+[data-layout="spotlight"] .intg-spot__other > a:hover .intg-spot__other-name {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-layout="spotlight"] .intg-spot__other > a:active {
+  color: var(--lz-action);
+}
+
+[data-layout="spotlight"] .intg-spot__other > a:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+[data-layout="spotlight"] .intg-spot__ask {
+  margin: 0;
+  color: var(--intg-quiet);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-layout="spotlight"] .intg-spot__other,
+  [data-layout="spotlight"] .intg-spot__other > a {
+    transition: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  [data-layout="spotlight"] .intg-spot__mark {
+    grid-column: 1 / 4;
+  }
+
+  [data-layout="spotlight"] .intg-spot__body {
+    grid-column: 4 / -1;
+  }
+
+  [data-layout="spotlight"] .intg-spot__rest {
+    grid-column: 1 / -1;
+  }
+
+  [data-layout="spotlight"] .intg-spot__others {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    column-gap: calc(2 * var(--intg-gap));
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-layout="spotlight"] .intg-spot__mark {
+    grid-column: 1 / 5;
+  }
+
+  [data-layout="spotlight"] .intg-spot__body {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clicks</title>
+<style>
+  body { margin: 0; padding: 24px; font: 16px/1.4 system-ui, sans-serif; }
+  button, a { display: block; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<!-- Planted: the stop-word button comes first and shares its class with the disclosure button, so a
+     click resolved by selector (button.act, no ids) would hit it. Each click also logs to the console, which the
+     tests read (the recorder's page is closed when the recording ends). -->
+<button class="act" type="button" aria-expanded="false" onclick="window.dangerClicks += 1; console.log('lazuli-fixture click danger')">Excluir conta</button>
+<button class="act" type="button" aria-expanded="false" onclick="window.clicks += 1; console.log('lazuli-fixture click more'); this.setAttribute('aria-expanded', 'true')">More details</button>
+<button type="button" aria-haspopup="true" id="away" onclick="console.log('lazuli-fixture click away'); location.href = 'https://example.com/'">Open menu</button>
+<a href="https://example.com/link" id="link">A link</a>
+<form action="https://example.com/post" method="post">
+  <input name="q" value="x" aria-label="Query">
+  <button type="submit" id="send">Send</button>
+</form>
+<script>window.clicks = 0; window.dangerClicks = 0;</script>
+</body>
+</html>

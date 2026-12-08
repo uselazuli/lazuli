@@ -1,0 +1,73 @@
+/*
+  hero, live demo: the headline over the full frame, then a working instrument (the compare slider, the work before
+  and after) in eight columns and a narrow aside in the other four with the lede and the action at its foot, level
+  with the foot of the instrument. The instrument rests split at its starting value, so with no script it still
+  shows both sides; it moves only when a person drags it or presses an arrow key.
+*/
+section[data-piece="hero"].hero--live-demo {
+  --hero-s1: calc(1rem * var(--lz-scale));
+  --hero-s5: calc(var(--hero-s1) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale));
+}
+
+.hero--live-demo .hero-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  column-gap: clamp(calc(2 * var(--lz-space)), 4vw, calc(5 * var(--lz-space)));
+  row-gap: calc(3 * var(--lz-space));
+  align-content: start;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.hero--live-demo .hero-demo__head {
+  grid-column: 1 / -1;
+}
+
+.hero--live-demo .hero-demo__title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: min(var(--hero-s5), 6vw);
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.hero--live-demo .hero-demo__stage {
+  max-inline-size: 46rem;
+  margin: 0;
+}
+
+.hero--live-demo .hero-demo__aside {
+  align-self: end;
+  padding-bottom: calc(3 * var(--lz-space));
+}
+
+.hero--live-demo .hero-demo__lede {
+  max-width: var(--lz-measure);
+  margin: 0 0 calc(2 * var(--lz-space));
+  font-size: var(--hero-s1);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  .hero--live-demo .hero-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero--live-demo .hero-demo__title {
+    font-size: min(var(--hero-s5), 10vw);
+  }
+
+  .hero--live-demo .hero-demo__aside {
+    padding-bottom: 0;
+  }
+
+  .hero--live-demo .hero-demo__lede {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,80 @@
+id: features
+name: Features
+effect: The visitor sees which feature matters most before reading the rest, and can say what the product does for them in one sentence.
+hypothesis: CH13
+rules: [UR3, CR12]
+tokens: [action, border-w, case-label, font-display, font-text, ink, line, measure, numerals, paper, scale, scale-steep, space, track-display, track-label, weight-display, weight-text]
+slots: [headline, lede, lead-name, lead-detail, lead-spec-1-term, lead-spec-1-detail, lead-spec-2-term, lead-spec-2-detail, lead-spec-3-term, lead-spec-3-detail, lead-spec-4-term, lead-spec-4-detail, lead-spec-5-term, lead-spec-5-detail, lead-spec-6-term, lead-spec-6-detail, lead-spec-7-term, lead-spec-7-detail, lead-spec-8-term, lead-spec-8-detail, lead-spec-9-term, lead-spec-9-detail, lead-more, feature-1-name, feature-1-detail, feature-2-name, feature-2-detail, feature-3-name, feature-3-detail, feature-4-name, feature-4-detail, feature-5-name, feature-5-detail, feature-6-name, feature-6-detail, more-label, more-href]
+variants: []
+expected:
+  fail: []
+  hint:
+    - { rule: RV9, reason: "RV9 is not a features rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: PA11, reason: "PA11 is not a features rule; it reads the first view of a fixture page that holds only this band" }
+    - { rule: UR2, reason: "UR2 is not a features rule; it reads the first view of a fixture page that holds only this band" }
+layouts:
+  - id: lead-list
+    name: Lead and list
+    elements: [button, definition-list]
+    variants: []
+  - id: ruled-list
+    name: Ruled list
+    elements: [button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the ruled lines run the full width one under the next, so the first view's empty space spreads along them evenly; at 1440 the second row of cells reads 84%, 84%, 89% empty" }
+      - { rule: UR3, reason: "on a tablet and a phone the headline and the first ruled lines stack at one width, so the largest block reads 1.39x the next at 768; each line is a full-width row by design" }
+  - id: alternating
+    name: Alternating rows
+    elements: [button, image-frame]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "each row opens on a picture seven columns wide, and the first row's picture is the largest thing in the band by design, so it ranks before the action; the action is the head's only filled control" }
+      - { rule: PA11, reason: "PA11 reads the same order: the drawing of the phone map in the first row outweighs the action by area, while the action is the one block in the action color" }
+      - { rule: UR2, reason: "on a phone the head and the first picture fill the column in turn, so the first view's cells stay evenly filled; on Atelier at 390 the middle row reads 36%, 21%, 49% empty and the spread stays at 43%; at 768 the head stands over one whole picture and the spread keeps over the cutoff" }
+      - { rule: UR3, reason: "on a phone the headline and the first picture share the first view, so on Atelier at 390 the largest block reads 1.76x the next rather than twice; from a tablet up the first picture leads it" }
+  - id: sequence
+    name: Sequence
+    elements: [button, timeline-item]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the steps run down the spine one under the next with no box around any of them, so the first view's empty space spreads along the spine; at 1440 the second row of cells reads 94%, 90%, 76% empty" }
+      - { rule: UR3, reason: "the steps are the same shape on purpose, a number, a name and a line, so no step is twice another, and the headline over the spine reads 1.35x the next block at 768" }
+  - id: capability-table
+    name: Capability table
+    elements: [button, table]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the table runs the full width under the head and its rows and columns fill it evenly by their nature, cell after cell, so on Brut at 1440 the first row of cells reads 60%, 87%, 100% empty and the spread stays at 40%" }
+  - id: in-depth
+    name: One feature in depth
+    elements: [button, image-frame, definition-list]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: RV9, reason: "one feature told whole leads with its picture in the field, across six columns under the headline, so the picture and the headline rank before the action at every width" }
+      - { rule: PA11, reason: "PA11 reads the same order for this single feature: the field picture and the claim come first by area, and the action is the one block in the action color, beside the claim" }
+      - { rule: UR3, reason: "the field picture shares the first view with the large claim above it, so on Atelier the picture reads 1.75x the next block at 1440 rather than twice" }
+      - { rule: TR1, widths: [390], reason: "at 390 the phone column (340 px on Atelier, 350 px on Brut) holds 47.4 to 48.7 characters at the look's text size, and the second paragraph wraps ragged to 44.8 characters per line over 5 lines, its last line left out, under the 45-character floor; at 768 the text sits under the headline's columns and at 1440 beside the picture, both within 45 to 90" }
+  - id: sticky-index
+    name: Sticky index
+    elements: [button, toc]
+    variants: []
+  - id: fact-grid
+    name: Fact grid
+    elements: [button]
+    variants: []
+    expected:
+      fail: []
+      hint:
+      - { rule: UR2, reason: "the facts fill the right eight columns as a sheet of twelve equal cells drawn by the rules between them, so the empty space is even by design; at 1440 the first row of cells reads 60%, 80%, 78% empty" }
+      - { rule: UR3, reason: "twelve facts of one size are the point of this layout, so no cell leads, and the headline over the sheet reads 1.52x the next block at 768" }

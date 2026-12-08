@@ -1,0 +1,89 @@
+# Synthetic copy for every slot of the services section, shown by lazuli show-catalog: an upholstery workshop. Each
+# service has its name, what the person gets (gets), how long the work takes (time), and its price from which:
+# from (the word before the price), currency, amount and unit (what the amount buys). need-N is the need a service
+# answers, in the person's own words; step-N are the steps of a job, with what happens (how) and how long (long).
+# lead-src is the drawing of the job shown first in one-up-front, with lead-alt saying what it shows.
+headline: What we do to a chair, how long it takes and what it costs
+lede: Every job starts with a free visit to measure. These are the prices most jobs come to; the exact figure is on your written quote before we take the chair away.
+currency: "£"
+service-1-name: Re-cover a drop-in seat
+service-1-gets: New foam and your fabric on the seat pad, with black cotton stapled underneath.
+service-1-time: 3 to 5 days
+service-1-from: From
+service-1-amount: "45"
+service-1-unit: a seat
+service-2-name: Re-upholster a sprung dining chair
+service-2-gets: The seat stripped to the frame, re-webbed, the springs re-tied by hand, new filling and a piped edge.
+service-2-time: 2 weeks
+service-2-from: From
+service-2-amount: "180"
+service-2-unit: a chair
+service-3-name: Re-upholster an armchair
+service-3-gets: A full strip, loose joints glued, springs, webbing and fillings renewed, and the new fabric fitted and piped.
+service-3-time: 3 to 4 weeks
+service-3-from: From
+service-3-amount: "620"
+service-3-unit: a chair
+service-4-name: New foam for sofa cushions
+service-4-gets: High-density foam cut to your cushions and wrapped in feather, back in your own covers or new ones.
+service-4-time: 1 week
+service-4-from: From
+service-4-amount: "95"
+service-4-unit: a cushion
+service-5-name: Repair a loose frame
+service-5-gets: The loose joints opened, cleaned, glued and clamped, with corner blocks added where the frame needs them.
+service-5-time: Most frames take 2 hours
+service-5-from: Charged at
+service-5-amount: "60"
+service-5-unit: an hour
+terms: Prices include collection and delivery within 15 miles of the workshop. Fabric is extra unless you bring your own; we keep about 400 samples to look through at the visit.
+book-href: "#book-a-visit"
+book: Book a free measuring visit
+call-lead: Rather talk it through first? Ring the workshop on
+phone-href: "tel:+441142960418"
+phone: 0114 296 0418
+need-title: Tell us what is wrong with the chair
+need-lede: Most people do not know what a job is called, and they do not need to. Find what you see, and the job, the time and the price are beside it.
+need-1: The seat sags or the fabric has worn through
+need-2: You sit down and feel the springs
+need-3: The whole armchair is tired, inside and out
+need-4: The sofa cushions have gone flat
+need-5: The chair wobbles or creaks when you lean back
+time-term: Time
+price-term: Price
+need-other: Seeing something else? Send us a photo or ring the workshop on
+way-title: How a job goes, from the first visit to the chair coming home
+way-lede: Five steps, and you know the price at the second one. You pay half when we collect and the rest when the chair is back in your room.
+step-1: We visit and measure
+step-1-how: One of us comes to you with fabric samples, looks at the frame and the springs, and measures.
+step-1-long: About 30 minutes, free
+step-2: You get a written quote
+step-2-how: The exact price, the fabric you chose and the day we will bring the chair back, by email.
+step-2-long: Within 2 working days
+step-3: We do the work in the workshop
+step-3-how: The job depends on what the chair needs. These are the ones we do most, with what they usually cost.
+step-3-long: From 3 days to 4 weeks, as quoted
+jobs-label: Jobs in the workshop
+step-4: We bring it back
+step-4-how: Delivered into the room it came from, and the old fabric bagged for you to keep or for us to take away.
+step-4-long: On the day on your quote
+step-5: You live with it for a year
+step-5-how: If a seam, a spring or a joint we touched gives way within a year, we come back and put it right at no charge.
+step-5-long: 12 months from delivery
+table-title: Every job, side by side
+table-lede: Read down a column for all of one job, or across a row to compare the time and the price of every job.
+table-caption: Upholstery jobs at Larch Street, with the time in the workshop and the price from which
+col-gets: What you get
+col-time: Time in the workshop
+col-price: Price
+lead-title: Most chairs that come through our door are armchairs
+lead-src: catalog/svc-armchair.svg
+lead-alt: Drawing of a green armchair on the workshop bench, with the seat cushion off and a card of fabric samples on the wall behind
+lead-caption: An armchair halfway through, the seat re-webbed and the springs tied, before the new fabric goes on.
+lead-credit: Drawing by the workshop
+includes-label: The price includes
+lead-include-1: Collection and delivery within 15 miles
+lead-include-2: Every spring, web and filling renewed, not patched
+lead-include-3: The frame checked and every loose joint glued
+lead-include-4: Making up and fitting your fabric, piped edges included
+more-title: Other jobs we do

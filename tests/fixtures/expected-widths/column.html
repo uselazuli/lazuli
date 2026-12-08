@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A column of running text</title>
+<style>
+  /* The bundled Geist pins the glyph widths, so the characters per line do not depend on the system fonts. */
+  @font-face { font-family: "Geist"; src: url("../components/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  body { margin: 0; font: 14px/1.5 Geist, sans-serif; color: #1d1d1f; background: #fafaf7; }
+  main { padding: 48px 24px; }
+  p { max-width: 62ch; margin: 0 auto; }
+  /* On a phone the paragraph keeps to a narrow column inside a page column that holds 45 characters and more. */
+  @media (max-width: 40rem) { p { max-width: 28ch; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Notes from the workshop</h1>
+  <p>The bench sits under the north window, where the light stays even from morning to late afternoon. Each tool hangs on the wall in the order it is used, so a job moves from left to right without a step back. The plane comes first, then the saw, then the chisels from wide to narrow, and the finishing cloths wait at the far end next to the oil.</p>
+</main>
+</body>
+</html>

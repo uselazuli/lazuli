@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>A trestle table at the market with paper packets of beans in rows and a hand lettered board standing on a crate</title>
+<rect width="1200" height="800" fill="#dfe8ec"/>
+<path d="M100 120 L1100 120 L1040 220 L160 220 Z" fill="#b8402e"/>
+<path d="M160 220 L260 120 M360 220 L440 120 M560 220 L620 120 M760 220 L800 120 M960 220 L980 120" stroke="#f2e6d6" stroke-width="40"/>
+<path d="M170 220 V560 M1030 220 V560" stroke="#6b5a48" stroke-width="16"/>
+<rect y="620" width="1200" height="180" fill="#a8a194"/>
+<rect x="140" y="470" width="920" height="40" fill="#8c6a48"/>
+<path d="M220 510 L180 700 M980 510 L1020 700 M220 510 L300 700 M980 510 L900 700" stroke="#6b5238" stroke-width="16"/>
+<g fill="#efe3c6"><rect x="230" y="400" width="78" height="66" rx="4"/><rect x="340" y="400" width="78" height="66" rx="4"/><rect x="450" y="400" width="78" height="66" rx="4"/><rect x="560" y="400" width="78" height="66" rx="4"/><rect x="670" y="400" width="78" height="66" rx="4"/><rect x="780" y="400" width="78" height="66" rx="4"/><rect x="230" y="432" width="78" height="38" rx="4"/><rect x="340" y="432" width="78" height="38" rx="4"/><rect x="450" y="432" width="78" height="38" rx="4"/><rect x="560" y="432" width="78" height="38" rx="4"/><rect x="670" y="432" width="78" height="38" rx="4"/><rect x="780" y="432" width="78" height="38" rx="4"/></g>
+<g fill="#7d4a8a"><ellipse cx="269" cy="424" rx="18" ry="9"/><ellipse cx="379" cy="424" rx="18" ry="9"/><ellipse cx="489" cy="424" rx="18" ry="9"/><ellipse cx="599" cy="424" rx="18" ry="9"/><ellipse cx="709" cy="424" rx="18" ry="9"/><ellipse cx="819" cy="424" rx="18" ry="9"/></g>
+<rect x="900" y="560" width="160" height="100" fill="#b5834e"/>
+<path d="M920 330 L1060 330 L1040 560 L940 560 Z" fill="#2b2a2a"/>
+<path d="M950 380 H1030 M954 420 H1020 M958 460 H1026 M962 500 H1012" stroke="#f2ede4" stroke-width="10" stroke-linecap="round"/>
+</svg>

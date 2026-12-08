@@ -1,0 +1,24 @@
+# Synthetic copy for the slots of the side navigation, shown by lazuli show-catalog. label names the navigation for
+# assistive technology. overview is a page of its own above the groups. group-1 to group-3 name the groups; each
+# group holds its links (link-1 to link-7, each with its href). The page itself is link-2, marked current in the
+# markup, and its group is open; the third group starts closed.
+label: Service guide
+overview: How the guide works
+overview-href: "#guide"
+group-1: Repairs
+link-1: Brakes
+href-1: "#brakes"
+link-2: Wheels and tubes
+href-2: "#wheels"
+link-3: Gears and chain
+href-3: "#gears"
+group-2: Booking
+link-4: Book a repair
+href-4: "#book"
+link-5: Pick-up from your door
+href-5: "#pick-up"
+group-3: Your account
+link-6: Invoices
+href-6: "#invoices"
+link-7: Saved bikes
+href-7: "#bikes"

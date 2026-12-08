@@ -1,0 +1,39 @@
+# STUB RULES for scripts/run-measurer.mjs and the chart tests (tests/cvd.test.mjs, then the measurer tests).
+# Not kit data: these rules only point at the five chart measure ids while rules/data has no DR rules.
+# The thresholds equal the hypothesis cutoffs fixed before any chart was measured: minLabelPx 12
+# (data H1), maxCategories 6 (the count of color H19) and the saturation keys of color H2 (the values PA4
+# uses), minDeltaE 10. The kit's real rules (DR1 to DR5) carry the same values; a test checks
+# that they are equal.
+- id: STUB-C1
+  name: Stub chart baseline
+  area: data
+  measure: chart.baseline
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C2
+  name: Stub chart label size
+  area: data
+  measure: chart.label-size
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minLabelPx: 12 }
+- id: STUB-C3
+  name: Stub chart direct labels
+  area: data
+  measure: chart.direct-labels
+  origin: hypothesis
+  status: hypothesis
+- id: STUB-C4
+  name: Stub chart categories
+  area: data
+  measure: chart.categories
+  origin: hypothesis
+  status: hypothesis
+  threshold: { maxCategories: 6, minSaturation: 60, minLightness: 25, maxLightness: 75 }
+- id: STUB-C5
+  name: Stub chart color vision deficiency
+  area: data
+  measure: chart.cvd
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minDeltaE: 10, minSaturation: 60, minLightness: 25, maxLightness: 75 }

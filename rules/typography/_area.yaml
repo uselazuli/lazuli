@@ -1,0 +1,8 @@
+area: typography
+title: Typography
+summary: Choosing and pairing type, and reviewing it on the rendered page.
+order: 20
+prefixes: [TC, TR, TA]
+skills:
+  - lazuli-typography-choose-and-pair
+  - lazuli-typography-screen-review

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Gareth Lowe, who tests the seed, bald, with glasses and a canvas apron</title>
+<rect width="480" height="480" fill="#ece4d6"/>
+
+<path d="M58 480 C66 384 136 332 240 330 C344 332 414 384 422 480 Z" fill="#5d6670"/>
+<path d="M180 360 L300 360 L312 480 L168 480 Z" fill="#b59a72"/><path d="M190 360 L214 330 M290 360 L266 330" stroke="#b59a72" stroke-width="10"/>
+<rect x="212" y="268" width="56" height="78" rx="22" fill="#e3b897"/>
+<circle cx="164" cy="226" r="15" fill="#e3b897"/><circle cx="316" cy="226" r="15" fill="#e3b897"/>
+<ellipse cx="240" cy="212" rx="78" ry="92" fill="#e3b897"/>
+<path d="M158 226 Q156 196 166 180 L174 236 Z M322 226 Q324 196 314 180 L306 236 Z" fill="#8a7a68"/>
+<g fill="none" stroke="#26221f" stroke-width="6"><rect x="178" y="200" width="54" height="38" rx="14"/><rect x="248" y="200" width="54" height="38" rx="14"/><path d="M232 216 H248"/></g>
+</svg>

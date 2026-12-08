@@ -1,0 +1,126 @@
+- id: TC1
+  name: Choose the type for the voice and the goals
+  area: typography
+  moment: create
+  skill: lazuli-typography-choose-and-pair
+  rule: >-
+    Choose type from the declared voice and the goals of the piece, never from a favorite list. Write the voice in three adjectives first, name two or three real alternatives with the voice each one carries, then pick one and say what it gives up.
+  why: >-
+    Letterforms speak before the words do. The same sentence reads as ceremony in a high contrast serif, as candor in a plain grotesque and as play in a rounded sans, so the type is a decision about the effect, not a finish applied at the end.
+  origin: hypothesis
+  source: >-
+    Our claim, not verified yet. It follows the kit thesis that every design piece is a hypothesis about an effect on people.
+  when_to_break: >-
+    When the brand already owns a typeface and a redesign of the type is not on the table. Then the work moves to scale, weight and spacing around it.
+  break_effect: >-
+    The viewer reads the brand's established voice and trusts its continuity, so the page feels familiar and dependable rather than newly invented.
+  test: >-
+    The choice is written down with the voice words, at least two alternatives and the trade-off. Fail if the font is justified only by taste ("it looks modern") or by being the default of the tool.
+  example: >-
+    A notary office: voice "exact, calm, old-fashioned on purpose". Alternatives: a sturdy text serif, a neutral grotesque, a slab. Pick the serif and give up the contemporary feel.
+  counterexample: >-
+    The default system sans kept on every project because nobody decided anything.
+
+- id: TC2
+  name: Few families, each with a job
+  area: typography
+  moment: create
+  skill: lazuli-typography-choose-and-pair
+  rule: >-
+    Use few font families on one page, each with a different job (titles, text, code or numbers). Add weights and sizes of a family before adding another family.
+  why: >-
+    Each family is a new voice in the room. When voices multiply without a reason, the page reads as assembled rather than composed.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H4
+  source: >-
+    Our claim, not verified yet. The limit of 3 is a candidate in rules/typography/HYPOTHESES.md.
+  measure: type.families
+  threshold: { maxFamilies: 3 }
+  when_to_break: >-
+    An editorial or poster-like piece where each section is its own voice, a specimen page, or a collage meant to feel collected.
+  break_effect: >-
+    The viewer feels variety, play and a curator's hand, so the page reads as a gallery of voices instead of one calm voice.
+  test: >-
+    The measurer lists the families that rendered text and their glyph counts. Fail if more than the candidate limit, unless each extra family has a stated job.
+  example: >-
+    A serif for titles, a grotesque for text, a mono for prices and codes.
+  counterexample: >-
+    Five families picked one at a time for five components.
+
+- id: TC3
+  name: A scale with steps you can see
+  area: typography
+  moment: create
+  skill: lazuli-typography-choose-and-pair
+  rule: >-
+    Build the sizes as a scale where every neighboring step is clearly different, and give each step one role. Two sizes that are almost the same look like a mistake, not a hierarchy.
+  why: >-
+    People read the importance of text from its size before they read a word. Steps too close to tell apart make the levels blur, and the eye has no order to follow.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H5
+  source: >-
+    Our claim, not verified yet. The ratio is a candidate in rules/typography/HYPOTHESES.md.
+  measure: type.scale
+  threshold: { minStepRatio: 1.125 }
+  when_to_break: >-
+    A dense data interface where small steps keep many levels in a tight space, or a deliberate one-size page where weight and color carry the hierarchy.
+  break_effect: >-
+    The viewer feels calm uniformity or the precision of a tool, so the page reads as quiet and exact instead of loud and ranked.
+  test: >-
+    The measurer lists the distinct sizes in use and the step between neighbors. Hint if any step is below the candidate ratio.
+  example: >-
+    14, 18, 24, 32, 48 px, each with one role.
+  counterexample: >-
+    15, 16, 17 and 18 px used for four different things.
+
+- id: TC4
+  name: Pair by contrast of structure
+  area: typography
+  moment: create
+  skill: lazuli-typography-choose-and-pair
+  rule: >-
+    Pair families that differ clearly in structure (serif with sans, narrow with wide, geometric with humanist). Never pair near twins: two grotesques that differ by a hair look like a rendering error.
+  why: >-
+    A pair works by contrast, with one family leading and the other supporting. Near twins neither agree nor contrast, so the difference reads as an accident.
+  origin: hypothesis
+  source: >-
+    Our claim, not verified yet.
+  when_to_break: >-
+    One superfamily with serif and sans cuts designed together, or a single family used alone with weight as the only contrast.
+  break_effect: >-
+    The viewer reads one coherent voice with variation inside it, so the page feels unified and quiet rather than a conversation between two voices.
+  test: >-
+    Name the structural difference between each pair of families on the page. Fail if you cannot name one, or if the two are the same classification with similar proportions.
+  example: >-
+    A transitional serif for titles with a humanist sans for text.
+  counterexample: >-
+    Helvetica for titles and Arial for text.
+
+- id: TC5
+  name: Body size for the reading distance
+  area: typography
+  moment: create
+  skill: lazuli-typography-choose-and-pair
+  rule: >-
+    Set the body size for the real reading distance and device, not for the design tool. Phones are held close and desktops are read at arm's length, so a body size that works on one can be too small or too large on the other.
+  why: >-
+    Size decides whether text is read or only looked at. Too small tires the eye and excludes people with weaker sight, and too large breaks lines early and spreads the text.
+  origin: hypothesis
+  status: hypothesis
+  hypothesis: H2
+  source: >-
+    Candidate range from Butterick, Practical Typography, "Point size" (opened 2026-11-25: 15 to 25 pixels for body text on the web). Treated as a hypothesis until the A/B.
+  measure: type.body-size
+  threshold: { minPx: 15, maxPx: 25 }
+  when_to_break: >-
+    Captions, legal text and data labels sit below the range on purpose. A hero lead paragraph may sit above it.
+  break_effect: >-
+    The viewer reads small text as secondary or fine print, and large text as an announcement, so the size itself sets the weight of the message.
+  test: >-
+    The measurer reports the size of the body text. Hint if outside the candidate range, at each tested width.
+  example: >-
+    A 17 px body on desktop and 16 px on a 390 px phone.
+  counterexample: >-
+    A 12 px body copied from a mock that was viewed zoomed.

@@ -1,0 +1,157 @@
+/*
+  not-found: search and paths. The heading says what happened in plain words, set large in the display face at the
+  reading edge, with one sentence under it on why and a search of the whole site, the first thing a person can do
+  about it. Beside them, on the first surface step, the few places most people were looking for: one ruled row each,
+  the place and what is there. A rule runs above the foot, where the error code sits in small text with the way to
+  report the broken link, for the few who need it. Nothing moves, nothing is drawn for fun.
+  Below 52rem the places go under the search.
+  Every rule of the section root applies to all layouts; the rest of this file reads only the default's own classes.
+*/
+section[data-piece="not-found"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(calc(1.5 * var(--lz-space)), 5vw, calc(4 * var(--lz-space))) clamp(var(--lz-space), 4vw, calc(3 * var(--lz-space)));
+  background: var(--lz-paper);
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+}
+
+section[data-piece="not-found"] *,
+section[data-piece="not-found"] *::before,
+section[data-piece="not-found"] *::after {
+  box-sizing: border-box;
+}
+
+/* No heading of any layout ends on one word alone. */
+section[data-piece="not-found"] :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.not-found__sheet {
+  --not-found-quiet: color-mix(in oklab, var(--lz-ink) 74%, var(--lz-paper));
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "what paths"
+    "code code";
+  column-gap: clamp(calc(2 * var(--lz-space)), 5vw, calc(5 * var(--lz-space)));
+  row-gap: calc(2.5 * var(--lz-space));
+  max-width: 76rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.not-found__what {
+  grid-area: what;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: calc(1.25 * var(--lz-space));
+  min-width: 0;
+}
+
+.not-found__title {
+  max-width: 14em;
+  margin: 0;
+  font-family: var(--lz-font-display);
+  font-size: clamp(calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)), 5vw, calc(1rem * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale) * var(--lz-scale)));
+  font-weight: var(--lz-weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--lz-track-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.not-found__why {
+  max-width: min(var(--lz-measure), 36em);
+  margin: 0;
+  color: var(--not-found-quiet);
+  font-size: calc(1rem * var(--lz-scale));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.not-found__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: calc(0.75 * var(--lz-space));
+  row-gap: calc(0.5 * var(--lz-space));
+  margin: 0;
+  margin-block-start: calc(0.5 * var(--lz-space));
+}
+
+.not-found__search [data-element="search-field"] {
+  flex: 1 1 18rem;
+  min-width: 0;
+  max-inline-size: 30rem;
+}
+
+/* The button stands beside the search box, under the label line. */
+.not-found__search > [data-element="button"] {
+  margin-block-start: calc(1.5em + 0.375rem);
+}
+
+.not-found__paths {
+  grid-area: paths;
+  align-self: start;
+  min-width: 0;
+  padding: calc(1.25 * var(--lz-space)) calc(1.25 * var(--lz-space)) calc(0.75 * var(--lz-space));
+  border-radius: var(--lz-radius-m);
+  corner-shape: var(--lz-corner);
+  background: var(--lz-surface-1);
+}
+
+.not-found__paths-title {
+  margin: 0;
+  padding-block-end: calc(0.5 * var(--lz-space));
+  padding-inline: calc(0.75 * var(--lz-space));
+  border-block-end: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+
+.not-found__paths ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found__paths [data-element="list-item"] {
+  inline-size: 100%;
+}
+
+.not-found__paths li:last-child [data-element="list-item"] {
+  border-block-end: 0;
+}
+
+.not-found__code {
+  grid-area: code;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--lz-space);
+  row-gap: calc(0.25 * var(--lz-space));
+  margin: 0;
+  padding-block-start: var(--lz-space);
+  border-block-start: max(1px, var(--lz-border-w)) solid var(--lz-line);
+  color: var(--not-found-quiet);
+  font-size: 1rem;
+  font-variant-numeric: var(--lz-numerals);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 52rem) {
+  .not-found__sheet {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "what"
+      "paths"
+      "code";
+  }
+}

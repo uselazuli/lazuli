@@ -1,0 +1,20 @@
+<!-- features, sticky index: an index of the features stays in view on the left while each feature, a short article with its own heading, scrolls past on the right; the index marks the one being read. -->
+<section data-piece="features" data-layout="sticky-index" class="features features-index" aria-labelledby="features-index-title">
+  <div class="features-index__frame">
+    <header class="features-index__head">
+      <h2 class="features-index__title" id="features-index-title">{{index-headline}}</h2>
+      <p class="features-index__lede">{{lede}}</p>
+      <p class="features-index__act"><a data-element="button" data-form="solid" data-size="l" href="{{more-href}}" data-primary><span data-part="label">{{more-label}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+    </header>
+    <div class="features-index__aside">
+      <nav data-element="toc" data-form="rail" data-size="m" aria-labelledby="features-index-label"><p id="features-index-label" data-part="label">{{index-label}}</p><ol data-part="rail"><li><a href="#features-index-1">{{lead-name}}</a></li><li><a href="#features-index-2">{{feature-1-name}}</a></li><li><a href="#features-index-3">{{feature-2-name}}</a></li><li><a href="#features-index-4">{{feature-3-name}}</a></li><li><a href="#features-index-5">{{feature-5-name}}</a></li></ol></nav>
+    </div>
+    <div class="features-index__body">
+      <article class="features-index__entry" id="features-index-1" aria-labelledby="features-index-1-name"><h3 class="features-index__name" id="features-index-1-name">{{lead-name}}</h3><p>{{lead-detail}}</p><p>{{lead-more}}</p></article>
+      <article class="features-index__entry" id="features-index-2" aria-labelledby="features-index-2-name"><h3 class="features-index__name" id="features-index-2-name">{{feature-1-name}}</h3><p>{{feature-1-detail}}</p><p>{{feature-1-more}}</p></article>
+      <article class="features-index__entry" id="features-index-3" aria-labelledby="features-index-3-name"><h3 class="features-index__name" id="features-index-3-name">{{feature-2-name}}</h3><p>{{feature-2-long}}</p></article>
+      <article class="features-index__entry" id="features-index-4" aria-labelledby="features-index-4-name"><h3 class="features-index__name" id="features-index-4-name">{{feature-3-name}}</h3><p>{{feature-3-detail}}</p><p>{{feature-3-more}}</p></article>
+      <article class="features-index__entry" id="features-index-5" aria-labelledby="features-index-5-name"><h3 class="features-index__name" id="features-index-5-name">{{feature-5-name}}</h3><p>{{feature-5-long}}</p></article>
+    </div>
+  </div>
+</section>

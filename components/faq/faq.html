@@ -1,0 +1,22 @@
+<!-- faq: every answer is printed in full, never hidden behind a click. The heading, the lede and an index of the questions stand on the start side, the index staying in sight while the answers scroll beside it; each question in the index jumps to its answer. The answers run down the other side, each question a heading of its own. Under the last answer, what to do when a question is not here: the front desk's number and a way to ask in writing. -->
+<section data-piece="faq" class="faq" aria-labelledby="faq-title">
+  <div class="faq__frame">
+    <div class="faq__side">
+      <h2 class="faq__title" id="faq-title">{{headline}}</h2>
+      <p class="faq__lede">{{lede}}</p>
+      <nav class="faq__index" aria-labelledby="faq-index-label"><p class="faq__index-label" id="faq-index-label">{{index-label}}</p><ul class="faq__index-list" role="list"><li><a class="faq__index-link" href="#faq-q1">{{q1}}</a></li><li><a class="faq__index-link" href="#faq-q2">{{q2}}</a></li><li><a class="faq__index-link" href="#faq-q3">{{q3}}</a></li><li><a class="faq__index-link" href="#faq-q4">{{q4}}</a></li><li><a class="faq__index-link" href="#faq-q5">{{q5}}</a></li><li><a class="faq__index-link" href="#faq-q6">{{q6}}</a></li></ul></nav>
+    </div>
+    <div class="faq__answers">
+        <article class="faq__item" aria-labelledby="faq-q1"><h3 class="faq__q" id="faq-q1">{{q1}}</h3><p class="faq__a">{{a1}}</p></article>
+        <article class="faq__item" aria-labelledby="faq-q2"><h3 class="faq__q" id="faq-q2">{{q2}}</h3><p class="faq__a">{{a2}}</p></article>
+        <article class="faq__item" aria-labelledby="faq-q3"><h3 class="faq__q" id="faq-q3">{{q3}}</h3><p class="faq__a">{{a3}}</p></article>
+        <article class="faq__item" aria-labelledby="faq-q4"><h3 class="faq__q" id="faq-q4">{{q4}}</h3><p class="faq__a">{{a4}}</p></article>
+        <article class="faq__item" aria-labelledby="faq-q5"><h3 class="faq__q" id="faq-q5">{{q5}}</h3><p class="faq__a">{{a5}}</p></article>
+        <article class="faq__item" aria-labelledby="faq-q6"><h3 class="faq__q" id="faq-q6">{{q6}}</h3><p class="faq__a">{{a6}}</p></article>
+      <div class="faq__ask">
+        <p class="faq__ask-text"><strong class="faq__ask-lead">{{ask-lead}}</strong> {{ask-text}} <a data-element="link" data-form="underline" href="{{phone-href}}">{{phone}}</a>.</p>
+        <p class="faq__ask-act"><a data-element="button" data-form="outline" data-size="m" href="{{ask-href}}"><span data-part="label">{{ask-action}}</span><span data-part="busy" aria-hidden="true"></span></a></p>
+      </div>
+    </div>
+  </div>
+</section>

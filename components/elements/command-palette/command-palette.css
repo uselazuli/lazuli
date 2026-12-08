@@ -1,0 +1,420 @@
+/* Command palette. The trigger is a quiet search well (the glass, the words, the kbd element's keycaps at the end).
+   It opens a modal dialog in the upper third of the view, where the eye already is: the page recedes into its own
+   paper (as the dialog's veil), and the sheet holds a small label, the query set large in the display face (a
+   question being typed, not a form box), and the options in named groups. The matching letters take the writing
+   underline of the combobox; the active option sits on the second surface and shows a keycap of the Enter key at
+   its end, so the row says what Enter does there. A key legend closes the sheet. The sheet grows out of the trigger
+   and goes back into it (command-palette.js measures where the trigger is); reduced motion keeps an opacity change. */
+[data-element="command-palette"] {
+  --palette-edge: color-mix(in oklab, var(--lz-line), var(--lz-ink) 45%);
+  --palette-quiet: color-mix(in oklab, var(--lz-ink) 72%, var(--lz-paper));
+  display: inline-grid;
+  max-inline-size: 100%;
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+}
+
+/* The trigger: a well of the first surface, as wide as a short search. */
+[data-element="command-palette"] > [data-part="trigger"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.6);
+  box-sizing: border-box;
+  inline-size: min(22rem, 100%);
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding-block: calc(var(--lz-control-h) * 0.12);
+  padding-inline: calc(var(--lz-control-h) * 0.3) calc(var(--lz-control-h) * 0.18);
+  border: var(--lz-border-w) solid color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-1);
+  color: var(--palette-quiet);
+  font: inherit;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lz-dur-1) var(--lz-ease-out),
+    border-color var(--lz-dur-1) var(--lz-ease-out),
+    color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="glass"] {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+[data-element="command-palette"] [data-part="trigger-label"] {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-element="command-palette"] > [data-part="trigger"] > [data-part="shortcut"] {
+  flex: none;
+  margin-inline-start: auto;
+}
+[data-element="command-palette"] > [data-part="trigger"] > [data-part="shortcut"][hidden] {
+  display: none;
+}
+[data-element="command-palette"] > [data-part="trigger"]:hover {
+  border-color: var(--palette-edge);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+}
+[data-element="command-palette"] > [data-part="trigger"]:active {
+  border-color: var(--lz-ink);
+  background-color: var(--lz-surface-2);
+  box-shadow: var(--lz-inset);
+  color: var(--lz-ink);
+}
+[data-element="command-palette"] :is([data-part="trigger"], [data-part="close"]):focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: max(2px, var(--lz-border-w));
+}
+
+/* The sheet, in the upper third. Closed it is display: none (the user agent's) and stays drawn while it fades. */
+[data-element="command-palette"] > dialog {
+  box-sizing: border-box;
+  inline-size: min(40rem, 100% - var(--lz-space) * 2);
+  max-inline-size: none;
+  max-block-size: calc(100dvh - min(14dvh, 8rem) - var(--lz-space));
+  margin: min(14dvh, 8rem) auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: var(--lz-border-w) solid var(--palette-edge);
+  border-radius: max(var(--lz-radius-l), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-paper);
+  color: var(--lz-ink);
+  box-shadow: var(--lz-elev-3);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  opacity: 0;
+  scale: 0.96;
+  translate: calc(var(--palette-from-x, 0px) * 0.2) calc(var(--palette-from-y, 0px) * 0.2);
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    scale var(--lz-dur-2) var(--lz-ease-out),
+    translate var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="command-palette"] > dialog[open] {
+  display: grid;
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+@starting-style {
+  [data-element="command-palette"] > dialog[open] {
+    opacity: 0;
+    scale: 0.96;
+    translate: calc(var(--palette-from-x, 0px) * 0.2) calc(var(--palette-from-y, 0px) * 0.2);
+  }
+}
+[data-element="command-palette"] > dialog::backdrop {
+  background-color: color-mix(in oklab, var(--lz-paper) 86%, transparent);
+  backdrop-filter: blur(var(--lz-blur));
+  opacity: 0;
+  transition:
+    opacity var(--lz-dur-2) var(--lz-ease-out),
+    display var(--lz-dur-2) allow-discrete,
+    overlay var(--lz-dur-2) allow-discrete;
+}
+[data-element="command-palette"] > dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  [data-element="command-palette"] > dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+[data-element="command-palette"] [data-part="sheet"] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-block-size: 0;
+  max-block-size: inherit;
+}
+[data-element="command-palette"] [data-part="head"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lz-space);
+  padding-block: calc(var(--lz-space) * 0.75) 0;
+  padding-inline: calc(var(--lz-space) * 1.25) calc(var(--lz-space) * 0.75);
+}
+[data-element="command-palette"] [data-part="head"] > form {
+  display: contents;
+}
+[data-element="command-palette"] [data-part="label"] {
+  color: var(--palette-quiet);
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="command-palette"] [data-part="close"] {
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.75);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: calc(var(--lz-space) * 0.6);
+  border: 0;
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: transparent;
+  color: var(--lz-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="close"]:hover {
+  background-color: var(--lz-surface-2);
+}
+[data-element="command-palette"] [data-part="close"]:active {
+  background-color: var(--lz-surface-3);
+}
+
+/* The query: large, in the display face, over a rule that turns to the action, twice as thick, while it is focused. */
+[data-element="command-palette"] [data-part="query"] {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lz-space) * 0.6);
+  padding-block: calc(var(--lz-space) * 0.25) calc(var(--lz-space) * 0.75);
+  padding-inline: calc(var(--lz-space) * 1.25);
+  border-block-end: var(--lz-border-w) solid var(--lz-line);
+  transition: border-color var(--lz-dur-1) var(--lz-ease-out), box-shadow var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="query"][hidden] {
+  display: none;
+}
+[data-element="command-palette"] [data-part="query"]:has(> [data-part="input"]:focus-visible) {
+  border-block-end-color: var(--lz-action);
+  box-shadow: inset 0 calc(var(--lz-border-w) * -1) 0 var(--lz-action);
+}
+[data-element="command-palette"] [data-part="query"] > [data-part="glass"] {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  color: var(--palette-quiet);
+}
+[data-element="command-palette"] [data-part="input"] {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--lz-control-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lz-ink);
+  caret-color: var(--lz-action);
+  font-family: var(--lz-font-display);
+  font-size: calc(1rem * var(--lz-scale) * var(--lz-scale));
+  font-weight: var(--lz-weight-display);
+  letter-spacing: var(--lz-track-display);
+  line-height: 1.2;
+}
+/* The rule under the query is the focus mark of the field (it turns to the action), so the field draws no ring. */
+[data-element="command-palette"] [data-part="input"]:focus-visible {
+  outline: 0;
+}
+
+/* The options, in groups, the list alone scrolling. */
+[data-element="command-palette"] [data-part="list"] {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--lz-space) * 0.5);
+  min-block-size: 0;
+  max-block-size: 22rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--lz-space) * 0.5);
+}
+/* With nothing to show the list keeps no room of its own above the empty words. */
+[data-element="command-palette"][data-empty-list] [data-part="list"] {
+  padding: 0;
+}
+[data-element="command-palette"] [data-part="group"][hidden],
+[data-element="command-palette"] [data-part="group"] li[hidden],
+[data-element="command-palette"] :is([data-part="empty"], [data-part="keys-help"])[hidden] {
+  display: none;
+}
+[data-element="command-palette"] [data-part="group"] > ul {
+  display: grid;
+  gap: calc(var(--lz-border-w) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-element="command-palette"] [data-part="group-label"] {
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.4) calc(var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75);
+  color: var(--palette-quiet);
+  font-size: 0.8125rem;
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="command-palette"] [data-part="option"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--lz-space);
+  box-sizing: border-box;
+  min-block-size: calc(var(--lz-control-h) * 0.95);
+  padding-block: calc(var(--lz-space) * 0.25);
+  padding-inline: calc(var(--lz-space) * 0.75) calc(var(--lz-space) * 0.5);
+  border-radius: max(var(--lz-radius-s), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  color: var(--lz-ink);
+  line-height: 1.3;
+  text-decoration: none;
+  font-variant-numeric: var(--lz-numerals);
+  cursor: pointer;
+  transition: background-color var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="option-text"] {
+  overflow-wrap: anywhere;
+}
+[data-element="command-palette"] [data-part="detail"] {
+  color: var(--palette-quiet);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+[data-element="command-palette"] [data-part="option"]:is(:hover, :focus-visible) {
+  background-color: var(--lz-surface-1);
+}
+[data-element="command-palette"] [data-part="option"]:focus-visible {
+  outline: max(2px, var(--lz-border-w)) solid var(--lz-action);
+  outline-offset: calc(max(2px, var(--lz-border-w)) * -1);
+}
+/* The active option: the second surface, the label weight, the Enter keycap. */
+[data-element="command-palette"] [data-part="option"][aria-selected="true"] {
+  background-color: var(--lz-surface-2);
+}
+[data-element="command-palette"] [data-part="option"]:active {
+  background-color: color-mix(in oklab, var(--lz-action) 16%, var(--lz-paper));
+}
+[data-element="command-palette"] [data-part="option"][aria-selected="true"] > [data-part="option-text"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+}
+[data-element="command-palette"] [data-part="option"] > [data-part="enter"] {
+  opacity: 0;
+  transition: opacity var(--lz-dur-1) var(--lz-ease-out);
+}
+[data-element="command-palette"] [data-part="option"][aria-selected="true"] > [data-part="enter"] {
+  opacity: 1;
+}
+[data-element="command-palette"] [data-part="match"] {
+  background: transparent;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--lz-action);
+  text-decoration-thickness: calc(var(--lz-border-w) * 2);
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+}
+[data-element="command-palette"] [data-part="empty"] {
+  margin: 0;
+  padding: calc(var(--lz-space) * 1.5) calc(var(--lz-space) * 1.25);
+  color: var(--palette-quiet);
+  line-height: 1.5;
+}
+[data-element="command-palette"] [data-part="keys-help"] {
+  margin: 0;
+  padding-block: calc(var(--lz-space) * 0.6);
+  padding-inline: calc(var(--lz-space) * 1.25);
+  border-block-start: var(--lz-border-w) solid var(--lz-line);
+  background-color: var(--lz-surface-1);
+  color: var(--palette-quiet);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+[data-element="command-palette"] [data-part="status"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* list: the options in one column of named groups. */
+[data-element="command-palette"][data-form="list"] [data-part="group"]:not([hidden]) {
+  display: grid;
+}
+
+/* The cut shape where corner-shape is missing: the sheet and the trigger are clipped to the bevel, each cut corner
+   drawing its line inside the clip; the small buttons, the options and the keycaps are squared (a clip would cut
+   their rings). */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="command-palette"] > :is(dialog, [data-part="trigger"]) {
+      --palette-line: var(--palette-edge);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+      background-image:
+        linear-gradient(to bottom right, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to bottom left, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top right, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--palette-line) 50%, var(--palette-line) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left top, right top, left bottom, right bottom;
+      background-size: var(--lz-cut) var(--lz-cut);
+      background-repeat: no-repeat;
+      background-origin: border-box;
+    }
+    [data-element="command-palette"] > [data-part="trigger"] {
+      --palette-line: color-mix(in oklab, var(--lz-line), var(--lz-ink) 20%);
+    }
+    /* The key legend's surface covers the sheet's lower corners, so it draws their lines itself. */
+    [data-element="command-palette"] [data-part="keys-help"] {
+      background-image:
+        linear-gradient(to top right, transparent 50%, var(--palette-edge) 50%, var(--palette-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w))),
+        linear-gradient(to top left, transparent 50%, var(--palette-edge) 50%, var(--palette-edge) calc(50% + var(--lz-border-w)), transparent calc(50% + var(--lz-border-w)));
+      background-position: left bottom, right bottom;
+      background-size: calc(var(--lz-cut) - var(--lz-border-w) * 2) calc(var(--lz-cut) - var(--lz-border-w) * 2);
+      background-repeat: no-repeat;
+    }
+    [data-element="command-palette"] > [data-part="trigger"]:focus-visible {
+      outline-offset: calc(max(2px, var(--lz-border-w)) * -2);
+    }
+    [data-element="command-palette"] :is([data-part="close"], [data-part="option"]),
+    [data-element="command-palette"] [data-element="kbd"] > [data-part="key"] {
+      border-radius: 0;
+    }
+  }
+}
+
+/* Reduced motion: the sheet and the veil only fade, in the short duration. */
+@media (prefers-reduced-motion: reduce) {
+  [data-element="command-palette"] > dialog,
+  [data-element="command-palette"] > dialog[open] {
+    scale: none;
+    translate: none;
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="command-palette"] > dialog::backdrop {
+    transition:
+      opacity var(--lz-dur-1) var(--lz-ease-out),
+      display var(--lz-dur-1) allow-discrete,
+      overlay var(--lz-dur-1) allow-discrete;
+  }
+  [data-element="command-palette"] :is([data-part="trigger"], [data-part="close"], [data-part="query"], [data-part="option"], [data-part="enter"]) {
+    transition: none !important;
+  }
+}

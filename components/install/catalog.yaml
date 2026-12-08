@@ -1,0 +1,108 @@
+# Synthetic copy for every slot of the install section, shown by lazuli show-catalog: Pagefold, a small Node library
+# that folds a Markdown file into a print-ready PDF. The commands and code are real for that package: each code slot
+# holds the exact text a person types or saves, and the copy button copies what is shown.
+# copy, done, copied and failed are shared by every copy button of the section.
+title-id: install-title
+title: Install Pagefold and print your first page
+lede: Pagefold turns a Markdown file into a PDF you can print at home or send to a print shop, with page numbers, running heads and crop marks.
+needs-term-1: Needs
+needs-detail-1: Node.js 20 or later
+needs-term-2: Adds
+needs-detail-2: One package, no other dependencies
+needs-term-3: Licence
+needs-detail-3: MIT
+step-1: Add it to your project
+step-1-text: Run one of these in the folder of your project. Both install the same package.
+add-tabs-label: Package manager
+add-tab-1: npm
+add-tab-1-id: install-npm-tab
+add-panel-1-id: install-npm
+add-lang-1: Shell
+add-code: npm install pagefold
+add-tab-2: pnpm
+add-tab-2-id: install-pnpm-tab
+add-panel-2-id: install-pnpm
+add-lang-2: Shell
+add-code-2: pnpm add pagefold
+step-2: Fold a Markdown file into a PDF
+step-2-text: Save this as print.mjs beside your notes, then run
+step-2-command: node print.mjs
+step-2-after: in the same folder.
+use-file: print.mjs
+use-lang: JavaScript
+use-code: |-
+  import { fold } from "pagefold";
+
+  await fold("notes.md", {
+    out: "notes.pdf",
+    page: "A5",
+    margins: "18mm",
+  });
+step-3: Next, set the page size and margins
+step-3-text: The guide shows every page size, how to add a cover, and how to keep a table on one page.
+next-text: Read the page setup guide
+next-href: "#page-setup"
+copy: Copy
+done: Copied
+copied: Copied to the clipboard
+failed: "Could not copy. The text is selected, so press Ctrl+C or Cmd+C."
+line-title-id: install-line-title
+line-title: One command, and your notes can go to print
+line-file: Terminal
+line-lang: Shell
+line-code: npm install pagefold
+line-what: It adds Pagefold to your project and nothing else. Your Markdown stays as it is; Pagefold reads it when you print.
+package-caption: The install adds the dependencies line; the print script is the line you add yourself
+package-file: package.json
+package-lang: JSON
+package-code: |-
+  {
+    "type": "module",
+    "scripts": {
+      "print": "node print.mjs"
+    },
+    "dependencies": {
+      "pagefold": "^2.4.0"
+    }
+  }
+pick-title-id: install-pick-title
+pick-title: Install with the package manager you already use
+pick-lede: Every command adds the same package. Use the one your project's lock file belongs to, so the team keeps one lock file.
+pick-label: Package manager
+pick-tab-1: npm
+pick-tab-1-id: install-pick-npm-tab
+pick-panel-1-id: install-pick-npm
+pick-note-1: If your project has a package-lock.json, or no lock file yet.
+pick-1-file: Terminal
+pick-1-lang: Shell
+pick-1-code: npm install pagefold
+pick-tab-2: pnpm
+pick-tab-2-id: install-pick-pnpm-tab
+pick-panel-2-id: install-pick-pnpm
+pick-note-2: If your project has a pnpm-lock.yaml.
+pick-2-file: Terminal
+pick-2-lang: Shell
+pick-2-code: pnpm add pagefold
+pick-tab-3: Yarn
+pick-tab-3-id: install-pick-yarn-tab
+pick-panel-3-id: install-pick-yarn
+pick-note-3: If your project has a yarn.lock.
+pick-3-file: Terminal
+pick-3-lang: Shell
+pick-3-code: yarn add pagefold
+check-id: install-check-title
+check-title: Check that it worked
+check-text: Run this in the same folder.
+check-file: Terminal
+check-lang: Shell
+check-code: npx pagefold --version
+check-result: It prints the version, such as 2.4.0.
+check-fix: If it prints an error instead, the install did not finish; run the install again.
+more-id: install-more-title
+more-title: Next
+more-1-text: Set the page size and margins
+more-1-href: "#page-setup"
+more-2-text: Use your own fonts
+more-2-href: "#fonts"
+more-3-text: Print in a build on every push
+more-3-href: "#ci"

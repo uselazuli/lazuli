@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>A long cargo bike with a wooden box at the front and its new disc brakes in red, side on</title>
+<rect width="1200" height="900" fill="#dfe6e2"/>
+<rect y="700" width="1200" height="200" fill="#9aa39b"/>
+<circle cx="260" cy="590" r="120" fill="none" stroke="#24282e" stroke-width="18"/>
+<circle cx="1000" cy="640" r="70" fill="none" stroke="#24282e" stroke-width="14"/>
+<circle cx="260" cy="590" r="44" fill="none" stroke="#c4302b" stroke-width="10"/>
+<circle cx="1000" cy="640" r="30" fill="none" stroke="#c4302b" stroke-width="8"/>
+<g stroke="#6d747c" stroke-width="4"><path d="M150 590 H370 M260 480 V700 M182 512 L338 668 M182 668 L338 512 M940 640 H1060 M1000 580 V700"/></g>
+<path d="M260 590 L440 610 L400 350 Z M440 610 L940 610 L1000 640 M860 610 L860 330" fill="none" stroke="#2e3440" stroke-width="18" stroke-linejoin="round"/>
+<rect x="340" y="322" width="120" height="26" rx="12" fill="#2b2622"/>
+<path d="M860 330 L820 300 L800 304" fill="none" stroke="#24282e" stroke-width="14" stroke-linecap="round"/>
+<path d="M560 420 L840 420 L820 600 L580 600 Z" fill="#b5834e"/>
+<path d="M566 470 H834 M572 530 H828" stroke="#8c6238" stroke-width="6"/>
+</svg>

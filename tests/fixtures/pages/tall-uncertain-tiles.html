@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tall uncertain tiles</title>
+<!-- 25000 px tall at 390 px. Two gray lines sit on a gray box painted by a sibling, not by an ancestor:
+     the styles give white behind them (a fail), the pixels give only the glyph gray, so each is uncertain.
+     One is in the first 10000 px tile, the other in the third. -->
+<style>
+  html, body { margin: 0; }
+  body { font-family: monospace; font-size: 16px; line-height: 20px; }
+  .spacer { height: 21000px; }
+  .end { height: 3880px; }
+  .spot { position: relative; height: 60px; }
+  .spot .paint { position: absolute; inset: 0; background: #999999; }
+  .spot p { position: relative; margin: 0; padding: 20px 16px; color: #999999; }
+</style></head>
+<body>
+<div class="spot"><div class="paint"></div><p>Gray on gray in the first tile</p></div>
+<div class="spacer"></div>
+<div class="spot"><div class="paint"></div><p>Gray on gray in the last tile</p></div>
+<div class="end"></div>
+</body></html>

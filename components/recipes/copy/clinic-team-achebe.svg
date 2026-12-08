@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+<title>Drawing of Dr Hannah Achebe, the clinical lead, in a navy tunic with her hair in a high bun and a staff card on a lanyard</title>
+<rect width="480" height="480" fill="#cfe0dc"/>
+<path d="M70 480 L84 400 Q100 326 186 312 L294 312 Q380 326 396 400 L410 480 Z" fill="#24395a"/>
+<path d="M206 314 L240 366 L274 314" fill="none" stroke="#7fb8ae" stroke-width="8" stroke-linejoin="round"/><path d="M208 318 L232 410 M272 318 L248 410" stroke="#7fb8ae" stroke-width="6"/><rect x="220" y="404" width="40" height="52" rx="6" fill="#f2ede4"/>
+<rect x="214" y="262" width="52" height="64" rx="18" fill="#6b4430"/>
+<ellipse cx="240" cy="214" rx="82" ry="96" fill="#6b4430"/>
+<circle cx="240" cy="96" r="42" fill="#1d1512"/><path d="M152 222 Q150 126 240 124 Q330 126 328 222 Q316 170 240 166 Q166 170 152 222 Z" fill="#1d1512"/>
+</svg>

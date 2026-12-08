@@ -1,0 +1,93 @@
+/* Chat bubble. One message of a conversation, with the sender's name shown above it in words, beside the time: the
+   side and the ground of a message are never the only sign of who wrote it.
+   received (the default): the other side's turn, set as text on the paper behind a rule at the start edge, like a
+   note written in the margin of a work order; no bubble.
+   sent: the person's own turn, a block of the second surface at the end edge. Its corner on the sender's side takes
+   a quarter of the medium radius while the others take the medium one, so the block leans toward where it came
+   from (the small radius is a full round on the pill look, so it is not used here).
+   A long unbroken word (a link, a code) wraps anywhere inside the message. The message is as wide as the measure. */
+[data-element="chat-bubble"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: calc(var(--lz-space) * 0.375);
+  box-sizing: border-box;
+  inline-size: min(100%, var(--lz-measure));
+  max-inline-size: 100%;
+  margin: 0;
+  color: var(--lz-ink);
+  font-family: var(--lz-font-text);
+  font-size: 1rem;
+  font-weight: var(--lz-weight-text);
+  line-height: 1.5;
+  font-variant-numeric: var(--lz-numerals);
+}
+[data-element="chat-bubble"] > [data-part="meta"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(var(--lz-space) * 0.5);
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[data-element="chat-bubble"] [data-part="from"] {
+  font-weight: clamp(500, var(--lz-weight-display), 650);
+  letter-spacing: var(--lz-track-label);
+  text-transform: var(--lz-case-label);
+}
+[data-element="chat-bubble"] [data-part="time"] {
+  color: color-mix(in oklab, var(--lz-ink) 70%, var(--lz-paper));
+}
+[data-element="chat-bubble"] > [data-part="body"] {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+[data-element="chat-bubble"] > [data-part="body"] > * {
+  margin: 0;
+}
+[data-element="chat-bubble"] > [data-part="body"] > * + * {
+  margin-block-start: calc(var(--lz-space) * 0.75);
+}
+
+/* received: the margin rule. */
+[data-element="chat-bubble"][data-form="received"] > [data-part="meta"] {
+  padding-inline-start: calc(var(--lz-space) + var(--lz-border-w) * 2);
+}
+[data-element="chat-bubble"][data-form="received"] > [data-part="body"] {
+  padding-inline-start: var(--lz-space);
+  border-inline-start: calc(var(--lz-border-w) * 2) solid color-mix(in oklab, var(--lz-action) 55%, var(--lz-line));
+}
+
+/* sent: the block at the end edge. */
+[data-element="chat-bubble"][data-form="sent"] {
+  justify-items: end;
+  margin-inline-start: auto;
+}
+[data-element="chat-bubble"][data-form="sent"] > [data-part="meta"] {
+  justify-content: flex-end;
+}
+[data-element="chat-bubble"][data-form="sent"] > [data-part="body"] {
+  max-inline-size: min(100%, 34em);
+  padding-block: calc(var(--lz-space) * 0.625);
+  padding-inline: calc(var(--lz-space) * 0.875);
+  border: var(--lz-border-w) solid var(--lz-line);
+  border-radius: max(var(--lz-radius-m), var(--lz-cut));
+  border-start-end-radius: max(calc(var(--lz-radius-m) * 0.25), var(--lz-cut));
+  corner-shape: var(--lz-corner);
+  background-color: var(--lz-surface-2);
+}
+
+/* The cut look where corner-shape is missing: the block is clipped to the bevel, its edge drawn inside the clip. */
+@supports not (corner-shape: bevel) {
+  @container style(--lz-corner: bevel) {
+    [data-element="chat-bubble"][data-form="sent"] > [data-part="body"] {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 var(--lz-border-w) var(--lz-line);
+      clip-path: polygon(var(--lz-cut) 0, calc(100% - var(--lz-cut)) 0, 100% var(--lz-cut), 100% calc(100% - var(--lz-cut)), calc(100% - var(--lz-cut)) 100%, var(--lz-cut) 100%, 0 calc(100% - var(--lz-cut)), 0 var(--lz-cut));
+    }
+  }
+}

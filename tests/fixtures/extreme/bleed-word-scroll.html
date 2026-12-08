@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bleed word that scrolls</title>
+<style>
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+  /* A 160 px word set so its last digits run past the right edge at rest; nothing hides the overflow, so the page scrolls sideways. */
+  h1.word { display: inline-block; margin: 0 0 0 calc(100vw - 240px); font-size: 160px; line-height: 1; white-space: nowrap; }
+  p.note { margin: 24px; max-width: 32em; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1 class="word">2026</h1>
+<p class="note">A short paragraph that wraps inside its column.</p>
+</body>
+</html>

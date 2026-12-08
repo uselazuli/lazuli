@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A wide chart in a scroll box</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #fff; }
+  .wrap { margin: 40px; width: 500px; overflow-x: auto; background: #f4f4f4; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<!-- A 900 px canvas chart inside a 500 px box that scrolls sideways: 400 px of it lie outside the box. -->
+<div class="wrap chart">
+  <canvas id="wide" width="900" height="240" role="img" aria-label="Orders by week"></canvas>
+</div>
+<script>
+  const g = document.getElementById("wide").getContext("2d");
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, 900, 240);
+  g.fillStyle = "#0040a0";
+  for (let i = 0; i < 8; i++) g.fillRect(20 + i * 60, 220 - (40 + i * 15), 40, 40 + i * 15);
+  g.fillStyle = "#d26c3c";
+  for (let i = 0; i < 6; i++) g.fillRect(520 + i * 60, 220 - (60 + i * 10), 40, 60 + i * 10);
+</script>
+</body>
+</html>

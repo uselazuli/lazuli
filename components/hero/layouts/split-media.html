@@ -1,0 +1,16 @@
+<!-- hero, split media: the picture takes one half of the view from edge to edge; the copy stands in the other half, the headline at its top and the action at its foot. -->
+<section data-piece="hero" class="hero hero--split-media" aria-labelledby="hero-title">
+  <div class="hero-split">
+    <figure data-element="image-frame" data-form="ratios" data-ratio="4:5" class="hero-split__media"><div data-part="picture"><img src="{{picture-src}}" alt="{{picture-alt}}" width="{{picture-width}}" height="{{picture-height}}" decoding="async"></div></figure>
+    <div class="hero-split__copy">
+      <div class="hero-split__head">
+        <p class="hero__eyebrow">{{eyebrow}}</p>
+        <h1 class="hero-split__title" id="hero-title">{{headline}}</h1>
+      </div>
+      <div class="hero-split__foot">
+        <p class="hero-split__lede">{{lede}}</p>
+        <a class="hero__action" href="{{action-href}}" data-primary>{{action-label}}</a>
+      </div>
+    </div>
+  </div>
+</section>

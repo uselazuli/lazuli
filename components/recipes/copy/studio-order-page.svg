@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<title>Drawing of the Hollow Farm order page on a laptop and a phone, listing veg boxes with a button to order for Friday collection</title>
+<rect width="1200" height="800" fill="#e3e7df"/>
+<rect x="140" y="140" width="700" height="440" rx="18" fill="#2b2f36"/>
+<rect x="166" y="166" width="648" height="388" fill="#fbf8f1"/>
+<path d="M80 580 H900 L870 630 H110 Z" fill="#9aa1a8"/>
+<rect x="166" y="166" width="648" height="56" fill="#4f6b3a"/>
+<rect x="190" y="184" width="160" height="20" rx="4" fill="#f4efe0"/>
+<g fill="#e5dcc8"><rect x="190" y="250" width="186" height="130" rx="8"/><rect x="398" y="250" width="186" height="130" rx="8"/><rect x="606" y="250" width="186" height="130" rx="8"/></g>
+<g fill="#5f8a3e"><circle cx="250" cy="310" r="26"/><circle cx="458" cy="310" r="26"/><circle cx="666" cy="310" r="26"/></g>
+<g fill="#e07a2f"><circle cx="296" cy="320" r="20"/><circle cx="504" cy="320" r="20"/><circle cx="712" cy="320" r="20"/></g>
+<g fill="#c8462c"><circle cx="330" cy="300" r="16"/><circle cx="538" cy="300" r="16"/><circle cx="746" cy="300" r="16"/></g>
+<g fill="#b9b2a2"><rect x="190" y="396" width="140" height="14"/><rect x="398" y="396" width="140" height="14"/><rect x="606" y="396" width="140" height="14"/></g>
+<g fill="#4f6b3a"><rect x="190" y="430" width="120" height="40" rx="8"/><rect x="398" y="430" width="120" height="40" rx="8"/><rect x="606" y="430" width="120" height="40" rx="8"/></g>
+<rect x="900" y="250" width="210" height="400" rx="28" fill="#2b2f36"/>
+<rect x="916" y="280" width="178" height="340" rx="6" fill="#fbf8f1"/>
+<rect x="916" y="280" width="178" height="40" fill="#4f6b3a"/>
+<rect x="934" y="340" width="142" height="110" rx="8" fill="#e5dcc8"/>
+<g fill="#5f8a3e"><circle cx="980" cy="395" r="22"/></g><g fill="#e07a2f"><circle cx="1020" cy="400" r="18"/></g><g fill="#c8462c"><circle cx="1050" cy="384" r="14"/></g>
+<rect x="934" y="466" width="110" height="12" fill="#b9b2a2"/>
+<rect x="934" y="560" width="142" height="40" rx="8" fill="#4f6b3a"/>
+</svg>

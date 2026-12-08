@@ -1,0 +1,32 @@
+# STUB RULES for scripts/run-measurer.mjs and tests/measure-symbol.test.mjs. Not kit data: they point at
+# the four symbol measure ids without the kit (the kit's GR rules carry the
+# hypothesis ids). The thresholds equal the four cutoffs fixed before any asset was measured:
+# minOverlap 0.8, minPartShare 0.02, minStrokePx 1, minContrast 3.
+- id: STUB-S1
+  name: Stub silhouette kept
+  area: graphic
+  measure: symbol.silhouette
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minOverlap: 0.8 }
+- id: STUB-S2
+  name: Stub parts drawn
+  area: graphic
+  measure: symbol.detail
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minPartShare: 0.02 }
+- id: STUB-S3
+  name: Stub stroke width
+  area: graphic
+  measure: symbol.stroke
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minStrokePx: 1 }
+- id: STUB-S4
+  name: Stub edge contrast
+  area: graphic
+  measure: symbol.contrast
+  origin: hypothesis
+  status: hypothesis
+  threshold: { minContrast: 3 }

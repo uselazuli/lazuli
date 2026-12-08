@@ -1,0 +1,30 @@
+<!-- services, one up front: the job most people come for is shown first and in full, with a drawing of the work, everything the price includes, how long it takes and the price from which; the other services follow as a short list under it, each with what the person gets, its time and its price, so the band leads with one service and never sets five equal boxes side by side. -->
+<section data-piece="services" data-layout="one-up-front" class="svc-lead" aria-labelledby="services-lead-title">
+  <div class="svc-lead__frame">
+    <h2 class="svc-lead__title" id="services-lead-title">{{lead-title}}</h2>
+    <figure data-element="image-frame" data-form="caption" data-ratio="4:3" class="svc-lead__picture"><div data-part="picture"><img src="{{lead-src}}" alt="{{lead-alt}}" width="1200" height="900" loading="lazy" decoding="async"></div><figcaption data-part="caption"><span data-part="text">{{lead-caption}}</span> <span data-part="credit">{{lead-credit}}</span></figcaption></figure>
+    <div class="svc-lead__main">
+      <h3 class="svc-lead__name">{{service-3-name}}</h3>
+      <p class="svc-lead__gets">{{service-3-gets}}</p>
+      <p class="svc-lead__includes-label" id="services-lead-includes">{{includes-label}}</p>
+      <ul class="svc-lead__includes" role="list" aria-labelledby="services-lead-includes">
+        <li>{{lead-include-1}}</li>
+        <li>{{lead-include-2}}</li>
+        <li>{{lead-include-3}}</li>
+        <li>{{lead-include-4}}</li>
+      </ul>
+      <div class="svc-lead__terms-row"><p class="svc-lead__time">{{service-3-time}}</p><div class="svc-lead__cost"><p class="svc-lead__from">{{service-3-from}}</p><p data-element="price" data-form="inline" data-size="m"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-3-amount}}</span> <span data-part="period">{{service-3-unit}}</span></p></div></div>
+      <a data-element="button" data-form="solid" data-size="l" href="{{book-href}}" data-primary><span data-part="label">{{book}}</span><span data-part="busy" aria-hidden="true"></span></a>
+    </div>
+    <div class="svc-lead__more">
+      <h3 class="svc-lead__more-title">{{more-title}}</h3>
+      <ul class="svc-lead__list" role="list">
+        <li class="svc-lead__row"><p class="svc-lead__row-name">{{service-1-name}}</p><p class="svc-lead__row-gets">{{service-1-gets}}</p><p class="svc-lead__row-time">{{service-1-time}}</p><p class="svc-lead__row-cost"><span class="svc-lead__row-from">{{service-1-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-1-amount}}</span> <span data-part="period">{{service-1-unit}}</span></span></p></li>
+        <li class="svc-lead__row"><p class="svc-lead__row-name">{{service-2-name}}</p><p class="svc-lead__row-gets">{{service-2-gets}}</p><p class="svc-lead__row-time">{{service-2-time}}</p><p class="svc-lead__row-cost"><span class="svc-lead__row-from">{{service-2-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-2-amount}}</span> <span data-part="period">{{service-2-unit}}</span></span></p></li>
+        <li class="svc-lead__row"><p class="svc-lead__row-name">{{service-4-name}}</p><p class="svc-lead__row-gets">{{service-4-gets}}</p><p class="svc-lead__row-time">{{service-4-time}}</p><p class="svc-lead__row-cost"><span class="svc-lead__row-from">{{service-4-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-4-amount}}</span> <span data-part="period">{{service-4-unit}}</span></span></p></li>
+        <li class="svc-lead__row"><p class="svc-lead__row-name">{{service-5-name}}</p><p class="svc-lead__row-gets">{{service-5-gets}}</p><p class="svc-lead__row-time">{{service-5-time}}</p><p class="svc-lead__row-cost"><span class="svc-lead__row-from">{{service-5-from}}</span> <span data-element="price" data-form="inline" data-size="s"><span data-part="currency">{{currency}}</span><span data-part="amount">{{service-5-amount}}</span> <span data-part="period">{{service-5-unit}}</span></span></p></li>
+      </ul>
+      <p class="svc-lead__terms">{{terms}}</p>
+    </div>
+  </div>
+</section>

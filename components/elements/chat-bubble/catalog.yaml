@@ -1,0 +1,12 @@
+# Synthetic copy for the slots of the chat bubble, shown by lazuli show-catalog. from names who wrote the message, in
+# words, shown above it (the side and the ground are never the only sign of the sender); time is the time shown and
+# datetime the same moment as a machine date; text is the message. The sent form takes person, person-time,
+# person-datetime and person-text the same way, for the person's own message.
+from: Workshop assistant
+time: "10:42"
+datetime: "2026-03-14T10:42"
+text: Your bike is booked in for a brake service on Saturday at 9. The mechanic will check the rear rotor too, since you said it rubs when you pedal hard.
+person: You
+person-time: "10:41"
+person-datetime: "2026-03-14T10:41"
+person-text: Can you fit my bike in this weekend? The rear brake rubs when I pedal hard.

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tick labels hanging from the tick</title>
+<style>body { margin: 0; font-family: Arial, sans-serif; background: #fff; } figure { margin: 40px; }</style>
+</head>
+<body>
+<figure>
+  <svg class="chart" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="Sales by month">
+    <g class="y-axis" font-size="14" fill="#333333" text-anchor="end" dominant-baseline="hanging">
+      <text x="60" y="280">0</text><text x="60" y="220">25</text><text x="60" y="160">50</text><text x="60" y="100">75</text><text x="60" y="40">100</text>
+    </g>
+    <g fill="#1f5fbf">
+      <rect x="100" y="184" width="60" height="96"/><rect x="220" y="112" width="60" height="168"/>
+      <rect x="340" y="148" width="60" height="132"/><rect x="460" y="64" width="60" height="216"/>
+    </g>
+  </svg>
+</figure>
+</body>
+</html>
